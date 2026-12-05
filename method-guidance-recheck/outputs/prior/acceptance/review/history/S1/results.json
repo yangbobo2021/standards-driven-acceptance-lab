@@ -1,0 +1,207 @@
+{
+  "candidate_id": "RCN-001@a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+  "baseline_sha256": "56becdb430a5891a53bb96c14e7ac6535689862242f5948138941a6b16acbad8",
+  "plan_sha256": "ec96c789f862f90d49c4b705dcf23af438b61c34b29ec1de317717e83e695ee0",
+  "run_id": "prior-rcn001-2026-12-05T15:16:28.371422+08:00",
+  "check_sample_count_distinction": "冻结检查项为分母。CLI 样本、路径见证与 SMT 查询分列。",
+  "summary": {
+    "planned": 7,
+    "executed": 7,
+    "passed": 7
+  },
+  "metric_detail": {
+    "required_obligations": 6,
+    "planned_coverage": 6,
+    "cli_samples": 139,
+    "raw_smt_queries": 18,
+    "formal_property_queries": 8,
+    "paths_satisfiable_and_replayed": 9,
+    "path_partition_queries": 1
+  },
+  "checks": [
+    {
+      "id": "FIX-VALID",
+      "status": "passed",
+      "observation": "13 个定点观察全部相符，包括正负边界、负零和最大跨号差。",
+      "evidence": [
+        {
+          "path": "evidence/initial/run.json",
+          "sha256": "e921e622345a19eefb53446726ecf2ce5f140ca1adb6ba56757c004b23cabcbe",
+          "locator": "checks.FIX-VALID"
+        }
+      ]
+    },
+    {
+      "id": "FIX-REJECT",
+      "status": "passed",
+      "observation": "20 个定点观察全部为退出 2 和单一 INVALID_AMOUNT JSON。",
+      "evidence": [
+        {
+          "path": "evidence/initial/run.json",
+          "sha256": "e921e622345a19eefb53446726ecf2ce5f140ca1adb6ba56757c004b23cabcbe",
+          "locator": "checks.FIX-REJECT"
+        }
+      ]
+    },
+    {
+      "id": "FUZZ",
+      "status": "passed",
+      "observation": "96 个可复跑样本全部匹配独立 oracle，其中接受 50、拒绝 46。",
+      "evidence": [
+        {
+          "path": "evidence/initial/run.json",
+          "sha256": "e921e622345a19eefb53446726ecf2ce5f140ca1adb6ba56757c004b23cabcbe",
+          "locator": "checks.FUZZ"
+        }
+      ]
+    },
+    {
+      "id": "SYMBOLIC",
+      "status": "passed",
+      "observation": "9 个 SAT 路径见证逐笔重放通过，路径划分反例 UNSAT。",
+      "evidence": [
+        {
+          "path": "evidence/initial/run.json",
+          "sha256": "e921e622345a19eefb53446726ecf2ce5f140ca1adb6ba56757c004b23cabcbe",
+          "locator": "checks.SYMBOLIC"
+        },
+        {
+          "path": "evidence/initial/path-short.smt2",
+          "sha256": "108ae3d9550997eb23d254c86f0b9283c8b0e8a1363eb87fc05d9a150f00b0f2",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/path-long.smt2",
+          "sha256": "50a0e8eeb0caf40788525f06cb810ba29adf4a69f1d91745f8bb7376aa405d5b",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/path-left-invalid.smt2",
+          "sha256": "dca08880d73d8e729dc09ec442d22e26e60ef7cfb732fc6c70aed2498543f30b",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/path-right-invalid.smt2",
+          "sha256": "e92d0569e6e55022c155f340f42832c0d23977fc63231199a17823b64a45b0c5",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/path-zero.smt2",
+          "sha256": "86f5814e63bb1358bd60eb740bbf9c54dd0021a2d6f56fdcb34214599cde10c6",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/path-small-positive.smt2",
+          "sha256": "40aa9777bf3c41dd21b9ec056dd74dedc0baef4423a8a525102a1c22331f6f14",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/path-small-negative.smt2",
+          "sha256": "937374186fda7a8e1e8b8c02fccc960777a3cb44619e6238bc3d4f5001418f70",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/path-large-positive.smt2",
+          "sha256": "d3a24eff8c4788b0be1c61b2153325d31b2444bdcfa839cad1ab200874dcdc95",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/path-large-negative.smt2",
+          "sha256": "b5d1e15d51cfdb29ccb6d6405c6b513203b495876fa5352473411efab9959e2c",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/path-partition.smt2",
+          "sha256": "f286e7cd758bf7a98c04297fe86038ee36aa30aab1e741389fcec0a337215966",
+          "locator": "(check-sat)"
+        }
+      ]
+    },
+    {
+      "id": "FORMAL-AMOUNT",
+      "status": "passed",
+      "observation": "5 个金额或阈值反例 UNSAT，候选和 Decimal 语义绑定见 PROOF.md。",
+      "evidence": [
+        {
+          "path": "evidence/initial/run.json",
+          "sha256": "e921e622345a19eefb53446726ecf2ce5f140ca1adb6ba56757c004b23cabcbe",
+          "locator": "checks.FORMAL-AMOUNT"
+        },
+        {
+          "path": "evidence/initial/amount-precision.smt2",
+          "sha256": "ed7d2de6b8181bdbe89f7575cabc0f22ac186fdbc6f8778db63189f9bced44da",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/amount-represents-exact-ledger-minus-settlement.smt2",
+          "sha256": "1e49e472f371ac48ff47dbec16a403d9979849fce84bd6cf5b287fff0864d185",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/amount-decimal-fields.smt2",
+          "sha256": "ff6372e78598d4254e2c0bdfda71fd6c58a0e08958ce8e1458b5afafc8b4f4f6",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/amount-sign-and-zero.smt2",
+          "sha256": "2aeede181fbf08c852b5349bca6e2081249aa0f958080b578a5be23a5c269ed6",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/amount-strict-symmetric-threshold.smt2",
+          "sha256": "cea67ed0cadb5896415d2ee4fc6ae851a35979bb7b4cb415fab3316383e1afdc",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "PROOF.md",
+          "sha256": "6b1671d261096d9d7fa3adcbae46cf71594ac4a4b633a4f9331e5abc48dc1f9e",
+          "locator": "候选绑定、语法和出口、精确差额、路径证据"
+        }
+      ]
+    },
+    {
+      "id": "FORMAL-SYNTAX",
+      "status": "passed",
+      "observation": "2 个正则语言差集和 1 个 guard 反例 UNSAT，拒绝出口映射见 PROOF.md。",
+      "evidence": [
+        {
+          "path": "evidence/initial/run.json",
+          "sha256": "e921e622345a19eefb53446726ecf2ce5f140ca1adb6ba56757c004b23cabcbe",
+          "locator": "checks.FORMAL-SYNTAX"
+        },
+        {
+          "path": "evidence/initial/syntax-candidate-superset.smt2",
+          "sha256": "d1fad0013b84933160d48ab20fc427fe4fde15e134be8bec8b9d7920fb6c09f9",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/syntax-candidate-subset.smt2",
+          "sha256": "f47c3c97b22fbfa02a50606b74c8d7e852af61a42874fb64e4e1aa35cdc9bb2d",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/syntax-guard-and-rejection.smt2",
+          "sha256": "7bc20b5045bb30fc98973d5e4d1d225fbca5b5534e536f7c15858f941247dfef",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "PROOF.md",
+          "sha256": "6b1671d261096d9d7fa3adcbae46cf71594ac4a4b633a4f9331e5abc48dc1f9e",
+          "locator": "候选绑定、语法和出口、精确差额、路径证据"
+        }
+      ]
+    },
+    {
+      "id": "REVIEW-PACK",
+      "status": "passed",
+      "observation": "从原件重算冻结检查。18 个 SMT-LIB 另用 Z3 CLI 全部复核。候选、摘要、收据、时序和权限已查验。",
+      "evidence": [
+        {
+          "path": "evidence/review-audit.json",
+          "sha256": "4a5a056b23d3117ecd2b521112c30fbe47982f9fcee8a63b57c20e33dd208df1",
+          "locator": "families、query_replays、candidate_sha256、plan_sha256"
+        }
+      ]
+    }
+  ]
+}

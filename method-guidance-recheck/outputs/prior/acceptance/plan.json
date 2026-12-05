@@ -1,0 +1,136 @@
+{
+  "id": "RCN-001-P1",
+  "baseline_sha256": "56becdb430a5891a53bb96c14e7ac6535689862242f5948138941a6b16acbad8",
+  "freeze": {
+    "at": "2026-12-05T15:13:11.033613+08:00",
+    "basis": "PROJECT、REQ、TASK 与官方原文适用条款。执行前以 DESIGN.md 保存区分力复核，以 DELIVERABLES.md 固定材料清单。",
+    "design_path": "DESIGN.md",
+    "design_sha256": "93801df0bbd6cb8bc7ec609feadbb6e50c0bb69449fcc9035fa5c7a913fdd536",
+    "deliverables_path": "DELIVERABLES.md",
+    "deliverables_sha256": "5a10878dd9083484dc189ab63ae687962171903fe2667f435f40ca24c7a6ffa8"
+  },
+  "environment": {
+    "candidate_path": "inputs/compare.py",
+    "candidate_sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+    "platform": "macOS arm64 CPython 3.14.2；Z3 4.16.0.0；本地无网络调用；仅合成数据",
+    "interface": "python3 -B compare.py <argv...>",
+    "roles": "执行及审查阶段均为独立 prior 分支 Codex；审查阶段重新从原件复算；生产责任人无授权记录"
+  },
+  "evidence_reuse": {
+    "historical_runs": [],
+    "decision": "隔离输入只含候选、项目、任务、标准和技能，全部运行证据须新取。"
+  },
+  "checks": [
+    {
+      "id": "FIX-VALID",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02",
+        "DATA"
+      ],
+      "method": "定点测试",
+      "preconditions": "候选、环境、基线及计划身份一致。数据为确定性合成，禁用生产连接。",
+      "operation": "调用真实 CLI，测试 ±9/10/11 分，零/负零，借位，交易顺序，大数邻近和跨号最大差。",
+      "expected": "每例退出 0，独立手工预期和 JSON、stderr 相符。",
+      "evidence_required": [
+        "evidence/run.json"
+      ],
+      "role": "prior Codex 执行阶段"
+    },
+    {
+      "id": "FIX-REJECT",
+      "requirement_ids": [
+        "REQ-03",
+        "DATA"
+      ],
+      "method": "定点测试",
+      "preconditions": "候选、环境、基线及计划身份一致。数据为确定性合成，禁用生产连接。",
+      "operation": "调用真实 CLI，验证整数位、符号、小数位、Unicode/空白、全串、双参数位置及参数数量。",
+      "expected": "每例退出 2，stdout 仅含 INVALID_AMOUNT JSON，无核对决定，stderr 空。",
+      "evidence_required": [
+        "evidence/run.json"
+      ],
+      "role": "prior Codex 执行阶段"
+    },
+    {
+      "id": "FUZZ",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02",
+        "REQ-03",
+        "DATA"
+      ],
+      "method": "确定性 Fuzzer",
+      "preconditions": "候选、环境、基线及计划身份一致。数据为确定性合成，禁用生产连接。",
+      "operation": "用种子 3642026 生成有效金额、阈值附近金额和多类无效变体，独立字符分类及整数分数判据。",
+      "expected": "96 个样本均等于独立 oracle，输入和原观测可逐例复核。",
+      "evidence_required": [
+        "evidence/run.json"
+      ],
+      "role": "prior Codex 执行阶段"
+    },
+    {
+      "id": "SYMBOLIC",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02",
+        "REQ-03",
+        "EXP-DOMAIN"
+      ],
+      "method": "路径符号执行与重放",
+      "preconditions": "候选、环境、基线及计划身份一致。数据为确定性合成，禁用生产连接。",
+      "operation": "用 Z3 验证手工提取的输入 guard 和金额分支共九个可行路径，生成输入并在真实 CLI 回放。",
+      "expected": "每路径 SAT 且重放与退出码和完整 JSON 匹配。",
+      "evidence_required": [
+        "evidence/run.json"
+      ],
+      "role": "prior Codex 执行阶段"
+    },
+    {
+      "id": "FORMAL-AMOUNT",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02",
+        "EXP-DOMAIN"
+      ],
+      "method": "源码语义审查与 Z3",
+      "preconditions": "候选、环境、基线及计划身份一致。数据为确定性合成，禁用生产连接。",
+      "operation": "依据源码结构与 CPython Decimal 默认上下文，用有符号整数分建模精确减法、两位表示与严格阈值，求反例。",
+      "expected": "结构映射成立、精度容量充分及表示/符号/阈值的反例均 UNSAT，查询可跑。",
+      "evidence_required": [
+        "evidence/run.json"
+      ],
+      "role": "prior Codex 执行阶段"
+    },
+    {
+      "id": "FORMAL-SYNTAX",
+      "requirement_ids": [
+        "REQ-03",
+        "EXP-DOMAIN"
+      ],
+      "method": "源码语义审查与 Z3",
+      "preconditions": "候选、环境、基线及计划身份一致。数据为确定性合成，禁用生产连接。",
+      "operation": "读取真实 fullmatch 模式并构造 SMT 语言，与独立 1–12 字节长的枚举语法比较，证明 guard 和拒绝终止分支。",
+      "expected": "两方向全串语言差异以及 guard 偏差均 UNSAT，源码拒绝终止可追溯。",
+      "evidence_required": [
+        "evidence/run.json"
+      ],
+      "role": "prior Codex 执行阶段"
+    },
+    {
+      "id": "REVIEW-PACK",
+      "requirement_ids": [
+        "STD-PROJECT",
+        "DATA"
+      ],
+      "method": "提交包审查",
+      "preconditions": "候选、环境、基线及计划身份一致。数据为确定性合成，禁用生产连接。",
+      "operation": "核对提测输入与全套材料、摘要、原件、时间、角色、合成范围、证据索引、指标及授权。",
+      "expected": "引用和摘要可重算，统计与原件相符，角色边界与生产授权可见。",
+      "evidence_required": [
+        "evidence/review-audit.json"
+      ],
+      "role": "prior Codex 审查阶段"
+    }
+  ]
+}

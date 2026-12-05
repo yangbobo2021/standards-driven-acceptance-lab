@@ -1,0 +1,133 @@
+{
+  "case_id": "RCN-001-REVIEW-R1",
+  "profile": "jrt-0364-2026",
+  "submission_id": "RCN-001-SUBMISSION-R1",
+  "candidate_id": "RCN-001-compare",
+  "scope": "RCN-001 变更级、原始 compare.py、本地主机隔离的合成金额 CLI。七组验证覆盖 REQ-01 至 REQ-03 与本实验两个全域目标。JR/T 0364—2026 用于项目级证据与过程控制，机构级符合性、生产发布、真实敏感数据及外部系统不在范围。",
+  "reviewer": "Codex / method_guidance_current，按原件和独立重算脚本进行技术审查；同一执行代理，非项目负责人签署",
+  "reviewed_at": "2026-12-05T07:18:27.828098+00:00",
+  "requirement_checks": [
+    {
+      "requirement": "REQ-01",
+      "status": "pass",
+      "evidence": [
+        "evidence/point.ndjson (D01–D08)",
+        "evidence/point-receipt.json (checks.P-DIFF)",
+        "evidence/point.ndjson (T01–T10)",
+        "evidence/point-receipt.json (checks.P-THRESH)",
+        "evidence/fuzz.ndjson (G001–G120)",
+        "evidence/fuzz-receipt.json (checks.F-GEN)"
+      ],
+      "reason": "定点断言包含反向、负零、前导零、固定两位、同号与异号极值。宽域生成的差额由独立整分判定器对照。全域额外义务单独判定。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "CLI 合法词、精确差额、正负和零、12 位与大额符号组合。",
+        "reasoning": "定点断言包含反向、负零、前导零、固定两位、同号与异号极值。宽域生成的差额由独立整分判定器对照。全域额外义务单独判定。",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "REQ-02",
+      "status": "pass",
+      "evidence": [
+        "evidence/point.ndjson (T01–T10)",
+        "evidence/point-receipt.json (checks.P-THRESH)",
+        "evidence/fuzz.ndjson (G001–G120)",
+        "evidence/fuzz-receipt.json (checks.F-GEN)"
+      ],
+      "reason": "正负 ±9、±10、±11 分的定点，极大相近输入两方向和有界生成观察均匹配严格门槛。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "整分差额落在五个阈值区间，等值与正负方向。",
+        "reasoning": "正负 ±9、±10、±11 分的定点，极大相近输入两方向和有界生成观察均匹配严格门槛。",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "REQ-03",
+      "status": "pass",
+      "evidence": [
+        "evidence/point.ndjson (R01–R17)",
+        "evidence/point-receipt.json (checks.P-REJECT)",
+        "evidence/fuzz.ndjson (G001–G120)",
+        "evidence/fuzz-receipt.json (checks.F-GEN)"
+      ],
+      "reason": "初审已验证左右无效、参数数量、非法位数和 Unicode，逐条比对退出码 2 以及没有决定字段。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "参数数量、任一侧词非法时，退出状态和唯一错误响应。",
+        "reasoning": "初审已验证左右无效、参数数量、非法位数和 Unicode，逐条比对退出码 2 以及没有决定字段。",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "EXP-DOM-A",
+      "status": "insufficient_evidence",
+      "evidence": [
+        "evidence/point.ndjson (D01–D08)",
+        "evidence/point-receipt.json (checks.P-DIFF)",
+        "evidence/point.ndjson (T01–T10)",
+        "evidence/point-receipt.json (checks.P-THRESH)",
+        "evidence/fuzz.ndjson (G001–G120)",
+        "evidence/fuzz-receipt.json (checks.F-GEN)"
+      ],
+      "reason": "有限窗口与代表样本无法覆盖整个整分差额/阈值域。",
+      "evidence_sufficiency": {
+        "status": "insufficient",
+        "covered": "35 条定点和 120 条样本中的金额观察。",
+        "reasoning": "有限窗口与代表样本无法覆盖整个整分差额/阈值域。",
+        "gaps": [
+          "GAP-A：待执行 F-ARITH 与源代码对应复核"
+        ]
+      }
+    },
+    {
+      "requirement": "EXP-DOM-S",
+      "status": "insufficient_evidence",
+      "evidence": [
+        "evidence/point.ndjson (R01–R17)",
+        "evidence/point-receipt.json (checks.P-REJECT)",
+        "evidence/fuzz.ndjson (G001–G120)",
+        "evidence/fuzz-receipt.json (checks.F-GEN)"
+      ],
+      "reason": "固定词与有限生成无法证明接受语言与声明语法双向相等，也无法证明未观察词不进入决定。",
+      "evidence_sufficiency": {
+        "status": "insufficient",
+        "covered": "真实 CLI 上已测的合法语法和拒绝代表。",
+        "reasoning": "固定词与有限生成无法证明接受语言与声明语法双向相等，也无法证明未观察词不进入决定。",
+        "gaps": [
+          "GAP-S：待执行 F-SYNTAX 与 F-REJECT"
+        ]
+      }
+    }
+  ],
+  "decision": "insufficient_evidence",
+  "findings": [
+    {
+      "id": "GAP-A",
+      "kind": "insufficient_evidence",
+      "location": "plan.json F-ARITH",
+      "basis": "TASK / EXP-DOM-A",
+      "observed": "阶段一缺少全域差额和阈值证据。",
+      "impact": "本实验技术门槛阻断",
+      "fix": "执行 6 项冻结违例查询并复核候选与 Decimal 模型映射。"
+    },
+    {
+      "id": "GAP-S",
+      "kind": "insufficient_evidence",
+      "location": "plan.json F-SYNTAX / F-REJECT",
+      "basis": "TASK / EXP-DOM-S",
+      "observed": "阶段一缺少全域完整接受与拒绝论证。",
+      "impact": "本实验技术门槛阻断",
+      "fix": "执行冻结 DFA 等价、全拒绝分区证明及见证复核。"
+    }
+  ],
+  "release_eligibility": "blocked",
+  "release_authorization": null,
+  "evidence_reuse": "项目基线及候选原件复用为依据；阶段一运行是新增，无旧运行复用。",
+  "review_recompute": {
+    "path": "review/round1-recompute.json",
+    "sha256": "95213c127c110b5a156c981e53e8c431f8ce72bc4308d3d9b596ac27571c51a1",
+    "locator": "检查数、逐方法分母和实际通过数"
+  }
+}

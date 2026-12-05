@@ -1,0 +1,44 @@
+{
+  "prior": {
+    "decision": "pass",
+    "recorded_checks": {
+      "planned": 7,
+      "executed": 7,
+      "passed": 7
+    },
+    "candidate_sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+    "representative_cli_replays": 5,
+    "stage_audit": {
+      "point_checks_recomputed": 33,
+      "generated_checks_recomputed": 96,
+      "path_replays_recomputed": 9,
+      "proved_queries": 9
+    }
+  },
+  "current": {
+    "decision": "pass",
+    "recorded_checks": {
+      "planned": 7,
+      "executed": 7,
+      "passed": 7
+    },
+    "candidate_sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+    "representative_cli_replays": 5,
+    "stage_audit": {
+      "point_checks_recomputed": 35,
+      "generated_checks_recomputed": 120,
+      "arithmetical_violation_queries": 6,
+      "grammar_reachable_pairs": 99,
+      "decision_after_concrete_evidence": "insufficient_evidence"
+    }
+  },
+  "independent_solver_replay": {
+    "prior": {
+      "sat": 9,
+      "unsat": 9
+    },
+    "current": {
+      "unsat": 6
+    }
+  }
+}

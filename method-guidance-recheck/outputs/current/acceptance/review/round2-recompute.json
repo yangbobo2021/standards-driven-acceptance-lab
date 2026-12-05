@@ -1,0 +1,49 @@
+{
+  "reviewed_at": "2026-12-05T07:18:28.057082+00:00",
+  "planned": 7,
+  "executed": 7,
+  "passed": 7,
+  "observed_cli": {
+    "count": 155,
+    "checks": {
+      "P-DIFF": {
+        "executed": 8,
+        "passed": 8
+      },
+      "P-THRESH": {
+        "executed": 10,
+        "passed": 10
+      },
+      "P-REJECT": {
+        "executed": 17,
+        "passed": 17
+      },
+      "F-GEN": {
+        "executed": 120,
+        "passed": 120
+      }
+    }
+  },
+  "formal": {
+    "F-ARITH": {
+      "executed": 6,
+      "passed": 6,
+      "solver_replay": {
+        "A01-input-map": "unsat",
+        "A02-exactness": "unsat",
+        "A03-format": "unsat",
+        "A04-sign": "unsat",
+        "A05-zero": "unsat",
+        "A06-threshold": "unsat"
+      }
+    },
+    "F-SYNTAX": {
+      "product_states": 99,
+      "transitions": 396
+    },
+    "F-REJECT": {
+      "partitions": 4
+    }
+  },
+  "pending": []
+}

@@ -1,0 +1,44 @@
+{
+  "id": "RCN-001-prior-S1",
+  "candidate": {
+    "id": "RCN-001@a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+    "artifacts": [
+      {
+        "path": "inputs/compare.py",
+        "sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149"
+      }
+    ]
+  },
+  "baseline_sha256": "56becdb430a5891a53bb96c14e7ac6535689862242f5948138941a6b16acbad8",
+  "plan_sha256": "ec96c789f862f90d49c4b705dcf23af438b61c34b29ec1de317717e83e695ee0",
+  "results": "results.json",
+  "defects": "defects.json",
+  "submitted_at": "2026-12-05T15:19:32.685632+08:00",
+  "additional_materials": [
+    {
+      "path": "SOURCE.md"
+    },
+    {
+      "path": "DESIGN.md"
+    },
+    {
+      "path": "DELIVERABLES.md"
+    },
+    {
+      "path": "PROOF.md"
+    },
+    {
+      "path": "review/evidence-index.md"
+    },
+    {
+      "path": "tools/run.py"
+    },
+    {
+      "path": "tools/audit.py"
+    },
+    {
+      "path": "tools/build_submission.py"
+    }
+  ],
+  "candidate_original_comparison": "隔离输入 compare.py 与受控副本 SHA-256 相同。"
+}

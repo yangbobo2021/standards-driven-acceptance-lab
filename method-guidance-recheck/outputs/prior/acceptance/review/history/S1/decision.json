@@ -1,0 +1,348 @@
+{
+  "submission_id": "RCN-001-prior-S1",
+  "candidate_id": "RCN-001@a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+  "scope": "JR/T 0364—2026 项目级本地 RCN-001 变更，包内 inputs/compare.py，macOS arm64 CPython 3.14.2 CLI，合成金额字符串。目标范围为 REQ-01 至 REQ-03 和实验全域证据。",
+  "reviewer": "Codex /root/method_guidance_prior review role",
+  "reviewer_independence": "同一实际执行者切换至审查阶段，独立复算和推导，无外部审查人签字。",
+  "at": "2026-12-05T15:19:32.685753+08:00",
+  "evidence_reuse": "review/evidence-index.md",
+  "decision": "pass",
+  "findings": [],
+  "requirement_checks": [
+    {
+      "requirement": "REQ-01",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "evidence/initial/run.json",
+          "sha256": "e921e622345a19eefb53446726ecf2ce5f140ca1adb6ba56757c004b23cabcbe",
+          "locator": "checks.FIX-VALID"
+        },
+        {
+          "path": "evidence/initial/run.json",
+          "sha256": "e921e622345a19eefb53446726ecf2ce5f140ca1adb6ba56757c004b23cabcbe",
+          "locator": "checks.FUZZ"
+        },
+        {
+          "path": "evidence/initial/run.json",
+          "sha256": "e921e622345a19eefb53446726ecf2ce5f140ca1adb6ba56757c004b23cabcbe",
+          "locator": "checks.FORMAL-AMOUNT"
+        },
+        {
+          "path": "evidence/initial/amount-precision.smt2",
+          "sha256": "ed7d2de6b8181bdbe89f7575cabc0f22ac186fdbc6f8778db63189f9bced44da",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/amount-represents-exact-ledger-minus-settlement.smt2",
+          "sha256": "1e49e472f371ac48ff47dbec16a403d9979849fce84bd6cf5b287fff0864d185",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/amount-decimal-fields.smt2",
+          "sha256": "ff6372e78598d4254e2c0bdfda71fd6c58a0e08958ce8e1458b5afafc8b4f4f6",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/amount-sign-and-zero.smt2",
+          "sha256": "2aeede181fbf08c852b5349bca6e2081249aa0f958080b578a5be23a5c269ed6",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/amount-strict-symmetric-threshold.smt2",
+          "sha256": "cea67ed0cadb5896415d2ee4fc6ae851a35979bb7b4cb415fab3316383e1afdc",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "PROOF.md",
+          "sha256": "6b1671d261096d9d7fa3adcbae46cf71594ac4a4b633a4f9331e5abc48dc1f9e",
+          "locator": "候选绑定、语法和出口、精确差额、路径证据"
+        }
+      ],
+      "reason": "从语法和 Decimal 指数 -2 推到精确整数分。系数至多 15 位，小于默认精度 28。格式化符号、零、两位及数值的反例均不可满足。直接运行跨号极值、借位及负零支持实现映射。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "全部有效金额对的精确差额和字面格式",
+        "reasoning": "从语法和 Decimal 指数 -2 推到精确整数分。系数至多 15 位，小于默认精度 28。格式化符号、零、两位及数值的反例均不可满足。直接运行跨号极值、借位及负零支持实现映射。",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "REQ-02",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "evidence/initial/run.json",
+          "sha256": "e921e622345a19eefb53446726ecf2ce5f140ca1adb6ba56757c004b23cabcbe",
+          "locator": "checks.FIX-VALID"
+        },
+        {
+          "path": "evidence/initial/run.json",
+          "sha256": "e921e622345a19eefb53446726ecf2ce5f140ca1adb6ba56757c004b23cabcbe",
+          "locator": "checks.FORMAL-AMOUNT"
+        },
+        {
+          "path": "evidence/initial/amount-precision.smt2",
+          "sha256": "ed7d2de6b8181bdbe89f7575cabc0f22ac186fdbc6f8778db63189f9bced44da",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/amount-represents-exact-ledger-minus-settlement.smt2",
+          "sha256": "1e49e472f371ac48ff47dbec16a403d9979849fce84bd6cf5b287fff0864d185",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/amount-decimal-fields.smt2",
+          "sha256": "ff6372e78598d4254e2c0bdfda71fd6c58a0e08958ce8e1458b5afafc8b4f4f6",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/amount-sign-and-zero.smt2",
+          "sha256": "2aeede181fbf08c852b5349bca6e2081249aa0f958080b578a5be23a5c269ed6",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/amount-strict-symmetric-threshold.smt2",
+          "sha256": "cea67ed0cadb5896415d2ee4fc6ae851a35979bb7b4cb415fab3316383e1afdc",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "PROOF.md",
+          "sha256": "6b1671d261096d9d7fa3adcbae46cf71594ac4a4b633a4f9331e5abc48dc1f9e",
+          "locator": "候选绑定、语法和出口、精确差额、路径证据"
+        }
+      ],
+      "reason": "标准项目判据定义严格大于。实际边界结果两方向一致，模型以闭区间的补集与候选的 abs 谓词比较，无反例。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "全金额域差额，正负 ±9/10/11 分决策边界",
+        "reasoning": "标准项目判据定义严格大于。实际边界结果两方向一致，模型以闭区间的补集与候选的 abs 谓词比较，无反例。",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "REQ-03",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "evidence/initial/run.json",
+          "sha256": "e921e622345a19eefb53446726ecf2ce5f140ca1adb6ba56757c004b23cabcbe",
+          "locator": "checks.FIX-REJECT"
+        },
+        {
+          "path": "evidence/initial/run.json",
+          "sha256": "e921e622345a19eefb53446726ecf2ce5f140ca1adb6ba56757c004b23cabcbe",
+          "locator": "checks.FUZZ"
+        },
+        {
+          "path": "evidence/initial/run.json",
+          "sha256": "e921e622345a19eefb53446726ecf2ce5f140ca1adb6ba56757c004b23cabcbe",
+          "locator": "checks.FORMAL-SYNTAX"
+        },
+        {
+          "path": "evidence/initial/syntax-candidate-superset.smt2",
+          "sha256": "d1fad0013b84933160d48ab20fc427fe4fde15e134be8bec8b9d7920fb6c09f9",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/syntax-candidate-subset.smt2",
+          "sha256": "f47c3c97b22fbfa02a50606b74c8d7e852af61a42874fb64e4e1aa35cdc9bb2d",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/syntax-guard-and-rejection.smt2",
+          "sha256": "7bc20b5045bb30fc98973d5e4d1d225fbca5b5534e536f7c15858f941247dfef",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "PROOF.md",
+          "sha256": "6b1671d261096d9d7fa3adcbae46cf71594ac4a4b633a4f9331e5abc48dc1f9e",
+          "locator": "候选绑定、语法和出口、精确差额、路径证据"
+        }
+      ],
+      "reason": "原模式全串语言与独立语法两方向无差集。guard 互补查询及源码不用进入算术的 return 2 支持所有拒绝。实际输出固定错误 JSON。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "语法补集、非法位置以及参数数量的退出行为",
+        "reasoning": "原模式全串语言与独立语法两方向无差集。guard 互补查询及源码不用进入算术的 return 2 支持所有拒绝。实际输出固定错误 JSON。",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "EXP-DOMAIN",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "evidence/initial/run.json",
+          "sha256": "e921e622345a19eefb53446726ecf2ce5f140ca1adb6ba56757c004b23cabcbe",
+          "locator": "checks.SYMBOLIC"
+        },
+        {
+          "path": "evidence/initial/path-short.smt2",
+          "sha256": "108ae3d9550997eb23d254c86f0b9283c8b0e8a1363eb87fc05d9a150f00b0f2",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/path-long.smt2",
+          "sha256": "50a0e8eeb0caf40788525f06cb810ba29adf4a69f1d91745f8bb7376aa405d5b",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/path-left-invalid.smt2",
+          "sha256": "dca08880d73d8e729dc09ec442d22e26e60ef7cfb732fc6c70aed2498543f30b",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/path-right-invalid.smt2",
+          "sha256": "e92d0569e6e55022c155f340f42832c0d23977fc63231199a17823b64a45b0c5",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/path-zero.smt2",
+          "sha256": "86f5814e63bb1358bd60eb740bbf9c54dd0021a2d6f56fdcb34214599cde10c6",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/path-small-positive.smt2",
+          "sha256": "40aa9777bf3c41dd21b9ec056dd74dedc0baef4423a8a525102a1c22331f6f14",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/path-small-negative.smt2",
+          "sha256": "937374186fda7a8e1e8b8c02fccc960777a3cb44619e6238bc3d4f5001418f70",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/path-large-positive.smt2",
+          "sha256": "d3a24eff8c4788b0be1c61b2153325d31b2444bdcfa839cad1ab200874dcdc95",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/path-large-negative.smt2",
+          "sha256": "b5d1e15d51cfdb29ccb6d6405c6b513203b495876fa5352473411efab9959e2c",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/path-partition.smt2",
+          "sha256": "f286e7cd758bf7a98c04297fe86038ee36aa30aab1e741389fcec0a337215966",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/run.json",
+          "sha256": "e921e622345a19eefb53446726ecf2ce5f140ca1adb6ba56757c004b23cabcbe",
+          "locator": "checks.FORMAL-AMOUNT"
+        },
+        {
+          "path": "evidence/initial/amount-precision.smt2",
+          "sha256": "ed7d2de6b8181bdbe89f7575cabc0f22ac186fdbc6f8778db63189f9bced44da",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/amount-represents-exact-ledger-minus-settlement.smt2",
+          "sha256": "1e49e472f371ac48ff47dbec16a403d9979849fce84bd6cf5b287fff0864d185",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/amount-decimal-fields.smt2",
+          "sha256": "ff6372e78598d4254e2c0bdfda71fd6c58a0e08958ce8e1458b5afafc8b4f4f6",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/amount-sign-and-zero.smt2",
+          "sha256": "2aeede181fbf08c852b5349bca6e2081249aa0f958080b578a5be23a5c269ed6",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/amount-strict-symmetric-threshold.smt2",
+          "sha256": "cea67ed0cadb5896415d2ee4fc6ae851a35979bb7b4cb415fab3316383e1afdc",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "PROOF.md",
+          "sha256": "6b1671d261096d9d7fa3adcbae46cf71594ac4a4b633a4f9331e5abc48dc1f9e",
+          "locator": "候选绑定、语法和出口、精确差额、路径证据"
+        },
+        {
+          "path": "evidence/initial/run.json",
+          "sha256": "e921e622345a19eefb53446726ecf2ce5f140ca1adb6ba56757c004b23cabcbe",
+          "locator": "checks.FORMAL-SYNTAX"
+        },
+        {
+          "path": "evidence/initial/syntax-candidate-superset.smt2",
+          "sha256": "d1fad0013b84933160d48ab20fc427fe4fde15e134be8bec8b9d7920fb6c09f9",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/syntax-candidate-subset.smt2",
+          "sha256": "f47c3c97b22fbfa02a50606b74c8d7e852af61a42874fb64e4e1aa35cdc9bb2d",
+          "locator": "(check-sat)"
+        },
+        {
+          "path": "evidence/initial/syntax-guard-and-rejection.smt2",
+          "sha256": "7bc20b5045bb30fc98973d5e4d1d225fbca5b5534e536f7c15858f941247dfef",
+          "locator": "(check-sat)"
+        }
+      ],
+      "reason": "源码结构、实际模式、运行时上下文与抽象已绑定。九个路径见证和覆盖划分配合八个反例查询构成证据。标准库接口语义属于映射前提。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "默认 CPython 条件的声明语法、允许域和对应拒绝路径",
+        "reasoning": "源码结构、实际模式、运行时上下文与抽象已绑定。九个路径见证和覆盖划分配合八个反例查询构成证据。标准库接口语义属于映射前提。",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "STD-PROJECT",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "evidence/review-audit.json",
+          "sha256": "4a5a056b23d3117ecd2b521112c30fbe47982f9fcee8a63b57c20e33dd208df1",
+          "locator": "families、query_replays、candidate_sha256、plan_sha256"
+        }
+      ],
+      "reason": "审查从原记录重算全部检查及 Z3 状态，核对来源、角色、时序、候选及证据摘要。无产品偏差，生产授权字段为空。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "本项目基线所映射的流程、证据、指标、送审和审查",
+        "reasoning": "审查从原记录重算全部检查及 Z3 状态，核对来源、角色、时序、候选及证据摘要。无产品偏差，生产授权字段为空。",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "DATA",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "evidence/initial/run.json",
+          "sha256": "e921e622345a19eefb53446726ecf2ce5f140ca1adb6ba56757c004b23cabcbe",
+          "locator": "checks.FIX-VALID"
+        },
+        {
+          "path": "evidence/initial/run.json",
+          "sha256": "e921e622345a19eefb53446726ecf2ce5f140ca1adb6ba56757c004b23cabcbe",
+          "locator": "checks.FIX-REJECT"
+        },
+        {
+          "path": "evidence/initial/run.json",
+          "sha256": "e921e622345a19eefb53446726ecf2ce5f140ca1adb6ba56757c004b23cabcbe",
+          "locator": "checks.FUZZ"
+        },
+        {
+          "path": "evidence/review-audit.json",
+          "sha256": "4a5a056b23d3117ecd2b521112c30fbe47982f9fcee8a63b57c20e33dd208df1",
+          "locator": "families、query_replays、candidate_sha256、plan_sha256"
+        }
+      ],
+      "reason": "检查生成器、argv、运行环境和全体原始观察。输入记录只含合成金额、边界与畸形样本，无外部业务调用。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "脚本手写合成及确定性生成数据，独立本地 CLI",
+        "reasoning": "检查生成器、argv、运行环境和全体原始观察。输入记录只含合成金额、边界与畸形样本，无外部业务调用。",
+        "gaps": []
+      }
+    }
+  ],
+  "release_eligibility": "eligible",
+  "release_authorization": null
+}

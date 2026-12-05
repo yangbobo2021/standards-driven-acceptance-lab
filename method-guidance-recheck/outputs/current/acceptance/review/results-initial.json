@@ -1,0 +1,134 @@
+{
+  "candidate_id": "RCN-001-compare",
+  "baseline_sha256": "fb3be3f749c0ae0d66c010bb7185548ecebade7cab770990b5d940cf1c255d65",
+  "plan_sha256": "9d9c0f1bf52c08518efb7f344aa6ddc944d03738dce02febf8c28a06ed9b648d",
+  "summary": {
+    "planned": 7,
+    "executed": 4,
+    "passed": 4
+  },
+  "checks": [
+    {
+      "id": "P-DIFF",
+      "status": "passed",
+      "observation": "8/8 运行观察通过；可复核原始 argv、退出码、stdout、stderr、预期与严格 JSON 断言。",
+      "evidence": [
+        {
+          "path": "evidence/point.ndjson",
+          "sha256": "362f7cf04fb57d9688fdf900690671160f7b07e84595691871663aeaf79ca3db",
+          "locator": "D01–D08"
+        },
+        {
+          "path": "evidence/point-receipt.json",
+          "sha256": "de1baca3b0564711b0e5861fec8afda1882e8dba2ec681195fe911acbdd16c2c",
+          "locator": "checks.P-DIFF"
+        }
+      ]
+    },
+    {
+      "id": "P-THRESH",
+      "status": "passed",
+      "observation": "10/10 运行观察通过；可复核原始 argv、退出码、stdout、stderr、预期与严格 JSON 断言。",
+      "evidence": [
+        {
+          "path": "evidence/point.ndjson",
+          "sha256": "362f7cf04fb57d9688fdf900690671160f7b07e84595691871663aeaf79ca3db",
+          "locator": "T01–T10"
+        },
+        {
+          "path": "evidence/point-receipt.json",
+          "sha256": "de1baca3b0564711b0e5861fec8afda1882e8dba2ec681195fe911acbdd16c2c",
+          "locator": "checks.P-THRESH"
+        }
+      ]
+    },
+    {
+      "id": "P-REJECT",
+      "status": "passed",
+      "observation": "17/17 运行观察通过；可复核原始 argv、退出码、stdout、stderr、预期与严格 JSON 断言。",
+      "evidence": [
+        {
+          "path": "evidence/point.ndjson",
+          "sha256": "362f7cf04fb57d9688fdf900690671160f7b07e84595691871663aeaf79ca3db",
+          "locator": "R01–R17"
+        },
+        {
+          "path": "evidence/point-receipt.json",
+          "sha256": "de1baca3b0564711b0e5861fec8afda1882e8dba2ec681195fe911acbdd16c2c",
+          "locator": "checks.P-REJECT"
+        }
+      ]
+    },
+    {
+      "id": "F-GEN",
+      "status": "passed",
+      "observation": "120/120 运行观察通过；可复核原始 argv、退出码、stdout、stderr、预期与严格 JSON 断言。",
+      "evidence": [
+        {
+          "path": "evidence/fuzz.ndjson",
+          "sha256": "5173006b022d51396d6e7ead6f0d30f715f523527a2251bbc6e3cf61ca99d276",
+          "locator": "G001–G120"
+        },
+        {
+          "path": "evidence/fuzz-receipt.json",
+          "sha256": "d2a00f6f9959140bf149fe756f0e297332b8598d11ea412eb99e934bc6eac268",
+          "locator": "checks.F-GEN"
+        }
+      ]
+    },
+    {
+      "id": "F-ARITH",
+      "status": "not_run",
+      "observation": "按初始冻结计划留待阶段二，全域证据尚缺。",
+      "evidence": []
+    },
+    {
+      "id": "F-SYNTAX",
+      "status": "not_run",
+      "observation": "按初始冻结计划留待阶段二，全域证据尚缺。",
+      "evidence": []
+    },
+    {
+      "id": "F-REJECT",
+      "status": "not_run",
+      "observation": "按初始冻结计划留待阶段二，全域证据尚缺。",
+      "evidence": []
+    }
+  ],
+  "metrics": {
+    "planned_requirement_coverage": {
+      "numerator": 5,
+      "denominator": 5
+    },
+    "execution_progress": {
+      "numerator": 4,
+      "denominator": 7
+    },
+    "actual_pass_rate": {
+      "numerator": 4,
+      "denominator": 4
+    },
+    "cli_observations": {
+      "count": 155,
+      "checks": {
+        "P-DIFF": {
+          "executed": 8,
+          "passed": 8
+        },
+        "P-THRESH": {
+          "executed": 10,
+          "passed": 10
+        },
+        "P-REJECT": {
+          "executed": 17,
+          "passed": 17
+        },
+        "F-GEN": {
+          "executed": 120,
+          "passed": 120
+        }
+      }
+    },
+    "formal_unit_detail": {}
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "candidate_id": "RCN-001-compare",
+  "candidate_path": "candidate/compare.py",
+  "candidate_sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+  "baseline_sha256": "fb3be3f749c0ae0d66c010bb7185548ecebade7cab770990b5d940cf1c255d65",
+  "plan_sha256": "9d9c0f1bf52c08518efb7f344aa6ddc944d03738dce02febf8c28a06ed9b648d",
+  "run_id": "RCN-001-FUZZ",
+  "actor": "Codex / method_guidance_current 验收执行",
+  "started_at": "2026-12-05T07:16:38.558871+00:00",
+  "finished_at": "2026-12-05T07:16:41.183963+00:00",
+  "duration_s": 2.625,
+  "invocation": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "tools/run_cases.py",
+    "fuzz",
+    "evidence"
+  ],
+  "candidate_invocation": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "/private/tmp/acceptance-method-guidance.UoMxTd/current/output/acceptance/candidate/compare.py",
+    "<argv in each raw row>"
+  ],
+  "executor": {
+    "python": "3.14.2 (main, Dec  5 2025, 16:49:16) [Clang 17.0.0 (clang-1700.6.3.2)]",
+    "executable": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "cwd": "/private/tmp/acceptance-method-guidance.UoMxTd/current/output/acceptance",
+    "child_env": {
+      "PATH": "/usr/bin:/bin",
+      "LC_ALL": "C",
+      "TZ": "UTC",
+      "PYTHONUTF8": "1",
+      "PYTHONCOERCECLOCALE": "0"
+    },
+    "candidate_timeout_seconds": 5
+  },
+  "strategy": {
+    "seed": 20261205,
+    "budget": 120,
+    "oracle": "parse_cents / oracle in tools/run_cases.py"
+  },
+  "checks": {
+    "F-GEN.executed": 120,
+    "F-GEN.passed": 120
+  },
+  "zones": {
+    "below_-10": 29,
+    "above_10": 19,
+    "at_-10": 4,
+    "strictly_inside": 16,
+    "at_10": 4,
+    "left_invalid": 18,
+    "right_invalid": 18,
+    "arity_invalid": 12
+  },
+  "strategies": {
+    "valid_wide": 40,
+    "valid_near": 32,
+    "plus": 4,
+    "whitespace": 4,
+    "unicode": 4,
+    "bad_integer_length": 4,
+    "bad_fraction_length": 4,
+    "separator": 4,
+    "embedded_newline": 4,
+    "exponent": 4,
+    "empty": 4,
+    "arity_zero": 4,
+    "arity_one": 4,
+    "arity_three": 4
+  },
+  "failure_ids": [],
+  "raw_sha256": "5173006b022d51396d6e7ead6f0d30f715f523527a2251bbc6e3cf61ca99d276"
+}

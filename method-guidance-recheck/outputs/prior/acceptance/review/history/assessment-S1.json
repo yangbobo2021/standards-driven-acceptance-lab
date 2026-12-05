@@ -1,0 +1,18 @@
+{
+  "submission_id": "RCN-001-prior-S1",
+  "reviewer": "Codex /root/method_guidance_prior review role",
+  "decision": "invalid_submission",
+  "findings": [
+    {
+      "id": "S1-M01",
+      "kind": "invalid_submission",
+      "location": "review/history/S1/results.json#metric_detail.cli_samples",
+      "basis": "JR/T 0364—2026 §6 与验收技能的报告复算约定",
+      "observed": "首版汇总写 139，按原件重算为 13 + 20 + 96 + 9 = 138。初始结构校验仅复算了 7/7 检查数。",
+      "impact": "样本附加指标记录错误。候选、冻结判据、原始观察和业务结论证据均相同。",
+      "fix": "用原件逐条计数，提交 S2，并额外从已绑定的原件复算冻结指标及样本数。"
+    }
+  ],
+  "release_authorization": null,
+  "at": "2026-12-05T15:20:25.819902+08:00"
+}

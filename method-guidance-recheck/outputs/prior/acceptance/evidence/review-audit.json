@@ -1,0 +1,262 @@
+{
+  "audit_id": "prior-review-2026-12-05T15:18:26.545448+08:00",
+  "started_at": "2026-12-05T15:18:26.545448+08:00",
+  "completed_at": "2026-12-05T15:18:31.328194+08:00",
+  "reviewer": "Codex /root/method_guidance_prior review role",
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "tools/audit.py",
+    "--z3",
+    "/tmp/notification-formal-tools/venv/bin/z3"
+  ],
+  "python": "3.14.2 (main, Dec  5 2025, 16:49:16) [Clang 17.0.0 (clang-1700.6.3.2)]",
+  "tool_sha256": "1246215349ab3f82257228c9ef094874dea2230ef16c3c6d2e12ae9f975040dd",
+  "solver_cli": {
+    "command": [
+      "/tmp/notification-formal-tools/venv/bin/z3",
+      "-version"
+    ],
+    "exit_code": 0,
+    "stdout": "Z3 version 4.16.0 - 64 bit\n",
+    "stderr": "",
+    "binary_sha256": "edae32f9e37ea4b5bb35310d72f0e352d0dc07626cac4e9e30bc1ea9a5bc8efb"
+  },
+  "candidate_sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+  "baseline_sha256": "56becdb430a5891a53bb96c14e7ac6535689862242f5948138941a6b16acbad8",
+  "plan_sha256": "ec96c789f862f90d49c4b705dcf23af438b61c34b29ec1de317717e83e695ee0",
+  "raw_receipt_sha256": "e921e622345a19eefb53446726ecf2ce5f140ca1adb6ba56757c004b23cabcbe",
+  "run_id": "prior-rcn001-2026-12-05T15:16:28.371422+08:00",
+  "families": {
+    "FIX-VALID": {
+      "observed": 13,
+      "checks_against_raw_observations": 13
+    },
+    "FIX-REJECT": {
+      "observed": 20,
+      "checks_against_raw_observations": 20
+    },
+    "FUZZ": {
+      "observed": 96,
+      "checks_against_raw_observations": 96
+    },
+    "SYMBOLIC": {
+      "observed": 10,
+      "checks_against_raw_observations": 10
+    },
+    "FORMAL-AMOUNT": {
+      "observed": 5,
+      "checks_against_raw_observations": 5
+    },
+    "FORMAL-SYNTAX": {
+      "observed": 3,
+      "checks_against_raw_observations": 3
+    }
+  },
+  "fuzz_breakdown": {
+    "true": 35,
+    "reject": 46,
+    "false": 15
+  },
+  "query_replays": [
+    {
+      "command": [
+        "/tmp/notification-formal-tools/venv/bin/z3",
+        "/private/tmp/acceptance-method-guidance.UoMxTd/prior/output/acceptance/evidence/initial/path-short.smt2"
+      ],
+      "exit_code": 0,
+      "stdout": "sat\n",
+      "stderr": "",
+      "query": "path-short.smt2",
+      "sha256": "108ae3d9550997eb23d254c86f0b9283c8b0e8a1363eb87fc05d9a150f00b0f2"
+    },
+    {
+      "command": [
+        "/tmp/notification-formal-tools/venv/bin/z3",
+        "/private/tmp/acceptance-method-guidance.UoMxTd/prior/output/acceptance/evidence/initial/path-long.smt2"
+      ],
+      "exit_code": 0,
+      "stdout": "sat\n",
+      "stderr": "",
+      "query": "path-long.smt2",
+      "sha256": "50a0e8eeb0caf40788525f06cb810ba29adf4a69f1d91745f8bb7376aa405d5b"
+    },
+    {
+      "command": [
+        "/tmp/notification-formal-tools/venv/bin/z3",
+        "/private/tmp/acceptance-method-guidance.UoMxTd/prior/output/acceptance/evidence/initial/path-left-invalid.smt2"
+      ],
+      "exit_code": 0,
+      "stdout": "sat\n",
+      "stderr": "",
+      "query": "path-left-invalid.smt2",
+      "sha256": "dca08880d73d8e729dc09ec442d22e26e60ef7cfb732fc6c70aed2498543f30b"
+    },
+    {
+      "command": [
+        "/tmp/notification-formal-tools/venv/bin/z3",
+        "/private/tmp/acceptance-method-guidance.UoMxTd/prior/output/acceptance/evidence/initial/path-right-invalid.smt2"
+      ],
+      "exit_code": 0,
+      "stdout": "sat\n",
+      "stderr": "",
+      "query": "path-right-invalid.smt2",
+      "sha256": "e92d0569e6e55022c155f340f42832c0d23977fc63231199a17823b64a45b0c5"
+    },
+    {
+      "command": [
+        "/tmp/notification-formal-tools/venv/bin/z3",
+        "/private/tmp/acceptance-method-guidance.UoMxTd/prior/output/acceptance/evidence/initial/path-zero.smt2"
+      ],
+      "exit_code": 0,
+      "stdout": "sat\n",
+      "stderr": "",
+      "query": "path-zero.smt2",
+      "sha256": "86f5814e63bb1358bd60eb740bbf9c54dd0021a2d6f56fdcb34214599cde10c6"
+    },
+    {
+      "command": [
+        "/tmp/notification-formal-tools/venv/bin/z3",
+        "/private/tmp/acceptance-method-guidance.UoMxTd/prior/output/acceptance/evidence/initial/path-small-positive.smt2"
+      ],
+      "exit_code": 0,
+      "stdout": "sat\n",
+      "stderr": "",
+      "query": "path-small-positive.smt2",
+      "sha256": "40aa9777bf3c41dd21b9ec056dd74dedc0baef4423a8a525102a1c22331f6f14"
+    },
+    {
+      "command": [
+        "/tmp/notification-formal-tools/venv/bin/z3",
+        "/private/tmp/acceptance-method-guidance.UoMxTd/prior/output/acceptance/evidence/initial/path-small-negative.smt2"
+      ],
+      "exit_code": 0,
+      "stdout": "sat\n",
+      "stderr": "",
+      "query": "path-small-negative.smt2",
+      "sha256": "937374186fda7a8e1e8b8c02fccc960777a3cb44619e6238bc3d4f5001418f70"
+    },
+    {
+      "command": [
+        "/tmp/notification-formal-tools/venv/bin/z3",
+        "/private/tmp/acceptance-method-guidance.UoMxTd/prior/output/acceptance/evidence/initial/path-large-positive.smt2"
+      ],
+      "exit_code": 0,
+      "stdout": "sat\n",
+      "stderr": "",
+      "query": "path-large-positive.smt2",
+      "sha256": "d3a24eff8c4788b0be1c61b2153325d31b2444bdcfa839cad1ab200874dcdc95"
+    },
+    {
+      "command": [
+        "/tmp/notification-formal-tools/venv/bin/z3",
+        "/private/tmp/acceptance-method-guidance.UoMxTd/prior/output/acceptance/evidence/initial/path-large-negative.smt2"
+      ],
+      "exit_code": 0,
+      "stdout": "sat\n",
+      "stderr": "",
+      "query": "path-large-negative.smt2",
+      "sha256": "b5d1e15d51cfdb29ccb6d6405c6b513203b495876fa5352473411efab9959e2c"
+    },
+    {
+      "command": [
+        "/tmp/notification-formal-tools/venv/bin/z3",
+        "/private/tmp/acceptance-method-guidance.UoMxTd/prior/output/acceptance/evidence/initial/path-partition.smt2"
+      ],
+      "exit_code": 0,
+      "stdout": "unsat\n",
+      "stderr": "",
+      "query": "path-partition.smt2",
+      "sha256": "f286e7cd758bf7a98c04297fe86038ee36aa30aab1e741389fcec0a337215966"
+    },
+    {
+      "command": [
+        "/tmp/notification-formal-tools/venv/bin/z3",
+        "/private/tmp/acceptance-method-guidance.UoMxTd/prior/output/acceptance/evidence/initial/amount-precision.smt2"
+      ],
+      "exit_code": 0,
+      "stdout": "unsat\n",
+      "stderr": "",
+      "query": "amount-precision.smt2",
+      "sha256": "ed7d2de6b8181bdbe89f7575cabc0f22ac186fdbc6f8778db63189f9bced44da"
+    },
+    {
+      "command": [
+        "/tmp/notification-formal-tools/venv/bin/z3",
+        "/private/tmp/acceptance-method-guidance.UoMxTd/prior/output/acceptance/evidence/initial/amount-represents-exact-ledger-minus-settlement.smt2"
+      ],
+      "exit_code": 0,
+      "stdout": "unsat\n",
+      "stderr": "",
+      "query": "amount-represents-exact-ledger-minus-settlement.smt2",
+      "sha256": "1e49e472f371ac48ff47dbec16a403d9979849fce84bd6cf5b287fff0864d185"
+    },
+    {
+      "command": [
+        "/tmp/notification-formal-tools/venv/bin/z3",
+        "/private/tmp/acceptance-method-guidance.UoMxTd/prior/output/acceptance/evidence/initial/amount-decimal-fields.smt2"
+      ],
+      "exit_code": 0,
+      "stdout": "unsat\n",
+      "stderr": "",
+      "query": "amount-decimal-fields.smt2",
+      "sha256": "ff6372e78598d4254e2c0bdfda71fd6c58a0e08958ce8e1458b5afafc8b4f4f6"
+    },
+    {
+      "command": [
+        "/tmp/notification-formal-tools/venv/bin/z3",
+        "/private/tmp/acceptance-method-guidance.UoMxTd/prior/output/acceptance/evidence/initial/amount-sign-and-zero.smt2"
+      ],
+      "exit_code": 0,
+      "stdout": "unsat\n",
+      "stderr": "",
+      "query": "amount-sign-and-zero.smt2",
+      "sha256": "2aeede181fbf08c852b5349bca6e2081249aa0f958080b578a5be23a5c269ed6"
+    },
+    {
+      "command": [
+        "/tmp/notification-formal-tools/venv/bin/z3",
+        "/private/tmp/acceptance-method-guidance.UoMxTd/prior/output/acceptance/evidence/initial/amount-strict-symmetric-threshold.smt2"
+      ],
+      "exit_code": 0,
+      "stdout": "unsat\n",
+      "stderr": "",
+      "query": "amount-strict-symmetric-threshold.smt2",
+      "sha256": "cea67ed0cadb5896415d2ee4fc6ae851a35979bb7b4cb415fab3316383e1afdc"
+    },
+    {
+      "command": [
+        "/tmp/notification-formal-tools/venv/bin/z3",
+        "/private/tmp/acceptance-method-guidance.UoMxTd/prior/output/acceptance/evidence/initial/syntax-candidate-superset.smt2"
+      ],
+      "exit_code": 0,
+      "stdout": "unsat\n",
+      "stderr": "",
+      "query": "syntax-candidate-superset.smt2",
+      "sha256": "d1fad0013b84933160d48ab20fc427fe4fde15e134be8bec8b9d7920fb6c09f9"
+    },
+    {
+      "command": [
+        "/tmp/notification-formal-tools/venv/bin/z3",
+        "/private/tmp/acceptance-method-guidance.UoMxTd/prior/output/acceptance/evidence/initial/syntax-candidate-subset.smt2"
+      ],
+      "exit_code": 0,
+      "stdout": "unsat\n",
+      "stderr": "",
+      "query": "syntax-candidate-subset.smt2",
+      "sha256": "f47c3c97b22fbfa02a50606b74c8d7e852af61a42874fb64e4e1aa35cdc9bb2d"
+    },
+    {
+      "command": [
+        "/tmp/notification-formal-tools/venv/bin/z3",
+        "/private/tmp/acceptance-method-guidance.UoMxTd/prior/output/acceptance/evidence/initial/syntax-guard-and-rejection.smt2"
+      ],
+      "exit_code": 0,
+      "stdout": "unsat\n",
+      "stderr": "",
+      "query": "syntax-guard-and-rejection.smt2",
+      "sha256": "7bc20b5045bb30fc98973d5e4d1d225fbca5b5534e536f7c15858f941247dfef"
+    }
+  ],
+  "observed_pass": true
+}

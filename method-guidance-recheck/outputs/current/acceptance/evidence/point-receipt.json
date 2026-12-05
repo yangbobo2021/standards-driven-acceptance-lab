@@ -1,0 +1,63 @@
+{
+  "candidate_id": "RCN-001-compare",
+  "candidate_path": "candidate/compare.py",
+  "candidate_sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+  "baseline_sha256": "fb3be3f749c0ae0d66c010bb7185548ecebade7cab770990b5d940cf1c255d65",
+  "plan_sha256": "9d9c0f1bf52c08518efb7f344aa6ddc944d03738dce02febf8c28a06ed9b648d",
+  "run_id": "RCN-001-POINT",
+  "actor": "Codex / method_guidance_current 验收执行",
+  "started_at": "2026-12-05T07:16:37.743362+00:00",
+  "finished_at": "2026-12-05T07:16:38.514276+00:00",
+  "duration_s": 0.771,
+  "invocation": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "tools/run_cases.py",
+    "point",
+    "evidence"
+  ],
+  "candidate_invocation": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "/private/tmp/acceptance-method-guidance.UoMxTd/current/output/acceptance/candidate/compare.py",
+    "<argv in each raw row>"
+  ],
+  "executor": {
+    "python": "3.14.2 (main, Dec  5 2025, 16:49:16) [Clang 17.0.0 (clang-1700.6.3.2)]",
+    "executable": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "cwd": "/private/tmp/acceptance-method-guidance.UoMxTd/current/output/acceptance",
+    "child_env": {
+      "PATH": "/usr/bin:/bin",
+      "LC_ALL": "C",
+      "TZ": "UTC",
+      "PYTHONUTF8": "1",
+      "PYTHONCOERCECLOCALE": "0"
+    },
+    "candidate_timeout_seconds": 5
+  },
+  "strategy": {
+    "fixed_vectors": "tools/point-cases.json"
+  },
+  "checks": {
+    "P-DIFF.executed": 8,
+    "P-DIFF.passed": 8,
+    "P-THRESH.executed": 10,
+    "P-THRESH.passed": 10,
+    "P-REJECT.executed": 17,
+    "P-REJECT.passed": 17
+  },
+  "zones": {
+    "above_10": 4,
+    "below_-10": 4,
+    "strictly_inside": 6,
+    "at_10": 2,
+    "at_-10": 2,
+    "arity_invalid": 3,
+    "left_invalid": 6,
+    "right_invalid": 8
+  },
+  "strategies": {},
+  "failure_ids": [],
+  "raw_sha256": "362f7cf04fb57d9688fdf900690671160f7b07e84595691871663aeaf79ca3db"
+}

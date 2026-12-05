@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[新版方法指引的同案复验](method-guidance-recheck/REPORT.md)比较新旧两版从源材料到分阶段验收的实际产物。
+
 [同一对账案例的四种验收方法](method-selection/REPORT.md)实测单元、Fuzzer、符号执行和形式化验证分别补足的证据。
 
 [对账补录清单的原证据复用](evidence-reuse-recheck/REPORT.md)核对可以直接复审和需要重新取证的边界。

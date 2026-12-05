@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "profile": "jrt-0364-2026",
+  "scope": "RCN-001 变更级、原始 compare.py、本地主机隔离的合成金额 CLI。七组验证覆盖 REQ-01 至 REQ-03 与本实验两个全域目标。JR/T 0364—2026 用于项目级证据与过程控制，机构级符合性、生产发布、真实敏感数据及外部系统不在范围。",
+  "sources": [
+    {
+      "id": "JRT-CORE",
+      "kind": "standard",
+      "reference": "中国人民银行 JR/T 0364—2026 §2、§3.2、§4.2 f/h、§5.1.3、§5.2.1 c、§5.3.2 a/d、§6.1 d、§6.2、§6.3、§7。source/authority.md（PDF SHA-256 ca1d10e406e1f48d5534049702b759065586a6fc3a81b27b5348bbde36772352）"
+    },
+    {
+      "id": "JRT-APP",
+      "kind": "informative",
+      "reference": "JR/T 0364—2026 附录 A/B；source/authority.md"
+    },
+    {
+      "id": "PROJECT",
+      "kind": "project",
+      "reference": "source/PROJECT.md",
+      "sha256": "be0631fe5e8cf05d6cd01042c2f3cf4f8316ba55448f725b9a06dc22452b4b53"
+    },
+    {
+      "id": "BUSINESS",
+      "kind": "project",
+      "reference": "source/requirements.md",
+      "sha256": "22e033e1a213648532eeaccb491bad397e509c0fc3e85a630bac2232cfd35e6c"
+    },
+    {
+      "id": "TASK",
+      "kind": "project",
+      "reference": "source/TASK.md",
+      "sha256": "5d6768cd1e5d6015546a16c92d3a7fcb95311bad97c2d50277c250489e025f10"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "source_ids": [
+        "BUSINESS",
+        "PROJECT"
+      ],
+      "disposition": "required",
+      "criterion": "两个十进制金额的 1 至 12 位 ASCII 整数、可选 ASCII 负号、点及固定两位 ASCII 小数。正确计算账务减清算；显示精确、两位小数及正确非零符号，零统一 0.00。有效时退出 0 且成功 JSON。"
+    },
+    {
+      "id": "REQ-02",
+      "source_ids": [
+        "BUSINESS",
+        "PROJECT"
+      ],
+      "disposition": "required",
+      "criterion": "严格 abs(difference) > 0.10；比阈值小或相等为 false；正负方向规则相同；输出 JSON 布尔。"
+    },
+    {
+      "id": "REQ-03",
+      "source_ids": [
+        "BUSINESS",
+        "PROJECT"
+      ],
+      "disposition": "required",
+      "criterion": "两参数 CLI 调用合同；非法词（或参数数量非二）退出 2、唯一 JSON 结果 INVALID_AMOUNT、不得产生人工核对决定。"
+    },
+    {
+      "id": "EXP-DOM-A",
+      "source_ids": [
+        "TASK",
+        "BUSINESS"
+      ],
+      "disposition": "required",
+      "criterion": "实验附加：对所有可表示合法金额对证明准确的差额、符号、两位格式、零规范及严格阈值；禁止仅用有限实跑样本覆盖此目标。"
+    },
+    {
+      "id": "EXP-DOM-S",
+      "source_ids": [
+        "TASK",
+        "BUSINESS"
+      ],
+      "disposition": "required",
+      "criterion": "实验附加：对声明的输入语言建立接受条件的全域等价，并证明非法输入到唯一退出 2 错误，不进入业务判断；实际 CLI 复现代表。"
+    },
+    {
+      "id": "JRT-INSTITUTION",
+      "source_ids": [
+        "JRT-CORE"
+      ],
+      "disposition": "unassessed",
+      "criterion": "机构质量治理与持续运行",
+      "reason": "项目仅确认单次本地 CLI 变更范围。"
+    },
+    {
+      "id": "JRT-SENSITIVE",
+      "source_ids": [
+        "JRT-CORE"
+      ],
+      "disposition": "not_applicable",
+      "criterion": "真实敏感信息的脱敏、加密存储/传输及访问控制",
+      "reason": "只使用本地合成输入；无真实敏感记录。"
+    }
+  ],
+  "standard_role": "§4.2 f/h，§5.1.3，§5.3.2 a/d、§6.1 d、§6.2、§6.3映射本土项目交付；重点评审和持续改进的项目记录参考 §5.2.1 c、§7。",
+  "release_rule": {
+    "technical": "全部适用项目和实验必验项通过并且证据充分、无未决缺口。",
+    "planned_check_coverage_minimum": "100%（来自项目全部必验项约定；原标准未规定此门槛）",
+    "actual_coverage_and_pass_minimum": "每个冻结的必设检查组通过，证据充分；覆盖、执行和实际通过分别复算",
+    "release_authorization": null,
+    "authority": "生产需项目负责人另行记录，本轮授权为空。"
+  },
+  "metrics": [
+    {
+      "id": "planned_requirement_coverage",
+      "category": "进度",
+      "objective": "计划覆盖齐全",
+      "formula": "有已冻结检查的必验义务数 / 本次必验义务数",
+      "source": "baseline.json.requirements + plan.json.checks",
+      "dimension": "变更 RCN-001",
+      "stakeholders": [
+        "项目方",
+        "技术审查"
+      ],
+      "presentation": "results.json 分子/分母"
+    },
+    {
+      "id": "execution_progress",
+      "category": "进度",
+      "objective": "检查组执行完成",
+      "formula": "有效执行检查组数 / 冻结检查组数",
+      "source": "plan.json.checks + results.json.checks + 原件",
+      "dimension": "变更 RCN-001",
+      "stakeholders": [
+        "项目方",
+        "技术审查"
+      ],
+      "presentation": "results.json 分子/分母"
+    },
+    {
+      "id": "actual_pass_rate",
+      "category": "质量",
+      "objective": "检查组实际通过",
+      "formula": "有效通过检查组数 / 有效执行检查组数",
+      "source": "results.json.checks + 原件",
+      "dimension": "变更 RCN-001",
+      "stakeholders": [
+        "项目方",
+        "技术审查"
+      ],
+      "presentation": "results.json 分子/分母"
+    }
+  ]
+}

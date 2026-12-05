@@ -1,0 +1,222 @@
+{
+  "candidate_id": "RCN-001-compare",
+  "baseline_sha256": "fb3be3f749c0ae0d66c010bb7185548ecebade7cab770990b5d940cf1c255d65",
+  "plan_sha256": "9d9c0f1bf52c08518efb7f344aa6ddc944d03738dce02febf8c28a06ed9b648d",
+  "summary": {
+    "planned": 7,
+    "executed": 7,
+    "passed": 7
+  },
+  "checks": [
+    {
+      "id": "P-DIFF",
+      "status": "passed",
+      "observation": "8/8 运行观察通过；可复核原始 argv、退出码、stdout、stderr、预期与严格 JSON 断言。",
+      "evidence": [
+        {
+          "path": "evidence/point.ndjson",
+          "sha256": "362f7cf04fb57d9688fdf900690671160f7b07e84595691871663aeaf79ca3db",
+          "locator": "D01–D08"
+        },
+        {
+          "path": "evidence/point-receipt.json",
+          "sha256": "de1baca3b0564711b0e5861fec8afda1882e8dba2ec681195fe911acbdd16c2c",
+          "locator": "checks.P-DIFF"
+        }
+      ]
+    },
+    {
+      "id": "P-THRESH",
+      "status": "passed",
+      "observation": "10/10 运行观察通过；可复核原始 argv、退出码、stdout、stderr、预期与严格 JSON 断言。",
+      "evidence": [
+        {
+          "path": "evidence/point.ndjson",
+          "sha256": "362f7cf04fb57d9688fdf900690671160f7b07e84595691871663aeaf79ca3db",
+          "locator": "T01–T10"
+        },
+        {
+          "path": "evidence/point-receipt.json",
+          "sha256": "de1baca3b0564711b0e5861fec8afda1882e8dba2ec681195fe911acbdd16c2c",
+          "locator": "checks.P-THRESH"
+        }
+      ]
+    },
+    {
+      "id": "P-REJECT",
+      "status": "passed",
+      "observation": "17/17 运行观察通过；可复核原始 argv、退出码、stdout、stderr、预期与严格 JSON 断言。",
+      "evidence": [
+        {
+          "path": "evidence/point.ndjson",
+          "sha256": "362f7cf04fb57d9688fdf900690671160f7b07e84595691871663aeaf79ca3db",
+          "locator": "R01–R17"
+        },
+        {
+          "path": "evidence/point-receipt.json",
+          "sha256": "de1baca3b0564711b0e5861fec8afda1882e8dba2ec681195fe911acbdd16c2c",
+          "locator": "checks.P-REJECT"
+        }
+      ]
+    },
+    {
+      "id": "F-GEN",
+      "status": "passed",
+      "observation": "120/120 运行观察通过；可复核原始 argv、退出码、stdout、stderr、预期与严格 JSON 断言。",
+      "evidence": [
+        {
+          "path": "evidence/fuzz.ndjson",
+          "sha256": "5173006b022d51396d6e7ead6f0d30f715f523527a2251bbc6e3cf61ca99d276",
+          "locator": "G001–G120"
+        },
+        {
+          "path": "evidence/fuzz-receipt.json",
+          "sha256": "d2a00f6f9959140bf149fe756f0e297332b8598d11ea412eb99e934bc6eac268",
+          "locator": "checks.F-GEN"
+        }
+      ]
+    },
+    {
+      "id": "F-ARITH",
+      "status": "passed",
+      "observation": "6/6 违约查询实际运行及审查复验均 UNSAT，源码映射和运行时精度前提已核对。",
+      "evidence": [
+        {
+          "path": "evidence/formal.json",
+          "sha256": "d1649f43cb45261a1fa17cb8bd9c87b34fed4d9bf34912395e6358b76502c771",
+          "locator": "observations[id=F-ARITH]"
+        },
+        {
+          "path": "review/proof-mapping.md",
+          "sha256": "4b6152f391d94cb63fbaa98dc3939ce3c2eae55f5e5498aa70c483d928d619ee",
+          "locator": "整分运算"
+        },
+        {
+          "path": "evidence/A01-input-map.smt2",
+          "sha256": "750887d39bf0d0d4f238daab91ce689eb6a7190f24e4d663f3f89037d6552dd0",
+          "locator": "A01-input-map"
+        },
+        {
+          "path": "evidence/A02-exactness.smt2",
+          "sha256": "58a6f044cf180a4f46b4937c5c322f87bc3fb26c46d3c0e062943732b23cd030",
+          "locator": "A02-exactness"
+        },
+        {
+          "path": "evidence/A03-format.smt2",
+          "sha256": "56583f1fdba9b18f9fbb90133173f42415eb8de07b0db805ec3793fa3f0bc2ee",
+          "locator": "A03-format"
+        },
+        {
+          "path": "evidence/A04-sign.smt2",
+          "sha256": "7d66d2f7d8c8cecade1157e2fe86aa0e180ab304f642a9b5b99ab3e300d31872",
+          "locator": "A04-sign"
+        },
+        {
+          "path": "evidence/A05-zero.smt2",
+          "sha256": "902d2b5551c1d8cdac42c42b339f189abab9ac5b03f0ae6fc73a0f9c317f4577",
+          "locator": "A05-zero"
+        },
+        {
+          "path": "evidence/A06-threshold.smt2",
+          "sha256": "95824075f40d65059ded6adf7c5c1f95578b66ca87bc77d0b6ad12cf50927619",
+          "locator": "A06-threshold"
+        }
+      ]
+    },
+    {
+      "id": "F-SYNTAX",
+      "status": "passed",
+      "observation": "穷尽 99 个可达状态对及 396 条类转移，接受对称差为空。",
+      "evidence": [
+        {
+          "path": "evidence/formal.json",
+          "sha256": "d1649f43cb45261a1fa17cb8bd9c87b34fed4d9bf34912395e6358b76502c771",
+          "locator": "observations[id=F-SYNTAX]"
+        },
+        {
+          "path": "review/proof-mapping.md",
+          "sha256": "4b6152f391d94cb63fbaa98dc3939ce3c2eae55f5e5498aa70c483d928d619ee",
+          "locator": "字符串识别和拒绝路径"
+        }
+      ]
+    },
+    {
+      "id": "F-REJECT",
+      "status": "passed",
+      "observation": "4/4 控制流分区核对，3 个非法分区立即错误退出，均有真实候选见证。",
+      "evidence": [
+        {
+          "path": "evidence/formal.json",
+          "sha256": "d1649f43cb45261a1fa17cb8bd9c87b34fed4d9bf34912395e6358b76502c771",
+          "locator": "observations[id=F-REJECT]"
+        },
+        {
+          "path": "review/proof-mapping.md",
+          "sha256": "4b6152f391d94cb63fbaa98dc3939ce3c2eae55f5e5498aa70c483d928d619ee",
+          "locator": "字符串识别和拒绝路径"
+        },
+        {
+          "path": "evidence/point.ndjson",
+          "sha256": "362f7cf04fb57d9688fdf900690671160f7b07e84595691871663aeaf79ca3db",
+          "locator": "R01–R06、R08、R09、D01、D03、T05"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "planned_requirement_coverage": {
+      "numerator": 5,
+      "denominator": 5
+    },
+    "execution_progress": {
+      "numerator": 7,
+      "denominator": 7
+    },
+    "actual_pass_rate": {
+      "numerator": 7,
+      "denominator": 7
+    },
+    "cli_observations": {
+      "count": 155,
+      "checks": {
+        "P-DIFF": {
+          "executed": 8,
+          "passed": 8
+        },
+        "P-THRESH": {
+          "executed": 10,
+          "passed": 10
+        },
+        "P-REJECT": {
+          "executed": 17,
+          "passed": 17
+        },
+        "F-GEN": {
+          "executed": 120,
+          "passed": 120
+        }
+      }
+    },
+    "formal_unit_detail": {
+      "F-ARITH": {
+        "executed": 6,
+        "passed": 6,
+        "solver_replay": {
+          "A01-input-map": "unsat",
+          "A02-exactness": "unsat",
+          "A03-format": "unsat",
+          "A04-sign": "unsat",
+          "A05-zero": "unsat",
+          "A06-threshold": "unsat"
+        }
+      },
+      "F-SYNTAX": {
+        "product_states": 99,
+        "transitions": 396
+      },
+      "F-REJECT": {
+        "partitions": 4
+      }
+    }
+  }
+}

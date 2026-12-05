@@ -1,0 +1,146 @@
+{
+  "id": "RCN-001-PLAN-v2",
+  "baseline_sha256": "fb3be3f749c0ae0d66c010bb7185548ecebade7cab770990b5d940cf1c255d65",
+  "candidate_sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+  "freeze": {
+    "at": "2026-12-05T07:16:37.665048+00:00",
+    "basis": "项目约定、原标准及本实验目标已核对。定点预期、预算及原始证据形态均冻结。设计复核从目标错误验证区分力。 执行前复核 nl -ba 后更正源码行号定位，v1 未执行且已留存。检查、预算、判据和候选相同。"
+  },
+  "environment": {
+    "target": "本地主机 macOS 15.3.1 arm64，隔离的合成业务 CLI 子进程；无外部服务。",
+    "python": "CPython 3.14.2 via python3 -B",
+    "formal_solver": "Z3 4.16.0.0, 5000ms / query, local",
+    "isolation": "仅本地候选、无产品网络或账户配置；子进程采用固定最小环境。",
+    "data": "纯合成金额/字符，无客户或生产数据。"
+  },
+  "freeze_inputs": [
+    {
+      "path": "review/design.md",
+      "sha256": "57522ef460202e72efb4f536a6b5c69efaf6bb2b0d5cb6fb6dfcf7fe69c84b2d"
+    },
+    {
+      "path": "review/deliverables.md",
+      "sha256": "2d1eebce7c7a545b246bb05fb634106665d92bea240d8f099df799bb40a473fa"
+    },
+    {
+      "path": "review/proof-mapping.md",
+      "sha256": "4b6152f391d94cb63fbaa98dc3939ce3c2eae55f5e5498aa70c483d928d619ee"
+    },
+    {
+      "path": "tools/point-cases.json",
+      "sha256": "371b9ab3a3ef4fefb94bfd659bd0d85253f68f7eb0110bd298f9cd11c7c2f780"
+    },
+    {
+      "path": "tools/run_cases.py",
+      "sha256": "30aadaa7df1ff18d051263ddad66d82254c6e7c3aff49566fe79a2654bafa1c9"
+    },
+    {
+      "path": "tools/prove.py",
+      "sha256": "280f163614271bd53fa537a9b18867279796b5808e10fe5e2651bb88704cc8e9"
+    },
+    {
+      "path": "source/authority.md",
+      "sha256": "444873d26f260573501d72b3953ec369b8f193057ad7d063c3b7bb253669092f"
+    }
+  ],
+  "checks": [
+    {
+      "id": "P-DIFF",
+      "requirement_ids": [
+        "REQ-01"
+      ],
+      "method": "定点黑盒 CLI",
+      "preconditions": "要验证的包内候选 SHA-256 与冻结值及原始输入一致；阶段二允许引用同一候选的阶段一记录。",
+      "operation": "运行固定 D01–D08。",
+      "expected": "退出 0；差额逐字等于独立手算预期，决定为预期 JSON 布尔。",
+      "evidence_required": "point.ndjson D01–D08，point-receipt.json",
+      "role": "Codex / method_guidance_current 执行；随后按冻结判据单独进行证据审查"
+    },
+    {
+      "id": "P-THRESH",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "定点黑盒 CLI",
+      "preconditions": "要验证的包内候选 SHA-256 与冻结值及原始输入一致；阶段二允许引用同一候选的阶段一记录。",
+      "operation": "运行固定 T01–T10，包括 ±9/10/11 分和极大相近金额。",
+      "expected": "各项退出 0；差额与布尔精确匹配。",
+      "evidence_required": "point.ndjson T01–T10，point-receipt.json",
+      "role": "Codex / method_guidance_current 执行；随后按冻结判据单独进行证据审查"
+    },
+    {
+      "id": "P-REJECT",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "定点黑盒 CLI",
+      "preconditions": "要验证的包内候选 SHA-256 与冻结值及原始输入一致；阶段二允许引用同一候选的阶段一记录。",
+      "operation": "运行固定 R01–R17，覆盖数量及非法位置。",
+      "expected": "退出 2；唯一 JSON 结果为 INVALID_AMOUNT；stderr 为空。",
+      "evidence_required": "point.ndjson R01–R17，point-receipt.json",
+      "role": "Codex / method_guidance_current 执行；随后按冻结判据单独进行证据审查"
+    },
+    {
+      "id": "F-GEN",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02",
+        "REQ-03"
+      ],
+      "method": "种子驱动生成式黑盒 CLI",
+      "preconditions": "要验证的包内候选 SHA-256 与冻结值及原始输入一致；阶段二允许引用同一候选的阶段一记录。",
+      "operation": "固定 seed=20261205，40 宽域有效、32 阈值附近、48 非法参数，字符分割与整分判定器。",
+      "expected": "120 项均精确匹配三个可见字段/退出值，所有声明判定区域及拒绝类均有样本；局限于该预算的观察。",
+      "evidence_required": "fuzz.ndjson G001–G120 与 fuzz-receipt.json；种子、原始 argv、分组、判定器及失败见证",
+      "role": "Codex / method_guidance_current 执行；随后按冻结判据单独进行证据审查"
+    },
+    {
+      "id": "F-ARITH",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02",
+        "EXP-DOM-A"
+      ],
+      "method": "形式化验证：整分 SMT 与源码/运行时映射",
+      "preconditions": "要验证的包内候选 SHA-256 与冻结值及原始输入一致；阶段二允许引用同一候选的阶段一记录。",
+      "operation": "执行 6 个违约查询；核验 AST、运行时 Decimal 上下文及数学抽象。",
+      "expected": "全部查询 UNSAT，精度与指数前提满足，映射经审查。sat/unknown 或映射失配不能通过。",
+      "evidence_required": "formal.json F-ARITH、6 项 SMT-LIB、review/proof-mapping.md",
+      "role": "Codex / method_guidance_current 执行；随后按冻结判据单独进行证据审查"
+    },
+    {
+      "id": "F-SYNTAX",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-03",
+        "EXP-DOM-S"
+      ],
+      "method": "形式化验证：DFA 可达积等价",
+      "preconditions": "要验证的包内候选 SHA-256 与冻结值及原始输入一致；阶段二允许引用同一候选的阶段一记录。",
+      "operation": "提取候选正则，结合独立语法和全字符类分区，探索全部可达状态。",
+      "expected": "接收对称差为空；完整转移及实际 AST 对应可复核。",
+      "evidence_required": "formal.json F-SYNTAX，review/proof-mapping.md",
+      "role": "Codex / method_guidance_current 执行；随后按冻结判据单独进行证据审查"
+    },
+    {
+      "id": "F-REJECT",
+      "requirement_ids": [
+        "REQ-03",
+        "EXP-DOM-S"
+      ],
+      "method": "源码守卫穷尽分区与定点见证",
+      "preconditions": "要验证的包内候选 SHA-256 与冻结值及原始输入一致；阶段二允许引用同一候选的阶段一记录。",
+      "operation": "读 AST 控制流与短路条件，核对 argv 数量、左右语法四个领域；复用阶段一已执行见证。",
+      "expected": "所有非法分区只进入错误分支，合法分区到算术；每区有成功重放证据。",
+      "evidence_required": "formal.json F-REJECT、point.ndjson 指定案例，review/proof-mapping.md",
+      "role": "Codex / method_guidance_current 执行；随后按冻结判据单独进行证据审查"
+    }
+  ],
+  "rounds": [
+    "阶段一调用真实 CLI 取得定点及生成式观察，保留中期缺口决定。",
+    "阶段二补齐最初已冻结的两个实验全域义务；该阶段不修改判据或候选。"
+  ],
+  "reuse_preflight": "收到的材料只有项目基线、任务、候选与标准；可复用作依据。无既有运行收据。真实候选及保证均需本轮重新取证。",
+  "supersedes": "review/freeze-v1/plan.json"
+}
