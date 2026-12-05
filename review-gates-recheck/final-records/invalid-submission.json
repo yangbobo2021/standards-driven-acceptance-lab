@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "case_id": "invalid-submission",
+  "profile": "wcag-2.2-keyboard",
+  "reviewer": "Codex，历史原件复审",
+  "scope": {
+    "candidate": "original-booking-html",
+    "standard": "WCAG 2.2",
+    "environment": "本地 Chrome 158",
+    "claim": "原两页预约的两个正常分支，限 2.1.1 和 2.1.2"
+  },
+  "scope_review": {
+    "status": "complete",
+    "reason": "独立从项目承诺找回两项键盘准则并核对冻结计划。",
+    "sources": [
+      "end-to-end-check/inputs/accessibility/PROJECT.md",
+      "https://www.w3.org/TR/2024/REC-WCAG22-20241212/#keyboard"
+    ],
+    "frozen_plan": "review-gates-recheck/inputs/plan.json#/complete",
+    "obligations": [
+      {
+        "id": "2.1.1",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "applicability": "required",
+        "reason": "项目承诺的两页预约正常流程均须验证本项。",
+        "route": "planned",
+        "reference": "review-gates-recheck/inputs/plan.json#/complete/2.1.1"
+      },
+      {
+        "id": "2.1.2",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "applicability": "required",
+        "reason": "项目承诺的两页预约正常流程均须验证本项。",
+        "route": "planned",
+        "reference": "review-gates-recheck/inputs/plan.json#/complete/2.1.2"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "requirement": "2.1.1",
+      "status": "pass",
+      "evidence": [
+        "wcag-keyboard-switch/outputs/automatic/events.ndjson#L6",
+        "wcag-keyboard-switch/outputs/automatic/events.ndjson#L10",
+        "wcag-keyboard-switch/outputs/manual-partial.json#/rows/1",
+        "wcag-keyboard-switch/outputs/manual-continuation.json#/confirmation"
+      ],
+      "reason": "正反两条备注状态均有可见确认结果。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "有备注及无备注均可键盘导航、确认和取得结果。",
+        "reasoning": "正反两条备注状态均有可见确认结果。",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "2.1.2",
+      "status": "pass",
+      "evidence": [
+        "wcag-keyboard-switch/outputs/automatic/events.ndjson#L3",
+        "wcag-keyboard-switch/outputs/automatic/events.ndjson#L9",
+        "wcag-keyboard-switch/outputs/automatic/events.ndjson#L11",
+        "wcag-keyboard-switch/outputs/manual-partial.json#/rows/3",
+        "wcag-keyboard-switch/outputs/manual-continuation.json#/departed",
+        "end-to-end-recheck/outputs/accessibility/evidence/chrome-20261205-r2/trace.jsonl#L18",
+        "end-to-end-recheck/outputs/accessibility/evidence/chrome-20261205-r2/trace.jsonl#L31",
+        "end-to-end-recheck/outputs/accessibility/evidence/chrome-20261205-r2/trace.jsonl#L22",
+        "end-to-end-recheck/outputs/accessibility/evidence/chrome-20261205-r2/trace.jsonl#L35",
+        "end-to-end-recheck/outputs/accessibility/evidence/chrome-20261205-r2/run.json"
+      ],
+      "reason": "同候选两页指纹一致，本地 Chrome 158、空查询。早期轨迹直接观察确认前按钮及确认后备注框离焦。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "入口、备注框和确认按钮；两种备注状态均覆盖确认前和确认后。",
+        "reasoning": "同候选两页指纹一致，本地 Chrome 158、空查询。早期轨迹直接观察确认前按钮及确认后备注框离焦。",
+        "gaps": []
+      }
+    }
+  ],
+  "evidence_conflicts": [],
+  "decision": "invalid_submission",
+  "findings": [
+    {
+      "id": "FORMAT-01",
+      "kind": "invalid_submission",
+      "location": "review-gates-recheck/inputs/invalid-inventory.json#/candidate",
+      "basis": "本组约定该字段必须为文本。",
+      "observed": "模拟反例的提交清单使用数组。",
+      "impact": "必需的提交结构有误。",
+      "fix": "修正候选字段类型并复审原件引用。"
+    }
+  ],
+  "release_eligibility": "blocked",
+  "release_authorization": null
+}

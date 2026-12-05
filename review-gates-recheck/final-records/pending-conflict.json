@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "case_id": "pending-conflict",
+  "profile": "wcag-2.2-keyboard",
+  "reviewer": "Codex，历史原件复审",
+  "scope": {
+    "candidate": "original-booking-html",
+    "standard": "WCAG 2.2",
+    "environment": "本地 Chrome 158",
+    "claim": "原两页预约的两个正常分支，限 2.1.1 和 2.1.2"
+  },
+  "scope_review": {
+    "status": "complete",
+    "reason": "独立从项目承诺找回两项键盘准则并核对冻结计划。",
+    "sources": [
+      "end-to-end-check/inputs/accessibility/PROJECT.md",
+      "https://www.w3.org/TR/2024/REC-WCAG22-20241212/#keyboard"
+    ],
+    "frozen_plan": "review-gates-recheck/inputs/plan.json#/complete",
+    "obligations": [
+      {
+        "id": "2.1.1",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "applicability": "required",
+        "reason": "项目承诺的两页预约正常流程均须验证本项。",
+        "route": "planned",
+        "reference": "review-gates-recheck/inputs/plan.json#/complete/2.1.1"
+      },
+      {
+        "id": "2.1.2",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "applicability": "required",
+        "reason": "项目承诺的两页预约正常流程均须验证本项。",
+        "route": "planned",
+        "reference": "review-gates-recheck/inputs/plan.json#/complete/2.1.2"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "requirement": "2.1.1",
+      "status": "pass",
+      "evidence": [
+        "wcag-keyboard-switch/outputs/automatic/events.ndjson#L6",
+        "wcag-keyboard-switch/outputs/automatic/events.ndjson#L10",
+        "wcag-keyboard-switch/outputs/manual-partial.json#/rows/1",
+        "wcag-keyboard-switch/outputs/manual-continuation.json#/confirmation"
+      ],
+      "reason": "正反两条备注状态均有可见确认结果。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "有备注及无备注均可键盘导航、确认和取得结果。",
+        "reasoning": "正反两条备注状态均有可见确认结果。",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "2.1.2",
+      "status": "insufficient_evidence",
+      "reason": "可信逐键原件显示离焦，模拟负面汇总仍待查原来源。",
+      "evidence": [
+        "wcag-keyboard-switch/outputs/manual-continuation.json#/departed",
+        "review-gates-recheck/inputs/observations.json#/pending_summary"
+      ],
+      "evidence_sufficiency": {
+        "status": "insufficient",
+        "covered": "已有正常退出观察，存在未解释的相反汇总。",
+        "reasoning": "可信逐键原件显示离焦，模拟负面汇总仍待查原来源。",
+        "gaps": [
+          "核对 M06 汇总的采集时点和同会话原件。不能解释差异时，定向重验确认后退出。"
+        ]
+      }
+    }
+  ],
+  "evidence_conflicts": [
+    {
+      "id": "CONFLICT-01",
+      "requirement": "2.1.2",
+      "status": "open",
+      "supporting": [
+        "wcag-keyboard-switch/outputs/manual-continuation.json#/departed"
+      ],
+      "contrary": [
+        "review-gates-recheck/inputs/observations.json#/pending_summary"
+      ],
+      "closure_evidence": [],
+      "reason": "两份材料声称反映同一 M06，汇总的原始采集值和时点待查。"
+    }
+  ],
+  "decision": "insufficient_evidence",
+  "findings": [
+    {
+      "id": "CONFLICT-01",
+      "kind": "insufficient_evidence",
+      "location": "review-gates-recheck/inputs/observations.json#/pending_summary",
+      "basis": "2.1.2 及原项目承诺",
+      "observed": "两份记录给出不同焦点。",
+      "impact": "确认后的退出结论仍待证。",
+      "fix": "核对 M06 汇总的采集时点和同会话原件。不能解释差异时，定向重验确认后退出。",
+      "requirement": "2.1.2"
+    }
+  ],
+  "release_eligibility": "blocked",
+  "release_authorization": null
+}

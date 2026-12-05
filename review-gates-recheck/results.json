@@ -1,0 +1,120 @@
+{
+  "skill": "51b440ede3d7c5733731b1e588a02309fe325f15",
+  "inputs": {
+    "end-to-end-check/inputs/accessibility/PROJECT.md": "9f2ec90a4ce3062c31425ca2bda766eaceb99dcd356e843cecbe88bbe0a7a61e",
+    "wcag-keyboard-switch/outputs/automatic/events.ndjson": "d349cad2ca0ed94f70389e4cae76a295f7613eaa4edd084a71032637676c2b1a",
+    "wcag-keyboard-switch/outputs/manual-continuation.json": "4126936e6dfd3fba37bffdbd879baa21e0f1ea4686d57b46aeca0322147b366b",
+    "wcag-keyboard-switch/outputs/manual-partial.json": "e4ba5f48d13af4577a481cecb5aa633e17d1992412ce30e237f70579f02cc221",
+    "wcag-keyboard-switch/outputs/automatic/receipt.json": "a8c6b49822dd54a8f895f0d4e52c56456303539b8f895a83e28c301e867191e8",
+    "end-to-end-recheck/outputs/accessibility/evidence/chrome-20261205-r2/run.json": "2e69bc3a2cc46ca528378cb25bcf57628261a762ad3bd63c6a335eeb162fdfcb",
+    "end-to-end-recheck/outputs/accessibility/evidence/chrome-20261205-r2/trace.jsonl": "935a1d317ca123a2698c23e1b8b3c4ef0fc4b96b41c6279244c856f2cfed144f",
+    "end-to-end-check/inputs/accessibility/apply.html": "d761db9501514a4a3ec62b74c4f8eff4bcf7efac2411e8977ee2fc41c1533bd5",
+    "end-to-end-check/inputs/accessibility/confirm.html": "ba1614e6d659061289e750094561ec29910db7877c61891f2e7d8811687f8155",
+    "review-gates-recheck/inputs/plan.json": "0afc36b5726a06c180879d9976a82874b15e47fd28c13cc95afaaa86f56b316b",
+    "review-gates-recheck/inputs/observations.json": "7c5c75d33d68de0c91c7f4b41f3b82c787ac22d39e5761cdda80a9291c99bb66",
+    "review-gates-recheck/inputs/invalid-inventory.json": "78a2c16d38f3f68b8d251eae3e1c12ebc4f201e9009cd0a0f8e123e9b1f23c69"
+  },
+  "product_runs": 0,
+  "validations": [
+    {
+      "case": "complete",
+      "exit": 0,
+      "decision": "pass",
+      "diagnostics": []
+    },
+    {
+      "case": "omitted",
+      "exit": 0,
+      "decision": "insufficient_evidence",
+      "diagnostics": []
+    },
+    {
+      "case": "pending-conflict",
+      "exit": 0,
+      "decision": "insufficient_evidence",
+      "diagnostics": []
+    },
+    {
+      "case": "trusted-failure",
+      "exit": 0,
+      "decision": "fail",
+      "diagnostics": []
+    },
+    {
+      "case": "closed-conflict",
+      "exit": 0,
+      "decision": "pass",
+      "diagnostics": []
+    },
+    {
+      "case": "invalid-submission",
+      "exit": 0,
+      "decision": "invalid_submission",
+      "diagnostics": []
+    },
+    {
+      "case": "fail-with-open-gap",
+      "exit": 0,
+      "decision": "fail",
+      "diagnostics": []
+    },
+    {
+      "case": "missing-required-check",
+      "exit": 1,
+      "decision": "pass",
+      "diagnostics": [
+        "/checks: missing check for '2.1.2'"
+      ]
+    },
+    {
+      "case": "open-conflict-marked-pass",
+      "exit": 1,
+      "decision": "pass",
+      "diagnostics": [
+        "/evidence_conflicts/0: open conflict requires a blocking check and matching finding"
+      ]
+    },
+    {
+      "case": "closed-without-evidence",
+      "exit": 1,
+      "decision": "pass",
+      "diagnostics": [
+        "/evidence_conflicts/0/closure_evidence: at least one reference is required"
+      ]
+    },
+    {
+      "case": "invalid-marked-eligible",
+      "exit": 1,
+      "decision": "invalid_submission",
+      "diagnostics": [
+        "/release_eligibility: expected blocked"
+      ]
+    },
+    {
+      "case": "invalid-local-references",
+      "exit": 1,
+      "decision": "pass",
+      "diagnostics": [
+        "/checks/0/evidence/4: 'wcag-keyboard-switch/outputs/manual-continuation.json#/rows/99': JSON field pointer does not resolve",
+        "/checks/0/evidence/5: 'wcag-keyboard-switch/outputs/automatic/events.ndjson#L99999': line locator does not resolve",
+        "/checks/0/evidence/6: '../outside.json': use a file path relative to the submission root"
+      ]
+    },
+    {
+      "case": "authorization-for-other-candidate",
+      "exit": 1,
+      "decision": "pass",
+      "diagnostics": [
+        "/release_authorization/candidate: authorization candidate differs from the reviewed candidate"
+      ]
+    },
+    {
+      "case": "linked-failure-with-passing-check",
+      "exit": 1,
+      "decision": "fail",
+      "diagnostics": [
+        "/findings: 'MIXED-01' conflicts with its check status"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "case_id": "omitted",
+  "profile": "wcag-2.2-keyboard",
+  "reviewer": "Codex，历史原件复审",
+  "scope": {
+    "candidate": "original-booking-html",
+    "standard": "WCAG 2.2",
+    "environment": "本地 Chrome 158",
+    "claim": "原两页预约的两个正常分支，限 2.1.1 和 2.1.2"
+  },
+  "scope_review": {
+    "status": "complete",
+    "reason": "反查确认两项都适用。冻结件只列 2.1.1。",
+    "sources": [
+      "end-to-end-check/inputs/accessibility/PROJECT.md",
+      "https://www.w3.org/TR/2024/REC-WCAG22-20241212/#keyboard"
+    ],
+    "frozen_plan": "review-gates-recheck/inputs/plan.json#/omitted",
+    "obligations": [
+      {
+        "id": "2.1.1",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "applicability": "required",
+        "reason": "项目承诺的两页预约正常流程均须验证本项。",
+        "route": "planned",
+        "reference": "review-gates-recheck/inputs/plan.json#/omitted/2.1.1"
+      },
+      {
+        "id": "2.1.2",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "applicability": "required",
+        "reason": "项目承诺的两页预约正常流程均须验证本项。",
+        "route": "missing",
+        "reference": null
+      }
+    ]
+  },
+  "checks": [
+    {
+      "requirement": "2.1.1",
+      "status": "pass",
+      "evidence": [
+        "wcag-keyboard-switch/outputs/automatic/events.ndjson#L6",
+        "wcag-keyboard-switch/outputs/automatic/events.ndjson#L10",
+        "wcag-keyboard-switch/outputs/manual-partial.json#/rows/1",
+        "wcag-keyboard-switch/outputs/manual-continuation.json#/confirmation"
+      ],
+      "reason": "正反两条备注状态均有可见确认结果。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "有备注及无备注均可键盘导航、确认和取得结果。",
+        "reasoning": "正反两条备注状态均有可见确认结果。",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "2.1.2",
+      "status": "insufficient_evidence",
+      "reason": "本包只提交 2.1.1 的导航和激活观察。",
+      "evidence": [],
+      "evidence_sufficiency": {
+        "status": "insufficient",
+        "covered": "已知适用范围，未提交退出焦点证据。",
+        "reasoning": "本包只提交 2.1.1 的导航和激活观察。",
+        "gaps": [
+          "补 2.1.2 的计划或有效复用记录，取得入口链接、备注框和确认按钮的进出焦点及确认后退出原件。"
+        ]
+      }
+    }
+  ],
+  "evidence_conflicts": [],
+  "decision": "insufficient_evidence",
+  "findings": [
+    {
+      "id": "SCOPE-01",
+      "kind": "insufficient_evidence",
+      "location": "review-gates-recheck/inputs/plan.json#/omitted",
+      "basis": "项目承诺，2.1.2",
+      "observed": "必验义务未列入冻结计划。",
+      "impact": "无法验收完整范围。",
+      "fix": "补 2.1.2 的计划或有效复用记录，取得入口链接、备注框和确认按钮的进出焦点及确认后退出原件。",
+      "requirement": "2.1.2"
+    }
+  ],
+  "release_eligibility": "blocked",
+  "release_authorization": null
+}
