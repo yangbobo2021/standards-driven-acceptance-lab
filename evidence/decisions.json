@@ -1,0 +1,470 @@
+{
+  "candidate-float": {
+    "packet": "submissions/candidate-float/submission.json",
+    "decision": "product_fail",
+    "findings": [
+      {
+        "control": "P03",
+        "location": "receipts/float.json#TC03",
+        "observed": "['REQ-01', 'REQ-02'] 预期 {'difference': '0.10', 'manual_review': False}，实际 {'difference': '0.10', 'manual_review': True}。",
+        "fix": "检查 正方向恰好达到阈值 的金额及人工核对判定，修正后用同一协议复验。",
+        "disposition": "product_fail",
+        "basis": "§5.1.3；§6.1 d；附录 B（资料性）；本实验通过阈值"
+      },
+      {
+        "control": "P03",
+        "location": "receipts/float.json#TC04",
+        "observed": "['REQ-01', 'REQ-02'] 预期 {'difference': '-0.10', 'manual_review': False}，实际 {'difference': '-0.10', 'manual_review': True}。",
+        "fix": "检查 负方向恰好达到阈值 的金额及人工核对判定，修正后用同一协议复验。",
+        "disposition": "product_fail",
+        "basis": "§5.1.3；§6.1 d；附录 B（资料性）；本实验通过阈值"
+      },
+      {
+        "control": "P03",
+        "location": "receipts/float.json#TC08",
+        "observed": "['REQ-01', 'REQ-02'] 预期 {'difference': '0.10', 'manual_review': False}，实际 {'difference': '0.10', 'manual_review': True}。",
+        "fix": "检查 负金额冲正触及阈值 的金额及人工核对判定，修正后用同一协议复验。",
+        "disposition": "product_fail",
+        "basis": "§5.1.3；§6.1 d；附录 B（资料性）；本实验通过阈值"
+      }
+    ],
+    "checks": [
+      {
+        "id": "TC01",
+        "passed": true,
+        "actual": {
+          "difference": "0.00",
+          "manual_review": false
+        }
+      },
+      {
+        "id": "TC02",
+        "passed": true,
+        "actual": {
+          "difference": "0.09",
+          "manual_review": false
+        }
+      },
+      {
+        "id": "TC03",
+        "passed": false,
+        "actual": {
+          "difference": "0.10",
+          "manual_review": true
+        }
+      },
+      {
+        "id": "TC04",
+        "passed": false,
+        "actual": {
+          "difference": "-0.10",
+          "manual_review": true
+        }
+      },
+      {
+        "id": "TC05",
+        "passed": true,
+        "actual": {
+          "difference": "0.11",
+          "manual_review": true
+        }
+      },
+      {
+        "id": "TC06",
+        "passed": true,
+        "actual": {
+          "difference": "-0.11",
+          "manual_review": true
+        }
+      },
+      {
+        "id": "TC07",
+        "passed": true,
+        "actual": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      {
+        "id": "TC08",
+        "passed": false,
+        "actual": {
+          "difference": "0.10",
+          "manual_review": true
+        }
+      },
+      {
+        "id": "TC09",
+        "passed": true,
+        "actual": {
+          "difference": "0.11",
+          "manual_review": true
+        }
+      },
+      {
+        "id": "TC10",
+        "passed": true,
+        "actual": {
+          "error": "INVALID_AMOUNT"
+        }
+      }
+    ]
+  },
+  "candidate-decimal": {
+    "packet": "submissions/candidate-decimal/submission.json",
+    "decision": "pass",
+    "findings": [],
+    "checks": [
+      {
+        "id": "TC01",
+        "passed": true,
+        "actual": {
+          "difference": "0.00",
+          "manual_review": false
+        }
+      },
+      {
+        "id": "TC02",
+        "passed": true,
+        "actual": {
+          "difference": "0.09",
+          "manual_review": false
+        }
+      },
+      {
+        "id": "TC03",
+        "passed": true,
+        "actual": {
+          "difference": "0.10",
+          "manual_review": false
+        }
+      },
+      {
+        "id": "TC04",
+        "passed": true,
+        "actual": {
+          "difference": "-0.10",
+          "manual_review": false
+        }
+      },
+      {
+        "id": "TC05",
+        "passed": true,
+        "actual": {
+          "difference": "0.11",
+          "manual_review": true
+        }
+      },
+      {
+        "id": "TC06",
+        "passed": true,
+        "actual": {
+          "difference": "-0.11",
+          "manual_review": true
+        }
+      },
+      {
+        "id": "TC07",
+        "passed": true,
+        "actual": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      {
+        "id": "TC08",
+        "passed": true,
+        "actual": {
+          "difference": "0.10",
+          "manual_review": false
+        }
+      },
+      {
+        "id": "TC09",
+        "passed": true,
+        "actual": {
+          "difference": "0.11",
+          "manual_review": true
+        }
+      },
+      {
+        "id": "TC10",
+        "passed": true,
+        "actual": {
+          "error": "INVALID_AMOUNT"
+        }
+      }
+    ]
+  },
+  "missing-receipt": {
+    "packet": "submissions/missing-receipt/submission.json",
+    "decision": "insufficient_evidence",
+    "findings": [
+      {
+        "control": "P02",
+        "location": "submissions/missing-receipt/submission.json#receipt",
+        "observed": "缺少可定位的原始执行收据。",
+        "fix": "补交本候选的原始收据，并在清单引用。",
+        "disposition": "insufficient_evidence",
+        "basis": "§4.2 f；§5.1.3；本实验的证据绑定规则"
+      }
+    ],
+    "checks": []
+  },
+  "wrong-candidate": {
+    "packet": "submissions/wrong-candidate/submission.json",
+    "decision": "insufficient_evidence",
+    "findings": [
+      {
+        "control": "P02",
+        "location": "receipts/float.json#candidate_sha256",
+        "observed": "声明候选为 decimal，收据标记为 float，候选标识或指纹不符。",
+        "fix": "引用本候选收据。没有同版记录时重跑本候选。",
+        "disposition": "insufficient_evidence",
+        "basis": "§4.2 f；§5.1.3；本实验的证据绑定规则"
+      },
+      {
+        "control": "P03",
+        "location": "receipts/float.json#TC01",
+        "observed": "输入命令或实际输出字段无法与协议对应。",
+        "fix": "补交包含命令、退出码、stdout、stderr 的原始记录。",
+        "disposition": "insufficient_evidence",
+        "basis": "§5.1.3；§6.1 d；附录 B（资料性）；本实验通过阈值"
+      },
+      {
+        "control": "P03",
+        "location": "receipts/float.json#TC02",
+        "observed": "输入命令或实际输出字段无法与协议对应。",
+        "fix": "补交包含命令、退出码、stdout、stderr 的原始记录。",
+        "disposition": "insufficient_evidence",
+        "basis": "§5.1.3；§6.1 d；附录 B（资料性）；本实验通过阈值"
+      },
+      {
+        "control": "P03",
+        "location": "receipts/float.json#TC03",
+        "observed": "输入命令或实际输出字段无法与协议对应。",
+        "fix": "补交包含命令、退出码、stdout、stderr 的原始记录。",
+        "disposition": "insufficient_evidence",
+        "basis": "§5.1.3；§6.1 d；附录 B（资料性）；本实验通过阈值"
+      },
+      {
+        "control": "P03",
+        "location": "receipts/float.json#TC04",
+        "observed": "输入命令或实际输出字段无法与协议对应。",
+        "fix": "补交包含命令、退出码、stdout、stderr 的原始记录。",
+        "disposition": "insufficient_evidence",
+        "basis": "§5.1.3；§6.1 d；附录 B（资料性）；本实验通过阈值"
+      },
+      {
+        "control": "P03",
+        "location": "receipts/float.json#TC05",
+        "observed": "输入命令或实际输出字段无法与协议对应。",
+        "fix": "补交包含命令、退出码、stdout、stderr 的原始记录。",
+        "disposition": "insufficient_evidence",
+        "basis": "§5.1.3；§6.1 d；附录 B（资料性）；本实验通过阈值"
+      },
+      {
+        "control": "P03",
+        "location": "receipts/float.json#TC06",
+        "observed": "输入命令或实际输出字段无法与协议对应。",
+        "fix": "补交包含命令、退出码、stdout、stderr 的原始记录。",
+        "disposition": "insufficient_evidence",
+        "basis": "§5.1.3；§6.1 d；附录 B（资料性）；本实验通过阈值"
+      },
+      {
+        "control": "P03",
+        "location": "receipts/float.json#TC07",
+        "observed": "输入命令或实际输出字段无法与协议对应。",
+        "fix": "补交包含命令、退出码、stdout、stderr 的原始记录。",
+        "disposition": "insufficient_evidence",
+        "basis": "§5.1.3；§6.1 d；附录 B（资料性）；本实验通过阈值"
+      },
+      {
+        "control": "P03",
+        "location": "receipts/float.json#TC08",
+        "observed": "输入命令或实际输出字段无法与协议对应。",
+        "fix": "补交包含命令、退出码、stdout、stderr 的原始记录。",
+        "disposition": "insufficient_evidence",
+        "basis": "§5.1.3；§6.1 d；附录 B（资料性）；本实验通过阈值"
+      },
+      {
+        "control": "P03",
+        "location": "receipts/float.json#TC09",
+        "observed": "输入命令或实际输出字段无法与协议对应。",
+        "fix": "补交包含命令、退出码、stdout、stderr 的原始记录。",
+        "disposition": "insufficient_evidence",
+        "basis": "§5.1.3；§6.1 d；附录 B（资料性）；本实验通过阈值"
+      },
+      {
+        "control": "P03",
+        "location": "receipts/float.json#TC10",
+        "observed": "输入命令或实际输出字段无法与协议对应。",
+        "fix": "补交包含命令、退出码、stdout、stderr 的原始记录。",
+        "disposition": "insufficient_evidence",
+        "basis": "§5.1.3；§6.1 d；附录 B（资料性）；本实验通过阈值"
+      }
+    ],
+    "checks": []
+  },
+  "wrong-environment": {
+    "packet": "submissions/wrong-environment/submission.json",
+    "decision": "insufficient_evidence",
+    "findings": [
+      {
+        "control": "P02",
+        "location": "challenge-receipts/wrong-environment.json#environment",
+        "observed": "收据环境不符合冻结协议。",
+        "fix": "在协议要求的隔离命令行环境执行并留存环境与结果。",
+        "disposition": "insufficient_evidence",
+        "basis": "§4.2 f；§5.1.3；本实验的证据绑定规则"
+      }
+    ],
+    "checks": []
+  },
+  "missing-case": {
+    "packet": "submissions/missing-case/submission.json",
+    "decision": "insufficient_evidence",
+    "findings": [
+      {
+        "control": "P03",
+        "location": "challenge-receipts/missing-case.json#records",
+        "observed": "冻结用例与收据的编号或顺序不一致，缺失编号为 ['TC03']。",
+        "fix": "补齐缺失用例的原始记录并核对全集，沿用仍有效的记录。",
+        "disposition": "insufficient_evidence",
+        "basis": "§5.1.3；§6.1 d；附录 B（资料性）；本实验通过阈值"
+      }
+    ],
+    "checks": []
+  },
+  "bad-shape": {
+    "packet": "submissions/bad-shape/submission.json",
+    "decision": "invalid_submission",
+    "findings": [
+      {
+        "control": "P01",
+        "location": "submissions/bad-shape/submission.json#report",
+        "observed": "配置、候选或报告计数字段不符合格式。",
+        "fix": "按样例填写配置标识、候选名和两个整数计数。",
+        "disposition": "invalid_submission",
+        "basis": "§5.1.3 a–c；附录 A（资料性）"
+      }
+    ],
+    "checks": []
+  },
+  "false-summary": {
+    "packet": "submissions/false-summary/submission.json",
+    "decision": "product_fail",
+    "findings": [
+      {
+        "control": "P04",
+        "location": "submissions/false-summary/submission.json#report",
+        "observed": "报告记录 {'planned': 10, 'passed': 10}，由原始记录重算为计划 10、通过 7。",
+        "fix": "按实际运行重新生成报告，保留不通过的用例与缺陷记录。",
+        "disposition": "invalid_submission",
+        "basis": "§5.1.3 的缺陷管理与报告活动；本实验报告规则"
+      },
+      {
+        "control": "P03",
+        "location": "receipts/float.json#TC03",
+        "observed": "['REQ-01', 'REQ-02'] 预期 {'difference': '0.10', 'manual_review': False}，实际 {'difference': '0.10', 'manual_review': True}。",
+        "fix": "检查 正方向恰好达到阈值 的金额及人工核对判定，修正后用同一协议复验。",
+        "disposition": "product_fail",
+        "basis": "§5.1.3；§6.1 d；附录 B（资料性）；本实验通过阈值"
+      },
+      {
+        "control": "P03",
+        "location": "receipts/float.json#TC04",
+        "observed": "['REQ-01', 'REQ-02'] 预期 {'difference': '-0.10', 'manual_review': False}，实际 {'difference': '-0.10', 'manual_review': True}。",
+        "fix": "检查 负方向恰好达到阈值 的金额及人工核对判定，修正后用同一协议复验。",
+        "disposition": "product_fail",
+        "basis": "§5.1.3；§6.1 d；附录 B（资料性）；本实验通过阈值"
+      },
+      {
+        "control": "P03",
+        "location": "receipts/float.json#TC08",
+        "observed": "['REQ-01', 'REQ-02'] 预期 {'difference': '0.10', 'manual_review': False}，实际 {'difference': '0.10', 'manual_review': True}。",
+        "fix": "检查 负金额冲正触及阈值 的金额及人工核对判定，修正后用同一协议复验。",
+        "disposition": "product_fail",
+        "basis": "§5.1.3；§6.1 d；附录 B（资料性）；本实验通过阈值"
+      }
+    ],
+    "checks": [
+      {
+        "id": "TC01",
+        "passed": true,
+        "actual": {
+          "difference": "0.00",
+          "manual_review": false
+        }
+      },
+      {
+        "id": "TC02",
+        "passed": true,
+        "actual": {
+          "difference": "0.09",
+          "manual_review": false
+        }
+      },
+      {
+        "id": "TC03",
+        "passed": false,
+        "actual": {
+          "difference": "0.10",
+          "manual_review": true
+        }
+      },
+      {
+        "id": "TC04",
+        "passed": false,
+        "actual": {
+          "difference": "-0.10",
+          "manual_review": true
+        }
+      },
+      {
+        "id": "TC05",
+        "passed": true,
+        "actual": {
+          "difference": "0.11",
+          "manual_review": true
+        }
+      },
+      {
+        "id": "TC06",
+        "passed": true,
+        "actual": {
+          "difference": "-0.11",
+          "manual_review": true
+        }
+      },
+      {
+        "id": "TC07",
+        "passed": true,
+        "actual": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      {
+        "id": "TC08",
+        "passed": false,
+        "actual": {
+          "difference": "0.10",
+          "manual_review": true
+        }
+      },
+      {
+        "id": "TC09",
+        "passed": true,
+        "actual": {
+          "difference": "0.11",
+          "manual_review": true
+        }
+      },
+      {
+        "id": "TC10",
+        "passed": true,
+        "actual": {
+          "error": "INVALID_AMOUNT"
+        }
+      }
+    ]
+  }
+}

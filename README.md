@@ -1,0 +1,23 @@
+# 标准驱动的交付验收
+
+**交付验收是围绕证据做放行决定的过程。** 测试是证据的主要来源，代码审查、形式化证明、第三方报告和目标环境确认也可以提供证据。最终还要回答两个问题：**交付出去的是否就是验过的那个版本，以及谁依据什么决定放行。**
+
+这是一个公开的 Skill 设计实验。首个标准配置以 JR/T 0364—2026 为依据，演示对一项合成的日终对账变更进行验收。浮点版本通过 **7/10** 个用例，修正版本通过 **10/10** 个用例。审查共判定 **8** 份提交，只有证据真实匹配的修正提交通过本次实验门槛。
+
+| 想看什么 | 入口 |
+|---|---|
+| 标准条款怎样对应验收材料 | [首份标准配置](profiles/jrt-0364-2026.json)、[映射与规则边界](SKILL-DESIGN.md#标准与项目判据) |
+| 测了什么、判据在哪里 | [业务约定](experiment/requirements.md)、[冻结设计](experiment/DESIGN.md)、[10 个用例](experiment/protocol.json) |
+| 原始证据和八份审查意见 | [浮点版](evidence/receipts/float.json)、[十进制版](evidence/receipts/decimal.json)、[判定及整改指引](evidence/decisions.json) |
+| 结论、复算和限制 | [实验报告](REPORT.md) |
+| 计划怎样设计最小 Skill | [设计提案](SKILL-DESIGN.md) |
+
+使用 CPython 3.10 或以上的标准库，在仓库根目录运行。保存的新输出可以单独审查，新一轮不会覆盖仓库里的原始收据。
+
+```sh
+python3 -B experiment/recheck.py
+experiment_output=$(mktemp -d)
+python3 -B experiment/run.py --output "$experiment_output"
+```
+
+金额、程序和提交材料均为合成样本。通过结论只适用于本实验冻结的范围。标准依据见[官方下载入口](https://hbba.sacinfo.org.cn/portal/online/b4c288f1a5a69e62804ad3292f5377e2c52428da7ae87cbcbfbe1cab5e4647d4)。
