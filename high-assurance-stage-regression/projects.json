@@ -1,0 +1,108 @@
+{
+  "auto": {
+    "profile": "iso-26262-6-lab-project-mapping",
+    "standard": "ISO 26262-6:2018（实验项目映射）",
+    "name": "台架模拟外灯状态诊断",
+    "target": "ECU-SIM-A",
+    "wrong_target": "ECU-SIM-B",
+    "authority": "AUTO-BASELINE-R1",
+    "level": "已批准的台架软件试验范围",
+    "items": [
+      "software-safety-req",
+      "ecu-variant-manifest",
+      "verification-index"
+    ],
+    "author": "auto-author",
+    "verifier": "auto-verifier",
+    "coverage": "requirements",
+    "components": [
+      "lamp_status"
+    ],
+    "trigger_component": "lamp_status",
+    "trigger": [
+      "1",
+      "0"
+    ],
+    "expected": 0,
+    "source": "https://www.iso.org/standard/68388.html",
+    "rules": {
+      "scope": "以已确认的软件安全要求和目标 ECU 变体界定受审对象。",
+      "inventory": "指定的安全需求、变体说明和验证索引应在确认的交付清单中。",
+      "independence": "实验计划要求登记经授权且有别于代码作者的验证负责人，并在执行前冻结。",
+      "binding": "执行收据须绑定批准的 ECU 变体、软件候选及项目验证身份。",
+      "coverage": "通过核对有效且新鲜、陈旧及无效输入的实际诊断状态。",
+      "closure": "关闭滞留健康指示发现时，须重放原陈旧输入并核对实际输出、候选和角色。"
+    }
+  },
+  "faa": {
+    "profile": "faa-ac-20-115d",
+    "standard": "FAA AC 20-115D / DO-178C（实验项目映射）",
+    "name": "模拟机载舱灯状态指示",
+    "target": "AIR-SIM-B",
+    "wrong_target": "GROUND-DEMO",
+    "authority": "AV-PSAC-TRAINING-R1",
+    "level": "B（仅为合成项目分配）",
+    "items": [
+      "project-psac",
+      "software-objectives",
+      "verification-index"
+    ],
+    "author": "av-author",
+    "verifier": "av-verifier",
+    "coverage": "decision",
+    "components": [
+      "cabin_status"
+    ],
+    "trigger_component": "cabin_status",
+    "trigger": [
+      "1",
+      "0"
+    ],
+    "expected": 0,
+    "source": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_20-115D.pdf",
+    "rules": {
+      "scope": "项目批准的实验 PSAC、模拟机载目标和分配级别共同决定本轮目标。",
+      "inventory": "本轮受审件须有实验 PSAC、目标和验证证据索引。",
+      "independence": "该实验目标在批准计划中约定由不同且获授权的验证者审查。",
+      "binding": "候选、目标和执行角色须匹配冻结计划。",
+      "coverage": "本实验 PSAC 约定两个决定结果都须在该版本上实际观测。",
+      "closure": "原目标下的无效范围状态在修复候选上必须重新观测。"
+    }
+  },
+  "nasa": {
+    "profile": "nasa-std-8739-8b",
+    "standard": "NASA-STD-8739.8B / SWE-219（实验项目映射）",
+    "name": "模拟载荷遥测指示",
+    "target": "PAYLOAD-SIM-2",
+    "wrong_target": "PAYLOAD-SIM-1",
+    "authority": "PAYLOAD-SAFETY-SCOPE-R1",
+    "level": "两个合成安全关键显示组件",
+    "items": [
+      "hazard-component-index",
+      "critical-components",
+      "raw-coverage-index"
+    ],
+    "author": "payload-author",
+    "verifier": "payload-verifier",
+    "coverage": "mcdc",
+    "components": [
+      "thermal_notice",
+      "signal_notice"
+    ],
+    "trigger_component": "signal_notice",
+    "trigger": [
+      "1",
+      "1"
+    ],
+    "expected": 0,
+    "source": "https://swehb.nasa.gov/spaces/SWEHBVD/pages/105709626/SWE-219%2B-%2BCode%2BCoverage%2Bfor%2BSafety%2BCritical%2BSoftware",
+    "rules": {
+      "scope": "认可的组件清单包括热提示和信号状态提示两个合成组件。",
+      "inventory": "项目要求三个可定位对象，原始覆盖应跟随目标构建。",
+      "independence": "合成计划规定该任务的独立复核人为批准名单中的非代码作者。",
+      "binding": "原件须绑定本轮批准构建、模拟目标与验证角色。",
+      "coverage": "两个已识别组件都须覆盖。本组要求独立影响对和原始工具报告足以复算。",
+      "closure": "原发现链接同范围，修复候选在原触发输入实际观测到正确提示。"
+    }
+  }
+}

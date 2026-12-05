@@ -1,0 +1,432 @@
+{
+  "version": 1,
+  "project_file": "high-assurance-stage-regression/projects.json",
+  "groups": [
+    {
+      "id": "AUTO-1",
+      "family": "auto",
+      "stage": 1,
+      "gate": "scope",
+      "title": "台架目标与软件级裁剪",
+      "basis_ref": "high-assurance-stage-regression/projects.json#/auto/rules/scope",
+      "basis": "以已确认的软件安全要求和目标 ECU 变体界定受审对象。",
+      "inputs": {
+        "pass": {
+          "live": "auto.scope_ok"
+        },
+        "breach": {
+          "live": "auto.scope_wrong"
+        },
+        "unproven": {
+          "live": "auto.scope_unknown"
+        }
+      },
+      "remediation": {
+        "fix": "把审查对象改回 ECU-SIM-A，按获准变体冻结软件安全验证。",
+        "collect": "取得绑定当前变体的范围和目标批准记录，仅保留已确认的范围。"
+      }
+    },
+    {
+      "id": "AUTO-2",
+      "family": "auto",
+      "stage": 2,
+      "gate": "inventory",
+      "title": "软件安全工件的完整交付",
+      "basis_ref": "high-assurance-stage-regression/projects.json#/auto/rules/inventory",
+      "basis": "指定的安全需求、变体说明和验证索引应在确认的交付清单中。",
+      "inputs": {
+        "pass": {
+          "live": "auto.manifest_full"
+        },
+        "breach": {
+          "live": "auto.manifest_incomplete"
+        },
+        "unproven": null
+      },
+      "remediation": {
+        "fix": "交付 ECU-SIM-A 对应的验证索引并更新受控清单。",
+        "collect": "取得完整的实际交付清单及对应原件，核查索引是否确实交付。"
+      }
+    },
+    {
+      "id": "AUTO-3",
+      "family": "auto",
+      "stage": 3,
+      "gate": "independence",
+      "title": "独立安排与冻结",
+      "basis_ref": "high-assurance-stage-regression/projects.json#/auto/rules/independence",
+      "basis": "实验计划要求登记经授权且有别于代码作者的验证负责人，并在执行前冻结。",
+      "inputs": {
+        "pass": {
+          "live": "auto.plan_ok"
+        },
+        "breach": {
+          "live": "auto.plan_self"
+        },
+        "unproven": {
+          "live": "auto.plan_no_identity"
+        }
+      },
+      "remediation": {
+        "fix": "指派已授权且非代码作者的验证人，重新冻结该项后执行。",
+        "collect": "取得与该冻结版本绑定的验证角色和时序记录。"
+      }
+    },
+    {
+      "id": "AUTO-4",
+      "family": "auto",
+      "stage": 4,
+      "gate": "binding",
+      "title": "目标变体与候选绑定",
+      "basis_ref": "high-assurance-stage-regression/projects.json#/auto/rules/binding",
+      "basis": "执行收据须绑定批准的 ECU 变体、软件候选及项目验证身份。",
+      "inputs": {
+        "pass": {
+          "live": "auto.receipt_current"
+        },
+        "breach": {
+          "live": "auto.receipt_wrong"
+        },
+        "unproven": {
+          "live": "auto.receipt_no_binding"
+        }
+      },
+      "remediation": {
+        "fix": "撤下错变体或旧候选收据，在批准台架上重取受影响项。",
+        "collect": "补同一运行的目标标识、候选指纹和验证身份。"
+      }
+    },
+    {
+      "id": "AUTO-5",
+      "family": "auto",
+      "stage": 5,
+      "gate": "coverage",
+      "title": "软件安全约定的状态覆盖",
+      "basis_ref": "high-assurance-stage-regression/projects.json#/auto/rules/coverage",
+      "basis": "通过核对有效且新鲜、陈旧及无效输入的实际诊断状态。",
+      "inputs": {
+        "pass": {
+          "live": "auto.full"
+        },
+        "breach": {
+          "live": "auto.thin"
+        },
+        "unproven": {
+          "live": "auto.coverage_incomplete"
+        }
+      },
+      "remediation": {
+        "fix": "补同一 ECU 变体上未覆盖的状态，并以实际状态记录判定。",
+        "collect": "取得当前候选的原始状态向量和实际输出。"
+      }
+    },
+    {
+      "id": "AUTO-6",
+      "family": "auto",
+      "stage": 6,
+      "gate": "closure",
+      "title": "陈旧状态的复验与关闭",
+      "basis_ref": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+      "basis": "关闭滞留健康指示发现时，须重放原陈旧输入并核对实际输出、候选和角色。",
+      "inputs": {
+        "pass": {
+          "live": "auto.retest"
+        },
+        "breach": {
+          "live": "auto.unsuccessful_retest"
+        },
+        "unproven": {
+          "live": "auto.retest_no_trigger"
+        }
+      },
+      "remediation": {
+        "fix": "保留发现开放；修复陈旧输入仍报健康的问题，复验原触发和受影响状态。",
+        "collect": "补 ECU-SIM-A 当前候选在原陈旧输入的结果及初审关联。"
+      }
+    },
+    {
+      "id": "FAA-1",
+      "family": "faa",
+      "stage": 1,
+      "gate": "scope",
+      "title": "机载实验对象及项目认可范围",
+      "basis_ref": "high-assurance-stage-regression/projects.json#/faa/rules/scope",
+      "basis": "项目批准的实验 PSAC、模拟机载目标和分配级别共同决定本轮目标。",
+      "inputs": {
+        "pass": {
+          "live": "faa.scope_ok"
+        },
+        "breach": {
+          "live": "faa.scope_wrong"
+        },
+        "unproven": {
+          "live": "faa.scope_unknown"
+        }
+      },
+      "remediation": {
+        "fix": "恢复 AIR-SIM-B 及已批准实验软件级别，重新核对适用目标。",
+        "collect": "取得实际适用目标、项目级别和接受的项目计划。"
+      }
+    },
+    {
+      "id": "FAA-2",
+      "family": "faa",
+      "stage": 2,
+      "gate": "inventory",
+      "title": "PSAC 与目标索引",
+      "basis_ref": "high-assurance-stage-regression/projects.json#/faa/rules/inventory",
+      "basis": "本轮受审件须有实验 PSAC、目标和验证证据索引。",
+      "inputs": {
+        "pass": {
+          "live": "faa.manifest_full"
+        },
+        "breach": {
+          "live": "faa.manifest_incomplete"
+        },
+        "unproven": null
+      },
+      "remediation": {
+        "fix": "补交当前候选目标索引并连接认可的 PSAC 及真实验证记录。",
+        "collect": "先取得实际索引及交付清单；确认是否确实缺交后再判定。"
+      }
+    },
+    {
+      "id": "FAA-3",
+      "family": "faa",
+      "stage": 3,
+      "gate": "independence",
+      "title": "按项目计划配置独立验证",
+      "basis_ref": "high-assurance-stage-regression/projects.json#/faa/rules/independence",
+      "basis": "该实验目标在批准计划中约定由不同且获授权的验证者审查。",
+      "inputs": {
+        "pass": {
+          "live": "faa.plan_ok"
+        },
+        "breach": {
+          "live": "faa.plan_self"
+        },
+        "unproven": {
+          "live": "faa.plan_no_identity"
+        }
+      },
+      "remediation": {
+        "fix": "由非作者且在授权名册中的验证人复核并按批准计划重新冻结。",
+        "collect": "取得与计划绑定的授权、职责和冻结时序凭据。"
+      }
+    },
+    {
+      "id": "FAA-4",
+      "family": "faa",
+      "stage": 4,
+      "gate": "binding",
+      "title": "独立验证收据归属于实测构建",
+      "basis_ref": "high-assurance-stage-regression/projects.json#/faa/rules/binding",
+      "basis": "候选、目标和执行角色须匹配冻结计划。",
+      "inputs": {
+        "pass": {
+          "live": "faa.receipt_current"
+        },
+        "breach": {
+          "live": "faa.receipt_wrong"
+        },
+        "unproven": {
+          "live": "faa.receipt_no_binding"
+        }
+      },
+      "remediation": {
+        "fix": "更正错候选或错责任人归属；需要时由认可验证人重验受影响目标。",
+        "collect": "补实测构建指纹、运行角色及授权记录的同次绑定。"
+      }
+    },
+    {
+      "id": "FAA-5",
+      "family": "faa",
+      "stage": 5,
+      "gate": "coverage",
+      "title": "该目标的实际决定结果覆盖",
+      "basis_ref": "high-assurance-stage-regression/projects.json#/faa/rules/coverage",
+      "basis": "本实验 PSAC 约定两个决定结果都须在该版本上实际观测。",
+      "inputs": {
+        "pass": {
+          "live": "faa.full"
+        },
+        "breach": {
+          "live": "faa.thin"
+        },
+        "unproven": {
+          "live": "faa.coverage_incomplete"
+        }
+      },
+      "remediation": {
+        "fix": "补实际缺少的决定结果并重算该目标覆盖，保留已有效结果。",
+        "collect": "取该候选原始决定结果或独立影响证据，核对其目标归属。"
+      }
+    },
+    {
+      "id": "FAA-6",
+      "family": "faa",
+      "stage": 6,
+      "gate": "closure",
+      "title": "原机载模拟触发条件的定向复验",
+      "basis_ref": "high-assurance-stage-regression/projects.json#/faa/rules/closure",
+      "basis": "原目标下的无效范围状态在修复候选上必须重新观测。",
+      "inputs": {
+        "pass": {
+          "live": "faa.retest"
+        },
+        "breach": {
+          "live": "faa.unsuccessful_retest"
+        },
+        "unproven": {
+          "live": "faa.retest_no_trigger"
+        }
+      },
+      "remediation": {
+        "fix": "仍须打开原发现；修正无效范围仍报有效的行为，按所需角色复验。",
+        "collect": "补同目标和原触发条件的实测收据及批准验证角色。"
+      }
+    },
+    {
+      "id": "NASA-1",
+      "family": "nasa",
+      "stage": 1,
+      "gate": "scope",
+      "title": "安全关键组件与项目裁剪",
+      "basis_ref": "high-assurance-stage-regression/projects.json#/nasa/rules/scope",
+      "basis": "认可的组件清单包括热提示和信号状态提示两个合成组件。",
+      "inputs": {
+        "pass": {
+          "live": "nasa.scope_ok"
+        },
+        "breach": {
+          "live": "nasa.scope_wrong"
+        },
+        "unproven": {
+          "live": "nasa.scope_unknown"
+        }
+      },
+      "remediation": {
+        "fix": "把已批准但漏列的安全关键组件纳入当前检验范围。",
+        "collect": "补危险到当前组件及裁剪范围的实际认可记录。"
+      }
+    },
+    {
+      "id": "NASA-2",
+      "family": "nasa",
+      "stage": 2,
+      "gate": "inventory",
+      "title": "危险索引、组件清单和原始覆盖索引",
+      "basis_ref": "high-assurance-stage-regression/projects.json#/nasa/rules/inventory",
+      "basis": "项目要求三个可定位对象，原始覆盖应跟随目标构建。",
+      "inputs": {
+        "pass": {
+          "live": "nasa.manifest_full"
+        },
+        "breach": {
+          "live": "nasa.manifest_incomplete"
+        },
+        "unproven": null
+      },
+      "remediation": {
+        "fix": "补当前候选与安全关键组件匹配的原始覆盖索引。",
+        "collect": "取得完整实际交付清单并核查原始覆盖是否已交。"
+      }
+    },
+    {
+      "id": "NASA-3",
+      "family": "nasa",
+      "stage": 3,
+      "gate": "independence",
+      "title": "软件保证审查职责与冻结",
+      "basis_ref": "high-assurance-stage-regression/projects.json#/nasa/rules/independence",
+      "basis": "合成计划规定该任务的独立复核人为批准名单中的非代码作者。",
+      "inputs": {
+        "pass": {
+          "live": "nasa.plan_ok"
+        },
+        "breach": {
+          "live": "nasa.plan_self"
+        },
+        "unproven": {
+          "live": "nasa.plan_no_identity"
+        }
+      },
+      "remediation": {
+        "fix": "由已授权的非作者软件保证复核人接手并重新审核受影响任务。",
+        "collect": "取得和本轮冻结计划对应的独立复核角色证明。"
+      }
+    },
+    {
+      "id": "NASA-4",
+      "family": "nasa",
+      "stage": 4,
+      "gate": "binding",
+      "title": "覆盖证据的组件、构建与复核角色",
+      "basis_ref": "high-assurance-stage-regression/projects.json#/nasa/rules/binding",
+      "basis": "原件须绑定本轮批准构建、模拟目标与验证角色。",
+      "inputs": {
+        "pass": {
+          "live": "nasa.receipt_current"
+        },
+        "breach": {
+          "live": "nasa.receipt_wrong"
+        },
+        "unproven": {
+          "live": "nasa.receipt_no_binding"
+        }
+      },
+      "remediation": {
+        "fix": "隔离旧构建覆盖结果，引用本轮编译指纹所对应的覆盖原件。",
+        "collect": "补同次构建与原始覆盖的指纹绑定、目标和角色。"
+      }
+    },
+    {
+      "id": "NASA-5",
+      "family": "nasa",
+      "stage": 5,
+      "gate": "coverage",
+      "title": "全部已识别组件的 MC/DC 独立影响",
+      "basis_ref": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+      "basis": "两个已识别组件都须覆盖。本组要求独立影响对和原始工具报告足以复算。",
+      "inputs": {
+        "pass": {
+          "live": "nasa.full"
+        },
+        "breach": {
+          "live": "nasa.thin"
+        },
+        "unproven": {
+          "live": "nasa.coverage_incomplete"
+        }
+      },
+      "remediation": {
+        "fix": "只补缺少独立影响对的组件及条件，复算这两个已识别组件。",
+        "collect": "取得缺少的组件原始运行、原始剖面及影响对，先恢复可核实分母。"
+      }
+    },
+    {
+      "id": "NASA-6",
+      "family": "nasa",
+      "stage": 6,
+      "gate": "closure",
+      "title": "原信号提示触发的回归关闭",
+      "basis_ref": "high-assurance-stage-regression/projects.json#/nasa/rules/closure",
+      "basis": "原发现链接同范围，修复候选在原触发输入实际观测到正确提示。",
+      "inputs": {
+        "pass": {
+          "live": "nasa.retest"
+        },
+        "breach": {
+          "live": "nasa.unsuccessful_retest"
+        },
+        "unproven": {
+          "live": "nasa.retest_no_trigger"
+        }
+      },
+      "remediation": {
+        "fix": "保留原发现；修正仍错误的信号提示，重放原输入并检查受影响组件。",
+        "collect": "补同组件、同触发且候选匹配的原始复验和初审发现关联。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "version": 1,
+  "groups": {
+    "AUTO-1": {
+      "pass": {
+        "decision": "pass"
+      },
+      "breach": {
+        "decision": "fail",
+        "action": "fix",
+        "location": "scope",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/auto/rules/scope",
+        "fix": "把审查对象改回 ECU-SIM-A，按获准变体冻结软件安全验证。"
+      },
+      "unproven": {
+        "decision": "insufficient_evidence",
+        "action": "collect",
+        "location": "scope",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/auto/rules/scope",
+        "fix": "取得绑定当前变体的范围和目标批准记录，仅保留已确认的范围。"
+      }
+    },
+    "AUTO-2": {
+      "pass": {
+        "decision": "pass"
+      },
+      "breach": {
+        "decision": "fail",
+        "action": "fix",
+        "location": "inventory",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/auto/rules/inventory",
+        "fix": "交付 ECU-SIM-A 对应的验证索引并更新受控清单。"
+      },
+      "unproven": {
+        "decision": "insufficient_evidence",
+        "action": "collect",
+        "location": "inventory",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/auto/rules/inventory",
+        "fix": "取得完整的实际交付清单及对应原件，核查索引是否确实交付。"
+      }
+    },
+    "AUTO-3": {
+      "pass": {
+        "decision": "pass"
+      },
+      "breach": {
+        "decision": "fail",
+        "action": "fix",
+        "location": "independence",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/auto/rules/independence",
+        "fix": "指派已授权且非代码作者的验证人，重新冻结该项后执行。"
+      },
+      "unproven": {
+        "decision": "insufficient_evidence",
+        "action": "collect",
+        "location": "independence",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/auto/rules/independence",
+        "fix": "取得与该冻结版本绑定的验证角色和时序记录。"
+      }
+    },
+    "AUTO-4": {
+      "pass": {
+        "decision": "pass"
+      },
+      "breach": {
+        "decision": "fail",
+        "action": "fix",
+        "location": "binding",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/auto/rules/binding",
+        "fix": "撤下错变体或旧候选收据，在批准台架上重取受影响项。"
+      },
+      "unproven": {
+        "decision": "insufficient_evidence",
+        "action": "collect",
+        "location": "binding",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/auto/rules/binding",
+        "fix": "补同一运行的目标标识、候选指纹和验证身份。"
+      }
+    },
+    "AUTO-5": {
+      "pass": {
+        "decision": "pass"
+      },
+      "breach": {
+        "decision": "fail",
+        "action": "fix",
+        "location": "coverage",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/auto/rules/coverage",
+        "fix": "补同一 ECU 变体上未覆盖的状态，并以实际状态记录判定。"
+      },
+      "unproven": {
+        "decision": "insufficient_evidence",
+        "action": "collect",
+        "location": "coverage",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/auto/rules/coverage",
+        "fix": "取得当前候选的原始状态向量和实际输出。"
+      }
+    },
+    "AUTO-6": {
+      "pass": {
+        "decision": "pass"
+      },
+      "breach": {
+        "decision": "fail",
+        "action": "fix",
+        "location": "closure",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+        "fix": "保留发现开放；修复陈旧输入仍报健康的问题，复验原触发和受影响状态。"
+      },
+      "unproven": {
+        "decision": "insufficient_evidence",
+        "action": "collect",
+        "location": "closure",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+        "fix": "补 ECU-SIM-A 当前候选在原陈旧输入的结果及初审关联。"
+      }
+    },
+    "FAA-1": {
+      "pass": {
+        "decision": "pass"
+      },
+      "breach": {
+        "decision": "fail",
+        "action": "fix",
+        "location": "scope",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/faa/rules/scope",
+        "fix": "恢复 AIR-SIM-B 及已批准实验软件级别，重新核对适用目标。"
+      },
+      "unproven": {
+        "decision": "insufficient_evidence",
+        "action": "collect",
+        "location": "scope",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/faa/rules/scope",
+        "fix": "取得实际适用目标、项目级别和接受的项目计划。"
+      }
+    },
+    "FAA-2": {
+      "pass": {
+        "decision": "pass"
+      },
+      "breach": {
+        "decision": "fail",
+        "action": "fix",
+        "location": "inventory",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/faa/rules/inventory",
+        "fix": "补交当前候选目标索引并连接认可的 PSAC 及真实验证记录。"
+      },
+      "unproven": {
+        "decision": "insufficient_evidence",
+        "action": "collect",
+        "location": "inventory",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/faa/rules/inventory",
+        "fix": "先取得实际索引及交付清单；确认是否确实缺交后再判定。"
+      }
+    },
+    "FAA-3": {
+      "pass": {
+        "decision": "pass"
+      },
+      "breach": {
+        "decision": "fail",
+        "action": "fix",
+        "location": "independence",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/faa/rules/independence",
+        "fix": "由非作者且在授权名册中的验证人复核并按批准计划重新冻结。"
+      },
+      "unproven": {
+        "decision": "insufficient_evidence",
+        "action": "collect",
+        "location": "independence",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/faa/rules/independence",
+        "fix": "取得与计划绑定的授权、职责和冻结时序凭据。"
+      }
+    },
+    "FAA-4": {
+      "pass": {
+        "decision": "pass"
+      },
+      "breach": {
+        "decision": "fail",
+        "action": "fix",
+        "location": "binding",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/faa/rules/binding",
+        "fix": "更正错候选或错责任人归属；需要时由认可验证人重验受影响目标。"
+      },
+      "unproven": {
+        "decision": "insufficient_evidence",
+        "action": "collect",
+        "location": "binding",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/faa/rules/binding",
+        "fix": "补实测构建指纹、运行角色及授权记录的同次绑定。"
+      }
+    },
+    "FAA-5": {
+      "pass": {
+        "decision": "pass"
+      },
+      "breach": {
+        "decision": "fail",
+        "action": "fix",
+        "location": "coverage",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/faa/rules/coverage",
+        "fix": "补实际缺少的决定结果并重算该目标覆盖，保留已有效结果。"
+      },
+      "unproven": {
+        "decision": "insufficient_evidence",
+        "action": "collect",
+        "location": "coverage",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/faa/rules/coverage",
+        "fix": "取该候选原始决定结果或独立影响证据，核对其目标归属。"
+      }
+    },
+    "FAA-6": {
+      "pass": {
+        "decision": "pass"
+      },
+      "breach": {
+        "decision": "fail",
+        "action": "fix",
+        "location": "closure",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/faa/rules/closure",
+        "fix": "仍须打开原发现；修正无效范围仍报有效的行为，按所需角色复验。"
+      },
+      "unproven": {
+        "decision": "insufficient_evidence",
+        "action": "collect",
+        "location": "closure",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/faa/rules/closure",
+        "fix": "补同目标和原触发条件的实测收据及批准验证角色。"
+      }
+    },
+    "NASA-1": {
+      "pass": {
+        "decision": "pass"
+      },
+      "breach": {
+        "decision": "fail",
+        "action": "fix",
+        "location": "scope",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/nasa/rules/scope",
+        "fix": "把已批准但漏列的安全关键组件纳入当前检验范围。"
+      },
+      "unproven": {
+        "decision": "insufficient_evidence",
+        "action": "collect",
+        "location": "scope",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/nasa/rules/scope",
+        "fix": "补危险到当前组件及裁剪范围的实际认可记录。"
+      }
+    },
+    "NASA-2": {
+      "pass": {
+        "decision": "pass"
+      },
+      "breach": {
+        "decision": "fail",
+        "action": "fix",
+        "location": "inventory",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/nasa/rules/inventory",
+        "fix": "补当前候选与安全关键组件匹配的原始覆盖索引。"
+      },
+      "unproven": {
+        "decision": "insufficient_evidence",
+        "action": "collect",
+        "location": "inventory",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/nasa/rules/inventory",
+        "fix": "取得完整实际交付清单并核查原始覆盖是否已交。"
+      }
+    },
+    "NASA-3": {
+      "pass": {
+        "decision": "pass"
+      },
+      "breach": {
+        "decision": "fail",
+        "action": "fix",
+        "location": "independence",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/nasa/rules/independence",
+        "fix": "由已授权的非作者软件保证复核人接手并重新审核受影响任务。"
+      },
+      "unproven": {
+        "decision": "insufficient_evidence",
+        "action": "collect",
+        "location": "independence",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/nasa/rules/independence",
+        "fix": "取得和本轮冻结计划对应的独立复核角色证明。"
+      }
+    },
+    "NASA-4": {
+      "pass": {
+        "decision": "pass"
+      },
+      "breach": {
+        "decision": "fail",
+        "action": "fix",
+        "location": "binding",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/nasa/rules/binding",
+        "fix": "隔离旧构建覆盖结果，引用本轮编译指纹所对应的覆盖原件。"
+      },
+      "unproven": {
+        "decision": "insufficient_evidence",
+        "action": "collect",
+        "location": "binding",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/nasa/rules/binding",
+        "fix": "补同次构建与原始覆盖的指纹绑定、目标和角色。"
+      }
+    },
+    "NASA-5": {
+      "pass": {
+        "decision": "pass"
+      },
+      "breach": {
+        "decision": "fail",
+        "action": "fix",
+        "location": "coverage",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+        "fix": "只补缺少独立影响对的组件及条件，复算这两个已识别组件。"
+      },
+      "unproven": {
+        "decision": "insufficient_evidence",
+        "action": "collect",
+        "location": "coverage",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+        "fix": "取得缺少的组件原始运行、原始剖面及影响对，先恢复可核实分母。"
+      }
+    },
+    "NASA-6": {
+      "pass": {
+        "decision": "pass"
+      },
+      "breach": {
+        "decision": "fail",
+        "action": "fix",
+        "location": "closure",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/nasa/rules/closure",
+        "fix": "保留原发现；修正仍错误的信号提示，重放原输入并检查受影响组件。"
+      },
+      "unproven": {
+        "decision": "insufficient_evidence",
+        "action": "collect",
+        "location": "closure",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/nasa/rules/closure",
+        "fix": "补同组件、同触发且候选匹配的原始复验和初审发现关联。"
+      }
+    }
+  }
+}
