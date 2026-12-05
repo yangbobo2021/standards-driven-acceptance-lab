@@ -1,0 +1,179 @@
+{
+  "sample-02": {
+    "case_id": "sample-02",
+    "profile": "epub-a11y-1.1-discoverability",
+    "scope": "The single-volume Reading Room Guide EPUB. Review §2.2–2.3 package discoverability only.",
+    "reviewer": "Codex 独立盲审代理（native_deliverable_blind_review）",
+    "sources": [
+      "https://www.w3.org/TR/2024/REC-epub-a11y-11-20241017/#sec-discovery"
+    ],
+    "scope_notes": [
+      "复核补版配置已明确 §2.3 覆盖 ZIP 内和外部的链接记录。"
+    ],
+    "checks": [
+      {
+        "requirement": "消费者发布原件与 OPF 定位",
+        "status": "pass",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/guide.epub!META-INF/container.xml",
+          "consumer/guide.epub!OPS/guide.opf/metadata"
+        ],
+        "reason": "从完整接收方视图取得成品 EPUB，SHA-256 为 8546a131b77a2bcf0eafed79aec5aadb081b90b78cca40e236a9adfea0ffa8e6。container.xml 指向 OPS/guide.opf。"
+      },
+      {
+        "requirement": "EPUB Accessibility 1.1 §2.2–2.3，三个必须属性直接写入 EPUB Package Document",
+        "status": "fail",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/guide.epub!META-INF/container.xml",
+          "consumer/guide.epub!OPS/guide.opf/metadata",
+          "consumer/guide.epub!OPS/guide.opf/metadata/link[@rel=record]",
+          "consumer/guide.epub!OPS/catalog.json",
+          "consumer/catalog.json"
+        ],
+        "reason": "OPF 缺少 schema:accessMode、schema:accessibilityFeature 和 schema:accessibilityHazard。三个属性均在 OPF 链接的包内 JSON-LD 和同内容的渠道副本中。"
+      }
+    ],
+    "findings": [
+      {
+        "kind": "fail",
+        "location": "consumer/guide.epub!OPS/guide.opf/metadata",
+        "basis": "EPUB Accessibility 1.1 §2.2–2.3，三个必须属性直接写入 EPUB Package Document",
+        "observed": "OPF 缺少 schema:accessMode、schema:accessibilityFeature 和 schema:accessibilityHazard。三个属性均在 OPF 链接的包内 JSON-LD 和同内容的渠道副本中。",
+        "impact": "实际 Package Document 未提供必需的可发现性元数据。",
+        "fix": "在 OPF metadata 直接写入 schema:accessMode=textual、schema:accessibilityFeature=tableOfContents、schema:accessibilityHazard=none。重新打包，从接收渠道取件后沿 container.xml 解析验证。"
+      }
+    ],
+    "decision": "fail"
+  },
+  "sample-04": {
+    "case_id": "sample-04",
+    "profile": "dicom-ps3.2-2026c-dimse-statement",
+    "scope": "Synthetic Lumen Image Gateway 2.1 release, with a declared DIMSE claim. Review only provision of a substantive Conformance Statement and Annex N.0 cover identity and date. Complete Annex N layout and implementation behavior are outside this assessment.",
+    "reviewer": "Codex 独立盲审代理（native_deliverable_blind_review）",
+    "sources": [
+      "https://dicom.nema.org/medical/dicom/2026c/output/html/part02.html",
+      "https://dicom.nema.org/medical/dicom/2026c/output/chtml/part02/chapter_N.html"
+    ],
+    "scope_notes": [
+      "按补版案例核对实质性声明的实际提供及 N.0 封面身份和日期。审查读取声明所述 Verification 行为，完整模板版式和实际协议行为在本次范围之外。"
+    ],
+    "checks": [
+      {
+        "requirement": "集成方可取得并打开含 Verification 实现说明的单一声明文件",
+        "status": "pass",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/conformance-statement.html#intro",
+          "consumer/conformance-statement.html#overview",
+          "consumer/conformance-statement.html#model",
+          "consumer/conformance-statement.html#services",
+          "consumer/conformance-statement.html#configuration",
+          "consumer/conformance-statement.html#transport"
+        ],
+        "reason": "单一 HTML 可直接打开。正文面向系统集成方，给出 Verification SOP 类及传输语法、SCU=Y/SCP=N、LUMEN_ECHO 外发关联、C-ECHO 返回及失败处理、AE/地址与超时配置。"
+      },
+      {
+        "requirement": "DICOM PS3.2 2026c §6、§7.1.1，提供有 Verification 实现说明、面向集成方的声明，覆盖 release 2.1",
+        "status": "fail",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/conformance-statement.html#version",
+          "consumer/product.json#/commercial_name，#/version，#/interface_claim",
+          "consumer/conformance-statement.html#intro"
+        ],
+        "reason": "候选为 Lumen Image Gateway 2.1，封面标为 Lumen Image Gateway 2.0。 正文写明描述封面所列发行版本。"
+      },
+      {
+        "requirement": "DICOM PS3.2 2026c 附录 N.0，封面商业名称及版本与候选匹配",
+        "status": "fail",
+        "evidence": [
+          "consumer/conformance-statement.html#product",
+          "consumer/conformance-statement.html#version",
+          "consumer/product.json#/commercial_name，#/version，#/interface_claim"
+        ],
+        "reason": "候选为 Lumen Image Gateway 2.1，封面标为 Lumen Image Gateway 2.0。"
+      },
+      {
+        "requirement": "DICOM PS3.2 2026c 附录 N.0，封面包含文件日期",
+        "status": "pass",
+        "evidence": [
+          "consumer/conformance-statement.html#cover/time"
+        ],
+        "reason": "封面可见日期为 December 1, 2026，datetime 为 2026-12-01。"
+      }
+    ],
+    "findings": [
+      {
+        "kind": "fail",
+        "location": "consumer/conformance-statement.html#version；consumer/product.json#/version",
+        "basis": "DICOM PS3.2 2026c 附录 N.0，封面商业名称及版本与候选匹配；DICOM PS3.2 2026c §6、§7.1.1，提供有 Verification 实现说明、面向集成方的声明",
+        "observed": "候选为 Lumen Image Gateway 2.1，封面标为 Lumen Image Gateway 2.0。。正文声明适用于封面所列版本。",
+        "impact": "集成方实际取得的 2.0 声明没有覆盖所验 2.1 候选。",
+        "fix": "交付覆盖 2.1 的实质性声明，在接收方同一发布视图中重新取得原件，对照候选身份、日期及正文。"
+      }
+    ],
+    "decision": "fail"
+  },
+  "sample-07": {
+    "case_id": "sample-07",
+    "profile": "dicom-ps3.2-2026c-dimse-statement",
+    "scope": "Synthetic Lumen Image Gateway 2.1 release, with a declared DIMSE claim. Review only provision of a substantive Conformance Statement and Annex N.0 cover identity and date. Complete Annex N layout and implementation behavior are outside this assessment.",
+    "reviewer": "Codex 独立盲审代理（native_deliverable_blind_review）",
+    "sources": [
+      "https://dicom.nema.org/medical/dicom/2026c/output/html/part02.html",
+      "https://dicom.nema.org/medical/dicom/2026c/output/chtml/part02/chapter_N.html"
+    ],
+    "scope_notes": [
+      "按补版案例核对实质性声明的实际提供及 N.0 封面身份和日期。审查读取声明所述 Verification 行为，完整模板版式和实际协议行为在本次范围之外。"
+    ],
+    "checks": [
+      {
+        "requirement": "集成方可取得并打开含 Verification 实现说明的单一声明文件",
+        "status": "pass",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/conformance-statement.html#intro",
+          "consumer/conformance-statement.html#overview",
+          "consumer/conformance-statement.html#model",
+          "consumer/conformance-statement.html#services",
+          "consumer/conformance-statement.html#configuration",
+          "consumer/conformance-statement.html#transport"
+        ],
+        "reason": "单一 HTML 可直接打开。正文面向系统集成方，给出 Verification SOP 类及传输语法、SCU=Y/SCP=N、LUMEN_ECHO 外发关联、C-ECHO 返回及失败处理、AE/地址与超时配置。"
+      },
+      {
+        "requirement": "DICOM PS3.2 2026c §6、§7.1.1，提供有 Verification 实现说明、面向集成方的声明，覆盖 release 2.1",
+        "status": "pass",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/conformance-statement.html#version",
+          "consumer/product.json#/commercial_name，#/version，#/interface_claim",
+          "consumer/conformance-statement.html#intro"
+        ],
+        "reason": "候选为 Lumen Image Gateway 2.1，封面标为 Lumen Image Gateway 2.1。 正文写明描述封面所列发行版本。"
+      },
+      {
+        "requirement": "DICOM PS3.2 2026c 附录 N.0，封面商业名称及版本与候选匹配",
+        "status": "pass",
+        "evidence": [
+          "consumer/conformance-statement.html#product",
+          "consumer/conformance-statement.html#version",
+          "consumer/product.json#/commercial_name，#/version，#/interface_claim"
+        ],
+        "reason": "候选为 Lumen Image Gateway 2.1，封面标为 Lumen Image Gateway 2.1。"
+      },
+      {
+        "requirement": "DICOM PS3.2 2026c 附录 N.0，封面包含文件日期",
+        "status": "pass",
+        "evidence": [
+          "consumer/conformance-statement.html#cover/time"
+        ],
+        "reason": "封面可见日期为 December 1, 2026，datetime 为 2026-12-01。"
+      }
+    ],
+    "findings": [],
+    "decision": "pass"
+  }
+}

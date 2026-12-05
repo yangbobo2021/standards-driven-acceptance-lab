@@ -1,7 +1,70 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
-<head><title>DICOM Conformance Statement</title></head>
-<body><header id="cover"><h1>DICOM Conformance Statement</h1>
-<p id="product">Lumen Image Gateway</p><p id="version">2.1</p>
-<time datetime="2026-12-01">December 1, 2026</time></header>
-<p>This synthetic publication keeps only the cover for a scoped template exercise.</p>
-</body></html>
+<head><title>DICOM Conformance Statement · Lumen Image Gateway</title></head>
+<body>
+<header id="cover">
+  <h1>DICOM Conformance Statement</h1>
+  <p id="product">Lumen Image Gateway</p>
+  <p id="version">2.1</p>
+  <time datetime="2026-12-01">December 1, 2026</time>
+  <p>Optional modules: none. Issuer: Lumen Integration Lab, a fictional organization.</p>
+</header>
+<main>
+  <section id="overview">
+    <h2>1 Overview</h2>
+    <p>In this synthetic product model, the gateway checks whether a configured DICOM peer
+      accepts a Verification request. The gateway has one outbound application entity.</p>
+    <table>
+      <caption>1-1 Verification capabilities for this release</caption>
+      <thead><tr><th>SOP class</th><th>Transfer syntax</th><th>SCU</th><th>SCP</th></tr></thead>
+      <tbody><tr><td>Verification, 1.2.840.10008.1.1</td>
+        <td>Implicit VR Little Endian, 1.2.840.10008.1.2</td><td>Y</td><td>N</td></tr></tbody>
+    </table>
+    <p>Storage, Web, media, real-time video and de-identification: N/A.</p>
+  </section>
+  <section id="contents">
+    <h2>2 Table of Contents</h2>
+    <ol>
+      <li><a href="#intro">Introduction</a></li>
+      <li><a href="#model">Implementation</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#configuration">Configuration</a></li>
+      <li><a href="#transport">Communication</a></li>
+      <li><a href="#security">Security</a></li>
+    </ol>
+  </section>
+  <section id="intro">
+    <h2>3 Introduction</h2>
+    <p>For system integrators evaluating whether a peer can respond to verification requests.
+      This synthetic statement describes the listed release and its Verification activity.</p>
+  </section>
+  <section id="model">
+    <h2>4 Implementation</h2>
+    <p>Local action: operator selects Verify. The LUMEN_ECHO application entity opens an outbound
+      association to a configured peer Verification SCP. The peer result is displayed to the operator.</p>
+  </section>
+  <section id="services">
+    <h2>5 Services</h2>
+    <p>After association, the gateway issues C-ECHO and reports the returned status. When the remote
+      peer rejects the association or the response times out, the operator receives a verification failure.
+      The gateway does not accept inbound DIMSE associations.</p>
+  </section>
+  <section id="configuration">
+    <h2>6 Configuration</h2>
+    <p>Local AE title defaults to LUMEN_ECHO. The integrator supplies a remote AE title, host and port.
+      The configured response timeout is 10 seconds by default.</p>
+  </section>
+  <section id="transport">
+    <h2>7 Communication</h2>
+    <p>Outbound DIMSE over TCP/IP. No offline media, web or streaming endpoints are implemented.</p>
+  </section>
+  <section id="security">
+    <h2>8 Security</h2>
+    <p>The modeled laboratory setup uses a local test network. DICOM Security Profiles: N/A.</p>
+  </section>
+  <section id="iod">
+    <h2>Information objects — N/A</h2>
+    <p>N/A. The Verification activity does not create DICOM instances.</p>
+  </section>
+</main>
+</body>
+</html>

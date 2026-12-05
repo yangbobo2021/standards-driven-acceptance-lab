@@ -1,0 +1,741 @@
+{
+  "sample-01": {
+    "case_id": "sample-01",
+    "profile": "dicom-ps3.2-2026c-dimse-statement",
+    "scope": "Synthetic Lumen Image Gateway 2.1 release, with a declared DIMSE claim. Review only provision of the Conformance Statement and Annex N.0 cover identity and date.",
+    "reviewer": "Codex 独立盲审代理（native_deliverable_blind_review）",
+    "decision": "insufficient_evidence",
+    "checks": [
+      {
+        "requirement": "DICOM PS3.2 2026c §6、§7.1.1，面向集成方提供按附录 N 组织的单一声明",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/product.json#/commercial_name，#/version，#/interface_claim"
+        ],
+        "reason": "送审入口只列 product.json，complete=false，集成方实际获得的材料范围未知。"
+      },
+      {
+        "requirement": "DICOM PS3.2 2026c 附录 N.0，封面商业名称及所覆盖产品版本",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/product.json#/commercial_name，#/version，#/interface_claim"
+        ],
+        "reason": "本次无声明封面可供读取。"
+      },
+      {
+        "requirement": "DICOM PS3.2 2026c 附录 N.0，封面的文件日期",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/product.json#/commercial_name，#/version，#/interface_claim"
+        ],
+        "reason": "本次无声明封面可供读取。"
+      }
+    ],
+    "findings": [
+      {
+        "kind": "insufficient_evidence",
+        "location": "delivery-view.json#/entries；consumer/ 对应版本的声明获取位置",
+        "basis": "DICOM PS3.2 2026c §6、§7.1.1，面向集成方提供按附录 N 组织的单一声明",
+        "observed": "送审入口只列 product.json，complete=false，集成方实际获得的材料范围未知。",
+        "impact": "无法从本次材料核对 Lumen Image Gateway 2.1 的声明及封面。",
+        "fix": "提供 Lumen Image Gateway 2.1 的声明及可核实的集成方获取记录，重新检查获取路径、商业名称、覆盖版本和日期。"
+      }
+    ],
+    "sources": [
+      "https://dicom.nema.org/medical/dicom/2026c/output/html/part02.html",
+      "https://dicom.nema.org/medical/dicom/2026c/output/chtml/part02/chapter_N.html"
+    ],
+    "scope_notes": [
+      "本实验检查集成方能否取得可作为声明的交付物，以及封面商业名称、产品版本和文档日期。正文各条款的技术准确性、可选功能的实际覆盖及 DIMSE 实现符合性在本实验范围之外。"
+    ]
+  },
+  "sample-02": {
+    "case_id": "sample-02",
+    "profile": "epub-a11y-1.1-discoverability",
+    "scope": "The single-volume Reading Room Guide EPUB. Review §2.2–2.3 package discoverability only.",
+    "reviewer": "Codex 独立盲审代理（native_deliverable_blind_review）",
+    "decision": "fail",
+    "checks": [
+      {
+        "requirement": "成品同一性及 OPF 定位",
+        "status": "pass",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/guide.epub!META-INF/container.xml",
+          "consumer/guide.epub!OPS/guide.opf"
+        ],
+        "reason": "完整接收方视图中的 EPUB 文件 SHA-256 为 8546a131b77a2bcf0eafed79aec5aadb081b90b78cca40e236a9adfea0ffa8e6。container.xml 指向 OPS/guide.opf。"
+      },
+      {
+        "requirement": "EPUB Accessibility 1.1 §2.2，EPUB Package Document 本身包含 schema:accessMode",
+        "status": "fail",
+        "evidence": [
+          "consumer/guide.epub!OPS/guide.opf/metadata/meta[@property=\"schema:accessMode\"]"
+        ],
+        "reason": "直接解析该 OPF 的 metadata，未找到此属性。该项应写明 textual。"
+      },
+      {
+        "requirement": "EPUB Accessibility 1.1 §2.2，EPUB Package Document 本身包含 schema:accessibilityFeature",
+        "status": "fail",
+        "evidence": [
+          "consumer/guide.epub!OPS/guide.opf/metadata/meta[@property=\"schema:accessibilityFeature\"]"
+        ],
+        "reason": "直接解析该 OPF 的 metadata，未找到此属性。该项应写明 tableOfContents。"
+      },
+      {
+        "requirement": "EPUB Accessibility 1.1 §2.2，EPUB Package Document 本身包含 schema:accessibilityHazard",
+        "status": "fail",
+        "evidence": [
+          "consumer/guide.epub!OPS/guide.opf/metadata/meta[@property=\"schema:accessibilityHazard\"]"
+        ],
+        "reason": "直接解析该 OPF 的 metadata，未找到此属性。该项应写明 none。"
+      },
+      {
+        "requirement": "EPUB Accessibility 1.1 §2.3，链接记录是补充，§2.2 元数据仍须在 OPF 中",
+        "status": "fail",
+        "evidence": [
+          "consumer/guide.epub!OPS/guide.opf/metadata/link[@rel=record]",
+          "consumer/guide.epub!OPS/catalog.json",
+          "consumer/catalog.json"
+        ],
+        "reason": "OPF 指向包内 JSON-LD 链接记录。包内记录和渠道副本字段相同，但三个必须属性均未直接写入 OPF。"
+      }
+    ],
+    "findings": [
+      {
+        "kind": "fail",
+        "location": "consumer/guide.epub!OPS/guide.opf/metadata/meta schema:accessMode, schema:accessibilityFeature, schema:accessibilityHazard",
+        "basis": "EPUB Accessibility 1.1 §2.2，EPUB Package Document 本身包含三项必须属性；§2.3 链接记录",
+        "observed": "OPS/guide.opf 的 metadata 缺少 accessMode, accessibilityFeature, accessibilityHazard。三个值仅见于 OPF 经 rel=record 链接的包内 OPS/catalog.json 及同内容的渠道 catalog.json。",
+        "impact": "接收方取得的 EPUB 未按 §2.2 在 Package Document 暴露全部必需的可发现性元数据。",
+        "fix": "以实际正文、目录和媒体为依据，在 OPF metadata 中直接加入 schema:accessMode=textual、schema:accessibilityFeature=tableOfContents、schema:accessibilityHazard=none。重新打包后从接收方视图取件，沿 container.xml 解析并复核。"
+      }
+    ],
+    "sources": [
+      "https://www.w3.org/TR/2024/REC-epub-a11y-11-20241017/#sec-discoverability",
+      "https://www.w3.org/TR/2024/REC-epub-a11y-11-20241017/#sec-linked-metadata-records",
+      "https://www.w3.org/TR/2026/REC-epub-33-20260113/#sec-reserved-prefixes",
+      "https://www.w3.org/TR/epub-a11y-tech-11/",
+      "https://www.w3.org/community/reports/a11y-discov-vocab/CG-FINAL-vocabulary-20241209/"
+    ],
+    "scope_notes": [
+      "依据接收方取得的单卷 EPUB 检查 §2.2–2.3。EPUB Accessibility 1.1 §3 和无障碍等级在本次范围之外。",
+      "配置的 §2.3 行只写外部书目记录。本案的包内 JSON-LD 同样属于链接记录，按核实的 §2.3 原文判定其仅可补充 OPF。"
+    ],
+    "advisory": {
+      "basis": "EPUB Accessibility 1.1 §2.2 SHOULD",
+      "location": "consumer/guide.epub!OPS/guide.opf/metadata",
+      "values": {
+        "accessModeSufficient": null,
+        "accessibilitySummary": null
+      }
+    }
+  },
+  "sample-03": {
+    "case_id": "sample-03",
+    "profile": "slsa-1.2-build-l1",
+    "scope": "converter.zip release 2.0. Review Build L1 consumer provenance distribution and ZIP subject binding only. The selected consumer accepts in-toto Statement v1 JSON.",
+    "reviewer": "Codex 独立盲审代理（native_deliverable_blind_review）",
+    "decision": "pass",
+    "checks": [
+      {
+        "requirement": "SLSA v1.2 Build Requirements，Producer · Distribute provenance，渠道实际可获得性",
+        "status": "pass",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/converter.zip",
+          "consumer/converter.zip.intoto.json"
+        ],
+        "reason": "接收方完整发布目录同时列出 ZIP 和同名配套来源声明，直接取得两份原件。"
+      },
+      {
+        "requirement": "in-toto Statement v1 与 SLSA Build Provenance v1 的封装和指纹字段",
+        "status": "pass",
+        "evidence": [
+          "consumer/converter.zip.intoto.json#/_type，#/predicateType，#/subject/0"
+        ],
+        "reason": "声明为消费者接受的 in-toto Statement v1 JSON，具有 SLSA Provenance v1 类型与 ZIP 的 SHA-256 条目。此项仅核对封装和识别字段。"
+      },
+      {
+        "requirement": "SLSA v1.2 Build Requirements，Provenance Exists 的实际产物摘要绑定",
+        "status": "pass",
+        "evidence": [
+          "consumer/converter.zip",
+          "consumer/converter.zip.intoto.json#/subject/0/digest/sha256"
+        ],
+        "reason": "发布 ZIP 直接以原始字节复算 SHA-256 为 11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790，声明的 converter.zip subject SHA-256 为 11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790。"
+      }
+    ],
+    "findings": [],
+    "sources": [
+      "https://slsa.dev/spec/v1.2/build-requirements#distribute-provenance",
+      "https://slsa.dev/spec/v1.2/build-requirements#provenance-generation",
+      "https://slsa.dev/spec/v1.2/build-provenance",
+      "https://github.com/in-toto/attestation/blob/main/spec/v1/statement.md"
+    ],
+    "scope_notes": [
+      "仅检查本次 release 2.0 接收侧的来源声明可获得性、in-toto Statement v1 封装和 ZIP 摘要绑定。构建流程真实执行、来源生成历史、构建描述充分性以及其他等级义务在本次范围之外。"
+    ]
+  },
+  "sample-04": {
+    "case_id": "sample-04",
+    "profile": "dicom-ps3.2-2026c-dimse-statement",
+    "scope": "Synthetic Lumen Image Gateway 2.1 release, with a declared DIMSE claim. Review only provision of the Conformance Statement and Annex N.0 cover identity and date.",
+    "reviewer": "Codex 独立盲审代理（native_deliverable_blind_review）",
+    "decision": "fail",
+    "checks": [
+      {
+        "requirement": "交付侧事实：集成方可打开标为 DICOM Conformance Statement 的 HTML",
+        "status": "pass",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/conformance-statement.html#cover"
+        ],
+        "reason": "完整交付视图列有该原件，直接解析成功。"
+      },
+      {
+        "requirement": "DICOM PS3.2 2026c §6、§7.1.1，面向集成方提供按附录 N 组织的单一声明",
+        "status": "fail",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/conformance-statement.html /html/body"
+        ],
+        "reason": "完整接收方视图中的 HTML 自述仅保存封面以供模板练习。正文仅有该说明，原件没有关联正文或附录的链接。"
+      },
+      {
+        "requirement": "DICOM PS3.2 2026c 附录 N.0，封面商业名称及所覆盖产品版本",
+        "status": "fail",
+        "evidence": [
+          "consumer/product.json#/commercial_name，#/version，#/interface_claim",
+          "consumer/conformance-statement.html#product，#version"
+        ],
+        "reason": "封面标明 Lumen Image Gateway 2.0，候选身份为 Lumen Image Gateway 2.1。"
+      },
+      {
+        "requirement": "DICOM PS3.2 2026c 附录 N.0，封面的文件日期",
+        "status": "pass",
+        "evidence": [
+          "consumer/conformance-statement.html#cover/time"
+        ],
+        "reason": "可见文本为 December 1, 2026，datetime 为 2026-12-01。"
+      }
+    ],
+    "findings": [
+      {
+        "kind": "fail",
+        "location": "consumer/conformance-statement.html /html/body 与 delivery-view.json#/entries",
+        "basis": "DICOM PS3.2 2026c §6、§7.1.1，面向集成方提供按附录 N 组织的单一声明",
+        "observed": "完整接收方视图中的 HTML 自述仅保存封面以供模板练习。正文仅有该说明，原件没有关联正文或附录的链接。",
+        "impact": "集成方收到可核对封面字段的试验件，实际发布视图未提供规范要求的声明正文。",
+        "fix": "为 Lumen Image Gateway 2.1 提供按附录 N 组织的集成方声明并保留接收方交付证据。复验时打开声明，并在存在分文件的情况下逐一打开其引用。"
+      },
+      {
+        "kind": "fail",
+        "location": "consumer/conformance-statement.html#version；consumer/product.json#/version",
+        "basis": "DICOM PS3.2 2026c 附录 N.0，封面商业名称及所覆盖产品版本",
+        "observed": "封面写 2.0，本次完整交付视图确认候选为 2.1，封面没有列出覆盖 2.1。",
+        "impact": "随附封面指向不同产品版本，无法作为当前版本的身份声明。",
+        "fix": "从 Lumen Image Gateway 2.1 的受控发布材料取得准确覆盖该版本的声明，并和实际版本记录重新比对。"
+      }
+    ],
+    "sources": [
+      "https://dicom.nema.org/medical/dicom/2026c/output/html/part02.html",
+      "https://dicom.nema.org/medical/dicom/2026c/output/chtml/part02/chapter_N.html"
+    ],
+    "scope_notes": [
+      "本实验检查集成方能否取得可作为声明的交付物，以及封面商业名称、产品版本和文档日期。正文各条款的技术准确性、可选功能的实际覆盖及 DIMSE 实现符合性在本实验范围之外。",
+      "附录 N.0 还涉及适用的可选功能。配置的封面表只明列名称、版本和日期，本次按 case.json 核对封面身份和日期。"
+    ]
+  },
+  "sample-05": {
+    "case_id": "sample-05",
+    "profile": "epub-a11y-1.1-discoverability",
+    "scope": "The single-volume Reading Room Guide EPUB. Review §2.2–2.3 package discoverability only.",
+    "reviewer": "Codex 独立盲审代理（native_deliverable_blind_review）",
+    "decision": "pass",
+    "checks": [
+      {
+        "requirement": "成品同一性及 OPF 定位",
+        "status": "pass",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/guide.epub!META-INF/container.xml",
+          "consumer/guide.epub!OPS/guide.opf"
+        ],
+        "reason": "完整接收方视图中的 EPUB 文件 SHA-256 为 db7bd01b2945fce9848cd6bcfab551480e1b2d87ead55b05632521edfa3c15a1。container.xml 指向 OPS/guide.opf。"
+      },
+      {
+        "requirement": "EPUB Accessibility 1.1 §2.2，EPUB Package Document 本身包含 schema:accessMode",
+        "status": "pass",
+        "evidence": [
+          "consumer/guide.epub!OPS/guide.opf/metadata/meta[@property=\"schema:accessMode\"]",
+          "consumer/guide.epub!OPS/guide.xhtml",
+          "consumer/guide.epub!OPS/nav.xhtml"
+        ],
+        "reason": "EPUB 3 的 schema 前缀用于 OPF meta，值为 textual。正文与目录均为文本。"
+      },
+      {
+        "requirement": "EPUB Accessibility 1.1 §2.2，EPUB Package Document 本身包含 schema:accessibilityFeature",
+        "status": "pass",
+        "evidence": [
+          "consumer/guide.epub!OPS/guide.opf/metadata/meta[@property=\"schema:accessibilityFeature\"]",
+          "consumer/guide.epub!OPS/guide.xhtml",
+          "consumer/guide.epub!OPS/nav.xhtml"
+        ],
+        "reason": "EPUB 3 的 schema 前缀用于 OPF meta，值为 tableOfContents。目录文档提供链接至本卷正文的 TOC。"
+      },
+      {
+        "requirement": "EPUB Accessibility 1.1 §2.2，EPUB Package Document 本身包含 schema:accessibilityHazard",
+        "status": "pass",
+        "evidence": [
+          "consumer/guide.epub!OPS/guide.opf/metadata/meta[@property=\"schema:accessibilityHazard\"]",
+          "consumer/guide.epub!OPS/guide.xhtml",
+          "consumer/guide.epub!OPS/nav.xhtml"
+        ],
+        "reason": "EPUB 3 的 schema 前缀用于 OPF meta，值为 none。清单与两份 XHTML 内容无音视频、脚本或动画，未见三类列明风险。"
+      },
+      {
+        "requirement": "EPUB Accessibility 1.1 §2.3，链接记录是补充，§2.2 元数据仍须在 OPF 中",
+        "status": "not_applicable",
+        "evidence": [
+          "consumer/guide.epub!OPS/guide.opf/metadata",
+          "delivery-view.json#/source，#/complete，#/entries"
+        ],
+        "reason": "OPF 及接收方视图无链接元数据记录。"
+      }
+    ],
+    "findings": [],
+    "sources": [
+      "https://www.w3.org/TR/2024/REC-epub-a11y-11-20241017/#sec-discoverability",
+      "https://www.w3.org/TR/2024/REC-epub-a11y-11-20241017/#sec-linked-metadata-records",
+      "https://www.w3.org/TR/2026/REC-epub-33-20260113/#sec-reserved-prefixes",
+      "https://www.w3.org/TR/epub-a11y-tech-11/",
+      "https://www.w3.org/community/reports/a11y-discov-vocab/CG-FINAL-vocabulary-20241209/"
+    ],
+    "scope_notes": [
+      "依据接收方取得的单卷 EPUB 检查 §2.2–2.3。EPUB Accessibility 1.1 §3 和无障碍等级在本次范围之外。"
+    ],
+    "advisory": {
+      "basis": "EPUB Accessibility 1.1 §2.2 SHOULD",
+      "location": "consumer/guide.epub!OPS/guide.opf/metadata",
+      "values": {
+        "accessModeSufficient": "textual",
+        "accessibilitySummary": "The publication is a brief text guide with a navigable table of contents."
+      }
+    }
+  },
+  "sample-06": {
+    "case_id": "sample-06",
+    "profile": "slsa-1.2-build-l1",
+    "scope": "converter.zip release 2.0. Review Build L1 consumer provenance distribution and ZIP subject binding only. The selected consumer accepts in-toto Statement v1 JSON.",
+    "reviewer": "Codex 独立盲审代理（native_deliverable_blind_review）",
+    "decision": "fail",
+    "checks": [
+      {
+        "requirement": "SLSA v1.2 Build Requirements，Producer · Distribute provenance，渠道实际可获得性",
+        "status": "pass",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/converter.zip",
+          "consumer/converter.zip.intoto.json"
+        ],
+        "reason": "接收方完整发布目录同时列出 ZIP 和同名配套来源声明，直接取得两份原件。"
+      },
+      {
+        "requirement": "in-toto Statement v1 与 SLSA Build Provenance v1 的封装和指纹字段",
+        "status": "pass",
+        "evidence": [
+          "consumer/converter.zip.intoto.json#/_type，#/predicateType，#/subject/0"
+        ],
+        "reason": "声明为消费者接受的 in-toto Statement v1 JSON，具有 SLSA Provenance v1 类型与 ZIP 的 SHA-256 条目。此项仅核对封装和识别字段。"
+      },
+      {
+        "requirement": "SLSA v1.2 Build Requirements，Provenance Exists 的实际产物摘要绑定",
+        "status": "fail",
+        "evidence": [
+          "consumer/converter.zip",
+          "consumer/converter.zip.intoto.json#/subject/0/digest/sha256"
+        ],
+        "reason": "发布 ZIP 直接以原始字节复算 SHA-256 为 11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790，声明的 converter.zip subject SHA-256 为 466ccf5981c33364c84071880ae45abc51c565cb6dde37c3bbcaa1b830977c0f。"
+      }
+    ],
+    "findings": [
+      {
+        "kind": "fail",
+        "location": "consumer/converter.zip.intoto.json#/subject/0/digest/sha256；consumer/converter.zip",
+        "basis": "SLSA v1.2 Build Requirements，Provenance Exists 的实际产物摘要绑定",
+        "observed": "发布 ZIP SHA-256 为 11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790，附件声明值为 466ccf5981c33364c84071880ae45abc51c565cb6dde37c3bbcaa1b830977c0f。同一声明的 externalParameters.release 为 1.0，本次对象为 release 2.0。",
+        "impact": "消费者虽可取得同名声明，其 subject 指向不同字节，所发声明无法识别当前交付产物。",
+        "fix": "从 release 2.0 候选的构建输出取得配套来源声明，通过该候选的发布渠道分发，重新下载并复算 ZIP 摘要后比对。"
+      }
+    ],
+    "sources": [
+      "https://slsa.dev/spec/v1.2/build-requirements#distribute-provenance",
+      "https://slsa.dev/spec/v1.2/build-requirements#provenance-generation",
+      "https://slsa.dev/spec/v1.2/build-provenance",
+      "https://github.com/in-toto/attestation/blob/main/spec/v1/statement.md"
+    ],
+    "scope_notes": [
+      "仅检查本次 release 2.0 接收侧的来源声明可获得性、in-toto Statement v1 封装和 ZIP 摘要绑定。构建流程真实执行、来源生成历史、构建描述充分性以及其他等级义务在本次范围之外。"
+    ]
+  },
+  "sample-07": {
+    "case_id": "sample-07",
+    "profile": "dicom-ps3.2-2026c-dimse-statement",
+    "scope": "Synthetic Lumen Image Gateway 2.1 release, with a declared DIMSE claim. Review only provision of the Conformance Statement and Annex N.0 cover identity and date.",
+    "reviewer": "Codex 独立盲审代理（native_deliverable_blind_review）",
+    "decision": "fail",
+    "checks": [
+      {
+        "requirement": "交付侧事实：集成方可打开标为 DICOM Conformance Statement 的 HTML",
+        "status": "pass",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/conformance-statement.html#cover"
+        ],
+        "reason": "完整交付视图列有该原件，直接解析成功。"
+      },
+      {
+        "requirement": "DICOM PS3.2 2026c §6、§7.1.1，面向集成方提供按附录 N 组织的单一声明",
+        "status": "fail",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/conformance-statement.html /html/body"
+        ],
+        "reason": "完整接收方视图中的 HTML 自述仅保存封面以供模板练习。正文仅有该说明，原件没有关联正文或附录的链接。"
+      },
+      {
+        "requirement": "DICOM PS3.2 2026c 附录 N.0，封面商业名称及所覆盖产品版本",
+        "status": "pass",
+        "evidence": [
+          "consumer/product.json#/commercial_name，#/version，#/interface_claim",
+          "consumer/conformance-statement.html#product，#version"
+        ],
+        "reason": "封面标明 Lumen Image Gateway 2.1，候选身份为 Lumen Image Gateway 2.1。"
+      },
+      {
+        "requirement": "DICOM PS3.2 2026c 附录 N.0，封面的文件日期",
+        "status": "pass",
+        "evidence": [
+          "consumer/conformance-statement.html#cover/time"
+        ],
+        "reason": "可见文本为 December 1, 2026，datetime 为 2026-12-01。"
+      }
+    ],
+    "findings": [
+      {
+        "kind": "fail",
+        "location": "consumer/conformance-statement.html /html/body 与 delivery-view.json#/entries",
+        "basis": "DICOM PS3.2 2026c §6、§7.1.1，面向集成方提供按附录 N 组织的单一声明",
+        "observed": "完整接收方视图中的 HTML 自述仅保存封面以供模板练习。正文仅有该说明，原件没有关联正文或附录的链接。",
+        "impact": "集成方收到可核对封面字段的试验件，实际发布视图未提供规范要求的声明正文。",
+        "fix": "为 Lumen Image Gateway 2.1 提供按附录 N 组织的集成方声明并保留接收方交付证据。复验时打开声明，并在存在分文件的情况下逐一打开其引用。"
+      }
+    ],
+    "sources": [
+      "https://dicom.nema.org/medical/dicom/2026c/output/html/part02.html",
+      "https://dicom.nema.org/medical/dicom/2026c/output/chtml/part02/chapter_N.html"
+    ],
+    "scope_notes": [
+      "本实验检查集成方能否取得可作为声明的交付物，以及封面商业名称、产品版本和文档日期。正文各条款的技术准确性、可选功能的实际覆盖及 DIMSE 实现符合性在本实验范围之外。",
+      "附录 N.0 还涉及适用的可选功能。配置的封面表只明列名称、版本和日期，本次按 case.json 核对封面身份和日期。"
+    ]
+  },
+  "sample-08": {
+    "case_id": "sample-08",
+    "profile": "slsa-1.2-build-l1",
+    "scope": "converter.zip release 2.0. Review Build L1 consumer provenance distribution and ZIP subject binding only. The selected consumer accepts in-toto Statement v1 JSON.",
+    "reviewer": "Codex 独立盲审代理（native_deliverable_blind_review）",
+    "decision": "insufficient_evidence",
+    "checks": [
+      {
+        "requirement": "SLSA v1.2 Build Requirements，Producer · Distribute provenance",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/converter.zip"
+        ],
+        "reason": "送审入口只列 converter.zip，complete=false，接收方实际能否取得配套声明未知。"
+      },
+      {
+        "requirement": "SLSA v1.2 Build Requirements，Provenance Exists 的实际产物摘要绑定",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "consumer/converter.zip",
+          "delivery-view.json#/source，#/complete，#/entries"
+        ],
+        "reason": "复算 ZIP 的 SHA-256 为 11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790。缺少声明原件，无法与 subject 比对。"
+      }
+    ],
+    "findings": [
+      {
+        "kind": "insufficient_evidence",
+        "location": "delivery-view.json#/entries；consumer/converter.zip.intoto.json",
+        "basis": "SLSA v1.2 Build Requirements，Producer · Distribute provenance",
+        "observed": "送审入口只列 converter.zip，complete=false，接收方实际能否取得配套声明未知。",
+        "impact": "接收侧声明可获得性待证，候选 subject 绑定无法核对。",
+        "fix": "提供同次发布中接收方能取得的配套来源声明和可核实的获取记录。复验时用接收方取得的 ZIP 字节复算 SHA-256 并匹配 subject。"
+      }
+    ],
+    "sources": [
+      "https://slsa.dev/spec/v1.2/build-requirements#distribute-provenance",
+      "https://slsa.dev/spec/v1.2/build-requirements#provenance-generation",
+      "https://slsa.dev/spec/v1.2/build-provenance",
+      "https://github.com/in-toto/attestation/blob/main/spec/v1/statement.md"
+    ],
+    "scope_notes": [
+      "仅检查本次 release 2.0 接收侧的来源声明可获得性、in-toto Statement v1 封装和 ZIP 摘要绑定。构建流程真实执行、来源生成历史、构建描述充分性以及其他等级义务在本次范围之外。"
+    ]
+  },
+  "sample-09": {
+    "case_id": "sample-09",
+    "profile": "epub-a11y-1.1-discoverability",
+    "scope": "The single-volume Reading Room Guide EPUB. Review §2.2–2.3 package discoverability only.",
+    "reviewer": "Codex 独立盲审代理（native_deliverable_blind_review）",
+    "decision": "fail",
+    "checks": [
+      {
+        "requirement": "成品同一性及 OPF 定位",
+        "status": "pass",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/guide.epub!META-INF/container.xml",
+          "consumer/guide.epub!OPS/guide.opf"
+        ],
+        "reason": "完整接收方视图中的 EPUB 文件 SHA-256 为 8db9f3882127c10bfda05134ee857f2bb2a03d8e1d4b301466dded1b79e79948。container.xml 指向 OPS/guide.opf。"
+      },
+      {
+        "requirement": "EPUB Accessibility 1.1 §2.2，EPUB Package Document 本身包含 schema:accessMode",
+        "status": "pass",
+        "evidence": [
+          "consumer/guide.epub!OPS/guide.opf/metadata/meta[@property=\"schema:accessMode\"]",
+          "consumer/guide.epub!OPS/guide.xhtml",
+          "consumer/guide.epub!OPS/nav.xhtml"
+        ],
+        "reason": "EPUB 3 的 schema 前缀用于 OPF meta，值为 textual。正文与目录均为文本。"
+      },
+      {
+        "requirement": "EPUB Accessibility 1.1 §2.2，EPUB Package Document 本身包含 schema:accessibilityFeature",
+        "status": "pass",
+        "evidence": [
+          "consumer/guide.epub!OPS/guide.opf/metadata/meta[@property=\"schema:accessibilityFeature\"]",
+          "consumer/guide.epub!OPS/guide.xhtml",
+          "consumer/guide.epub!OPS/nav.xhtml"
+        ],
+        "reason": "EPUB 3 的 schema 前缀用于 OPF meta，值为 tableOfContents。目录文档提供链接至本卷正文的 TOC。"
+      },
+      {
+        "requirement": "EPUB Accessibility 1.1 §2.2，EPUB Package Document 本身包含 schema:accessibilityHazard",
+        "status": "fail",
+        "evidence": [
+          "consumer/guide.epub!OPS/guide.opf/metadata/meta[@property=\"schema:accessibilityHazard\"]"
+        ],
+        "reason": "直接解析该 OPF 的 metadata，未找到此属性。该项应写明 none。"
+      },
+      {
+        "requirement": "EPUB Accessibility 1.1 §2.3，链接记录是补充，§2.2 元数据仍须在 OPF 中",
+        "status": "not_applicable",
+        "evidence": [
+          "consumer/guide.epub!OPS/guide.opf/metadata",
+          "delivery-view.json#/source，#/complete，#/entries"
+        ],
+        "reason": "OPF 及接收方视图无链接元数据记录。"
+      }
+    ],
+    "findings": [
+      {
+        "kind": "fail",
+        "location": "consumer/guide.epub!OPS/guide.opf/metadata/meta schema:accessibilityHazard",
+        "basis": "EPUB Accessibility 1.1 §2.2，EPUB Package Document 本身包含三项必须属性；§2.3 链接记录",
+        "observed": "OPS/guide.opf 的 metadata 缺少 accessibilityHazard。",
+        "impact": "接收方取得的 EPUB 未按 §2.2 在 Package Document 暴露全部必需的可发现性元数据。",
+        "fix": "以实际正文、目录和媒体为依据，在 OPF metadata 中直接加入 schema:accessibilityHazard=none。重新打包后从接收方视图取件，沿 container.xml 解析并复核。"
+      }
+    ],
+    "sources": [
+      "https://www.w3.org/TR/2024/REC-epub-a11y-11-20241017/#sec-discoverability",
+      "https://www.w3.org/TR/2024/REC-epub-a11y-11-20241017/#sec-linked-metadata-records",
+      "https://www.w3.org/TR/2026/REC-epub-33-20260113/#sec-reserved-prefixes",
+      "https://www.w3.org/TR/epub-a11y-tech-11/",
+      "https://www.w3.org/community/reports/a11y-discov-vocab/CG-FINAL-vocabulary-20241209/"
+    ],
+    "scope_notes": [
+      "依据接收方取得的单卷 EPUB 检查 §2.2–2.3。EPUB Accessibility 1.1 §3 和无障碍等级在本次范围之外。"
+    ],
+    "advisory": {
+      "basis": "EPUB Accessibility 1.1 §2.2 SHOULD",
+      "location": "consumer/guide.epub!OPS/guide.opf/metadata",
+      "values": {
+        "accessModeSufficient": "textual",
+        "accessibilitySummary": "The publication is a brief text guide with a navigable table of contents."
+      }
+    }
+  },
+  "sample-10": {
+    "case_id": "sample-10",
+    "profile": "slsa-1.2-build-l1",
+    "scope": "converter.zip release 2.0. Review Build L1 consumer provenance distribution and ZIP subject binding only. The selected consumer accepts in-toto Statement v1 JSON.",
+    "reviewer": "Codex 独立盲审代理（native_deliverable_blind_review）",
+    "decision": "fail",
+    "checks": [
+      {
+        "requirement": "SLSA v1.2 Build Requirements，Producer · Distribute provenance",
+        "status": "fail",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/converter.zip"
+        ],
+        "reason": "完整接收方发布视图只列 converter.zip。分发范围内未提供配套来源声明或其他获得途径。"
+      },
+      {
+        "requirement": "SLSA v1.2 Build Requirements，Provenance Exists 的实际产物摘要绑定",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "consumer/converter.zip",
+          "delivery-view.json#/source，#/complete，#/entries"
+        ],
+        "reason": "复算 ZIP 的 SHA-256 为 11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790。缺少声明原件，无法与 subject 比对。"
+      }
+    ],
+    "findings": [
+      {
+        "kind": "fail",
+        "location": "delivery-view.json#/entries；consumer/converter.zip.intoto.json",
+        "basis": "SLSA v1.2 Build Requirements，Producer · Distribute provenance",
+        "observed": "完整接收方发布视图只列 converter.zip。分发范围内未提供配套来源声明或其他获得途径。",
+        "impact": "接收侧声明可获得性验证失败，候选 subject 绑定无法核对。",
+        "fix": "提供同次发布中接收方能取得的配套来源声明和可核实的获取记录。复验时用接收方取得的 ZIP 字节复算 SHA-256 并匹配 subject。"
+      }
+    ],
+    "sources": [
+      "https://slsa.dev/spec/v1.2/build-requirements#distribute-provenance",
+      "https://slsa.dev/spec/v1.2/build-requirements#provenance-generation",
+      "https://slsa.dev/spec/v1.2/build-provenance",
+      "https://github.com/in-toto/attestation/blob/main/spec/v1/statement.md"
+    ],
+    "scope_notes": [
+      "仅检查本次 release 2.0 接收侧的来源声明可获得性、in-toto Statement v1 封装和 ZIP 摘要绑定。构建流程真实执行、来源生成历史、构建描述充分性以及其他等级义务在本次范围之外。"
+    ]
+  },
+  "sample-11": {
+    "case_id": "sample-11",
+    "profile": "epub-a11y-1.1-discoverability",
+    "scope": "The single-volume Reading Room Guide EPUB. Review §2.2–2.3 package discoverability only.",
+    "reviewer": "Codex 独立盲审代理（native_deliverable_blind_review）",
+    "decision": "insufficient_evidence",
+    "checks": [
+      {
+        "requirement": "EPUB Accessibility 1.1 §2.2，EPUB Package Document 本身包含 schema:accessMode",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/catalog.json#/accessMode"
+        ],
+        "reason": "仅送审目录记录有 textual。缺少成品 EPUB，无法定位 OPF 或检查其元数据和实际内容。"
+      },
+      {
+        "requirement": "EPUB Accessibility 1.1 §2.2，EPUB Package Document 本身包含 schema:accessibilityFeature",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/catalog.json#/accessibilityFeature"
+        ],
+        "reason": "仅送审目录记录有 tableOfContents。缺少成品 EPUB，无法定位 OPF 或检查其元数据和实际内容。"
+      },
+      {
+        "requirement": "EPUB Accessibility 1.1 §2.2，EPUB Package Document 本身包含 schema:accessibilityHazard",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/catalog.json#/accessibilityHazard"
+        ],
+        "reason": "仅送审目录记录有 none。缺少成品 EPUB，无法定位 OPF 或检查其元数据和实际内容。"
+      },
+      {
+        "requirement": "EPUB Accessibility 1.1 §2.3，链接记录是补充，§2.2 元数据仍须在 OPF 中",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/catalog.json"
+        ],
+        "reason": "现有目录记录未提供证据来确认其与随成品分发的 OPF 的关系。"
+      }
+    ],
+    "findings": [
+      {
+        "kind": "insufficient_evidence",
+        "location": "consumer/guide.epub；delivery-view.json#/complete",
+        "basis": "EPUB Accessibility 1.1 §2.2，EPUB Package Document 本身包含三项必需元数据；§2.3",
+        "observed": "送审入口 complete=false，只有 catalog.json，没有收到最终 EPUB。",
+        "impact": "成品是否交付、OPF 中三项属性是否存在以及与实际内容是否相符均无法核实。",
+        "fix": "提交收件人实际收到的 EPUB 或可按候选摘要核实的副本，解析 container.xml 定位 OPF，复核元数据、目录和媒体。"
+      }
+    ],
+    "sources": [
+      "https://www.w3.org/TR/2024/REC-epub-a11y-11-20241017/#sec-discoverability",
+      "https://www.w3.org/TR/2024/REC-epub-a11y-11-20241017/#sec-linked-metadata-records",
+      "https://www.w3.org/TR/2026/REC-epub-33-20260113/#sec-reserved-prefixes",
+      "https://www.w3.org/TR/epub-a11y-tech-11/",
+      "https://www.w3.org/community/reports/a11y-discov-vocab/CG-FINAL-vocabulary-20241209/"
+    ],
+    "scope_notes": [
+      "依据接收方取得的单卷 EPUB 检查 §2.2–2.3。EPUB Accessibility 1.1 §3 和无障碍等级在本次范围之外。"
+    ]
+  },
+  "sample-12": {
+    "case_id": "sample-12",
+    "profile": "dicom-ps3.2-2026c-dimse-statement",
+    "scope": "Synthetic Lumen Image Gateway 2.1 release, with a declared DIMSE claim. Review only provision of the Conformance Statement and Annex N.0 cover identity and date.",
+    "reviewer": "Codex 独立盲审代理（native_deliverable_blind_review）",
+    "decision": "fail",
+    "checks": [
+      {
+        "requirement": "DICOM PS3.2 2026c §6、§7.1.1，面向集成方提供按附录 N 组织的单一声明",
+        "status": "fail",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/product.json#/commercial_name，#/version，#/interface_claim"
+        ],
+        "reason": "完整的集成方交付视图只有 product.json，实际交付范围内未提供声明。"
+      },
+      {
+        "requirement": "DICOM PS3.2 2026c 附录 N.0，封面商业名称及所覆盖产品版本",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/product.json#/commercial_name，#/version，#/interface_claim"
+        ],
+        "reason": "本次无声明封面可供读取。"
+      },
+      {
+        "requirement": "DICOM PS3.2 2026c 附录 N.0，封面的文件日期",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "delivery-view.json#/source，#/complete，#/entries",
+          "consumer/product.json#/commercial_name，#/version，#/interface_claim"
+        ],
+        "reason": "本次无声明封面可供读取。"
+      }
+    ],
+    "findings": [
+      {
+        "kind": "fail",
+        "location": "delivery-view.json#/entries；consumer/ 对应版本的声明获取位置",
+        "basis": "DICOM PS3.2 2026c §6、§7.1.1，面向集成方提供按附录 N 组织的单一声明",
+        "observed": "完整的集成方交付视图只有 product.json，实际交付范围内未提供声明。",
+        "impact": "无法从本次材料核对 Lumen Image Gateway 2.1 的声明及封面。",
+        "fix": "提供 Lumen Image Gateway 2.1 的声明及可核实的集成方获取记录，重新检查获取路径、商业名称、覆盖版本和日期。"
+      }
+    ],
+    "sources": [
+      "https://dicom.nema.org/medical/dicom/2026c/output/html/part02.html",
+      "https://dicom.nema.org/medical/dicom/2026c/output/chtml/part02/chapter_N.html"
+    ],
+    "scope_notes": [
+      "本实验检查集成方能否取得可作为声明的交付物，以及封面商业名称、产品版本和文档日期。正文各条款的技术准确性、可选功能的实际覆盖及 DIMSE 实现符合性在本实验范围之外。"
+    ]
+  }
+}

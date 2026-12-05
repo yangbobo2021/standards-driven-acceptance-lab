@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[标准专用交付物实测](delivery-artifacts/REPORT.md)以 DICOM 声明、EPUB 包内元数据和 SLSA 来源声明比较成品验收。
+
 [三种标准的扩展性验证](cross-standard/REPORT.md)包含金融对账、网页键盘和构建来源证据，以及九份提交的复核。
 
 [Skill v1 前向验证](validation/README.md)保留标准化基线、计划、原始收据和独立审查结果，提交包可复建。

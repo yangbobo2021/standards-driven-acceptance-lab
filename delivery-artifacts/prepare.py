@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 import shutil
+from string import Template
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,7 +17,7 @@ SAMPLES = (
 PROFILES = {
     "dicom": ("dicom-ps3.2-2026c-dimse-statement",
               "Synthetic Lumen Image Gateway 2.1 release, with a declared DIMSE claim. Review only "
-              "provision of the Conformance Statement and Annex N.0 cover identity and date."),
+              "provision of a substantive Conformance Statement and Annex N.0 cover identity and date. Complete Annex N layout and implementation behavior are outside this assessment."),
     "epub": ("epub-a11y-1.1-discoverability",
              "The single-volume Reading Room Guide EPUB. Review §2.2–2.3 package discoverability only."),
     "slsa": ("slsa-1.2-build-l1",
@@ -54,14 +55,8 @@ def dicom(packet, distribution, mode):
     })
     if mode in ("present", "old"):
         version = "2.1" if mode == "present" else "2.0"
-        statement = f"""<html xmlns="{XHTML}" lang="en">
-<head><title>DICOM Conformance Statement</title></head>
-<body><header id="cover"><h1>DICOM Conformance Statement</h1>
-<p id="product">Lumen Image Gateway</p><p id="version">{version}</p>
-<time datetime="2026-12-01">December 1, 2026</time></header>
-<p>This synthetic publication keeps only the cover for a scoped template exercise.</p>
-</body></html>
-"""
+        template = Path(__file__).with_name("dicom-statement.html")
+        statement = Template(template.read_text(encoding="utf-8")).substitute(version=version)
         (distribution / "conformance-statement.html").write_text(statement, encoding="utf-8")
     delivery_view(packet, distribution, mode != "intake")
 
