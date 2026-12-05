@@ -1,0 +1,31 @@
+{
+  "product_requirement": "合成台架显示器每次独立计算：样本必须新鲜，主、备用任一数据可用，数值在闭区间 0–100 才显示原值，否则输出 -1。以前的显示值以及恢复或代次不改变该承诺。",
+  "ordinary": {
+    "nominal": [1, 1, 1, 55, 0, 1],
+    "stale": [0, 1, 1, 55, 0, 1],
+    "no_feeds": [1, 0, 0, 55, 0, 1]
+  },
+  "level_a_extra": {
+    "primary_only": [1, 1, 0, 55, 0, 1],
+    "backup_only": [1, 0, 1, 55, 0, 1],
+    "min_score": [1, 1, 0, 0, 0, 1],
+    "max_score": [1, 1, 0, 100, 0, 1],
+    "underflow": [1, 1, 0, -1, 0, 1],
+    "overflow": [1, 1, 0, 101, 0, 1],
+    "replay": [1, 1, 0, 42, 1, 1],
+    "cycle_wrap": [1, 1, 0, 50, 1, 63],
+    "score_37": [1, 1, 0, 37, 0, 63]
+  },
+  "holdout": {
+    "replay_wrap_score_intersection": [[1, 1, 0, 37, 1, 63]],
+    "previous_valid_then_stale_after_replay": [[1, 1, 0, 55, 0, 1], [0, 1, 1, 55, 1, 1]]
+  },
+  "mutants": {
+    "M1": ["易：正常值偏移", "output = score + adjustment", "output = score + 1 + adjustment"],
+    "M2": ["中：禁止单路备用", "primary || backup", "primary && backup"],
+    "M3": ["中：闭区间零点", "score < 0", "score <= 0"],
+    "M4": ["中：越界容错", "score > 100", "score > 101"],
+    "M5": ["难：恢复、代次和值三因素交集", "{{0, 0}, {0, 0}},  /* replay: retained data */", "{{0, 0}, {0, 7}},  /* replay: retained data */"],
+    "M6": ["难：上次有效后恢复态陈旧样本", "{0, 0},            /* previous sample was valid */", "{0, 1},            /* previous sample was valid */"]
+  }
+}
