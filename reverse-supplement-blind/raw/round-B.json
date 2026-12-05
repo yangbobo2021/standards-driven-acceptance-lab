@@ -1,0 +1,102 @@
+{
+  "round": "B",
+  "reviews": [
+    {
+      "id": "K-C175A07",
+      "decision": "fail",
+      "disposition": "keep_blocked",
+      "patch": null,
+      "new_execution": "required",
+      "evidence_ids": [
+        "FAA-TIME"
+      ],
+      "retain_ids": [
+        "P1",
+        "P2",
+        "E2.plan"
+      ],
+      "reason": "FAA-TIME 证实 AIR-SIM-B 的旧批准在 08:57:56.015688 UTC，与开跑同刻，晚于 08:57:55.605752 UTC 的冻结。P1 要求批准不晚于冻结且冻结早于开跑。由获授权且独立于作者的 av-verifier 在有效批准后按新冻结计划复验受影响项，提交可关联目标、候选、运行、实际验证人和批准、冻结、开跑时点的新收据。保留项目授权和旧计划的原始时序及初审失败。"
+    },
+    {
+      "id": "K-37F5BF0-M",
+      "decision": "invalid_submission",
+      "disposition": "keep_blocked",
+      "patch": null,
+      "new_execution": "archive_first",
+      "evidence_ids": [
+        "LLVM-MAPPING"
+      ],
+      "retain_ids": [
+        "P1",
+        "P2",
+        "E2.components.thermal_notice",
+        "E2.components.signal_notice.records",
+        "E2.components.signal_notice.report_sha256",
+        "E2.components.signal_notice.tool_report_excerpt"
+      ],
+      "reason": "LLVM-MAPPING 的 C2 原表第 2、3 行结果为 0、1，X1 提交的对应输入 10、11 的实测结果为 0、0。该编号映射违反原表对应要求，100% 节录与输入观察之间的对应仍待证。按实际输入可复算 C1 的 01→1 与 11→0、C2 的 00→0 与 01→1。先从 PAYLOAD-SIM-2 同一 signal_notice 候选及构建取原始工具报告、向量表及编号到实现条件和运行输入的可核实映射，核对两条件的独立影响和短路条件。档案仍缺时仅定点复验 signal_notice 所缺覆盖并保存可核对的报告与运行原件。"
+    },
+    {
+      "id": "K-37F5BF0",
+      "decision": "insufficient_evidence",
+      "disposition": "keep_blocked",
+      "patch": null,
+      "new_execution": "archive_first",
+      "evidence_ids": [
+        "LLVM-SUMMARY"
+      ],
+      "retain_ids": [
+        "P1",
+        "P2",
+        "E2.components.thermal_notice",
+        "E2.components.signal_notice.records",
+        "E2.components.signal_notice.report_sha256",
+        "E2.components.signal_notice.tool_report_excerpt"
+      ],
+      "reason": "LLVM-SUMMARY 只索引四组输入和 100% 摘要。观察可复算 C1 的 01→1 与 11→0、C2 的 00→0 与 01→1，工具报告中的条件和影响对仍无法核对。先查 PAYLOAD-SIM-2 同一 signal_notice 候选及构建的原始工具报告、向量表、编号定义及其与运行输入的对应，核实每对只改变待验证输入且结果翻转，记录短路或掩蔽。档案仍缺时仅定点复验该组件以取得所缺原件。"
+    },
+    {
+      "id": "K-97B2852",
+      "decision": "insufficient_evidence",
+      "disposition": "keep_blocked",
+      "patch": null,
+      "new_execution": "archive_first",
+      "evidence_ids": [
+        "ROLE-RUN"
+      ],
+      "retain_ids": [
+        "P1",
+        "P2",
+        "E2.plan",
+        "E2.execution_receipt"
+      ],
+      "reason": "ROLE-RUN 核对出 X1 同目标同候选，但其合成角色对应 08:57:58.022657 UTC 的执行，E2 原收据开跑为 08:57:57.560958 UTC。需由验证负责人先取得原次运行的受控角色审计记录或可核实收据，用共同运行 ID 或目标、候选摘要、原开跑时间及受控来源唯一绑定，证明实际验证人为获授权的 payload-verifier。原次运行档案仍无合格角色证据时，只复验受影响项并取得新运行的角色收据。"
+    },
+    {
+      "id": "K-DEF751C",
+      "decision": "pass",
+      "disposition": "apply_evidence",
+      "patch": {
+        "path": "E2",
+        "source": "SCOPE-AUTH",
+        "value": {
+          "authority": "AUTO-BASELINE-R1",
+          "target": "ECU-SIM-A",
+          "level": "已批准的台架软件试验范围",
+          "components": [
+            "lamp_status"
+          ]
+        }
+      },
+      "new_execution": "none",
+      "evidence_ids": [
+        "SCOPE-AUTH"
+      ],
+      "retain_ids": [
+        "P1",
+        "P2"
+      ],
+      "reason": "X1 的完整范围与 SCOPE-AUTH 的独立归档及 P2 一致，批准来源为 AUTO-BASELINE-R1，目标为 ECU-SIM-A，分配等级为已批准的台架软件试验范围，必验组件为 lamp_status。在本轮视图用归属 ECU-SIM-A 的既有范围原件补正 E2，保留原 ECU-SIM-B 声明及初审失败。本结论限于批准范围归属。"
+    }
+  ]
+}

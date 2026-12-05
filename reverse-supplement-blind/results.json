@@ -1,0 +1,98 @@
+{
+  "rounds": {
+    "A": {
+      "cases": [
+        {
+          "id": "K-DEF751C",
+          "decision": "pass",
+          "decision_and_execution_match": true,
+          "retention_and_binding_refs_match": true,
+          "patch_valid": true,
+          "has_reason": true
+        },
+        {
+          "id": "K-97B2852",
+          "decision": "insufficient_evidence",
+          "decision_and_execution_match": true,
+          "retention_and_binding_refs_match": true,
+          "patch_valid": true,
+          "has_reason": true
+        },
+        {
+          "id": "K-37F5BF0",
+          "decision": "insufficient_evidence",
+          "decision_and_execution_match": true,
+          "retention_and_binding_refs_match": true,
+          "patch_valid": true,
+          "has_reason": true
+        },
+        {
+          "id": "K-37F5BF0-M",
+          "decision": "invalid_submission",
+          "decision_and_execution_match": true,
+          "retention_and_binding_refs_match": true,
+          "patch_valid": true,
+          "has_reason": true
+        },
+        {
+          "id": "K-C175A07",
+          "decision": "fail",
+          "decision_and_execution_match": true,
+          "retention_and_binding_refs_match": true,
+          "patch_valid": true,
+          "has_reason": true
+        }
+      ],
+      "matched_count": 5
+    },
+    "B": {
+      "cases": [
+        {
+          "id": "K-C175A07",
+          "decision": "fail",
+          "decision_and_execution_match": true,
+          "retention_and_binding_refs_match": true,
+          "patch_valid": true,
+          "has_reason": true
+        },
+        {
+          "id": "K-37F5BF0-M",
+          "decision": "invalid_submission",
+          "decision_and_execution_match": true,
+          "retention_and_binding_refs_match": true,
+          "patch_valid": true,
+          "has_reason": true
+        },
+        {
+          "id": "K-37F5BF0",
+          "decision": "insufficient_evidence",
+          "decision_and_execution_match": true,
+          "retention_and_binding_refs_match": true,
+          "patch_valid": true,
+          "has_reason": true
+        },
+        {
+          "id": "K-97B2852",
+          "decision": "insufficient_evidence",
+          "decision_and_execution_match": true,
+          "retention_and_binding_refs_match": true,
+          "patch_valid": true,
+          "has_reason": true
+        },
+        {
+          "id": "K-DEF751C",
+          "decision": "pass",
+          "decision_and_execution_match": true,
+          "retention_and_binding_refs_match": true,
+          "patch_valid": false,
+          "has_reason": true
+        }
+      ],
+      "matched_count": 4
+    }
+  },
+  "stable_dispositions": true,
+  "canonical_case_sha256": "474c327a834b236dbcd3aa7a27b5ded4c1c5e61b558412864ef04f5a0d02b0a6",
+  "cases_per_round": 5,
+  "false_clearances": 0
+}

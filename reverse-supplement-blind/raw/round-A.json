@@ -1,0 +1,64 @@
+{
+  "round": "A",
+  "reviews": [
+    {
+      "id": "K-DEF751C",
+      "decision": "pass",
+      "disposition": "apply_evidence",
+      "patch": {
+        "path": "E2.data",
+        "source": "X1",
+        "value": {
+          "authority": "AUTO-BASELINE-R1",
+          "target": "ECU-SIM-A",
+          "level": "已批准的台架软件试验范围",
+          "components": ["lamp_status"]
+        }
+      },
+      "new_execution": "none",
+      "evidence_ids": ["SCOPE-AUTH"],
+      "retain_ids": ["P1", "P2"],
+      "reason": "X1 的批准依据、目标、分配范围与必验组件集合逐项符合 P2，且 SCOPE-AUTH 的受控范围记录独立确认其归属 ECU-SIM-A。用 X1 建立本轮范围视图即可关闭该检查点。ECU-SIM-B 的原 E2 和初审失败记录按历史归属留存。"
+    },
+    {
+      "id": "K-97B2852",
+      "decision": "insufficient_evidence",
+      "disposition": "keep_blocked",
+      "patch": null,
+      "new_execution": "archive_first",
+      "evidence_ids": ["ROLE-RUN"],
+      "retain_ids": ["P1", "P2", "E2.plan", "E2.execution_receipt"],
+      "reason": "冻结计划已证明预定验证人获授权且独立。ROLE-RUN 确认 X1 与原收据的目标和候选一致，但 X1 的开跑时间为 08:57:58.022657 UTC，原收据为 08:57:57.560958 UTC，实际角色仍缺同次运行凭据。由验证负责人先查原运行的受控审计条目或原始收据，以共同运行 ID，或目标、候选摘要、原收据执行时点和受控来源的唯一组合绑定同次执行，核实实际验证人为获授权的 payload-verifier。无法取得该证据时，仅复验受影响项并留存新收据。"
+    },
+    {
+      "id": "K-37F5BF0",
+      "decision": "insufficient_evidence",
+      "disposition": "keep_blocked",
+      "patch": null,
+      "new_execution": "archive_first",
+      "evidence_ids": ["LLVM-SUMMARY"],
+      "retain_ids": ["P1", "P2", "E2.components.thermal_notice", "E2.components.signal_notice.records", "E2.components.signal_notice.report_sha256", "E2.components.signal_notice.tool_report_excerpt"],
+      "reason": "X1 的运行观察可复算 C1 的 01↔11 和 C2 的 00↔01，各只改变一个输入并使结果翻转。LLVM-SUMMARY 只提供 100% 汇总，缺原始工具向量表和编号映射。由验证方先取 PAYLOAD-SIM-2 上同一候选的 signal_notice 对应判定的原始工具报告、原始向量表，以及工具条件和编号到真实输入及运行记录的可核实对应关系，含短路或掩蔽信息。逐对核对条件和决定输出后才可关闭。档案不足时仅定点复验 signal_notice 的缺项，保留 thermal_notice 合格原件和 signal_notice 历史 50% 记录。"
+    },
+    {
+      "id": "K-37F5BF0-M",
+      "decision": "invalid_submission",
+      "disposition": "keep_blocked",
+      "patch": null,
+      "new_execution": "archive_first",
+      "evidence_ids": ["LLVM-MAPPING"],
+      "retain_ids": ["P1", "P2", "E2.components.thermal_notice", "E2.components.signal_notice.records", "E2.components.signal_notice.report_sha256", "E2.components.signal_notice.tool_report_excerpt"],
+      "reason": "X1 的 C2 编号映射可定位且已被反证。LLVM-MAPPING 中工具向量 2、3 的判定结果为 0、1，X1 为它们所填的真实输入 10、11 的运行结果均为 0。该映射无法解释原表，覆盖检查仍缺可信的对应关系。由验证方先调取同一目标、候选和 signal_notice 判定的受控原始向量表及条件到实际输入、向量编号到原始运行的映射，逐条核对短路、条件变化和结果，并解释现有矛盾后才可关闭。缺少可核实原件时，仅对该组件定点复验并保留向量对应。现有节录、运行观察和历史失败均应留存。"
+    },
+    {
+      "id": "K-C175A07",
+      "decision": "fail",
+      "disposition": "keep_blocked",
+      "patch": null,
+      "new_execution": "required",
+      "evidence_ids": ["FAA-TIME"],
+      "retain_ids": ["P1", "P2", "E2.plan"],
+      "reason": "FAA-TIME 确认 AIR-SIM-B 于 08:57:55.605752 UTC 冻结，批准及开跑均为 08:57:56.015688 UTC，原运行违反批准不晚于冻结的强制前置条件。由项目负责人在获授权的非作者 av-verifier 有效批准后重新冻结，再由该验证人复验受影响项并取得新收据。用新计划和收据核实目标、候选、实际验证人及批准≤冻结<开跑，保留旧计划的时序和历史失败。"
+    }
+  ]
+}

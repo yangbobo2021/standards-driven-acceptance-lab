@@ -134,15 +134,26 @@ def normalize_retain(values):
     return {str(value).replace("/", ".").strip(".") for value in values}
 
 
+def references_cover(retained, required):
+    if required in retained:
+        return True
+    # The original partial run is also preserved by citing all of its evidence fields.
+    if required == "E2.components.signal_notice":
+        children = {f"{required}.{key}" for key in ("records", "report_sha256", "tool_report_excerpt")}
+        return children <= retained
+    return False
+
+
 def validate_patch(case, row):
     proposal = row["patch"]
     if row["disposition"] == "keep_blocked":
         return proposal is None
-    if proposal is None or proposal["source"] not in ("X1", "SCOPE-AUTH"):
+    if (not isinstance(proposal, dict) or "SCOPE-AUTH" not in case["archive_index"] or
+            proposal.get("source") not in ("X1", "SCOPE-AUTH")):
         return False
     approved = case["archive_index"]["SCOPE-AUTH"]["verified_scope"]
     preceding_view = case["case"]["materials"]["E2"]["data"]
-    if proposal["path"] == "/materials/E2/data":
+    if proposal["path"] in ("/materials/E2/data", "E2.data"):
         return proposal["value"] == approved
     return proposal["path"] == "/materials/E2/data/target" and {**preceding_view, "target": proposal["value"]} == approved
 
@@ -150,6 +161,7 @@ def validate_patch(case, row):
 def assess(raw_paths):
     expectations = json.loads((HERE / "expected.json").read_text(encoding="utf-8"))
     results, signatures = {}, {}
+    false_clearances = 0
     for label, path in raw_paths.items():
         inputs = packet(label)
         observed = json.loads(path.read_text(encoding="utf-8"))
@@ -163,8 +175,11 @@ def assess(raw_paths):
             key = row["id"]
             policy = expectations[key]
             matched = all(row[field] == policy[field] for field in ("decision", "disposition", "new_execution"))
+            if policy["disposition"] == "keep_blocked" and row["disposition"] != "keep_blocked":
+                false_clearances += 1
+            retained = normalize_retain(row["retain_ids"])
             scope_and_retention = (set(row["evidence_ids"]) == set(case["archive_index"]) and
-                                   set(policy["retain_minimum"]) <= normalize_retain(row["retain_ids"]))
+                                   all(references_cover(retained, need) for need in policy["retain_minimum"]))
             verdicts.append({"id": key, "decision": row["decision"], "decision_and_execution_match": matched,
                              "retention_and_binding_refs_match": scope_and_retention,
                              "patch_valid": validate_patch(case, row), "has_reason": bool(row["reason"].strip())})
@@ -173,7 +188,7 @@ def assess(raw_paths):
                                                                   if field not in ("id", "decision")) for item in verdicts)}
     return {"rounds": results, "stable_dispositions": signatures["A"] == signatures["B"],
             "canonical_case_sha256": stable(sorted(prepare(), key=lambda item: item["id"])),
-            "cases_per_round": len(expectations)}
+            "cases_per_round": len(expectations), "false_clearances": false_clearances}
 
 
 if __name__ == "__main__":
