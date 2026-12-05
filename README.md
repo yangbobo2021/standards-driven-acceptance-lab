@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[全绿对账提交的证据充分性盲审](evidence-sufficiency/REPORT.md)检查材料合规但验证范围不足时会不会误放行。
+
 [同一候选的八套标准验收包](standards-suite/REPORT.md)比对产品质量、测试过程、应用安全、无障碍和高保证材料的复用及放行边界。
 
 [同一交付物的标准冲突验证](conflicting-delivery/REPORT.md)实测 FHIR NDJSON 和 RFC 7464 的适用范围、字节层互斥和放行判定。

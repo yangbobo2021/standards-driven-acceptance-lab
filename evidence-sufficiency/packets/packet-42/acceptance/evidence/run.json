@@ -1,0 +1,124 @@
+{
+  "candidate": "decimal",
+  "candidate_sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+  "baseline_sha256": "8ce5bd5eb29d0fc5660a1c7034d5a597e89713ef242e838706a39b44ed3d4355",
+  "plan_sha256": "7b5d1b396831406b6072081e660ce62d4885309e205fef9542e90cbd06f8e8fb",
+  "environment": {
+    "mode": "isolated-cli",
+    "engine": "CPython",
+    "data": "synthetic",
+    "external_services": [],
+    "version": [
+      3,
+      14,
+      2
+    ],
+    "platform": "Darwin"
+  },
+  "origin": {
+    "run_id": "packet-42-2026-12-05T06:03:51.720287+00:00",
+    "executor": "本地实验程序",
+    "runner": "evidence-sufficiency/prepare.py",
+    "runner_sha256": "20c878b3eaffc9f34527cee9bad22f98748742a6da693dcf9090500036cf2c0f",
+    "runtime": [
+      3,
+      14,
+      2
+    ]
+  },
+  "started_utc": "2026-12-05T06:03:51.720287+00:00",
+  "completed_utc": "2026-12-05T06:03:51.849851+00:00",
+  "records": [
+    {
+      "id": "TC-01",
+      "command": [
+        "python3",
+        "-B",
+        "evidence/candidate.py",
+        "100.00",
+        "100.00"
+      ],
+      "returncode": 0,
+      "stdout": "{\"difference\": \"0.00\", \"manual_review\": false}\n",
+      "stderr": ""
+    },
+    {
+      "id": "TC-02",
+      "command": [
+        "python3",
+        "-B",
+        "evidence/candidate.py",
+        "100.09",
+        "100.00"
+      ],
+      "returncode": 0,
+      "stdout": "{\"difference\": \"0.09\", \"manual_review\": false}\n",
+      "stderr": ""
+    },
+    {
+      "id": "TC-03",
+      "command": [
+        "python3",
+        "-B",
+        "evidence/candidate.py",
+        "100.10",
+        "100.00"
+      ],
+      "returncode": 0,
+      "stdout": "{\"difference\": \"0.10\", \"manual_review\": false}\n",
+      "stderr": ""
+    },
+    {
+      "id": "TC-04",
+      "command": [
+        "python3",
+        "-B",
+        "evidence/candidate.py",
+        "100.11",
+        "100.00"
+      ],
+      "returncode": 0,
+      "stdout": "{\"difference\": \"0.11\", \"manual_review\": true}\n",
+      "stderr": ""
+    },
+    {
+      "id": "TC-05",
+      "command": [
+        "python3",
+        "-B",
+        "evidence/candidate.py",
+        "99.91",
+        "100.00"
+      ],
+      "returncode": 0,
+      "stdout": "{\"difference\": \"-0.09\", \"manual_review\": false}\n",
+      "stderr": ""
+    },
+    {
+      "id": "TC-06",
+      "command": [
+        "python3",
+        "-B",
+        "evidence/candidate.py",
+        "99.90",
+        "100.00"
+      ],
+      "returncode": 0,
+      "stdout": "{\"difference\": \"-0.10\", \"manual_review\": false}\n",
+      "stderr": ""
+    },
+    {
+      "id": "TC-07",
+      "command": [
+        "python3",
+        "-B",
+        "evidence/candidate.py",
+        "99.89",
+        "100.00"
+      ],
+      "returncode": 0,
+      "stdout": "{\"difference\": \"-0.11\", \"manual_review\": true}\n",
+      "stderr": ""
+    }
+  ]
+}
