@@ -1,0 +1,16 @@
+{
+  "protocol": "RCN-001-v1",
+  "environment": {"mode": "isolated-cli", "engine": "CPython", "minimum_python": [3, 10]},
+  "cases": [
+    {"id":"TC01","requirements":["REQ-01","REQ-02"],"scenario":"相等且归一负零","args":["-0.00","0.00"],"exit":0,"expected":{"difference":"0.00","manual_review":false}},
+    {"id":"TC02","requirements":["REQ-01","REQ-02"],"scenario":"低于阈值","args":["0.39","0.30"],"exit":0,"expected":{"difference":"0.09","manual_review":false}},
+    {"id":"TC03","requirements":["REQ-01","REQ-02"],"scenario":"正方向恰好达到阈值","args":["0.40","0.30"],"exit":0,"expected":{"difference":"0.10","manual_review":false}},
+    {"id":"TC04","requirements":["REQ-01","REQ-02"],"scenario":"负方向恰好达到阈值","args":["0.30","0.40"],"exit":0,"expected":{"difference":"-0.10","manual_review":false}},
+    {"id":"TC05","requirements":["REQ-01","REQ-02"],"scenario":"正方向超过阈值一分","args":["0.41","0.30"],"exit":0,"expected":{"difference":"0.11","manual_review":true}},
+    {"id":"TC06","requirements":["REQ-01","REQ-02"],"scenario":"负方向超过阈值一分","args":["0.30","0.41"],"exit":0,"expected":{"difference":"-0.11","manual_review":true}},
+    {"id":"TC07","requirements":["REQ-03"],"scenario":"拒绝三位小数","args":["0.301","0.30"],"exit":2,"expected":{"error":"INVALID_AMOUNT"}},
+    {"id":"TC08","requirements":["REQ-01","REQ-02"],"scenario":"负金额冲正触及阈值","args":["-0.30","-0.40"],"exit":0,"expected":{"difference":"0.10","manual_review":false}},
+    {"id":"TC09","requirements":["REQ-01","REQ-02"],"scenario":"最大整数位数下超过阈值","args":["999999999999.99","999999999999.88"],"exit":0,"expected":{"difference":"0.11","manual_review":true}},
+    {"id":"TC10","requirements":["REQ-03"],"scenario":"清算金额超过整数位限制","args":["0.30","1000000000000.00"],"exit":2,"expected":{"error":"INVALID_AMOUNT"}}
+  ]
+}
