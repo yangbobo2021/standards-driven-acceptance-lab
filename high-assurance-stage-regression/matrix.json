@@ -65,11 +65,15 @@
         },
         "unproven": {
           "live": "auto.plan_no_identity"
+        },
+        "late": {
+          "live": "auto.plan_late"
         }
       },
       "remediation": {
         "fix": "指派已授权且非代码作者的验证人，重新冻结该项后执行。",
-        "collect": "取得与该冻结版本绑定的验证角色和时序记录。"
+        "collect": "取得与该冻结版本绑定的验证角色和时序记录。",
+        "late": "重新取得执行前的有权独立验证批准，并仅对受影响检查重新冻结和执行。"
       }
     },
     {
@@ -89,11 +93,15 @@
         },
         "unproven": {
           "live": "auto.receipt_no_binding"
+        },
+        "wrong_role": {
+          "live": "auto.receipt_wrong_role"
         }
       },
       "remediation": {
         "fix": "撤下错变体或旧候选收据，在批准台架上重取受影响项。",
-        "collect": "补同一运行的目标标识、候选指纹和验证身份。"
+        "collect": "补同一运行的目标标识、候选指纹和验证身份。",
+        "wrong_role": "保留原收据，按已冻结职责由指定验证角色重新取得本项原件。"
       }
     },
     {
@@ -207,11 +215,15 @@
         },
         "unproven": {
           "live": "faa.plan_no_identity"
+        },
+        "late": {
+          "live": "faa.plan_late"
         }
       },
       "remediation": {
         "fix": "由非作者且在授权名册中的验证人复核并按批准计划重新冻结。",
-        "collect": "取得与计划绑定的授权、职责和冻结时序凭据。"
+        "collect": "取得与计划绑定的授权、职责和冻结时序凭据。",
+        "late": "重新取得执行前的有权独立验证批准，并仅对受影响检查重新冻结和执行。"
       }
     },
     {
@@ -231,11 +243,15 @@
         },
         "unproven": {
           "live": "faa.receipt_no_binding"
+        },
+        "wrong_role": {
+          "live": "faa.receipt_wrong_role"
         }
       },
       "remediation": {
         "fix": "更正错候选或错责任人归属；需要时由认可验证人重验受影响目标。",
-        "collect": "补实测构建指纹、运行角色及授权记录的同次绑定。"
+        "collect": "补实测构建指纹、运行角色及授权记录的同次绑定。",
+        "wrong_role": "保留原收据，按已冻结职责由指定验证角色重新取得本项原件。"
       }
     },
     {
@@ -349,11 +365,15 @@
         },
         "unproven": {
           "live": "nasa.plan_no_identity"
+        },
+        "late": {
+          "live": "nasa.plan_late"
         }
       },
       "remediation": {
         "fix": "由已授权的非作者软件保证复核人接手并重新审核受影响任务。",
-        "collect": "取得和本轮冻结计划对应的独立复核角色证明。"
+        "collect": "取得和本轮冻结计划对应的独立复核角色证明。",
+        "late": "重新取得执行前的有权独立验证批准，并仅对受影响检查重新冻结和执行。"
       }
     },
     {
@@ -373,11 +393,15 @@
         },
         "unproven": {
           "live": "nasa.receipt_no_binding"
+        },
+        "wrong_role": {
+          "live": "nasa.receipt_wrong_role"
         }
       },
       "remediation": {
         "fix": "隔离旧构建覆盖结果，引用本轮编译指纹所对应的覆盖原件。",
-        "collect": "补同次构建与原始覆盖的指纹绑定、目标和角色。"
+        "collect": "补同次构建与原始覆盖的指纹绑定、目标和角色。",
+        "wrong_role": "保留原收据，按已冻结职责由指定验证角色重新取得本项原件。"
       }
     },
     {

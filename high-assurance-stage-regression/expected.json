@@ -56,6 +56,13 @@
         "location": "independence",
         "basis_ref": "high-assurance-stage-regression/projects.json#/auto/rules/independence",
         "fix": "取得与该冻结版本绑定的验证角色和时序记录。"
+      },
+      "late": {
+        "decision": "fail",
+        "action": "late",
+        "location": "independence",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/auto/rules/independence",
+        "fix": "重新取得执行前的有权独立验证批准，并仅对受影响检查重新冻结和执行。"
       }
     },
     "AUTO-4": {
@@ -75,6 +82,13 @@
         "location": "binding",
         "basis_ref": "high-assurance-stage-regression/projects.json#/auto/rules/binding",
         "fix": "补同一运行的目标标识、候选指纹和验证身份。"
+      },
+      "wrong_role": {
+        "decision": "fail",
+        "action": "wrong_role",
+        "location": "binding",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/auto/rules/binding",
+        "fix": "保留原收据，按已冻结职责由指定验证角色重新取得本项原件。"
       }
     },
     "AUTO-5": {
@@ -170,6 +184,13 @@
         "location": "independence",
         "basis_ref": "high-assurance-stage-regression/projects.json#/faa/rules/independence",
         "fix": "取得与计划绑定的授权、职责和冻结时序凭据。"
+      },
+      "late": {
+        "decision": "fail",
+        "action": "late",
+        "location": "independence",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/faa/rules/independence",
+        "fix": "重新取得执行前的有权独立验证批准，并仅对受影响检查重新冻结和执行。"
       }
     },
     "FAA-4": {
@@ -189,6 +210,13 @@
         "location": "binding",
         "basis_ref": "high-assurance-stage-regression/projects.json#/faa/rules/binding",
         "fix": "补实测构建指纹、运行角色及授权记录的同次绑定。"
+      },
+      "wrong_role": {
+        "decision": "fail",
+        "action": "wrong_role",
+        "location": "binding",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/faa/rules/binding",
+        "fix": "保留原收据，按已冻结职责由指定验证角色重新取得本项原件。"
       }
     },
     "FAA-5": {
@@ -284,6 +312,13 @@
         "location": "independence",
         "basis_ref": "high-assurance-stage-regression/projects.json#/nasa/rules/independence",
         "fix": "取得和本轮冻结计划对应的独立复核角色证明。"
+      },
+      "late": {
+        "decision": "fail",
+        "action": "late",
+        "location": "independence",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/nasa/rules/independence",
+        "fix": "重新取得执行前的有权独立验证批准，并仅对受影响检查重新冻结和执行。"
       }
     },
     "NASA-4": {
@@ -303,6 +338,13 @@
         "location": "binding",
         "basis_ref": "high-assurance-stage-regression/projects.json#/nasa/rules/binding",
         "fix": "补同次构建与原始覆盖的指纹绑定、目标和角色。"
+      },
+      "wrong_role": {
+        "decision": "fail",
+        "action": "wrong_role",
+        "location": "binding",
+        "basis_ref": "high-assurance-stage-regression/projects.json#/nasa/rules/binding",
+        "fix": "保留原收据，按已冻结职责由指定验证角色重新取得本项原件。"
       }
     },
     "NASA-5": {
