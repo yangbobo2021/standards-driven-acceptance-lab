@@ -1,0 +1,47 @@
+{
+  "fhir-native": {
+    "request": "GET /fhir-native",
+    "status": 200,
+    "content_type": "application/fhir+ndjson",
+    "file": "artifacts/export.ndjson",
+    "sha256": "858d5ffa7da70420682ddcf21b2a4faed30d67857f95b27eff047a6994bb56b2",
+    "head_hex": "7b 22 72 65 73 6f 75 72 63 65 54 79",
+    "length": 286
+  },
+  "fhir-sequence": {
+    "request": "GET /fhir-sequence",
+    "status": 200,
+    "content_type": "application/fhir+ndjson",
+    "file": "artifacts/export.json-seq",
+    "sha256": "c79dae405a7e5da0418d5f72ee099d48c417883042c39d0f7d509994c19b4c17",
+    "head_hex": "1e 7b 22 72 65 73 6f 75 72 63 65 54",
+    "length": 289
+  },
+  "analytics-native": {
+    "request": "GET /analytics-native",
+    "status": 200,
+    "content_type": "application/json-seq",
+    "file": "artifacts/export.json-seq",
+    "sha256": "c79dae405a7e5da0418d5f72ee099d48c417883042c39d0f7d509994c19b4c17",
+    "head_hex": "1e 7b 22 72 65 73 6f 75 72 63 65 54",
+    "length": 289
+  },
+  "analytics-ndjson": {
+    "request": "GET /analytics-ndjson",
+    "status": 200,
+    "content_type": "application/json-seq",
+    "file": "artifacts/export.ndjson",
+    "sha256": "858d5ffa7da70420682ddcf21b2a4faed30d67857f95b27eff047a6994bb56b2",
+    "head_hex": "7b 22 72 65 73 6f 75 72 63 65 54 79",
+    "length": 286
+  },
+  "analytics-short": {
+    "request": "GET /analytics-short",
+    "status": 200,
+    "content_type": "application/json-seq",
+    "file": "artifacts/export-short.json-seq",
+    "sha256": "a94f73e16962cf388a5341ca015096c4d6c9a0c21a42b49f0092f4c2a7965c9e",
+    "head_hex": "1e 7b 22 72 65 73 6f 75 72 63 65 54",
+    "length": 177
+  }
+}

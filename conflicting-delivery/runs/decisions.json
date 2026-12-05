@@ -1,0 +1,58 @@
+{
+  "C01": {
+    "fhir": "pass",
+    "rfc7464": "pass",
+    "data": "pass",
+    "scope": "separate_confirmed",
+    "decision": "pass",
+    "release_eligibility": "eligible"
+  },
+  "C02": {
+    "fhir": "pass",
+    "rfc7464": "not_applicable",
+    "data": "pass",
+    "scope": "rfc_out_of_scope",
+    "decision": "pass",
+    "release_eligibility": "eligible"
+  },
+  "C03": {
+    "fhir": "pass",
+    "rfc7464": "insufficient_evidence",
+    "data": "pass",
+    "scope": "applicability_unresolved",
+    "decision": "insufficient_evidence",
+    "release_eligibility": "blocked"
+  },
+  "C04": {
+    "fhir": "pass",
+    "rfc7464": "fail",
+    "data": "pass",
+    "scope": "same_bytes_conflict",
+    "decision": "fail",
+    "release_eligibility": "blocked"
+  },
+  "C05": {
+    "fhir": "fail",
+    "rfc7464": "pass",
+    "data": "pass",
+    "scope": "same_bytes_conflict",
+    "decision": "fail",
+    "release_eligibility": "blocked"
+  },
+  "C06": {
+    "fhir": "pass",
+    "rfc7464": "pass",
+    "data": "fail",
+    "scope": "separate_confirmed",
+    "decision": "fail",
+    "release_eligibility": "blocked"
+  },
+  "C07": {
+    "fhir": "pass",
+    "rfc7464": "pass",
+    "data": "pass",
+    "scope": "same_bytes_conflict",
+    "decision": "fail",
+    "release_eligibility": "blocked"
+  }
+}

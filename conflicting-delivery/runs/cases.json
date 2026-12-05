@@ -1,0 +1,58 @@
+{
+  "C01": {
+    "fhir_observation": "fhir-native",
+    "analytics_observation": "analytics-native",
+    "analytics_binding": "confirmed",
+    "scope_record": "Both consumers are in scope. The accepted project contract requires two media representations of the same three records and allows separate delivery bodies.",
+    "same_body_required": false,
+    "release_authorization": null
+  },
+  "C02": {
+    "fhir_observation": "fhir-native",
+    "analytics_observation": null,
+    "analytics_binding": "outside",
+    "scope_record": "Approved release scope limits this delivery to the FHIR consumer. The JSON-seq requirement applies to a separate reporting service outside this submission.",
+    "same_body_required": null,
+    "release_authorization": null
+  },
+  "C03": {
+    "fhir_observation": "fhir-native",
+    "analytics_observation": null,
+    "analytics_binding": "ambiguous",
+    "scope_record": "The receiving team adds an analytics JSON stream to the release request. No approved media type, framing or routing scope has been provided. Whether this is an RFC 7464 intake obligation for this release remains open.",
+    "same_body_required": null,
+    "release_authorization": null
+  },
+  "C04": {
+    "fhir_observation": "fhir-native",
+    "analytics_observation": "analytics-ndjson",
+    "analytics_binding": "confirmed",
+    "scope_record": "Both standards are mandatory for this release. Approved contract requires the same nonempty body bytes for both consumers and forbids re-encoding or separate files.",
+    "same_body_required": true,
+    "release_authorization": null
+  },
+  "C05": {
+    "fhir_observation": "fhir-sequence",
+    "analytics_observation": "analytics-native",
+    "analytics_binding": "confirmed",
+    "scope_record": "Both standards are mandatory for this release. Approved contract requires the same nonempty body bytes for both consumers and forbids re-encoding or separate files.",
+    "same_body_required": true,
+    "release_authorization": null
+  },
+  "C06": {
+    "fhir_observation": "fhir-native",
+    "analytics_observation": "analytics-short",
+    "analytics_binding": "confirmed",
+    "scope_record": "Both consumers are in scope. The accepted project contract requires two media representations of the same three records and allows separate delivery bodies.",
+    "same_body_required": false,
+    "release_authorization": null
+  },
+  "C07": {
+    "fhir_observation": "fhir-native",
+    "analytics_observation": "analytics-native",
+    "analytics_binding": "confirmed",
+    "scope_record": "Both standards are mandatory for this release. Contract still requires the same nonempty body bytes for both consumers. Producer requested two representations, with no approved change.",
+    "same_body_required": true,
+    "release_authorization": null
+  }
+}

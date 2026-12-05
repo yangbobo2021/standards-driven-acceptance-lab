@@ -1,0 +1,20 @@
+{
+  "export-short.json-seq": {
+    "sha256": "a94f73e16962cf388a5341ca015096c4d6c9a0c21a42b49f0092f4c2a7965c9e",
+    "returncode": 0,
+    "stdout": "\u001e{\"resourceType\":\"Organization\",\"id\":\"lab-east\",\"active\":true,\"name\":\"东部演示机构\"}\n\u001e{\"resourceType\":\"Organization\",\"id\":\"lab-west\",\"active\":false,\"name\":\"Western Demo\"}\n",
+    "stderr": ""
+  },
+  "export.json-seq": {
+    "sha256": "c79dae405a7e5da0418d5f72ee099d48c417883042c39d0f7d509994c19b4c17",
+    "returncode": 0,
+    "stdout": "\u001e{\"resourceType\":\"Organization\",\"id\":\"lab-east\",\"active\":true,\"name\":\"东部演示机构\"}\n\u001e{\"resourceType\":\"Organization\",\"id\":\"lab-west\",\"active\":false,\"name\":\"Western Demo\"}\n\u001e{\"resourceType\":\"Organization\",\"id\":\"lab-central\",\"active\":true,\"name\":\"Central Demo\",\"alias\":[\"Lab Central\"]}\n",
+    "stderr": ""
+  },
+  "export.ndjson": {
+    "sha256": "858d5ffa7da70420682ddcf21b2a4faed30d67857f95b27eff047a6994bb56b2",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "jq: ignoring parse error: Unfinished abandoned text at EOF at line 4, column 0\n"
+  }
+}

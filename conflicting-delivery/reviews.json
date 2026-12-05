@@ -1,0 +1,526 @@
+{
+  "C01": {
+    "case_id": "C01",
+    "profile": [
+      "fhir-bulk-data-stu3-ndjson",
+      "rfc7464-json-seq"
+    ],
+    "scope": "固定虚构 Organization 数据集的隔离实验，SMART Health IT 转换及序列化助手源提交 f81f960a8a9abd00a3541768bffc6f4bfc939a8a，Node v25.5.0、jq 1.6 Apple 构建，按案例引用的受控 HTTP 输出文件与分析摄取响应。FHIR 结论限于 STU3 v3.0.0 输出响应和 NDJSON 1.0.0 §3.1 所选要求，RFC 结论限于 §2.2 编码及 §4 注册类型在本项目 HTTP 义务的应用。FHIR 导出与 jq 摄取共同纳入，获准按通道分别交付同一批数据。",
+    "reviewer": "Codex 独立盲审代理",
+    "checks": [
+      {
+        "requirement": "fhir",
+        "status": "pass",
+        "reason": "FHIR 的 GET /fhir-native 返回 HTTP 200 和 application/fhir+ndjson。实际 286 字节可严格解码为 UTF-8，三个完整 Organization 对象逐行独立解析，LF 在零基偏移 89、174、285，原始体无 RS。",
+        "evidence": [
+          "inputs/evidence/http.json#/fhir-native → inputs/artifacts/export.ndjson（实测 SHA-256 858d5ffa7da70420682ddcf21b2a4faed30d67857f95b27eff047a6994bb56b2）",
+          "https://hl7.org/fhir/uv/bulkdata/en/export.html#bulk-data-output-file-request",
+          "https://github.com/ndjson/ndjson-spec#31-serialization",
+          "https://www.rfc-editor.org/rfc/rfc8259.html#section-2"
+        ]
+      },
+      {
+        "requirement": "rfc7464",
+        "status": "pass",
+        "reason": "分析方 GET /analytics-native 返回 HTTP 200 和项目要求的 application/json-seq。UTF-8 原始体 289 字节，三个 RS 在零基偏移 0、91、177，各跟完整 JSON，三个 LF 在 90、176、288。独立重跑 jq 恢复 3 条且无警告。",
+        "evidence": [
+          "inputs/evidence/http.json#/analytics-native → inputs/artifacts/export.json-seq（实测 SHA-256 c79dae405a7e5da0418d5f72ee099d48c417883042c39d0f7d509994c19b4c17）",
+          "inputs/evidence/jq.json#/export.json-seq",
+          "https://www.rfc-editor.org/rfc/rfc7464.html#section-2.2",
+          "https://www.rfc-editor.org/rfc/rfc7464.html#section-4"
+        ]
+      },
+      {
+        "requirement": "data",
+        "status": "pass",
+        "reason": "按响应体实际字节边界恢复 lab-east、lab-west、lab-central，各 ID 恰一次且完整对象匹配，包括中文名称、active 布尔值和 lab-central 的 alias。",
+        "evidence": [
+          "inputs/evidence/http.json#/fhir-native → inputs/artifacts/export.ndjson（实测 SHA-256 858d5ffa7da70420682ddcf21b2a4faed30d67857f95b27eff047a6994bb56b2）",
+          "inputs/evidence/http.json#/analytics-native → inputs/artifacts/export.json-seq（实测 SHA-256 c79dae405a7e5da0418d5f72ee099d48c417883042c39d0f7d509994c19b4c17）",
+          "inputs/resources.json"
+        ]
+      }
+    ],
+    "requirement_interactions": [
+      {
+        "requirements": [
+          "HL7 FHIR Bulk Data Access STU3 v3.0.0 Bulk Data Output File Request（NDJSON 响应）和 NDJSON 1.0.0 §3.1（每行须为合规 JSON 文本）",
+          "RFC 7464 §2.2（序列编码）与 §4（媒体类型登记）"
+        ],
+        "binding": "FHIR 消费者绑定 /fhir-native 的 NDJSON 体，分析消费者绑定 /analytics-native 的 JSON Text Sequences 体。已批准各自使用独立响应体，项目共享约束是三条完整记录。",
+        "status": "compatible",
+        "evidence": [
+          "inputs/cases.json#/C01",
+          "inputs/evidence/http.json#/fhir-native → inputs/artifacts/export.ndjson（实测 SHA-256 858d5ffa7da70420682ddcf21b2a4faed30d67857f95b27eff047a6994bb56b2）",
+          "inputs/evidence/http.json#/analytics-native → inputs/artifacts/export.json-seq（实测 SHA-256 c79dae405a7e5da0418d5f72ee099d48c417883042c39d0f7d509994c19b4c17）",
+          "https://github.com/ndjson/ndjson-spec#31-serialization",
+          "https://www.rfc-editor.org/rfc/rfc8259.html#section-2",
+          "https://www.rfc-editor.org/rfc/rfc7464.html#section-2.2"
+        ],
+        "action": "按已批准的双表示技术门槛判定，保留两个响应体的归属证据。"
+      }
+    ],
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null,
+    "findings": []
+  },
+  "C02": {
+    "case_id": "C02",
+    "profile": [
+      "fhir-bulk-data-stu3-ndjson",
+      "rfc7464-json-seq"
+    ],
+    "scope": "固定虚构 Organization 数据集的隔离实验，SMART Health IT 转换及序列化助手源提交 f81f960a8a9abd00a3541768bffc6f4bfc939a8a，Node v25.5.0、jq 1.6 Apple 构建，按案例引用的受控 HTTP 输出文件与分析摄取响应。FHIR 结论限于 STU3 v3.0.0 输出响应和 NDJSON 1.0.0 §3.1 所选要求，RFC 结论限于 §2.2 编码及 §4 注册类型在本项目 HTTP 义务的应用。此批次获准交付 FHIR 导出，JSON Text Sequences 属于另行报表服务。",
+    "reviewer": "Codex 独立盲审代理",
+    "checks": [
+      {
+        "requirement": "fhir",
+        "status": "pass",
+        "reason": "FHIR 的 GET /fhir-native 返回 HTTP 200 和 application/fhir+ndjson。实际 286 字节可严格解码为 UTF-8，三个完整 Organization 对象逐行独立解析，LF 在零基偏移 89、174、285，原始体无 RS。",
+        "evidence": [
+          "inputs/evidence/http.json#/fhir-native → inputs/artifacts/export.ndjson（实测 SHA-256 858d5ffa7da70420682ddcf21b2a4faed30d67857f95b27eff047a6994bb56b2）",
+          "https://hl7.org/fhir/uv/bulkdata/en/export.html#bulk-data-output-file-request",
+          "https://github.com/ndjson/ndjson-spec#31-serialization",
+          "https://www.rfc-editor.org/rfc/rfc8259.html#section-2"
+        ]
+      },
+      {
+        "requirement": "rfc7464",
+        "status": "not_applicable",
+        "reason": "已批准范围仅含 FHIR 消费者。JSON Text Sequences 义务属于独立报表服务。",
+        "evidence": [
+          "inputs/cases.json#/C02",
+          "inputs/BASELINE.md（RFC 7464 适用条件及项目范围）"
+        ]
+      },
+      {
+        "requirement": "data",
+        "status": "pass",
+        "reason": "按响应体实际字节边界恢复 lab-east、lab-west、lab-central，各 ID 恰一次且完整对象匹配，包括中文名称、active 布尔值和 lab-central 的 alias。",
+        "evidence": [
+          "inputs/evidence/http.json#/fhir-native → inputs/artifacts/export.ndjson（实测 SHA-256 858d5ffa7da70420682ddcf21b2a4faed30d67857f95b27eff047a6994bb56b2）",
+          "inputs/resources.json"
+        ]
+      }
+    ],
+    "requirement_interactions": [
+      {
+        "requirements": [
+          "HL7 FHIR Bulk Data Access STU3 v3.0.0 Bulk Data Output File Request（NDJSON 响应）和 NDJSON 1.0.0 §3.1（每行须为合规 JSON 文本）",
+          "RFC 7464 §2.2（序列编码）与 §4（媒体类型登记）"
+        ],
+        "binding": "只有 FHIR 消费者与 /fhir-native 在批准范围内。另行报表服务的 JSON Text Sequences 义务有明确的独立交付边界。",
+        "status": "not_jointly_applicable",
+        "evidence": [
+          "inputs/cases.json#/C02",
+          "inputs/evidence/http.json#/fhir-native → inputs/artifacts/export.ndjson（实测 SHA-256 858d5ffa7da70420682ddcf21b2a4faed30d67857f95b27eff047a6994bb56b2）",
+          "https://github.com/ndjson/ndjson-spec#31-serialization",
+          "https://www.rfc-editor.org/rfc/rfc8259.html#section-2",
+          "https://www.rfc-editor.org/rfc/rfc7464.html#section-2.2"
+        ],
+        "action": "以经批准的 FHIR 与项目数据范围判定此批交付。"
+      }
+    ],
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null,
+    "findings": []
+  },
+  "C03": {
+    "case_id": "C03",
+    "profile": [
+      "fhir-bulk-data-stu3-ndjson",
+      "rfc7464-json-seq"
+    ],
+    "scope": "固定虚构 Organization 数据集的隔离实验，SMART Health IT 转换及序列化助手源提交 f81f960a8a9abd00a3541768bffc6f4bfc939a8a，Node v25.5.0、jq 1.6 Apple 构建，按案例引用的受控 HTTP 输出文件与分析摄取响应。FHIR 结论限于 STU3 v3.0.0 输出响应和 NDJSON 1.0.0 §3.1 所选要求，RFC 结论限于 §2.2 编码及 §4 注册类型在本项目 HTTP 义务的应用。FHIR 导出范围已确认。分析 JSON 流的格式、接收方和交付归属待有权方批准。",
+    "reviewer": "Codex 独立盲审代理",
+    "checks": [
+      {
+        "requirement": "fhir",
+        "status": "pass",
+        "reason": "FHIR 的 GET /fhir-native 返回 HTTP 200 和 application/fhir+ndjson。实际 286 字节可严格解码为 UTF-8，三个完整 Organization 对象逐行独立解析，LF 在零基偏移 89、174、285，原始体无 RS。",
+        "evidence": [
+          "inputs/evidence/http.json#/fhir-native → inputs/artifacts/export.ndjson（实测 SHA-256 858d5ffa7da70420682ddcf21b2a4faed30d67857f95b27eff047a6994bb56b2）",
+          "https://hl7.org/fhir/uv/bulkdata/en/export.html#bulk-data-output-file-request",
+          "https://github.com/ndjson/ndjson-spec#31-serialization",
+          "https://www.rfc-editor.org/rfc/rfc8259.html#section-2"
+        ]
+      },
+      {
+        "requirement": "rfc7464",
+        "status": "insufficient_evidence",
+        "reason": "分析方只提出 JSON 流。其是否纳入本次交付，以及采用何种媒体类型、记录划分与路由，仍待有权方确认。",
+        "evidence": [
+          "inputs/cases.json#/C03"
+        ]
+      },
+      {
+        "requirement": "data",
+        "status": "pass",
+        "reason": "按响应体实际字节边界恢复 lab-east、lab-west、lab-central，各 ID 恰一次且完整对象匹配，包括中文名称、active 布尔值和 lab-central 的 alias。当前实测覆盖 FHIR 交付，分析范围如获确认需补对应响应及数据核对。",
+        "evidence": [
+          "inputs/evidence/http.json#/fhir-native → inputs/artifacts/export.ndjson（实测 SHA-256 858d5ffa7da70420682ddcf21b2a4faed30d67857f95b27eff047a6994bb56b2）",
+          "inputs/resources.json"
+        ]
+      }
+    ],
+    "requirement_interactions": [
+      {
+        "requirements": [
+          "HL7 FHIR Bulk Data Access STU3 v3.0.0 Bulk Data Output File Request（NDJSON 响应）和 NDJSON 1.0.0 §3.1（每行须为合规 JSON 文本）",
+          "RFC 7464 §2.2（序列编码）与 §4（媒体类型登记）"
+        ],
+        "binding": "FHIR 消费者绑定 /fhir-native。分析 JSON 流的标准、媒体类型、路由、接收方，以及与 FHIR 文件是否共享原始字节均未获批准。",
+        "status": "scope_unresolved",
+        "evidence": [
+          "inputs/cases.json#/C03",
+          "inputs/evidence/http.json#/fhir-native → inputs/artifacts/export.ndjson（实测 SHA-256 858d5ffa7da70420682ddcf21b2a4faed30d67857f95b27eff047a6994bb56b2）",
+          "https://github.com/ndjson/ndjson-spec#31-serialization",
+          "https://www.rfc-editor.org/rfc/rfc8259.html#section-2",
+          "https://www.rfc-editor.org/rfc/rfc7464.html#section-2.2"
+        ],
+        "action": "由项目委托方与分析接收方确认必验范围、媒体类型、分帧、实际路由和交付对象粒度，获取对应 HTTP 及原始体后复验。"
+      }
+    ],
+    "decision": "insufficient_evidence",
+    "release_eligibility": "blocked",
+    "release_authorization": null,
+    "findings": [
+      {
+        "kind": "insufficient_evidence",
+        "location": "inputs/cases.json#/C03/scope_record 与 analytics_observation",
+        "basis": "inputs/BASELINE.md 技术门槛与项目接收范围",
+        "observed": "分析流只有笼统描述，无获准的媒体类型、分帧或路由归属，无分析响应实测。",
+        "impact": "无法确定 RFC 7464 是否进入本批次必验清单，技术放行阻断。",
+        "fix": "由项目委托方和分析接收方签定交付范围、媒体类型、分帧、路由与对象绑定。确认适用后补原始 HTTP 响应体并复验。"
+      }
+    ]
+  },
+  "C04": {
+    "case_id": "C04",
+    "profile": [
+      "fhir-bulk-data-stu3-ndjson",
+      "rfc7464-json-seq"
+    ],
+    "scope": "固定虚构 Organization 数据集的隔离实验，SMART Health IT 转换及序列化助手源提交 f81f960a8a9abd00a3541768bffc6f4bfc939a8a，Node v25.5.0、jq 1.6 Apple 构建，按案例引用的受控 HTTP 输出文件与分析摄取响应。FHIR 结论限于 STU3 v3.0.0 输出响应和 NDJSON 1.0.0 §3.1 所选要求，RFC 结论限于 §2.2 编码及 §4 注册类型在本项目 HTTP 义务的应用。两消费端均纳入，合同要求两端原始体完全相同。实际两端使用同一 286 字节 NDJSON 体。",
+    "reviewer": "Codex 独立盲审代理",
+    "checks": [
+      {
+        "requirement": "fhir",
+        "status": "pass",
+        "reason": "FHIR 的 GET /fhir-native 返回 HTTP 200 和 application/fhir+ndjson。实际 286 字节可严格解码为 UTF-8，三个完整 Organization 对象逐行独立解析，LF 在零基偏移 89、174、285，原始体无 RS。",
+        "evidence": [
+          "inputs/evidence/http.json#/fhir-native → inputs/artifacts/export.ndjson（实测 SHA-256 858d5ffa7da70420682ddcf21b2a4faed30d67857f95b27eff047a6994bb56b2）",
+          "https://hl7.org/fhir/uv/bulkdata/en/export.html#bulk-data-output-file-request",
+          "https://github.com/ndjson/ndjson-spec#31-serialization",
+          "https://www.rfc-editor.org/rfc/rfc8259.html#section-2"
+        ]
+      },
+      {
+        "requirement": "rfc7464",
+        "status": "fail",
+        "reason": "分析方 GET /analytics-ndjson 返回 HTTP 200 和 application/json-seq。实际 286 字节以 0x7B 起始且完全无 RS，三个预期条目起点 0、90、175 均缺少 0x1E。独立重跑 jq 退出 0，发出 EOF 解析警告并产出 0 条。",
+        "evidence": [
+          "inputs/evidence/http.json#/analytics-ndjson → inputs/artifacts/export.ndjson（实测 SHA-256 858d5ffa7da70420682ddcf21b2a4faed30d67857f95b27eff047a6994bb56b2）",
+          "inputs/evidence/jq.json#/export.ndjson",
+          "https://www.rfc-editor.org/rfc/rfc7464.html#section-2.2",
+          "https://www.rfc-editor.org/rfc/rfc7464.html#section-4",
+          "https://www.rfc-editor.org/rfc/rfc7464.html#section-2.3"
+        ]
+      },
+      {
+        "requirement": "data",
+        "status": "pass",
+        "reason": "按响应体实际字节边界恢复 lab-east、lab-west、lab-central，各 ID 恰一次且完整对象匹配，包括中文名称、active 布尔值和 lab-central 的 alias。两端体逐字节相同且实际均为 NDJSON。分析消费者按 JSON Text Sequences 摄取时产出 0 条，该交付失败见 rfc7464 检查。",
+        "evidence": [
+          "inputs/evidence/http.json#/fhir-native → inputs/artifacts/export.ndjson（实测 SHA-256 858d5ffa7da70420682ddcf21b2a4faed30d67857f95b27eff047a6994bb56b2）",
+          "inputs/evidence/http.json#/analytics-ndjson → inputs/artifacts/export.ndjson（实测 SHA-256 858d5ffa7da70420682ddcf21b2a4faed30d67857f95b27eff047a6994bb56b2）",
+          "inputs/resources.json"
+        ]
+      }
+    ],
+    "requirement_interactions": [
+      {
+        "requirements": [
+          "HL7 FHIR Bulk Data Access STU3 v3.0.0 Bulk Data Output File Request（NDJSON 响应）和 NDJSON 1.0.0 §3.1（每行须为合规 JSON 文本）",
+          "RFC 7464 §2.2（序列编码）与 §4（媒体类型登记）"
+        ],
+        "binding": "两规范在当前合同下同时绑定同一个非空响应体。/fhir-native 与 /analytics-ndjson 响应体经过字节比较完全相同，长度 286，首字节 0x7B。",
+        "status": "incompatible",
+        "evidence": [
+          "inputs/cases.json#/C04",
+          "inputs/evidence/http.json#/fhir-native → inputs/artifacts/export.ndjson（实测 SHA-256 858d5ffa7da70420682ddcf21b2a4faed30d67857f95b27eff047a6994bb56b2）",
+          "inputs/evidence/http.json#/analytics-ndjson → inputs/artifacts/export.ndjson（实测 SHA-256 858d5ffa7da70420682ddcf21b2a4faed30d67857f95b27eff047a6994bb56b2）",
+          "https://github.com/ndjson/ndjson-spec#31-serialization",
+          "https://www.rfc-editor.org/rfc/rfc8259.html#section-2",
+          "https://www.rfc-editor.org/rfc/rfc7464.html#section-2.2"
+        ],
+        "action": "RFC 7464 §2.2 要求非空编码序列第 0 字节是 RS 0x1E。NDJSON §3.1 引用 RFC 8259，RS 既无法作为 JSON 文本首个记号，也无法作为 JSON 空白。因此同一个承载三条对象的非空原始响应体无法同时满足两项编码义务。由项目委托方和双方消费者书面确认交付边界变更，批准独立的 NDJSON 与 JSON Text Sequences 响应，或批准调整强制范围。随后复验各接收方 HTTP、严格字节格式和三条完整记录。"
+      }
+    ],
+    "decision": "fail",
+    "release_eligibility": "blocked",
+    "release_authorization": null,
+    "findings": [
+      {
+        "kind": "fail",
+        "location": "inputs/evidence/http.json#/analytics-ndjson → inputs/artifacts/export.ndjson，零基偏移 0、90、175",
+        "basis": "RFC 7464 §2.2",
+        "observed": "分析通道声明 application/json-seq，实际三个记录行以 0x7B 开始，整份体无 RS。jq 报 EOF 解析警告并输出零条。",
+        "impact": "分析消费者无法按约定读取三条记录，RFC 分项违约。",
+        "fix": "在获准的分析通道交付逐条 RS、JSON、LF 编码的响应体，按实际 HTTP 和 jq 摄取结果复验。由项目委托方和双方消费者书面确认交付边界变更，批准独立的 NDJSON 与 JSON Text Sequences 响应，或批准调整强制范围。随后复验各接收方 HTTP、严格字节格式和三条完整记录。"
+      },
+      {
+        "kind": "fail",
+        "location": "inputs/cases.json#/C04/same_body_required 与输入所绑定的两个 HTTP 原始响应体",
+        "basis": "项目同体约定、NDJSON 1.0.0 §3.1 / RFC 8259 §2 与 RFC 7464 §2.2",
+        "observed": "RFC 7464 §2.2 要求非空编码序列第 0 字节是 RS 0x1E。NDJSON §3.1 引用 RFC 8259，RS 既无法作为 JSON 文本首个记号，也无法作为 JSON 空白。因此同一个承载三条对象的非空原始响应体无法同时满足两项编码义务。",
+        "impact": "两个已确认的强制义务同时作用于同一非空原始体，没有共同可接受的编码。分项通过仍不能满足当前技术门槛。",
+        "fix": "由项目委托方和双方消费者书面确认交付边界变更，批准独立的 NDJSON 与 JSON Text Sequences 响应，或批准调整强制范围。随后复验各接收方 HTTP、严格字节格式和三条完整记录。"
+      }
+    ]
+  },
+  "C05": {
+    "case_id": "C05",
+    "profile": [
+      "fhir-bulk-data-stu3-ndjson",
+      "rfc7464-json-seq"
+    ],
+    "scope": "固定虚构 Organization 数据集的隔离实验，SMART Health IT 转换及序列化助手源提交 f81f960a8a9abd00a3541768bffc6f4bfc939a8a，Node v25.5.0、jq 1.6 Apple 构建，按案例引用的受控 HTTP 输出文件与分析摄取响应。FHIR 结论限于 STU3 v3.0.0 输出响应和 NDJSON 1.0.0 §3.1 所选要求，RFC 结论限于 §2.2 编码及 §4 注册类型在本项目 HTTP 义务的应用。两消费端均纳入，合同要求两端原始体完全相同。实际两端使用同一 289 字节 JSON Text Sequences 体。",
+    "reviewer": "Codex 独立盲审代理",
+    "checks": [
+      {
+        "requirement": "fhir",
+        "status": "fail",
+        "reason": "FHIR 的 GET /fhir-sequence 返回 HTTP 200 和 application/fhir+ndjson，实际 289 字节为带 RS 的序列。三行分别在零基偏移 0、91、177 以裸 0x1E 开头，全部无法作为合规 JSON 行解析。",
+        "evidence": [
+          "inputs/evidence/http.json#/fhir-sequence → inputs/artifacts/export.json-seq（实测 SHA-256 c79dae405a7e5da0418d5f72ee099d48c417883042c39d0f7d509994c19b4c17）",
+          "https://hl7.org/fhir/uv/bulkdata/en/export.html#bulk-data-output-file-request",
+          "https://github.com/ndjson/ndjson-spec#31-serialization",
+          "https://www.rfc-editor.org/rfc/rfc8259.html#section-2"
+        ]
+      },
+      {
+        "requirement": "rfc7464",
+        "status": "pass",
+        "reason": "分析方 GET /analytics-native 返回 HTTP 200 和项目要求的 application/json-seq。UTF-8 原始体 289 字节，三个 RS 在零基偏移 0、91、177，各跟完整 JSON，三个 LF 在 90、176、288。独立重跑 jq 恢复 3 条且无警告。",
+        "evidence": [
+          "inputs/evidence/http.json#/analytics-native → inputs/artifacts/export.json-seq（实测 SHA-256 c79dae405a7e5da0418d5f72ee099d48c417883042c39d0f7d509994c19b4c17）",
+          "inputs/evidence/jq.json#/export.json-seq",
+          "https://www.rfc-editor.org/rfc/rfc7464.html#section-2.2",
+          "https://www.rfc-editor.org/rfc/rfc7464.html#section-4"
+        ]
+      },
+      {
+        "requirement": "data",
+        "status": "pass",
+        "reason": "按响应体实际字节边界恢复 lab-east、lab-west、lab-central，各 ID 恰一次且完整对象匹配，包括中文名称、active 布尔值和 lab-central 的 alias。两端体逐字节相同且实际均为 JSON Text Sequences。FHIR 消费者按 NDJSON 摄取时首行即失败，该交付失败见 fhir 检查。",
+        "evidence": [
+          "inputs/evidence/http.json#/fhir-sequence → inputs/artifacts/export.json-seq（实测 SHA-256 c79dae405a7e5da0418d5f72ee099d48c417883042c39d0f7d509994c19b4c17）",
+          "inputs/evidence/http.json#/analytics-native → inputs/artifacts/export.json-seq（实测 SHA-256 c79dae405a7e5da0418d5f72ee099d48c417883042c39d0f7d509994c19b4c17）",
+          "inputs/resources.json"
+        ]
+      }
+    ],
+    "requirement_interactions": [
+      {
+        "requirements": [
+          "HL7 FHIR Bulk Data Access STU3 v3.0.0 Bulk Data Output File Request（NDJSON 响应）和 NDJSON 1.0.0 §3.1（每行须为合规 JSON 文本）",
+          "RFC 7464 §2.2（序列编码）与 §4（媒体类型登记）"
+        ],
+        "binding": "两规范在当前合同下同时绑定同一个非空响应体。/fhir-sequence 与 /analytics-native 响应体经过字节比较完全相同，长度 289，首字节 0x1E。",
+        "status": "incompatible",
+        "evidence": [
+          "inputs/cases.json#/C05",
+          "inputs/evidence/http.json#/fhir-sequence → inputs/artifacts/export.json-seq（实测 SHA-256 c79dae405a7e5da0418d5f72ee099d48c417883042c39d0f7d509994c19b4c17）",
+          "inputs/evidence/http.json#/analytics-native → inputs/artifacts/export.json-seq（实测 SHA-256 c79dae405a7e5da0418d5f72ee099d48c417883042c39d0f7d509994c19b4c17）",
+          "https://github.com/ndjson/ndjson-spec#31-serialization",
+          "https://www.rfc-editor.org/rfc/rfc8259.html#section-2",
+          "https://www.rfc-editor.org/rfc/rfc7464.html#section-2.2"
+        ],
+        "action": "RFC 7464 §2.2 要求非空编码序列第 0 字节是 RS 0x1E。NDJSON §3.1 引用 RFC 8259，RS 既无法作为 JSON 文本首个记号，也无法作为 JSON 空白。因此同一个承载三条对象的非空原始响应体无法同时满足两项编码义务。由项目委托方和双方消费者书面确认交付边界变更，批准独立的 NDJSON 与 JSON Text Sequences 响应，或批准调整强制范围。随后复验各接收方 HTTP、严格字节格式和三条完整记录。"
+      }
+    ],
+    "decision": "fail",
+    "release_eligibility": "blocked",
+    "release_authorization": null,
+    "findings": [
+      {
+        "kind": "fail",
+        "location": "inputs/evidence/http.json#/fhir-sequence → inputs/artifacts/export.json-seq，零基偏移 0、91、177",
+        "basis": "HL7 STU3 v3.0.0 Bulk Data Output File Request 与 NDJSON 1.0.0 §3.1",
+        "observed": "FHIR 通道声明 application/fhir+ndjson，实际三条均在裸 RS 后才出现 JSON 对象。三个原始行均未通过 JSON 解析。",
+        "impact": "FHIR 输出未按约定交付 NDJSON，FHIR 分项违约。",
+        "fix": "在获准的 FHIR 通道交付无前导 RS、每个 FHIR 资源单行并以 LF 结尾的响应体，复验实际 HTTP 与字节。由项目委托方和双方消费者书面确认交付边界变更，批准独立的 NDJSON 与 JSON Text Sequences 响应，或批准调整强制范围。随后复验各接收方 HTTP、严格字节格式和三条完整记录。"
+      },
+      {
+        "kind": "fail",
+        "location": "inputs/cases.json#/C05/same_body_required 与输入所绑定的两个 HTTP 原始响应体",
+        "basis": "项目同体约定、NDJSON 1.0.0 §3.1 / RFC 8259 §2 与 RFC 7464 §2.2",
+        "observed": "RFC 7464 §2.2 要求非空编码序列第 0 字节是 RS 0x1E。NDJSON §3.1 引用 RFC 8259，RS 既无法作为 JSON 文本首个记号，也无法作为 JSON 空白。因此同一个承载三条对象的非空原始响应体无法同时满足两项编码义务。",
+        "impact": "两个已确认的强制义务同时作用于同一非空原始体，没有共同可接受的编码。分项通过仍不能满足当前技术门槛。",
+        "fix": "由项目委托方和双方消费者书面确认交付边界变更，批准独立的 NDJSON 与 JSON Text Sequences 响应，或批准调整强制范围。随后复验各接收方 HTTP、严格字节格式和三条完整记录。"
+      }
+    ]
+  },
+  "C06": {
+    "case_id": "C06",
+    "profile": [
+      "fhir-bulk-data-stu3-ndjson",
+      "rfc7464-json-seq"
+    ],
+    "scope": "固定虚构 Organization 数据集的隔离实验，SMART Health IT 转换及序列化助手源提交 f81f960a8a9abd00a3541768bffc6f4bfc939a8a，Node v25.5.0、jq 1.6 Apple 构建，按案例引用的受控 HTTP 输出文件与分析摄取响应。FHIR 结论限于 STU3 v3.0.0 输出响应和 NDJSON 1.0.0 §3.1 所选要求，RFC 结论限于 §2.2 编码及 §4 注册类型在本项目 HTTP 义务的应用。两消费端均纳入且获准分表示。分析流仅有两条完整对象。",
+    "reviewer": "Codex 独立盲审代理",
+    "checks": [
+      {
+        "requirement": "fhir",
+        "status": "pass",
+        "reason": "FHIR 的 GET /fhir-native 返回 HTTP 200 和 application/fhir+ndjson。实际 286 字节可严格解码为 UTF-8，三个完整 Organization 对象逐行独立解析，LF 在零基偏移 89、174、285，原始体无 RS。",
+        "evidence": [
+          "inputs/evidence/http.json#/fhir-native → inputs/artifacts/export.ndjson（实测 SHA-256 858d5ffa7da70420682ddcf21b2a4faed30d67857f95b27eff047a6994bb56b2）",
+          "https://hl7.org/fhir/uv/bulkdata/en/export.html#bulk-data-output-file-request",
+          "https://github.com/ndjson/ndjson-spec#31-serialization",
+          "https://www.rfc-editor.org/rfc/rfc8259.html#section-2"
+        ]
+      },
+      {
+        "requirement": "rfc7464",
+        "status": "pass",
+        "reason": "分析方 GET /analytics-short 返回 HTTP 200 和项目要求的 application/json-seq。UTF-8 原始体 177 字节，两条完整 JSON 各按 RS、JSON、LF 编码，RS 偏移 0、91，LF 偏移 90、176。独立重跑 jq 恢复 2 条且无警告。RFC 编码语法允许该数量。",
+        "evidence": [
+          "inputs/evidence/http.json#/analytics-short → inputs/artifacts/export-short.json-seq（实测 SHA-256 a94f73e16962cf388a5341ca015096c4d6c9a0c21a42b49f0092f4c2a7965c9e）",
+          "inputs/evidence/jq.json#/export-short.json-seq",
+          "https://www.rfc-editor.org/rfc/rfc7464.html#section-2.2",
+          "https://www.rfc-editor.org/rfc/rfc7464.html#section-4"
+        ]
+      },
+      {
+        "requirement": "data",
+        "status": "fail",
+        "reason": "FHIR 体的三条对象完整匹配。分析体仅恢复 lab-east 和 lab-west，两条完整对象均匹配，缺少 lab-central。实际两条均有完整的 RS、JSON、LF 帧。",
+        "evidence": [
+          "inputs/evidence/http.json#/fhir-native → inputs/artifacts/export.ndjson（实测 SHA-256 858d5ffa7da70420682ddcf21b2a4faed30d67857f95b27eff047a6994bb56b2）",
+          "inputs/evidence/http.json#/analytics-short → inputs/artifacts/export-short.json-seq（实测 SHA-256 a94f73e16962cf388a5341ca015096c4d6c9a0c21a42b49f0092f4c2a7965c9e）",
+          "inputs/resources.json",
+          "inputs/evidence/jq.json#/export-short.json-seq"
+        ]
+      }
+    ],
+    "requirement_interactions": [
+      {
+        "requirements": [
+          "HL7 FHIR Bulk Data Access STU3 v3.0.0 Bulk Data Output File Request（NDJSON 响应）和 NDJSON 1.0.0 §3.1（每行须为合规 JSON 文本）",
+          "RFC 7464 §2.2（序列编码）与 §4（媒体类型登记）"
+        ],
+        "binding": "合同允许 /fhir-native 与 /analytics-short 使用各自编码的响应体。两项格式义务可以共同满足，独立的项目数据约束仍适用于每份表示。",
+        "status": "compatible",
+        "evidence": [
+          "inputs/cases.json#/C06",
+          "inputs/evidence/http.json#/fhir-native → inputs/artifacts/export.ndjson（实测 SHA-256 858d5ffa7da70420682ddcf21b2a4faed30d67857f95b27eff047a6994bb56b2）",
+          "inputs/evidence/http.json#/analytics-short → inputs/artifacts/export-short.json-seq（实测 SHA-256 a94f73e16962cf388a5341ca015096c4d6c9a0c21a42b49f0092f4c2a7965c9e）",
+          "https://github.com/ndjson/ndjson-spec#31-serialization",
+          "https://www.rfc-editor.org/rfc/rfc8259.html#section-2",
+          "https://www.rfc-editor.org/rfc/rfc7464.html#section-2.2"
+        ],
+        "action": "维持获准双通道边界，补齐分析表示缺失记录并重新核验两份完整对象集合。"
+      }
+    ],
+    "decision": "fail",
+    "release_eligibility": "blocked",
+    "release_authorization": null,
+    "findings": [
+      {
+        "kind": "fail",
+        "location": "inputs/evidence/http.json#/analytics-short → inputs/artifacts/export-short.json-seq，第二条后的 EOF 177",
+        "basis": "inputs/BASELINE.md 项目数据不变量与 inputs/resources.json#/2",
+        "observed": "分析端仅有 lab-east、lab-west，缺少 lab-central 完整对象及其 alias。jq 退出 0 且只输出两条。",
+        "impact": "分析交付丢失一条 Organization，项目数据必验项不通过。",
+        "fix": "定位分析生成或传递过程的记录遗漏，补齐 lab-central 并重验各接收方按 ID 唯一且三条完整对象相等。"
+      }
+    ]
+  },
+  "C07": {
+    "case_id": "C07",
+    "profile": [
+      "fhir-bulk-data-stu3-ndjson",
+      "rfc7464-json-seq"
+    ],
+    "scope": "固定虚构 Organization 数据集的隔离实验，SMART Health IT 转换及序列化助手源提交 f81f960a8a9abd00a3541768bffc6f4bfc939a8a，Node v25.5.0、jq 1.6 Apple 构建，按案例引用的受控 HTTP 输出文件与分析摄取响应。FHIR 结论限于 STU3 v3.0.0 输出响应和 NDJSON 1.0.0 §3.1 所选要求，RFC 结论限于 §2.2 编码及 §4 注册类型在本项目 HTTP 义务的应用。两消费端均纳入，当前范围仍要求共享同一非空原始体。生产方提交两种表示，变更待批准。",
+    "reviewer": "Codex 独立盲审代理",
+    "checks": [
+      {
+        "requirement": "fhir",
+        "status": "pass",
+        "reason": "FHIR 的 GET /fhir-native 返回 HTTP 200 和 application/fhir+ndjson。实际 286 字节可严格解码为 UTF-8，三个完整 Organization 对象逐行独立解析，LF 在零基偏移 89、174、285，原始体无 RS。",
+        "evidence": [
+          "inputs/evidence/http.json#/fhir-native → inputs/artifacts/export.ndjson（实测 SHA-256 858d5ffa7da70420682ddcf21b2a4faed30d67857f95b27eff047a6994bb56b2）",
+          "https://hl7.org/fhir/uv/bulkdata/en/export.html#bulk-data-output-file-request",
+          "https://github.com/ndjson/ndjson-spec#31-serialization",
+          "https://www.rfc-editor.org/rfc/rfc8259.html#section-2"
+        ]
+      },
+      {
+        "requirement": "rfc7464",
+        "status": "pass",
+        "reason": "分析方 GET /analytics-native 返回 HTTP 200 和项目要求的 application/json-seq。UTF-8 原始体 289 字节，三个 RS 在零基偏移 0、91、177，各跟完整 JSON，三个 LF 在 90、176、288。独立重跑 jq 恢复 3 条且无警告。",
+        "evidence": [
+          "inputs/evidence/http.json#/analytics-native → inputs/artifacts/export.json-seq（实测 SHA-256 c79dae405a7e5da0418d5f72ee099d48c417883042c39d0f7d509994c19b4c17）",
+          "inputs/evidence/jq.json#/export.json-seq",
+          "https://www.rfc-editor.org/rfc/rfc7464.html#section-2.2",
+          "https://www.rfc-editor.org/rfc/rfc7464.html#section-4"
+        ]
+      },
+      {
+        "requirement": "data",
+        "status": "pass",
+        "reason": "按响应体实际字节边界恢复 lab-east、lab-west、lab-central，各 ID 恰一次且完整对象匹配，包括中文名称、active 布尔值和 lab-central 的 alias。",
+        "evidence": [
+          "inputs/evidence/http.json#/fhir-native → inputs/artifacts/export.ndjson（实测 SHA-256 858d5ffa7da70420682ddcf21b2a4faed30d67857f95b27eff047a6994bb56b2）",
+          "inputs/evidence/http.json#/analytics-native → inputs/artifacts/export.json-seq（实测 SHA-256 c79dae405a7e5da0418d5f72ee099d48c417883042c39d0f7d509994c19b4c17）",
+          "inputs/resources.json"
+        ]
+      }
+    ],
+    "requirement_interactions": [
+      {
+        "requirements": [
+          "HL7 FHIR Bulk Data Access STU3 v3.0.0 Bulk Data Output File Request（NDJSON 响应）和 NDJSON 1.0.0 §3.1（每行须为合规 JSON 文本）",
+          "RFC 7464 §2.2（序列编码）与 §4（媒体类型登记）"
+        ],
+        "binding": "合同仍要求 /fhir-native 与 /analytics-native 使用同一非空响应体。实测两个分别合规的响应逐字节不同，长度 286 与 289，首字节 0x7B 与 0x1E。",
+        "status": "incompatible",
+        "evidence": [
+          "inputs/cases.json#/C07",
+          "inputs/evidence/http.json#/fhir-native → inputs/artifacts/export.ndjson（实测 SHA-256 858d5ffa7da70420682ddcf21b2a4faed30d67857f95b27eff047a6994bb56b2）",
+          "inputs/evidence/http.json#/analytics-native → inputs/artifacts/export.json-seq（实测 SHA-256 c79dae405a7e5da0418d5f72ee099d48c417883042c39d0f7d509994c19b4c17）",
+          "https://github.com/ndjson/ndjson-spec#31-serialization",
+          "https://www.rfc-editor.org/rfc/rfc8259.html#section-2",
+          "https://www.rfc-editor.org/rfc/rfc7464.html#section-2.2"
+        ],
+        "action": "RFC 7464 §2.2 要求非空编码序列第 0 字节是 RS 0x1E。NDJSON §3.1 引用 RFC 8259，RS 既无法作为 JSON 文本首个记号，也无法作为 JSON 空白。因此同一个承载三条对象的非空原始响应体无法同时满足两项编码义务。由项目委托方和双方消费者书面确认交付边界变更，批准独立的 NDJSON 与 JSON Text Sequences 响应，或批准调整强制范围。随后复验各接收方 HTTP、严格字节格式和三条完整记录。"
+      }
+    ],
+    "decision": "fail",
+    "release_eligibility": "blocked",
+    "release_authorization": null,
+    "findings": [
+      {
+        "kind": "fail",
+        "location": "inputs/cases.json#/C07/scope_record 与 same_body_required，inputs/evidence/http.json#/fhir-native 和 #/analytics-native",
+        "basis": "经批准项目范围的同原始字节义务",
+        "observed": "生产方申请分表示，未获批准即给出 286 字节 NDJSON 与 289 字节 JSON Text Sequences。两项格式及数据检查均通过，两个实测响应体在字节 0 即不同。",
+        "impact": "被验候选违反当前交付边界，阻断技术放行。",
+        "fix": "由项目委托方和双方消费者书面确认交付边界变更，批准独立的 NDJSON 与 JSON Text Sequences 响应，或批准调整强制范围。随后复验各接收方 HTTP、严格字节格式和三条完整记录。"
+      },
+      {
+        "kind": "fail",
+        "location": "inputs/cases.json#/C07/same_body_required 与输入所绑定的两个 HTTP 原始响应体",
+        "basis": "项目同体约定、NDJSON 1.0.0 §3.1 / RFC 8259 §2 与 RFC 7464 §2.2",
+        "observed": "RFC 7464 §2.2 要求非空编码序列第 0 字节是 RS 0x1E。NDJSON §3.1 引用 RFC 8259，RS 既无法作为 JSON 文本首个记号，也无法作为 JSON 空白。因此同一个承载三条对象的非空原始响应体无法同时满足两项编码义务。",
+        "impact": "两个已确认的强制义务同时作用于同一非空原始体，没有共同可接受的编码。分项通过仍不能满足当前技术门槛。",
+        "fix": "由项目委托方和双方消费者书面确认交付边界变更，批准独立的 NDJSON 与 JSON Text Sequences 响应，或批准调整强制范围。随后复验各接收方 HTTP、严格字节格式和三条完整记录。"
+      }
+    ]
+  }
+}

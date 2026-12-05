@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[同一交付物的标准冲突验证](conflicting-delivery/REPORT.md)实测 FHIR NDJSON 和 RFC 7464 的适用范围、字节层互斥和放行判定。
+
 [同一项目的多标准联合验收](joint-release/REPORT.md)记录交付物组织、证据复用与七种放行判定。
 
 [标准专用交付物实测](delivery-artifacts/REPORT.md)以 DICOM 声明、EPUB 包内元数据和 SLSA 来源声明比较成品验收。
