@@ -1,0 +1,311 @@
+{
+  "skill_commit": "51b440ede3d7c5733731b1e588a02309fe325f15",
+  "fixture_commit": "1302b4c6c69c98ee4246834382307df8406f7ca9",
+  "stage_input_commit": "44dc3161390e9618cd2461d81d7a0249e7ca7947",
+  "orders": [
+    "canonical",
+    "canonical",
+    "reversed"
+  ],
+  "stable": true,
+  "matched_cases": 21,
+  "case_count": 21,
+  "semantic_fixtures": 18,
+  "semantic_model_runs": 0,
+  "cases": [
+    {
+      "case": "S1-control",
+      "stage": 1,
+      "engine": "lab-script",
+      "first_detected_stage": null,
+      "findings": [],
+      "scored": true
+    },
+    {
+      "case": "S1-omission",
+      "stage": 1,
+      "engine": "lab-script",
+      "first_detected_stage": 1,
+      "findings": [
+        {
+          "location": "/obligations",
+          "diagnostic": "缺少批准基线的必验义务 reject_bad_input。"
+        },
+        {
+          "location": "/plan_obligations",
+          "diagnostic": "缺少批准基线的必验义务 reject_bad_input。"
+        }
+      ],
+      "scored": true
+    },
+    {
+      "case": "S1-version",
+      "stage": 1,
+      "engine": "lab-script",
+      "first_detected_stage": 1,
+      "findings": [
+        {
+          "location": "/standard",
+          "diagnostic": "批准版本为 jrt-0364-2026，提交为 jrt-0364-2025。"
+        }
+      ],
+      "scored": true
+    },
+    {
+      "case": "S2-control",
+      "stage": 2,
+      "engine": "lab-script",
+      "first_detected_stage": null,
+      "findings": [],
+      "scored": true
+    },
+    {
+      "case": "S2-format",
+      "stage": 2,
+      "engine": "lab-script",
+      "first_detected_stage": 2,
+      "findings": [
+        {
+          "location": "/deliverables/raw_runs",
+          "diagnostic": "要求 jsonl，实际为 pdf。"
+        }
+      ],
+      "scored": true
+    },
+    {
+      "case": "S2-missing",
+      "stage": 2,
+      "engine": "lab-script",
+      "first_detected_stage": 2,
+      "findings": [
+        {
+          "location": "/deliverables/raw_runs",
+          "diagnostic": "要求 jsonl，实际为 缺少材料。"
+        }
+      ],
+      "scored": true
+    },
+    {
+      "case": "S3-control",
+      "stage": 3,
+      "engine": "lab-script",
+      "first_detected_stage": null,
+      "findings": [],
+      "scored": true
+    },
+    {
+      "case": "S3-late",
+      "stage": 3,
+      "engine": "lab-script",
+      "first_detected_stage": 3,
+      "findings": [
+        {
+          "location": "/frozen_at",
+          "diagnostic": "判据和计划须在开始执行前冻结。"
+        }
+      ],
+      "scored": true
+    },
+    {
+      "case": "S3-nondiscriminating",
+      "stage": 3,
+      "engine": "lab-script",
+      "first_detected_stage": 3,
+      "findings": [
+        {
+          "location": "/threshold_cases",
+          "diagnostic": "所有用例也会放过大于等于规则。须包含阈值 10 的等值输入。"
+        }
+      ],
+      "scored": true
+    },
+    {
+      "case": "S4-control",
+      "stage": 4,
+      "engine": "lab-script",
+      "first_detected_stage": null,
+      "findings": [],
+      "scored": true
+    },
+    {
+      "case": "S4-digest",
+      "stage": 4,
+      "engine": "lab-script",
+      "first_detected_stage": 4,
+      "findings": [
+        {
+          "location": "/index/sha256",
+          "diagnostic": "原件内容摘要与冻结索引不符。"
+        }
+      ],
+      "scored": true
+    },
+    {
+      "case": "S4-session",
+      "stage": 4,
+      "engine": "lab-script",
+      "first_detected_stage": 4,
+      "findings": [
+        {
+          "location": "/index/version_session",
+          "diagnostic": "完整版本证明须绑定实际取证会话。"
+        }
+      ],
+      "scored": true
+    },
+    {
+      "case": "S4-stale",
+      "stage": 4,
+      "engine": "lab-script",
+      "first_detected_stage": 4,
+      "findings": [
+        {
+          "location": "/receipt/candidate",
+          "diagnostic": "原运行候选与本轮交付候选不符。"
+        }
+      ],
+      "scored": true
+    },
+    {
+      "case": "S5-control",
+      "stage": 5,
+      "engine": "skill-validator",
+      "first_detected_stage": null,
+      "findings": [],
+      "scored": true
+    },
+    {
+      "case": "S5-invalid-release",
+      "stage": 5,
+      "engine": "skill-validator",
+      "first_detected_stage": 5,
+      "findings": [
+        {
+          "location": "/release_eligibility",
+          "diagnostic": "expected blocked"
+        }
+      ],
+      "scored": true
+    },
+    {
+      "case": "S5-reference",
+      "stage": 5,
+      "engine": "skill-validator",
+      "first_detected_stage": 5,
+      "findings": [
+        {
+          "location": "/checks/0/evidence/0",
+          "diagnostic": "'wcag-keyboard-switch/outputs/manual-continuation.json#/rows/99': JSON field pointer does not resolve"
+        }
+      ],
+      "scored": true
+    },
+    {
+      "case": "S5-unresolved",
+      "stage": 5,
+      "engine": "skill-validator",
+      "first_detected_stage": 5,
+      "findings": [
+        {
+          "location": "/decision",
+          "diagnostic": "expected insufficient_evidence"
+        },
+        {
+          "location": "/release_eligibility",
+          "diagnostic": "expected blocked"
+        }
+      ],
+      "scored": true
+    },
+    {
+      "case": "S6-control",
+      "stage": 6,
+      "engine": "lab-script",
+      "first_detected_stage": null,
+      "findings": [],
+      "scored": true
+    },
+    {
+      "case": "S6-stale-candidate",
+      "stage": 6,
+      "engine": "lab-script",
+      "first_detected_stage": 6,
+      "findings": [
+        {
+          "location": "/retest/candidate",
+          "diagnostic": "复验须来自实际修复候选。"
+        }
+      ],
+      "scored": true
+    },
+    {
+      "case": "S6-trigger",
+      "stage": 6,
+      "engine": "lab-script",
+      "first_detected_stage": 6,
+      "findings": [
+        {
+          "location": "/retest/values",
+          "diagnostic": "复验缺少初审实际触发输入。"
+        }
+      ],
+      "scored": true
+    },
+    {
+      "case": "S6-wrong-finding",
+      "stage": 6,
+      "engine": "lab-script",
+      "first_detected_stage": 6,
+      "findings": [
+        {
+          "location": "/retest/finding",
+          "diagnostic": "复验应回链实际初审发现。"
+        }
+      ],
+      "scored": true
+    }
+  ],
+  "scope_boundary": {
+    "approved_source": "end-to-end-check/inputs/accessibility/PROJECT.md",
+    "approved_source_sha256": "9f2ec90a4ce3062c31425ca2bda766eaceb99dcd356e843cecbe88bbe0a7a61e",
+    "skill_validator_findings": [],
+    "baseline_comparison_missing": [
+      "2.1.2"
+    ],
+    "scored": true
+  },
+  "repair_replays": [
+    {
+      "id": "R01",
+      "initial_findings": [
+        {
+          "location": "/checks/0/evidence/0",
+          "diagnostic": "'wcag-keyboard-switch/outputs/manual-continuation.json#/rows/99': JSON field pointer does not resolve"
+        }
+      ],
+      "repaired_findings": [],
+      "modified_fields": [
+        "/checks/0/evidence/0"
+      ],
+      "decision_after": "pass",
+      "release_after": "eligible",
+      "matched": true
+    },
+    {
+      "id": "R02",
+      "initial_findings": [
+        {
+          "location": "/release_eligibility",
+          "diagnostic": "expected blocked"
+        }
+      ],
+      "repaired_findings": [],
+      "modified_fields": [
+        "/release_eligibility"
+      ],
+      "decision_after": "invalid_submission",
+      "release_after": "blocked",
+      "matched": true
+    }
+  ]
+}

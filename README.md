@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[交付验收回归套件 v1](regression-suite/v1/README.md)归档阶段职责、场景输入、预期判定、修正对照和稳定性评分工具。
+
 [六个验收阶段的故障注入](stage-fault-injection/REPORT.md)区分 Skill 已有校验、实验用确定性脚本和需要解释原件的判断。
 
 [验收范围、矛盾证据和送审校验](review-gates-recheck/REPORT.md)复审预约案例，验证整条义务漏项、相反原件和无效送审格式的处置。
