@@ -1,0 +1,65 @@
+{
+  "run_id": "RCN-001-20261205T063305-3149ebac",
+  "started_at": "2026-12-05T06:33:05.163283+00:00",
+  "ended_at": "2026-12-05T06:33:07.566200+00:00",
+  "actor": "Codex /root/recheck_financial, CLI execution",
+  "plan_id": "RCN-001-P1",
+  "plan_sha256": "1f898a70722f92196c8513e1c6c6f29cfc99e898afc2c4cbe923bcc8126054f7",
+  "baseline_sha256": "d668a48287c47ec60615402455a688eeb0cf6d02ec348f508f8529721a2c16fc",
+  "candidate": {
+    "id": "RCN-001-a6313a7ec462",
+    "path": "candidate/compare.py",
+    "sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+    "resolved_path_at_run": "/private/tmp/acceptance-workflow-recheck.s0W7G4/finance/output/acceptance/candidate/compare.py",
+    "sha256_after": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149"
+  },
+  "tool": {
+    "script": "tools/run.py",
+    "script_sha256": "62a9957b73de9e96ccaf3fdfffbfcdeb4a6efe64ef430019ec12d37c9715b4cd",
+    "python_executable": "/opt/homebrew/Cellar/python@3.14/3.14.2_1/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+    "python_version": "3.14.2 (main, Dec  5 2025, 16:49:16) [Clang 17.0.0 (clang-1700.6.3.2)]",
+    "sandbox_wrapper": "/usr/bin/sandbox-exec",
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O"
+  },
+  "environment": {
+    "system": "Darwin",
+    "architecture": "arm64",
+    "interpreter_version": "3.14.2",
+    "python_implementation": "CPython",
+    "cwd_at_run": "/var/folders/jh/mt3s144j7wg98ww3zyqc1np00000gn/T/rcn-001-w5mdt6wm",
+    "sanitized_environment": {
+      "LC_ALL": "C",
+      "PYTHONUTF8": "1",
+      "HOME": "/var/folders/jh/mt3s144j7wg98ww3zyqc1np00000gn/T/rcn-001-w5mdt6wm/home",
+      "PATH": "/usr/bin:/bin"
+    },
+    "invocation_prefix": [
+      "/usr/bin/sandbox-exec",
+      "-p",
+      "(version 1) (allow default) (deny network*)",
+      "/opt/homebrew/Cellar/python@3.14/3.14.2_1/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+      "-B",
+      "/private/tmp/acceptance-workflow-recheck.s0W7G4/finance/output/acceptance/candidate/compare.py"
+    ]
+  },
+  "isolation_probe": {
+    "started_at": "2026-12-05T06:33:05.164721+00:00",
+    "argv": [
+      "/usr/bin/sandbox-exec",
+      "-p",
+      "(version 1) (allow default) (deny network*)",
+      "/opt/homebrew/Cellar/python@3.14/3.14.2_1/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+      "-B",
+      "-c",
+      "import errno, socket\nwith socket.socket() as endpoint:\n    try: endpoint.bind((\"127.0.0.1\", 0))\n    except OSError as error:\n        print(f\"IPv4 bind denied: {error.errno}\")\n        raise SystemExit(error.errno not in (errno.EPERM, errno.EACCES))\n    else: raise SystemExit(\"IPv4 bind allowed\")\n"
+    ],
+    "returncode": 0,
+    "stdout_base64": "SVB2NCBiaW5kIGRlbmllZDogMQo=",
+    "stderr_base64": ""
+  },
+  "raw_output": {
+    "path": "evidence/cli.jsonl",
+    "sha256": "beb2c0b1a9c28cf17b69ad02bf6bbbc184eb5e4d90756d3d6468191724b95a25",
+    "encoding": "UTF-8 JSON Lines with exact stream bytes in base64"
+  }
+}

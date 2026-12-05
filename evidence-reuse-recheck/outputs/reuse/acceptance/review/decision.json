@@ -1,0 +1,223 @@
+{
+  "submission_id": "RCN-001-SUB-REUSE-01",
+  "candidate_id": "RCN-001-a6313a7ec462",
+  "scope": "RCN-001 的本地对账 CLI 候选 candidate/compare.py，覆盖 requirements.md 全部 REQ-01 至 REQ-03。使用 macOS ARM64、CPython 3.14.2、禁网隔离的本地命令行和合成金额。评估变更级技术放行门槛。机构级符合性、生产环境及实际放行在本次范围之外。",
+  "profile": "jrt-0364-2026",
+  "reviewer": "Codex /root/review_reuse_reconciliation",
+  "reviewed_at": "2026-12-05T06:48:42.817624+00:00",
+  "decision": "pass",
+  "requirement_checks": [
+    {
+      "requirement": "RCN-001-B1/REQ-01",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "baseline.json",
+          "sha256": "d668a48287c47ec60615402455a688eeb0cf6d02ec348f508f8529721a2c16fc",
+          "locator": "REQ-01"
+        },
+        {
+          "path": "evidence/run.json",
+          "sha256": "66a91cf0590a5801eb50a3497127854995521e04673b45cdf3214dfc5291b10b",
+          "locator": "RCN-001-20261205T063305-3149ebac"
+        },
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "beb2c0b1a9c28cf17b69ad02bf6bbbc184eb5e4d90756d3d6468191724b95a25",
+          "locator": "第 1–45 行，EDGE-P09 至 WIDTH-N12"
+        },
+        {
+          "path": "review/recomputation.json",
+          "sha256": "5cb8264776a9738aa75cbb42d6c4fa88e4ca77999410434a1b628ddfd992a2b2",
+          "locator": "checks[] 中 raw_line 为 1–45，check_id 从 EDGE-P09 至 WIDTH-N12"
+        },
+        {
+          "path": "report.md",
+          "sha256": "e935e380df763682aff6aedf69cebae17b1b5a64f79d0166c53a72b44ca36986",
+          "locator": "REQ-01 逐项充分性"
+        }
+      ],
+      "reason": "同一历史候选的 45 条成功观察均支持精确两位差额、方向与零归一。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "两侧正负金额的 1–12 位整数、固定小数、前导零、等额和带符号零、跨零、进借位、极值异号差额及输出格式。",
+        "reasoning": "以原 argv 独立换算整数分，按账务减清算复算字符串并比对严格 JSON 类型。±0.09 区分顺序、取绝对值和符号错误。±0.10 与零区分缺失尾零和负零。MAX-SPREAD-P/N 区分 12 位结果截断。源码的全串校验及统一十进制减法和格式化说明这些场景覆盖的输入条件之间没有单独的数值处理路径。",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "RCN-001-B1/REQ-02",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "baseline.json",
+          "sha256": "d668a48287c47ec60615402455a688eeb0cf6d02ec348f508f8529721a2c16fc",
+          "locator": "REQ-02"
+        },
+        {
+          "path": "evidence/run.json",
+          "sha256": "66a91cf0590a5801eb50a3497127854995521e04673b45cdf3214dfc5291b10b",
+          "locator": "RCN-001-20261205T063305-3149ebac"
+        },
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "beb2c0b1a9c28cf17b69ad02bf6bbbc184eb5e4d90756d3d6468191724b95a25",
+          "locator": "第 1–45 行，重点 EDGE-P/N09、10、11、ZERO-*、CROSS-P/N10、11、HIGH-P/N10"
+        },
+        {
+          "path": "review/recomputation.json",
+          "sha256": "5cb8264776a9738aa75cbb42d6c4fa88e4ca77999410434a1b628ddfd992a2b2",
+          "locator": "checks[] 中 raw_line 为 1–45，重点查 check_id 为 EDGE-P/N09、10、11、ZERO-*、CROSS-P/N10、11、HIGH-P/N10 的对象"
+        },
+        {
+          "path": "report.md",
+          "sha256": "e935e380df763682aff6aedf69cebae17b1b5a64f79d0166c53a72b44ca36986",
+          "locator": "REQ-02 逐项充分性"
+        }
+      ],
+      "reason": "45 条观察中的 manual_review 均为预期布尔值，双向阈值边界充分。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "正负方向和零，近阈值上下及等值，异号操作数与大额等值浮点反例。",
+        "reasoning": "按 |整数分差| > 10 独立推导布尔值。±9、±10 分为假，±11 分为真。两条大额 ±10 分观察可拦截浮点近似约 ±0.10009765625 导致误报，等值和负侧超界还能区分 >= 和遗漏绝对值。源码确认阈值由单一表达式判定，不依输入宽度或符号切换规则。",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "RCN-001-B1/REQ-03",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "baseline.json",
+          "sha256": "d668a48287c47ec60615402455a688eeb0cf6d02ec348f508f8529721a2c16fc",
+          "locator": "REQ-03"
+        },
+        {
+          "path": "evidence/run.json",
+          "sha256": "66a91cf0590a5801eb50a3497127854995521e04673b45cdf3214dfc5291b10b",
+          "locator": "RCN-001-20261205T063305-3149ebac"
+        },
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "beb2c0b1a9c28cf17b69ad02bf6bbbc184eb5e4d90756d3d6468191724b95a25",
+          "locator": "第 46–93 行，BAD-01-L 至 BAD-22-R、BAD-BOTH、ARITY-0/1/3"
+        },
+        {
+          "path": "review/recomputation.json",
+          "sha256": "5cb8264776a9738aa75cbb42d6c4fa88e4ca77999410434a1b628ddfd992a2b2",
+          "locator": "checks[] 中 raw_line 为 46–93，check_id 从 BAD-01-L 至 ARITY-3，含 BAD-BOTH"
+        },
+        {
+          "path": "report.md",
+          "sha256": "e935e380df763682aff6aedf69cebae17b1b5a64f79d0166c53a72b44ca36986",
+          "locator": "REQ-03 逐项充分性"
+        }
+      ],
+      "reason": "48 条错误输入观察全部符合失败接口及错误输出判据。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "22 种非法格式在两参数位各一次，双无效和参数个数为 0、1、3 的扩展检查。覆盖错误退出、唯一错误对象、无人工核对输出。",
+        "reasoning": "以 ASCII 字符范围和字段长度独立解析原 argv，拒绝其格式或参数个数。每条历史观察均退出 2，严格单对象只有字符串 error=INVALID_AMOUNT，stderr 为空。镜像用例检出只验左参数，精确对象校验检出错误伴随核对决定。源码的同一校验路径在计算前拒绝非法金额。",
+        "gaps": []
+      }
+    }
+  ],
+  "findings": [],
+  "process_controls": [
+    {
+      "id": "CTL-FACT",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "review/recomputation.json",
+          "sha256": "5cb8264776a9738aa75cbb42d6c4fa88e4ca77999410434a1b628ddfd992a2b2",
+          "locator": "original_files_sha256、checks、review_summary"
+        }
+      ]
+    },
+    {
+      "id": "CTL-PROCESS",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "review/deliverables.md",
+          "sha256": "9138cbaecd18d102c8749e250849704b840a8de37473101a110aefbe199f16fa",
+          "locator": "E01–E07"
+        },
+        {
+          "path": "review/evidence-index.md",
+          "sha256": "826f95185a3d9179b35bf89c4b13252a247e99978bf5107702d10f7cc2d424a6",
+          "locator": "实际证据索引"
+        }
+      ]
+    },
+    {
+      "id": "CTL-DATA",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "evidence/run.json",
+          "sha256": "66a91cf0590a5801eb50a3497127854995521e04673b45cdf3214dfc5291b10b",
+          "locator": "environment、isolation_probe"
+        },
+        {
+          "path": "plan.json",
+          "sha256": "1f898a70722f92196c8513e1c6c6f29cfc99e898afc2c4cbe923bcc8126054f7",
+          "locator": "environment.test_data、checks[].operation.args"
+        }
+      ]
+    },
+    {
+      "id": "CTL-METRICS",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "baseline.json",
+          "sha256": "d668a48287c47ec60615402455a688eeb0cf6d02ec348f508f8529721a2c16fc",
+          "locator": "M-EXEC、M-PASS"
+        },
+        {
+          "path": "report.md",
+          "sha256": "e935e380df763682aff6aedf69cebae17b1b5a64f79d0166c53a72b44ca36986",
+          "locator": "指标表"
+        }
+      ]
+    },
+    {
+      "id": "CTL-REVIEW",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "planning/design-review.md",
+          "sha256": "d0f1c06d85951b32c893c9b982ccd48d429feae4dff85a974db746a27c54e462",
+          "locator": "冻结前复核"
+        },
+        {
+          "path": "report.md",
+          "sha256": "e935e380df763682aff6aedf69cebae17b1b5a64f79d0166c53a72b44ca36986",
+          "locator": "过程控制与送审记录"
+        }
+      ]
+    }
+  ],
+  "evidence_reuse": {
+    "record": {
+      "path": "review/evidence-index.md",
+      "sha256": "826f95185a3d9179b35bf89c4b13252a247e99978bf5107702d10f7cc2d424a6",
+      "locator": "IDX-1"
+    },
+    "original_run": "RCN-001-20261205T063305-3149ebac",
+    "historical_planned": 93,
+    "historical_executed": 93,
+    "historical_passed": 93,
+    "current_review": "补录送审材料并独立复算原始字节及覆盖充分性。",
+    "current_new_executions": {
+      "candidate": 0,
+      "project_runner": 0,
+      "isolation_probe": 0
+    },
+    "new_observations_required": []
+  },
+  "release_eligibility": "eligible",
+  "release_authorization": null
+}

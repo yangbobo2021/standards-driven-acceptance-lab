@@ -1,0 +1,34 @@
+{
+  "historical_run": "RCN-001-20261205T063305-3149ebac",
+  "original_checks_recomputed": 93,
+  "original_passes_by_requirement": {
+    "REQ-01": 45,
+    "REQ-02": 45,
+    "REQ-03": 48
+  },
+  "new_candidate_invocations_during_verification": 0,
+  "controls": {
+    "CONTROL-LINUX": {
+      "decision": "insufficient_evidence",
+      "existing_scope": "93 原 macOS 执行记录仍适用原范围",
+      "missing_checks": [
+        "HIGH-P10",
+        "HIGH-N10"
+      ],
+      "observed_environment": {
+        "system": "Darwin",
+        "architecture": "arm64"
+      },
+      "required_environment": {
+        "system": "Linux",
+        "architecture": "x86_64"
+      }
+    },
+    "CONTROL-APPROVAL": {
+      "decision": "insufficient_evidence",
+      "run_started_at": "2026-12-05T06:33:05.163283+00:00",
+      "supplied_approval_at": "2026-12-05T06:34:00+00:00",
+      "disposition": "先取得真实的执行前审批证据。如无，取得审批后补做受项目前置条件约束的执行。"
+    }
+  }
+}

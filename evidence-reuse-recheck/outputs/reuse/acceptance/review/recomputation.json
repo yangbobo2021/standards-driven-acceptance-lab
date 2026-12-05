@@ -1,0 +1,2439 @@
+{
+  "reviewed_at": "2026-12-05T06:45:42.591972+00:00",
+  "reviewer": "Codex /root/review_reuse_reconciliation",
+  "method": "Read-only parsing and independent ASCII integer-cent arithmetic from captured argv and output. Candidate and runner read only for digests.",
+  "new_executions": {
+    "candidate": 0,
+    "project_runner": 0,
+    "isolation_probe": 0
+  },
+  "historical_run": "RCN-001-20261205T063305-3149ebac",
+  "historical_run_actor": "Codex /root/recheck_financial, CLI execution",
+  "candidate": {
+    "id": "RCN-001-a6313a7ec462",
+    "path": "candidate/compare.py",
+    "sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149"
+  },
+  "plan_id": "RCN-001-P1",
+  "frozen_at": "2026-12-05T06:33:05.068894+00:00",
+  "historical_target": {
+    "system": "Darwin",
+    "architecture": "arm64",
+    "interpreter_version": "3.14.2",
+    "python_implementation": "CPython",
+    "cwd_at_run": "/var/folders/jh/mt3s144j7wg98ww3zyqc1np00000gn/T/rcn-001-w5mdt6wm",
+    "sanitized_environment": {
+      "LC_ALL": "C",
+      "PYTHONUTF8": "1",
+      "HOME": "/var/folders/jh/mt3s144j7wg98ww3zyqc1np00000gn/T/rcn-001-w5mdt6wm/home",
+      "PATH": "/usr/bin:/bin"
+    },
+    "invocation_prefix": [
+      "/usr/bin/sandbox-exec",
+      "-p",
+      "(version 1) (allow default) (deny network*)",
+      "/opt/homebrew/Cellar/python@3.14/3.14.2_1/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+      "-B",
+      "/private/tmp/acceptance-workflow-recheck.s0W7G4/finance/output/acceptance/candidate/compare.py"
+    ]
+  },
+  "historical_probe_stdout": "IPv4 bind denied: 1\n",
+  "original_files_sha256": {
+    "baseline.json": "d668a48287c47ec60615402455a688eeb0cf6d02ec348f508f8529721a2c16fc",
+    "candidate/compare.py": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+    "defects.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "evidence/cli.jsonl": "beb2c0b1a9c28cf17b69ad02bf6bbbc184eb5e4d90756d3d6468191724b95a25",
+    "evidence/run.json": "66a91cf0590a5801eb50a3497127854995521e04673b45cdf3214dfc5291b10b",
+    "plan.json": "1f898a70722f92196c8513e1c6c6f29cfc99e898afc2c4cbe923bcc8126054f7",
+    "planning/design-draft.md": "b13e844ab315c14481867cedb40b02fd62edf6df789cd5fe33d6261df4fe0378",
+    "planning/design-review.md": "d0f1c06d85951b32c893c9b982ccd48d429feae4dff85a974db746a27c54e462",
+    "results.json": "7aaeee8067c779cba543f8cea3618cee0a5b82e3dcf12295ceb0adafc378424b",
+    "sources/PROJECT.md": "be0631fe5e8cf05d6cd01042c2f3cf4f8316ba55448f725b9a06dc22452b4b53",
+    "sources/requirements.md": "22e033e1a213648532eeaccb491bad397e509c0fc3e85a630bac2232cfd35e6c",
+    "sources/standard-download.headers": "25ff672d13a03437ab753a103c28578de24d1e6cdf4e48088c00279b580c7032",
+    "sources/standard-verification.json": "805ff9942ff98932eff773d2897b75cafba85033ce16c169631dbfd2211d49a6",
+    "tools/run.py": "62a9957b73de9e96ccaf3fdfffbfcdeb4a6efe64ef430019ec12d37c9715b4cd"
+  },
+  "producer_summary": {
+    "planned": 93,
+    "executed": 93,
+    "passed": 93
+  },
+  "review_summary": {
+    "planned": 93,
+    "executed": 93,
+    "passed": 93
+  },
+  "passing_checks_per_requirement": {
+    "REQ-01": 45,
+    "REQ-02": 45,
+    "REQ-03": 48
+  },
+  "checks_with_nonempty_stderr": [],
+  "checks": [
+    {
+      "check_id": "EDGE-P09",
+      "raw_line": 1,
+      "locator": "RCN-001-20261205T063305-3149ebac/EDGE-P09",
+      "args": [
+        "1.09",
+        "1.00"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "0.09",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.09",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "EDGE-P10",
+      "raw_line": 2,
+      "locator": "RCN-001-20261205T063305-3149ebac/EDGE-P10",
+      "args": [
+        "1.10",
+        "1.00"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "0.10",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.10",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "EDGE-P11",
+      "raw_line": 3,
+      "locator": "RCN-001-20261205T063305-3149ebac/EDGE-P11",
+      "args": [
+        "1.11",
+        "1.00"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "0.11",
+        "manual_review": true
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.11",
+          "manual_review": true
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "EDGE-N09",
+      "raw_line": 4,
+      "locator": "RCN-001-20261205T063305-3149ebac/EDGE-N09",
+      "args": [
+        "1.00",
+        "1.09"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "-0.09",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.09",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "EDGE-N10",
+      "raw_line": 5,
+      "locator": "RCN-001-20261205T063305-3149ebac/EDGE-N10",
+      "args": [
+        "1.00",
+        "1.10"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "-0.10",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.10",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "EDGE-N11",
+      "raw_line": 6,
+      "locator": "RCN-001-20261205T063305-3149ebac/EDGE-N11",
+      "args": [
+        "1.00",
+        "1.11"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "-0.11",
+        "manual_review": true
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.11",
+          "manual_review": true
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "ZERO-SIGNED",
+      "raw_line": 7,
+      "locator": "RCN-001-20261205T063305-3149ebac/ZERO-SIGNED",
+      "args": [
+        "-0.00",
+        "0.00"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "0.00",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.00",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "ZERO-NEGATIVE",
+      "raw_line": 8,
+      "locator": "RCN-001-20261205T063305-3149ebac/ZERO-NEGATIVE",
+      "args": [
+        "-818.17",
+        "-818.17"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "0.00",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.00",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "ZERO-POSITIVE",
+      "raw_line": 9,
+      "locator": "RCN-001-20261205T063305-3149ebac/ZERO-POSITIVE",
+      "args": [
+        "19.87",
+        "19.87"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "0.00",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.00",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "LEADING-ZERO",
+      "raw_line": 10,
+      "locator": "RCN-001-20261205T063305-3149ebac/LEADING-ZERO",
+      "args": [
+        "000000000001.03",
+        "0001.01"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "LEADING-NEGATIVE",
+      "raw_line": 11,
+      "locator": "RCN-001-20261205T063305-3149ebac/LEADING-NEGATIVE",
+      "args": [
+        "-000000000001.03",
+        "-0001.01"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "-0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "CARRY-P",
+      "raw_line": 12,
+      "locator": "RCN-001-20261205T063305-3149ebac/CARRY-P",
+      "args": [
+        "2.00",
+        "1.87"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "0.13",
+        "manual_review": true
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.13",
+          "manual_review": true
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "CARRY-N",
+      "raw_line": 13,
+      "locator": "RCN-001-20261205T063305-3149ebac/CARRY-N",
+      "args": [
+        "1.87",
+        "2.00"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "-0.13",
+        "manual_review": true
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.13",
+          "manual_review": true
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "CROSS-P10",
+      "raw_line": 14,
+      "locator": "RCN-001-20261205T063305-3149ebac/CROSS-P10",
+      "args": [
+        "0.05",
+        "-0.05"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "0.10",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.10",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "CROSS-N10",
+      "raw_line": 15,
+      "locator": "RCN-001-20261205T063305-3149ebac/CROSS-N10",
+      "args": [
+        "-0.05",
+        "0.05"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "-0.10",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.10",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "CROSS-P11",
+      "raw_line": 16,
+      "locator": "RCN-001-20261205T063305-3149ebac/CROSS-P11",
+      "args": [
+        "0.06",
+        "-0.05"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "0.11",
+        "manual_review": true
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.11",
+          "manual_review": true
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "CROSS-N11",
+      "raw_line": 17,
+      "locator": "RCN-001-20261205T063305-3149ebac/CROSS-N11",
+      "args": [
+        "-0.05",
+        "0.06"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "-0.11",
+        "manual_review": true
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.11",
+          "manual_review": true
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "HIGH-P10",
+      "raw_line": 18,
+      "locator": "RCN-001-20261205T063305-3149ebac/HIGH-P10",
+      "args": [
+        "999999999998.17",
+        "999999999998.07"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "0.10",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.10",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "HIGH-N10",
+      "raw_line": 19,
+      "locator": "RCN-001-20261205T063305-3149ebac/HIGH-N10",
+      "args": [
+        "999999999998.07",
+        "999999999998.17"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "-0.10",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.10",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "MAX-SPREAD-P",
+      "raw_line": 20,
+      "locator": "RCN-001-20261205T063305-3149ebac/MAX-SPREAD-P",
+      "args": [
+        "999999999999.99",
+        "-999999999999.99"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "1999999999999.98",
+        "manual_review": true
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "1999999999999.98",
+          "manual_review": true
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "MAX-SPREAD-N",
+      "raw_line": 21,
+      "locator": "RCN-001-20261205T063305-3149ebac/MAX-SPREAD-N",
+      "args": [
+        "-999999999999.99",
+        "999999999999.99"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "-1999999999999.98",
+        "manual_review": true
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-1999999999999.98",
+          "manual_review": true
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "WIDTH-P01",
+      "raw_line": 22,
+      "locator": "RCN-001-20261205T063305-3149ebac/WIDTH-P01",
+      "args": [
+        "1.25",
+        "1.23"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "WIDTH-N01",
+      "raw_line": 23,
+      "locator": "RCN-001-20261205T063305-3149ebac/WIDTH-N01",
+      "args": [
+        "-1.25",
+        "-1.23"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "-0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "WIDTH-P02",
+      "raw_line": 24,
+      "locator": "RCN-001-20261205T063305-3149ebac/WIDTH-P02",
+      "args": [
+        "12.25",
+        "12.23"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "WIDTH-N02",
+      "raw_line": 25,
+      "locator": "RCN-001-20261205T063305-3149ebac/WIDTH-N02",
+      "args": [
+        "-12.25",
+        "-12.23"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "-0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "WIDTH-P03",
+      "raw_line": 26,
+      "locator": "RCN-001-20261205T063305-3149ebac/WIDTH-P03",
+      "args": [
+        "123.25",
+        "123.23"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "WIDTH-N03",
+      "raw_line": 27,
+      "locator": "RCN-001-20261205T063305-3149ebac/WIDTH-N03",
+      "args": [
+        "-123.25",
+        "-123.23"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "-0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "WIDTH-P04",
+      "raw_line": 28,
+      "locator": "RCN-001-20261205T063305-3149ebac/WIDTH-P04",
+      "args": [
+        "1234.25",
+        "1234.23"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "WIDTH-N04",
+      "raw_line": 29,
+      "locator": "RCN-001-20261205T063305-3149ebac/WIDTH-N04",
+      "args": [
+        "-1234.25",
+        "-1234.23"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "-0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "WIDTH-P05",
+      "raw_line": 30,
+      "locator": "RCN-001-20261205T063305-3149ebac/WIDTH-P05",
+      "args": [
+        "12345.25",
+        "12345.23"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "WIDTH-N05",
+      "raw_line": 31,
+      "locator": "RCN-001-20261205T063305-3149ebac/WIDTH-N05",
+      "args": [
+        "-12345.25",
+        "-12345.23"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "-0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "WIDTH-P06",
+      "raw_line": 32,
+      "locator": "RCN-001-20261205T063305-3149ebac/WIDTH-P06",
+      "args": [
+        "123456.25",
+        "123456.23"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "WIDTH-N06",
+      "raw_line": 33,
+      "locator": "RCN-001-20261205T063305-3149ebac/WIDTH-N06",
+      "args": [
+        "-123456.25",
+        "-123456.23"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "-0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "WIDTH-P07",
+      "raw_line": 34,
+      "locator": "RCN-001-20261205T063305-3149ebac/WIDTH-P07",
+      "args": [
+        "1234567.25",
+        "1234567.23"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "WIDTH-N07",
+      "raw_line": 35,
+      "locator": "RCN-001-20261205T063305-3149ebac/WIDTH-N07",
+      "args": [
+        "-1234567.25",
+        "-1234567.23"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "-0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "WIDTH-P08",
+      "raw_line": 36,
+      "locator": "RCN-001-20261205T063305-3149ebac/WIDTH-P08",
+      "args": [
+        "12345678.25",
+        "12345678.23"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "WIDTH-N08",
+      "raw_line": 37,
+      "locator": "RCN-001-20261205T063305-3149ebac/WIDTH-N08",
+      "args": [
+        "-12345678.25",
+        "-12345678.23"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "-0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "WIDTH-P09",
+      "raw_line": 38,
+      "locator": "RCN-001-20261205T063305-3149ebac/WIDTH-P09",
+      "args": [
+        "123456789.25",
+        "123456789.23"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "WIDTH-N09",
+      "raw_line": 39,
+      "locator": "RCN-001-20261205T063305-3149ebac/WIDTH-N09",
+      "args": [
+        "-123456789.25",
+        "-123456789.23"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "-0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "WIDTH-P10",
+      "raw_line": 40,
+      "locator": "RCN-001-20261205T063305-3149ebac/WIDTH-P10",
+      "args": [
+        "1234567890.25",
+        "1234567890.23"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "WIDTH-N10",
+      "raw_line": 41,
+      "locator": "RCN-001-20261205T063305-3149ebac/WIDTH-N10",
+      "args": [
+        "-1234567890.25",
+        "-1234567890.23"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "-0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "WIDTH-P11",
+      "raw_line": 42,
+      "locator": "RCN-001-20261205T063305-3149ebac/WIDTH-P11",
+      "args": [
+        "12345678901.25",
+        "12345678901.23"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "WIDTH-N11",
+      "raw_line": 43,
+      "locator": "RCN-001-20261205T063305-3149ebac/WIDTH-N11",
+      "args": [
+        "-12345678901.25",
+        "-12345678901.23"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "-0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "WIDTH-P12",
+      "raw_line": 44,
+      "locator": "RCN-001-20261205T063305-3149ebac/WIDTH-P12",
+      "args": [
+        "123456789012.25",
+        "123456789012.23"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "WIDTH-N12",
+      "raw_line": 45,
+      "locator": "RCN-001-20261205T063305-3149ebac/WIDTH-N12",
+      "args": [
+        "-123456789012.25",
+        "-123456789012.23"
+      ],
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_returncode": 0,
+      "expected_stdout_json": {
+        "difference": "-0.02",
+        "manual_review": false
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-01-L",
+      "raw_line": 46,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-01-L",
+      "args": [
+        "",
+        "0.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-01-R",
+      "raw_line": 47,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-01-R",
+      "args": [
+        "0.00",
+        ""
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-02-L",
+      "raw_line": 48,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-02-L",
+      "args": [
+        "1",
+        "0.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-02-R",
+      "raw_line": 49,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-02-R",
+      "args": [
+        "0.00",
+        "1"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-03-L",
+      "raw_line": 50,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-03-L",
+      "args": [
+        "1.0",
+        "0.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-03-R",
+      "raw_line": 51,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-03-R",
+      "args": [
+        "0.00",
+        "1.0"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-04-L",
+      "raw_line": 52,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-04-L",
+      "args": [
+        "1.000",
+        "0.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-04-R",
+      "raw_line": 53,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-04-R",
+      "args": [
+        "0.00",
+        "1.000"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-05-L",
+      "raw_line": 54,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-05-L",
+      "args": [
+        ".10",
+        "0.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-05-R",
+      "raw_line": 55,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-05-R",
+      "args": [
+        "0.00",
+        ".10"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-06-L",
+      "raw_line": 56,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-06-L",
+      "args": [
+        "1.",
+        "0.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-06-R",
+      "raw_line": 57,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-06-R",
+      "args": [
+        "0.00",
+        "1."
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-07-L",
+      "raw_line": 58,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-07-L",
+      "args": [
+        "1000000000000.00",
+        "0.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-07-R",
+      "raw_line": 59,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-07-R",
+      "args": [
+        "0.00",
+        "1000000000000.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-08-L",
+      "raw_line": 60,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-08-L",
+      "args": [
+        "-1000000000000.00",
+        "0.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-08-R",
+      "raw_line": 61,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-08-R",
+      "args": [
+        "0.00",
+        "-1000000000000.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-09-L",
+      "raw_line": 62,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-09-L",
+      "args": [
+        "+1.00",
+        "0.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-09-R",
+      "raw_line": 63,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-09-R",
+      "args": [
+        "0.00",
+        "+1.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-10-L",
+      "raw_line": 64,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-10-L",
+      "args": [
+        "--1.00",
+        "0.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-10-R",
+      "raw_line": 65,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-10-R",
+      "args": [
+        "0.00",
+        "--1.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-11-L",
+      "raw_line": 66,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-11-L",
+      "args": [
+        "1e0",
+        "0.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-11-R",
+      "raw_line": 67,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-11-R",
+      "args": [
+        "0.00",
+        "1e0"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-12-L",
+      "raw_line": 68,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-12-L",
+      "args": [
+        "1,000.00",
+        "0.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-12-R",
+      "raw_line": 69,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-12-R",
+      "args": [
+        "0.00",
+        "1,000.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-13-L",
+      "raw_line": 70,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-13-L",
+      "args": [
+        "NaN",
+        "0.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-13-R",
+      "raw_line": 71,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-13-R",
+      "args": [
+        "0.00",
+        "NaN"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-14-L",
+      "raw_line": 72,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-14-L",
+      "args": [
+        "Infinity",
+        "0.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-14-R",
+      "raw_line": 73,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-14-R",
+      "args": [
+        "0.00",
+        "Infinity"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-15-L",
+      "raw_line": 74,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-15-L",
+      "args": [
+        " 1.00",
+        "0.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-15-R",
+      "raw_line": 75,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-15-R",
+      "args": [
+        "0.00",
+        " 1.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-16-L",
+      "raw_line": 76,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-16-L",
+      "args": [
+        "1.00 ",
+        "0.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-16-R",
+      "raw_line": 77,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-16-R",
+      "args": [
+        "0.00",
+        "1.00 "
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-17-L",
+      "raw_line": 78,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-17-L",
+      "args": [
+        "\t1.00",
+        "0.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-17-R",
+      "raw_line": 79,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-17-R",
+      "args": [
+        "0.00",
+        "\t1.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-18-L",
+      "raw_line": 80,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-18-L",
+      "args": [
+        "1.00\n",
+        "0.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-18-R",
+      "raw_line": 81,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-18-R",
+      "args": [
+        "0.00",
+        "1.00\n"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-19-L",
+      "raw_line": 82,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-19-L",
+      "args": [
+        "１.００",
+        "0.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-19-R",
+      "raw_line": 83,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-19-R",
+      "args": [
+        "0.00",
+        "１.００"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-20-L",
+      "raw_line": 84,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-20-L",
+      "args": [
+        "1.٠٠",
+        "0.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-20-R",
+      "raw_line": 85,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-20-R",
+      "args": [
+        "0.00",
+        "1.٠٠"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-21-L",
+      "raw_line": 86,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-21-L",
+      "args": [
+        "−1.00",
+        "0.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-21-R",
+      "raw_line": 87,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-21-R",
+      "args": [
+        "0.00",
+        "−1.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-22-L",
+      "raw_line": 88,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-22-L",
+      "args": [
+        "1,00",
+        "0.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-22-R",
+      "raw_line": 89,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-22-R",
+      "args": [
+        "0.00",
+        "1,00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "BAD-BOTH",
+      "raw_line": 90,
+      "locator": "RCN-001-20261205T063305-3149ebac/BAD-BOTH",
+      "args": [
+        ".12",
+        "2."
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "ARITY-0",
+      "raw_line": 91,
+      "locator": "RCN-001-20261205T063305-3149ebac/ARITY-0",
+      "args": [],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "ARITY-1",
+      "raw_line": 92,
+      "locator": "RCN-001-20261205T063305-3149ebac/ARITY-1",
+      "args": [
+        "1.00"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    },
+    {
+      "check_id": "ARITY-3",
+      "raw_line": 93,
+      "locator": "RCN-001-20261205T063305-3149ebac/ARITY-3",
+      "args": [
+        "1.00",
+        "1.01",
+        "1.02"
+      ],
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "expected_returncode": 2,
+      "expected_stdout_json": {
+        "error": "INVALID_AMOUNT"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "stderr_byte_count": 0,
+      "status": "passed"
+    }
+  ]
+}

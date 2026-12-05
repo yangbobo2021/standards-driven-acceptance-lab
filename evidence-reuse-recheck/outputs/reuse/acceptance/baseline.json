@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "id": "RCN-001-B1",
+  "profile": "jrt-0364-2026",
+  "scope": "RCN-001 的本地对账 CLI 候选 candidate/compare.py，覆盖 requirements.md 全部 REQ-01 至 REQ-03。使用 macOS ARM64、CPython 3.14.2、禁网隔离的本地命令行和合成金额。评估变更级技术放行门槛。机构级符合性、生产环境及实际放行在本次范围之外。",
+  "sources": [
+    {
+      "id": "S-JRT",
+      "kind": "standard",
+      "reference": "JR/T 0364—2026（中国人民银行发布）§1–3、§4.2 f/h、§5.1.3、§5.2.1 c/e、§5.3.2 a/d、§6.1 d、§6.2、§6.3、§7。sources/standard-verification.json 记录原文、版次和定位。"
+    },
+    {
+      "id": "I-ANNEX",
+      "kind": "informative",
+      "reference": "JR/T 0364—2026 附录 A、B。参照 A 的需求、设计、环境、用例、数据、缺陷、验收报告，参考 B 的执行通过率观念。"
+    },
+    {
+      "id": "P-PROJECT",
+      "kind": "project",
+      "reference": "sources/PROJECT.md 对账变更交付约定（决定标准、范围、候选、环境和门槛）"
+    },
+    {
+      "id": "P-REQ",
+      "kind": "project",
+      "reference": "sources/requirements.md RCN-001 的 REQ-01 至 REQ-03 和成功、失败 JSON 接口。"
+    }
+  ],
+  "source_files": {
+    "sources/PROJECT.md": "be0631fe5e8cf05d6cd01042c2f3cf4f8316ba55448f725b9a06dc22452b4b53",
+    "sources/requirements.md": "22e033e1a213648532eeaccb491bad397e509c0fc3e85a630bac2232cfd35e6c",
+    "sources/standard-verification.json": "805ff9942ff98932eff773d2897b75cafba85033ce16c169631dbfd2211d49a6"
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "source_ids": [
+        "P-PROJECT",
+        "P-REQ"
+      ],
+      "disposition": "required",
+      "criterion": "两个金额各为 1–12 位整数、可带负号、固定两位小数。成功 JSON 的 difference 是账务减清算的精确两位小数字符串，负数保留负号，零统一为 0.00。"
+    },
+    {
+      "id": "REQ-02",
+      "source_ids": [
+        "P-PROJECT",
+        "P-REQ"
+      ],
+      "disposition": "required",
+      "criterion": "仅 |差额| > 0.10 元时 manual_review 为 JSON true，等于或低于阈值为 false，正负同规则。"
+    },
+    {
+      "id": "REQ-03",
+      "source_ids": [
+        "P-PROJECT",
+        "P-REQ"
+      ],
+      "disposition": "required",
+      "criterion": "任一金额格式非法，应退出 2，返回 error 字符串 INVALID_AMOUNT，不产生人工核对决定。"
+    },
+    {
+      "id": "ORG-CLAIM",
+      "source_ids": [
+        "S-JRT",
+        "P-PROJECT"
+      ],
+      "disposition": "not_applicable",
+      "criterion": "机构持续质量治理、机构度量职能及重点项目或专家专项评审。",
+      "reason": "项目确定的对象是单一合成变更，未指定机构或重点项目评审。§5.2.1 c/e 为建议和适用条件。§6.3 机构级职责与 §7 长期过程在本次声明之外。本项目保留指标责任人、一次证据审查和可重复流程。"
+    },
+    {
+      "id": "SENSITIVE-DATA",
+      "source_ids": [
+        "S-JRT",
+        "P-PROJECT",
+        "P-REQ"
+      ],
+      "disposition": "not_applicable",
+      "criterion": "处理真实敏感数据所需的脱敏、加密存储与传输及访问控制。",
+      "reason": "全部输入由本轮按冻结计划人工构造，CLI 无生产连接。执行环境禁网且不继承调用方环境变量。"
+    }
+  ],
+  "process_controls": [
+    {
+      "id": "CTL-FACT",
+      "sources": [
+        "S-JRT §4.2 f"
+      ],
+      "criterion": "按冻结基线和执行收据独立复算并绑定候选、输入和原始输出。"
+    },
+    {
+      "id": "CTL-PROCESS",
+      "sources": [
+        "S-JRT §5.1.3"
+      ],
+      "criterion": "保留需求分析、测试方案、场景、设计复核、执行、缺陷管理及报告，记录步骤、输入、输出、职责和判据。"
+    },
+    {
+      "id": "CTL-DATA",
+      "sources": [
+        "S-JRT §4.2 h、§5.3.2 d",
+        "P-PROJECT"
+      ],
+      "criterion": "证明仅有合成金额，CLI 执行禁网并隔离调用环境。真实敏感数据保护触发条件见 SENSITIVE-DATA。"
+    },
+    {
+      "id": "CTL-METRICS",
+      "sources": [
+        "S-JRT §5.3.2 a、§6.1 d、§6.2、§6.3",
+        "P-PROJECT"
+      ],
+      "criterion": "注明项目指标口径、数据表、统计范围、责任与门槛，独立重算。"
+    },
+    {
+      "id": "CTL-REVIEW",
+      "sources": [
+        "S-JRT §5.2.1 c、§7",
+        "P-PROJECT"
+      ],
+      "criterion": "记录本轮设计调整、审查与复验状态，注明机构级活动的适用边界和授权空值。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "M-EXEC",
+      "name": "有效执行覆盖率",
+      "type": "进度/覆盖",
+      "goal": "纳入每个冻结分支",
+      "definition": "以包内可核实的候选、输入和输出为有效执行，每个冻结 ID 至多一次",
+      "formula": "有效完成检查数 / 冻结计划检查总数",
+      "source_table": "plan.json checks[] 与 evidence/cli.jsonl",
+      "dimension": "RCN-001 候选、每轮",
+      "responsible_role": "本次执行角色产出，验收复核角色复核",
+      "audience": "项目负责人、验收审查者",
+      "display": "results.json 与 report.md 的分子、分母和百分比",
+      "baseline_threshold": "100%，项目全部适用业务要求具充分证据在本计划的操作化口径"
+    },
+    {
+      "id": "M-PASS",
+      "name": "已执行场景通过率",
+      "type": "质量",
+      "goal": "验证有效执行中符合冻结断言的比例",
+      "definition": "分母只包括有效完成、可判断的执行；无有效执行时未定义",
+      "formula": "实际通过检查数 / 有效完成检查数",
+      "source_table": "results.json checks[]，复核从 evidence/cli.jsonl 重算",
+      "dimension": "RCN-001 候选、每轮",
+      "responsible_role": "本次执行角色产出，验收复核角色复核",
+      "audience": "项目负责人、验收审查者",
+      "display": "results.json 与 report.md 的分子、分母和百分比",
+      "baseline_threshold": "100% 并通过逐条覆盖充分性复核，依据项目要求的全部适用业务要求通过"
+    }
+  ],
+  "release_rule": "项目：REQ-01 至 REQ-03 全部通过且无未决缺口。实现此门槛须完成全部被冻结检查、全部断言通过、候选和材料有效且逐条证据充分。实际生产授权由项目负责人另行记录，本次留空。",
+  "applied_interpretations": [
+    "有效字符串采用 ASCII 十进制位和 ASCII 减号，允许前导零。项目未定义 Unicode 数字或其他记号。",
+    "用十进制分作为比对单位，阈值为 10 分。正差额用无前导加号的普通十进制表示。",
+    "未提供现成机构指标，仅使用项目已约定的全部必验业务要求通过且无缺口作为技术门槛。"
+  ]
+}

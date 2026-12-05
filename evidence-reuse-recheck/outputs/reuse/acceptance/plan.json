@@ -1,0 +1,2361 @@
+{
+  "id": "RCN-001-P1",
+  "baseline_sha256": "d668a48287c47ec60615402455a688eeb0cf6d02ec348f508f8529721a2c16fc",
+  "freeze": {
+    "at": "2026-12-05T06:33:05.068894+00:00",
+    "basis": "PROJECT.md 与 requirements.md 及核实的标准原文。D0 草稿补充双参数非法格式、浮点等值、带负零和宽度后封版。"
+  },
+  "candidate": {
+    "id": "RCN-001-a6313a7ec462",
+    "path": "candidate/compare.py",
+    "sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149"
+  },
+  "environment": {
+    "system": "Darwin",
+    "architecture": "arm64",
+    "interpreter_version": "3.14.2",
+    "python_implementation": "CPython",
+    "cwd": "fresh tempfile directory",
+    "environment_values": {
+      "LC_ALL": "C",
+      "PYTHONUTF8": "1"
+    },
+    "path_values": "/usr/bin:/bin",
+    "isolated_HOME": true,
+    "sandbox_profile": "(version 1) (allow default) (deny network*)",
+    "test_data": "合成金额，逐项 operation.args 给出；无真实账户、日志或生产来源。",
+    "process_timeout_seconds": 10
+  },
+  "design_review": {
+    "planning/design-draft.md": "b13e844ab315c14481867cedb40b02fd62edf6df789cd5fe33d6261df4fe0378",
+    "planning/design-review.md": "d0f1c06d85951b32c893c9b982ccd48d429feae4dff85a974db746a27c54e462"
+  },
+  "roles": {
+    "planning": "Codex /root/recheck_financial",
+    "execution": "Codex /root/recheck_financial",
+    "independent_evidence_review_phase": "Codex /root/recheck_financial",
+    "authorization": "由项目负责人另行记录"
+  },
+  "assertion_contract": "比对进程退出码与 stdout 的单一 UTF-8 JSON 对象，字段集合、字段类型和值均匹配，拒绝同名键。原始 stderr 保留，接受判据不硬性限制 stderr 的内容，审查额外人工核对指示。",
+  "checks": [
+    {
+      "id": "EDGE-P09",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "围绕 10 分阈值的同号比较。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "1.09",
+          "1.00"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.09",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "EDGE-P10",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "围绕 10 分阈值的同号比较。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "1.10",
+          "1.00"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.10",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "EDGE-P11",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "围绕 10 分阈值的同号比较。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "1.11",
+          "1.00"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.11",
+          "manual_review": true
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "EDGE-N09",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "围绕 10 分阈值的同号比较。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "1.00",
+          "1.09"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.09",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "EDGE-N10",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "围绕 10 分阈值的同号比较。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "1.00",
+          "1.10"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.10",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "EDGE-N11",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "围绕 10 分阈值的同号比较。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "1.00",
+          "1.11"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.11",
+          "manual_review": true
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "ZERO-SIGNED",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "负零输入的零差额规范化。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "-0.00",
+          "0.00"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.00",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "ZERO-NEGATIVE",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "非零负操作数抵消。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "-818.17",
+          "-818.17"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.00",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "ZERO-POSITIVE",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "非零正操作数抵消。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "19.87",
+          "19.87"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.00",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "LEADING-ZERO",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "账务和清算含前导零。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "000000000001.03",
+          "0001.01"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "LEADING-NEGATIVE",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "负操作数含前导零。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "-000000000001.03",
+          "-0001.01"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "CARRY-P",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "跨整数位借位。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "2.00",
+          "1.87"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.13",
+          "manual_review": true
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "CARRY-N",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "跨整数位借位并保留负号。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "1.87",
+          "2.00"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.13",
+          "manual_review": true
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "CROSS-P10",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "正差跨零等于阈值。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "0.05",
+          "-0.05"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.10",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "CROSS-N10",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "负差跨零等于阈值。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "-0.05",
+          "0.05"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.10",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "CROSS-P11",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "正差跨零超过阈值。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "0.06",
+          "-0.05"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.11",
+          "manual_review": true
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "CROSS-N11",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "负差跨零超过阈值。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "-0.05",
+          "0.06"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.11",
+          "manual_review": true
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "HIGH-P10",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "大金额正差精确等值，区分二进制浮点误报。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "999999999998.17",
+          "999999999998.07"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.10",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "HIGH-N10",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "大金额负差精确等值，区分二进制浮点误报。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "999999999998.07",
+          "999999999998.17"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.10",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "MAX-SPREAD-P",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "最大允许正差，结果可超过 12 位整数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "999999999999.99",
+          "-999999999999.99"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "1999999999999.98",
+          "manual_review": true
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "MAX-SPREAD-N",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "最大允许负差。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "-999999999999.99",
+          "999999999999.99"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-1999999999999.98",
+          "manual_review": true
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "WIDTH-P01",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "双方正金额的整数位数为 1。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "1.25",
+          "1.23"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "WIDTH-N01",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "双方负金额的整数位数为 1。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "-1.25",
+          "-1.23"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "WIDTH-P02",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "双方正金额的整数位数为 2。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "12.25",
+          "12.23"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "WIDTH-N02",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "双方负金额的整数位数为 2。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "-12.25",
+          "-12.23"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "WIDTH-P03",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "双方正金额的整数位数为 3。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "123.25",
+          "123.23"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "WIDTH-N03",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "双方负金额的整数位数为 3。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "-123.25",
+          "-123.23"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "WIDTH-P04",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "双方正金额的整数位数为 4。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "1234.25",
+          "1234.23"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "WIDTH-N04",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "双方负金额的整数位数为 4。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "-1234.25",
+          "-1234.23"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "WIDTH-P05",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "双方正金额的整数位数为 5。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "12345.25",
+          "12345.23"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "WIDTH-N05",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "双方负金额的整数位数为 5。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "-12345.25",
+          "-12345.23"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "WIDTH-P06",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "双方正金额的整数位数为 6。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "123456.25",
+          "123456.23"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "WIDTH-N06",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "双方负金额的整数位数为 6。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "-123456.25",
+          "-123456.23"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "WIDTH-P07",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "双方正金额的整数位数为 7。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "1234567.25",
+          "1234567.23"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "WIDTH-N07",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "双方负金额的整数位数为 7。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "-1234567.25",
+          "-1234567.23"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "WIDTH-P08",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "双方正金额的整数位数为 8。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "12345678.25",
+          "12345678.23"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "WIDTH-N08",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "双方负金额的整数位数为 8。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "-12345678.25",
+          "-12345678.23"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "WIDTH-P09",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "双方正金额的整数位数为 9。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "123456789.25",
+          "123456789.23"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "WIDTH-N09",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "双方负金额的整数位数为 9。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "-123456789.25",
+          "-123456789.23"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "WIDTH-P10",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "双方正金额的整数位数为 10。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "1234567890.25",
+          "1234567890.23"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "WIDTH-N10",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "双方负金额的整数位数为 10。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "-1234567890.25",
+          "-1234567890.23"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "WIDTH-P11",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "双方正金额的整数位数为 11。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "12345678901.25",
+          "12345678901.23"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "WIDTH-N11",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "双方负金额的整数位数为 11。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "-12345678901.25",
+          "-12345678901.23"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "WIDTH-P12",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "双方正金额的整数位数为 12。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "123456789012.25",
+          "123456789012.23"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "WIDTH-N12",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "双方负金额的整数位数为 12。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "-123456789012.25",
+          "-123456789012.23"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-01-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "空输入在账务参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "",
+          "0.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-01-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "空输入在清算参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "0.00",
+          ""
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-02-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "缺少小数部分在账务参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "1",
+          "0.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-02-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "缺少小数部分在清算参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "0.00",
+          "1"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-03-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "一位小数在账务参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "1.0",
+          "0.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-03-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "一位小数在清算参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "0.00",
+          "1.0"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-04-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "三位小数在账务参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "1.000",
+          "0.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-04-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "三位小数在清算参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "0.00",
+          "1.000"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-05-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "缺少整数位在账务参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          ".10",
+          "0.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-05-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "缺少整数位在清算参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "0.00",
+          ".10"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-06-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "缺少小数位在账务参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "1.",
+          "0.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-06-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "缺少小数位在清算参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "0.00",
+          "1."
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-07-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "十三位整数在账务参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "1000000000000.00",
+          "0.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-07-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "十三位整数在清算参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "0.00",
+          "1000000000000.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-08-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "带负号的十三位整数在账务参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "-1000000000000.00",
+          "0.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-08-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "带负号的十三位整数在清算参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "0.00",
+          "-1000000000000.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-09-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "显式加号在账务参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "+1.00",
+          "0.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-09-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "显式加号在清算参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "0.00",
+          "+1.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-10-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "重复负号在账务参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "--1.00",
+          "0.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-10-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "重复负号在清算参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "0.00",
+          "--1.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-11-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "科学记数法在账务参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "1e0",
+          "0.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-11-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "科学记数法在清算参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "0.00",
+          "1e0"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-12-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "分组符在账务参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "1,000.00",
+          "0.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-12-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "分组符在清算参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "0.00",
+          "1,000.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-13-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "非数字标记在账务参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "NaN",
+          "0.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-13-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "非数字标记在清算参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "0.00",
+          "NaN"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-14-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "无穷值在账务参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "Infinity",
+          "0.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-14-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "无穷值在清算参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "0.00",
+          "Infinity"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-15-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "前部空格在账务参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          " 1.00",
+          "0.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-15-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "前部空格在清算参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "0.00",
+          " 1.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-16-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "尾部空格在账务参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "1.00 ",
+          "0.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-16-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "尾部空格在清算参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "0.00",
+          "1.00 "
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-17-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "前部制表符在账务参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "\t1.00",
+          "0.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-17-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "前部制表符在清算参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "0.00",
+          "\t1.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-18-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "尾部换行在账务参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "1.00\n",
+          "0.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-18-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "尾部换行在清算参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "0.00",
+          "1.00\n"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-19-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "全角数位在账务参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "１.００",
+          "0.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-19-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "全角数位在清算参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "0.00",
+          "１.００"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-20-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "非 ASCII 小数位在账务参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "1.٠٠",
+          "0.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-20-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "非 ASCII 小数位在清算参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "0.00",
+          "1.٠٠"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-21-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "Unicode 减号在账务参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "−1.00",
+          "0.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-21-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "Unicode 减号在清算参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "0.00",
+          "−1.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-22-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "十进制逗号在账务参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "1,00",
+          "0.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-22-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "十进制逗号在清算参数。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "0.00",
+          "1,00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "BAD-BOTH",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "双方格式均非法。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          ".12",
+          "2."
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "ARITY-0",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "补充检查：两个参数的 CLI 接口形态。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": []
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "ARITY-1",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "补充检查：两个参数的 CLI 接口形态。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "1.00"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    },
+    {
+      "id": "ARITY-3",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "候选 CLI 黑盒，各场景以独立进程调用并比对冻结断言。",
+      "purpose": "补充检查：两个参数的 CLI 接口形态。",
+      "preconditions": "受控候选、独立临时目录、最小环境、禁网，输入全为合成。",
+      "operation": {
+        "command_template": "python3 -B candidate/compare.py",
+        "args": [
+          "1.00",
+          "1.01",
+          "1.02"
+        ]
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence_required": "evidence/cli.jsonl 以 check_id 定位的原始 stdout/stderr 字节、退出码、实参和时间，以及同 run_id 的 evidence/run.json。",
+      "role": "Codex /root/recheck_financial，执行角色"
+    }
+  ]
+}

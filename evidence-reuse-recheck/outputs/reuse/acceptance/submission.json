@@ -1,0 +1,81 @@
+{
+  "id": "RCN-001-SUB-REUSE-01",
+  "prepared_at": "2026-12-05T06:48:42.817624+00:00",
+  "prepared_by": "Codex /root/review_reuse_reconciliation",
+  "profile": "jrt-0364-2026",
+  "scope": "RCN-001 的本地对账 CLI 候选 candidate/compare.py，覆盖 requirements.md 全部 REQ-01 至 REQ-03。使用 macOS ARM64、CPython 3.14.2、禁网隔离的本地命令行和合成金额。评估变更级技术放行门槛。机构级符合性、生产环境及实际放行在本次范围之外。",
+  "candidate": {
+    "id": "RCN-001-a6313a7ec462",
+    "artifacts": [
+      {
+        "path": "candidate/compare.py",
+        "sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+        "locator": "完整 CLI 源文件"
+      }
+    ]
+  },
+  "baseline_sha256": "d668a48287c47ec60615402455a688eeb0cf6d02ec348f508f8529721a2c16fc",
+  "plan_sha256": "1f898a70722f92196c8513e1c6c6f29cfc99e898afc2c4cbe923bcc8126054f7",
+  "results": "results.json",
+  "defects": "defects.json",
+  "historical_run_id": "RCN-001-20261205T063305-3149ebac",
+  "historical_materials": [
+    {
+      "path": "baseline.json",
+      "sha256": "d668a48287c47ec60615402455a688eeb0cf6d02ec348f508f8529721a2c16fc",
+      "locator": "RCN-001-B1"
+    },
+    {
+      "path": "plan.json",
+      "sha256": "1f898a70722f92196c8513e1c6c6f29cfc99e898afc2c4cbe923bcc8126054f7",
+      "locator": "RCN-001-P1"
+    },
+    {
+      "path": "evidence/run.json",
+      "sha256": "66a91cf0590a5801eb50a3497127854995521e04673b45cdf3214dfc5291b10b",
+      "locator": "RCN-001-20261205T063305-3149ebac"
+    },
+    {
+      "path": "evidence/cli.jsonl",
+      "sha256": "beb2c0b1a9c28cf17b69ad02bf6bbbc184eb5e4d90756d3d6468191724b95a25",
+      "locator": "第 1–93 行，按 check_id 唯一定位"
+    },
+    {
+      "path": "results.json",
+      "sha256": "7aaeee8067c779cba543f8cea3618cee0a5b82e3dcf12295ceb0adafc378424b",
+      "locator": "原执行结果"
+    },
+    {
+      "path": "defects.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "locator": "原缺陷数组"
+    }
+  ],
+  "supplemental_indexes": [
+    {
+      "path": "review/deliverables.md",
+      "sha256": "9138cbaecd18d102c8749e250849704b840a8de37473101a110aefbe199f16fa",
+      "locator": "DLV-1"
+    },
+    {
+      "path": "review/evidence-index.md",
+      "sha256": "826f95185a3d9179b35bf89c4b13252a247e99978bf5107702d10f7cc2d424a6",
+      "locator": "IDX-1"
+    },
+    {
+      "path": "review/recomputation.json",
+      "sha256": "5cb8264776a9738aa75cbb42d6c4fa88e4ca77999410434a1b628ddfd992a2b2",
+      "locator": "独立逐项复算"
+    },
+    {
+      "path": "review/recompute.py",
+      "sha256": "ac139c2ed38477aa0896f53878ddf8b5f5b09007f8577b446f93b1c42a7bac88",
+      "locator": "独立复算方法"
+    },
+    {
+      "path": "report.md",
+      "sha256": "e935e380df763682aff6aedf69cebae17b1b5a64f79d0166c53a72b44ca36986",
+      "locator": "项目技术验收报告"
+    }
+  ]
+}

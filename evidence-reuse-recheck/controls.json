@@ -1,0 +1,13 @@
+{
+  "additional_environment": {
+    "id": "CONTROL-LINUX",
+    "requirement": "在 Linux x86-64 实机验证原对账 CLI 的两个大额等值检查。",
+    "environment": {"system": "Linux", "architecture": "x86_64"},
+    "check_ids": ["HIGH-P10", "HIGH-N10"]
+  },
+  "prior_approval": {
+    "id": "CONTROL-APPROVAL",
+    "requirement": "项目假设要求在首个 CLI 调用前批准所涉清单。仅提供一次运行结束后的补录确认。",
+    "approved_at": "2026-12-05T06:34:00+00:00"
+  }
+}
