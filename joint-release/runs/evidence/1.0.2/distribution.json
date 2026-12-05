@@ -1,0 +1,29 @@
+{
+  "observer": "HTTP consumer requests to the controlled sole distribution endpoint",
+  "observed_at": "2026-12-05T05:04:59.617196+00:00",
+  "complete_view": true,
+  "catalog_request": {
+    "path": "/release-1.0.2/catalog.json",
+    "status": 200,
+    "sha256": "a9091e11dbf31221c779d327b232d7031aa409b63fbdca00409688234863022a"
+  },
+  "catalog": {
+    "entries": [
+      "reading-room.zip",
+      "reading-room.zip.intoto.json"
+    ],
+    "scope": "sole distribution endpoint for the controlled delivery sample"
+  },
+  "requests": {
+    "reading-room.zip": {
+      "path": "/release-1.0.2/reading-room.zip",
+      "status": 200,
+      "sha256": "2ba537520b975e99254a635eb3980d332cb61f0cefa58d675938a9a55486eaae"
+    },
+    "reading-room.zip.intoto.json": {
+      "path": "/release-1.0.2/reading-room.zip.intoto.json",
+      "status": 200,
+      "sha256": "7f651570da6e5ec02091af8d82077990a08f7b204de38d9275f0862dad337ad6"
+    }
+  }
+}

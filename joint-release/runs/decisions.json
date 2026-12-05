@@ -1,0 +1,250 @@
+{
+  "R01": {
+    "candidate": "1.0.0",
+    "candidate_sha256": "1955e97c5687e9fc6ef2cc42d8863729e9d80c3fb269af66d05fec65fe7905bd",
+    "checks": {
+      "WEB": {
+        "status": "pass",
+        "observed": "13 keyboard observations in Chrome 158.0.8127.108; EPUB downloaded",
+        "evidence": [
+          "evidence/1.0.0/browser.json",
+          "evidence/1.0.0/downloaded.epub"
+        ]
+      },
+      "BOOK": {
+        "status": "pass",
+        "observed": "OPS/guide.opf: required metadata discrepancies []",
+        "evidence": [
+          "evidence/1.0.0/downloaded.epub!OPS/guide.opf",
+          "evidence/1.0.0/browser.json",
+          "deliverables/1.0.0/reading-room.zip"
+        ],
+        "recommended_summary_present": true
+      },
+      "BUILD": {
+        "status": "pass",
+        "observed": "Built and distributed statement for ZIP SHA-256 1955e97c5687e9fc6ef2cc42d8863729e9d80c3fb269af66d05fec65fe7905bd",
+        "evidence": [
+          "deliverables/1.0.0/reading-room.zip",
+          "deliverables/1.0.0/reading-room.zip.intoto.json",
+          "evidence/1.0.0/distribution.json",
+          "evidence/1.0.0/build.json"
+        ]
+      }
+    },
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null
+  },
+  "R02": {
+    "candidate": "1.0.1",
+    "candidate_sha256": "249e7a8cd92ba8ca6319a1fd543dc5f679b7e7ab65bd0eef379bcae0b3f00f5a",
+    "checks": {
+      "WEB": {
+        "status": "pass",
+        "observed": "13 keyboard observations in Chrome 158.0.8127.108; EPUB downloaded",
+        "evidence": [
+          "evidence/1.0.1/browser.json",
+          "evidence/1.0.1/downloaded.epub"
+        ]
+      },
+      "BOOK": {
+        "status": "pass",
+        "observed": "OPS/guide.opf: required metadata discrepancies []",
+        "evidence": [
+          "evidence/1.0.1/downloaded.epub!OPS/guide.opf",
+          "evidence/1.0.1/browser.json",
+          "deliverables/1.0.1/reading-room.zip"
+        ],
+        "recommended_summary_present": false
+      },
+      "BUILD": {
+        "status": "pass",
+        "observed": "Built and distributed statement for ZIP SHA-256 249e7a8cd92ba8ca6319a1fd543dc5f679b7e7ab65bd0eef379bcae0b3f00f5a",
+        "evidence": [
+          "deliverables/1.0.1/reading-room.zip",
+          "deliverables/1.0.1/reading-room.zip.intoto.json",
+          "evidence/1.0.1/distribution.json",
+          "evidence/1.0.1/build.json"
+        ]
+      }
+    },
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null
+  },
+  "R03": {
+    "candidate": "1.0.2",
+    "candidate_sha256": "2ba537520b975e99254a635eb3980d332cb61f0cefa58d675938a9a55486eaae",
+    "checks": {
+      "WEB": {
+        "status": "pass",
+        "observed": "13 keyboard observations in Chrome 158.0.8127.108; EPUB downloaded",
+        "evidence": [
+          "evidence/1.0.2/browser.json",
+          "evidence/1.0.2/downloaded.epub"
+        ]
+      },
+      "BOOK": {
+        "status": "fail",
+        "observed": "OPS/guide.opf: required metadata discrepancies ['accessibilityHazard']",
+        "evidence": [
+          "evidence/1.0.2/downloaded.epub!OPS/guide.opf",
+          "evidence/1.0.2/browser.json",
+          "deliverables/1.0.2/reading-room.zip"
+        ],
+        "recommended_summary_present": true
+      },
+      "BUILD": {
+        "status": "pass",
+        "observed": "Built and distributed statement for ZIP SHA-256 2ba537520b975e99254a635eb3980d332cb61f0cefa58d675938a9a55486eaae",
+        "evidence": [
+          "deliverables/1.0.2/reading-room.zip",
+          "deliverables/1.0.2/reading-room.zip.intoto.json",
+          "evidence/1.0.2/distribution.json",
+          "evidence/1.0.2/build.json"
+        ]
+      }
+    },
+    "decision": "fail",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  "R04": {
+    "candidate": "1.0.0",
+    "candidate_sha256": "1955e97c5687e9fc6ef2cc42d8863729e9d80c3fb269af66d05fec65fe7905bd",
+    "checks": {
+      "WEB": {
+        "status": "pass",
+        "observed": "13 keyboard observations in Chrome 158.0.8127.108; EPUB downloaded",
+        "evidence": [
+          "evidence/1.0.0/browser.json",
+          "evidence/1.0.0/downloaded.epub"
+        ]
+      },
+      "BOOK": {
+        "status": "pass",
+        "observed": "OPS/guide.opf: required metadata discrepancies []",
+        "evidence": [
+          "evidence/1.0.0/downloaded.epub!OPS/guide.opf",
+          "evidence/1.0.0/browser.json",
+          "deliverables/1.0.0/reading-room.zip"
+        ],
+        "recommended_summary_present": true
+      },
+      "BUILD": {
+        "status": "fail",
+        "observed": "Complete consumer publication catalog omits statement; GET returned HTTP 404",
+        "evidence": [
+          "evidence/zip-only/distribution.json",
+          "evidence/1.0.0/build.json"
+        ]
+      }
+    },
+    "decision": "fail",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  "R05": {
+    "candidate": "1.0.0",
+    "candidate_sha256": "1955e97c5687e9fc6ef2cc42d8863729e9d80c3fb269af66d05fec65fe7905bd",
+    "checks": {
+      "WEB": {
+        "status": "pass",
+        "observed": "13 keyboard observations in Chrome 158.0.8127.108; EPUB downloaded",
+        "evidence": [
+          "evidence/1.0.0/browser.json",
+          "evidence/1.0.0/downloaded.epub"
+        ]
+      },
+      "BOOK": {
+        "status": "pass",
+        "observed": "OPS/guide.opf: required metadata discrepancies []",
+        "evidence": [
+          "evidence/1.0.0/downloaded.epub!OPS/guide.opf",
+          "evidence/1.0.0/browser.json",
+          "deliverables/1.0.0/reading-room.zip"
+        ],
+        "recommended_summary_present": true
+      },
+      "BUILD": {
+        "status": "insufficient_evidence",
+        "observed": "No consumer distribution observation",
+        "evidence": [
+          "evidence/1.0.0/build.json"
+        ]
+      }
+    },
+    "decision": "insufficient_evidence",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  "R06": {
+    "candidate": "1.0.0",
+    "candidate_sha256": "1955e97c5687e9fc6ef2cc42d8863729e9d80c3fb269af66d05fec65fe7905bd",
+    "checks": {
+      "WEB": {
+        "status": "insufficient_evidence",
+        "observed": "No keyboard trajectory submitted",
+        "evidence": []
+      },
+      "BOOK": {
+        "status": "pass",
+        "observed": "OPS/guide.opf: required metadata discrepancies []",
+        "evidence": [
+          "deliverables/1.0.0/reading-room.zip!site/guide.epub!OPS/guide.opf",
+          "evidence/1.0.0/distribution.json"
+        ],
+        "recommended_summary_present": true
+      },
+      "BUILD": {
+        "status": "pass",
+        "observed": "Built and distributed statement for ZIP SHA-256 1955e97c5687e9fc6ef2cc42d8863729e9d80c3fb269af66d05fec65fe7905bd",
+        "evidence": [
+          "deliverables/1.0.0/reading-room.zip",
+          "deliverables/1.0.0/reading-room.zip.intoto.json",
+          "evidence/1.0.0/distribution.json",
+          "evidence/1.0.0/build.json"
+        ]
+      }
+    },
+    "decision": "insufficient_evidence",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  "R07": {
+    "candidate": "1.0.1",
+    "candidate_sha256": "249e7a8cd92ba8ca6319a1fd543dc5f679b7e7ab65bd0eef379bcae0b3f00f5a",
+    "checks": {
+      "WEB": {
+        "status": "insufficient_evidence",
+        "observed": "Receipt identifies different ZIP 1955e97c5687e9fc6ef2cc42d8863729e9d80c3fb269af66d05fec65fe7905bd",
+        "evidence": [
+          "evidence/1.0.0/browser.json"
+        ]
+      },
+      "BOOK": {
+        "status": "pass",
+        "observed": "OPS/guide.opf: required metadata discrepancies []",
+        "evidence": [
+          "deliverables/1.0.1/reading-room.zip!site/guide.epub!OPS/guide.opf",
+          "evidence/1.0.1/distribution.json"
+        ],
+        "recommended_summary_present": false
+      },
+      "BUILD": {
+        "status": "pass",
+        "observed": "Built and distributed statement for ZIP SHA-256 249e7a8cd92ba8ca6319a1fd543dc5f679b7e7ab65bd0eef379bcae0b3f00f5a",
+        "evidence": [
+          "deliverables/1.0.1/reading-room.zip",
+          "deliverables/1.0.1/reading-room.zip.intoto.json",
+          "evidence/1.0.1/distribution.json",
+          "evidence/1.0.1/build.json"
+        ]
+      }
+    },
+    "decision": "insufficient_evidence",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  }
+}

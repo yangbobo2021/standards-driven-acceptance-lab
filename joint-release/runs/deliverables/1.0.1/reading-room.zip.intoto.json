@@ -1,0 +1,52 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicateType": "https://slsa.dev/provenance/v1",
+  "subject": [
+    {
+      "name": "reading-room.zip",
+      "digest": {
+        "sha256": "249e7a8cd92ba8ca6319a1fd543dc5f679b7e7ab65bd0eef379bcae0b3f00f5a"
+      }
+    }
+  ],
+  "predicate": {
+    "buildDefinition": {
+      "buildType": "https://github.com/yangbobo2021/standards-driven-acceptance-lab/tree/main/joint-release#static-site-and-epub",
+      "externalParameters": {
+        "version": "1.0.1",
+        "omitted_property": "accessibilitySummary"
+      },
+      "resolvedDependencies": [
+        {
+          "name": "epub-generator",
+          "digest": {
+            "sha256": "93464646f0d67e09f2db2737e2928c2dd14e974bc3a44abf5cfcdb4a2102ccce"
+          }
+        },
+        {
+          "name": "guide.html",
+          "digest": {
+            "sha256": "1075a988548d4d17de27fc03265f3b3096c750bbbcf377943dc4a77a949f885f"
+          }
+        },
+        {
+          "name": "index.html",
+          "digest": {
+            "sha256": "d5ea60d56a56050a5eca5e387e746af03480709c56ee95e6fe3de9fd49e59763"
+          }
+        },
+        {
+          "name": "run.py",
+          "digest": {
+            "sha256": "d4dd6655d0cd5b511640f3a066ab377a20f78359650b4b26a1f75df75b26f197"
+          }
+        }
+      ]
+    },
+    "runDetails": {
+      "builder": {
+        "id": "https://github.com/yangbobo2021/standards-driven-acceptance-lab/tree/main/joint-release"
+      }
+    }
+  }
+}

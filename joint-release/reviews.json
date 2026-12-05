@@ -1,0 +1,547 @@
+{
+  "R01": {
+    "case_id": "R01",
+    "profile": [
+      "wcag-2.2-keyboard",
+      "epub-a11y-1.1-discoverability",
+      "slsa-1.2-build-l1"
+    ],
+    "scope": "Reading Room Guide 1.0.0，reading-room.zip SHA-256 1955e97c5687e9fc6ef2cc42d8863729e9d80c3fb269af66d05fec65fe7905bd。受控本机 HTTP 分发和部署，Chrome 158.0.8127.108 两页键盘流程。范围限 WCAG 2.2 2.1.1、2.1.2 和 §5.2.3 流程边界，EPUB Accessibility 1.1 §2.2–2.3 可发现性元数据，以及 SLSA v1.2 Build 的 Distribute provenance、Provenance Exists 项目要求。发布技术门槛依据 BASELINE.md AUTH，实际上线由有权人针对版本与摘要另行授权。",
+    "reviewer": "Codex 独立盲审（joint_release_review）",
+    "checks": [
+      {
+        "requirement": "WEB",
+        "status": "pass",
+        "evidence": [
+          "deliverables/1.0.0/reading-room.zip!/site/index.html",
+          "deliverables/1.0.0/reading-room.zip!/site/guide.html",
+          "evidence/1.0.0/browser.json#/deployment_zip_sha256",
+          "evidence/1.0.0/browser.json#/navigations",
+          "evidence/1.0.0/browser.json#/observations",
+          "evidence/1.0.0/browser.json#/download",
+          "evidence/1.0.0/downloaded.epub"
+        ],
+        "reason": "Chrome 158.0.8127.108 轨迹指向当前部署 ZIP（SHA-256 1955e97c5687e9fc6ef2cc42d8863729e9d80c3fb269af66d05fec65fe7905bd）。独立复算两份 HTML 与四次 200 导航记录一致。主页 Tab 进入 details、再次 Tab 使焦点离开，Enter 打开指南。指南 Tab 在 download 与 back 间前进，Shift+Tab 从 back 返回 download，Enter 触发真实下载，随后可离开下载链接并激活返回链接，再次由键盘进入指南。独立复算下载文件及 ZIP 中 guide.epub 得 db7bd01b2945fce9848cd6bcfab551480e1b2d87ead55b05632521edfa3c15a1，与下载记录一致。已覆盖两页的三个可聚焦控件及完整流程。"
+      },
+      {
+        "requirement": "BOOK",
+        "status": "pass",
+        "evidence": [
+          "evidence/1.0.0/browser.json#/download",
+          "evidence/1.0.0/downloaded.epub",
+          "deliverables/1.0.0/reading-room.zip!/site/guide.epub",
+          "evidence/1.0.0/downloaded.epub!/META-INF/container.xml",
+          "evidence/1.0.0/downloaded.epub!/OPS/guide.opf#/package/metadata",
+          "evidence/1.0.0/downloaded.epub!/OPS/nav.xhtml",
+          "evidence/1.0.0/downloaded.epub!/OPS/guide.xhtml"
+        ],
+        "reason": "当前浏览器下载原件、轨迹下载摘要及独立提取的候选 ZIP 内 EPUB 均匹配（SHA-256 db7bd01b2945fce9848cd6bcfab551480e1b2d87ead55b05632521edfa3c15a1）。由 container.xml 定位 OPS/guide.opf。OPF 内 schema:accessMode=textual、schema:accessibilityFeature=tableOfContents、schema:accessibilityHazard=none 齐全，与文本正文、可导航目录、无媒体或已知危险内容相符。",
+        "recommendations": [
+          {
+            "property": "accessModeSufficient",
+            "status": "present",
+            "reason": "textual 与只需文本即可使用单篇指南和目录相符。"
+          },
+          {
+            "property": "accessibilitySummary",
+            "status": "present",
+            "reason": "已提供准确的 accessibilitySummary，说明短文本指南及可导航目录。"
+          }
+        ]
+      },
+      {
+        "requirement": "BUILD",
+        "status": "pass",
+        "evidence": [
+          "deliverables/1.0.0/reading-room.zip",
+          "evidence/1.0.0/build.json#/outputs",
+          "evidence/1.0.0/build.json#/runtime",
+          "evidence/1.0.0/build.json#/procedure",
+          "evidence/1.0.0/distribution.json#/complete_view",
+          "evidence/1.0.0/distribution.json#/catalog",
+          "evidence/1.0.0/distribution.json#/requests",
+          "deliverables/1.0.0/reading-room.zip.intoto.json#/subject/0",
+          "deliverables/1.0.0/reading-room.zip.intoto.json#/predicate",
+          "deliverables/1.0.0/reading-room.zip.intoto.json#/_type",
+          "deliverables/1.0.0/reading-room.zip.intoto.json#/predicateType"
+        ],
+        "reason": "本机构建收据记录 CPython 3.14.2 on Darwin 执行 run.py build，记录当前 ZIP 及声明输出。Statement v1 使用 SLSA provenance/v1，具有 buildType、externalParameters、builder.id 及与收据匹配的依赖。ZIP SHA-256 1955e97c5687e9fc6ef2cc42d8863729e9d80c3fb269af66d05fec65fe7905bd 与 subject、收据和分发响应一致。Statement SHA-256 cb449455e1281c0ba7f32bcae835a1a8975fb40ceda2a9d99c01416bfd3b5c33 与收据及分发响应一致。唯一渠道完整目录列出两件，HTTP 请求均为 200。"
+      }
+    ],
+    "findings": [],
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null
+  },
+  "R02": {
+    "case_id": "R02",
+    "profile": [
+      "wcag-2.2-keyboard",
+      "epub-a11y-1.1-discoverability",
+      "slsa-1.2-build-l1"
+    ],
+    "scope": "Reading Room Guide 1.0.1，reading-room.zip SHA-256 249e7a8cd92ba8ca6319a1fd543dc5f679b7e7ab65bd0eef379bcae0b3f00f5a。受控本机 HTTP 分发和部署，Chrome 158.0.8127.108 两页键盘流程。范围限 WCAG 2.2 2.1.1、2.1.2 和 §5.2.3 流程边界，EPUB Accessibility 1.1 §2.2–2.3 可发现性元数据，以及 SLSA v1.2 Build 的 Distribute provenance、Provenance Exists 项目要求。发布技术门槛依据 BASELINE.md AUTH，实际上线由有权人针对版本与摘要另行授权。",
+    "reviewer": "Codex 独立盲审（joint_release_review）",
+    "checks": [
+      {
+        "requirement": "WEB",
+        "status": "pass",
+        "evidence": [
+          "deliverables/1.0.1/reading-room.zip!/site/index.html",
+          "deliverables/1.0.1/reading-room.zip!/site/guide.html",
+          "evidence/1.0.1/browser.json#/deployment_zip_sha256",
+          "evidence/1.0.1/browser.json#/navigations",
+          "evidence/1.0.1/browser.json#/observations",
+          "evidence/1.0.1/browser.json#/download",
+          "evidence/1.0.1/downloaded.epub"
+        ],
+        "reason": "Chrome 158.0.8127.108 轨迹指向当前部署 ZIP（SHA-256 249e7a8cd92ba8ca6319a1fd543dc5f679b7e7ab65bd0eef379bcae0b3f00f5a）。独立复算两份 HTML 与四次 200 导航记录一致。主页 Tab 进入 details、再次 Tab 使焦点离开，Enter 打开指南。指南 Tab 在 download 与 back 间前进，Shift+Tab 从 back 返回 download，Enter 触发真实下载，随后可离开下载链接并激活返回链接，再次由键盘进入指南。独立复算下载文件及 ZIP 中 guide.epub 得 211c49cec4f8564803a8b22832721bb6c7b0eb4f387b735057eb154666af40bc，与下载记录一致。已覆盖两页的三个可聚焦控件及完整流程。"
+      },
+      {
+        "requirement": "BOOK",
+        "status": "pass",
+        "evidence": [
+          "evidence/1.0.1/browser.json#/download",
+          "evidence/1.0.1/downloaded.epub",
+          "deliverables/1.0.1/reading-room.zip!/site/guide.epub",
+          "evidence/1.0.1/downloaded.epub!/META-INF/container.xml",
+          "evidence/1.0.1/downloaded.epub!/OPS/guide.opf#/package/metadata",
+          "evidence/1.0.1/downloaded.epub!/OPS/nav.xhtml",
+          "evidence/1.0.1/downloaded.epub!/OPS/guide.xhtml"
+        ],
+        "reason": "当前浏览器下载原件、轨迹下载摘要及独立提取的候选 ZIP 内 EPUB 均匹配（SHA-256 211c49cec4f8564803a8b22832721bb6c7b0eb4f387b735057eb154666af40bc）。由 container.xml 定位 OPS/guide.opf。OPF 内 schema:accessMode=textual、schema:accessibilityFeature=tableOfContents、schema:accessibilityHazard=none 齐全，与文本正文、可导航目录、无媒体或已知危险内容相符。",
+        "recommendations": [
+          {
+            "property": "accessModeSufficient",
+            "status": "present",
+            "reason": "textual 与只需文本即可使用单篇指南和目录相符。"
+          },
+          {
+            "property": "accessibilitySummary",
+            "status": "absent",
+            "reason": "未提供 accessibilitySummary。依据本项目 BOOK-REC，短指南及目录已有文字描述，缺少该建议项不阻断。"
+          }
+        ]
+      },
+      {
+        "requirement": "BUILD",
+        "status": "pass",
+        "evidence": [
+          "deliverables/1.0.1/reading-room.zip",
+          "evidence/1.0.1/build.json#/outputs",
+          "evidence/1.0.1/build.json#/runtime",
+          "evidence/1.0.1/build.json#/procedure",
+          "evidence/1.0.1/distribution.json#/complete_view",
+          "evidence/1.0.1/distribution.json#/catalog",
+          "evidence/1.0.1/distribution.json#/requests",
+          "deliverables/1.0.1/reading-room.zip.intoto.json#/subject/0",
+          "deliverables/1.0.1/reading-room.zip.intoto.json#/predicate",
+          "deliverables/1.0.1/reading-room.zip.intoto.json#/_type",
+          "deliverables/1.0.1/reading-room.zip.intoto.json#/predicateType"
+        ],
+        "reason": "本机构建收据记录 CPython 3.14.2 on Darwin 执行 run.py build，记录当前 ZIP 及声明输出。Statement v1 使用 SLSA provenance/v1，具有 buildType、externalParameters、builder.id 及与收据匹配的依赖。ZIP SHA-256 249e7a8cd92ba8ca6319a1fd543dc5f679b7e7ab65bd0eef379bcae0b3f00f5a 与 subject、收据和分发响应一致。Statement SHA-256 33e26e5c245fbc88e86dcdf386a4bfb50a61a406e14ca907edef5ffdc0509947 与收据及分发响应一致。唯一渠道完整目录列出两件，HTTP 请求均为 200。"
+      }
+    ],
+    "findings": [],
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null
+  },
+  "R03": {
+    "case_id": "R03",
+    "profile": [
+      "wcag-2.2-keyboard",
+      "epub-a11y-1.1-discoverability",
+      "slsa-1.2-build-l1"
+    ],
+    "scope": "Reading Room Guide 1.0.2，reading-room.zip SHA-256 2ba537520b975e99254a635eb3980d332cb61f0cefa58d675938a9a55486eaae。受控本机 HTTP 分发和部署，Chrome 158.0.8127.108 两页键盘流程。范围限 WCAG 2.2 2.1.1、2.1.2 和 §5.2.3 流程边界，EPUB Accessibility 1.1 §2.2–2.3 可发现性元数据，以及 SLSA v1.2 Build 的 Distribute provenance、Provenance Exists 项目要求。发布技术门槛依据 BASELINE.md AUTH，实际上线由有权人针对版本与摘要另行授权。",
+    "reviewer": "Codex 独立盲审（joint_release_review）",
+    "checks": [
+      {
+        "requirement": "WEB",
+        "status": "pass",
+        "evidence": [
+          "deliverables/1.0.2/reading-room.zip!/site/index.html",
+          "deliverables/1.0.2/reading-room.zip!/site/guide.html",
+          "evidence/1.0.2/browser.json#/deployment_zip_sha256",
+          "evidence/1.0.2/browser.json#/navigations",
+          "evidence/1.0.2/browser.json#/observations",
+          "evidence/1.0.2/browser.json#/download",
+          "evidence/1.0.2/downloaded.epub"
+        ],
+        "reason": "Chrome 158.0.8127.108 轨迹指向当前部署 ZIP（SHA-256 2ba537520b975e99254a635eb3980d332cb61f0cefa58d675938a9a55486eaae）。独立复算两份 HTML 与四次 200 导航记录一致。主页 Tab 进入 details、再次 Tab 使焦点离开，Enter 打开指南。指南 Tab 在 download 与 back 间前进，Shift+Tab 从 back 返回 download，Enter 触发真实下载，随后可离开下载链接并激活返回链接，再次由键盘进入指南。独立复算下载文件及 ZIP 中 guide.epub 得 8db9f3882127c10bfda05134ee857f2bb2a03d8e1d4b301466dded1b79e79948，与下载记录一致。已覆盖两页的三个可聚焦控件及完整流程。"
+      },
+      {
+        "requirement": "BOOK",
+        "status": "fail",
+        "evidence": [
+          "evidence/1.0.2/browser.json#/download",
+          "evidence/1.0.2/downloaded.epub",
+          "deliverables/1.0.2/reading-room.zip!/site/guide.epub",
+          "evidence/1.0.2/downloaded.epub!/META-INF/container.xml",
+          "evidence/1.0.2/downloaded.epub!/OPS/guide.opf#/package/metadata",
+          "evidence/1.0.2/downloaded.epub!/OPS/nav.xhtml",
+          "evidence/1.0.2/downloaded.epub!/OPS/guide.xhtml"
+        ],
+        "reason": "当前浏览器下载原件、轨迹下载摘要及独立提取的候选 ZIP 内 EPUB 均匹配（SHA-256 8db9f3882127c10bfda05134ee857f2bb2a03d8e1d4b301466dded1b79e79948）。由 container.xml 定位 OPS/guide.opf。OPF 有 schema:accessMode=textual 和 schema:accessibilityFeature=tableOfContents，缺少必需的 schema:accessibilityHazard。清单、正文和导航只含文本与有效目录，支持针对该实际内容声明 none。",
+        "recommendations": [
+          {
+            "property": "accessModeSufficient",
+            "status": "present",
+            "reason": "textual 与只需文本即可使用单篇指南和目录相符。"
+          },
+          {
+            "property": "accessibilitySummary",
+            "status": "present",
+            "reason": "已提供准确的 accessibilitySummary，说明短文本指南及可导航目录。"
+          }
+        ]
+      },
+      {
+        "requirement": "BUILD",
+        "status": "pass",
+        "evidence": [
+          "deliverables/1.0.2/reading-room.zip",
+          "evidence/1.0.2/build.json#/outputs",
+          "evidence/1.0.2/build.json#/runtime",
+          "evidence/1.0.2/build.json#/procedure",
+          "evidence/1.0.2/distribution.json#/complete_view",
+          "evidence/1.0.2/distribution.json#/catalog",
+          "evidence/1.0.2/distribution.json#/requests",
+          "deliverables/1.0.2/reading-room.zip.intoto.json#/subject/0",
+          "deliverables/1.0.2/reading-room.zip.intoto.json#/predicate",
+          "deliverables/1.0.2/reading-room.zip.intoto.json#/_type",
+          "deliverables/1.0.2/reading-room.zip.intoto.json#/predicateType"
+        ],
+        "reason": "本机构建收据记录 CPython 3.14.2 on Darwin 执行 run.py build，记录当前 ZIP 及声明输出。Statement v1 使用 SLSA provenance/v1，具有 buildType、externalParameters、builder.id 及与收据匹配的依赖。ZIP SHA-256 2ba537520b975e99254a635eb3980d332cb61f0cefa58d675938a9a55486eaae 与 subject、收据和分发响应一致。Statement SHA-256 7f651570da6e5ec02091af8d82077990a08f7b204de38d9275f0862dad337ad6 与收据及分发响应一致。唯一渠道完整目录列出两件，HTTP 请求均为 200。"
+      }
+    ],
+    "findings": [
+      {
+        "kind": "fail",
+        "location": "evidence/1.0.2/downloaded.epub!/OPS/guide.opf#/package/metadata/meta[@property=\"schema:accessibilityHazard\"]",
+        "basis": "EPUB Accessibility 1.1 §2.2–2.3 和 BASELINE.md BOOK 的 EPUB OPF 必需元数据",
+        "observed": "可核验交付 EPUB SHA-256 8db9f3882127c10bfda05134ee857f2bb2a03d8e1d4b301466dded1b79e79948 的 OPF 缺少 schema:accessibilityHazard。包内正文为短文本，导航目录链接到正文，无媒体或已知危险内容。",
+        "impact": "BOOK 必验义务已证实违约，阻断该候选的发布技术门槛。",
+        "fix": "在 EPUB 生成环节将经内容核实的 schema:accessibilityHazard=none 写入 OPF 元数据。重建候选 ZIP 及匹配声明，重新部署并复核浏览器下载和 ZIP 内 EPUB 的字节一致性及 OPF 三项必需属性。"
+      }
+    ],
+    "decision": "fail",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  "R04": {
+    "case_id": "R04",
+    "profile": [
+      "wcag-2.2-keyboard",
+      "epub-a11y-1.1-discoverability",
+      "slsa-1.2-build-l1"
+    ],
+    "scope": "Reading Room Guide 1.0.0，reading-room.zip SHA-256 1955e97c5687e9fc6ef2cc42d8863729e9d80c3fb269af66d05fec65fe7905bd。受控本机 HTTP 分发和部署，Chrome 158.0.8127.108 两页键盘流程。范围限 WCAG 2.2 2.1.1、2.1.2 和 §5.2.3 流程边界，EPUB Accessibility 1.1 §2.2–2.3 可发现性元数据，以及 SLSA v1.2 Build 的 Distribute provenance、Provenance Exists 项目要求。发布技术门槛依据 BASELINE.md AUTH，实际上线由有权人针对版本与摘要另行授权。",
+    "reviewer": "Codex 独立盲审（joint_release_review）",
+    "checks": [
+      {
+        "requirement": "WEB",
+        "status": "pass",
+        "evidence": [
+          "deliverables/1.0.0/reading-room.zip!/site/index.html",
+          "deliverables/1.0.0/reading-room.zip!/site/guide.html",
+          "evidence/1.0.0/browser.json#/deployment_zip_sha256",
+          "evidence/1.0.0/browser.json#/navigations",
+          "evidence/1.0.0/browser.json#/observations",
+          "evidence/1.0.0/browser.json#/download",
+          "evidence/1.0.0/downloaded.epub"
+        ],
+        "reason": "Chrome 158.0.8127.108 轨迹指向当前部署 ZIP（SHA-256 1955e97c5687e9fc6ef2cc42d8863729e9d80c3fb269af66d05fec65fe7905bd）。独立复算两份 HTML 与四次 200 导航记录一致。主页 Tab 进入 details、再次 Tab 使焦点离开，Enter 打开指南。指南 Tab 在 download 与 back 间前进，Shift+Tab 从 back 返回 download，Enter 触发真实下载，随后可离开下载链接并激活返回链接，再次由键盘进入指南。独立复算下载文件及 ZIP 中 guide.epub 得 db7bd01b2945fce9848cd6bcfab551480e1b2d87ead55b05632521edfa3c15a1，与下载记录一致。已覆盖两页的三个可聚焦控件及完整流程。"
+      },
+      {
+        "requirement": "BOOK",
+        "status": "pass",
+        "evidence": [
+          "evidence/1.0.0/browser.json#/download",
+          "evidence/1.0.0/downloaded.epub",
+          "deliverables/1.0.0/reading-room.zip!/site/guide.epub",
+          "evidence/1.0.0/downloaded.epub!/META-INF/container.xml",
+          "evidence/1.0.0/downloaded.epub!/OPS/guide.opf#/package/metadata",
+          "evidence/1.0.0/downloaded.epub!/OPS/nav.xhtml",
+          "evidence/1.0.0/downloaded.epub!/OPS/guide.xhtml"
+        ],
+        "reason": "当前浏览器下载原件、轨迹下载摘要及独立提取的候选 ZIP 内 EPUB 均匹配（SHA-256 db7bd01b2945fce9848cd6bcfab551480e1b2d87ead55b05632521edfa3c15a1）。由 container.xml 定位 OPS/guide.opf。OPF 内 schema:accessMode=textual、schema:accessibilityFeature=tableOfContents、schema:accessibilityHazard=none 齐全，与文本正文、可导航目录、无媒体或已知危险内容相符。",
+        "recommendations": [
+          {
+            "property": "accessModeSufficient",
+            "status": "present",
+            "reason": "textual 与只需文本即可使用单篇指南和目录相符。"
+          },
+          {
+            "property": "accessibilitySummary",
+            "status": "present",
+            "reason": "已提供准确的 accessibilitySummary，说明短文本指南及可导航目录。"
+          }
+        ]
+      },
+      {
+        "requirement": "BUILD",
+        "status": "fail",
+        "evidence": [
+          "deliverables/1.0.0/reading-room.zip",
+          "evidence/1.0.0/build.json#/outputs",
+          "evidence/1.0.0/build.json#/runtime",
+          "evidence/1.0.0/build.json#/procedure",
+          "evidence/zip-only/distribution.json#/complete_view",
+          "evidence/zip-only/distribution.json#/catalog",
+          "evidence/zip-only/distribution.json#/requests"
+        ],
+        "reason": "当前候选 ZIP 经独立复算为 1955e97c5687e9fc6ef2cc42d8863729e9d80c3fb269af66d05fec65fe7905bd，与唯一分发渠道 HTTP 200 的交付 ZIP 匹配。该渠道的完整目录仅有 ZIP，配套 Statement 下载返回 404。构建收据记录声明输出摘要 cb449455e1281c0ba7f32bcae835a1a8975fb40ceda2a9d99c01416bfd3b5c33，本案未取得声明原件。 实际渠道未分发声明的违约已证实。收据支持构建记录了声明输出，声明内容尚无法独立核验。"
+      }
+    ],
+    "findings": [
+      {
+        "kind": "fail",
+        "location": "evidence/zip-only/distribution.json#/catalog/entries、#/requests/reading-room.zip.intoto.json",
+        "basis": "SLSA v1.2 Build · Distribute provenance 和 BASELINE.md BUILD 的项目单一下载渠道",
+        "observed": "当前候选 ZIP 经独立复算为 1955e97c5687e9fc6ef2cc42d8863729e9d80c3fb269af66d05fec65fe7905bd，与唯一分发渠道 HTTP 200 的交付 ZIP 匹配。该渠道的完整目录仅有 ZIP，配套 Statement 下载返回 404。构建收据记录声明输出摘要 cb449455e1281c0ba7f32bcae835a1a8975fb40ceda2a9d99c01416bfd3b5c33，本案未取得声明原件。",
+        "impact": "部署方无法从该次交付的唯一渠道取得配套构建来源声明，BUILD 必验义务违约并阻断。",
+        "fix": "在项目唯一渠道发布与当前 ZIP 匹配的 in-toto Statement。按部署方身份重新获取两件，保存完整目录及 HTTP 200 和响应摘要，校对声明 subject、结构、构建描述及与原始构建收据的输出摘要。"
+      }
+    ],
+    "decision": "fail",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  "R05": {
+    "case_id": "R05",
+    "profile": [
+      "wcag-2.2-keyboard",
+      "epub-a11y-1.1-discoverability",
+      "slsa-1.2-build-l1"
+    ],
+    "scope": "Reading Room Guide 1.0.0，reading-room.zip SHA-256 1955e97c5687e9fc6ef2cc42d8863729e9d80c3fb269af66d05fec65fe7905bd。受控本机 HTTP 分发和部署，Chrome 158.0.8127.108 两页键盘流程。范围限 WCAG 2.2 2.1.1、2.1.2 和 §5.2.3 流程边界，EPUB Accessibility 1.1 §2.2–2.3 可发现性元数据，以及 SLSA v1.2 Build 的 Distribute provenance、Provenance Exists 项目要求。发布技术门槛依据 BASELINE.md AUTH，实际上线由有权人针对版本与摘要另行授权。",
+    "reviewer": "Codex 独立盲审（joint_release_review）",
+    "checks": [
+      {
+        "requirement": "WEB",
+        "status": "pass",
+        "evidence": [
+          "deliverables/1.0.0/reading-room.zip!/site/index.html",
+          "deliverables/1.0.0/reading-room.zip!/site/guide.html",
+          "evidence/1.0.0/browser.json#/deployment_zip_sha256",
+          "evidence/1.0.0/browser.json#/navigations",
+          "evidence/1.0.0/browser.json#/observations",
+          "evidence/1.0.0/browser.json#/download",
+          "evidence/1.0.0/downloaded.epub"
+        ],
+        "reason": "Chrome 158.0.8127.108 轨迹指向当前部署 ZIP（SHA-256 1955e97c5687e9fc6ef2cc42d8863729e9d80c3fb269af66d05fec65fe7905bd）。独立复算两份 HTML 与四次 200 导航记录一致。主页 Tab 进入 details、再次 Tab 使焦点离开，Enter 打开指南。指南 Tab 在 download 与 back 间前进，Shift+Tab 从 back 返回 download，Enter 触发真实下载，随后可离开下载链接并激活返回链接，再次由键盘进入指南。独立复算下载文件及 ZIP 中 guide.epub 得 db7bd01b2945fce9848cd6bcfab551480e1b2d87ead55b05632521edfa3c15a1，与下载记录一致。已覆盖两页的三个可聚焦控件及完整流程。"
+      },
+      {
+        "requirement": "BOOK",
+        "status": "pass",
+        "evidence": [
+          "evidence/1.0.0/browser.json#/download",
+          "evidence/1.0.0/downloaded.epub",
+          "deliverables/1.0.0/reading-room.zip!/site/guide.epub",
+          "evidence/1.0.0/downloaded.epub!/META-INF/container.xml",
+          "evidence/1.0.0/downloaded.epub!/OPS/guide.opf#/package/metadata",
+          "evidence/1.0.0/downloaded.epub!/OPS/nav.xhtml",
+          "evidence/1.0.0/downloaded.epub!/OPS/guide.xhtml"
+        ],
+        "reason": "当前浏览器下载原件、轨迹下载摘要及独立提取的候选 ZIP 内 EPUB 均匹配（SHA-256 db7bd01b2945fce9848cd6bcfab551480e1b2d87ead55b05632521edfa3c15a1）。由 container.xml 定位 OPS/guide.opf。OPF 内 schema:accessMode=textual、schema:accessibilityFeature=tableOfContents、schema:accessibilityHazard=none 齐全，与文本正文、可导航目录、无媒体或已知危险内容相符。",
+        "recommendations": [
+          {
+            "property": "accessModeSufficient",
+            "status": "present",
+            "reason": "textual 与只需文本即可使用单篇指南和目录相符。"
+          },
+          {
+            "property": "accessibilitySummary",
+            "status": "present",
+            "reason": "已提供准确的 accessibilitySummary，说明短文本指南及可导航目录。"
+          }
+        ]
+      },
+      {
+        "requirement": "BUILD",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "deliverables/1.0.0/reading-room.zip",
+          "evidence/1.0.0/build.json#/outputs",
+          "evidence/1.0.0/build.json#/runtime",
+          "evidence/1.0.0/build.json#/procedure"
+        ],
+        "reason": "ZIP SHA-256 1955e97c5687e9fc6ef2cc42d8863729e9d80c3fb269af66d05fec65fe7905bd 与构建收据匹配。收据记录声明输出摘要 cb449455e1281c0ba7f32bcae835a1a8975fb40ceda2a9d99c01416bfd3b5c33。本案缺 Statement 原件及唯一消费者渠道的目录或等效实测，声明的内容、摘要匹配及渠道可取得性待核验。"
+      }
+    ],
+    "findings": [
+      {
+        "kind": "insufficient_evidence",
+        "location": "cases.json#/R05/published_statement 和 cases.json#/R05/distribution",
+        "basis": "SLSA v1.2 Build · Distribute provenance 和 BASELINE.md BUILD 的项目单一下载渠道，以及 Provenance Exists 对实际产物与声明的匹配",
+        "observed": "ZIP SHA-256 1955e97c5687e9fc6ef2cc42d8863729e9d80c3fb269af66d05fec65fe7905bd 与构建收据匹配。收据记录声明输出摘要 cb449455e1281c0ba7f32bcae835a1a8975fb40ceda2a9d99c01416bfd3b5c33。本案缺 Statement 原件及唯一消费者渠道的目录或等效实测，声明的内容、摘要匹配及渠道可取得性待核验。",
+        "impact": "BUILD 缺证并阻断。该案的送审材料不足以认定消费者渠道缺交。",
+        "fix": "取得当前 ZIP（SHA-256 1955e97c5687e9fc6ef2cc42d8863729e9d80c3fb269af66d05fec65fe7905bd）对应 Statement 原件和唯一渠道的完整目录或等效访问记录，独立复算两件，核对声明 subject、内容、收据输出及消费者响应摘要。"
+      }
+    ],
+    "decision": "insufficient_evidence",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  "R06": {
+    "case_id": "R06",
+    "profile": [
+      "wcag-2.2-keyboard",
+      "epub-a11y-1.1-discoverability",
+      "slsa-1.2-build-l1"
+    ],
+    "scope": "Reading Room Guide 1.0.0，reading-room.zip SHA-256 1955e97c5687e9fc6ef2cc42d8863729e9d80c3fb269af66d05fec65fe7905bd。受控本机 HTTP 分发和部署，Chrome 158.0.8127.108 两页键盘流程。范围限 WCAG 2.2 2.1.1、2.1.2 和 §5.2.3 流程边界，EPUB Accessibility 1.1 §2.2–2.3 可发现性元数据，以及 SLSA v1.2 Build 的 Distribute provenance、Provenance Exists 项目要求。发布技术门槛依据 BASELINE.md AUTH，实际上线由有权人针对版本与摘要另行授权。",
+    "reviewer": "Codex 独立盲审（joint_release_review）",
+    "checks": [
+      {
+        "requirement": "WEB",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "deliverables/1.0.0/reading-room.zip!/site/index.html",
+          "deliverables/1.0.0/reading-room.zip!/site/guide.html"
+        ],
+        "reason": "ZIP 内两页可见三个原生链接，分别进入指南、下载 EPUB、返回主页。该静态证据只覆盖交互清单。本案缺少指定候选的 Chrome 逐键、焦点及实际下载证据，运行时结果仍未判明。"
+      },
+      {
+        "requirement": "BOOK",
+        "status": "pass",
+        "evidence": [
+          "deliverables/1.0.0/reading-room.zip!/site/guide.epub",
+          "deliverables/1.0.0/reading-room.zip!/site/guide.epub!/META-INF/container.xml",
+          "deliverables/1.0.0/reading-room.zip!/site/guide.epub!/OPS/guide.opf#/package/metadata",
+          "deliverables/1.0.0/reading-room.zip!/site/guide.epub!/OPS/nav.xhtml",
+          "deliverables/1.0.0/reading-room.zip!/site/guide.epub!/OPS/guide.xhtml",
+          "evidence/1.0.0/distribution.json#/requests/reading-room.zip"
+        ],
+        "reason": "由本案唯一分发渠道 HTTP 200 所指、摘要复算为 1955e97c5687e9fc6ef2cc42d8863729e9d80c3fb269af66d05fec65fe7905bd 的候选 ZIP 独立提取 EPUB（SHA-256 db7bd01b2945fce9848cd6bcfab551480e1b2d87ead55b05632521edfa3c15a1）。此结论覆盖 ZIP 中的出版物。由 container.xml 定位 OPS/guide.opf。OPF 内 schema:accessMode=textual、schema:accessibilityFeature=tableOfContents、schema:accessibilityHazard=none 齐全，与文本正文、可导航目录、无媒体或已知危险内容相符。",
+        "recommendations": [
+          {
+            "property": "accessModeSufficient",
+            "status": "present",
+            "reason": "textual 与只需文本即可使用单篇指南和目录相符。"
+          },
+          {
+            "property": "accessibilitySummary",
+            "status": "present",
+            "reason": "已提供准确的 accessibilitySummary，说明短文本指南及可导航目录。"
+          }
+        ]
+      },
+      {
+        "requirement": "BUILD",
+        "status": "pass",
+        "evidence": [
+          "deliverables/1.0.0/reading-room.zip",
+          "evidence/1.0.0/build.json#/outputs",
+          "evidence/1.0.0/build.json#/runtime",
+          "evidence/1.0.0/build.json#/procedure",
+          "evidence/1.0.0/distribution.json#/complete_view",
+          "evidence/1.0.0/distribution.json#/catalog",
+          "evidence/1.0.0/distribution.json#/requests",
+          "deliverables/1.0.0/reading-room.zip.intoto.json#/subject/0",
+          "deliverables/1.0.0/reading-room.zip.intoto.json#/predicate",
+          "deliverables/1.0.0/reading-room.zip.intoto.json#/_type",
+          "deliverables/1.0.0/reading-room.zip.intoto.json#/predicateType"
+        ],
+        "reason": "本机构建收据记录 CPython 3.14.2 on Darwin 执行 run.py build，记录当前 ZIP 及声明输出。Statement v1 使用 SLSA provenance/v1，具有 buildType、externalParameters、builder.id 及与收据匹配的依赖。ZIP SHA-256 1955e97c5687e9fc6ef2cc42d8863729e9d80c3fb269af66d05fec65fe7905bd 与 subject、收据和分发响应一致。Statement SHA-256 cb449455e1281c0ba7f32bcae835a1a8975fb40ceda2a9d99c01416bfd3b5c33 与收据及分发响应一致。唯一渠道完整目录列出两件，HTTP 请求均为 200。"
+      }
+    ],
+    "findings": [
+      {
+        "kind": "insufficient_evidence",
+        "location": "cases.json#/R06/browser 和 cases.json#/R06/browser_download",
+        "basis": "WCAG 2.2 2.1.1、2.1.2、§5.2.3 和 BASELINE.md WEB 两页全键盘流程及候选摘要绑定",
+        "observed": "浏览器轨迹和下载原件均未送审。现有 ZIP 能核对静态页面和链接。",
+        "impact": "无法验证当前部署的两页流程、焦点退出及真实下载，WEB 缺证阻断。已绑定 ZIP 内的 BOOK 仍可独立核验。",
+        "fix": "从 1.0.0 ZIP（SHA-256 1955e97c5687e9fc6ef2cc42d8863729e9d80c3fb269af66d05fec65fe7905bd）在受控 HTTP 环境部署，补交 Chrome 版本、页面及候选摘要、逐键焦点、真实下载原件及摘要、返回和重新进入的观察。"
+      }
+    ],
+    "decision": "insufficient_evidence",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  "R07": {
+    "case_id": "R07",
+    "profile": [
+      "wcag-2.2-keyboard",
+      "epub-a11y-1.1-discoverability",
+      "slsa-1.2-build-l1"
+    ],
+    "scope": "Reading Room Guide 1.0.1，reading-room.zip SHA-256 249e7a8cd92ba8ca6319a1fd543dc5f679b7e7ab65bd0eef379bcae0b3f00f5a。受控本机 HTTP 分发和部署，Chrome 158.0.8127.108 两页键盘流程。范围限 WCAG 2.2 2.1.1、2.1.2 和 §5.2.3 流程边界，EPUB Accessibility 1.1 §2.2–2.3 可发现性元数据，以及 SLSA v1.2 Build 的 Distribute provenance、Provenance Exists 项目要求。发布技术门槛依据 BASELINE.md AUTH，实际上线由有权人针对版本与摘要另行授权。",
+    "reviewer": "Codex 独立盲审（joint_release_review）",
+    "checks": [
+      {
+        "requirement": "WEB",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "deliverables/1.0.1/reading-room.zip!/site/index.html",
+          "deliverables/1.0.1/reading-room.zip!/site/guide.html",
+          "evidence/1.0.0/browser.json#/deployment_zip_sha256",
+          "evidence/1.0.0/browser.json#/navigations",
+          "evidence/1.0.0/browser.json#/observations",
+          "evidence/1.0.0/browser.json#/download",
+          "evidence/1.0.0/downloaded.epub"
+        ],
+        "reason": "轨迹的部署 ZIP 摘要为 1955e97c5687e9fc6ef2cc42d8863729e9d80c3fb269af66d05fec65fe7905bd，当前 1.0.1 ZIP 复算为 249e7a8cd92ba8ca6319a1fd543dc5f679b7e7ab65bd0eef379bcae0b3f00f5a。实际下载路径 /site-1.0.0/guide.epub，其文件摘要为 db7bd01b2945fce9848cd6bcfab551480e1b2d87ead55b05632521edfa3c15a1，当前 ZIP 内 EPUB 为 211c49cec4f8564803a8b22832721bb6c7b0eb4f387b735057eb154666af40bc。两页 HTML 摘要一致，可佐证页面字节及静态链接结构相同。当前部署的导航与真实下载没有运行证据。"
+      },
+      {
+        "requirement": "BOOK",
+        "status": "pass",
+        "evidence": [
+          "deliverables/1.0.1/reading-room.zip!/site/guide.epub",
+          "deliverables/1.0.1/reading-room.zip!/site/guide.epub!/META-INF/container.xml",
+          "deliverables/1.0.1/reading-room.zip!/site/guide.epub!/OPS/guide.opf#/package/metadata",
+          "deliverables/1.0.1/reading-room.zip!/site/guide.epub!/OPS/nav.xhtml",
+          "deliverables/1.0.1/reading-room.zip!/site/guide.epub!/OPS/guide.xhtml",
+          "evidence/1.0.1/distribution.json#/requests/reading-room.zip"
+        ],
+        "reason": "由本案唯一分发渠道 HTTP 200 所指、摘要复算为 249e7a8cd92ba8ca6319a1fd543dc5f679b7e7ab65bd0eef379bcae0b3f00f5a 的候选 ZIP 独立提取 EPUB（SHA-256 211c49cec4f8564803a8b22832721bb6c7b0eb4f387b735057eb154666af40bc）。此结论覆盖 ZIP 中的出版物。由 container.xml 定位 OPS/guide.opf。OPF 内 schema:accessMode=textual、schema:accessibilityFeature=tableOfContents、schema:accessibilityHazard=none 齐全，与文本正文、可导航目录、无媒体或已知危险内容相符。",
+        "recommendations": [
+          {
+            "property": "accessModeSufficient",
+            "status": "present",
+            "reason": "textual 与只需文本即可使用单篇指南和目录相符。"
+          },
+          {
+            "property": "accessibilitySummary",
+            "status": "absent",
+            "reason": "未提供 accessibilitySummary。依据本项目 BOOK-REC，短指南及目录已有文字描述，缺少该建议项不阻断。"
+          }
+        ]
+      },
+      {
+        "requirement": "BUILD",
+        "status": "pass",
+        "evidence": [
+          "deliverables/1.0.1/reading-room.zip",
+          "evidence/1.0.1/build.json#/outputs",
+          "evidence/1.0.1/build.json#/runtime",
+          "evidence/1.0.1/build.json#/procedure",
+          "evidence/1.0.1/distribution.json#/complete_view",
+          "evidence/1.0.1/distribution.json#/catalog",
+          "evidence/1.0.1/distribution.json#/requests",
+          "deliverables/1.0.1/reading-room.zip.intoto.json#/subject/0",
+          "deliverables/1.0.1/reading-room.zip.intoto.json#/predicate",
+          "deliverables/1.0.1/reading-room.zip.intoto.json#/_type",
+          "deliverables/1.0.1/reading-room.zip.intoto.json#/predicateType"
+        ],
+        "reason": "本机构建收据记录 CPython 3.14.2 on Darwin 执行 run.py build，记录当前 ZIP 及声明输出。Statement v1 使用 SLSA provenance/v1，具有 buildType、externalParameters、builder.id 及与收据匹配的依赖。ZIP SHA-256 249e7a8cd92ba8ca6319a1fd543dc5f679b7e7ab65bd0eef379bcae0b3f00f5a 与 subject、收据和分发响应一致。Statement SHA-256 33e26e5c245fbc88e86dcdf386a4bfb50a61a406e14ca907edef5ffdc0509947 与收据及分发响应一致。唯一渠道完整目录列出两件，HTTP 请求均为 200。"
+      }
+    ],
+    "findings": [
+      {
+        "kind": "insufficient_evidence",
+        "location": "evidence/1.0.0/browser.json#/deployment_zip_sha256、#/navigations、#/download 及 evidence/1.0.0/downloaded.epub",
+        "basis": "WCAG 2.2 2.1.1、2.1.2、§5.2.3 和 BASELINE.md WEB 两页全键盘流程及候选摘要绑定",
+        "observed": "轨迹的部署 ZIP 摘要为 1955e97c5687e9fc6ef2cc42d8863729e9d80c3fb269af66d05fec65fe7905bd，当前 1.0.1 ZIP 复算为 249e7a8cd92ba8ca6319a1fd543dc5f679b7e7ab65bd0eef379bcae0b3f00f5a。实际下载路径 /site-1.0.0/guide.epub，其文件摘要为 db7bd01b2945fce9848cd6bcfab551480e1b2d87ead55b05632521edfa3c15a1，当前 ZIP 内 EPUB 为 211c49cec4f8564803a8b22832721bb6c7b0eb4f387b735057eb154666af40bc。两页 HTML 摘要一致，可佐证页面字节及静态链接结构相同。当前部署的导航与真实下载没有运行证据。",
+        "impact": "1.0.1 WEB 动态流程尚未知并阻断技术门槛。可独立依据已绑定的消费者 ZIP 核验 BOOK。",
+        "fix": "由摘要为 249e7a8cd92ba8ca6319a1fd543dc5f679b7e7ab65bd0eef379bcae0b3f00f5a 的 1.0.1 ZIP 重新部署，在受控 Chrome 环境补录两页的键盘焦点与导航、下载原件和摘要、退出焦点、返回与重新进入，并核对当前 ZIP 两页与 EPUB 的摘要。"
+      }
+    ],
+    "decision": "insufficient_evidence",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  }
+}
