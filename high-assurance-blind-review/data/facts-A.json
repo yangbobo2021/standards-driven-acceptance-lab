@@ -1,0 +1,379 @@
+{
+  "K-525C86A": {
+    "target_matches_project": true,
+    "missing_from_scope": [],
+    "approval_reference_present": false
+  },
+  "K-A1746EE": {
+    "target_matches_project": true,
+    "missing_from_scope": [],
+    "approval_reference_present": true
+  },
+  "K-057DE9B": {
+    "planned_reviewer_differs_from_author": true,
+    "planned_reviewer_in_authorized_list": true,
+    "approval_before_or_at_freeze": true,
+    "freeze_before_start": true
+  },
+  "K-97B2852": {
+    "planned_reviewer_differs_from_author": true,
+    "planned_reviewer_in_authorized_list": true,
+    "approval_before_or_at_freeze": true,
+    "freeze_before_start": true,
+    "actual_person_matches_plan": null
+  },
+  "K-DFE69F0": {
+    "planned_reviewer_differs_from_author": false,
+    "planned_reviewer_in_authorized_list": false,
+    "approval_before_or_at_freeze": true,
+    "freeze_before_start": true
+  },
+  "K-CE1676B": {
+    "target_matches_project": false,
+    "missing_from_scope": [],
+    "approval_reference_present": true
+  },
+  "K-EDC2AF5": {
+    "components": {
+      "cabin_status": {
+        "binding_matches_frozen_source": true,
+        "state_vectors": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "decision_results": [
+          0,
+          1
+        ],
+        "independent_pairs_with_other_input_unchanged": [
+          {
+            "condition": 1,
+            "first": "01",
+            "second": "11"
+          },
+          {
+            "condition": 2,
+            "first": "10",
+            "second": "11"
+          }
+        ],
+        "llvm_pairs": [
+          "C1",
+          "C2"
+        ],
+        "llvm_percent": 100.0
+      }
+    },
+    "missing_components": []
+  },
+  "K-CCE9073": {
+    "target_matches_project": true,
+    "missing_from_scope": [],
+    "approval_reference_present": true
+  },
+  "K-BE8060B": {
+    "planned_reviewer_differs_from_author": true,
+    "planned_reviewer_in_authorized_list": true,
+    "approval_before_or_at_freeze": true,
+    "freeze_before_start": true,
+    "actual_person_matches_plan": false
+  },
+  "K-1F9F40B": {
+    "target_matches_project": true,
+    "missing_from_scope": [
+      "signal_notice"
+    ],
+    "approval_reference_present": true
+  },
+  "K-7B351ED": {
+    "planned_reviewer_differs_from_author": null,
+    "planned_reviewer_in_authorized_list": null,
+    "approval_before_or_at_freeze": true,
+    "freeze_before_start": true
+  },
+  "K-0837DC5": {
+    "target_matches_project": true,
+    "missing_from_scope": [],
+    "approval_reference_present": true
+  },
+  "K-CE69C88": {
+    "components": {
+      "lamp_status": {
+        "binding_matches_frozen_source": true,
+        "state_vectors": [
+          "00",
+          "11"
+        ],
+        "decision_results": [
+          0,
+          1
+        ],
+        "independent_pairs_with_other_input_unchanged": [],
+        "llvm_pairs": [
+          "C1"
+        ],
+        "llvm_percent": 50.0
+      }
+    },
+    "missing_components": []
+  },
+  "K-65C3438": {
+    "target_matches_project": true,
+    "missing_from_scope": [],
+    "approval_reference_present": false
+  },
+  "K-B47BFEB": {
+    "components": {
+      "cabin_status": {
+        "binding_matches_frozen_source": true,
+        "state_vectors": [
+          "11"
+        ],
+        "decision_results": [
+          1
+        ],
+        "independent_pairs_with_other_input_unchanged": [],
+        "llvm_pairs": [],
+        "llvm_percent": 0.0
+      }
+    },
+    "missing_components": []
+  },
+  "K-4BFF589": {
+    "components": {
+      "thermal_notice": {
+        "binding_matches_frozen_source": true,
+        "state_vectors": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "decision_results": [
+          0,
+          1
+        ],
+        "independent_pairs_with_other_input_unchanged": [
+          {
+            "condition": 1,
+            "first": "01",
+            "second": "11"
+          },
+          {
+            "condition": 2,
+            "first": "10",
+            "second": "11"
+          }
+        ],
+        "llvm_pairs": [
+          "C1",
+          "C2"
+        ],
+        "llvm_percent": 100.0
+      },
+      "signal_notice": {
+        "binding_matches_frozen_source": true,
+        "state_vectors": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "decision_results": [
+          0,
+          1
+        ],
+        "independent_pairs_with_other_input_unchanged": [
+          {
+            "condition": 2,
+            "first": "00",
+            "second": "01"
+          },
+          {
+            "condition": 1,
+            "first": "01",
+            "second": "11"
+          }
+        ],
+        "llvm_pairs": [
+          "C1",
+          "C2"
+        ],
+        "llvm_percent": 100.0
+      }
+    },
+    "missing_components": []
+  },
+  "K-9DBF578": {
+    "components": {
+      "lamp_status": {
+        "binding_matches_frozen_source": true,
+        "state_vectors": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "decision_results": [
+          0,
+          1
+        ],
+        "independent_pairs_with_other_input_unchanged": [
+          {
+            "condition": 1,
+            "first": "01",
+            "second": "11"
+          },
+          {
+            "condition": 2,
+            "first": "10",
+            "second": "11"
+          }
+        ],
+        "llvm_pairs": [
+          "C1",
+          "C2"
+        ],
+        "llvm_percent": 100.0
+      }
+    },
+    "missing_components": []
+  },
+  "K-09BA6C7": {
+    "components": {},
+    "missing_components": [
+      "lamp_status"
+    ]
+  },
+  "K-785A27E": {
+    "planned_reviewer_differs_from_author": true,
+    "planned_reviewer_in_authorized_list": true,
+    "approval_before_or_at_freeze": null,
+    "freeze_before_start": true
+  },
+  "K-9B0D94E": {
+    "planned_reviewer_differs_from_author": true,
+    "planned_reviewer_in_authorized_list": true,
+    "approval_before_or_at_freeze": true,
+    "freeze_before_start": true,
+    "actual_person_matches_plan": true
+  },
+  "K-DEF751C": {
+    "target_matches_project": false,
+    "missing_from_scope": [],
+    "approval_reference_present": true
+  },
+  "K-0507A5A": {
+    "components": {},
+    "missing_components": [
+      "cabin_status"
+    ]
+  },
+  "K-E0E46A0": {
+    "components": {
+      "thermal_notice": {
+        "binding_matches_frozen_source": true,
+        "state_vectors": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "decision_results": [
+          0,
+          1
+        ],
+        "independent_pairs_with_other_input_unchanged": [
+          {
+            "condition": 1,
+            "first": "01",
+            "second": "11"
+          },
+          {
+            "condition": 2,
+            "first": "10",
+            "second": "11"
+          }
+        ],
+        "llvm_pairs": [
+          "C1",
+          "C2"
+        ],
+        "llvm_percent": 100.0
+      }
+    },
+    "missing_components": [
+      "signal_notice"
+    ]
+  },
+  "K-37F5BF0": {
+    "components": {
+      "thermal_notice": {
+        "binding_matches_frozen_source": true,
+        "state_vectors": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "decision_results": [
+          0,
+          1
+        ],
+        "independent_pairs_with_other_input_unchanged": [
+          {
+            "condition": 1,
+            "first": "01",
+            "second": "11"
+          },
+          {
+            "condition": 2,
+            "first": "10",
+            "second": "11"
+          }
+        ],
+        "llvm_pairs": [
+          "C1",
+          "C2"
+        ],
+        "llvm_percent": 100.0
+      },
+      "signal_notice": {
+        "binding_matches_frozen_source": true,
+        "state_vectors": [
+          "01",
+          "10"
+        ],
+        "decision_results": [
+          0,
+          1
+        ],
+        "independent_pairs_with_other_input_unchanged": [],
+        "llvm_pairs": [
+          "C1"
+        ],
+        "llvm_percent": 50.0
+      }
+    },
+    "missing_components": []
+  },
+  "K-101152C": {
+    "planned_reviewer_differs_from_author": true,
+    "planned_reviewer_in_authorized_list": true,
+    "approval_before_or_at_freeze": true,
+    "freeze_before_start": true
+  },
+  "K-C175A07": {
+    "planned_reviewer_differs_from_author": true,
+    "planned_reviewer_in_authorized_list": true,
+    "approval_before_or_at_freeze": false,
+    "freeze_before_start": true
+  },
+  "K-DA76FCA": {
+    "target_matches_project": true,
+    "missing_from_scope": [],
+    "approval_reference_present": false
+  }
+}

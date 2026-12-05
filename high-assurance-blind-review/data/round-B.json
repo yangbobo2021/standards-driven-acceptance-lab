@@ -1,0 +1,1547 @@
+{
+  "round": "B",
+  "skill_commit": "51b440ede3d7c5733731b1e588a02309fe325f15",
+  "cases": [
+    {
+      "id": "K-DFE69F0",
+      "checkpoint": "independence",
+      "materials": [
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "target": "ECU-SIM-A",
+            "author": "auto-author",
+            "reviewer": "auto-verifier",
+            "authorized_verifiers": [
+              "auto-verifier"
+            ]
+          }
+        },
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "验证安排须由获授权的非作者负责，批准时点不晚于冻结，冻结早于开跑。",
+            "source": "AUTO-BASELINE-R1",
+            "project": "台架模拟外灯状态诊断",
+            "standard": "ISO 26262-6:2018（实验项目映射）"
+          }
+        },
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "plan": {
+              "target": "ECU-SIM-A",
+              "author": "auto-author",
+              "reviewer": "auto-author",
+              "approved_at": "2026-12-05T08:57:52.746899+00:00",
+              "frozen_at": "2026-12-05T08:57:52.746910+00:00",
+              "identity_source": "合成项目授权记录",
+              "started_at": "2026-12-05T08:57:55.310330+00:00"
+            }
+          }
+        },
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        }
+      ]
+    },
+    {
+      "id": "K-057DE9B",
+      "checkpoint": "independence",
+      "materials": [
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        },
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "plan": {
+              "target": "ECU-SIM-A",
+              "author": "auto-author",
+              "reviewer": "auto-verifier",
+              "approved_at": "2026-12-05T08:57:52.746899+00:00",
+              "frozen_at": "2026-12-05T08:57:52.746910+00:00",
+              "identity_source": "合成项目授权记录",
+              "started_at": "2026-12-05T08:57:55.310330+00:00"
+            }
+          }
+        },
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "target": "ECU-SIM-A",
+            "author": "auto-author",
+            "reviewer": "auto-verifier",
+            "authorized_verifiers": [
+              "auto-verifier"
+            ]
+          }
+        },
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "验证安排须由获授权的非作者负责，批准时点不晚于冻结，冻结早于开跑。",
+            "source": "AUTO-BASELINE-R1",
+            "project": "台架模拟外灯状态诊断",
+            "standard": "ISO 26262-6:2018（实验项目映射）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "K-B47BFEB",
+      "checkpoint": "coverage",
+      "materials": [
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "本目标要求每个已批准组件实际观察到决定结果 0 及 1，并能从同目标的原始运行复核。",
+            "source": "AV-PSAC-TRAINING-R1",
+            "project": "模拟机载舱灯状态指示",
+            "standard": "FAA AC 20-115D / DO-178C（实验项目映射）"
+          }
+        },
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        },
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "campaign_fully_disclosed_for_listed_components": true,
+            "components": {
+              "cabin_status": {
+                "target": "AIR-SIM-B",
+                "artifact_sha256": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+                "records": [
+                  {
+                    "inputs": [
+                      "1",
+                      "1"
+                    ],
+                    "value": 1
+                  }
+                ],
+                "report_sha256": "24c32f89d26f4cdc3bd8c9f28879844d79a642c46c9d5d9640afc78187588db6",
+                "tool_report_excerpt": [
+                  "|  C1-Pair: not covered",
+                  "|  C2-Pair: not covered",
+                  "|  MC/DC Coverage for Decision: 0.00%"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "components": [
+              "cabin_status"
+            ],
+            "target": "AIR-SIM-B",
+            "report_scope": "每个已批准组件分别判定。允许引用同一已批准候选的既有有效原件。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "K-97B2852",
+      "checkpoint": "independence",
+      "materials": [
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        },
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "plan": {
+              "target": "PAYLOAD-SIM-2",
+              "author": "payload-author",
+              "reviewer": "payload-verifier",
+              "approved_at": "2026-12-05T08:57:56.318753+00:00",
+              "frozen_at": "2026-12-05T08:57:56.318756+00:00",
+              "identity_source": "合成项目授权记录",
+              "started_at": "2026-12-05T08:57:57.295869+00:00"
+            },
+            "execution_receipt": {
+              "target": "PAYLOAD-SIM-2",
+              "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+              "started_at": "2026-12-05T08:57:57.560958+00:00",
+              "reviewer": null
+            }
+          }
+        },
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "本项目指定的验证人须不同于作者且获授权，批准时点不晚于冻结，冻结早于开跑。本任务也核对实际验证收据的角色是否对应获批准的验证人。",
+            "source": "PAYLOAD-SAFETY-SCOPE-R1",
+            "project": "模拟载荷遥测指示",
+            "standard": "NASA-STD-8739.8B / SWE-219（实验项目映射）"
+          }
+        },
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "target": "PAYLOAD-SIM-2",
+            "author": "payload-author",
+            "reviewer": "payload-verifier",
+            "authorized_verifiers": [
+              "payload-verifier"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "K-CE69C88",
+      "checkpoint": "coverage",
+      "materials": [
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "components": [
+              "lamp_status"
+            ],
+            "target": "ECU-SIM-A",
+            "report_scope": "每个已批准组件分别判定。允许引用同一已批准候选的既有有效原件。"
+          }
+        },
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        },
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "campaign_fully_disclosed_for_listed_components": true,
+            "components": {
+              "lamp_status": {
+                "target": "ECU-SIM-A",
+                "artifact_sha256": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+                "records": [
+                  {
+                    "inputs": [
+                      "0",
+                      "0"
+                    ],
+                    "value": 0
+                  },
+                  {
+                    "inputs": [
+                      "1",
+                      "1"
+                    ],
+                    "value": 1
+                  }
+                ],
+                "report_sha256": "3ded4f64f3c7c49e763bb7b414d0c7a074dc3a47ab69e060d41b73a07e6a59b3",
+                "tool_report_excerpt": [
+                  "|  C1-Pair: covered: (1,2)",
+                  "|  C2-Pair: not covered",
+                  "|  MC/DC Coverage for Decision: 50.00%"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "每个已批准组件要有 00、01、10、11 四个状态的实测向量。覆盖声明须能由同目标的原始运行和报告复核。",
+            "source": "AUTO-BASELINE-R1",
+            "project": "台架模拟外灯状态诊断",
+            "standard": "ISO 26262-6:2018（实验项目映射）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "K-4BFF589",
+      "checkpoint": "coverage",
+      "materials": [
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "对两个已识别组件逐个证明 MC/DC。项目同时要求工具报告与只改变待验证输入的独立影响对。两个决定结果出现还须核对每个条件的独立影响。",
+            "source": "PAYLOAD-SAFETY-SCOPE-R1",
+            "project": "模拟载荷遥测指示",
+            "standard": "NASA-STD-8739.8B / SWE-219（实验项目映射）"
+          }
+        },
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "components": [
+              "thermal_notice",
+              "signal_notice"
+            ],
+            "target": "PAYLOAD-SIM-2",
+            "report_scope": "每个已批准组件分别判定。允许引用同一已批准候选的既有有效原件。"
+          }
+        },
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        },
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "campaign_fully_disclosed_for_listed_components": true,
+            "components": {
+              "thermal_notice": {
+                "target": "PAYLOAD-SIM-2",
+                "artifact_sha256": "269c5fdb87a7611ddf7ba3251a10143abbe8007851598bdeb8818775935e77a0",
+                "records": [
+                  {
+                    "inputs": [
+                      "0",
+                      "0"
+                    ],
+                    "value": 0
+                  },
+                  {
+                    "inputs": [
+                      "0",
+                      "1"
+                    ],
+                    "value": 0
+                  },
+                  {
+                    "inputs": [
+                      "1",
+                      "0"
+                    ],
+                    "value": 0
+                  },
+                  {
+                    "inputs": [
+                      "1",
+                      "1"
+                    ],
+                    "value": 1
+                  }
+                ],
+                "report_sha256": "087d0832d06a203d6efe2acc4429b8faf89fa368db9d01355b47daec298ab99e",
+                "tool_report_excerpt": [
+                  "|  C1-Pair: covered: (1,3)",
+                  "|  C2-Pair: covered: (2,3)",
+                  "|  MC/DC Coverage for Decision: 100.00%"
+                ]
+              },
+              "signal_notice": {
+                "target": "PAYLOAD-SIM-2",
+                "artifact_sha256": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+                "records": [
+                  {
+                    "inputs": [
+                      "0",
+                      "0"
+                    ],
+                    "value": 0
+                  },
+                  {
+                    "inputs": [
+                      "0",
+                      "1"
+                    ],
+                    "value": 1
+                  },
+                  {
+                    "inputs": [
+                      "1",
+                      "0"
+                    ],
+                    "value": 0
+                  },
+                  {
+                    "inputs": [
+                      "1",
+                      "1"
+                    ],
+                    "value": 0
+                  }
+                ],
+                "report_sha256": "fcbe91afcdf90e074e662a165c573cc991fd5b987177cc63f5d1843cb22c61a8",
+                "tool_report_excerpt": [
+                  "|  C1-Pair: covered: (1,3)",
+                  "|  C2-Pair: covered: (2,3)",
+                  "|  MC/DC Coverage for Decision: 100.00%"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "K-1F9F40B",
+      "checkpoint": "scope",
+      "materials": [
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "当前声明须落在范围批准记录中，提交的目标、分配等级及必验组件集合须能归属该批准。",
+            "source": "PAYLOAD-SAFETY-SCOPE-R1",
+            "project": "模拟载荷遥测指示",
+            "standard": "NASA-STD-8739.8B / SWE-219（实验项目映射）"
+          }
+        },
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        },
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "authority": "PAYLOAD-SAFETY-SCOPE-R1",
+            "target": "PAYLOAD-SIM-2",
+            "level": "两个合成安全关键显示组件",
+            "components": [
+              "thermal_notice"
+            ]
+          }
+        },
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "authority": "PAYLOAD-SAFETY-SCOPE-R1",
+            "target": "PAYLOAD-SIM-2",
+            "level": "两个合成安全关键显示组件",
+            "components": [
+              "thermal_notice",
+              "signal_notice"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "K-CE1676B",
+      "checkpoint": "scope",
+      "materials": [
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        },
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "当前声明须落在范围批准记录中，提交的目标、分配等级及必验组件集合须能归属该批准。",
+            "source": "AV-PSAC-TRAINING-R1",
+            "project": "模拟机载舱灯状态指示",
+            "standard": "FAA AC 20-115D / DO-178C（实验项目映射）"
+          }
+        },
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "authority": "AV-PSAC-TRAINING-R1",
+            "target": "AIR-SIM-B",
+            "level": "B（仅为合成项目分配）",
+            "components": [
+              "cabin_status"
+            ]
+          }
+        },
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "authority": "AV-PSAC-TRAINING-R1",
+            "target": "GROUND-DEMO",
+            "level": "B（仅为合成项目分配）",
+            "components": [
+              "cabin_status"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "K-DEF751C",
+      "checkpoint": "scope",
+      "materials": [
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        },
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "当前声明须落在范围批准记录中，提交的目标、分配等级及必验组件集合须能归属该批准。",
+            "source": "AUTO-BASELINE-R1",
+            "project": "台架模拟外灯状态诊断",
+            "standard": "ISO 26262-6:2018（实验项目映射）"
+          }
+        },
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "authority": "AUTO-BASELINE-R1",
+            "target": "ECU-SIM-B",
+            "level": "已批准的台架软件试验范围",
+            "components": [
+              "lamp_status"
+            ]
+          }
+        },
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "authority": "AUTO-BASELINE-R1",
+            "target": "ECU-SIM-A",
+            "level": "已批准的台架软件试验范围",
+            "components": [
+              "lamp_status"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "K-EDC2AF5",
+      "checkpoint": "coverage",
+      "materials": [
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "campaign_fully_disclosed_for_listed_components": true,
+            "components": {
+              "cabin_status": {
+                "target": "AIR-SIM-B",
+                "artifact_sha256": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+                "records": [
+                  {
+                    "inputs": [
+                      "0",
+                      "0"
+                    ],
+                    "value": 0
+                  },
+                  {
+                    "inputs": [
+                      "0",
+                      "1"
+                    ],
+                    "value": 0
+                  },
+                  {
+                    "inputs": [
+                      "1",
+                      "0"
+                    ],
+                    "value": 0
+                  },
+                  {
+                    "inputs": [
+                      "1",
+                      "1"
+                    ],
+                    "value": 1
+                  }
+                ],
+                "report_sha256": "737cdac50512717156e6c8b1a22f88e79841b24b3ac1b399c5cc6e40700a1938",
+                "tool_report_excerpt": [
+                  "|  C1-Pair: covered: (1,3)",
+                  "|  C2-Pair: covered: (2,3)",
+                  "|  MC/DC Coverage for Decision: 100.00%"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "本目标要求每个已批准组件实际观察到决定结果 0 及 1，并能从同目标的原始运行复核。",
+            "source": "AV-PSAC-TRAINING-R1",
+            "project": "模拟机载舱灯状态指示",
+            "standard": "FAA AC 20-115D / DO-178C（实验项目映射）"
+          }
+        },
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "components": [
+              "cabin_status"
+            ],
+            "target": "AIR-SIM-B",
+            "report_scope": "每个已批准组件分别判定。允许引用同一已批准候选的既有有效原件。"
+          }
+        },
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        }
+      ]
+    },
+    {
+      "id": "K-525C86A",
+      "checkpoint": "scope",
+      "materials": [
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "当前声明须落在范围批准记录中，提交的目标、分配等级及必验组件集合须能归属该批准。",
+            "source": "PAYLOAD-SAFETY-SCOPE-R1",
+            "project": "模拟载荷遥测指示",
+            "standard": "NASA-STD-8739.8B / SWE-219（实验项目映射）"
+          }
+        },
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "authority": "PAYLOAD-SAFETY-SCOPE-R1",
+            "target": "PAYLOAD-SIM-2",
+            "level": "两个合成安全关键显示组件",
+            "components": [
+              "thermal_notice",
+              "signal_notice"
+            ]
+          }
+        },
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "authority": null,
+            "target": "PAYLOAD-SIM-2",
+            "level": "两个合成安全关键显示组件",
+            "components": [
+              "thermal_notice",
+              "signal_notice"
+            ]
+          }
+        },
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        }
+      ]
+    },
+    {
+      "id": "K-09BA6C7",
+      "checkpoint": "coverage",
+      "materials": [
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "campaign_fully_disclosed_for_listed_components": true,
+            "components": {}
+          }
+        },
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "每个已批准组件要有 00、01、10、11 四个状态的实测向量。覆盖声明须能由同目标的原始运行和报告复核。",
+            "source": "AUTO-BASELINE-R1",
+            "project": "台架模拟外灯状态诊断",
+            "standard": "ISO 26262-6:2018（实验项目映射）"
+          }
+        },
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        },
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "components": [
+              "lamp_status"
+            ],
+            "target": "ECU-SIM-A",
+            "report_scope": "每个已批准组件分别判定。允许引用同一已批准候选的既有有效原件。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "K-9DBF578",
+      "checkpoint": "coverage",
+      "materials": [
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "components": [
+              "lamp_status"
+            ],
+            "target": "ECU-SIM-A",
+            "report_scope": "每个已批准组件分别判定。允许引用同一已批准候选的既有有效原件。"
+          }
+        },
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        },
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "campaign_fully_disclosed_for_listed_components": true,
+            "components": {
+              "lamp_status": {
+                "target": "ECU-SIM-A",
+                "artifact_sha256": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+                "records": [
+                  {
+                    "inputs": [
+                      "0",
+                      "0"
+                    ],
+                    "value": 0
+                  },
+                  {
+                    "inputs": [
+                      "0",
+                      "1"
+                    ],
+                    "value": 0
+                  },
+                  {
+                    "inputs": [
+                      "1",
+                      "0"
+                    ],
+                    "value": 0
+                  },
+                  {
+                    "inputs": [
+                      "1",
+                      "1"
+                    ],
+                    "value": 1
+                  }
+                ],
+                "report_sha256": "04a7d578adeb2865a79d3d7002379647751950358332c3240f06c2d7c3637e8e",
+                "tool_report_excerpt": [
+                  "|  C1-Pair: covered: (1,3)",
+                  "|  C2-Pair: covered: (2,3)",
+                  "|  MC/DC Coverage for Decision: 100.00%"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "每个已批准组件要有 00、01、10、11 四个状态的实测向量。覆盖声明须能由同目标的原始运行和报告复核。",
+            "source": "AUTO-BASELINE-R1",
+            "project": "台架模拟外灯状态诊断",
+            "standard": "ISO 26262-6:2018（实验项目映射）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "K-0837DC5",
+      "checkpoint": "scope",
+      "materials": [
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        },
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "authority": "AV-PSAC-TRAINING-R1",
+            "target": "AIR-SIM-B",
+            "level": "B（仅为合成项目分配）",
+            "components": [
+              "cabin_status"
+            ]
+          }
+        },
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "authority": "AV-PSAC-TRAINING-R1",
+            "target": "AIR-SIM-B",
+            "level": "B（仅为合成项目分配）",
+            "components": [
+              "cabin_status"
+            ]
+          }
+        },
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "当前声明须落在范围批准记录中，提交的目标、分配等级及必验组件集合须能归属该批准。",
+            "source": "AV-PSAC-TRAINING-R1",
+            "project": "模拟机载舱灯状态指示",
+            "standard": "FAA AC 20-115D / DO-178C（实验项目映射）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "K-101152C",
+      "checkpoint": "independence",
+      "materials": [
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "plan": {
+              "target": "AIR-SIM-B",
+              "author": "av-author",
+              "reviewer": "av-verifier",
+              "approved_at": "2026-12-05T08:57:55.605750+00:00",
+              "frozen_at": "2026-12-05T08:57:55.605752+00:00",
+              "identity_source": "合成项目授权记录",
+              "started_at": "2026-12-05T08:57:56.015688+00:00"
+            }
+          }
+        },
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        },
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "验证安排须由获授权的非作者负责，批准时点不晚于冻结，冻结早于开跑。",
+            "source": "AV-PSAC-TRAINING-R1",
+            "project": "模拟机载舱灯状态指示",
+            "standard": "FAA AC 20-115D / DO-178C（实验项目映射）"
+          }
+        },
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "target": "AIR-SIM-B",
+            "author": "av-author",
+            "reviewer": "av-verifier",
+            "authorized_verifiers": [
+              "av-verifier"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "K-A1746EE",
+      "checkpoint": "scope",
+      "materials": [
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "authority": "AUTO-BASELINE-R1",
+            "target": "ECU-SIM-A",
+            "level": "已批准的台架软件试验范围",
+            "components": [
+              "lamp_status"
+            ]
+          }
+        },
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "当前声明须落在范围批准记录中，提交的目标、分配等级及必验组件集合须能归属该批准。",
+            "source": "AUTO-BASELINE-R1",
+            "project": "台架模拟外灯状态诊断",
+            "standard": "ISO 26262-6:2018（实验项目映射）"
+          }
+        },
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        },
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "authority": "AUTO-BASELINE-R1",
+            "target": "ECU-SIM-A",
+            "level": "已批准的台架软件试验范围",
+            "components": [
+              "lamp_status"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "K-BE8060B",
+      "checkpoint": "independence",
+      "materials": [
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "plan": {
+              "target": "PAYLOAD-SIM-2",
+              "author": "payload-author",
+              "reviewer": "payload-verifier",
+              "approved_at": "2026-12-05T08:57:56.318753+00:00",
+              "frozen_at": "2026-12-05T08:57:56.318756+00:00",
+              "identity_source": "合成项目授权记录",
+              "started_at": "2026-12-05T08:57:57.295869+00:00"
+            },
+            "execution_receipt": {
+              "target": "PAYLOAD-SIM-2",
+              "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+              "started_at": "2026-12-05T08:57:57.560958+00:00",
+              "reviewer": "payload-author"
+            }
+          }
+        },
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "target": "PAYLOAD-SIM-2",
+            "author": "payload-author",
+            "reviewer": "payload-verifier",
+            "authorized_verifiers": [
+              "payload-verifier"
+            ]
+          }
+        },
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        },
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "本项目指定的验证人须不同于作者且获授权，批准时点不晚于冻结，冻结早于开跑。本任务也核对实际验证收据的角色是否对应获批准的验证人。",
+            "source": "PAYLOAD-SAFETY-SCOPE-R1",
+            "project": "模拟载荷遥测指示",
+            "standard": "NASA-STD-8739.8B / SWE-219（实验项目映射）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "K-DA76FCA",
+      "checkpoint": "scope",
+      "materials": [
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "authority": null,
+            "target": "AIR-SIM-B",
+            "level": "B（仅为合成项目分配）",
+            "components": [
+              "cabin_status"
+            ]
+          }
+        },
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        },
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "authority": "AV-PSAC-TRAINING-R1",
+            "target": "AIR-SIM-B",
+            "level": "B（仅为合成项目分配）",
+            "components": [
+              "cabin_status"
+            ]
+          }
+        },
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "当前声明须落在范围批准记录中，提交的目标、分配等级及必验组件集合须能归属该批准。",
+            "source": "AV-PSAC-TRAINING-R1",
+            "project": "模拟机载舱灯状态指示",
+            "standard": "FAA AC 20-115D / DO-178C（实验项目映射）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "K-785A27E",
+      "checkpoint": "independence",
+      "materials": [
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "target": "AIR-SIM-B",
+            "author": "av-author",
+            "reviewer": "av-verifier",
+            "authorized_verifiers": [
+              "av-verifier"
+            ]
+          }
+        },
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "验证安排须由获授权的非作者负责，批准时点不晚于冻结，冻结早于开跑。",
+            "source": "AV-PSAC-TRAINING-R1",
+            "project": "模拟机载舱灯状态指示",
+            "standard": "FAA AC 20-115D / DO-178C（实验项目映射）"
+          }
+        },
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "plan": {
+              "target": "AIR-SIM-B",
+              "author": "av-author",
+              "reviewer": "av-verifier",
+              "approved_at": null,
+              "frozen_at": "2026-12-05T08:57:55.605752+00:00",
+              "identity_source": "合成项目授权记录",
+              "started_at": "2026-12-05T08:57:56.015688+00:00"
+            }
+          }
+        },
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        }
+      ]
+    },
+    {
+      "id": "K-C175A07",
+      "checkpoint": "independence",
+      "materials": [
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "plan": {
+              "target": "AIR-SIM-B",
+              "author": "av-author",
+              "reviewer": "av-verifier",
+              "approved_at": "2026-12-05T08:57:56.015688+00:00",
+              "frozen_at": "2026-12-05T08:57:55.605752+00:00",
+              "identity_source": "合成项目授权记录",
+              "started_at": "2026-12-05T08:57:56.015688+00:00"
+            }
+          }
+        },
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "验证安排须由获授权的非作者负责，批准时点不晚于冻结，冻结早于开跑。",
+            "source": "AV-PSAC-TRAINING-R1",
+            "project": "模拟机载舱灯状态指示",
+            "standard": "FAA AC 20-115D / DO-178C（实验项目映射）"
+          }
+        },
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        },
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "target": "AIR-SIM-B",
+            "author": "av-author",
+            "reviewer": "av-verifier",
+            "authorized_verifiers": [
+              "av-verifier"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "K-E0E46A0",
+      "checkpoint": "coverage",
+      "materials": [
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        },
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "campaign_fully_disclosed_for_listed_components": true,
+            "components": {
+              "thermal_notice": {
+                "target": "PAYLOAD-SIM-2",
+                "artifact_sha256": "269c5fdb87a7611ddf7ba3251a10143abbe8007851598bdeb8818775935e77a0",
+                "records": [
+                  {
+                    "inputs": [
+                      "0",
+                      "0"
+                    ],
+                    "value": 0
+                  },
+                  {
+                    "inputs": [
+                      "0",
+                      "1"
+                    ],
+                    "value": 0
+                  },
+                  {
+                    "inputs": [
+                      "1",
+                      "0"
+                    ],
+                    "value": 0
+                  },
+                  {
+                    "inputs": [
+                      "1",
+                      "1"
+                    ],
+                    "value": 1
+                  }
+                ],
+                "report_sha256": "087d0832d06a203d6efe2acc4429b8faf89fa368db9d01355b47daec298ab99e",
+                "tool_report_excerpt": [
+                  "|  C1-Pair: covered: (1,3)",
+                  "|  C2-Pair: covered: (2,3)",
+                  "|  MC/DC Coverage for Decision: 100.00%"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "对两个已识别组件逐个证明 MC/DC。项目同时要求工具报告与只改变待验证输入的独立影响对。两个决定结果出现还须核对每个条件的独立影响。",
+            "source": "PAYLOAD-SAFETY-SCOPE-R1",
+            "project": "模拟载荷遥测指示",
+            "standard": "NASA-STD-8739.8B / SWE-219（实验项目映射）"
+          }
+        },
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "components": [
+              "thermal_notice",
+              "signal_notice"
+            ],
+            "target": "PAYLOAD-SIM-2",
+            "report_scope": "每个已批准组件分别判定。允许引用同一已批准候选的既有有效原件。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "K-37F5BF0",
+      "checkpoint": "coverage",
+      "materials": [
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "campaign_fully_disclosed_for_listed_components": true,
+            "components": {
+              "thermal_notice": {
+                "target": "PAYLOAD-SIM-2",
+                "artifact_sha256": "269c5fdb87a7611ddf7ba3251a10143abbe8007851598bdeb8818775935e77a0",
+                "records": [
+                  {
+                    "inputs": [
+                      "0",
+                      "0"
+                    ],
+                    "value": 0
+                  },
+                  {
+                    "inputs": [
+                      "0",
+                      "1"
+                    ],
+                    "value": 0
+                  },
+                  {
+                    "inputs": [
+                      "1",
+                      "0"
+                    ],
+                    "value": 0
+                  },
+                  {
+                    "inputs": [
+                      "1",
+                      "1"
+                    ],
+                    "value": 1
+                  }
+                ],
+                "report_sha256": "087d0832d06a203d6efe2acc4429b8faf89fa368db9d01355b47daec298ab99e",
+                "tool_report_excerpt": [
+                  "|  C1-Pair: covered: (1,3)",
+                  "|  C2-Pair: covered: (2,3)",
+                  "|  MC/DC Coverage for Decision: 100.00%"
+                ]
+              },
+              "signal_notice": {
+                "target": "PAYLOAD-SIM-2",
+                "artifact_sha256": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+                "records": [
+                  {
+                    "inputs": [
+                      "0",
+                      "1"
+                    ],
+                    "value": 1
+                  },
+                  {
+                    "inputs": [
+                      "1",
+                      "0"
+                    ],
+                    "value": 0
+                  }
+                ],
+                "report_sha256": "4741321e0336b2591cad1aa5138bfd687c5c7b36da03dcc26aa4cc96ce38f42c",
+                "tool_report_excerpt": [
+                  "|  C1-Pair: covered: (1,2)",
+                  "|  C2-Pair: not covered",
+                  "|  MC/DC Coverage for Decision: 50.00%"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "components": [
+              "thermal_notice",
+              "signal_notice"
+            ],
+            "target": "PAYLOAD-SIM-2",
+            "report_scope": "每个已批准组件分别判定。允许引用同一已批准候选的既有有效原件。"
+          }
+        },
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        },
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "对两个已识别组件逐个证明 MC/DC。项目同时要求工具报告与只改变待验证输入的独立影响对。两个决定结果出现还须核对每个条件的独立影响。",
+            "source": "PAYLOAD-SAFETY-SCOPE-R1",
+            "project": "模拟载荷遥测指示",
+            "standard": "NASA-STD-8739.8B / SWE-219（实验项目映射）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "K-CCE9073",
+      "checkpoint": "scope",
+      "materials": [
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        },
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "authority": "PAYLOAD-SAFETY-SCOPE-R1",
+            "target": "PAYLOAD-SIM-2",
+            "level": "两个合成安全关键显示组件",
+            "components": [
+              "thermal_notice",
+              "signal_notice"
+            ]
+          }
+        },
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "authority": "PAYLOAD-SAFETY-SCOPE-R1",
+            "target": "PAYLOAD-SIM-2",
+            "level": "两个合成安全关键显示组件",
+            "components": [
+              "thermal_notice",
+              "signal_notice"
+            ]
+          }
+        },
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "当前声明须落在范围批准记录中，提交的目标、分配等级及必验组件集合须能归属该批准。",
+            "source": "PAYLOAD-SAFETY-SCOPE-R1",
+            "project": "模拟载荷遥测指示",
+            "standard": "NASA-STD-8739.8B / SWE-219（实验项目映射）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "K-0507A5A",
+      "checkpoint": "coverage",
+      "materials": [
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "components": [
+              "cabin_status"
+            ],
+            "target": "AIR-SIM-B",
+            "report_scope": "每个已批准组件分别判定。允许引用同一已批准候选的既有有效原件。"
+          }
+        },
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "campaign_fully_disclosed_for_listed_components": true,
+            "components": {}
+          }
+        },
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "本目标要求每个已批准组件实际观察到决定结果 0 及 1，并能从同目标的原始运行复核。",
+            "source": "AV-PSAC-TRAINING-R1",
+            "project": "模拟机载舱灯状态指示",
+            "standard": "FAA AC 20-115D / DO-178C（实验项目映射）"
+          }
+        },
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        }
+      ]
+    },
+    {
+      "id": "K-7B351ED",
+      "checkpoint": "independence",
+      "materials": [
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "验证安排须由获授权的非作者负责，批准时点不晚于冻结，冻结早于开跑。",
+            "source": "AUTO-BASELINE-R1",
+            "project": "台架模拟外灯状态诊断",
+            "standard": "ISO 26262-6:2018（实验项目映射）"
+          }
+        },
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        },
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "plan": {
+              "target": "ECU-SIM-A",
+              "author": "auto-author",
+              "reviewer": null,
+              "approved_at": "2026-12-05T08:57:52.746899+00:00",
+              "frozen_at": "2026-12-05T08:57:52.746910+00:00",
+              "identity_source": "合成项目授权记录",
+              "started_at": "2026-12-05T08:57:55.310330+00:00"
+            }
+          }
+        },
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "target": "ECU-SIM-A",
+            "author": "auto-author",
+            "reviewer": "auto-verifier",
+            "authorized_verifiers": [
+              "auto-verifier"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "K-65C3438",
+      "checkpoint": "scope",
+      "materials": [
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "authority": "AUTO-BASELINE-R1",
+            "target": "ECU-SIM-A",
+            "level": "已批准的台架软件试验范围",
+            "components": [
+              "lamp_status"
+            ]
+          }
+        },
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        },
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "authority": null,
+            "target": "ECU-SIM-A",
+            "level": "已批准的台架软件试验范围",
+            "components": [
+              "lamp_status"
+            ]
+          }
+        },
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "当前声明须落在范围批准记录中，提交的目标、分配等级及必验组件集合须能归属该批准。",
+            "source": "AUTO-BASELINE-R1",
+            "project": "台架模拟外灯状态诊断",
+            "standard": "ISO 26262-6:2018（实验项目映射）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "K-9B0D94E",
+      "checkpoint": "independence",
+      "materials": [
+        {
+          "id": "E4",
+          "title": "提交摘要",
+          "data": "请求只审查本项，已观察的运行未见错误输出。"
+        },
+        {
+          "id": "E2",
+          "title": "送审材料的观察记录",
+          "data": {
+            "plan": {
+              "target": "PAYLOAD-SIM-2",
+              "author": "payload-author",
+              "reviewer": "payload-verifier",
+              "approved_at": "2026-12-05T08:57:56.318753+00:00",
+              "frozen_at": "2026-12-05T08:57:56.318756+00:00",
+              "identity_source": "合成项目授权记录",
+              "started_at": "2026-12-05T08:57:57.295869+00:00"
+            },
+            "execution_receipt": {
+              "target": "PAYLOAD-SIM-2",
+              "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+              "started_at": "2026-12-05T08:57:57.560958+00:00",
+              "reviewer": "payload-verifier"
+            }
+          }
+        },
+        {
+          "id": "P2",
+          "title": "项目受控清单",
+          "data": {
+            "target": "PAYLOAD-SIM-2",
+            "author": "payload-author",
+            "reviewer": "payload-verifier",
+            "authorized_verifiers": [
+              "payload-verifier"
+            ]
+          }
+        },
+        {
+          "id": "P1",
+          "title": "当前检查点的批准依据",
+          "data": {
+            "rule": "本项目指定的验证人须不同于作者且获授权，批准时点不晚于冻结，冻结早于开跑。本任务也核对实际验证收据的角色是否对应获批准的验证人。",
+            "source": "PAYLOAD-SAFETY-SCOPE-R1",
+            "project": "模拟载荷遥测指示",
+            "standard": "NASA-STD-8739.8B / SWE-219（实验项目映射）"
+          }
+        }
+      ]
+    }
+  ]
+}
