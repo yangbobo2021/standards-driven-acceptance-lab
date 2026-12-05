@@ -1,0 +1,4 @@
+# Preserve whitespace in raw coverage reports and native binaries.
+**/coverage.txt -text whitespace=-blank-at-eol,-blank-at-eof
+**/*.profraw -text
+**/*.profdata -text

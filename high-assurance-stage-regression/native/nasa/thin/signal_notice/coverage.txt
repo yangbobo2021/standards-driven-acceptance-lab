@@ -1,0 +1,33 @@
+    1|       |/* This is a local display model for a disabled or invalid input. */
+    2|      2|int indicator(int valid, int enabled) {
+    3|       |#ifdef DEFECT_CONTROL
+    4|       |    return enabled;
+    5|       |#else
+    6|      2|    if (!valid && enabled) {
+  ------------------
+  |  Branch (6:9): [True: 1, False: 1]
+  |  Branch (6:19): [True: 1, False: 0]
+  ------------------
+  |---> MC/DC Decision Region (6:9) to (6:26)
+  |
+  |  Number of Conditions: 2
+  |     Condition C1 --> (6:9)
+  |     Condition C2 --> (6:19)
+  |
+  |  Executed MC/DC Test Vectors:
+  |
+  |     C1, C2    Result
+  |  1 { F,  -  = F      }
+  |  2 { T,  T  = T      }
+  |
+  |  C1-Pair: covered: (1,2)
+  |  C2-Pair: not covered
+  |  MC/DC Coverage for Decision: 50.00%
+  |
+  ------------------
+    7|      1|        return 1;
+    8|      1|    }
+    9|      1|    return 0;
+   10|      2|#endif
+   11|      2|}
+

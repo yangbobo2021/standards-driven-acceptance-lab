@@ -1,0 +1,45 @@
+{
+  "target": "PAYLOAD-SIM-2",
+  "component": "signal_notice",
+  "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+  "started_at": "2026-12-05T08:57:58.022657+00:00",
+  "runs": [
+    {
+      "inputs": [
+        "0",
+        "1"
+      ],
+      "value": 1,
+      "stdout": "1\n",
+      "at": "2026-12-05T08:57:58.026043+00:00",
+      "profraw": "1.profraw"
+    },
+    {
+      "inputs": [
+        "1",
+        "0"
+      ],
+      "value": 0,
+      "stdout": "0\n",
+      "at": "2026-12-05T08:57:58.028573+00:00",
+      "profraw": "2.profraw"
+    }
+  ],
+  "complete_for_submitted_campaign": true,
+  "coverage_command": [
+    "xcrun",
+    "llvm-cov",
+    "show",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/native/nasa/build/current/signal_notice",
+    "-instr-profile=/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/native/nasa/thin/signal_notice/coverage.profdata",
+    "--show-mcdc",
+    "--show-branches=count",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/source/signal_notice.c"
+  ],
+  "report_sha256": "4741321e0336b2591cad1aa5138bfd687c5c7b36da03dcc26aa4cc96ce38f42c",
+  "profile_sha256": "da7277134ee0a70fbf924d2ff61dc72d352151c51bd764640fab82777a4c6595",
+  "raw_profiles": {
+    "1.profraw": "314578f75e7bd63f20990e9d22af6dd8bdd8f87be1d0261bd110d314e88d2a4b",
+    "2.profraw": "b8f3a5fc03c45af6d5c79f6c0400e10e5a63a7627c42f548237bdc63e5381c9a"
+  }
+}

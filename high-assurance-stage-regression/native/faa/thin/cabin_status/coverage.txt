@@ -1,0 +1,32 @@
+    1|       |/* This sample models a simulated cabin-light status display only. */
+    2|      1|int indicator(int received, int in_range) {
+    3|       |#ifdef DEFECT_CONTROL
+    4|       |    return received;
+    5|       |#else
+    6|      1|    if (received && in_range) {
+  ------------------
+  |  Branch (6:9): [True: 1, False: 0]
+  |  Branch (6:21): [True: 1, False: 0]
+  ------------------
+  |---> MC/DC Decision Region (6:9) to (6:29)
+  |
+  |  Number of Conditions: 2
+  |     Condition C1 --> (6:9)
+  |     Condition C2 --> (6:21)
+  |
+  |  Executed MC/DC Test Vectors:
+  |
+  |     C1, C2    Result
+  |  1 { T,  T  = T      }
+  |
+  |  C1-Pair: not covered
+  |  C2-Pair: not covered
+  |  MC/DC Coverage for Decision: 0.00%
+  |
+  ------------------
+    7|      1|        return 1;
+    8|      1|    }
+    9|      0|    return 0;
+   10|      1|#endif
+   11|      1|}
+

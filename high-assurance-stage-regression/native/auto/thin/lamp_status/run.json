@@ -1,0 +1,45 @@
+{
+  "target": "ECU-SIM-A",
+  "component": "lamp_status",
+  "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+  "started_at": "2026-12-05T08:57:55.574781+00:00",
+  "runs": [
+    {
+      "inputs": [
+        "0",
+        "0"
+      ],
+      "value": 0,
+      "stdout": "0\n",
+      "at": "2026-12-05T08:57:55.577563+00:00",
+      "profraw": "1.profraw"
+    },
+    {
+      "inputs": [
+        "1",
+        "1"
+      ],
+      "value": 1,
+      "stdout": "1\n",
+      "at": "2026-12-05T08:57:55.579752+00:00",
+      "profraw": "2.profraw"
+    }
+  ],
+  "complete_for_submitted_campaign": true,
+  "coverage_command": [
+    "xcrun",
+    "llvm-cov",
+    "show",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/native/auto/build/current/lamp_status",
+    "-instr-profile=/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/native/auto/thin/lamp_status/coverage.profdata",
+    "--show-mcdc",
+    "--show-branches=count",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/source/lamp_status.c"
+  ],
+  "report_sha256": "3ded4f64f3c7c49e763bb7b414d0c7a074dc3a47ab69e060d41b73a07e6a59b3",
+  "profile_sha256": "f5228dc0faf106ef756f1df2db69ed7fea76bdfea750d374fc2d15631b028a89",
+  "raw_profiles": {
+    "1.profraw": "0dadd63d942280c3e4e6c14499c0a2ca2da3430fa71731e0b405ed696f79e163",
+    "2.profraw": "bde2493ed1c4db8540561af0bdeefa04a33234185754f60d4648d604402ff61f"
+  }
+}

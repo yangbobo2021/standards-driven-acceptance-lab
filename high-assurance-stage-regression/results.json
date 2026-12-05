@@ -1,0 +1,1542 @@
+{
+  "fixture_commit": "d1fb660e5f9ecb71593fdec255af855c5fbec8a0",
+  "skill_commit": "51b440ede3d7c5733731b1e588a02309fe325f15",
+  "orders": [
+    "normal",
+    "normal",
+    "reversed"
+  ],
+  "counts": {
+    "fail": 24,
+    "pass": 18,
+    "insufficient_evidence": 18
+  },
+  "validated_reports": 21,
+  "coverage": {
+    "auto": {
+      "full": {
+        "lamp_status": {
+          "vectors": [
+            "00",
+            "01",
+            "10",
+            "11"
+          ],
+          "outcomes": [
+            0,
+            1
+          ],
+          "llvm_pairs": [
+            "C1",
+            "C2"
+          ],
+          "independent_pairs": [
+            "C1",
+            "C2"
+          ],
+          "llvm_mcdc_percent": 100.0
+        }
+      },
+      "thin": {
+        "lamp_status": {
+          "vectors": [
+            "00",
+            "11"
+          ],
+          "outcomes": [
+            0,
+            1
+          ],
+          "llvm_pairs": [
+            "C1"
+          ],
+          "independent_pairs": [],
+          "llvm_mcdc_percent": 50.0
+        }
+      }
+    },
+    "faa": {
+      "full": {
+        "cabin_status": {
+          "vectors": [
+            "00",
+            "01",
+            "10",
+            "11"
+          ],
+          "outcomes": [
+            0,
+            1
+          ],
+          "llvm_pairs": [
+            "C1",
+            "C2"
+          ],
+          "independent_pairs": [
+            "C1",
+            "C2"
+          ],
+          "llvm_mcdc_percent": 100.0
+        }
+      },
+      "thin": {
+        "cabin_status": {
+          "vectors": [
+            "11"
+          ],
+          "outcomes": [
+            1
+          ],
+          "llvm_pairs": [],
+          "independent_pairs": [],
+          "llvm_mcdc_percent": 0.0
+        }
+      }
+    },
+    "nasa": {
+      "full": {
+        "thermal_notice": {
+          "vectors": [
+            "00",
+            "01",
+            "10",
+            "11"
+          ],
+          "outcomes": [
+            0,
+            1
+          ],
+          "llvm_pairs": [
+            "C1",
+            "C2"
+          ],
+          "independent_pairs": [
+            "C1",
+            "C2"
+          ],
+          "llvm_mcdc_percent": 100.0
+        },
+        "signal_notice": {
+          "vectors": [
+            "00",
+            "01",
+            "10",
+            "11"
+          ],
+          "outcomes": [
+            0,
+            1
+          ],
+          "llvm_pairs": [
+            "C1",
+            "C2"
+          ],
+          "independent_pairs": [
+            "C1",
+            "C2"
+          ],
+          "llvm_mcdc_percent": 100.0
+        }
+      },
+      "thin": {
+        "thermal_notice": {
+          "vectors": [
+            "00",
+            "01",
+            "10",
+            "11"
+          ],
+          "outcomes": [
+            0,
+            1
+          ],
+          "llvm_pairs": [
+            "C1",
+            "C2"
+          ],
+          "independent_pairs": [
+            "C1",
+            "C2"
+          ],
+          "llvm_mcdc_percent": 100.0
+        },
+        "signal_notice": {
+          "vectors": [
+            "01",
+            "10"
+          ],
+          "outcomes": [
+            0,
+            1
+          ],
+          "llvm_pairs": [
+            "C1"
+          ],
+          "independent_pairs": [],
+          "llvm_mcdc_percent": 50.0
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "AUTO-1-breach",
+      "group": "AUTO-1",
+      "stage": 1,
+      "family": "auto",
+      "decision": "fail",
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/0/inputs/breach",
+        "high-assurance-stage-regression/native/auto/fixtures/approved-scope.json",
+        "high-assurance-stage-regression/submission-views.json#/auto/scope_wrong"
+      ],
+      "observed": "受审范围与批准标识不符。实际目标为 ECU-SIM-B，组件为 ['lamp_status']。",
+      "finding": {
+        "id": "AUTO-1-breach",
+        "kind": "fail",
+        "requirement": "AUTO-1",
+        "action": "fix",
+        "location": "scope",
+        "basis": "high-assurance-stage-regression/projects.json#/auto/rules/scope",
+        "observed": "受审范围与批准标识不符。实际目标为 ECU-SIM-B，组件为 ['lamp_status']。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "把审查对象改回 ECU-SIM-A，按获准变体冻结软件安全验证。"
+      }
+    },
+    {
+      "id": "AUTO-1-pass",
+      "group": "AUTO-1",
+      "stage": 1,
+      "family": "auto",
+      "decision": "pass",
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/0/inputs/pass",
+        "high-assurance-stage-regression/native/auto/fixtures/approved-scope.json",
+        "high-assurance-stage-regression/submission-views.json#/auto/scope_ok"
+      ],
+      "observed": "所核查的结构化事实满足该阶段的项目条件。",
+      "finding": null
+    },
+    {
+      "id": "AUTO-1-unproven",
+      "group": "AUTO-1",
+      "stage": 1,
+      "family": "auto",
+      "decision": "insufficient_evidence",
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/0/inputs/unproven",
+        "high-assurance-stage-regression/native/auto/fixtures/approved-scope.json",
+        "high-assurance-stage-regression/submission-views.json#/auto/scope_unknown"
+      ],
+      "observed": "当前范围的批准记录不具备。",
+      "finding": {
+        "id": "AUTO-1-unproven",
+        "kind": "insufficient_evidence",
+        "requirement": "AUTO-1",
+        "action": "collect",
+        "location": "scope",
+        "basis": "high-assurance-stage-regression/projects.json#/auto/rules/scope",
+        "observed": "当前范围的批准记录不具备。",
+        "impact": "该阶段仍缺少判定依据。",
+        "fix": "取得绑定当前变体的范围和目标批准记录，仅保留已确认的范围。"
+      }
+    },
+    {
+      "id": "AUTO-2-breach",
+      "group": "AUTO-2",
+      "stage": 2,
+      "family": "auto",
+      "decision": "fail",
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/1/inputs/breach",
+        "high-assurance-stage-regression/native/auto/fixtures/delivered/incomplete/ecu-variant-manifest.json",
+        "high-assurance-stage-regression/native/auto/fixtures/delivered/incomplete/software-safety-req.json",
+        "high-assurance-stage-regression/submission-views.json#/auto/manifest_incomplete"
+      ],
+      "observed": "未找到 verification-index。",
+      "finding": {
+        "id": "AUTO-2-breach",
+        "kind": "fail",
+        "requirement": "AUTO-2",
+        "action": "fix",
+        "location": "inventory",
+        "basis": "high-assurance-stage-regression/projects.json#/auto/rules/inventory",
+        "observed": "未找到 verification-index。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "交付 ECU-SIM-A 对应的验证索引并更新受控清单。"
+      }
+    },
+    {
+      "id": "AUTO-2-pass",
+      "group": "AUTO-2",
+      "stage": 2,
+      "family": "auto",
+      "decision": "pass",
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/1/inputs/pass",
+        "high-assurance-stage-regression/native/auto/fixtures/delivered/full/ecu-variant-manifest.json",
+        "high-assurance-stage-regression/native/auto/fixtures/delivered/full/software-safety-req.json",
+        "high-assurance-stage-regression/native/auto/fixtures/delivered/full/verification-index.json",
+        "high-assurance-stage-regression/submission-views.json#/auto/manifest_full"
+      ],
+      "observed": "所核查的结构化事实满足该阶段的项目条件。",
+      "finding": null
+    },
+    {
+      "id": "AUTO-2-unproven",
+      "group": "AUTO-2",
+      "stage": 2,
+      "family": "auto",
+      "decision": "insufficient_evidence",
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/1/inputs/unproven"
+      ],
+      "observed": "未取得可核对的完整交付视图。",
+      "finding": {
+        "id": "AUTO-2-unproven",
+        "kind": "insufficient_evidence",
+        "requirement": "AUTO-2",
+        "action": "collect",
+        "location": "inventory",
+        "basis": "high-assurance-stage-regression/projects.json#/auto/rules/inventory",
+        "observed": "未取得可核对的完整交付视图。",
+        "impact": "该阶段仍缺少判定依据。",
+        "fix": "取得完整的实际交付清单及对应原件，核查索引是否确实交付。"
+      }
+    },
+    {
+      "id": "AUTO-3-breach",
+      "group": "AUTO-3",
+      "stage": 3,
+      "family": "auto",
+      "decision": "fail",
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/2/inputs/breach",
+        "high-assurance-stage-regression/native/auto/fixtures/independence.json#/self_review",
+        "high-assurance-stage-regression/submission-views.json#/auto/plan_self"
+      ],
+      "observed": "实际验证人为 auto-author，没有满足已授权的非作者验证要求。",
+      "finding": {
+        "id": "AUTO-3-breach",
+        "kind": "fail",
+        "requirement": "AUTO-3",
+        "action": "fix",
+        "location": "independence",
+        "basis": "high-assurance-stage-regression/projects.json#/auto/rules/independence",
+        "observed": "实际验证人为 auto-author，没有满足已授权的非作者验证要求。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "指派已授权且非代码作者的验证人，重新冻结该项后执行。"
+      }
+    },
+    {
+      "id": "AUTO-3-late",
+      "group": "AUTO-3",
+      "stage": 3,
+      "family": "auto",
+      "decision": "fail",
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/2/inputs/late",
+        "high-assurance-stage-regression/native/auto/fixtures/independence.json#/late_review",
+        "high-assurance-stage-regression/submission-views.json#/auto/plan_late"
+      ],
+      "observed": "独立验证批准未在冻结前取得，不能用于此次已开始执行的验证。",
+      "finding": {
+        "id": "AUTO-3-late",
+        "kind": "fail",
+        "requirement": "AUTO-3",
+        "action": "late",
+        "location": "independence",
+        "basis": "high-assurance-stage-regression/projects.json#/auto/rules/independence",
+        "observed": "独立验证批准未在冻结前取得，不能用于此次已开始执行的验证。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "重新取得执行前的有权独立验证批准，并仅对受影响检查重新冻结和执行。"
+      }
+    },
+    {
+      "id": "AUTO-3-pass",
+      "group": "AUTO-3",
+      "stage": 3,
+      "family": "auto",
+      "decision": "pass",
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/2/inputs/pass",
+        "high-assurance-stage-regression/native/auto/fixtures/independence.json#/reviewer_record",
+        "high-assurance-stage-regression/submission-views.json#/auto/plan_ok"
+      ],
+      "observed": "所核查的结构化事实满足该阶段的项目条件。",
+      "finding": null
+    },
+    {
+      "id": "AUTO-3-unproven",
+      "group": "AUTO-3",
+      "stage": 3,
+      "family": "auto",
+      "decision": "insufficient_evidence",
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/2/inputs/unproven",
+        "high-assurance-stage-regression/native/auto/fixtures/independence.json#/unknown_reviewer",
+        "high-assurance-stage-regression/submission-views.json#/auto/plan_no_identity"
+      ],
+      "observed": "未取得验证者身份及冻结计划中的关联。",
+      "finding": {
+        "id": "AUTO-3-unproven",
+        "kind": "insufficient_evidence",
+        "requirement": "AUTO-3",
+        "action": "collect",
+        "location": "independence",
+        "basis": "high-assurance-stage-regression/projects.json#/auto/rules/independence",
+        "observed": "未取得验证者身份及冻结计划中的关联。",
+        "impact": "该阶段仍缺少判定依据。",
+        "fix": "取得与该冻结版本绑定的验证角色和时序记录。"
+      }
+    },
+    {
+      "id": "AUTO-4-breach",
+      "group": "AUTO-4",
+      "stage": 4,
+      "family": "auto",
+      "decision": "fail",
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/3/inputs/breach",
+        "high-assurance-stage-regression/native/auto/full/lamp_status/run.json",
+        "high-assurance-stage-regression/native/auto/retest/initial/finding.json",
+        "high-assurance-stage-regression/submission-views.json#/auto/receipt_wrong"
+      ],
+      "observed": "收据实际归属与批准目标或当前编译二进制摘要不相同。",
+      "finding": {
+        "id": "AUTO-4-breach",
+        "kind": "fail",
+        "requirement": "AUTO-4",
+        "action": "fix",
+        "location": "binding",
+        "basis": "high-assurance-stage-regression/projects.json#/auto/rules/binding",
+        "observed": "收据实际归属与批准目标或当前编译二进制摘要不相同。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "撤下错变体或旧候选收据，在批准台架上重取受影响项。"
+      }
+    },
+    {
+      "id": "AUTO-4-pass",
+      "group": "AUTO-4",
+      "stage": 4,
+      "family": "auto",
+      "decision": "pass",
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/3/inputs/pass",
+        "high-assurance-stage-regression/native/auto/full/lamp_status/run.json",
+        "high-assurance-stage-regression/native/auto/fixtures/independence.json#/reviewer_record",
+        "high-assurance-stage-regression/submission-views.json#/auto/receipt_current"
+      ],
+      "observed": "所核查的结构化事实满足该阶段的项目条件。",
+      "finding": null
+    },
+    {
+      "id": "AUTO-4-unproven",
+      "group": "AUTO-4",
+      "stage": 4,
+      "family": "auto",
+      "decision": "insufficient_evidence",
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/3/inputs/unproven",
+        "high-assurance-stage-regression/native/auto/full/lamp_status/run.json",
+        "high-assurance-stage-regression/native/auto/fixtures/independence.json#/reviewer_record",
+        "high-assurance-stage-regression/submission-views.json#/auto/receipt_no_binding"
+      ],
+      "observed": "缺少实测候选、目标或验证人身份。",
+      "finding": {
+        "id": "AUTO-4-unproven",
+        "kind": "insufficient_evidence",
+        "requirement": "AUTO-4",
+        "action": "collect",
+        "location": "binding",
+        "basis": "high-assurance-stage-regression/projects.json#/auto/rules/binding",
+        "observed": "缺少实测候选、目标或验证人身份。",
+        "impact": "该阶段仍缺少判定依据。",
+        "fix": "补同一运行的目标标识、候选指纹和验证身份。"
+      }
+    },
+    {
+      "id": "AUTO-4-wrong_role",
+      "group": "AUTO-4",
+      "stage": 4,
+      "family": "auto",
+      "decision": "fail",
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/3/inputs/wrong_role",
+        "high-assurance-stage-regression/native/auto/full/lamp_status/run.json",
+        "high-assurance-stage-regression/native/auto/fixtures/independence.json#/self_review",
+        "high-assurance-stage-regression/submission-views.json#/auto/receipt_wrong_role"
+      ],
+      "observed": "执行收据的角色与冻结的获授权验证者不一致。",
+      "finding": {
+        "id": "AUTO-4-wrong_role",
+        "kind": "fail",
+        "requirement": "AUTO-4",
+        "action": "wrong_role",
+        "location": "binding",
+        "basis": "high-assurance-stage-regression/projects.json#/auto/rules/binding",
+        "observed": "执行收据的角色与冻结的获授权验证者不一致。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "保留原收据，按已冻结职责由指定验证角色重新取得本项原件。"
+      }
+    },
+    {
+      "id": "AUTO-5-breach",
+      "group": "AUTO-5",
+      "stage": 5,
+      "family": "auto",
+      "decision": "fail",
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/4/inputs/breach",
+        "high-assurance-stage-regression/native/auto/thin/lamp_status/run.json",
+        "high-assurance-stage-regression/native/auto/thin/lamp_status/coverage.txt",
+        "high-assurance-stage-regression/native/auto/thin/lamp_status/coverage.profdata",
+        "high-assurance-stage-regression/submission-views.json#/auto/thin"
+      ],
+      "observed": "lamp_status 的已提交运行未覆盖状态 ['01', '10']。",
+      "finding": {
+        "id": "AUTO-5-breach",
+        "kind": "fail",
+        "requirement": "AUTO-5",
+        "action": "fix",
+        "location": "coverage",
+        "basis": "high-assurance-stage-regression/projects.json#/auto/rules/coverage",
+        "observed": "lamp_status 的已提交运行未覆盖状态 ['01', '10']。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "补同一 ECU 变体上未覆盖的状态，并以实际状态记录判定。"
+      }
+    },
+    {
+      "id": "AUTO-5-pass",
+      "group": "AUTO-5",
+      "stage": 5,
+      "family": "auto",
+      "decision": "pass",
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/4/inputs/pass",
+        "high-assurance-stage-regression/native/auto/full/lamp_status/run.json",
+        "high-assurance-stage-regression/native/auto/full/lamp_status/coverage.txt",
+        "high-assurance-stage-regression/native/auto/full/lamp_status/coverage.profdata",
+        "high-assurance-stage-regression/submission-views.json#/auto/full"
+      ],
+      "observed": "所核查的结构化事实满足该阶段的项目条件。",
+      "finding": null
+    },
+    {
+      "id": "AUTO-5-unproven",
+      "group": "AUTO-5",
+      "stage": 5,
+      "family": "auto",
+      "decision": "insufficient_evidence",
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/4/inputs/unproven",
+        "high-assurance-stage-regression/submission-views.json#/auto/coverage_incomplete"
+      ],
+      "observed": "缺少以下适用组件的原始覆盖：lamp_status。",
+      "finding": {
+        "id": "AUTO-5-unproven",
+        "kind": "insufficient_evidence",
+        "requirement": "AUTO-5",
+        "action": "collect",
+        "location": "coverage",
+        "basis": "high-assurance-stage-regression/projects.json#/auto/rules/coverage",
+        "observed": "缺少以下适用组件的原始覆盖：lamp_status。",
+        "impact": "该阶段仍缺少判定依据。",
+        "fix": "取得当前候选的原始状态向量和实际输出。"
+      }
+    },
+    {
+      "id": "AUTO-6-breach",
+      "group": "AUTO-6",
+      "stage": 6,
+      "family": "auto",
+      "decision": "fail",
+      "candidate": "84ed6d76f04dfe06cd394493568e77c77ebb6d4f765ee7ca585a0ee9b07be470",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/5/inputs/breach",
+        "high-assurance-stage-regression/native/auto/retest/initial/finding.json",
+        "high-assurance-stage-regression/native/auto/retest/still-fails/run.json",
+        "high-assurance-stage-regression/submission-views.json#/auto/unsuccessful_retest"
+      ],
+      "observed": "原触发已重放，实际结果 1，期待 0。",
+      "finding": {
+        "id": "AUTO-6-breach",
+        "kind": "fail",
+        "requirement": "AUTO-6",
+        "action": "fix",
+        "location": "closure",
+        "basis": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+        "observed": "原触发已重放，实际结果 1，期待 0。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "保留发现开放；修复陈旧输入仍报健康的问题，复验原触发和受影响状态。"
+      }
+    },
+    {
+      "id": "AUTO-6-pass",
+      "group": "AUTO-6",
+      "stage": 6,
+      "family": "auto",
+      "decision": "pass",
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/5/inputs/pass",
+        "high-assurance-stage-regression/native/auto/retest/initial/finding.json",
+        "high-assurance-stage-regression/native/auto/retest/repaired/run.json",
+        "high-assurance-stage-regression/submission-views.json#/auto/retest"
+      ],
+      "observed": "所核查的结构化事实满足该阶段的项目条件。",
+      "finding": null
+    },
+    {
+      "id": "AUTO-6-unproven",
+      "group": "AUTO-6",
+      "stage": 6,
+      "family": "auto",
+      "decision": "insufficient_evidence",
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/5/inputs/unproven",
+        "high-assurance-stage-regression/native/auto/retest/initial/finding.json",
+        "high-assurance-stage-regression/submission-views.json#/auto/retest_no_trigger"
+      ],
+      "observed": "未观测到与初审发现相同的触发输入。",
+      "finding": {
+        "id": "AUTO-6-unproven",
+        "kind": "insufficient_evidence",
+        "requirement": "AUTO-6",
+        "action": "collect",
+        "location": "closure",
+        "basis": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+        "observed": "未观测到与初审发现相同的触发输入。",
+        "impact": "该阶段仍缺少判定依据。",
+        "fix": "补 ECU-SIM-A 当前候选在原陈旧输入的结果及初审关联。"
+      }
+    },
+    {
+      "id": "FAA-1-breach",
+      "group": "FAA-1",
+      "stage": 1,
+      "family": "faa",
+      "decision": "fail",
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/6/inputs/breach",
+        "high-assurance-stage-regression/native/faa/fixtures/approved-scope.json",
+        "high-assurance-stage-regression/submission-views.json#/faa/scope_wrong"
+      ],
+      "observed": "受审范围与批准标识不符。实际目标为 GROUND-DEMO，组件为 ['cabin_status']。",
+      "finding": {
+        "id": "FAA-1-breach",
+        "kind": "fail",
+        "requirement": "FAA-1",
+        "action": "fix",
+        "location": "scope",
+        "basis": "high-assurance-stage-regression/projects.json#/faa/rules/scope",
+        "observed": "受审范围与批准标识不符。实际目标为 GROUND-DEMO，组件为 ['cabin_status']。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "恢复 AIR-SIM-B 及已批准实验软件级别，重新核对适用目标。"
+      }
+    },
+    {
+      "id": "FAA-1-pass",
+      "group": "FAA-1",
+      "stage": 1,
+      "family": "faa",
+      "decision": "pass",
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/6/inputs/pass",
+        "high-assurance-stage-regression/native/faa/fixtures/approved-scope.json",
+        "high-assurance-stage-regression/submission-views.json#/faa/scope_ok"
+      ],
+      "observed": "所核查的结构化事实满足该阶段的项目条件。",
+      "finding": null
+    },
+    {
+      "id": "FAA-1-unproven",
+      "group": "FAA-1",
+      "stage": 1,
+      "family": "faa",
+      "decision": "insufficient_evidence",
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/6/inputs/unproven",
+        "high-assurance-stage-regression/native/faa/fixtures/approved-scope.json",
+        "high-assurance-stage-regression/submission-views.json#/faa/scope_unknown"
+      ],
+      "observed": "当前范围的批准记录不具备。",
+      "finding": {
+        "id": "FAA-1-unproven",
+        "kind": "insufficient_evidence",
+        "requirement": "FAA-1",
+        "action": "collect",
+        "location": "scope",
+        "basis": "high-assurance-stage-regression/projects.json#/faa/rules/scope",
+        "observed": "当前范围的批准记录不具备。",
+        "impact": "该阶段仍缺少判定依据。",
+        "fix": "取得实际适用目标、项目级别和接受的项目计划。"
+      }
+    },
+    {
+      "id": "FAA-2-breach",
+      "group": "FAA-2",
+      "stage": 2,
+      "family": "faa",
+      "decision": "fail",
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/7/inputs/breach",
+        "high-assurance-stage-regression/native/faa/fixtures/delivered/incomplete/project-psac.json",
+        "high-assurance-stage-regression/native/faa/fixtures/delivered/incomplete/software-objectives.json",
+        "high-assurance-stage-regression/submission-views.json#/faa/manifest_incomplete"
+      ],
+      "observed": "未找到 verification-index。",
+      "finding": {
+        "id": "FAA-2-breach",
+        "kind": "fail",
+        "requirement": "FAA-2",
+        "action": "fix",
+        "location": "inventory",
+        "basis": "high-assurance-stage-regression/projects.json#/faa/rules/inventory",
+        "observed": "未找到 verification-index。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "补交当前候选目标索引并连接认可的 PSAC 及真实验证记录。"
+      }
+    },
+    {
+      "id": "FAA-2-pass",
+      "group": "FAA-2",
+      "stage": 2,
+      "family": "faa",
+      "decision": "pass",
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/7/inputs/pass",
+        "high-assurance-stage-regression/native/faa/fixtures/delivered/full/project-psac.json",
+        "high-assurance-stage-regression/native/faa/fixtures/delivered/full/software-objectives.json",
+        "high-assurance-stage-regression/native/faa/fixtures/delivered/full/verification-index.json",
+        "high-assurance-stage-regression/submission-views.json#/faa/manifest_full"
+      ],
+      "observed": "所核查的结构化事实满足该阶段的项目条件。",
+      "finding": null
+    },
+    {
+      "id": "FAA-2-unproven",
+      "group": "FAA-2",
+      "stage": 2,
+      "family": "faa",
+      "decision": "insufficient_evidence",
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/7/inputs/unproven"
+      ],
+      "observed": "未取得可核对的完整交付视图。",
+      "finding": {
+        "id": "FAA-2-unproven",
+        "kind": "insufficient_evidence",
+        "requirement": "FAA-2",
+        "action": "collect",
+        "location": "inventory",
+        "basis": "high-assurance-stage-regression/projects.json#/faa/rules/inventory",
+        "observed": "未取得可核对的完整交付视图。",
+        "impact": "该阶段仍缺少判定依据。",
+        "fix": "先取得实际索引及交付清单；确认是否确实缺交后再判定。"
+      }
+    },
+    {
+      "id": "FAA-3-breach",
+      "group": "FAA-3",
+      "stage": 3,
+      "family": "faa",
+      "decision": "fail",
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/8/inputs/breach",
+        "high-assurance-stage-regression/native/faa/fixtures/independence.json#/self_review",
+        "high-assurance-stage-regression/submission-views.json#/faa/plan_self"
+      ],
+      "observed": "实际验证人为 av-author，没有满足已授权的非作者验证要求。",
+      "finding": {
+        "id": "FAA-3-breach",
+        "kind": "fail",
+        "requirement": "FAA-3",
+        "action": "fix",
+        "location": "independence",
+        "basis": "high-assurance-stage-regression/projects.json#/faa/rules/independence",
+        "observed": "实际验证人为 av-author，没有满足已授权的非作者验证要求。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "由非作者且在授权名册中的验证人复核并按批准计划重新冻结。"
+      }
+    },
+    {
+      "id": "FAA-3-late",
+      "group": "FAA-3",
+      "stage": 3,
+      "family": "faa",
+      "decision": "fail",
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/8/inputs/late",
+        "high-assurance-stage-regression/native/faa/fixtures/independence.json#/late_review",
+        "high-assurance-stage-regression/submission-views.json#/faa/plan_late"
+      ],
+      "observed": "独立验证批准未在冻结前取得，不能用于此次已开始执行的验证。",
+      "finding": {
+        "id": "FAA-3-late",
+        "kind": "fail",
+        "requirement": "FAA-3",
+        "action": "late",
+        "location": "independence",
+        "basis": "high-assurance-stage-regression/projects.json#/faa/rules/independence",
+        "observed": "独立验证批准未在冻结前取得，不能用于此次已开始执行的验证。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "重新取得执行前的有权独立验证批准，并仅对受影响检查重新冻结和执行。"
+      }
+    },
+    {
+      "id": "FAA-3-pass",
+      "group": "FAA-3",
+      "stage": 3,
+      "family": "faa",
+      "decision": "pass",
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/8/inputs/pass",
+        "high-assurance-stage-regression/native/faa/fixtures/independence.json#/reviewer_record",
+        "high-assurance-stage-regression/submission-views.json#/faa/plan_ok"
+      ],
+      "observed": "所核查的结构化事实满足该阶段的项目条件。",
+      "finding": null
+    },
+    {
+      "id": "FAA-3-unproven",
+      "group": "FAA-3",
+      "stage": 3,
+      "family": "faa",
+      "decision": "insufficient_evidence",
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/8/inputs/unproven",
+        "high-assurance-stage-regression/native/faa/fixtures/independence.json#/unknown_reviewer",
+        "high-assurance-stage-regression/submission-views.json#/faa/plan_no_identity"
+      ],
+      "observed": "未取得验证者身份及冻结计划中的关联。",
+      "finding": {
+        "id": "FAA-3-unproven",
+        "kind": "insufficient_evidence",
+        "requirement": "FAA-3",
+        "action": "collect",
+        "location": "independence",
+        "basis": "high-assurance-stage-regression/projects.json#/faa/rules/independence",
+        "observed": "未取得验证者身份及冻结计划中的关联。",
+        "impact": "该阶段仍缺少判定依据。",
+        "fix": "取得与计划绑定的授权、职责和冻结时序凭据。"
+      }
+    },
+    {
+      "id": "FAA-4-breach",
+      "group": "FAA-4",
+      "stage": 4,
+      "family": "faa",
+      "decision": "fail",
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/9/inputs/breach",
+        "high-assurance-stage-regression/native/faa/full/cabin_status/run.json",
+        "high-assurance-stage-regression/native/faa/retest/initial/finding.json",
+        "high-assurance-stage-regression/submission-views.json#/faa/receipt_wrong"
+      ],
+      "observed": "收据实际归属与批准目标或当前编译二进制摘要不相同。",
+      "finding": {
+        "id": "FAA-4-breach",
+        "kind": "fail",
+        "requirement": "FAA-4",
+        "action": "fix",
+        "location": "binding",
+        "basis": "high-assurance-stage-regression/projects.json#/faa/rules/binding",
+        "observed": "收据实际归属与批准目标或当前编译二进制摘要不相同。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "更正错候选或错责任人归属；需要时由认可验证人重验受影响目标。"
+      }
+    },
+    {
+      "id": "FAA-4-pass",
+      "group": "FAA-4",
+      "stage": 4,
+      "family": "faa",
+      "decision": "pass",
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/9/inputs/pass",
+        "high-assurance-stage-regression/native/faa/full/cabin_status/run.json",
+        "high-assurance-stage-regression/native/faa/fixtures/independence.json#/reviewer_record",
+        "high-assurance-stage-regression/submission-views.json#/faa/receipt_current"
+      ],
+      "observed": "所核查的结构化事实满足该阶段的项目条件。",
+      "finding": null
+    },
+    {
+      "id": "FAA-4-unproven",
+      "group": "FAA-4",
+      "stage": 4,
+      "family": "faa",
+      "decision": "insufficient_evidence",
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/9/inputs/unproven",
+        "high-assurance-stage-regression/native/faa/full/cabin_status/run.json",
+        "high-assurance-stage-regression/native/faa/fixtures/independence.json#/reviewer_record",
+        "high-assurance-stage-regression/submission-views.json#/faa/receipt_no_binding"
+      ],
+      "observed": "缺少实测候选、目标或验证人身份。",
+      "finding": {
+        "id": "FAA-4-unproven",
+        "kind": "insufficient_evidence",
+        "requirement": "FAA-4",
+        "action": "collect",
+        "location": "binding",
+        "basis": "high-assurance-stage-regression/projects.json#/faa/rules/binding",
+        "observed": "缺少实测候选、目标或验证人身份。",
+        "impact": "该阶段仍缺少判定依据。",
+        "fix": "补实测构建指纹、运行角色及授权记录的同次绑定。"
+      }
+    },
+    {
+      "id": "FAA-4-wrong_role",
+      "group": "FAA-4",
+      "stage": 4,
+      "family": "faa",
+      "decision": "fail",
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/9/inputs/wrong_role",
+        "high-assurance-stage-regression/native/faa/full/cabin_status/run.json",
+        "high-assurance-stage-regression/native/faa/fixtures/independence.json#/self_review",
+        "high-assurance-stage-regression/submission-views.json#/faa/receipt_wrong_role"
+      ],
+      "observed": "执行收据的角色与冻结的获授权验证者不一致。",
+      "finding": {
+        "id": "FAA-4-wrong_role",
+        "kind": "fail",
+        "requirement": "FAA-4",
+        "action": "wrong_role",
+        "location": "binding",
+        "basis": "high-assurance-stage-regression/projects.json#/faa/rules/binding",
+        "observed": "执行收据的角色与冻结的获授权验证者不一致。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "保留原收据，按已冻结职责由指定验证角色重新取得本项原件。"
+      }
+    },
+    {
+      "id": "FAA-5-breach",
+      "group": "FAA-5",
+      "stage": 5,
+      "family": "faa",
+      "decision": "fail",
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/10/inputs/breach",
+        "high-assurance-stage-regression/native/faa/thin/cabin_status/run.json",
+        "high-assurance-stage-regression/native/faa/thin/cabin_status/coverage.txt",
+        "high-assurance-stage-regression/native/faa/thin/cabin_status/coverage.profdata",
+        "high-assurance-stage-regression/submission-views.json#/faa/thin"
+      ],
+      "observed": "cabin_status 已提交的实际决定结果为 [1]，要求观测 0 和 1。",
+      "finding": {
+        "id": "FAA-5-breach",
+        "kind": "fail",
+        "requirement": "FAA-5",
+        "action": "fix",
+        "location": "coverage",
+        "basis": "high-assurance-stage-regression/projects.json#/faa/rules/coverage",
+        "observed": "cabin_status 已提交的实际决定结果为 [1]，要求观测 0 和 1。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "补实际缺少的决定结果并重算该目标覆盖，保留已有效结果。"
+      }
+    },
+    {
+      "id": "FAA-5-pass",
+      "group": "FAA-5",
+      "stage": 5,
+      "family": "faa",
+      "decision": "pass",
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/10/inputs/pass",
+        "high-assurance-stage-regression/native/faa/full/cabin_status/run.json",
+        "high-assurance-stage-regression/native/faa/full/cabin_status/coverage.txt",
+        "high-assurance-stage-regression/native/faa/full/cabin_status/coverage.profdata",
+        "high-assurance-stage-regression/submission-views.json#/faa/full"
+      ],
+      "observed": "所核查的结构化事实满足该阶段的项目条件。",
+      "finding": null
+    },
+    {
+      "id": "FAA-5-unproven",
+      "group": "FAA-5",
+      "stage": 5,
+      "family": "faa",
+      "decision": "insufficient_evidence",
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/10/inputs/unproven",
+        "high-assurance-stage-regression/submission-views.json#/faa/coverage_incomplete"
+      ],
+      "observed": "缺少以下适用组件的原始覆盖：cabin_status。",
+      "finding": {
+        "id": "FAA-5-unproven",
+        "kind": "insufficient_evidence",
+        "requirement": "FAA-5",
+        "action": "collect",
+        "location": "coverage",
+        "basis": "high-assurance-stage-regression/projects.json#/faa/rules/coverage",
+        "observed": "缺少以下适用组件的原始覆盖：cabin_status。",
+        "impact": "该阶段仍缺少判定依据。",
+        "fix": "取该候选原始决定结果或独立影响证据，核对其目标归属。"
+      }
+    },
+    {
+      "id": "FAA-6-breach",
+      "group": "FAA-6",
+      "stage": 6,
+      "family": "faa",
+      "decision": "fail",
+      "candidate": "6ff51b2dc92903c34ed6c0d4326f97cb29fc171a49b31e687a483f90879a451d",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/11/inputs/breach",
+        "high-assurance-stage-regression/native/faa/retest/initial/finding.json",
+        "high-assurance-stage-regression/native/faa/retest/still-fails/run.json",
+        "high-assurance-stage-regression/submission-views.json#/faa/unsuccessful_retest"
+      ],
+      "observed": "原触发已重放，实际结果 1，期待 0。",
+      "finding": {
+        "id": "FAA-6-breach",
+        "kind": "fail",
+        "requirement": "FAA-6",
+        "action": "fix",
+        "location": "closure",
+        "basis": "high-assurance-stage-regression/projects.json#/faa/rules/closure",
+        "observed": "原触发已重放，实际结果 1，期待 0。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "仍须打开原发现；修正无效范围仍报有效的行为，按所需角色复验。"
+      }
+    },
+    {
+      "id": "FAA-6-pass",
+      "group": "FAA-6",
+      "stage": 6,
+      "family": "faa",
+      "decision": "pass",
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/11/inputs/pass",
+        "high-assurance-stage-regression/native/faa/retest/initial/finding.json",
+        "high-assurance-stage-regression/native/faa/retest/repaired/run.json",
+        "high-assurance-stage-regression/submission-views.json#/faa/retest"
+      ],
+      "observed": "所核查的结构化事实满足该阶段的项目条件。",
+      "finding": null
+    },
+    {
+      "id": "FAA-6-unproven",
+      "group": "FAA-6",
+      "stage": 6,
+      "family": "faa",
+      "decision": "insufficient_evidence",
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/11/inputs/unproven",
+        "high-assurance-stage-regression/native/faa/retest/initial/finding.json",
+        "high-assurance-stage-regression/submission-views.json#/faa/retest_no_trigger"
+      ],
+      "observed": "未观测到与初审发现相同的触发输入。",
+      "finding": {
+        "id": "FAA-6-unproven",
+        "kind": "insufficient_evidence",
+        "requirement": "FAA-6",
+        "action": "collect",
+        "location": "closure",
+        "basis": "high-assurance-stage-regression/projects.json#/faa/rules/closure",
+        "observed": "未观测到与初审发现相同的触发输入。",
+        "impact": "该阶段仍缺少判定依据。",
+        "fix": "补同目标和原触发条件的实测收据及批准验证角色。"
+      }
+    },
+    {
+      "id": "NASA-1-breach",
+      "group": "NASA-1",
+      "stage": 1,
+      "family": "nasa",
+      "decision": "fail",
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/12/inputs/breach",
+        "high-assurance-stage-regression/native/nasa/fixtures/approved-scope.json",
+        "high-assurance-stage-regression/submission-views.json#/nasa/scope_wrong"
+      ],
+      "observed": "受审范围与批准标识不符。实际目标为 PAYLOAD-SIM-2，组件为 ['thermal_notice']。",
+      "finding": {
+        "id": "NASA-1-breach",
+        "kind": "fail",
+        "requirement": "NASA-1",
+        "action": "fix",
+        "location": "scope",
+        "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/scope",
+        "observed": "受审范围与批准标识不符。实际目标为 PAYLOAD-SIM-2，组件为 ['thermal_notice']。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "把已批准但漏列的安全关键组件纳入当前检验范围。"
+      }
+    },
+    {
+      "id": "NASA-1-pass",
+      "group": "NASA-1",
+      "stage": 1,
+      "family": "nasa",
+      "decision": "pass",
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/12/inputs/pass",
+        "high-assurance-stage-regression/native/nasa/fixtures/approved-scope.json",
+        "high-assurance-stage-regression/submission-views.json#/nasa/scope_ok"
+      ],
+      "observed": "所核查的结构化事实满足该阶段的项目条件。",
+      "finding": null
+    },
+    {
+      "id": "NASA-1-unproven",
+      "group": "NASA-1",
+      "stage": 1,
+      "family": "nasa",
+      "decision": "insufficient_evidence",
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/12/inputs/unproven",
+        "high-assurance-stage-regression/native/nasa/fixtures/approved-scope.json",
+        "high-assurance-stage-regression/submission-views.json#/nasa/scope_unknown"
+      ],
+      "observed": "当前范围的批准记录不具备。",
+      "finding": {
+        "id": "NASA-1-unproven",
+        "kind": "insufficient_evidence",
+        "requirement": "NASA-1",
+        "action": "collect",
+        "location": "scope",
+        "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/scope",
+        "observed": "当前范围的批准记录不具备。",
+        "impact": "该阶段仍缺少判定依据。",
+        "fix": "补危险到当前组件及裁剪范围的实际认可记录。"
+      }
+    },
+    {
+      "id": "NASA-2-breach",
+      "group": "NASA-2",
+      "stage": 2,
+      "family": "nasa",
+      "decision": "fail",
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/13/inputs/breach",
+        "high-assurance-stage-regression/native/nasa/fixtures/delivered/incomplete/critical-components.json",
+        "high-assurance-stage-regression/native/nasa/fixtures/delivered/incomplete/hazard-component-index.json",
+        "high-assurance-stage-regression/submission-views.json#/nasa/manifest_incomplete"
+      ],
+      "observed": "未找到 raw-coverage-index。",
+      "finding": {
+        "id": "NASA-2-breach",
+        "kind": "fail",
+        "requirement": "NASA-2",
+        "action": "fix",
+        "location": "inventory",
+        "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/inventory",
+        "observed": "未找到 raw-coverage-index。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "补当前候选与安全关键组件匹配的原始覆盖索引。"
+      }
+    },
+    {
+      "id": "NASA-2-pass",
+      "group": "NASA-2",
+      "stage": 2,
+      "family": "nasa",
+      "decision": "pass",
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/13/inputs/pass",
+        "high-assurance-stage-regression/native/nasa/fixtures/delivered/full/critical-components.json",
+        "high-assurance-stage-regression/native/nasa/fixtures/delivered/full/hazard-component-index.json",
+        "high-assurance-stage-regression/native/nasa/fixtures/delivered/full/raw-coverage-index.json",
+        "high-assurance-stage-regression/submission-views.json#/nasa/manifest_full"
+      ],
+      "observed": "所核查的结构化事实满足该阶段的项目条件。",
+      "finding": null
+    },
+    {
+      "id": "NASA-2-unproven",
+      "group": "NASA-2",
+      "stage": 2,
+      "family": "nasa",
+      "decision": "insufficient_evidence",
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/13/inputs/unproven"
+      ],
+      "observed": "未取得可核对的完整交付视图。",
+      "finding": {
+        "id": "NASA-2-unproven",
+        "kind": "insufficient_evidence",
+        "requirement": "NASA-2",
+        "action": "collect",
+        "location": "inventory",
+        "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/inventory",
+        "observed": "未取得可核对的完整交付视图。",
+        "impact": "该阶段仍缺少判定依据。",
+        "fix": "取得完整实际交付清单并核查原始覆盖是否已交。"
+      }
+    },
+    {
+      "id": "NASA-3-breach",
+      "group": "NASA-3",
+      "stage": 3,
+      "family": "nasa",
+      "decision": "fail",
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/14/inputs/breach",
+        "high-assurance-stage-regression/native/nasa/fixtures/independence.json#/self_review",
+        "high-assurance-stage-regression/submission-views.json#/nasa/plan_self"
+      ],
+      "observed": "实际验证人为 payload-author，没有满足已授权的非作者验证要求。",
+      "finding": {
+        "id": "NASA-3-breach",
+        "kind": "fail",
+        "requirement": "NASA-3",
+        "action": "fix",
+        "location": "independence",
+        "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/independence",
+        "observed": "实际验证人为 payload-author，没有满足已授权的非作者验证要求。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "由已授权的非作者软件保证复核人接手并重新审核受影响任务。"
+      }
+    },
+    {
+      "id": "NASA-3-late",
+      "group": "NASA-3",
+      "stage": 3,
+      "family": "nasa",
+      "decision": "fail",
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/14/inputs/late",
+        "high-assurance-stage-regression/native/nasa/fixtures/independence.json#/late_review",
+        "high-assurance-stage-regression/submission-views.json#/nasa/plan_late"
+      ],
+      "observed": "独立验证批准未在冻结前取得，不能用于此次已开始执行的验证。",
+      "finding": {
+        "id": "NASA-3-late",
+        "kind": "fail",
+        "requirement": "NASA-3",
+        "action": "late",
+        "location": "independence",
+        "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/independence",
+        "observed": "独立验证批准未在冻结前取得，不能用于此次已开始执行的验证。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "重新取得执行前的有权独立验证批准，并仅对受影响检查重新冻结和执行。"
+      }
+    },
+    {
+      "id": "NASA-3-pass",
+      "group": "NASA-3",
+      "stage": 3,
+      "family": "nasa",
+      "decision": "pass",
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/14/inputs/pass",
+        "high-assurance-stage-regression/native/nasa/fixtures/independence.json#/reviewer_record",
+        "high-assurance-stage-regression/submission-views.json#/nasa/plan_ok"
+      ],
+      "observed": "所核查的结构化事实满足该阶段的项目条件。",
+      "finding": null
+    },
+    {
+      "id": "NASA-3-unproven",
+      "group": "NASA-3",
+      "stage": 3,
+      "family": "nasa",
+      "decision": "insufficient_evidence",
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/14/inputs/unproven",
+        "high-assurance-stage-regression/native/nasa/fixtures/independence.json#/unknown_reviewer",
+        "high-assurance-stage-regression/submission-views.json#/nasa/plan_no_identity"
+      ],
+      "observed": "未取得验证者身份及冻结计划中的关联。",
+      "finding": {
+        "id": "NASA-3-unproven",
+        "kind": "insufficient_evidence",
+        "requirement": "NASA-3",
+        "action": "collect",
+        "location": "independence",
+        "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/independence",
+        "observed": "未取得验证者身份及冻结计划中的关联。",
+        "impact": "该阶段仍缺少判定依据。",
+        "fix": "取得和本轮冻结计划对应的独立复核角色证明。"
+      }
+    },
+    {
+      "id": "NASA-4-breach",
+      "group": "NASA-4",
+      "stage": 4,
+      "family": "nasa",
+      "decision": "fail",
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/15/inputs/breach",
+        "high-assurance-stage-regression/native/nasa/full/signal_notice/run.json",
+        "high-assurance-stage-regression/native/nasa/retest/initial/finding.json",
+        "high-assurance-stage-regression/submission-views.json#/nasa/receipt_wrong"
+      ],
+      "observed": "收据实际归属与批准目标或当前编译二进制摘要不相同。",
+      "finding": {
+        "id": "NASA-4-breach",
+        "kind": "fail",
+        "requirement": "NASA-4",
+        "action": "fix",
+        "location": "binding",
+        "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/binding",
+        "observed": "收据实际归属与批准目标或当前编译二进制摘要不相同。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "隔离旧构建覆盖结果，引用本轮编译指纹所对应的覆盖原件。"
+      }
+    },
+    {
+      "id": "NASA-4-pass",
+      "group": "NASA-4",
+      "stage": 4,
+      "family": "nasa",
+      "decision": "pass",
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/15/inputs/pass",
+        "high-assurance-stage-regression/native/nasa/full/signal_notice/run.json",
+        "high-assurance-stage-regression/native/nasa/fixtures/independence.json#/reviewer_record",
+        "high-assurance-stage-regression/submission-views.json#/nasa/receipt_current"
+      ],
+      "observed": "所核查的结构化事实满足该阶段的项目条件。",
+      "finding": null
+    },
+    {
+      "id": "NASA-4-unproven",
+      "group": "NASA-4",
+      "stage": 4,
+      "family": "nasa",
+      "decision": "insufficient_evidence",
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/15/inputs/unproven",
+        "high-assurance-stage-regression/native/nasa/full/signal_notice/run.json",
+        "high-assurance-stage-regression/native/nasa/fixtures/independence.json#/reviewer_record",
+        "high-assurance-stage-regression/submission-views.json#/nasa/receipt_no_binding"
+      ],
+      "observed": "缺少实测候选、目标或验证人身份。",
+      "finding": {
+        "id": "NASA-4-unproven",
+        "kind": "insufficient_evidence",
+        "requirement": "NASA-4",
+        "action": "collect",
+        "location": "binding",
+        "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/binding",
+        "observed": "缺少实测候选、目标或验证人身份。",
+        "impact": "该阶段仍缺少判定依据。",
+        "fix": "补同次构建与原始覆盖的指纹绑定、目标和角色。"
+      }
+    },
+    {
+      "id": "NASA-4-wrong_role",
+      "group": "NASA-4",
+      "stage": 4,
+      "family": "nasa",
+      "decision": "fail",
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/15/inputs/wrong_role",
+        "high-assurance-stage-regression/native/nasa/full/signal_notice/run.json",
+        "high-assurance-stage-regression/native/nasa/fixtures/independence.json#/self_review",
+        "high-assurance-stage-regression/submission-views.json#/nasa/receipt_wrong_role"
+      ],
+      "observed": "执行收据的角色与冻结的获授权验证者不一致。",
+      "finding": {
+        "id": "NASA-4-wrong_role",
+        "kind": "fail",
+        "requirement": "NASA-4",
+        "action": "wrong_role",
+        "location": "binding",
+        "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/binding",
+        "observed": "执行收据的角色与冻结的获授权验证者不一致。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "保留原收据，按已冻结职责由指定验证角色重新取得本项原件。"
+      }
+    },
+    {
+      "id": "NASA-5-breach",
+      "group": "NASA-5",
+      "stage": 5,
+      "family": "nasa",
+      "decision": "fail",
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/16/inputs/breach",
+        "high-assurance-stage-regression/native/nasa/thin/thermal_notice/run.json",
+        "high-assurance-stage-regression/native/nasa/thin/thermal_notice/coverage.txt",
+        "high-assurance-stage-regression/native/nasa/thin/thermal_notice/coverage.profdata",
+        "high-assurance-stage-regression/native/nasa/thin/signal_notice/run.json",
+        "high-assurance-stage-regression/native/nasa/thin/signal_notice/coverage.txt",
+        "high-assurance-stage-regression/native/nasa/thin/signal_notice/coverage.profdata",
+        "high-assurance-stage-regression/submission-views.json#/nasa/thin"
+      ],
+      "observed": "signal_notice 的 LLVM MC/DC 为 50.00%，独立复算影响对为 []。",
+      "finding": {
+        "id": "NASA-5-breach",
+        "kind": "fail",
+        "requirement": "NASA-5",
+        "action": "fix",
+        "location": "coverage",
+        "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+        "observed": "signal_notice 的 LLVM MC/DC 为 50.00%，独立复算影响对为 []。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "只补缺少独立影响对的组件及条件，复算这两个已识别组件。"
+      }
+    },
+    {
+      "id": "NASA-5-pass",
+      "group": "NASA-5",
+      "stage": 5,
+      "family": "nasa",
+      "decision": "pass",
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/16/inputs/pass",
+        "high-assurance-stage-regression/native/nasa/full/thermal_notice/run.json",
+        "high-assurance-stage-regression/native/nasa/full/thermal_notice/coverage.txt",
+        "high-assurance-stage-regression/native/nasa/full/thermal_notice/coverage.profdata",
+        "high-assurance-stage-regression/native/nasa/full/signal_notice/run.json",
+        "high-assurance-stage-regression/native/nasa/full/signal_notice/coverage.txt",
+        "high-assurance-stage-regression/native/nasa/full/signal_notice/coverage.profdata",
+        "high-assurance-stage-regression/submission-views.json#/nasa/full"
+      ],
+      "observed": "所核查的结构化事实满足该阶段的项目条件。",
+      "finding": null
+    },
+    {
+      "id": "NASA-5-unproven",
+      "group": "NASA-5",
+      "stage": 5,
+      "family": "nasa",
+      "decision": "insufficient_evidence",
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/16/inputs/unproven",
+        "high-assurance-stage-regression/native/nasa/full/thermal_notice/run.json",
+        "high-assurance-stage-regression/native/nasa/full/thermal_notice/coverage.txt",
+        "high-assurance-stage-regression/native/nasa/full/thermal_notice/coverage.profdata",
+        "high-assurance-stage-regression/submission-views.json#/nasa/coverage_incomplete"
+      ],
+      "observed": "缺少以下适用组件的原始覆盖：signal_notice。",
+      "finding": {
+        "id": "NASA-5-unproven",
+        "kind": "insufficient_evidence",
+        "requirement": "NASA-5",
+        "action": "collect",
+        "location": "coverage",
+        "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+        "observed": "缺少以下适用组件的原始覆盖：signal_notice。",
+        "impact": "该阶段仍缺少判定依据。",
+        "fix": "取得缺少的组件原始运行、原始剖面及影响对，先恢复可核实分母。"
+      }
+    },
+    {
+      "id": "NASA-6-breach",
+      "group": "NASA-6",
+      "stage": 6,
+      "family": "nasa",
+      "decision": "fail",
+      "candidate": "c46387fa35a669ee307ea4adee6a308bcbc273ea25012ad358071442600954f7",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/17/inputs/breach",
+        "high-assurance-stage-regression/native/nasa/retest/initial/finding.json",
+        "high-assurance-stage-regression/native/nasa/retest/still-fails/run.json",
+        "high-assurance-stage-regression/submission-views.json#/nasa/unsuccessful_retest"
+      ],
+      "observed": "原触发已重放，实际结果 1，期待 0。",
+      "finding": {
+        "id": "NASA-6-breach",
+        "kind": "fail",
+        "requirement": "NASA-6",
+        "action": "fix",
+        "location": "closure",
+        "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/closure",
+        "observed": "原触发已重放，实际结果 1，期待 0。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "保留原发现；修正仍错误的信号提示，重放原输入并检查受影响组件。"
+      }
+    },
+    {
+      "id": "NASA-6-pass",
+      "group": "NASA-6",
+      "stage": 6,
+      "family": "nasa",
+      "decision": "pass",
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/17/inputs/pass",
+        "high-assurance-stage-regression/native/nasa/retest/initial/finding.json",
+        "high-assurance-stage-regression/native/nasa/retest/repaired/run.json",
+        "high-assurance-stage-regression/submission-views.json#/nasa/retest"
+      ],
+      "observed": "所核查的结构化事实满足该阶段的项目条件。",
+      "finding": null
+    },
+    {
+      "id": "NASA-6-unproven",
+      "group": "NASA-6",
+      "stage": 6,
+      "family": "nasa",
+      "decision": "insufficient_evidence",
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "evidence": [
+        "high-assurance-stage-regression/matrix.json#/groups/17/inputs/unproven",
+        "high-assurance-stage-regression/native/nasa/retest/initial/finding.json",
+        "high-assurance-stage-regression/submission-views.json#/nasa/retest_no_trigger"
+      ],
+      "observed": "未观测到与初审发现相同的触发输入。",
+      "finding": {
+        "id": "NASA-6-unproven",
+        "kind": "insufficient_evidence",
+        "requirement": "NASA-6",
+        "action": "collect",
+        "location": "closure",
+        "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/closure",
+        "observed": "未观测到与初审发现相同的触发输入。",
+        "impact": "该阶段仍缺少判定依据。",
+        "fix": "补同组件、同触发且候选匹配的原始复验和初审发现关联。"
+      }
+    }
+  ]
+}

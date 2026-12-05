@@ -1,0 +1,67 @@
+{
+  "target": "ECU-SIM-A",
+  "component": "lamp_status",
+  "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+  "started_at": "2026-12-05T08:57:55.310330+00:00",
+  "runs": [
+    {
+      "inputs": [
+        "0",
+        "0"
+      ],
+      "value": 0,
+      "stdout": "0\n",
+      "at": "2026-12-05T08:57:55.536866+00:00",
+      "profraw": "1.profraw"
+    },
+    {
+      "inputs": [
+        "0",
+        "1"
+      ],
+      "value": 0,
+      "stdout": "0\n",
+      "at": "2026-12-05T08:57:55.539734+00:00",
+      "profraw": "2.profraw"
+    },
+    {
+      "inputs": [
+        "1",
+        "0"
+      ],
+      "value": 0,
+      "stdout": "0\n",
+      "at": "2026-12-05T08:57:55.542114+00:00",
+      "profraw": "3.profraw"
+    },
+    {
+      "inputs": [
+        "1",
+        "1"
+      ],
+      "value": 1,
+      "stdout": "1\n",
+      "at": "2026-12-05T08:57:55.544380+00:00",
+      "profraw": "4.profraw"
+    }
+  ],
+  "complete_for_submitted_campaign": true,
+  "coverage_command": [
+    "xcrun",
+    "llvm-cov",
+    "show",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/native/auto/build/current/lamp_status",
+    "-instr-profile=/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/native/auto/full/lamp_status/coverage.profdata",
+    "--show-mcdc",
+    "--show-branches=count",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/source/lamp_status.c"
+  ],
+  "report_sha256": "04a7d578adeb2865a79d3d7002379647751950358332c3240f06c2d7c3637e8e",
+  "profile_sha256": "83d4998395e1e9308979868ce63b71cfb7f02b072b58667855b9c6d85ca48235",
+  "raw_profiles": {
+    "1.profraw": "725fd7a291456fa4062dc43a58e9be6b4d0eb33b7509621585848a581dba24fe",
+    "2.profraw": "b2334c856a211f269ae71c2d84c0f99a5ac353e25d2ffbd150af2bde7fc14151",
+    "3.profraw": "a1b13e55a5be96ab28dbb2daf0dc7b35a90755cb917e209b82499a6ddd4174ff",
+    "4.profraw": "aefc8a02f74f6dfe7681c8beaeda6f36310f0e6b5386b88dfaa2dafd2bc9e1d2"
+  }
+}

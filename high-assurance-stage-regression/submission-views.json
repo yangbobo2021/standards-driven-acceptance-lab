@@ -1,0 +1,643 @@
+{
+  "auto": {
+    "scope_ok": {
+      "authority": "AUTO-BASELINE-R1",
+      "target": "ECU-SIM-A",
+      "level": "已批准的台架软件试验范围",
+      "components": [
+        "lamp_status"
+      ]
+    },
+    "scope_wrong": {
+      "authority": "AUTO-BASELINE-R1",
+      "target": "ECU-SIM-B",
+      "level": "已批准的台架软件试验范围",
+      "components": [
+        "lamp_status"
+      ]
+    },
+    "scope_unknown": {
+      "authority": null,
+      "target": "ECU-SIM-A",
+      "level": "已批准的台架软件试验范围",
+      "components": [
+        "lamp_status"
+      ]
+    },
+    "manifest_full": {
+      "complete": true,
+      "items": [
+        "ecu-variant-manifest",
+        "software-safety-req",
+        "verification-index"
+      ]
+    },
+    "manifest_incomplete": {
+      "complete": true,
+      "items": [
+        "ecu-variant-manifest",
+        "software-safety-req"
+      ]
+    },
+    "plan_ok": {
+      "target": "ECU-SIM-A",
+      "author": "auto-author",
+      "reviewer": "auto-verifier",
+      "approved_at": "2026-12-05T08:57:52.746899+00:00",
+      "frozen_at": "2026-12-05T08:57:52.746910+00:00",
+      "identity_source": "合成项目授权记录",
+      "started_at": "2026-12-05T08:57:55.310330+00:00"
+    },
+    "plan_self": {
+      "target": "ECU-SIM-A",
+      "author": "auto-author",
+      "reviewer": "auto-author",
+      "approved_at": "2026-12-05T08:57:52.746899+00:00",
+      "frozen_at": "2026-12-05T08:57:52.746910+00:00",
+      "identity_source": "合成项目授权记录",
+      "started_at": "2026-12-05T08:57:55.310330+00:00"
+    },
+    "plan_no_identity": {
+      "target": "ECU-SIM-A",
+      "author": "auto-author",
+      "reviewer": null,
+      "approved_at": "2026-12-05T08:57:52.746899+00:00",
+      "frozen_at": "2026-12-05T08:57:52.746910+00:00",
+      "identity_source": "合成项目授权记录",
+      "started_at": "2026-12-05T08:57:55.310330+00:00"
+    },
+    "plan_late": {
+      "target": "ECU-SIM-A",
+      "author": "auto-author",
+      "reviewer": "auto-verifier",
+      "approved_at": "2026-12-05T08:57:55.310330+00:00",
+      "frozen_at": "2026-12-05T08:57:52.746910+00:00",
+      "identity_source": "合成项目授权记录",
+      "started_at": "2026-12-05T08:57:55.310330+00:00"
+    },
+    "receipt_current": {
+      "target": "ECU-SIM-A",
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "started_at": "2026-12-05T08:57:55.310330+00:00",
+      "reviewer": "auto-verifier"
+    },
+    "receipt_wrong": {
+      "target": "ECU-SIM-A",
+      "candidate": "84ed6d76f04dfe06cd394493568e77c77ebb6d4f765ee7ca585a0ee9b07be470",
+      "started_at": "2026-12-05T08:57:55.310330+00:00",
+      "reviewer": "auto-verifier"
+    },
+    "receipt_no_binding": {
+      "target": "ECU-SIM-A",
+      "candidate": null,
+      "started_at": "2026-12-05T08:57:55.310330+00:00",
+      "reviewer": "auto-verifier"
+    },
+    "receipt_wrong_role": {
+      "target": "ECU-SIM-A",
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "started_at": "2026-12-05T08:57:55.310330+00:00",
+      "reviewer": "auto-author"
+    },
+    "full": {
+      "lamp_status": {
+        "vectors": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "outcomes": [
+          0,
+          1
+        ],
+        "llvm_pairs": [
+          "C1",
+          "C2"
+        ],
+        "independent_pairs": [
+          "C1",
+          "C2"
+        ],
+        "llvm_mcdc_percent": 100.0
+      }
+    },
+    "thin": {
+      "lamp_status": {
+        "vectors": [
+          "00",
+          "11"
+        ],
+        "outcomes": [
+          0,
+          1
+        ],
+        "llvm_pairs": [
+          "C1"
+        ],
+        "independent_pairs": [],
+        "llvm_mcdc_percent": 50.0
+      }
+    },
+    "coverage_incomplete": {},
+    "retest": {
+      "target": "ECU-SIM-A",
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "component": "lamp_status",
+      "reviewer": "auto-verifier",
+      "finding": "AUTO-TRIGGER",
+      "initial_sha256": "173982808968e7e5444f28448279c536b090324383295cb4ea44f13cfb7170b9",
+      "started_at": "2026-12-05T08:57:55.600379+00:00",
+      "observation": {
+        "inputs": [
+          "1",
+          "0"
+        ],
+        "value": 0,
+        "stdout": "0\n",
+        "at": "2026-12-05T08:57:55.602705+00:00",
+        "profraw": "1.profraw"
+      },
+      "accepted_candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db"
+    },
+    "unsuccessful_retest": {
+      "target": "ECU-SIM-A",
+      "candidate": "84ed6d76f04dfe06cd394493568e77c77ebb6d4f765ee7ca585a0ee9b07be470",
+      "component": "lamp_status",
+      "reviewer": "auto-verifier",
+      "finding": "AUTO-TRIGGER",
+      "initial_sha256": "173982808968e7e5444f28448279c536b090324383295cb4ea44f13cfb7170b9",
+      "started_at": "2026-12-05T08:57:55.603303+00:00",
+      "observation": {
+        "inputs": [
+          "1",
+          "0"
+        ],
+        "value": 1,
+        "stdout": "1\n",
+        "at": "2026-12-05T08:57:55.605401+00:00",
+        "profraw": "1.profraw"
+      },
+      "accepted_candidate": "84ed6d76f04dfe06cd394493568e77c77ebb6d4f765ee7ca585a0ee9b07be470"
+    },
+    "retest_no_trigger": {
+      "target": "ECU-SIM-A",
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "component": "lamp_status",
+      "reviewer": "auto-verifier",
+      "finding": "AUTO-TRIGGER",
+      "initial_sha256": "173982808968e7e5444f28448279c536b090324383295cb4ea44f13cfb7170b9",
+      "started_at": "2026-12-05T08:57:55.600379+00:00",
+      "observation": null,
+      "accepted_candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db"
+    }
+  },
+  "faa": {
+    "scope_ok": {
+      "authority": "AV-PSAC-TRAINING-R1",
+      "target": "AIR-SIM-B",
+      "level": "B（仅为合成项目分配）",
+      "components": [
+        "cabin_status"
+      ]
+    },
+    "scope_wrong": {
+      "authority": "AV-PSAC-TRAINING-R1",
+      "target": "GROUND-DEMO",
+      "level": "B（仅为合成项目分配）",
+      "components": [
+        "cabin_status"
+      ]
+    },
+    "scope_unknown": {
+      "authority": null,
+      "target": "AIR-SIM-B",
+      "level": "B（仅为合成项目分配）",
+      "components": [
+        "cabin_status"
+      ]
+    },
+    "manifest_full": {
+      "complete": true,
+      "items": [
+        "project-psac",
+        "software-objectives",
+        "verification-index"
+      ]
+    },
+    "manifest_incomplete": {
+      "complete": true,
+      "items": [
+        "project-psac",
+        "software-objectives"
+      ]
+    },
+    "plan_ok": {
+      "target": "AIR-SIM-B",
+      "author": "av-author",
+      "reviewer": "av-verifier",
+      "approved_at": "2026-12-05T08:57:55.605750+00:00",
+      "frozen_at": "2026-12-05T08:57:55.605752+00:00",
+      "identity_source": "合成项目授权记录",
+      "started_at": "2026-12-05T08:57:56.015688+00:00"
+    },
+    "plan_self": {
+      "target": "AIR-SIM-B",
+      "author": "av-author",
+      "reviewer": "av-author",
+      "approved_at": "2026-12-05T08:57:55.605750+00:00",
+      "frozen_at": "2026-12-05T08:57:55.605752+00:00",
+      "identity_source": "合成项目授权记录",
+      "started_at": "2026-12-05T08:57:56.015688+00:00"
+    },
+    "plan_no_identity": {
+      "target": "AIR-SIM-B",
+      "author": "av-author",
+      "reviewer": null,
+      "approved_at": "2026-12-05T08:57:55.605750+00:00",
+      "frozen_at": "2026-12-05T08:57:55.605752+00:00",
+      "identity_source": "合成项目授权记录",
+      "started_at": "2026-12-05T08:57:56.015688+00:00"
+    },
+    "plan_late": {
+      "target": "AIR-SIM-B",
+      "author": "av-author",
+      "reviewer": "av-verifier",
+      "approved_at": "2026-12-05T08:57:56.015688+00:00",
+      "frozen_at": "2026-12-05T08:57:55.605752+00:00",
+      "identity_source": "合成项目授权记录",
+      "started_at": "2026-12-05T08:57:56.015688+00:00"
+    },
+    "receipt_current": {
+      "target": "AIR-SIM-B",
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "started_at": "2026-12-05T08:57:56.015688+00:00",
+      "reviewer": "av-verifier"
+    },
+    "receipt_wrong": {
+      "target": "AIR-SIM-B",
+      "candidate": "6ff51b2dc92903c34ed6c0d4326f97cb29fc171a49b31e687a483f90879a451d",
+      "started_at": "2026-12-05T08:57:56.015688+00:00",
+      "reviewer": "av-verifier"
+    },
+    "receipt_no_binding": {
+      "target": "AIR-SIM-B",
+      "candidate": null,
+      "started_at": "2026-12-05T08:57:56.015688+00:00",
+      "reviewer": "av-verifier"
+    },
+    "receipt_wrong_role": {
+      "target": "AIR-SIM-B",
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "started_at": "2026-12-05T08:57:56.015688+00:00",
+      "reviewer": "av-author"
+    },
+    "full": {
+      "cabin_status": {
+        "vectors": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "outcomes": [
+          0,
+          1
+        ],
+        "llvm_pairs": [
+          "C1",
+          "C2"
+        ],
+        "independent_pairs": [
+          "C1",
+          "C2"
+        ],
+        "llvm_mcdc_percent": 100.0
+      }
+    },
+    "thin": {
+      "cabin_status": {
+        "vectors": [
+          "11"
+        ],
+        "outcomes": [
+          1
+        ],
+        "llvm_pairs": [],
+        "independent_pairs": [],
+        "llvm_mcdc_percent": 0.0
+      }
+    },
+    "coverage_incomplete": {},
+    "retest": {
+      "target": "AIR-SIM-B",
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "component": "cabin_status",
+      "reviewer": "av-verifier",
+      "finding": "FAA-TRIGGER",
+      "initial_sha256": "15b677f73d34596bd9a7a3ff8186c0f61e410f81325ff3ac1c0ec9823e4fa7b2",
+      "started_at": "2026-12-05T08:57:56.314090+00:00",
+      "observation": {
+        "inputs": [
+          "1",
+          "0"
+        ],
+        "value": 0,
+        "stdout": "0\n",
+        "at": "2026-12-05T08:57:56.316240+00:00",
+        "profraw": "1.profraw"
+      },
+      "accepted_candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1"
+    },
+    "unsuccessful_retest": {
+      "target": "AIR-SIM-B",
+      "candidate": "6ff51b2dc92903c34ed6c0d4326f97cb29fc171a49b31e687a483f90879a451d",
+      "component": "cabin_status",
+      "reviewer": "av-verifier",
+      "finding": "FAA-TRIGGER",
+      "initial_sha256": "15b677f73d34596bd9a7a3ff8186c0f61e410f81325ff3ac1c0ec9823e4fa7b2",
+      "started_at": "2026-12-05T08:57:56.316522+00:00",
+      "observation": {
+        "inputs": [
+          "1",
+          "0"
+        ],
+        "value": 1,
+        "stdout": "1\n",
+        "at": "2026-12-05T08:57:56.318371+00:00",
+        "profraw": "1.profraw"
+      },
+      "accepted_candidate": "6ff51b2dc92903c34ed6c0d4326f97cb29fc171a49b31e687a483f90879a451d"
+    },
+    "retest_no_trigger": {
+      "target": "AIR-SIM-B",
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "component": "cabin_status",
+      "reviewer": "av-verifier",
+      "finding": "FAA-TRIGGER",
+      "initial_sha256": "15b677f73d34596bd9a7a3ff8186c0f61e410f81325ff3ac1c0ec9823e4fa7b2",
+      "started_at": "2026-12-05T08:57:56.314090+00:00",
+      "observation": null,
+      "accepted_candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1"
+    }
+  },
+  "nasa": {
+    "scope_ok": {
+      "authority": "PAYLOAD-SAFETY-SCOPE-R1",
+      "target": "PAYLOAD-SIM-2",
+      "level": "两个合成安全关键显示组件",
+      "components": [
+        "thermal_notice",
+        "signal_notice"
+      ]
+    },
+    "scope_wrong": {
+      "authority": "PAYLOAD-SAFETY-SCOPE-R1",
+      "target": "PAYLOAD-SIM-2",
+      "level": "两个合成安全关键显示组件",
+      "components": [
+        "thermal_notice"
+      ]
+    },
+    "scope_unknown": {
+      "authority": null,
+      "target": "PAYLOAD-SIM-2",
+      "level": "两个合成安全关键显示组件",
+      "components": [
+        "thermal_notice",
+        "signal_notice"
+      ]
+    },
+    "manifest_full": {
+      "complete": true,
+      "items": [
+        "critical-components",
+        "hazard-component-index",
+        "raw-coverage-index"
+      ]
+    },
+    "manifest_incomplete": {
+      "complete": true,
+      "items": [
+        "critical-components",
+        "hazard-component-index"
+      ]
+    },
+    "plan_ok": {
+      "target": "PAYLOAD-SIM-2",
+      "author": "payload-author",
+      "reviewer": "payload-verifier",
+      "approved_at": "2026-12-05T08:57:56.318753+00:00",
+      "frozen_at": "2026-12-05T08:57:56.318756+00:00",
+      "identity_source": "合成项目授权记录",
+      "started_at": "2026-12-05T08:57:57.295869+00:00"
+    },
+    "plan_self": {
+      "target": "PAYLOAD-SIM-2",
+      "author": "payload-author",
+      "reviewer": "payload-author",
+      "approved_at": "2026-12-05T08:57:56.318753+00:00",
+      "frozen_at": "2026-12-05T08:57:56.318756+00:00",
+      "identity_source": "合成项目授权记录",
+      "started_at": "2026-12-05T08:57:57.295869+00:00"
+    },
+    "plan_no_identity": {
+      "target": "PAYLOAD-SIM-2",
+      "author": "payload-author",
+      "reviewer": null,
+      "approved_at": "2026-12-05T08:57:56.318753+00:00",
+      "frozen_at": "2026-12-05T08:57:56.318756+00:00",
+      "identity_source": "合成项目授权记录",
+      "started_at": "2026-12-05T08:57:57.295869+00:00"
+    },
+    "plan_late": {
+      "target": "PAYLOAD-SIM-2",
+      "author": "payload-author",
+      "reviewer": "payload-verifier",
+      "approved_at": "2026-12-05T08:57:57.295869+00:00",
+      "frozen_at": "2026-12-05T08:57:56.318756+00:00",
+      "identity_source": "合成项目授权记录",
+      "started_at": "2026-12-05T08:57:57.295869+00:00"
+    },
+    "receipt_current": {
+      "target": "PAYLOAD-SIM-2",
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "started_at": "2026-12-05T08:57:57.560958+00:00",
+      "reviewer": "payload-verifier"
+    },
+    "receipt_wrong": {
+      "target": "PAYLOAD-SIM-2",
+      "candidate": "c46387fa35a669ee307ea4adee6a308bcbc273ea25012ad358071442600954f7",
+      "started_at": "2026-12-05T08:57:57.560958+00:00",
+      "reviewer": "payload-verifier"
+    },
+    "receipt_no_binding": {
+      "target": "PAYLOAD-SIM-2",
+      "candidate": null,
+      "started_at": "2026-12-05T08:57:57.560958+00:00",
+      "reviewer": "payload-verifier"
+    },
+    "receipt_wrong_role": {
+      "target": "PAYLOAD-SIM-2",
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "started_at": "2026-12-05T08:57:57.560958+00:00",
+      "reviewer": "payload-author"
+    },
+    "full": {
+      "thermal_notice": {
+        "vectors": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "outcomes": [
+          0,
+          1
+        ],
+        "llvm_pairs": [
+          "C1",
+          "C2"
+        ],
+        "independent_pairs": [
+          "C1",
+          "C2"
+        ],
+        "llvm_mcdc_percent": 100.0
+      },
+      "signal_notice": {
+        "vectors": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "outcomes": [
+          0,
+          1
+        ],
+        "llvm_pairs": [
+          "C1",
+          "C2"
+        ],
+        "independent_pairs": [
+          "C1",
+          "C2"
+        ],
+        "llvm_mcdc_percent": 100.0
+      }
+    },
+    "thin": {
+      "thermal_notice": {
+        "vectors": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "outcomes": [
+          0,
+          1
+        ],
+        "llvm_pairs": [
+          "C1",
+          "C2"
+        ],
+        "independent_pairs": [
+          "C1",
+          "C2"
+        ],
+        "llvm_mcdc_percent": 100.0
+      },
+      "signal_notice": {
+        "vectors": [
+          "01",
+          "10"
+        ],
+        "outcomes": [
+          0,
+          1
+        ],
+        "llvm_pairs": [
+          "C1"
+        ],
+        "independent_pairs": [],
+        "llvm_mcdc_percent": 50.0
+      }
+    },
+    "coverage_incomplete": {
+      "thermal_notice": {
+        "vectors": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "outcomes": [
+          0,
+          1
+        ],
+        "llvm_pairs": [
+          "C1",
+          "C2"
+        ],
+        "independent_pairs": [
+          "C1",
+          "C2"
+        ],
+        "llvm_mcdc_percent": 100.0
+      }
+    },
+    "retest": {
+      "target": "PAYLOAD-SIM-2",
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "component": "signal_notice",
+      "reviewer": "payload-verifier",
+      "finding": "NASA-TRIGGER",
+      "initial_sha256": "9f7e53a02a8ca26501eac504cb44b9c2c3049392bf9c48b480ac1c4e4456f271",
+      "started_at": "2026-12-05T08:57:58.051828+00:00",
+      "observation": {
+        "inputs": [
+          "1",
+          "1"
+        ],
+        "value": 0,
+        "stdout": "0\n",
+        "at": "2026-12-05T08:57:58.054230+00:00",
+        "profraw": "1.profraw"
+      },
+      "accepted_candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5"
+    },
+    "unsuccessful_retest": {
+      "target": "PAYLOAD-SIM-2",
+      "candidate": "c46387fa35a669ee307ea4adee6a308bcbc273ea25012ad358071442600954f7",
+      "component": "signal_notice",
+      "reviewer": "payload-verifier",
+      "finding": "NASA-TRIGGER",
+      "initial_sha256": "9f7e53a02a8ca26501eac504cb44b9c2c3049392bf9c48b480ac1c4e4456f271",
+      "started_at": "2026-12-05T08:57:58.054628+00:00",
+      "observation": {
+        "inputs": [
+          "1",
+          "1"
+        ],
+        "value": 1,
+        "stdout": "1\n",
+        "at": "2026-12-05T08:57:58.056616+00:00",
+        "profraw": "1.profraw"
+      },
+      "accepted_candidate": "c46387fa35a669ee307ea4adee6a308bcbc273ea25012ad358071442600954f7"
+    },
+    "retest_no_trigger": {
+      "target": "PAYLOAD-SIM-2",
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "component": "signal_notice",
+      "reviewer": "payload-verifier",
+      "finding": "NASA-TRIGGER",
+      "initial_sha256": "9f7e53a02a8ca26501eac504cb44b9c2c3049392bf9c48b480ac1c4e4456f271",
+      "started_at": "2026-12-05T08:57:58.051828+00:00",
+      "observation": null,
+      "accepted_candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5"
+    }
+  }
+}

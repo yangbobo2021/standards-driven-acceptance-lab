@@ -1,0 +1,21 @@
+{
+  "compiled_at": "2026-12-05T08:57:56.587623+00:00",
+  "command": [
+    "xcrun",
+    "clang",
+    "-O0",
+    "-g",
+    "-fprofile-instr-generate",
+    "-fcoverage-mapping",
+    "-fcoverage-mcdc",
+    "-DDEFECT_CONTROL",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/source/driver.c",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/source/signal_notice.c",
+    "-o",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/native/nasa/build/defect-control/signal_notice"
+  ],
+  "stderr": "",
+  "binary_sha256": "c46387fa35a669ee307ea4adee6a308bcbc273ea25012ad358071442600954f7",
+  "source_sha256": "911755d523a526cdc097ed83a88405f6df6d14b13f525254e58babe46d16827e",
+  "driver_sha256": "7ace2426d872d8ef2160ef5b866606f5774f9b4e8828100660c9efdaaea6d7f9"
+}

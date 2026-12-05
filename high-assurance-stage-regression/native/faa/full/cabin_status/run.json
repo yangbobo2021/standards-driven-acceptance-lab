@@ -1,0 +1,67 @@
+{
+  "target": "AIR-SIM-B",
+  "component": "cabin_status",
+  "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+  "started_at": "2026-12-05T08:57:56.015688+00:00",
+  "runs": [
+    {
+      "inputs": [
+        "0",
+        "0"
+      ],
+      "value": 0,
+      "stdout": "0\n",
+      "at": "2026-12-05T08:57:56.240109+00:00",
+      "profraw": "1.profraw"
+    },
+    {
+      "inputs": [
+        "0",
+        "1"
+      ],
+      "value": 0,
+      "stdout": "0\n",
+      "at": "2026-12-05T08:57:56.245197+00:00",
+      "profraw": "2.profraw"
+    },
+    {
+      "inputs": [
+        "1",
+        "0"
+      ],
+      "value": 0,
+      "stdout": "0\n",
+      "at": "2026-12-05T08:57:56.252553+00:00",
+      "profraw": "3.profraw"
+    },
+    {
+      "inputs": [
+        "1",
+        "1"
+      ],
+      "value": 1,
+      "stdout": "1\n",
+      "at": "2026-12-05T08:57:56.257180+00:00",
+      "profraw": "4.profraw"
+    }
+  ],
+  "complete_for_submitted_campaign": true,
+  "coverage_command": [
+    "xcrun",
+    "llvm-cov",
+    "show",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/native/faa/build/current/cabin_status",
+    "-instr-profile=/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/native/faa/full/cabin_status/coverage.profdata",
+    "--show-mcdc",
+    "--show-branches=count",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/source/cabin_status.c"
+  ],
+  "report_sha256": "737cdac50512717156e6c8b1a22f88e79841b24b3ac1b399c5cc6e40700a1938",
+  "profile_sha256": "83d4998395e1e9308979868ce63b71cfb7f02b072b58667855b9c6d85ca48235",
+  "raw_profiles": {
+    "1.profraw": "d7122e9dcad7b89fec12009f79cdff7a949af4756e4603d3a47f07ba1ffd5fda",
+    "2.profraw": "e0ea9adfbe080278d9594735c3ba71b04c3d6e30a60c936ab41550a0cc725f81",
+    "3.profraw": "dbe57543f6070ce50d1cf8b2e6035337c73c1f091d9a8153a8cf83e3ebe43741",
+    "4.profraw": "35cd687157142b32294879dad186b9eb115e76ec016b416f6a9d2d2d07b7fae0"
+  }
+}

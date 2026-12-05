@@ -1,0 +1,21 @@
+{
+  "compiled_at": "2026-12-05T08:57:53.151724+00:00",
+  "command": [
+    "xcrun",
+    "clang",
+    "-O0",
+    "-g",
+    "-fprofile-instr-generate",
+    "-fcoverage-mapping",
+    "-fcoverage-mcdc",
+    "-DDEFECT_CONTROL",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/source/driver.c",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/source/lamp_status.c",
+    "-o",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/native/auto/build/defect-control/lamp_status"
+  ],
+  "stderr": "",
+  "binary_sha256": "84ed6d76f04dfe06cd394493568e77c77ebb6d4f765ee7ca585a0ee9b07be470",
+  "source_sha256": "aa666389d48021af2864bfd4d2fee01d94d3750c41298812be70933bd43a974b",
+  "driver_sha256": "7ace2426d872d8ef2160ef5b866606f5774f9b4e8828100660c9efdaaea6d7f9"
+}

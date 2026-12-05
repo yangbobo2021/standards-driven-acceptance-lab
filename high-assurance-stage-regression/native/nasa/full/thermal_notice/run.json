@@ -1,0 +1,67 @@
+{
+  "target": "PAYLOAD-SIM-2",
+  "component": "thermal_notice",
+  "candidate": "269c5fdb87a7611ddf7ba3251a10143abbe8007851598bdeb8818775935e77a0",
+  "started_at": "2026-12-05T08:57:57.295869+00:00",
+  "runs": [
+    {
+      "inputs": [
+        "0",
+        "0"
+      ],
+      "value": 0,
+      "stdout": "0\n",
+      "at": "2026-12-05T08:57:57.522281+00:00",
+      "profraw": "1.profraw"
+    },
+    {
+      "inputs": [
+        "0",
+        "1"
+      ],
+      "value": 0,
+      "stdout": "0\n",
+      "at": "2026-12-05T08:57:57.526485+00:00",
+      "profraw": "2.profraw"
+    },
+    {
+      "inputs": [
+        "1",
+        "0"
+      ],
+      "value": 0,
+      "stdout": "0\n",
+      "at": "2026-12-05T08:57:57.529784+00:00",
+      "profraw": "3.profraw"
+    },
+    {
+      "inputs": [
+        "1",
+        "1"
+      ],
+      "value": 1,
+      "stdout": "1\n",
+      "at": "2026-12-05T08:57:57.533035+00:00",
+      "profraw": "4.profraw"
+    }
+  ],
+  "complete_for_submitted_campaign": true,
+  "coverage_command": [
+    "xcrun",
+    "llvm-cov",
+    "show",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/native/nasa/build/current/thermal_notice",
+    "-instr-profile=/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/native/nasa/full/thermal_notice/coverage.profdata",
+    "--show-mcdc",
+    "--show-branches=count",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/source/thermal_notice.c"
+  ],
+  "report_sha256": "087d0832d06a203d6efe2acc4429b8faf89fa368db9d01355b47daec298ab99e",
+  "profile_sha256": "83d4998395e1e9308979868ce63b71cfb7f02b072b58667855b9c6d85ca48235",
+  "raw_profiles": {
+    "1.profraw": "86c91e4ada7a7c5555d5fc88bf5ec92299e4e2a678940be327e5be2c14211afc",
+    "2.profraw": "68f262ba76f392bbd44796bb2f4bedd635ffbf47f3369af21363f149d2cf5ff6",
+    "3.profraw": "18de60288da3a25c50b91d75ec08ce8a0eacb46ee6f8b33602d4112ecc15ce78",
+    "4.profraw": "81b3203c1a66e6f894861b4e184fff855e0a7936743c9effbeea6d0db2d10b20"
+  }
+}

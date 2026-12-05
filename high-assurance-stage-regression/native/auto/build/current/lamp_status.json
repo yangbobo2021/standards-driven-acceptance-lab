@@ -1,0 +1,20 @@
+{
+  "compiled_at": "2026-12-05T08:57:53.067714+00:00",
+  "command": [
+    "xcrun",
+    "clang",
+    "-O0",
+    "-g",
+    "-fprofile-instr-generate",
+    "-fcoverage-mapping",
+    "-fcoverage-mcdc",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/source/driver.c",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/source/lamp_status.c",
+    "-o",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/native/auto/build/current/lamp_status"
+  ],
+  "stderr": "",
+  "binary_sha256": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+  "source_sha256": "aa666389d48021af2864bfd4d2fee01d94d3750c41298812be70933bd43a974b",
+  "driver_sha256": "7ace2426d872d8ef2160ef5b866606f5774f9b4e8828100660c9efdaaea6d7f9"
+}

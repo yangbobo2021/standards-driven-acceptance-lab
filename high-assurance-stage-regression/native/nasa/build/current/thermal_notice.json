@@ -1,0 +1,20 @@
+{
+  "compiled_at": "2026-12-05T08:57:56.410856+00:00",
+  "command": [
+    "xcrun",
+    "clang",
+    "-O0",
+    "-g",
+    "-fprofile-instr-generate",
+    "-fcoverage-mapping",
+    "-fcoverage-mcdc",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/source/driver.c",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/source/thermal_notice.c",
+    "-o",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/native/nasa/build/current/thermal_notice"
+  ],
+  "stderr": "",
+  "binary_sha256": "269c5fdb87a7611ddf7ba3251a10143abbe8007851598bdeb8818775935e77a0",
+  "source_sha256": "fabb3aeb09d9964ae39329ec3c91fa5119e23abb3a2835231b8875a6a00d5905",
+  "driver_sha256": "7ace2426d872d8ef2160ef5b866606f5774f9b4e8828100660c9efdaaea6d7f9"
+}

@@ -1,0 +1,34 @@
+{
+  "target": "AIR-SIM-B",
+  "component": "cabin_status",
+  "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+  "started_at": "2026-12-05T08:57:56.288469+00:00",
+  "runs": [
+    {
+      "inputs": [
+        "1",
+        "1"
+      ],
+      "value": 1,
+      "stdout": "1\n",
+      "at": "2026-12-05T08:57:56.291646+00:00",
+      "profraw": "1.profraw"
+    }
+  ],
+  "complete_for_submitted_campaign": true,
+  "coverage_command": [
+    "xcrun",
+    "llvm-cov",
+    "show",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/native/faa/build/current/cabin_status",
+    "-instr-profile=/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/native/faa/thin/cabin_status/coverage.profdata",
+    "--show-mcdc",
+    "--show-branches=count",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/high-assurance-stage-regression/source/cabin_status.c"
+  ],
+  "report_sha256": "24c32f89d26f4cdc3bd8c9f28879844d79a642c46c9d5d9640afc78187588db6",
+  "profile_sha256": "176a642049d7d9037b0b108b09743b3aaa932b5d06a93d035f3f1b70a5b99e41",
+  "raw_profiles": {
+    "1.profraw": "5df464b328d6e6f66e5252209a7a99cb3963401cd2aed5e770e79162ae27890b"
+  }
+}

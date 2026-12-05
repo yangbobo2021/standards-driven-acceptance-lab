@@ -1,0 +1,1691 @@
+[
+  {
+    "schema_version": 1,
+    "case_id": "auto-complete",
+    "profile": "iso-26262-6-lab-project-mapping",
+    "reviewer": "Codex 本机确定性复算",
+    "scope": {
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "standard": "ISO 26262-6:2018（实验项目映射）",
+      "environment": "ECU-SIM-A",
+      "claim": "本轮合成项目的选定交付义务"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "合成项目受审判据已固定，逐项复算。",
+      "sources": [
+        "high-assurance-stage-regression/projects.json#/auto/rules/binding",
+        "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+        "high-assurance-stage-regression/projects.json#/auto/rules/coverage",
+        "high-assurance-stage-regression/projects.json#/auto/rules/independence",
+        "high-assurance-stage-regression/projects.json#/auto/rules/inventory",
+        "high-assurance-stage-regression/projects.json#/auto/rules/scope"
+      ],
+      "frozen_plan": "high-assurance-stage-regression/native/auto/fixtures/approved-plan.json",
+      "obligations": [
+        {
+          "id": "AUTO-1",
+          "basis": "high-assurance-stage-regression/projects.json#/auto/rules/scope",
+          "reason": "台架目标与软件级裁剪",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/0"
+        },
+        {
+          "id": "AUTO-2",
+          "basis": "high-assurance-stage-regression/projects.json#/auto/rules/inventory",
+          "reason": "软件安全工件的完整交付",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/1"
+        },
+        {
+          "id": "AUTO-3",
+          "basis": "high-assurance-stage-regression/projects.json#/auto/rules/independence",
+          "reason": "独立安排与冻结",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/2"
+        },
+        {
+          "id": "AUTO-4",
+          "basis": "high-assurance-stage-regression/projects.json#/auto/rules/binding",
+          "reason": "目标变体与候选绑定",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/3"
+        },
+        {
+          "id": "AUTO-5",
+          "basis": "high-assurance-stage-regression/projects.json#/auto/rules/coverage",
+          "reason": "软件安全约定的状态覆盖",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/4"
+        },
+        {
+          "id": "AUTO-6",
+          "basis": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+          "reason": "陈旧状态的复验与关闭",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/5"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "AUTO-1",
+        "status": "pass",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/0/inputs/pass",
+          "high-assurance-stage-regression/native/auto/fixtures/approved-scope.json",
+          "high-assurance-stage-regression/submission-views.json#/auto/scope_ok"
+        ],
+        "reason": "所核查的结构化事实满足该阶段的项目条件。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "台架目标与软件级裁剪",
+          "reasoning": "所核查的结构化事实满足该阶段的项目条件。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "AUTO-2",
+        "status": "pass",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/1/inputs/pass",
+          "high-assurance-stage-regression/native/auto/fixtures/delivered/full/ecu-variant-manifest.json",
+          "high-assurance-stage-regression/native/auto/fixtures/delivered/full/software-safety-req.json",
+          "high-assurance-stage-regression/native/auto/fixtures/delivered/full/verification-index.json",
+          "high-assurance-stage-regression/submission-views.json#/auto/manifest_full"
+        ],
+        "reason": "所核查的结构化事实满足该阶段的项目条件。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "软件安全工件的完整交付",
+          "reasoning": "所核查的结构化事实满足该阶段的项目条件。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "AUTO-3",
+        "status": "pass",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/2/inputs/pass",
+          "high-assurance-stage-regression/native/auto/fixtures/independence.json#/reviewer_record",
+          "high-assurance-stage-regression/submission-views.json#/auto/plan_ok"
+        ],
+        "reason": "所核查的结构化事实满足该阶段的项目条件。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "独立安排与冻结",
+          "reasoning": "所核查的结构化事实满足该阶段的项目条件。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "AUTO-4",
+        "status": "pass",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/3/inputs/pass",
+          "high-assurance-stage-regression/native/auto/full/lamp_status/run.json",
+          "high-assurance-stage-regression/native/auto/fixtures/independence.json#/reviewer_record",
+          "high-assurance-stage-regression/submission-views.json#/auto/receipt_current"
+        ],
+        "reason": "所核查的结构化事实满足该阶段的项目条件。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "目标变体与候选绑定",
+          "reasoning": "所核查的结构化事实满足该阶段的项目条件。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "AUTO-5",
+        "status": "pass",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/4/inputs/pass",
+          "high-assurance-stage-regression/native/auto/full/lamp_status/run.json",
+          "high-assurance-stage-regression/native/auto/full/lamp_status/coverage.txt",
+          "high-assurance-stage-regression/native/auto/full/lamp_status/coverage.profdata",
+          "high-assurance-stage-regression/submission-views.json#/auto/full"
+        ],
+        "reason": "所核查的结构化事实满足该阶段的项目条件。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "软件安全约定的状态覆盖",
+          "reasoning": "所核查的结构化事实满足该阶段的项目条件。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "AUTO-6",
+        "status": "pass",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/5/inputs/pass",
+          "high-assurance-stage-regression/native/auto/retest/initial/finding.json",
+          "high-assurance-stage-regression/native/auto/retest/repaired/run.json",
+          "high-assurance-stage-regression/submission-views.json#/auto/retest"
+        ],
+        "reason": "所核查的结构化事实满足该阶段的项目条件。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "陈旧状态的复验与关闭",
+          "reasoning": "所核查的结构化事实满足该阶段的项目条件。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [],
+    "evidence_conflicts": [],
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "faa-complete",
+    "profile": "faa-ac-20-115d",
+    "reviewer": "Codex 本机确定性复算",
+    "scope": {
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "standard": "FAA AC 20-115D / DO-178C（实验项目映射）",
+      "environment": "AIR-SIM-B",
+      "claim": "本轮合成项目的选定交付义务"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "合成项目受审判据已固定，逐项复算。",
+      "sources": [
+        "high-assurance-stage-regression/projects.json#/faa/rules/binding",
+        "high-assurance-stage-regression/projects.json#/faa/rules/closure",
+        "high-assurance-stage-regression/projects.json#/faa/rules/coverage",
+        "high-assurance-stage-regression/projects.json#/faa/rules/independence",
+        "high-assurance-stage-regression/projects.json#/faa/rules/inventory",
+        "high-assurance-stage-regression/projects.json#/faa/rules/scope"
+      ],
+      "frozen_plan": "high-assurance-stage-regression/native/faa/fixtures/approved-plan.json",
+      "obligations": [
+        {
+          "id": "FAA-1",
+          "basis": "high-assurance-stage-regression/projects.json#/faa/rules/scope",
+          "reason": "机载实验对象及项目认可范围",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/6"
+        },
+        {
+          "id": "FAA-2",
+          "basis": "high-assurance-stage-regression/projects.json#/faa/rules/inventory",
+          "reason": "PSAC 与目标索引",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/7"
+        },
+        {
+          "id": "FAA-3",
+          "basis": "high-assurance-stage-regression/projects.json#/faa/rules/independence",
+          "reason": "按项目计划配置独立验证",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/8"
+        },
+        {
+          "id": "FAA-4",
+          "basis": "high-assurance-stage-regression/projects.json#/faa/rules/binding",
+          "reason": "独立验证收据归属于实测构建",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/9"
+        },
+        {
+          "id": "FAA-5",
+          "basis": "high-assurance-stage-regression/projects.json#/faa/rules/coverage",
+          "reason": "该目标的实际决定结果覆盖",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/10"
+        },
+        {
+          "id": "FAA-6",
+          "basis": "high-assurance-stage-regression/projects.json#/faa/rules/closure",
+          "reason": "原机载模拟触发条件的定向复验",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/11"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "FAA-1",
+        "status": "pass",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/6/inputs/pass",
+          "high-assurance-stage-regression/native/faa/fixtures/approved-scope.json",
+          "high-assurance-stage-regression/submission-views.json#/faa/scope_ok"
+        ],
+        "reason": "所核查的结构化事实满足该阶段的项目条件。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "机载实验对象及项目认可范围",
+          "reasoning": "所核查的结构化事实满足该阶段的项目条件。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "FAA-2",
+        "status": "pass",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/7/inputs/pass",
+          "high-assurance-stage-regression/native/faa/fixtures/delivered/full/project-psac.json",
+          "high-assurance-stage-regression/native/faa/fixtures/delivered/full/software-objectives.json",
+          "high-assurance-stage-regression/native/faa/fixtures/delivered/full/verification-index.json",
+          "high-assurance-stage-regression/submission-views.json#/faa/manifest_full"
+        ],
+        "reason": "所核查的结构化事实满足该阶段的项目条件。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "PSAC 与目标索引",
+          "reasoning": "所核查的结构化事实满足该阶段的项目条件。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "FAA-3",
+        "status": "pass",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/8/inputs/pass",
+          "high-assurance-stage-regression/native/faa/fixtures/independence.json#/reviewer_record",
+          "high-assurance-stage-regression/submission-views.json#/faa/plan_ok"
+        ],
+        "reason": "所核查的结构化事实满足该阶段的项目条件。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "按项目计划配置独立验证",
+          "reasoning": "所核查的结构化事实满足该阶段的项目条件。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "FAA-4",
+        "status": "pass",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/9/inputs/pass",
+          "high-assurance-stage-regression/native/faa/full/cabin_status/run.json",
+          "high-assurance-stage-regression/native/faa/fixtures/independence.json#/reviewer_record",
+          "high-assurance-stage-regression/submission-views.json#/faa/receipt_current"
+        ],
+        "reason": "所核查的结构化事实满足该阶段的项目条件。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "独立验证收据归属于实测构建",
+          "reasoning": "所核查的结构化事实满足该阶段的项目条件。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "FAA-5",
+        "status": "pass",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/10/inputs/pass",
+          "high-assurance-stage-regression/native/faa/full/cabin_status/run.json",
+          "high-assurance-stage-regression/native/faa/full/cabin_status/coverage.txt",
+          "high-assurance-stage-regression/native/faa/full/cabin_status/coverage.profdata",
+          "high-assurance-stage-regression/submission-views.json#/faa/full"
+        ],
+        "reason": "所核查的结构化事实满足该阶段的项目条件。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "该目标的实际决定结果覆盖",
+          "reasoning": "所核查的结构化事实满足该阶段的项目条件。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "FAA-6",
+        "status": "pass",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/11/inputs/pass",
+          "high-assurance-stage-regression/native/faa/retest/initial/finding.json",
+          "high-assurance-stage-regression/native/faa/retest/repaired/run.json",
+          "high-assurance-stage-regression/submission-views.json#/faa/retest"
+        ],
+        "reason": "所核查的结构化事实满足该阶段的项目条件。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "原机载模拟触发条件的定向复验",
+          "reasoning": "所核查的结构化事实满足该阶段的项目条件。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [],
+    "evidence_conflicts": [],
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "nasa-complete",
+    "profile": "nasa-std-8739-8b",
+    "reviewer": "Codex 本机确定性复算",
+    "scope": {
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "standard": "NASA-STD-8739.8B / SWE-219（实验项目映射）",
+      "environment": "PAYLOAD-SIM-2",
+      "claim": "本轮合成项目的选定交付义务"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "合成项目受审判据已固定，逐项复算。",
+      "sources": [
+        "high-assurance-stage-regression/projects.json#/nasa/rules/binding",
+        "high-assurance-stage-regression/projects.json#/nasa/rules/closure",
+        "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+        "high-assurance-stage-regression/projects.json#/nasa/rules/independence",
+        "high-assurance-stage-regression/projects.json#/nasa/rules/inventory",
+        "high-assurance-stage-regression/projects.json#/nasa/rules/scope"
+      ],
+      "frozen_plan": "high-assurance-stage-regression/native/nasa/fixtures/approved-plan.json",
+      "obligations": [
+        {
+          "id": "NASA-1",
+          "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/scope",
+          "reason": "安全关键组件与项目裁剪",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/12"
+        },
+        {
+          "id": "NASA-2",
+          "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/inventory",
+          "reason": "危险索引、组件清单和原始覆盖索引",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/13"
+        },
+        {
+          "id": "NASA-3",
+          "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/independence",
+          "reason": "软件保证审查职责与冻结",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/14"
+        },
+        {
+          "id": "NASA-4",
+          "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/binding",
+          "reason": "覆盖证据的组件、构建与复核角色",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/15"
+        },
+        {
+          "id": "NASA-5",
+          "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+          "reason": "全部已识别组件的 MC/DC 独立影响",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/16"
+        },
+        {
+          "id": "NASA-6",
+          "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/closure",
+          "reason": "原信号提示触发的回归关闭",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/17"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "NASA-1",
+        "status": "pass",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/12/inputs/pass",
+          "high-assurance-stage-regression/native/nasa/fixtures/approved-scope.json",
+          "high-assurance-stage-regression/submission-views.json#/nasa/scope_ok"
+        ],
+        "reason": "所核查的结构化事实满足该阶段的项目条件。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "安全关键组件与项目裁剪",
+          "reasoning": "所核查的结构化事实满足该阶段的项目条件。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "NASA-2",
+        "status": "pass",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/13/inputs/pass",
+          "high-assurance-stage-regression/native/nasa/fixtures/delivered/full/critical-components.json",
+          "high-assurance-stage-regression/native/nasa/fixtures/delivered/full/hazard-component-index.json",
+          "high-assurance-stage-regression/native/nasa/fixtures/delivered/full/raw-coverage-index.json",
+          "high-assurance-stage-regression/submission-views.json#/nasa/manifest_full"
+        ],
+        "reason": "所核查的结构化事实满足该阶段的项目条件。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "危险索引、组件清单和原始覆盖索引",
+          "reasoning": "所核查的结构化事实满足该阶段的项目条件。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "NASA-3",
+        "status": "pass",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/14/inputs/pass",
+          "high-assurance-stage-regression/native/nasa/fixtures/independence.json#/reviewer_record",
+          "high-assurance-stage-regression/submission-views.json#/nasa/plan_ok"
+        ],
+        "reason": "所核查的结构化事实满足该阶段的项目条件。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "软件保证审查职责与冻结",
+          "reasoning": "所核查的结构化事实满足该阶段的项目条件。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "NASA-4",
+        "status": "pass",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/15/inputs/pass",
+          "high-assurance-stage-regression/native/nasa/full/signal_notice/run.json",
+          "high-assurance-stage-regression/native/nasa/fixtures/independence.json#/reviewer_record",
+          "high-assurance-stage-regression/submission-views.json#/nasa/receipt_current"
+        ],
+        "reason": "所核查的结构化事实满足该阶段的项目条件。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "覆盖证据的组件、构建与复核角色",
+          "reasoning": "所核查的结构化事实满足该阶段的项目条件。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "NASA-5",
+        "status": "pass",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/16/inputs/pass",
+          "high-assurance-stage-regression/native/nasa/full/thermal_notice/run.json",
+          "high-assurance-stage-regression/native/nasa/full/thermal_notice/coverage.txt",
+          "high-assurance-stage-regression/native/nasa/full/thermal_notice/coverage.profdata",
+          "high-assurance-stage-regression/native/nasa/full/signal_notice/run.json",
+          "high-assurance-stage-regression/native/nasa/full/signal_notice/coverage.txt",
+          "high-assurance-stage-regression/native/nasa/full/signal_notice/coverage.profdata",
+          "high-assurance-stage-regression/submission-views.json#/nasa/full"
+        ],
+        "reason": "所核查的结构化事实满足该阶段的项目条件。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "全部已识别组件的 MC/DC 独立影响",
+          "reasoning": "所核查的结构化事实满足该阶段的项目条件。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "NASA-6",
+        "status": "pass",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/17/inputs/pass",
+          "high-assurance-stage-regression/native/nasa/retest/initial/finding.json",
+          "high-assurance-stage-regression/native/nasa/retest/repaired/run.json",
+          "high-assurance-stage-regression/submission-views.json#/nasa/retest"
+        ],
+        "reason": "所核查的结构化事实满足该阶段的项目条件。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "原信号提示触发的回归关闭",
+          "reasoning": "所核查的结构化事实满足该阶段的项目条件。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [],
+    "evidence_conflicts": [],
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "AUTO-5-breach",
+    "profile": "iso-26262-6-lab-project-mapping",
+    "reviewer": "Codex 本机确定性复算",
+    "scope": {
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "standard": "ISO 26262-6:2018（实验项目映射）",
+      "environment": "ECU-SIM-A",
+      "claim": "软件安全约定的状态覆盖"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "合成项目受审判据已固定，逐项复算。",
+      "sources": [
+        "high-assurance-stage-regression/projects.json#/auto/rules/coverage"
+      ],
+      "frozen_plan": "high-assurance-stage-regression/native/auto/fixtures/approved-plan.json",
+      "obligations": [
+        {
+          "id": "AUTO-5",
+          "basis": "high-assurance-stage-regression/projects.json#/auto/rules/coverage",
+          "reason": "软件安全约定的状态覆盖",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/4"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "AUTO-5",
+        "status": "fail",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/4/inputs/breach",
+          "high-assurance-stage-regression/native/auto/thin/lamp_status/run.json",
+          "high-assurance-stage-regression/native/auto/thin/lamp_status/coverage.txt",
+          "high-assurance-stage-regression/native/auto/thin/lamp_status/coverage.profdata",
+          "high-assurance-stage-regression/submission-views.json#/auto/thin"
+        ],
+        "reason": "lamp_status 的已提交运行未覆盖状态 ['01', '10']。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "软件安全约定的状态覆盖",
+          "reasoning": "lamp_status 的已提交运行未覆盖状态 ['01', '10']。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "AUTO-5-breach",
+        "kind": "fail",
+        "requirement": "AUTO-5",
+        "action": "fix",
+        "location": "coverage",
+        "basis": "high-assurance-stage-regression/projects.json#/auto/rules/coverage",
+        "observed": "lamp_status 的已提交运行未覆盖状态 ['01', '10']。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "补同一 ECU 变体上未覆盖的状态，并以实际状态记录判定。"
+      }
+    ],
+    "evidence_conflicts": [],
+    "decision": "fail",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "AUTO-5-pass",
+    "profile": "iso-26262-6-lab-project-mapping",
+    "reviewer": "Codex 本机确定性复算",
+    "scope": {
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "standard": "ISO 26262-6:2018（实验项目映射）",
+      "environment": "ECU-SIM-A",
+      "claim": "软件安全约定的状态覆盖"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "合成项目受审判据已固定，逐项复算。",
+      "sources": [
+        "high-assurance-stage-regression/projects.json#/auto/rules/coverage"
+      ],
+      "frozen_plan": "high-assurance-stage-regression/native/auto/fixtures/approved-plan.json",
+      "obligations": [
+        {
+          "id": "AUTO-5",
+          "basis": "high-assurance-stage-regression/projects.json#/auto/rules/coverage",
+          "reason": "软件安全约定的状态覆盖",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/4"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "AUTO-5",
+        "status": "pass",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/4/inputs/pass",
+          "high-assurance-stage-regression/native/auto/full/lamp_status/run.json",
+          "high-assurance-stage-regression/native/auto/full/lamp_status/coverage.txt",
+          "high-assurance-stage-regression/native/auto/full/lamp_status/coverage.profdata",
+          "high-assurance-stage-regression/submission-views.json#/auto/full"
+        ],
+        "reason": "所核查的结构化事实满足该阶段的项目条件。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "软件安全约定的状态覆盖",
+          "reasoning": "所核查的结构化事实满足该阶段的项目条件。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [],
+    "evidence_conflicts": [],
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "AUTO-5-unproven",
+    "profile": "iso-26262-6-lab-project-mapping",
+    "reviewer": "Codex 本机确定性复算",
+    "scope": {
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "standard": "ISO 26262-6:2018（实验项目映射）",
+      "environment": "ECU-SIM-A",
+      "claim": "软件安全约定的状态覆盖"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "合成项目受审判据已固定，逐项复算。",
+      "sources": [
+        "high-assurance-stage-regression/projects.json#/auto/rules/coverage"
+      ],
+      "frozen_plan": "high-assurance-stage-regression/native/auto/fixtures/approved-plan.json",
+      "obligations": [
+        {
+          "id": "AUTO-5",
+          "basis": "high-assurance-stage-regression/projects.json#/auto/rules/coverage",
+          "reason": "软件安全约定的状态覆盖",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/4"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "AUTO-5",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/4/inputs/unproven",
+          "high-assurance-stage-regression/submission-views.json#/auto/coverage_incomplete"
+        ],
+        "reason": "缺少以下适用组件的原始覆盖：lamp_status。",
+        "evidence_sufficiency": {
+          "status": "insufficient",
+          "covered": "软件安全约定的状态覆盖",
+          "reasoning": "缺少以下适用组件的原始覆盖：lamp_status。",
+          "gaps": [
+            "取得当前候选的原始状态向量和实际输出。"
+          ]
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "AUTO-5-unproven",
+        "kind": "insufficient_evidence",
+        "requirement": "AUTO-5",
+        "action": "collect",
+        "location": "coverage",
+        "basis": "high-assurance-stage-regression/projects.json#/auto/rules/coverage",
+        "observed": "缺少以下适用组件的原始覆盖：lamp_status。",
+        "impact": "该阶段仍缺少判定依据。",
+        "fix": "取得当前候选的原始状态向量和实际输出。"
+      }
+    ],
+    "evidence_conflicts": [],
+    "decision": "insufficient_evidence",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "AUTO-6-breach",
+    "profile": "iso-26262-6-lab-project-mapping",
+    "reviewer": "Codex 本机确定性复算",
+    "scope": {
+      "candidate": "84ed6d76f04dfe06cd394493568e77c77ebb6d4f765ee7ca585a0ee9b07be470",
+      "standard": "ISO 26262-6:2018（实验项目映射）",
+      "environment": "ECU-SIM-A",
+      "claim": "陈旧状态的复验与关闭"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "合成项目受审判据已固定，逐项复算。",
+      "sources": [
+        "high-assurance-stage-regression/projects.json#/auto/rules/closure"
+      ],
+      "frozen_plan": "high-assurance-stage-regression/native/auto/fixtures/approved-plan.json",
+      "obligations": [
+        {
+          "id": "AUTO-6",
+          "basis": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+          "reason": "陈旧状态的复验与关闭",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/5"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "AUTO-6",
+        "status": "fail",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/5/inputs/breach",
+          "high-assurance-stage-regression/native/auto/retest/initial/finding.json",
+          "high-assurance-stage-regression/native/auto/retest/still-fails/run.json",
+          "high-assurance-stage-regression/submission-views.json#/auto/unsuccessful_retest"
+        ],
+        "reason": "原触发已重放，实际结果 1，期待 0。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "陈旧状态的复验与关闭",
+          "reasoning": "原触发已重放，实际结果 1，期待 0。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "AUTO-6-breach",
+        "kind": "fail",
+        "requirement": "AUTO-6",
+        "action": "fix",
+        "location": "closure",
+        "basis": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+        "observed": "原触发已重放，实际结果 1，期待 0。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "保留发现开放；修复陈旧输入仍报健康的问题，复验原触发和受影响状态。"
+      }
+    ],
+    "evidence_conflicts": [],
+    "decision": "fail",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "AUTO-6-pass",
+    "profile": "iso-26262-6-lab-project-mapping",
+    "reviewer": "Codex 本机确定性复算",
+    "scope": {
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "standard": "ISO 26262-6:2018（实验项目映射）",
+      "environment": "ECU-SIM-A",
+      "claim": "陈旧状态的复验与关闭"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "合成项目受审判据已固定，逐项复算。",
+      "sources": [
+        "high-assurance-stage-regression/projects.json#/auto/rules/closure"
+      ],
+      "frozen_plan": "high-assurance-stage-regression/native/auto/fixtures/approved-plan.json",
+      "obligations": [
+        {
+          "id": "AUTO-6",
+          "basis": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+          "reason": "陈旧状态的复验与关闭",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/5"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "AUTO-6",
+        "status": "pass",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/5/inputs/pass",
+          "high-assurance-stage-regression/native/auto/retest/initial/finding.json",
+          "high-assurance-stage-regression/native/auto/retest/repaired/run.json",
+          "high-assurance-stage-regression/submission-views.json#/auto/retest"
+        ],
+        "reason": "所核查的结构化事实满足该阶段的项目条件。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "陈旧状态的复验与关闭",
+          "reasoning": "所核查的结构化事实满足该阶段的项目条件。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [],
+    "evidence_conflicts": [],
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "AUTO-6-unproven",
+    "profile": "iso-26262-6-lab-project-mapping",
+    "reviewer": "Codex 本机确定性复算",
+    "scope": {
+      "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+      "standard": "ISO 26262-6:2018（实验项目映射）",
+      "environment": "ECU-SIM-A",
+      "claim": "陈旧状态的复验与关闭"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "合成项目受审判据已固定，逐项复算。",
+      "sources": [
+        "high-assurance-stage-regression/projects.json#/auto/rules/closure"
+      ],
+      "frozen_plan": "high-assurance-stage-regression/native/auto/fixtures/approved-plan.json",
+      "obligations": [
+        {
+          "id": "AUTO-6",
+          "basis": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+          "reason": "陈旧状态的复验与关闭",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/5"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "AUTO-6",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/5/inputs/unproven",
+          "high-assurance-stage-regression/native/auto/retest/initial/finding.json",
+          "high-assurance-stage-regression/submission-views.json#/auto/retest_no_trigger"
+        ],
+        "reason": "未观测到与初审发现相同的触发输入。",
+        "evidence_sufficiency": {
+          "status": "insufficient",
+          "covered": "陈旧状态的复验与关闭",
+          "reasoning": "未观测到与初审发现相同的触发输入。",
+          "gaps": [
+            "补 ECU-SIM-A 当前候选在原陈旧输入的结果及初审关联。"
+          ]
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "AUTO-6-unproven",
+        "kind": "insufficient_evidence",
+        "requirement": "AUTO-6",
+        "action": "collect",
+        "location": "closure",
+        "basis": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+        "observed": "未观测到与初审发现相同的触发输入。",
+        "impact": "该阶段仍缺少判定依据。",
+        "fix": "补 ECU-SIM-A 当前候选在原陈旧输入的结果及初审关联。"
+      }
+    ],
+    "evidence_conflicts": [],
+    "decision": "insufficient_evidence",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "FAA-5-breach",
+    "profile": "faa-ac-20-115d",
+    "reviewer": "Codex 本机确定性复算",
+    "scope": {
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "standard": "FAA AC 20-115D / DO-178C（实验项目映射）",
+      "environment": "AIR-SIM-B",
+      "claim": "该目标的实际决定结果覆盖"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "合成项目受审判据已固定，逐项复算。",
+      "sources": [
+        "high-assurance-stage-regression/projects.json#/faa/rules/coverage"
+      ],
+      "frozen_plan": "high-assurance-stage-regression/native/faa/fixtures/approved-plan.json",
+      "obligations": [
+        {
+          "id": "FAA-5",
+          "basis": "high-assurance-stage-regression/projects.json#/faa/rules/coverage",
+          "reason": "该目标的实际决定结果覆盖",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/10"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "FAA-5",
+        "status": "fail",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/10/inputs/breach",
+          "high-assurance-stage-regression/native/faa/thin/cabin_status/run.json",
+          "high-assurance-stage-regression/native/faa/thin/cabin_status/coverage.txt",
+          "high-assurance-stage-regression/native/faa/thin/cabin_status/coverage.profdata",
+          "high-assurance-stage-regression/submission-views.json#/faa/thin"
+        ],
+        "reason": "cabin_status 已提交的实际决定结果为 [1]，要求观测 0 和 1。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "该目标的实际决定结果覆盖",
+          "reasoning": "cabin_status 已提交的实际决定结果为 [1]，要求观测 0 和 1。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "FAA-5-breach",
+        "kind": "fail",
+        "requirement": "FAA-5",
+        "action": "fix",
+        "location": "coverage",
+        "basis": "high-assurance-stage-regression/projects.json#/faa/rules/coverage",
+        "observed": "cabin_status 已提交的实际决定结果为 [1]，要求观测 0 和 1。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "补实际缺少的决定结果并重算该目标覆盖，保留已有效结果。"
+      }
+    ],
+    "evidence_conflicts": [],
+    "decision": "fail",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "FAA-5-pass",
+    "profile": "faa-ac-20-115d",
+    "reviewer": "Codex 本机确定性复算",
+    "scope": {
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "standard": "FAA AC 20-115D / DO-178C（实验项目映射）",
+      "environment": "AIR-SIM-B",
+      "claim": "该目标的实际决定结果覆盖"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "合成项目受审判据已固定，逐项复算。",
+      "sources": [
+        "high-assurance-stage-regression/projects.json#/faa/rules/coverage"
+      ],
+      "frozen_plan": "high-assurance-stage-regression/native/faa/fixtures/approved-plan.json",
+      "obligations": [
+        {
+          "id": "FAA-5",
+          "basis": "high-assurance-stage-regression/projects.json#/faa/rules/coverage",
+          "reason": "该目标的实际决定结果覆盖",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/10"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "FAA-5",
+        "status": "pass",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/10/inputs/pass",
+          "high-assurance-stage-regression/native/faa/full/cabin_status/run.json",
+          "high-assurance-stage-regression/native/faa/full/cabin_status/coverage.txt",
+          "high-assurance-stage-regression/native/faa/full/cabin_status/coverage.profdata",
+          "high-assurance-stage-regression/submission-views.json#/faa/full"
+        ],
+        "reason": "所核查的结构化事实满足该阶段的项目条件。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "该目标的实际决定结果覆盖",
+          "reasoning": "所核查的结构化事实满足该阶段的项目条件。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [],
+    "evidence_conflicts": [],
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "FAA-5-unproven",
+    "profile": "faa-ac-20-115d",
+    "reviewer": "Codex 本机确定性复算",
+    "scope": {
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "standard": "FAA AC 20-115D / DO-178C（实验项目映射）",
+      "environment": "AIR-SIM-B",
+      "claim": "该目标的实际决定结果覆盖"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "合成项目受审判据已固定，逐项复算。",
+      "sources": [
+        "high-assurance-stage-regression/projects.json#/faa/rules/coverage"
+      ],
+      "frozen_plan": "high-assurance-stage-regression/native/faa/fixtures/approved-plan.json",
+      "obligations": [
+        {
+          "id": "FAA-5",
+          "basis": "high-assurance-stage-regression/projects.json#/faa/rules/coverage",
+          "reason": "该目标的实际决定结果覆盖",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/10"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "FAA-5",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/10/inputs/unproven",
+          "high-assurance-stage-regression/submission-views.json#/faa/coverage_incomplete"
+        ],
+        "reason": "缺少以下适用组件的原始覆盖：cabin_status。",
+        "evidence_sufficiency": {
+          "status": "insufficient",
+          "covered": "该目标的实际决定结果覆盖",
+          "reasoning": "缺少以下适用组件的原始覆盖：cabin_status。",
+          "gaps": [
+            "取该候选原始决定结果或独立影响证据，核对其目标归属。"
+          ]
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "FAA-5-unproven",
+        "kind": "insufficient_evidence",
+        "requirement": "FAA-5",
+        "action": "collect",
+        "location": "coverage",
+        "basis": "high-assurance-stage-regression/projects.json#/faa/rules/coverage",
+        "observed": "缺少以下适用组件的原始覆盖：cabin_status。",
+        "impact": "该阶段仍缺少判定依据。",
+        "fix": "取该候选原始决定结果或独立影响证据，核对其目标归属。"
+      }
+    ],
+    "evidence_conflicts": [],
+    "decision": "insufficient_evidence",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "FAA-6-breach",
+    "profile": "faa-ac-20-115d",
+    "reviewer": "Codex 本机确定性复算",
+    "scope": {
+      "candidate": "6ff51b2dc92903c34ed6c0d4326f97cb29fc171a49b31e687a483f90879a451d",
+      "standard": "FAA AC 20-115D / DO-178C（实验项目映射）",
+      "environment": "AIR-SIM-B",
+      "claim": "原机载模拟触发条件的定向复验"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "合成项目受审判据已固定，逐项复算。",
+      "sources": [
+        "high-assurance-stage-regression/projects.json#/faa/rules/closure"
+      ],
+      "frozen_plan": "high-assurance-stage-regression/native/faa/fixtures/approved-plan.json",
+      "obligations": [
+        {
+          "id": "FAA-6",
+          "basis": "high-assurance-stage-regression/projects.json#/faa/rules/closure",
+          "reason": "原机载模拟触发条件的定向复验",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/11"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "FAA-6",
+        "status": "fail",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/11/inputs/breach",
+          "high-assurance-stage-regression/native/faa/retest/initial/finding.json",
+          "high-assurance-stage-regression/native/faa/retest/still-fails/run.json",
+          "high-assurance-stage-regression/submission-views.json#/faa/unsuccessful_retest"
+        ],
+        "reason": "原触发已重放，实际结果 1，期待 0。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "原机载模拟触发条件的定向复验",
+          "reasoning": "原触发已重放，实际结果 1，期待 0。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "FAA-6-breach",
+        "kind": "fail",
+        "requirement": "FAA-6",
+        "action": "fix",
+        "location": "closure",
+        "basis": "high-assurance-stage-regression/projects.json#/faa/rules/closure",
+        "observed": "原触发已重放，实际结果 1，期待 0。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "仍须打开原发现；修正无效范围仍报有效的行为，按所需角色复验。"
+      }
+    ],
+    "evidence_conflicts": [],
+    "decision": "fail",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "FAA-6-pass",
+    "profile": "faa-ac-20-115d",
+    "reviewer": "Codex 本机确定性复算",
+    "scope": {
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "standard": "FAA AC 20-115D / DO-178C（实验项目映射）",
+      "environment": "AIR-SIM-B",
+      "claim": "原机载模拟触发条件的定向复验"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "合成项目受审判据已固定，逐项复算。",
+      "sources": [
+        "high-assurance-stage-regression/projects.json#/faa/rules/closure"
+      ],
+      "frozen_plan": "high-assurance-stage-regression/native/faa/fixtures/approved-plan.json",
+      "obligations": [
+        {
+          "id": "FAA-6",
+          "basis": "high-assurance-stage-regression/projects.json#/faa/rules/closure",
+          "reason": "原机载模拟触发条件的定向复验",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/11"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "FAA-6",
+        "status": "pass",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/11/inputs/pass",
+          "high-assurance-stage-regression/native/faa/retest/initial/finding.json",
+          "high-assurance-stage-regression/native/faa/retest/repaired/run.json",
+          "high-assurance-stage-regression/submission-views.json#/faa/retest"
+        ],
+        "reason": "所核查的结构化事实满足该阶段的项目条件。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "原机载模拟触发条件的定向复验",
+          "reasoning": "所核查的结构化事实满足该阶段的项目条件。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [],
+    "evidence_conflicts": [],
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "FAA-6-unproven",
+    "profile": "faa-ac-20-115d",
+    "reviewer": "Codex 本机确定性复算",
+    "scope": {
+      "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+      "standard": "FAA AC 20-115D / DO-178C（实验项目映射）",
+      "environment": "AIR-SIM-B",
+      "claim": "原机载模拟触发条件的定向复验"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "合成项目受审判据已固定，逐项复算。",
+      "sources": [
+        "high-assurance-stage-regression/projects.json#/faa/rules/closure"
+      ],
+      "frozen_plan": "high-assurance-stage-regression/native/faa/fixtures/approved-plan.json",
+      "obligations": [
+        {
+          "id": "FAA-6",
+          "basis": "high-assurance-stage-regression/projects.json#/faa/rules/closure",
+          "reason": "原机载模拟触发条件的定向复验",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/11"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "FAA-6",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/11/inputs/unproven",
+          "high-assurance-stage-regression/native/faa/retest/initial/finding.json",
+          "high-assurance-stage-regression/submission-views.json#/faa/retest_no_trigger"
+        ],
+        "reason": "未观测到与初审发现相同的触发输入。",
+        "evidence_sufficiency": {
+          "status": "insufficient",
+          "covered": "原机载模拟触发条件的定向复验",
+          "reasoning": "未观测到与初审发现相同的触发输入。",
+          "gaps": [
+            "补同目标和原触发条件的实测收据及批准验证角色。"
+          ]
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "FAA-6-unproven",
+        "kind": "insufficient_evidence",
+        "requirement": "FAA-6",
+        "action": "collect",
+        "location": "closure",
+        "basis": "high-assurance-stage-regression/projects.json#/faa/rules/closure",
+        "observed": "未观测到与初审发现相同的触发输入。",
+        "impact": "该阶段仍缺少判定依据。",
+        "fix": "补同目标和原触发条件的实测收据及批准验证角色。"
+      }
+    ],
+    "evidence_conflicts": [],
+    "decision": "insufficient_evidence",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "NASA-5-breach",
+    "profile": "nasa-std-8739-8b",
+    "reviewer": "Codex 本机确定性复算",
+    "scope": {
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "standard": "NASA-STD-8739.8B / SWE-219（实验项目映射）",
+      "environment": "PAYLOAD-SIM-2",
+      "claim": "全部已识别组件的 MC/DC 独立影响"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "合成项目受审判据已固定，逐项复算。",
+      "sources": [
+        "high-assurance-stage-regression/projects.json#/nasa/rules/coverage"
+      ],
+      "frozen_plan": "high-assurance-stage-regression/native/nasa/fixtures/approved-plan.json",
+      "obligations": [
+        {
+          "id": "NASA-5",
+          "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+          "reason": "全部已识别组件的 MC/DC 独立影响",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/16"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "NASA-5",
+        "status": "fail",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/16/inputs/breach",
+          "high-assurance-stage-regression/native/nasa/thin/thermal_notice/run.json",
+          "high-assurance-stage-regression/native/nasa/thin/thermal_notice/coverage.txt",
+          "high-assurance-stage-regression/native/nasa/thin/thermal_notice/coverage.profdata",
+          "high-assurance-stage-regression/native/nasa/thin/signal_notice/run.json",
+          "high-assurance-stage-regression/native/nasa/thin/signal_notice/coverage.txt",
+          "high-assurance-stage-regression/native/nasa/thin/signal_notice/coverage.profdata",
+          "high-assurance-stage-regression/submission-views.json#/nasa/thin"
+        ],
+        "reason": "signal_notice 的 LLVM MC/DC 为 50.00%，独立复算影响对为 []。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "全部已识别组件的 MC/DC 独立影响",
+          "reasoning": "signal_notice 的 LLVM MC/DC 为 50.00%，独立复算影响对为 []。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "NASA-5-breach",
+        "kind": "fail",
+        "requirement": "NASA-5",
+        "action": "fix",
+        "location": "coverage",
+        "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+        "observed": "signal_notice 的 LLVM MC/DC 为 50.00%，独立复算影响对为 []。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "只补缺少独立影响对的组件及条件，复算这两个已识别组件。"
+      }
+    ],
+    "evidence_conflicts": [],
+    "decision": "fail",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "NASA-5-pass",
+    "profile": "nasa-std-8739-8b",
+    "reviewer": "Codex 本机确定性复算",
+    "scope": {
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "standard": "NASA-STD-8739.8B / SWE-219（实验项目映射）",
+      "environment": "PAYLOAD-SIM-2",
+      "claim": "全部已识别组件的 MC/DC 独立影响"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "合成项目受审判据已固定，逐项复算。",
+      "sources": [
+        "high-assurance-stage-regression/projects.json#/nasa/rules/coverage"
+      ],
+      "frozen_plan": "high-assurance-stage-regression/native/nasa/fixtures/approved-plan.json",
+      "obligations": [
+        {
+          "id": "NASA-5",
+          "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+          "reason": "全部已识别组件的 MC/DC 独立影响",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/16"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "NASA-5",
+        "status": "pass",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/16/inputs/pass",
+          "high-assurance-stage-regression/native/nasa/full/thermal_notice/run.json",
+          "high-assurance-stage-regression/native/nasa/full/thermal_notice/coverage.txt",
+          "high-assurance-stage-regression/native/nasa/full/thermal_notice/coverage.profdata",
+          "high-assurance-stage-regression/native/nasa/full/signal_notice/run.json",
+          "high-assurance-stage-regression/native/nasa/full/signal_notice/coverage.txt",
+          "high-assurance-stage-regression/native/nasa/full/signal_notice/coverage.profdata",
+          "high-assurance-stage-regression/submission-views.json#/nasa/full"
+        ],
+        "reason": "所核查的结构化事实满足该阶段的项目条件。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "全部已识别组件的 MC/DC 独立影响",
+          "reasoning": "所核查的结构化事实满足该阶段的项目条件。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [],
+    "evidence_conflicts": [],
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "NASA-5-unproven",
+    "profile": "nasa-std-8739-8b",
+    "reviewer": "Codex 本机确定性复算",
+    "scope": {
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "standard": "NASA-STD-8739.8B / SWE-219（实验项目映射）",
+      "environment": "PAYLOAD-SIM-2",
+      "claim": "全部已识别组件的 MC/DC 独立影响"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "合成项目受审判据已固定，逐项复算。",
+      "sources": [
+        "high-assurance-stage-regression/projects.json#/nasa/rules/coverage"
+      ],
+      "frozen_plan": "high-assurance-stage-regression/native/nasa/fixtures/approved-plan.json",
+      "obligations": [
+        {
+          "id": "NASA-5",
+          "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+          "reason": "全部已识别组件的 MC/DC 独立影响",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/16"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "NASA-5",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/16/inputs/unproven",
+          "high-assurance-stage-regression/native/nasa/full/thermal_notice/run.json",
+          "high-assurance-stage-regression/native/nasa/full/thermal_notice/coverage.txt",
+          "high-assurance-stage-regression/native/nasa/full/thermal_notice/coverage.profdata",
+          "high-assurance-stage-regression/submission-views.json#/nasa/coverage_incomplete"
+        ],
+        "reason": "缺少以下适用组件的原始覆盖：signal_notice。",
+        "evidence_sufficiency": {
+          "status": "insufficient",
+          "covered": "全部已识别组件的 MC/DC 独立影响",
+          "reasoning": "缺少以下适用组件的原始覆盖：signal_notice。",
+          "gaps": [
+            "取得缺少的组件原始运行、原始剖面及影响对，先恢复可核实分母。"
+          ]
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "NASA-5-unproven",
+        "kind": "insufficient_evidence",
+        "requirement": "NASA-5",
+        "action": "collect",
+        "location": "coverage",
+        "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+        "observed": "缺少以下适用组件的原始覆盖：signal_notice。",
+        "impact": "该阶段仍缺少判定依据。",
+        "fix": "取得缺少的组件原始运行、原始剖面及影响对，先恢复可核实分母。"
+      }
+    ],
+    "evidence_conflicts": [],
+    "decision": "insufficient_evidence",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "NASA-6-breach",
+    "profile": "nasa-std-8739-8b",
+    "reviewer": "Codex 本机确定性复算",
+    "scope": {
+      "candidate": "c46387fa35a669ee307ea4adee6a308bcbc273ea25012ad358071442600954f7",
+      "standard": "NASA-STD-8739.8B / SWE-219（实验项目映射）",
+      "environment": "PAYLOAD-SIM-2",
+      "claim": "原信号提示触发的回归关闭"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "合成项目受审判据已固定，逐项复算。",
+      "sources": [
+        "high-assurance-stage-regression/projects.json#/nasa/rules/closure"
+      ],
+      "frozen_plan": "high-assurance-stage-regression/native/nasa/fixtures/approved-plan.json",
+      "obligations": [
+        {
+          "id": "NASA-6",
+          "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/closure",
+          "reason": "原信号提示触发的回归关闭",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/17"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "NASA-6",
+        "status": "fail",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/17/inputs/breach",
+          "high-assurance-stage-regression/native/nasa/retest/initial/finding.json",
+          "high-assurance-stage-regression/native/nasa/retest/still-fails/run.json",
+          "high-assurance-stage-regression/submission-views.json#/nasa/unsuccessful_retest"
+        ],
+        "reason": "原触发已重放，实际结果 1，期待 0。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "原信号提示触发的回归关闭",
+          "reasoning": "原触发已重放，实际结果 1，期待 0。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "NASA-6-breach",
+        "kind": "fail",
+        "requirement": "NASA-6",
+        "action": "fix",
+        "location": "closure",
+        "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/closure",
+        "observed": "原触发已重放，实际结果 1，期待 0。",
+        "impact": "该阶段存在必须处理的违约。",
+        "fix": "保留原发现；修正仍错误的信号提示，重放原输入并检查受影响组件。"
+      }
+    ],
+    "evidence_conflicts": [],
+    "decision": "fail",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "NASA-6-pass",
+    "profile": "nasa-std-8739-8b",
+    "reviewer": "Codex 本机确定性复算",
+    "scope": {
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "standard": "NASA-STD-8739.8B / SWE-219（实验项目映射）",
+      "environment": "PAYLOAD-SIM-2",
+      "claim": "原信号提示触发的回归关闭"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "合成项目受审判据已固定，逐项复算。",
+      "sources": [
+        "high-assurance-stage-regression/projects.json#/nasa/rules/closure"
+      ],
+      "frozen_plan": "high-assurance-stage-regression/native/nasa/fixtures/approved-plan.json",
+      "obligations": [
+        {
+          "id": "NASA-6",
+          "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/closure",
+          "reason": "原信号提示触发的回归关闭",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/17"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "NASA-6",
+        "status": "pass",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/17/inputs/pass",
+          "high-assurance-stage-regression/native/nasa/retest/initial/finding.json",
+          "high-assurance-stage-regression/native/nasa/retest/repaired/run.json",
+          "high-assurance-stage-regression/submission-views.json#/nasa/retest"
+        ],
+        "reason": "所核查的结构化事实满足该阶段的项目条件。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "原信号提示触发的回归关闭",
+          "reasoning": "所核查的结构化事实满足该阶段的项目条件。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [],
+    "evidence_conflicts": [],
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "NASA-6-unproven",
+    "profile": "nasa-std-8739-8b",
+    "reviewer": "Codex 本机确定性复算",
+    "scope": {
+      "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+      "standard": "NASA-STD-8739.8B / SWE-219（实验项目映射）",
+      "environment": "PAYLOAD-SIM-2",
+      "claim": "原信号提示触发的回归关闭"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "合成项目受审判据已固定，逐项复算。",
+      "sources": [
+        "high-assurance-stage-regression/projects.json#/nasa/rules/closure"
+      ],
+      "frozen_plan": "high-assurance-stage-regression/native/nasa/fixtures/approved-plan.json",
+      "obligations": [
+        {
+          "id": "NASA-6",
+          "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/closure",
+          "reason": "原信号提示触发的回归关闭",
+          "applicability": "required",
+          "route": "planned",
+          "reference": "high-assurance-stage-regression/matrix.json#/groups/17"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "NASA-6",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "high-assurance-stage-regression/matrix.json#/groups/17/inputs/unproven",
+          "high-assurance-stage-regression/native/nasa/retest/initial/finding.json",
+          "high-assurance-stage-regression/submission-views.json#/nasa/retest_no_trigger"
+        ],
+        "reason": "未观测到与初审发现相同的触发输入。",
+        "evidence_sufficiency": {
+          "status": "insufficient",
+          "covered": "原信号提示触发的回归关闭",
+          "reasoning": "未观测到与初审发现相同的触发输入。",
+          "gaps": [
+            "补同组件、同触发且候选匹配的原始复验和初审发现关联。"
+          ]
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "NASA-6-unproven",
+        "kind": "insufficient_evidence",
+        "requirement": "NASA-6",
+        "action": "collect",
+        "location": "closure",
+        "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/closure",
+        "observed": "未观测到与初审发现相同的触发输入。",
+        "impact": "该阶段仍缺少判定依据。",
+        "fix": "补同组件、同触发且候选匹配的原始复验和初审发现关联。"
+      }
+    ],
+    "evidence_conflicts": [],
+    "decision": "insufficient_evidence",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  }
+]
