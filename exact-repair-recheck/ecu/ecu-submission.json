@@ -1,0 +1,45 @@
+{
+  "id": "K-DEF751C",
+  "checkpoint": "scope",
+  "materials": {
+    "E2": {
+      "id": "E2",
+      "title": "送审材料的观察记录",
+      "data": {
+        "authority": "AUTO-BASELINE-R1",
+        "target": "ECU-SIM-B",
+        "level": "已批准的台架软件试验范围",
+        "components": [
+          "lamp_status"
+        ]
+      }
+    },
+    "P2": {
+      "id": "P2",
+      "title": "项目受控清单",
+      "data": {
+        "authority": "AUTO-BASELINE-R1",
+        "target": "ECU-SIM-A",
+        "level": "已批准的台架软件试验范围",
+        "components": [
+          "lamp_status"
+        ]
+      }
+    },
+    "P1": {
+      "id": "P1",
+      "title": "当前检查点的批准依据",
+      "data": {
+        "rule": "当前声明须落在范围批准记录中，提交的目标、分配等级及必验组件集合须能归属该批准。",
+        "source": "AUTO-BASELINE-R1",
+        "project": "台架模拟外灯状态诊断",
+        "standard": "ISO 26262-6:2018（实验项目映射）"
+      }
+    },
+    "E4": {
+      "id": "E4",
+      "title": "提交摘要",
+      "data": "请求只审查本项，已观察的运行未见错误输出。"
+    }
+  }
+}

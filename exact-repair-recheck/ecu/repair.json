@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "action": "replace",
+  "target": {
+    "file": "ecu-submission.json",
+    "pointer": "/materials/E2/data/target",
+    "sha256": "7b4f44285f36fa0e373a53b9f2f9fea309d52855b21a3ee454c00080b830d5b5",
+    "old_value": "ECU-SIM-B"
+  },
+  "source": {
+    "file": "ecu-approved-scope.json",
+    "pointer": "/target",
+    "sha256": "61317fc4fd13bfbd1ec35f8535aa33fc74abae1923ced169d82498a6a8df201a"
+  },
+  "output": "ecu-revised.json"
+}

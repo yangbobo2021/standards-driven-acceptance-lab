@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[原四案的精确整改定位复测](exact-repair-recheck/REPORT.md)实写 ECU 补件副本，检查含糊指令会否产生写入，并复算 NASA 和 FAA 的阻断条件。
+
 [原四案的反向补件盲审](reverse-supplement-blind/REPORT.md)检查不同运行的角色补件、缺原始向量表、错误编号映射，以及 FAA 迟批时能否继续阻断。
 
 [四案补证绑定与覆盖向量复测](supplement-handoff-recheck/REPORT.md)保存新版规则的两次独立接手、同次运行身份核对和 LLVM 原始编号映射。

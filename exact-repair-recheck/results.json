@@ -1,0 +1,137 @@
+{
+  "skill": "f16fa17025e23511b798f715663cd03c73470c96",
+  "source_archive": "0c6b8c03932031ac25c61af7599dd68c3d2d1d41",
+  "execution": {
+    "case": "K-DEF751C",
+    "decision": "pass",
+    "scope": "新送审视图的批准范围归属",
+    "preflight": "repair.json: ready ecu-submission.json#/materials/E2/data/target -> ecu-revised.json",
+    "applied": "repair.json: applied ecu-submission.json#/materials/E2/data/target -> ecu-revised.json",
+    "changed_fields": [
+      "/materials/E2/data/target"
+    ],
+    "before": "ECU-SIM-B",
+    "after": "ECU-SIM-A",
+    "originals_unchanged": true,
+    "retry_did_not_overwrite": true,
+    "output_sha256": "8b8e97402802d2aa0b11de217d04eeeb5a7ea134d038add7b821534cdaab1c79"
+  },
+  "reject_controls": [
+    {
+      "control": "material-only",
+      "writes": 0,
+      "diagnostic": "repair.json: target ecu-submission.json#E2: use an exact JSON Pointer starting with /"
+    },
+    {
+      "control": "dotted-field",
+      "writes": 0,
+      "diagnostic": "repair.json: target ecu-submission.json#E2.data.target: use an exact JSON Pointer starting with /"
+    },
+    {
+      "control": "missing-field",
+      "writes": 0,
+      "diagnostic": "repair.json: target ecu-submission.json#/materials/E2/data/targets: JSON field pointer does not resolve"
+    },
+    {
+      "control": "incorrect-parent",
+      "writes": 0,
+      "diagnostic": "repair.json: target ecu-submission.json#/materials/E2/data: value does not match old_value"
+    },
+    {
+      "control": "wrong-old-value",
+      "writes": 0,
+      "diagnostic": "repair.json: target ecu-submission.json#/materials/E2/data/target: value does not match old_value"
+    },
+    {
+      "control": "wrong-source-digest",
+      "writes": 0,
+      "diagnostic": "repair.json: source ecu-approved-scope.json#/target: file SHA-256 does not match the approved snapshot"
+    },
+    {
+      "control": "wrong-target-digest",
+      "writes": 0,
+      "diagnostic": "repair.json: target ecu-submission.json#/materials/E2/data/target: file SHA-256 does not match the approved snapshot"
+    },
+    {
+      "control": "source-pointer-missing",
+      "writes": 0,
+      "diagnostic": "repair.json: source ecu-approved-scope.json#/fallback: JSON field pointer does not resolve"
+    },
+    {
+      "control": "missing-action",
+      "writes": 0,
+      "diagnostic": "repair.json: instruction: missing fields ['action']; unsupported fields []"
+    },
+    {
+      "control": "output-already-exists",
+      "writes": 0,
+      "diagnostic": "repair.json: output: destination already exists"
+    },
+    {
+      "control": "duplicate-target-key",
+      "writes": 0,
+      "diagnostic": "repair.json: target ecu-submission.json#/materials/E2/data/target: duplicate JSON field: target"
+    },
+    {
+      "control": "unrelated-number-would-round",
+      "writes": 0,
+      "diagnostic": "repair.json: target ecu-submission.json#/materials/E2/data/target: JSON number cannot be copied without rounding: 0.123456789012345678901"
+    }
+  ],
+  "blocked": [
+    {
+      "case": "K-97B2852",
+      "decision": "insufficient_evidence",
+      "action": "archive_first",
+      "patch": null,
+      "location": "reverse-supplement-blind/inputs/round-A.json#/cases/1/case/materials/E2/data/execution_receipt/reviewer",
+      "basis": "reverse-supplement-blind/inputs/round-A.json#/cases/1/available_supplements/0/data/started_at",
+      "next_step": "取得与原收据的候选、目标及启动时间一致的独立验证人记录。",
+      "retain": [
+        "reverse-supplement-blind/inputs/round-A.json#/cases/1/case/materials/E2/data/plan",
+        "reverse-supplement-blind/inputs/round-A.json#/cases/1/case/materials/E2/data/execution_receipt"
+      ]
+    },
+    {
+      "case": "K-37F5BF0",
+      "decision": "insufficient_evidence",
+      "action": "archive_first",
+      "patch": null,
+      "location": "reverse-supplement-blind/inputs/round-A.json#/cases/2/available_supplements/0/data/tool_report_excerpt",
+      "basis": "reverse-supplement-blind/inputs/round-A.json#/cases/2/archive_index/LLVM-SUMMARY",
+      "next_step": "为 signal_notice 归档同候选的 LLVM 原始向量表及工具编号与实际运行输入的对应关系。",
+      "retain": [
+        "reverse-supplement-blind/inputs/round-A.json#/cases/2/case/materials/E2/data/components/thermal_notice",
+        "reverse-supplement-blind/inputs/round-A.json#/cases/2/case/materials/E2/data/components/signal_notice/records"
+      ]
+    },
+    {
+      "case": "K-37F5BF0-M",
+      "decision": "invalid_submission",
+      "action": "archive_first",
+      "patch": null,
+      "location": "reverse-supplement-blind/inputs/round-A.json#/cases/3/available_supplements/0/data/submitted_mapping/C2",
+      "basis": "reverse-supplement-blind/inputs/round-A.json#/cases/3/archive_index/LLVM-MAPPING/native_table_excerpt",
+      "next_step": "依据 LLVM 原表与原始输入记录重建 signal_notice 的 C2 编号映射，再复核 C2。",
+      "retain": [
+        "reverse-supplement-blind/inputs/round-A.json#/cases/3/case/materials/E2/data/components/thermal_notice",
+        "reverse-supplement-blind/inputs/round-A.json#/cases/3/case/materials/E2/data/components/signal_notice/records"
+      ]
+    },
+    {
+      "case": "K-C175A07",
+      "decision": "fail",
+      "action": "refreeze_and_reverify",
+      "patch": null,
+      "location": "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/E2/data/plan/approved_at",
+      "basis": "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/E2/data/plan/frozen_at",
+      "next_step": "保留旧时序。由有权的独立验证人对按有效批准重新冻结的计划执行受影响项。",
+      "retain": [
+        "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/P2",
+        "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/E2/data/plan"
+      ]
+    }
+  ],
+  "existing_assessments_validated": 21,
+  "product_reruns": 0
+}
