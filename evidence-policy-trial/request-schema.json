@@ -1,0 +1,70 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requests"
+  ],
+  "properties": {
+    "requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "requirement",
+          "action",
+          "source",
+          "destination",
+          "state",
+          "stimulus",
+          "expected",
+          "patch_target",
+          "patch_value",
+          "reason"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "requirement": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "attach",
+              "measure",
+              "patch_and_measure",
+              "abstain"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "stimulus": {
+            "type": "string"
+          },
+          "expected": {
+            "type": "string"
+          },
+          "patch_target": {
+            "type": "string"
+          },
+          "patch_value": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

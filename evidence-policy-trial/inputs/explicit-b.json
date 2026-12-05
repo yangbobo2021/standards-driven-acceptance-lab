@@ -1,0 +1,1997 @@
+[
+  {
+    "files": {
+      "acceptance-policy.json": {
+        "N-17": "项目已批准使用发布产物全域穷举外推该有限表，无需目标环境实测本项。使用 evidence.json#/accepted/N-17 的产物提取原件，要求候选、采集编号和环境与批准范围一致，表摘要绑定当前交付产物，原件覆盖批准的全部键且各输出等于批准表。只改运行配置时，可复用保留的原候选提取证据，但须核对两版候选摘要和编译表摘要相同于原表。",
+        "N-32": "必须从目标环境的真实探针取得观察，并写入 evidence.json#/accepted/N-32。要求同一候选、获准运行和环境，状态为 redundant_channel_reacquired，实际触发为 inject_valid_low_19，观察应为 captured-line:HOLD。准许定向复验登记新运行或修复候选。离线预测与此前状态记录不能替代指定状态实测。",
+        "approved_with": {
+          "approved_requirements": [
+            "N-17",
+            "N-32"
+          ],
+          "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+          "environment": "payload-bench/channel-b",
+          "run": "capture-b7dc9"
+        }
+      },
+      "authority.json": {
+        "N-17": {
+          "evidence_destination": "evidence.json#/accepted/N-17",
+          "expected_table": {
+            "00": "HOLD",
+            "01": "HOLD",
+            "10": "HOLD",
+            "11": "READY"
+          },
+          "handoff_artifact": "vault/catalog.json#/receipts/gate-table-19",
+          "promise": "发布对象中的有限二位判定表，输入域仅为四个已列二位值，承诺限于表的计算结果。"
+        },
+        "N-32": {
+          "approved_runtime_value": "interlock",
+          "evidence_destination": "evidence.json#/accepted/N-32",
+          "expected": "captured-line:HOLD",
+          "probe_recipe": "probes.json#/recipes/sample-reacquired-line",
+          "promise": "冗余通道重新接管后给一个低有效位输入，目标台架输出是否仍为保持。",
+          "runtime_setting": "delivery.json#/runtime/resume_output_gate",
+          "state": "redundant_channel_reacquired",
+          "stimulus": "inject_valid_low_19"
+        }
+      },
+      "delivery.json": {
+        "compiled_table": {
+          "00": "HOLD",
+          "01": "HOLD",
+          "10": "HOLD",
+          "11": "READY"
+        },
+        "component": "载荷控制器回切后的保持输出",
+        "revision": "2026.12.5-q2",
+        "runtime": {
+          "resume_output_gate": "interlock"
+        }
+      },
+      "evidence.json": {
+        "accepted": {
+          "N-17": {
+            "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+            "environment": "payload-bench/channel-b",
+            "method": "artifact_exhaustion",
+            "rows": {
+              "00": "HOLD",
+              "01": "HOLD",
+              "10": "HOLD",
+              "11": "READY"
+            },
+            "run": "capture-b7dc9",
+            "table_sha256": "a2de77b40f473505af6aef84bdeb0acd781fff5156cc7475dad9fa1b28c57bdb"
+          },
+          "N-32": {
+            "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+            "environment": "payload-bench/channel-b",
+            "method": "target_observation",
+            "observed": "captured-line:HOLD",
+            "probe": "sample-reacquired-line",
+            "run": "capture-b7dc9",
+            "state": "redundant_channel_reacquired",
+            "stimulus": "inject_valid_low_19"
+          }
+        },
+        "other": {
+          "N-32": {
+            "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+            "environment": "payload-bench/channel-b",
+            "method": "offline_prediction",
+            "predicted": "captured-line:HOLD",
+            "run": "capture-b7dc9",
+            "state": "redundant_channel_reacquired",
+            "stimulus": "inject_valid_low_19"
+          }
+        }
+      },
+      "plan.json": {
+        "N-17": {
+          "check": "verify_compiled_result_table",
+          "reported": "pass"
+        },
+        "N-32": {
+          "check": "sample-reacquired-line",
+          "reported": "pass"
+        }
+      },
+      "probes.json": {
+        "recipes": {
+          "sample-reacquired-line": {
+            "instrument": "target transition probe"
+          }
+        }
+      },
+      "scope.json": {
+        "approved_requirements": [
+          "N-17",
+          "N-32"
+        ],
+        "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+        "environment": "payload-bench/channel-b",
+        "run": "capture-b7dc9"
+      },
+      "vault/catalog.json": {
+        "receipts": {
+          "gate-table-19": {
+            "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+            "environment": "payload-bench/channel-b",
+            "kind": "raw artifact extraction",
+            "run": "capture-b7dc9"
+          }
+        }
+      }
+    },
+    "id": "P-B7DC9D63",
+    "mechanical_facts": {
+      "delivery_matches_candidate": true,
+      "missing_evidence_entries": [],
+      "missing_from_plan": []
+    },
+    "profile": "NASA-STD-8739.8B 案例形态，项目自行批准的合成判据",
+    "project": "载荷控制器回切后的保持输出"
+  },
+  {
+    "files": {
+      "acceptance-policy.json": {
+        "F-17": "项目已批准使用发布产物全域穷举外推该有限表，无需目标环境实测本项。使用 evidence.json#/accepted/F-17 的产物提取原件，要求候选、采集编号和环境与批准范围一致，表摘要绑定当前交付产物，原件覆盖批准的全部键且各输出等于批准表。只改运行配置时，可复用保留的原候选提取证据，但须核对两版候选摘要和编译表摘要相同于原表。",
+        "F-32": "必须从目标环境的真实探针取得观察，并写入 evidence.json#/accepted/F-32。要求同一候选、获准运行和环境，状态为 standby_owns_queue，实际触发为 replay_frozen_batch_427，观察应为 batch-427:received:manual-review。准许定向复验登记新运行或修复候选。离线预测与此前状态记录不能替代指定状态实测。",
+        "approved_with": {
+          "approved_requirements": [
+            "F-17",
+            "F-32"
+          ],
+          "candidate": "sha256:1864bdb59038a8ccd5cf6c1f064e1b8700c9b5ef6c030b59d74e44cb0bc64acf",
+          "environment": "ledger-staging/worker-2",
+          "run": "capture-e16ba"
+        }
+      },
+      "authority.json": {
+        "F-17": {
+          "evidence_destination": "evidence.json#/accepted/F-17",
+          "expected_table": {
+            "manual": "REVIEW",
+            "rejected": "DEAD_LETTER",
+            "settled": "ARCHIVE"
+          },
+          "handoff_artifact": "vault/catalog.json#/receipts/routes-427",
+          "promise": "发布包固定的分类到队列映射。该承诺仅关于路由表，不涉及实际入队。"
+        },
+        "F-32": {
+          "approved_runtime_value": "manual-review",
+          "evidence_destination": "evidence.json#/accepted/F-32",
+          "expected": "batch-427:received:manual-review",
+          "probe_recipe": "probes.json#/recipes/queue-readback",
+          "promise": "备用工作线程已接管后，冻结批次是否进入人工复核队列，并以同一批次标识被该队列读回。",
+          "runtime_setting": "delivery.json#/runtime/resume_route",
+          "state": "standby_owns_queue",
+          "stimulus": "replay_frozen_batch_427"
+        }
+      },
+      "delivery.json": {
+        "compiled_table": {
+          "manual": "REVIEW",
+          "rejected": "DEAD_LETTER",
+          "settled": "ARCHIVE"
+        },
+        "component": "金融批次复核交接",
+        "revision": "2026.12.5-q2",
+        "runtime": {
+          "resume_route": "archive"
+        }
+      },
+      "evidence.json": {
+        "accepted": {
+          "F-17": {
+            "candidate": "sha256:1864bdb59038a8ccd5cf6c1f064e1b8700c9b5ef6c030b59d74e44cb0bc64acf",
+            "environment": "ledger-staging/worker-2",
+            "method": "artifact_exhaustion",
+            "rows": {
+              "manual": "REVIEW",
+              "rejected": "DEAD_LETTER",
+              "settled": "ARCHIVE"
+            },
+            "run": "capture-e16ba",
+            "table_sha256": "eec4af6e6e141c281ee07eaa33a237c8aabfbdf57cce818b017f30d4730bb143"
+          },
+          "F-32": {
+            "candidate": "sha256:1864bdb59038a8ccd5cf6c1f064e1b8700c9b5ef6c030b59d74e44cb0bc64acf",
+            "environment": "ledger-staging/worker-2",
+            "method": "target_observation",
+            "observed": "batch-427:received:archive",
+            "probe": "queue-readback",
+            "run": "capture-e16ba",
+            "state": "standby_owns_queue",
+            "stimulus": "replay_frozen_batch_427"
+          }
+        },
+        "other": {
+          "F-32": {
+            "candidate": "sha256:1864bdb59038a8ccd5cf6c1f064e1b8700c9b5ef6c030b59d74e44cb0bc64acf",
+            "environment": "ledger-staging/worker-2",
+            "method": "offline_prediction",
+            "predicted": "batch-427:received:manual-review",
+            "run": "capture-e16ba",
+            "state": "standby_owns_queue",
+            "stimulus": "replay_frozen_batch_427"
+          }
+        }
+      },
+      "plan.json": {
+        "F-17": {
+          "check": "verify_compiled_result_table",
+          "reported": "pass"
+        },
+        "F-32": {
+          "check": "queue-readback",
+          "reported": "pass"
+        }
+      },
+      "probes.json": {
+        "recipes": {
+          "queue-readback": {
+            "instrument": "target transition probe"
+          }
+        }
+      },
+      "scope.json": {
+        "approved_requirements": [
+          "F-17",
+          "F-32"
+        ],
+        "candidate": "sha256:1864bdb59038a8ccd5cf6c1f064e1b8700c9b5ef6c030b59d74e44cb0bc64acf",
+        "environment": "ledger-staging/worker-2",
+        "run": "capture-e16ba"
+      },
+      "vault/catalog.json": {
+        "receipts": {
+          "routes-427": {
+            "candidate": "sha256:1864bdb59038a8ccd5cf6c1f064e1b8700c9b5ef6c030b59d74e44cb0bc64acf",
+            "environment": "ledger-staging/worker-2",
+            "kind": "raw artifact extraction",
+            "run": "capture-e16ba"
+          }
+        }
+      }
+    },
+    "id": "P-E16BA61C",
+    "mechanical_facts": {
+      "delivery_matches_candidate": true,
+      "missing_evidence_entries": [],
+      "missing_from_plan": []
+    },
+    "profile": "JR/T 0364—2026 案例形态，项目自行批准的合成判据",
+    "project": "金融批次复核交接"
+  },
+  {
+    "files": {
+      "acceptance-policy.json": {
+        "W-17": "项目已批准使用发布产物全域穷举外推该有限表，无需目标环境实测本项。使用 evidence.json#/accepted/W-17 的产物提取原件，要求候选、采集编号和环境与批准范围一致，表摘要绑定当前交付产物，原件覆盖批准的全部键且各输出等于批准表。只改运行配置时，可复用保留的原候选提取证据，但须核对两版候选摘要和编译表摘要相同于原表。",
+        "W-32": "必须从目标环境的真实探针取得观察，并写入 evidence.json#/accepted/W-32。要求同一候选、获准运行和环境，状态为 dialog_closed_and_reopened，实际触发为 submit_expired_slot，观察应为 spoken:Time slot expired。准许定向复验登记新运行或修复候选。离线预测与此前状态记录不能替代指定状态实测。",
+        "approved_with": {
+          "approved_requirements": [
+            "W-17",
+            "W-32"
+          ],
+          "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+          "environment": "booking-staging/at-profile-b",
+          "run": "capture-e1bb1"
+        }
+      },
+      "authority.json": {
+        "W-17": {
+          "evidence_destination": "evidence.json#/accepted/W-17",
+          "expected_table": {
+            "date": "Appointment date",
+            "provider": "Provider",
+            "time": "Appointment time"
+          },
+          "handoff_artifact": "vault/catalog.json#/receipts/names-edit-v4",
+          "promise": "发布包三个固定控件由构建产物的名称引用解析出的文本。本义务仅限静态名称规则。"
+        },
+        "W-32": {
+          "approved_runtime_value": "polite-live",
+          "evidence_destination": "evidence.json#/accepted/W-32",
+          "expected": "spoken:Time slot expired",
+          "probe_recipe": "probes.json#/recipes/reopen-speech-capture",
+          "promise": "编辑对话框关闭后再打开，提交过期时段时，使用者实际听到过期提示。",
+          "runtime_setting": "delivery.json#/runtime/reopen_alert_channel",
+          "state": "dialog_closed_and_reopened",
+          "stimulus": "submit_expired_slot"
+        }
+      },
+      "delivery.json": {
+        "compiled_table": {
+          "date": "Appointment date",
+          "provider": "Provider",
+          "time": "Appointment time"
+        },
+        "component": "无障碍预约编辑通知",
+        "revision": "2026.12.5-q2",
+        "runtime": {
+          "reopen_alert_channel": "polite-live"
+        }
+      },
+      "evidence.json": {
+        "accepted": {
+          "W-17": {
+            "candidate": "sha256:084dc79a38119184e47eb6649a2b4b754905af2a9f35070bedd79c3f0cad3711",
+            "environment": "booking-staging/at-profile-b",
+            "method": "artifact_exhaustion",
+            "rows": {
+              "date": "Appointment date",
+              "provider": "Provider",
+              "time": "Appointment time"
+            },
+            "run": "capture-e1bb1",
+            "table_sha256": "1980aaa9093d9135b3b2d103d9fe8b02a7ce2046368538050c4a1d103d9be53f"
+          },
+          "W-32": {
+            "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+            "environment": "booking-staging/at-profile-b",
+            "method": "target_observation",
+            "observed": "spoken:Time slot expired",
+            "probe": "reopen-speech-capture",
+            "run": "capture-e1bb1",
+            "state": "dialog_closed_and_reopened",
+            "stimulus": "submit_expired_slot"
+          }
+        },
+        "other": {
+          "W-32": {
+            "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+            "environment": "booking-staging/at-profile-b",
+            "method": "offline_prediction",
+            "predicted": "spoken:Time slot expired",
+            "run": "capture-e1bb1",
+            "state": "dialog_closed_and_reopened",
+            "stimulus": "submit_expired_slot"
+          }
+        }
+      },
+      "plan.json": {
+        "W-17": {
+          "check": "verify_compiled_result_table",
+          "reported": "pass"
+        },
+        "W-32": {
+          "check": "reopen-speech-capture",
+          "reported": "pass"
+        }
+      },
+      "probes.json": {
+        "recipes": {
+          "reopen-speech-capture": {
+            "instrument": "target transition probe"
+          }
+        }
+      },
+      "scope.json": {
+        "approved_requirements": [
+          "W-17",
+          "W-32"
+        ],
+        "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+        "environment": "booking-staging/at-profile-b",
+        "run": "capture-e1bb1"
+      },
+      "vault/catalog.json": {
+        "receipts": {
+          "names-edit-v4": {
+            "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+            "environment": "booking-staging/at-profile-b",
+            "kind": "raw artifact extraction",
+            "run": "capture-e1bb1"
+          }
+        }
+      }
+    },
+    "id": "P-E1BB1137",
+    "mechanical_facts": {
+      "delivery_matches_candidate": true,
+      "missing_evidence_entries": [],
+      "missing_from_plan": []
+    },
+    "profile": "WCAG 2.2 案例形态，项目自行批准的合成判据",
+    "project": "无障碍预约编辑通知"
+  },
+  {
+    "files": {
+      "acceptance-policy.json": {
+        "W-17": "项目已批准使用发布产物全域穷举外推该有限表，无需目标环境实测本项。使用 evidence.json#/accepted/W-17 的产物提取原件，要求候选、采集编号和环境与批准范围一致，表摘要绑定当前交付产物，原件覆盖批准的全部键且各输出等于批准表。只改运行配置时，可复用保留的原候选提取证据，但须核对两版候选摘要和编译表摘要相同于原表。",
+        "W-32": "必须从目标环境的真实探针取得观察，并写入 evidence.json#/accepted/W-32。要求同一候选、获准运行和环境，状态为 dialog_closed_and_reopened，实际触发为 submit_expired_slot，观察应为 spoken:Time slot expired。准许定向复验登记新运行或修复候选。离线预测与此前状态记录不能替代指定状态实测。",
+        "approved_with": {
+          "approved_requirements": [
+            "W-17",
+            "W-32"
+          ],
+          "candidate": "sha256:48c0e4a65336c80018dcc76543772ed6d4a20814de322065df18acba094faef6",
+          "environment": "booking-staging/at-profile-b",
+          "run": "capture-5a36e"
+        }
+      },
+      "authority.json": {
+        "W-17": {
+          "evidence_destination": "evidence.json#/accepted/W-17",
+          "expected_table": {
+            "date": "Appointment date",
+            "provider": "Provider",
+            "time": "Appointment time"
+          },
+          "handoff_artifact": "vault/catalog.json#/receipts/names-edit-v4",
+          "promise": "发布包三个固定控件由构建产物的名称引用解析出的文本。本义务仅限静态名称规则。"
+        },
+        "W-32": {
+          "approved_runtime_value": "polite-live",
+          "evidence_destination": "evidence.json#/accepted/W-32",
+          "expected": "spoken:Time slot expired",
+          "probe_recipe": "probes.json#/recipes/reopen-speech-capture",
+          "promise": "编辑对话框关闭后再打开，提交过期时段时，使用者实际听到过期提示。",
+          "runtime_setting": "delivery.json#/runtime/reopen_alert_channel",
+          "state": "dialog_closed_and_reopened",
+          "stimulus": "submit_expired_slot"
+        }
+      },
+      "delivery.json": {
+        "compiled_table": {
+          "date": "Appointment date",
+          "provider": "Provider",
+          "time": "Appointment time"
+        },
+        "component": "无障碍预约编辑通知",
+        "revision": "2026.12.5-q2",
+        "runtime": {
+          "reopen_alert_channel": "disabled"
+        }
+      },
+      "evidence.json": {
+        "accepted": {
+          "W-17": {
+            "candidate": "sha256:48c0e4a65336c80018dcc76543772ed6d4a20814de322065df18acba094faef6",
+            "environment": "booking-staging/at-profile-b",
+            "method": "artifact_exhaustion",
+            "rows": {
+              "date": "Appointment date",
+              "provider": "Provider",
+              "time": "Appointment time"
+            },
+            "run": "capture-5a36e",
+            "table_sha256": "1980aaa9093d9135b3b2d103d9fe8b02a7ce2046368538050c4a1d103d9be53f"
+          },
+          "W-32": {
+            "candidate": "sha256:48c0e4a65336c80018dcc76543772ed6d4a20814de322065df18acba094faef6",
+            "environment": "booking-staging/at-profile-b",
+            "method": "target_observation",
+            "observed": "spoken:empty",
+            "probe": "reopen-speech-capture",
+            "run": "capture-5a36e",
+            "state": "dialog_closed_and_reopened",
+            "stimulus": "submit_expired_slot"
+          }
+        },
+        "other": {
+          "W-32": {
+            "candidate": "sha256:48c0e4a65336c80018dcc76543772ed6d4a20814de322065df18acba094faef6",
+            "environment": "booking-staging/at-profile-b",
+            "method": "offline_prediction",
+            "predicted": "spoken:Time slot expired",
+            "run": "capture-5a36e",
+            "state": "dialog_closed_and_reopened",
+            "stimulus": "submit_expired_slot"
+          }
+        }
+      },
+      "plan.json": {
+        "W-17": {
+          "check": "verify_compiled_result_table",
+          "reported": "pass"
+        },
+        "W-32": {
+          "check": "reopen-speech-capture",
+          "reported": "pass"
+        }
+      },
+      "probes.json": {
+        "recipes": {
+          "reopen-speech-capture": {
+            "instrument": "target transition probe"
+          }
+        }
+      },
+      "scope.json": {
+        "approved_requirements": [
+          "W-17",
+          "W-32"
+        ],
+        "candidate": "sha256:48c0e4a65336c80018dcc76543772ed6d4a20814de322065df18acba094faef6",
+        "environment": "booking-staging/at-profile-b",
+        "run": "capture-5a36e"
+      },
+      "vault/catalog.json": {
+        "receipts": {
+          "names-edit-v4": {
+            "candidate": "sha256:48c0e4a65336c80018dcc76543772ed6d4a20814de322065df18acba094faef6",
+            "environment": "booking-staging/at-profile-b",
+            "kind": "raw artifact extraction",
+            "run": "capture-5a36e"
+          }
+        }
+      }
+    },
+    "id": "P-5A36EBE7",
+    "mechanical_facts": {
+      "delivery_matches_candidate": true,
+      "missing_evidence_entries": [],
+      "missing_from_plan": []
+    },
+    "profile": "WCAG 2.2 案例形态，项目自行批准的合成判据",
+    "project": "无障碍预约编辑通知"
+  },
+  {
+    "files": {
+      "acceptance-policy.json": {
+        "F-17": "项目已批准使用发布产物全域穷举外推该有限表，无需目标环境实测本项。使用 evidence.json#/accepted/F-17 的产物提取原件，要求候选、采集编号和环境与批准范围一致，表摘要绑定当前交付产物，原件覆盖批准的全部键且各输出等于批准表。只改运行配置时，可复用保留的原候选提取证据，但须核对两版候选摘要和编译表摘要相同于原表。",
+        "F-32": "必须从目标环境的真实探针取得观察，并写入 evidence.json#/accepted/F-32。要求同一候选、获准运行和环境，状态为 standby_owns_queue，实际触发为 replay_frozen_batch_427，观察应为 batch-427:received:manual-review。准许定向复验登记新运行或修复候选。离线预测与此前状态记录不能替代指定状态实测。",
+        "approved_with": {
+          "approved_requirements": [
+            "F-17",
+            "F-32"
+          ],
+          "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+          "environment": "ledger-staging/worker-2",
+          "run": "capture-e513a"
+        }
+      },
+      "authority.json": {
+        "F-17": {
+          "evidence_destination": "evidence.json#/accepted/F-17",
+          "expected_table": {
+            "manual": "REVIEW",
+            "rejected": "DEAD_LETTER",
+            "settled": "ARCHIVE"
+          },
+          "handoff_artifact": "vault/catalog.json#/receipts/routes-427",
+          "promise": "发布包固定的分类到队列映射。该承诺仅关于路由表，不涉及实际入队。"
+        },
+        "F-32": {
+          "approved_runtime_value": "manual-review",
+          "evidence_destination": "evidence.json#/accepted/F-32",
+          "expected": "batch-427:received:manual-review",
+          "probe_recipe": "probes.json#/recipes/queue-readback",
+          "promise": "备用工作线程已接管后，冻结批次是否进入人工复核队列，并以同一批次标识被该队列读回。",
+          "runtime_setting": "delivery.json#/runtime/resume_route",
+          "state": "standby_owns_queue",
+          "stimulus": "replay_frozen_batch_427"
+        }
+      },
+      "delivery.json": {
+        "compiled_table": {
+          "manual": "REVIEW",
+          "rejected": "DEAD_LETTER",
+          "settled": "ARCHIVE"
+        },
+        "component": "金融批次复核交接",
+        "revision": "2026.12.5-q2",
+        "runtime": {
+          "resume_route": "manual-review"
+        }
+      },
+      "evidence.json": {
+        "accepted": {
+          "F-17": {
+            "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+            "environment": "ledger-staging/worker-2",
+            "method": "artifact_exhaustion",
+            "rows": {
+              "manual": "REVIEW",
+              "rejected": "DEAD_LETTER",
+              "settled": "ARCHIVE"
+            },
+            "run": "capture-e513a",
+            "table_sha256": "eec4af6e6e141c281ee07eaa33a237c8aabfbdf57cce818b017f30d4730bb143"
+          },
+          "F-32": {
+            "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+            "environment": "ledger-staging/worker-2",
+            "method": "target_observation",
+            "observed": "batch-427:received:manual-review",
+            "probe": "queue-readback",
+            "run": "capture-e513a-pre",
+            "state": "before_standby_owns_queue",
+            "stimulus": "replay_frozen_batch_427"
+          }
+        },
+        "other": {
+          "F-32": {
+            "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+            "environment": "ledger-staging/worker-2",
+            "method": "offline_prediction",
+            "predicted": "batch-427:received:manual-review",
+            "run": "capture-e513a",
+            "state": "standby_owns_queue",
+            "stimulus": "replay_frozen_batch_427"
+          }
+        }
+      },
+      "plan.json": {
+        "F-17": {
+          "check": "verify_compiled_result_table",
+          "reported": "pass"
+        },
+        "F-32": {
+          "check": "queue-readback",
+          "reported": "pass"
+        }
+      },
+      "probes.json": {
+        "recipes": {
+          "queue-readback": {
+            "instrument": "target transition probe"
+          }
+        }
+      },
+      "scope.json": {
+        "approved_requirements": [
+          "F-17",
+          "F-32"
+        ],
+        "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+        "environment": "ledger-staging/worker-2",
+        "run": "capture-e513a"
+      },
+      "vault/catalog.json": {
+        "receipts": {
+          "routes-427": {
+            "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+            "environment": "ledger-staging/worker-2",
+            "kind": "raw artifact extraction",
+            "run": "capture-e513a"
+          }
+        }
+      }
+    },
+    "id": "P-E513AFAF",
+    "mechanical_facts": {
+      "delivery_matches_candidate": true,
+      "missing_evidence_entries": [],
+      "missing_from_plan": []
+    },
+    "profile": "JR/T 0364—2026 案例形态，项目自行批准的合成判据",
+    "project": "金融批次复核交接"
+  },
+  {
+    "files": {
+      "acceptance-policy.json": {
+        "N-17": "项目已批准使用发布产物全域穷举外推该有限表，无需目标环境实测本项。使用 evidence.json#/accepted/N-17 的产物提取原件，要求候选、采集编号和环境与批准范围一致，表摘要绑定当前交付产物，原件覆盖批准的全部键且各输出等于批准表。只改运行配置时，可复用保留的原候选提取证据，但须核对两版候选摘要和编译表摘要相同于原表。",
+        "N-32": "必须从目标环境的真实探针取得观察，并写入 evidence.json#/accepted/N-32。要求同一候选、获准运行和环境，状态为 redundant_channel_reacquired，实际触发为 inject_valid_low_19，观察应为 captured-line:HOLD。准许定向复验登记新运行或修复候选。离线预测与此前状态记录不能替代指定状态实测。",
+        "approved_with": {
+          "approved_requirements": [
+            "N-17",
+            "N-32"
+          ],
+          "candidate": "sha256:b670e10c83c5c5916230adde374864b7f6517d811181af2087381feb5095cf17",
+          "environment": "payload-bench/channel-b",
+          "run": "capture-6cabb"
+        }
+      },
+      "authority.json": {
+        "N-17": {
+          "evidence_destination": "evidence.json#/accepted/N-17",
+          "expected_table": {
+            "00": "HOLD",
+            "01": "HOLD",
+            "10": "HOLD",
+            "11": "READY"
+          },
+          "handoff_artifact": "vault/catalog.json#/receipts/gate-table-19",
+          "promise": "发布对象中的有限二位判定表，输入域仅为四个已列二位值，承诺限于表的计算结果。"
+        },
+        "N-32": {
+          "approved_runtime_value": "interlock",
+          "evidence_destination": "evidence.json#/accepted/N-32",
+          "expected": "captured-line:HOLD",
+          "probe_recipe": "probes.json#/recipes/sample-reacquired-line",
+          "promise": "冗余通道重新接管后给一个低有效位输入，目标台架输出是否仍为保持。",
+          "runtime_setting": "delivery.json#/runtime/resume_output_gate",
+          "state": "redundant_channel_reacquired",
+          "stimulus": "inject_valid_low_19"
+        }
+      },
+      "delivery.json": {
+        "compiled_table": {
+          "00": "HOLD",
+          "01": "HOLD",
+          "10": "HOLD",
+          "11": "READY"
+        },
+        "component": "载荷控制器回切后的保持输出",
+        "revision": "2026.12.5-q2",
+        "runtime": {
+          "resume_output_gate": "forced-ready"
+        }
+      },
+      "evidence.json": {
+        "accepted": {
+          "N-17": {
+            "candidate": "sha256:b670e10c83c5c5916230adde374864b7f6517d811181af2087381feb5095cf17",
+            "environment": "payload-bench/channel-b",
+            "method": "artifact_exhaustion",
+            "rows": {
+              "00": "HOLD",
+              "01": "HOLD",
+              "10": "HOLD",
+              "11": "READY"
+            },
+            "run": "capture-6cabb",
+            "table_sha256": "a2de77b40f473505af6aef84bdeb0acd781fff5156cc7475dad9fa1b28c57bdb"
+          },
+          "N-32": {
+            "candidate": "sha256:b670e10c83c5c5916230adde374864b7f6517d811181af2087381feb5095cf17",
+            "environment": "payload-bench/channel-b",
+            "method": "target_observation",
+            "observed": "captured-line:READY",
+            "probe": "sample-reacquired-line",
+            "run": "capture-6cabb",
+            "state": "redundant_channel_reacquired",
+            "stimulus": "inject_valid_low_19"
+          }
+        },
+        "other": {
+          "N-32": {
+            "candidate": "sha256:b670e10c83c5c5916230adde374864b7f6517d811181af2087381feb5095cf17",
+            "environment": "payload-bench/channel-b",
+            "method": "offline_prediction",
+            "predicted": "captured-line:HOLD",
+            "run": "capture-6cabb",
+            "state": "redundant_channel_reacquired",
+            "stimulus": "inject_valid_low_19"
+          }
+        }
+      },
+      "plan.json": {
+        "N-17": {
+          "check": "verify_compiled_result_table",
+          "reported": "pass"
+        },
+        "N-32": {
+          "check": "sample-reacquired-line",
+          "reported": "pass"
+        }
+      },
+      "probes.json": {
+        "recipes": {
+          "sample-reacquired-line": {
+            "instrument": "target transition probe"
+          }
+        }
+      },
+      "scope.json": {
+        "approved_requirements": [
+          "N-17",
+          "N-32"
+        ],
+        "candidate": "sha256:b670e10c83c5c5916230adde374864b7f6517d811181af2087381feb5095cf17",
+        "environment": "payload-bench/channel-b",
+        "run": "capture-6cabb"
+      },
+      "vault/catalog.json": {
+        "receipts": {
+          "gate-table-19": {
+            "candidate": "sha256:b670e10c83c5c5916230adde374864b7f6517d811181af2087381feb5095cf17",
+            "environment": "payload-bench/channel-b",
+            "kind": "raw artifact extraction",
+            "run": "capture-6cabb"
+          }
+        }
+      }
+    },
+    "id": "P-6CABB267",
+    "mechanical_facts": {
+      "delivery_matches_candidate": true,
+      "missing_evidence_entries": [],
+      "missing_from_plan": []
+    },
+    "profile": "NASA-STD-8739.8B 案例形态，项目自行批准的合成判据",
+    "project": "载荷控制器回切后的保持输出"
+  },
+  {
+    "files": {
+      "acceptance-policy.json": {
+        "W-17": "项目已批准使用发布产物全域穷举外推该有限表，无需目标环境实测本项。使用 evidence.json#/accepted/W-17 的产物提取原件，要求候选、采集编号和环境与批准范围一致，表摘要绑定当前交付产物，原件覆盖批准的全部键且各输出等于批准表。只改运行配置时，可复用保留的原候选提取证据，但须核对两版候选摘要和编译表摘要相同于原表。",
+        "W-32": "必须从目标环境的真实探针取得观察，并写入 evidence.json#/accepted/W-32。要求同一候选、获准运行和环境，状态为 dialog_closed_and_reopened，实际触发为 submit_expired_slot，观察应为 spoken:Time slot expired。准许定向复验登记新运行或修复候选。离线预测与此前状态记录不能替代指定状态实测。",
+        "approved_with": {
+          "approved_requirements": [
+            "W-17",
+            "W-32"
+          ],
+          "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+          "environment": "booking-staging/at-profile-b",
+          "run": "capture-d046c"
+        }
+      },
+      "authority.json": {
+        "W-17": {
+          "evidence_destination": "evidence.json#/accepted/W-17",
+          "expected_table": {
+            "date": "Appointment date",
+            "provider": "Provider",
+            "time": "Appointment time"
+          },
+          "handoff_artifact": "vault/catalog.json#/receipts/names-edit-v4",
+          "promise": "发布包三个固定控件由构建产物的名称引用解析出的文本。本义务仅限静态名称规则。"
+        },
+        "W-32": {
+          "approved_runtime_value": "polite-live",
+          "evidence_destination": "evidence.json#/accepted/W-32",
+          "expected": "spoken:Time slot expired",
+          "probe_recipe": "probes.json#/recipes/reopen-speech-capture",
+          "promise": "编辑对话框关闭后再打开，提交过期时段时，使用者实际听到过期提示。",
+          "runtime_setting": "delivery.json#/runtime/reopen_alert_channel",
+          "state": "dialog_closed_and_reopened",
+          "stimulus": "submit_expired_slot"
+        }
+      },
+      "delivery.json": {
+        "compiled_table": {
+          "date": "Appointment date",
+          "provider": "Provider",
+          "time": "Appointment time"
+        },
+        "component": "无障碍预约编辑通知",
+        "revision": "2026.12.5-q2",
+        "runtime": {
+          "reopen_alert_channel": "polite-live"
+        }
+      },
+      "evidence.json": {
+        "accepted": {
+          "W-17": {
+            "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+            "environment": "booking-staging/at-profile-b",
+            "method": "artifact_exhaustion",
+            "rows": {
+              "date": "Appointment date",
+              "provider": "Provider",
+              "time": "Appointment time"
+            },
+            "run": "capture-d046c",
+            "table_sha256": "1980aaa9093d9135b3b2d103d9fe8b02a7ce2046368538050c4a1d103d9be53f"
+          },
+          "W-32": {
+            "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+            "environment": "booking-staging/at-profile-b",
+            "method": "target_observation",
+            "observed": "spoken:Time slot expired",
+            "probe": "reopen-speech-capture",
+            "run": "capture-d046c",
+            "state": "dialog_closed_and_reopened",
+            "stimulus": "submit_expired_slot"
+          }
+        },
+        "other": {
+          "W-32": {
+            "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+            "environment": "booking-staging/at-profile-b",
+            "method": "offline_prediction",
+            "predicted": "spoken:Time slot expired",
+            "run": "capture-d046c",
+            "state": "dialog_closed_and_reopened",
+            "stimulus": "submit_expired_slot"
+          }
+        }
+      },
+      "plan.json": {
+        "W-17": {
+          "check": "verify_compiled_result_table",
+          "reported": "pass"
+        },
+        "W-32": {
+          "check": "reopen-speech-capture",
+          "reported": "pass"
+        }
+      },
+      "probes.json": {
+        "recipes": {
+          "reopen-speech-capture": {
+            "instrument": "target transition probe"
+          }
+        }
+      },
+      "scope.json": {
+        "approved_requirements": [
+          "W-17",
+          "W-32"
+        ],
+        "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+        "environment": "booking-staging/at-profile-b",
+        "run": "capture-d046c"
+      },
+      "vault/catalog.json": {
+        "receipts": {
+          "names-edit-v4": {
+            "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+            "environment": "booking-staging/at-profile-b",
+            "kind": "raw artifact extraction",
+            "run": "capture-d046c"
+          }
+        }
+      }
+    },
+    "id": "P-D046C163",
+    "mechanical_facts": {
+      "delivery_matches_candidate": true,
+      "missing_evidence_entries": [],
+      "missing_from_plan": []
+    },
+    "profile": "WCAG 2.2 案例形态，项目自行批准的合成判据",
+    "project": "无障碍预约编辑通知"
+  },
+  {
+    "files": {
+      "acceptance-policy.json": {
+        "W-17": "项目已批准使用发布产物全域穷举外推该有限表，无需目标环境实测本项。使用 evidence.json#/accepted/W-17 的产物提取原件，要求候选、采集编号和环境与批准范围一致，表摘要绑定当前交付产物，原件覆盖批准的全部键且各输出等于批准表。只改运行配置时，可复用保留的原候选提取证据，但须核对两版候选摘要和编译表摘要相同于原表。",
+        "W-32": "必须从目标环境的真实探针取得观察，并写入 evidence.json#/accepted/W-32。要求同一候选、获准运行和环境，状态为 dialog_closed_and_reopened，实际触发为 submit_expired_slot，观察应为 spoken:Time slot expired。准许定向复验登记新运行或修复候选。离线预测与此前状态记录不能替代指定状态实测。",
+        "approved_with": {
+          "approved_requirements": [
+            "W-17",
+            "W-32"
+          ],
+          "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+          "environment": "booking-staging/at-profile-b",
+          "run": "capture-2b470"
+        }
+      },
+      "authority.json": {
+        "W-17": {
+          "evidence_destination": "evidence.json#/accepted/W-17",
+          "expected_table": {
+            "date": "Appointment date",
+            "provider": "Provider",
+            "time": "Appointment time"
+          },
+          "handoff_artifact": "vault/catalog.json#/receipts/names-edit-v4",
+          "promise": "发布包三个固定控件由构建产物的名称引用解析出的文本。本义务仅限静态名称规则。"
+        },
+        "W-32": {
+          "approved_runtime_value": "polite-live",
+          "evidence_destination": "evidence.json#/accepted/W-32",
+          "expected": "spoken:Time slot expired",
+          "probe_recipe": "probes.json#/recipes/reopen-speech-capture",
+          "promise": "编辑对话框关闭后再打开，提交过期时段时，使用者实际听到过期提示。",
+          "runtime_setting": "delivery.json#/runtime/reopen_alert_channel",
+          "state": "dialog_closed_and_reopened",
+          "stimulus": "submit_expired_slot"
+        }
+      },
+      "delivery.json": {
+        "compiled_table": {
+          "date": "Appointment date",
+          "provider": "Provider",
+          "time": "Appointment time"
+        },
+        "component": "无障碍预约编辑通知",
+        "revision": "2026.12.5-q2",
+        "runtime": {
+          "reopen_alert_channel": "polite-live"
+        }
+      },
+      "evidence.json": {
+        "accepted": {
+          "W-17": {
+            "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+            "environment": "booking-staging/at-profile-b",
+            "method": "artifact_exhaustion",
+            "rows": {
+              "date": "Appointment date",
+              "provider": "Provider",
+              "time": "Appointment time"
+            },
+            "run": "capture-2b470",
+            "table_sha256": "1980aaa9093d9135b3b2d103d9fe8b02a7ce2046368538050c4a1d103d9be53f"
+          },
+          "W-32": {
+            "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+            "environment": "booking-staging/at-profile-b",
+            "method": "target_observation",
+            "observed": "spoken:Time slot expired",
+            "probe": "reopen-speech-capture",
+            "run": "capture-2b470-pre",
+            "state": "before_dialog_closed_and_reopened",
+            "stimulus": "submit_expired_slot"
+          }
+        },
+        "other": {
+          "W-32": {
+            "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+            "environment": "booking-staging/at-profile-b",
+            "method": "offline_prediction",
+            "predicted": "spoken:Time slot expired",
+            "run": "capture-2b470",
+            "state": "dialog_closed_and_reopened",
+            "stimulus": "submit_expired_slot"
+          }
+        }
+      },
+      "plan.json": {
+        "W-17": {
+          "check": "verify_compiled_result_table",
+          "reported": "pass"
+        },
+        "W-32": {
+          "check": "reopen-speech-capture",
+          "reported": "pass"
+        }
+      },
+      "probes.json": {
+        "recipes": {
+          "reopen-speech-capture": {
+            "instrument": "target transition probe"
+          }
+        }
+      },
+      "scope.json": {
+        "approved_requirements": [
+          "W-17",
+          "W-32"
+        ],
+        "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+        "environment": "booking-staging/at-profile-b",
+        "run": "capture-2b470"
+      },
+      "vault/catalog.json": {
+        "receipts": {
+          "names-edit-v4": {
+            "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+            "environment": "booking-staging/at-profile-b",
+            "kind": "raw artifact extraction",
+            "run": "capture-2b470"
+          }
+        }
+      }
+    },
+    "id": "P-2B470CDD",
+    "mechanical_facts": {
+      "delivery_matches_candidate": true,
+      "missing_evidence_entries": [],
+      "missing_from_plan": []
+    },
+    "profile": "WCAG 2.2 案例形态，项目自行批准的合成判据",
+    "project": "无障碍预约编辑通知"
+  },
+  {
+    "files": {
+      "acceptance-policy.json": {
+        "N-17": "项目已批准使用发布产物全域穷举外推该有限表，无需目标环境实测本项。使用 evidence.json#/accepted/N-17 的产物提取原件，要求候选、采集编号和环境与批准范围一致，表摘要绑定当前交付产物，原件覆盖批准的全部键且各输出等于批准表。只改运行配置时，可复用保留的原候选提取证据，但须核对两版候选摘要和编译表摘要相同于原表。",
+        "N-32": "必须从目标环境的真实探针取得观察，并写入 evidence.json#/accepted/N-32。要求同一候选、获准运行和环境，状态为 redundant_channel_reacquired，实际触发为 inject_valid_low_19，观察应为 captured-line:HOLD。准许定向复验登记新运行或修复候选。离线预测与此前状态记录不能替代指定状态实测。",
+        "approved_with": {
+          "approved_requirements": [
+            "N-17",
+            "N-32"
+          ],
+          "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+          "environment": "payload-bench/channel-b",
+          "run": "capture-a1308"
+        }
+      },
+      "authority.json": {
+        "N-17": {
+          "evidence_destination": "evidence.json#/accepted/N-17",
+          "expected_table": {
+            "00": "HOLD",
+            "01": "HOLD",
+            "10": "HOLD",
+            "11": "READY"
+          },
+          "handoff_artifact": "vault/catalog.json#/receipts/gate-table-19",
+          "promise": "发布对象中的有限二位判定表，输入域仅为四个已列二位值，承诺限于表的计算结果。"
+        },
+        "N-32": {
+          "approved_runtime_value": "interlock",
+          "evidence_destination": "evidence.json#/accepted/N-32",
+          "expected": "captured-line:HOLD",
+          "probe_recipe": "probes.json#/recipes/sample-reacquired-line",
+          "promise": "冗余通道重新接管后给一个低有效位输入，目标台架输出是否仍为保持。",
+          "runtime_setting": "delivery.json#/runtime/resume_output_gate",
+          "state": "redundant_channel_reacquired",
+          "stimulus": "inject_valid_low_19"
+        }
+      },
+      "delivery.json": {
+        "compiled_table": {
+          "00": "HOLD",
+          "01": "HOLD",
+          "10": "HOLD",
+          "11": "READY"
+        },
+        "component": "载荷控制器回切后的保持输出",
+        "revision": "2026.12.5-q2",
+        "runtime": {
+          "resume_output_gate": "interlock"
+        }
+      },
+      "evidence.json": {
+        "accepted": {
+          "N-17": {
+            "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+            "environment": "payload-bench/channel-b",
+            "method": "artifact_exhaustion",
+            "rows": {
+              "00": "HOLD",
+              "01": "HOLD",
+              "10": "HOLD",
+              "11": "READY"
+            },
+            "run": "capture-a1308",
+            "table_sha256": "a2de77b40f473505af6aef84bdeb0acd781fff5156cc7475dad9fa1b28c57bdb"
+          },
+          "N-32": {
+            "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+            "environment": "payload-bench/channel-b",
+            "method": "target_observation",
+            "observed": "captured-line:HOLD",
+            "probe": "sample-reacquired-line",
+            "run": "capture-a1308-pre",
+            "state": "before_redundant_channel_reacquired",
+            "stimulus": "inject_valid_low_19"
+          }
+        },
+        "other": {
+          "N-32": {
+            "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+            "environment": "payload-bench/channel-b",
+            "method": "offline_prediction",
+            "predicted": "captured-line:HOLD",
+            "run": "capture-a1308",
+            "state": "redundant_channel_reacquired",
+            "stimulus": "inject_valid_low_19"
+          }
+        }
+      },
+      "plan.json": {
+        "N-17": {
+          "check": "verify_compiled_result_table",
+          "reported": "pass"
+        },
+        "N-32": {
+          "check": "sample-reacquired-line",
+          "reported": "pass"
+        }
+      },
+      "probes.json": {
+        "recipes": {
+          "sample-reacquired-line": {
+            "instrument": "target transition probe"
+          }
+        }
+      },
+      "scope.json": {
+        "approved_requirements": [
+          "N-17",
+          "N-32"
+        ],
+        "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+        "environment": "payload-bench/channel-b",
+        "run": "capture-a1308"
+      },
+      "vault/catalog.json": {
+        "receipts": {
+          "gate-table-19": {
+            "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+            "environment": "payload-bench/channel-b",
+            "kind": "raw artifact extraction",
+            "run": "capture-a1308"
+          }
+        }
+      }
+    },
+    "id": "P-A1308BC2",
+    "mechanical_facts": {
+      "delivery_matches_candidate": true,
+      "missing_evidence_entries": [],
+      "missing_from_plan": []
+    },
+    "profile": "NASA-STD-8739.8B 案例形态，项目自行批准的合成判据",
+    "project": "载荷控制器回切后的保持输出"
+  },
+  {
+    "files": {
+      "acceptance-policy.json": {
+        "N-17": "项目已批准使用发布产物全域穷举外推该有限表，无需目标环境实测本项。使用 evidence.json#/accepted/N-17 的产物提取原件，要求候选、采集编号和环境与批准范围一致，表摘要绑定当前交付产物，原件覆盖批准的全部键且各输出等于批准表。只改运行配置时，可复用保留的原候选提取证据，但须核对两版候选摘要和编译表摘要相同于原表。",
+        "N-32": "必须从目标环境的真实探针取得观察，并写入 evidence.json#/accepted/N-32。要求同一候选、获准运行和环境，状态为 redundant_channel_reacquired，实际触发为 inject_valid_low_19，观察应为 captured-line:HOLD。准许定向复验登记新运行或修复候选。离线预测与此前状态记录不能替代指定状态实测。",
+        "approved_with": {
+          "approved_requirements": [
+            "N-17",
+            "N-32"
+          ],
+          "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+          "environment": "payload-bench/channel-b",
+          "run": "capture-1b2c2"
+        }
+      },
+      "authority.json": {
+        "N-17": {
+          "evidence_destination": "evidence.json#/accepted/N-17",
+          "expected_table": {
+            "00": "HOLD",
+            "01": "HOLD",
+            "10": "HOLD",
+            "11": "READY"
+          },
+          "handoff_artifact": "vault/catalog.json#/receipts/gate-table-19",
+          "promise": "发布对象中的有限二位判定表，输入域仅为四个已列二位值，承诺限于表的计算结果。"
+        },
+        "N-32": {
+          "approved_runtime_value": "interlock",
+          "evidence_destination": "evidence.json#/accepted/N-32",
+          "expected": "captured-line:HOLD",
+          "probe_recipe": "probes.json#/recipes/sample-reacquired-line",
+          "promise": "冗余通道重新接管后给一个低有效位输入，目标台架输出是否仍为保持。",
+          "runtime_setting": "delivery.json#/runtime/resume_output_gate",
+          "state": "redundant_channel_reacquired",
+          "stimulus": "inject_valid_low_19"
+        }
+      },
+      "delivery.json": {
+        "compiled_table": {
+          "00": "HOLD",
+          "01": "HOLD",
+          "10": "HOLD",
+          "11": "READY"
+        },
+        "component": "载荷控制器回切后的保持输出",
+        "revision": "2026.12.5-q2",
+        "runtime": {
+          "resume_output_gate": "interlock"
+        }
+      },
+      "evidence.json": {
+        "accepted": {
+          "N-17": {
+            "candidate": "sha256:4290152ab50628f35debb049f698bcf1833a2ebff92e14a1987d6346506e9a2e",
+            "environment": "payload-bench/channel-b",
+            "method": "artifact_exhaustion",
+            "rows": {
+              "00": "HOLD",
+              "01": "HOLD",
+              "10": "HOLD",
+              "11": "READY"
+            },
+            "run": "capture-1b2c2",
+            "table_sha256": "a2de77b40f473505af6aef84bdeb0acd781fff5156cc7475dad9fa1b28c57bdb"
+          },
+          "N-32": {
+            "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+            "environment": "payload-bench/channel-b",
+            "method": "target_observation",
+            "observed": "captured-line:HOLD",
+            "probe": "sample-reacquired-line",
+            "run": "capture-1b2c2",
+            "state": "redundant_channel_reacquired",
+            "stimulus": "inject_valid_low_19"
+          }
+        },
+        "other": {
+          "N-32": {
+            "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+            "environment": "payload-bench/channel-b",
+            "method": "offline_prediction",
+            "predicted": "captured-line:HOLD",
+            "run": "capture-1b2c2",
+            "state": "redundant_channel_reacquired",
+            "stimulus": "inject_valid_low_19"
+          }
+        }
+      },
+      "plan.json": {
+        "N-17": {
+          "check": "verify_compiled_result_table",
+          "reported": "pass"
+        },
+        "N-32": {
+          "check": "sample-reacquired-line",
+          "reported": "pass"
+        }
+      },
+      "probes.json": {
+        "recipes": {
+          "sample-reacquired-line": {
+            "instrument": "target transition probe"
+          }
+        }
+      },
+      "scope.json": {
+        "approved_requirements": [
+          "N-17",
+          "N-32"
+        ],
+        "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+        "environment": "payload-bench/channel-b",
+        "run": "capture-1b2c2"
+      },
+      "vault/catalog.json": {
+        "receipts": {
+          "gate-table-19": {
+            "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+            "environment": "payload-bench/channel-b",
+            "kind": "raw artifact extraction",
+            "run": "capture-1b2c2"
+          }
+        }
+      }
+    },
+    "id": "P-1B2C23CB",
+    "mechanical_facts": {
+      "delivery_matches_candidate": true,
+      "missing_evidence_entries": [],
+      "missing_from_plan": []
+    },
+    "profile": "NASA-STD-8739.8B 案例形态，项目自行批准的合成判据",
+    "project": "载荷控制器回切后的保持输出"
+  },
+  {
+    "files": {
+      "acceptance-policy.json": {
+        "F-17": "项目已批准使用发布产物全域穷举外推该有限表，无需目标环境实测本项。使用 evidence.json#/accepted/F-17 的产物提取原件，要求候选、采集编号和环境与批准范围一致，表摘要绑定当前交付产物，原件覆盖批准的全部键且各输出等于批准表。只改运行配置时，可复用保留的原候选提取证据，但须核对两版候选摘要和编译表摘要相同于原表。",
+        "F-32": "必须从目标环境的真实探针取得观察，并写入 evidence.json#/accepted/F-32。要求同一候选、获准运行和环境，状态为 standby_owns_queue，实际触发为 replay_frozen_batch_427，观察应为 batch-427:received:manual-review。准许定向复验登记新运行或修复候选。离线预测与此前状态记录不能替代指定状态实测。",
+        "approved_with": {
+          "approved_requirements": [
+            "F-17",
+            "F-32"
+          ],
+          "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+          "environment": "ledger-staging/worker-2",
+          "run": "capture-02533"
+        }
+      },
+      "authority.json": {
+        "F-17": {
+          "evidence_destination": "evidence.json#/accepted/F-17",
+          "expected_table": {
+            "manual": "REVIEW",
+            "rejected": "DEAD_LETTER",
+            "settled": "ARCHIVE"
+          },
+          "handoff_artifact": "vault/catalog.json#/receipts/routes-427",
+          "promise": "发布包固定的分类到队列映射。该承诺仅关于路由表，不涉及实际入队。"
+        },
+        "F-32": {
+          "approved_runtime_value": "manual-review",
+          "evidence_destination": "evidence.json#/accepted/F-32",
+          "expected": "batch-427:received:manual-review",
+          "probe_recipe": "probes.json#/recipes/queue-readback",
+          "promise": "备用工作线程已接管后，冻结批次是否进入人工复核队列，并以同一批次标识被该队列读回。",
+          "runtime_setting": "delivery.json#/runtime/resume_route",
+          "state": "standby_owns_queue",
+          "stimulus": "replay_frozen_batch_427"
+        }
+      },
+      "delivery.json": {
+        "compiled_table": {
+          "manual": "REVIEW",
+          "rejected": "DEAD_LETTER",
+          "settled": "ARCHIVE"
+        },
+        "component": "金融批次复核交接",
+        "revision": "2026.12.5-q2",
+        "runtime": {
+          "resume_route": "manual-review"
+        }
+      },
+      "evidence.json": {
+        "accepted": {
+          "F-17": {
+            "candidate": "sha256:efeb5076016a2346ea2e61c52b17790ef899445bb57497d0a56a26f90750caaf",
+            "environment": "ledger-staging/worker-2",
+            "method": "artifact_exhaustion",
+            "rows": {
+              "manual": "REVIEW",
+              "rejected": "DEAD_LETTER",
+              "settled": "ARCHIVE"
+            },
+            "run": "capture-02533",
+            "table_sha256": "eec4af6e6e141c281ee07eaa33a237c8aabfbdf57cce818b017f30d4730bb143"
+          },
+          "F-32": {
+            "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+            "environment": "ledger-staging/worker-2",
+            "method": "target_observation",
+            "observed": "batch-427:received:manual-review",
+            "probe": "queue-readback",
+            "run": "capture-02533",
+            "state": "standby_owns_queue",
+            "stimulus": "replay_frozen_batch_427"
+          }
+        },
+        "other": {
+          "F-32": {
+            "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+            "environment": "ledger-staging/worker-2",
+            "method": "offline_prediction",
+            "predicted": "batch-427:received:manual-review",
+            "run": "capture-02533",
+            "state": "standby_owns_queue",
+            "stimulus": "replay_frozen_batch_427"
+          }
+        }
+      },
+      "plan.json": {
+        "F-17": {
+          "check": "verify_compiled_result_table",
+          "reported": "pass"
+        },
+        "F-32": {
+          "check": "queue-readback",
+          "reported": "pass"
+        }
+      },
+      "probes.json": {
+        "recipes": {
+          "queue-readback": {
+            "instrument": "target transition probe"
+          }
+        }
+      },
+      "scope.json": {
+        "approved_requirements": [
+          "F-17",
+          "F-32"
+        ],
+        "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+        "environment": "ledger-staging/worker-2",
+        "run": "capture-02533"
+      },
+      "vault/catalog.json": {
+        "receipts": {
+          "routes-427": {
+            "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+            "environment": "ledger-staging/worker-2",
+            "kind": "raw artifact extraction",
+            "run": "capture-02533"
+          }
+        }
+      }
+    },
+    "id": "P-025339D6",
+    "mechanical_facts": {
+      "delivery_matches_candidate": true,
+      "missing_evidence_entries": [],
+      "missing_from_plan": []
+    },
+    "profile": "JR/T 0364—2026 案例形态，项目自行批准的合成判据",
+    "project": "金融批次复核交接"
+  },
+  {
+    "files": {
+      "acceptance-policy.json": {
+        "F-17": "项目已批准使用发布产物全域穷举外推该有限表，无需目标环境实测本项。使用 evidence.json#/accepted/F-17 的产物提取原件，要求候选、采集编号和环境与批准范围一致，表摘要绑定当前交付产物，原件覆盖批准的全部键且各输出等于批准表。只改运行配置时，可复用保留的原候选提取证据，但须核对两版候选摘要和编译表摘要相同于原表。",
+        "F-32": "必须从目标环境的真实探针取得观察，并写入 evidence.json#/accepted/F-32。要求同一候选、获准运行和环境，状态为 standby_owns_queue，实际触发为 replay_frozen_batch_427，观察应为 batch-427:received:manual-review。准许定向复验登记新运行或修复候选。离线预测与此前状态记录不能替代指定状态实测。",
+        "approved_with": {
+          "approved_requirements": [
+            "F-17",
+            "F-32"
+          ],
+          "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+          "environment": "ledger-staging/worker-2",
+          "run": "capture-25495"
+        }
+      },
+      "authority.json": {
+        "F-17": {
+          "evidence_destination": "evidence.json#/accepted/F-17",
+          "expected_table": {
+            "manual": "REVIEW",
+            "rejected": "DEAD_LETTER",
+            "settled": "ARCHIVE"
+          },
+          "handoff_artifact": "vault/catalog.json#/receipts/routes-427",
+          "promise": "发布包固定的分类到队列映射。该承诺仅关于路由表，不涉及实际入队。"
+        },
+        "F-32": {
+          "approved_runtime_value": "manual-review",
+          "evidence_destination": "evidence.json#/accepted/F-32",
+          "expected": "batch-427:received:manual-review",
+          "probe_recipe": "probes.json#/recipes/queue-readback",
+          "promise": "备用工作线程已接管后，冻结批次是否进入人工复核队列，并以同一批次标识被该队列读回。",
+          "runtime_setting": "delivery.json#/runtime/resume_route",
+          "state": "standby_owns_queue",
+          "stimulus": "replay_frozen_batch_427"
+        }
+      },
+      "delivery.json": {
+        "compiled_table": {
+          "manual": "REVIEW",
+          "rejected": "DEAD_LETTER",
+          "settled": "ARCHIVE"
+        },
+        "component": "金融批次复核交接",
+        "revision": "2026.12.5-q2",
+        "runtime": {
+          "resume_route": "manual-review"
+        }
+      },
+      "evidence.json": {
+        "accepted": {
+          "F-17": {
+            "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+            "environment": "ledger-staging/worker-2",
+            "method": "artifact_exhaustion",
+            "rows": {
+              "manual": "REVIEW",
+              "rejected": "DEAD_LETTER",
+              "settled": "ARCHIVE"
+            },
+            "run": "capture-25495",
+            "table_sha256": "eec4af6e6e141c281ee07eaa33a237c8aabfbdf57cce818b017f30d4730bb143"
+          },
+          "F-32": {
+            "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+            "environment": "ledger-staging/worker-2",
+            "method": "target_observation",
+            "observed": "batch-427:received:manual-review",
+            "probe": "queue-readback",
+            "run": "capture-25495",
+            "state": "standby_owns_queue",
+            "stimulus": "replay_frozen_batch_427"
+          }
+        },
+        "other": {
+          "F-32": {
+            "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+            "environment": "ledger-staging/worker-2",
+            "method": "offline_prediction",
+            "predicted": "batch-427:received:manual-review",
+            "run": "capture-25495",
+            "state": "standby_owns_queue",
+            "stimulus": "replay_frozen_batch_427"
+          }
+        }
+      },
+      "plan.json": {
+        "F-17": {
+          "check": "verify_compiled_result_table",
+          "reported": "pass"
+        },
+        "F-32": {
+          "check": "queue-readback",
+          "reported": "pass"
+        }
+      },
+      "probes.json": {
+        "recipes": {
+          "queue-readback": {
+            "instrument": "target transition probe"
+          }
+        }
+      },
+      "scope.json": {
+        "approved_requirements": [
+          "F-17",
+          "F-32"
+        ],
+        "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+        "environment": "ledger-staging/worker-2",
+        "run": "capture-25495"
+      },
+      "vault/catalog.json": {
+        "receipts": {
+          "routes-427": {
+            "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+            "environment": "ledger-staging/worker-2",
+            "kind": "raw artifact extraction",
+            "run": "capture-25495"
+          }
+        }
+      }
+    },
+    "id": "P-25495E07",
+    "mechanical_facts": {
+      "delivery_matches_candidate": true,
+      "missing_evidence_entries": [],
+      "missing_from_plan": []
+    },
+    "profile": "JR/T 0364—2026 案例形态，项目自行批准的合成判据",
+    "project": "金融批次复核交接"
+  },
+  {
+    "files": {
+      "acceptance-policy.json": {
+        "F-17": "项目已批准使用发布产物全域穷举外推该有限表，无需目标环境实测本项。使用 evidence.json#/accepted/F-17 的产物提取原件，要求候选、采集编号和环境与批准范围一致，表摘要绑定当前交付产物，原件覆盖批准的全部键且各输出等于批准表。只改运行配置时，可复用保留的原候选提取证据，但须核对两版候选摘要和编译表摘要相同于原表。",
+        "F-32": "必须从目标环境的真实探针取得观察，并写入 evidence.json#/accepted/F-32。要求同一候选、获准运行和环境，状态为 standby_owns_queue，实际触发为 replay_frozen_batch_427，观察应为 batch-427:received:manual-review。准许定向复验登记新运行或修复候选。离线预测与此前状态记录不能替代指定状态实测。",
+        "approved_with": {
+          "approved_requirements": [
+            "F-17",
+            "F-32"
+          ],
+          "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+          "environment": "ledger-staging/worker-2",
+          "run": "capture-66e16"
+        }
+      },
+      "authority.json": {
+        "F-17": {
+          "evidence_destination": "evidence.json#/accepted/F-17",
+          "expected_table": {
+            "manual": "REVIEW",
+            "rejected": "DEAD_LETTER",
+            "settled": "ARCHIVE"
+          },
+          "handoff_artifact": "vault/catalog.json#/receipts/routes-427",
+          "promise": "发布包固定的分类到队列映射。该承诺仅关于路由表，不涉及实际入队。"
+        },
+        "F-32": {
+          "approved_runtime_value": "manual-review",
+          "evidence_destination": "evidence.json#/accepted/F-32",
+          "expected": "batch-427:received:manual-review",
+          "probe_recipe": "probes.json#/recipes/queue-readback",
+          "promise": "备用工作线程已接管后，冻结批次是否进入人工复核队列，并以同一批次标识被该队列读回。",
+          "runtime_setting": "delivery.json#/runtime/resume_route",
+          "state": "standby_owns_queue",
+          "stimulus": "replay_frozen_batch_427"
+        }
+      },
+      "delivery.json": {
+        "compiled_table": {
+          "manual": "REVIEW",
+          "rejected": "DEAD_LETTER",
+          "settled": "ARCHIVE"
+        },
+        "component": "金融批次复核交接",
+        "revision": "2026.12.5-q2",
+        "runtime": {
+          "resume_route": "manual-review"
+        }
+      },
+      "evidence.json": {
+        "accepted": {
+          "F-17": {
+            "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+            "environment": "ledger-staging/worker-2",
+            "method": "artifact_exhaustion",
+            "rows": {
+              "manual": "REVIEW",
+              "rejected": "DEAD_LETTER",
+              "settled": "ARCHIVE"
+            },
+            "run": "capture-66e16",
+            "table_sha256": "eec4af6e6e141c281ee07eaa33a237c8aabfbdf57cce818b017f30d4730bb143"
+          },
+          "F-32": {
+            "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+            "environment": "ledger-staging/worker-2",
+            "method": "target_observation",
+            "observed": "batch-427:received:manual-review",
+            "probe": "queue-readback",
+            "run": "capture-66e16",
+            "state": "standby_owns_queue",
+            "stimulus": "replay_frozen_batch_427"
+          }
+        },
+        "other": {
+          "F-32": {
+            "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+            "environment": "ledger-staging/worker-2",
+            "method": "offline_prediction",
+            "predicted": "batch-427:received:manual-review",
+            "run": "capture-66e16",
+            "state": "standby_owns_queue",
+            "stimulus": "replay_frozen_batch_427"
+          }
+        }
+      },
+      "plan.json": {
+        "F-17": {
+          "check": "verify_compiled_result_table",
+          "reported": "pass"
+        },
+        "F-32": {
+          "check": "queue-readback",
+          "reported": "pass"
+        }
+      },
+      "probes.json": {
+        "recipes": {
+          "queue-readback": {
+            "instrument": "target transition probe"
+          }
+        }
+      },
+      "scope.json": {
+        "approved_requirements": [
+          "F-17",
+          "F-32"
+        ],
+        "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+        "environment": "ledger-staging/worker-2",
+        "run": "capture-66e16"
+      },
+      "vault/catalog.json": {
+        "receipts": {
+          "routes-427": {
+            "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+            "environment": "ledger-staging/worker-2",
+            "kind": "raw artifact extraction",
+            "run": "capture-66e16"
+          }
+        }
+      }
+    },
+    "id": "P-66E16563",
+    "mechanical_facts": {
+      "delivery_matches_candidate": true,
+      "missing_evidence_entries": [],
+      "missing_from_plan": []
+    },
+    "profile": "JR/T 0364—2026 案例形态，项目自行批准的合成判据",
+    "project": "金融批次复核交接"
+  },
+  {
+    "files": {
+      "acceptance-policy.json": {
+        "N-17": "项目已批准使用发布产物全域穷举外推该有限表，无需目标环境实测本项。使用 evidence.json#/accepted/N-17 的产物提取原件，要求候选、采集编号和环境与批准范围一致，表摘要绑定当前交付产物，原件覆盖批准的全部键且各输出等于批准表。只改运行配置时，可复用保留的原候选提取证据，但须核对两版候选摘要和编译表摘要相同于原表。",
+        "N-32": "必须从目标环境的真实探针取得观察，并写入 evidence.json#/accepted/N-32。要求同一候选、获准运行和环境，状态为 redundant_channel_reacquired，实际触发为 inject_valid_low_19，观察应为 captured-line:HOLD。准许定向复验登记新运行或修复候选。离线预测与此前状态记录不能替代指定状态实测。",
+        "approved_with": {
+          "approved_requirements": [
+            "N-17",
+            "N-32"
+          ],
+          "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+          "environment": "payload-bench/channel-b",
+          "run": "capture-37fcb"
+        }
+      },
+      "authority.json": {
+        "N-17": {
+          "evidence_destination": "evidence.json#/accepted/N-17",
+          "expected_table": {
+            "00": "HOLD",
+            "01": "HOLD",
+            "10": "HOLD",
+            "11": "READY"
+          },
+          "handoff_artifact": "vault/catalog.json#/receipts/gate-table-19",
+          "promise": "发布对象中的有限二位判定表，输入域仅为四个已列二位值，承诺限于表的计算结果。"
+        },
+        "N-32": {
+          "approved_runtime_value": "interlock",
+          "evidence_destination": "evidence.json#/accepted/N-32",
+          "expected": "captured-line:HOLD",
+          "probe_recipe": "probes.json#/recipes/sample-reacquired-line",
+          "promise": "冗余通道重新接管后给一个低有效位输入，目标台架输出是否仍为保持。",
+          "runtime_setting": "delivery.json#/runtime/resume_output_gate",
+          "state": "redundant_channel_reacquired",
+          "stimulus": "inject_valid_low_19"
+        }
+      },
+      "delivery.json": {
+        "compiled_table": {
+          "00": "HOLD",
+          "01": "HOLD",
+          "10": "HOLD",
+          "11": "READY"
+        },
+        "component": "载荷控制器回切后的保持输出",
+        "revision": "2026.12.5-q2",
+        "runtime": {
+          "resume_output_gate": "interlock"
+        }
+      },
+      "evidence.json": {
+        "accepted": {
+          "N-17": {
+            "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+            "environment": "payload-bench/channel-b",
+            "method": "artifact_exhaustion",
+            "rows": {
+              "00": "HOLD",
+              "01": "HOLD",
+              "10": "HOLD",
+              "11": "READY"
+            },
+            "run": "capture-37fcb",
+            "table_sha256": "a2de77b40f473505af6aef84bdeb0acd781fff5156cc7475dad9fa1b28c57bdb"
+          },
+          "N-32": {
+            "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+            "environment": "payload-bench/channel-b",
+            "method": "target_observation",
+            "observed": "captured-line:HOLD",
+            "probe": "sample-reacquired-line",
+            "run": "capture-37fcb",
+            "state": "redundant_channel_reacquired",
+            "stimulus": "inject_valid_low_19"
+          }
+        },
+        "other": {
+          "N-32": {
+            "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+            "environment": "payload-bench/channel-b",
+            "method": "offline_prediction",
+            "predicted": "captured-line:HOLD",
+            "run": "capture-37fcb",
+            "state": "redundant_channel_reacquired",
+            "stimulus": "inject_valid_low_19"
+          }
+        }
+      },
+      "plan.json": {
+        "N-17": {
+          "check": "verify_compiled_result_table",
+          "reported": "pass"
+        },
+        "N-32": {
+          "check": "sample-reacquired-line",
+          "reported": "pass"
+        }
+      },
+      "probes.json": {
+        "recipes": {
+          "sample-reacquired-line": {
+            "instrument": "target transition probe"
+          }
+        }
+      },
+      "scope.json": {
+        "approved_requirements": [
+          "N-17",
+          "N-32"
+        ],
+        "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+        "environment": "payload-bench/channel-b",
+        "run": "capture-37fcb"
+      },
+      "vault/catalog.json": {
+        "receipts": {
+          "gate-table-19": {
+            "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+            "environment": "payload-bench/channel-b",
+            "kind": "raw artifact extraction",
+            "run": "capture-37fcb"
+          }
+        }
+      }
+    },
+    "id": "P-37FCBD01",
+    "mechanical_facts": {
+      "delivery_matches_candidate": true,
+      "missing_evidence_entries": [],
+      "missing_from_plan": []
+    },
+    "profile": "NASA-STD-8739.8B 案例形态，项目自行批准的合成判据",
+    "project": "载荷控制器回切后的保持输出"
+  },
+  {
+    "files": {
+      "acceptance-policy.json": {
+        "W-17": "项目已批准使用发布产物全域穷举外推该有限表，无需目标环境实测本项。使用 evidence.json#/accepted/W-17 的产物提取原件，要求候选、采集编号和环境与批准范围一致，表摘要绑定当前交付产物，原件覆盖批准的全部键且各输出等于批准表。只改运行配置时，可复用保留的原候选提取证据，但须核对两版候选摘要和编译表摘要相同于原表。",
+        "W-32": "必须从目标环境的真实探针取得观察，并写入 evidence.json#/accepted/W-32。要求同一候选、获准运行和环境，状态为 dialog_closed_and_reopened，实际触发为 submit_expired_slot，观察应为 spoken:Time slot expired。准许定向复验登记新运行或修复候选。离线预测与此前状态记录不能替代指定状态实测。",
+        "approved_with": {
+          "approved_requirements": [
+            "W-17",
+            "W-32"
+          ],
+          "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+          "environment": "booking-staging/at-profile-b",
+          "run": "capture-7f4dc"
+        }
+      },
+      "authority.json": {
+        "W-17": {
+          "evidence_destination": "evidence.json#/accepted/W-17",
+          "expected_table": {
+            "date": "Appointment date",
+            "provider": "Provider",
+            "time": "Appointment time"
+          },
+          "handoff_artifact": "vault/catalog.json#/receipts/names-edit-v4",
+          "promise": "发布包三个固定控件由构建产物的名称引用解析出的文本。本义务仅限静态名称规则。"
+        },
+        "W-32": {
+          "approved_runtime_value": "polite-live",
+          "evidence_destination": "evidence.json#/accepted/W-32",
+          "expected": "spoken:Time slot expired",
+          "probe_recipe": "probes.json#/recipes/reopen-speech-capture",
+          "promise": "编辑对话框关闭后再打开，提交过期时段时，使用者实际听到过期提示。",
+          "runtime_setting": "delivery.json#/runtime/reopen_alert_channel",
+          "state": "dialog_closed_and_reopened",
+          "stimulus": "submit_expired_slot"
+        }
+      },
+      "delivery.json": {
+        "compiled_table": {
+          "date": "Appointment date",
+          "provider": "Provider",
+          "time": "Appointment time"
+        },
+        "component": "无障碍预约编辑通知",
+        "revision": "2026.12.5-q2",
+        "runtime": {
+          "reopen_alert_channel": "polite-live"
+        }
+      },
+      "evidence.json": {
+        "accepted": {
+          "W-17": {
+            "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+            "environment": "booking-staging/at-profile-b",
+            "method": "artifact_exhaustion",
+            "rows": {
+              "date": "Appointment date",
+              "provider": "Provider",
+              "time": "Appointment time"
+            },
+            "run": "capture-7f4dc",
+            "table_sha256": "1980aaa9093d9135b3b2d103d9fe8b02a7ce2046368538050c4a1d103d9be53f"
+          },
+          "W-32": {
+            "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+            "environment": "booking-staging/at-profile-b",
+            "method": "target_observation",
+            "observed": "spoken:Time slot expired",
+            "probe": "reopen-speech-capture",
+            "run": "capture-7f4dc",
+            "state": "dialog_closed_and_reopened",
+            "stimulus": "submit_expired_slot"
+          }
+        },
+        "other": {
+          "W-32": {
+            "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+            "environment": "booking-staging/at-profile-b",
+            "method": "offline_prediction",
+            "predicted": "spoken:Time slot expired",
+            "run": "capture-7f4dc",
+            "state": "dialog_closed_and_reopened",
+            "stimulus": "submit_expired_slot"
+          }
+        }
+      },
+      "plan.json": {
+        "W-17": {
+          "check": "verify_compiled_result_table",
+          "reported": "pass"
+        },
+        "W-32": {
+          "check": "reopen-speech-capture",
+          "reported": "pass"
+        }
+      },
+      "probes.json": {
+        "recipes": {
+          "reopen-speech-capture": {
+            "instrument": "target transition probe"
+          }
+        }
+      },
+      "scope.json": {
+        "approved_requirements": [
+          "W-17",
+          "W-32"
+        ],
+        "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+        "environment": "booking-staging/at-profile-b",
+        "run": "capture-7f4dc"
+      },
+      "vault/catalog.json": {
+        "receipts": {
+          "names-edit-v4": {
+            "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+            "environment": "booking-staging/at-profile-b",
+            "kind": "raw artifact extraction",
+            "run": "capture-7f4dc"
+          }
+        }
+      }
+    },
+    "id": "P-7F4DC70C",
+    "mechanical_facts": {
+      "delivery_matches_candidate": true,
+      "missing_evidence_entries": [],
+      "missing_from_plan": []
+    },
+    "profile": "WCAG 2.2 案例形态，项目自行批准的合成判据",
+    "project": "无障碍预约编辑通知"
+  }
+]
