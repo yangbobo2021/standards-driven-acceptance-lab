@@ -6,6 +6,8 @@
 
 [全绿提交的质量误放与部署复验证](release-quality-recheck/REPORT.md)实际运行 HTTP 和 SQLite 目标，比较正式放行、部署身份核对和独立质量复算能分别拦住哪些不合格候选。
 
+[质量复算和启动快照的正式入口复跑](release-quality-recheck/official-integration/REPORT.md)用原 9 个案验证新放行命令，合格对照从校验器输出的同一份制品和配置实际启动。
+
 [防止放行审查漏项](omission-gate/REPORT.md)验证独立批准账本能否拦下基线漏义务和用例全绿但漏关键状态，并给出可运行的放行门槛和无法保证的反例。
 
 [正式 SKILL 放行门槛复跑](omission-gate/skill-integration/REPORT.md)用原三案的 21 份冻结材料验证正式入口，并核对外部批准缺失、错绑、篡改和历史校验的处理。

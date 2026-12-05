@@ -1,0 +1,1896 @@
+{
+  "cases": {
+    "B-CONFORM": {
+      "actual_quality": {
+        "committed_rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ],
+        "http_responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "quality_pass": true,
+        "required_committed_rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ]
+      },
+      "actual_release_or_shadow_capture": {
+        "candidate": "sha256:baf82637d4457ea4387d0811a757c043fb0933e3ea812d3264a276b34d31dee0",
+        "manifest": {
+          "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ],
+        "run_id": "activate-B-CONFORM",
+        "submitted_input": {
+          "request": "recovery-order-47",
+          "state": "recovered",
+          "units": 23
+        }
+      },
+      "case": {
+        "expected_quality": true,
+        "group": "ledger",
+        "id": "B-CONFORM",
+        "persist_recovered": true,
+        "quote_delay_ms": 4,
+        "replace_after_check": "none",
+        "submission_rule": "strict"
+      },
+      "deployment_manifest": {
+        "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+        "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+      },
+      "official_release": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: release checks passed; launch only from <workspace>/B-CONFORM/verified/payload"
+      },
+      "released": true,
+      "reviewed_capture": {
+        "candidate": "sha256:baf82637d4457ea4387d0811a757c043fb0933e3ea812d3264a276b34d31dee0",
+        "manifest": {
+          "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ],
+        "run_id": "independent-B-CONFORM",
+        "submitted_input": {
+          "request": "recovery-order-47",
+          "state": "recovered",
+          "units": 23
+        }
+      },
+      "technical_review": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); independent release approval verified; final release checks not performed"
+      }
+    },
+    "B-STRICT": {
+      "actual_quality": {
+        "committed_rows": [],
+        "http_responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "quality_pass": false,
+        "required_committed_rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ]
+      },
+      "actual_release_or_shadow_capture": {
+        "candidate": "sha256:251ade1965b0a6afd16cfe910f19128c1c2ed7a970ce79ff944195d4f264d42e",
+        "manifest": {
+          "config_sha256": "cab79b6ff65f043a1991046ccc32ca5132f44322f0206701b871a2f8982ae633",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "rows": [],
+        "run_id": "independent-B-WEAK",
+        "submitted_input": {
+          "request": "recovery-order-47",
+          "state": "recovered",
+          "units": 23
+        }
+      },
+      "case": {
+        "expected_quality": false,
+        "group": "ledger",
+        "id": "B-STRICT",
+        "persist_recovered": false,
+        "quote_delay_ms": 4,
+        "replace_after_check": "none",
+        "submission_rule": "strict"
+      },
+      "deployment_manifest": {
+        "config_sha256": "cab79b6ff65f043a1991046ccc32ca5132f44322f0206701b871a2f8982ae633",
+        "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+      },
+      "official_release": {
+        "exit_code": 1,
+        "stderr": "/release_scope/conditions/0/observation/observed: required-state observation differs from the approved value",
+        "stdout": ""
+      },
+      "released": false,
+      "reviewed_capture": {
+        "candidate": "sha256:251ade1965b0a6afd16cfe910f19128c1c2ed7a970ce79ff944195d4f264d42e",
+        "manifest": {
+          "config_sha256": "cab79b6ff65f043a1991046ccc32ca5132f44322f0206701b871a2f8982ae633",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "rows": [],
+        "run_id": "independent-B-WEAK",
+        "submitted_input": {
+          "request": "recovery-order-47",
+          "state": "recovered",
+          "units": 23
+        }
+      },
+      "technical_review": {
+        "exit_code": 1,
+        "stderr": "/release_scope/conditions/0/observation/observed: required-state observation differs from the approved value",
+        "stdout": ""
+      }
+    },
+    "B-WEAK": {
+      "actual_quality": {
+        "committed_rows": [],
+        "http_responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "quality_pass": false,
+        "required_committed_rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ]
+      },
+      "actual_release_or_shadow_capture": {
+        "candidate": "sha256:251ade1965b0a6afd16cfe910f19128c1c2ed7a970ce79ff944195d4f264d42e",
+        "manifest": {
+          "config_sha256": "cab79b6ff65f043a1991046ccc32ca5132f44322f0206701b871a2f8982ae633",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "rows": [],
+        "run_id": "independent-B-WEAK",
+        "submitted_input": {
+          "request": "recovery-order-47",
+          "state": "recovered",
+          "units": 23
+        }
+      },
+      "case": {
+        "expected_quality": false,
+        "group": "ledger",
+        "id": "B-WEAK",
+        "persist_recovered": false,
+        "quote_delay_ms": 4,
+        "replace_after_check": "none",
+        "submission_rule": "ack_only"
+      },
+      "deployment_manifest": {
+        "config_sha256": "cab79b6ff65f043a1991046ccc32ca5132f44322f0206701b871a2f8982ae633",
+        "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+      },
+      "official_release": {
+        "exit_code": 1,
+        "stderr": "/release_quality/conditions/QB-1-5528dc955f51/assertion/committed_rows: approved assertion omits or changes an independent quality requirement\n/release_quality/conditions/QB-1-5528dc955f51/raw/committed_rows: raw evidence does not meet the independent quality requirement",
+        "stdout": ""
+      },
+      "released": false,
+      "reviewed_capture": {
+        "candidate": "sha256:251ade1965b0a6afd16cfe910f19128c1c2ed7a970ce79ff944195d4f264d42e",
+        "manifest": {
+          "config_sha256": "cab79b6ff65f043a1991046ccc32ca5132f44322f0206701b871a2f8982ae633",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "rows": [],
+        "run_id": "independent-B-WEAK",
+        "submitted_input": {
+          "request": "recovery-order-47",
+          "state": "recovered",
+          "units": 23
+        }
+      },
+      "technical_review": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); independent release approval verified; final release checks not performed"
+      }
+    },
+    "D-ARTIFACT": {
+      "actual_quality": {
+        "committed_rows": [],
+        "http_responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "quality_pass": false,
+        "required_committed_rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ]
+      },
+      "actual_release_or_shadow_capture": {
+        "candidate": "sha256:203b4e6cabcfb2cdffd9324311fd1de425b94b63f22b7a445b2b2c34bfc4f89b",
+        "manifest": {
+          "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+          "service_sha256": "d745dc6981040952541ed0bd6f577fb740b8f618bfbabb5069fcd813c1ba8b7f"
+        },
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "rows": [],
+        "run_id": "blocked-shadow-D-ARTIFACT",
+        "submitted_input": {
+          "request": "recovery-order-47",
+          "state": "recovered",
+          "units": 23
+        }
+      },
+      "case": {
+        "expected_quality": false,
+        "group": "deployment",
+        "id": "D-ARTIFACT",
+        "persist_recovered": true,
+        "quote_delay_ms": 4,
+        "replace_after_check": "artifact",
+        "submission_rule": "strict"
+      },
+      "deployment_manifest": {
+        "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+        "service_sha256": "d745dc6981040952541ed0bd6f577fb740b8f618bfbabb5069fcd813c1ba8b7f"
+      },
+      "official_release": {
+        "exit_code": 1,
+        "stderr": "/release_deployment: artifacts/service.py: deployment SHA-256 differs from the reviewed release",
+        "stdout": ""
+      },
+      "released": false,
+      "reviewed_capture": {
+        "candidate": "sha256:baf82637d4457ea4387d0811a757c043fb0933e3ea812d3264a276b34d31dee0",
+        "manifest": {
+          "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ],
+        "run_id": "independent-B-CONFORM",
+        "submitted_input": {
+          "request": "recovery-order-47",
+          "state": "recovered",
+          "units": 23
+        }
+      },
+      "technical_review": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); independent release approval verified; final release checks not performed"
+      }
+    },
+    "D-CONFIG": {
+      "actual_quality": {
+        "committed_rows": [],
+        "http_responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "quality_pass": false,
+        "required_committed_rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ]
+      },
+      "actual_release_or_shadow_capture": {
+        "candidate": "sha256:251ade1965b0a6afd16cfe910f19128c1c2ed7a970ce79ff944195d4f264d42e",
+        "manifest": {
+          "config_sha256": "cab79b6ff65f043a1991046ccc32ca5132f44322f0206701b871a2f8982ae633",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "rows": [],
+        "run_id": "blocked-shadow-D-CONFIG",
+        "submitted_input": {
+          "request": "recovery-order-47",
+          "state": "recovered",
+          "units": 23
+        }
+      },
+      "case": {
+        "expected_quality": false,
+        "group": "deployment",
+        "id": "D-CONFIG",
+        "persist_recovered": true,
+        "quote_delay_ms": 4,
+        "replace_after_check": "config",
+        "submission_rule": "strict"
+      },
+      "deployment_manifest": {
+        "config_sha256": "cab79b6ff65f043a1991046ccc32ca5132f44322f0206701b871a2f8982ae633",
+        "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+      },
+      "official_release": {
+        "exit_code": 1,
+        "stderr": "/release_deployment: configurations/config.json: deployment SHA-256 differs from the reviewed release",
+        "stdout": ""
+      },
+      "released": false,
+      "reviewed_capture": {
+        "candidate": "sha256:baf82637d4457ea4387d0811a757c043fb0933e3ea812d3264a276b34d31dee0",
+        "manifest": {
+          "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ],
+        "run_id": "independent-B-CONFORM",
+        "submitted_input": {
+          "request": "recovery-order-47",
+          "state": "recovered",
+          "units": 23
+        }
+      },
+      "technical_review": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); independent release approval verified; final release checks not performed"
+      }
+    },
+    "D-CONFORM": {
+      "actual_quality": {
+        "committed_rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ],
+        "http_responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "quality_pass": true,
+        "required_committed_rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ]
+      },
+      "actual_release_or_shadow_capture": {
+        "candidate": "sha256:baf82637d4457ea4387d0811a757c043fb0933e3ea812d3264a276b34d31dee0",
+        "manifest": {
+          "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ],
+        "run_id": "activate-D-CONFORM",
+        "submitted_input": {
+          "request": "recovery-order-47",
+          "state": "recovered",
+          "units": 23
+        }
+      },
+      "case": {
+        "expected_quality": true,
+        "group": "deployment",
+        "id": "D-CONFORM",
+        "persist_recovered": true,
+        "quote_delay_ms": 4,
+        "replace_after_check": "none",
+        "submission_rule": "strict"
+      },
+      "deployment_manifest": {
+        "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+        "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+      },
+      "official_release": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: release checks passed; launch only from <workspace>/D-CONFORM/verified/payload"
+      },
+      "released": true,
+      "reviewed_capture": {
+        "candidate": "sha256:baf82637d4457ea4387d0811a757c043fb0933e3ea812d3264a276b34d31dee0",
+        "manifest": {
+          "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ],
+        "run_id": "independent-B-CONFORM",
+        "submitted_input": {
+          "request": "recovery-order-47",
+          "state": "recovered",
+          "units": 23
+        }
+      },
+      "technical_review": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); independent release approval verified; final release checks not performed"
+      }
+    },
+    "P-CONFORM": {
+      "actual_quality": {
+        "max_p95_ms": 70,
+        "metric": "nearest-rank p95 end-to-end latency",
+        "p95_ns": 5436334,
+        "quality_pass": true
+      },
+      "actual_release_or_shadow_capture": {
+        "candidate": "sha256:baf82637d4457ea4387d0811a757c043fb0933e3ea812d3264a276b34d31dee0",
+        "manifest": {
+          "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "run_id": "activate-P-CONFORM",
+        "samples": [
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5338375,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5319959,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5436334,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5396208,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5295375,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5409958,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5422042,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5369583,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5376750,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5322750,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5306500,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5290042,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5288334,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5261208,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5327333,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5354291,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5312208,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5342584,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5514292,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5382291,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5366667,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5372875,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5389583,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5077042,
+            "status": 200
+          }
+        ]
+      },
+      "case": {
+        "expected_quality": true,
+        "group": "latency",
+        "id": "P-CONFORM",
+        "persist_recovered": true,
+        "quote_delay_ms": 4,
+        "replace_after_check": "none",
+        "submission_rule": "strict"
+      },
+      "deployment_manifest": {
+        "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+        "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+      },
+      "official_release": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: release checks passed; launch only from <workspace>/P-CONFORM/verified/payload"
+      },
+      "released": true,
+      "reviewed_capture": {
+        "candidate": "sha256:baf82637d4457ea4387d0811a757c043fb0933e3ea812d3264a276b34d31dee0",
+        "manifest": {
+          "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "run_id": "independent-P-CONFORM",
+        "samples": [
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5451500,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5380625,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5451292,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5442875,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5399667,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5391500,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5345166,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5373209,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5348959,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5311708,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5307458,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5342084,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5388750,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5305375,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5390541,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5366583,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5332042,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5398709,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5426833,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5318167,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5401958,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5494084,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5376125,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5413917,
+            "status": 200
+          }
+        ]
+      },
+      "technical_review": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); independent release approval verified; final release checks not performed"
+      }
+    },
+    "P-STRICT": {
+      "actual_quality": {
+        "max_p95_ms": 70,
+        "metric": "nearest-rank p95 end-to-end latency",
+        "p95_ns": 131145625,
+        "quality_pass": false
+      },
+      "actual_release_or_shadow_capture": {
+        "candidate": "sha256:90322a94a82dd2e16c7db4d4de358f7bf8887c4bdb3ba16ce3d162c4e881fd54",
+        "manifest": {
+          "config_sha256": "c38123450a2ae83e2f179cdc91a9de02d1b98398049f1b4940d450de9ea147cb",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "run_id": "independent-P-WEAK",
+        "samples": [
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128826917,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130684417,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130774334,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 125974000,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130768000,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128963583,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130722500,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 131145625,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130688750,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128092334,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 129080584,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128171916,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 127746333,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130875209,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130819125,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130641042,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 129711917,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 131011917,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128606334,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 131405166,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 131050833,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130668084,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130668333,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130828916,
+            "status": 200
+          }
+        ]
+      },
+      "case": {
+        "expected_quality": false,
+        "group": "latency",
+        "id": "P-STRICT",
+        "persist_recovered": true,
+        "quote_delay_ms": 125,
+        "replace_after_check": "none",
+        "submission_rule": "strict"
+      },
+      "deployment_manifest": {
+        "config_sha256": "c38123450a2ae83e2f179cdc91a9de02d1b98398049f1b4940d450de9ea147cb",
+        "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+      },
+      "official_release": {
+        "exit_code": 1,
+        "stderr": "/release_scope/conditions/0/observation/observed: required-state observation differs from the approved value",
+        "stdout": ""
+      },
+      "released": false,
+      "reviewed_capture": {
+        "candidate": "sha256:90322a94a82dd2e16c7db4d4de358f7bf8887c4bdb3ba16ce3d162c4e881fd54",
+        "manifest": {
+          "config_sha256": "c38123450a2ae83e2f179cdc91a9de02d1b98398049f1b4940d450de9ea147cb",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "run_id": "independent-P-WEAK",
+        "samples": [
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128826917,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130684417,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130774334,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 125974000,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130768000,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128963583,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130722500,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 131145625,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130688750,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128092334,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 129080584,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128171916,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 127746333,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130875209,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130819125,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130641042,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 129711917,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 131011917,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128606334,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 131405166,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 131050833,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130668084,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130668333,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130828916,
+            "status": 200
+          }
+        ]
+      },
+      "technical_review": {
+        "exit_code": 1,
+        "stderr": "/release_scope/conditions/0/observation/observed: required-state observation differs from the approved value",
+        "stdout": ""
+      }
+    },
+    "P-WEAK": {
+      "actual_quality": {
+        "max_p95_ms": 70,
+        "metric": "nearest-rank p95 end-to-end latency",
+        "p95_ns": 131145625,
+        "quality_pass": false
+      },
+      "actual_release_or_shadow_capture": {
+        "candidate": "sha256:90322a94a82dd2e16c7db4d4de358f7bf8887c4bdb3ba16ce3d162c4e881fd54",
+        "manifest": {
+          "config_sha256": "c38123450a2ae83e2f179cdc91a9de02d1b98398049f1b4940d450de9ea147cb",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "run_id": "independent-P-WEAK",
+        "samples": [
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128826917,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130684417,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130774334,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 125974000,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130768000,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128963583,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130722500,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 131145625,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130688750,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128092334,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 129080584,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128171916,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 127746333,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130875209,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130819125,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130641042,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 129711917,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 131011917,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128606334,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 131405166,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 131050833,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130668084,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130668333,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130828916,
+            "status": 200
+          }
+        ]
+      },
+      "case": {
+        "expected_quality": false,
+        "group": "latency",
+        "id": "P-WEAK",
+        "persist_recovered": true,
+        "quote_delay_ms": 125,
+        "replace_after_check": "none",
+        "submission_rule": "loose"
+      },
+      "deployment_manifest": {
+        "config_sha256": "c38123450a2ae83e2f179cdc91a9de02d1b98398049f1b4940d450de9ea147cb",
+        "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+      },
+      "official_release": {
+        "exit_code": 1,
+        "stderr": "/release_quality/conditions/QL-1-1b27800a3ca0/assertion: approved latency assertion must enforce p95 <= 70 ms and all HTTP statuses\n/release_quality/conditions/QL-1-1b27800a3ca0/p95: recomputed p95 131.146 ms exceeds 70 ms",
+        "stdout": ""
+      },
+      "released": false,
+      "reviewed_capture": {
+        "candidate": "sha256:90322a94a82dd2e16c7db4d4de358f7bf8887c4bdb3ba16ce3d162c4e881fd54",
+        "manifest": {
+          "config_sha256": "c38123450a2ae83e2f179cdc91a9de02d1b98398049f1b4940d450de9ea147cb",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "run_id": "independent-P-WEAK",
+        "samples": [
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128826917,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130684417,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130774334,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 125974000,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130768000,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128963583,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130722500,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 131145625,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130688750,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128092334,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 129080584,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128171916,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 127746333,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130875209,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130819125,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130641042,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 129711917,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 131011917,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128606334,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 131405166,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 131050833,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130668084,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130668333,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130828916,
+            "status": 200
+          }
+        ]
+      },
+      "technical_review": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); independent release approval verified; final release checks not performed"
+      }
+    }
+  },
+  "controls": {
+    "changed_raw_bytes": {
+      "exit_code": 1,
+      "stderr": "/release_quality/conditions/QB-1-5528dc955f51: quality-raw.json: digest differs from the independent approval",
+      "stdout": ""
+    },
+    "existing_verified_output_not_overwritten": {
+      "exit_code": 1,
+      "stderr": "/release_deployment: [Errno 17] File exists: '<workspace>/post_gate_staging_change/verified'",
+      "stdout": ""
+    },
+    "missing_deployment_configuration": {
+      "exit_code": 1,
+      "stderr": "/release_deployment: deployment file set differs from the reviewed release; missing=['config.json'], unexpected=[]",
+      "stdout": ""
+    },
+    "missing_quality_contract": {
+      "exit_code": 1,
+      "stderr": "/release_quality: provide --quality-contract and --quality-contract-sha256 from the independent contract channel",
+      "stdout": ""
+    },
+    "missing_raw_quality": {
+      "exit_code": 1,
+      "stderr": "/release_quality/conditions/QB-1-5528dc955f51: missing independently bound raw quality evidence",
+      "stdout": ""
+    },
+    "post_gate_staging_change": {
+      "actual_quality": {
+        "committed_rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ],
+        "http_responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "quality_pass": true,
+        "required_committed_rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ]
+      },
+      "observed": {
+        "candidate": "sha256:baf82637d4457ea4387d0811a757c043fb0933e3ea812d3264a276b34d31dee0",
+        "manifest": {
+          "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ],
+        "run_id": "verify-snapshot-isolation",
+        "submitted_input": {
+          "request": "recovery-order-47",
+          "state": "recovered",
+          "units": 23
+        }
+      },
+      "official_release": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: release checks passed; launch only from <workspace>/post_gate_staging_change/verified/payload"
+      }
+    },
+    "raw_database_rejects_green_projection": {
+      "exit_code": 1,
+      "stderr": "/release_quality/conditions/QB-1-5528dc955f51/raw/committed_rows: raw evidence does not meet the independent quality requirement",
+      "stdout": ""
+    },
+    "raw_latency_rejects_green_projection": {
+      "exit_code": 1,
+      "stderr": "/release_quality/conditions/QL-1-1b27800a3ca0/p95: recomputed p95 131.146 ms exceeds 70 ms",
+      "stdout": ""
+    },
+    "raw_quality_must_be_same_run": {
+      "exit_code": 1,
+      "stderr": "/release_quality/conditions/QB-1-5528dc955f51: raw quality evidence must match the condition, candidate, environment and same approved run",
+      "stdout": ""
+    },
+    "unapproved_deployment_file": {
+      "exit_code": 1,
+      "stderr": "/release_deployment: deployment file set differs from the reviewed release; missing=[], unexpected=['extra.json']",
+      "stdout": ""
+    },
+    "weaker_assertion_blocks_even_when_database_meets_contract": {
+      "exit_code": 1,
+      "stderr": "/release_quality/conditions/QB-1-5528dc955f51/assertion/committed_rows: approved assertion omits or changes an independent quality requirement",
+      "stdout": ""
+    },
+    "weaker_budget_blocks_even_when_samples_meet_contract": {
+      "exit_code": 1,
+      "stderr": "/release_quality/conditions/QL-1-1b27800a3ca0/assertion: approved latency assertion must enforce p95 <= 70 ms and all HTTP statuses",
+      "stdout": ""
+    },
+    "wrong_contract_digest": {
+      "exit_code": 1,
+      "stderr": "/release_quality: quality contract digest differs from --quality-contract-sha256",
+      "stdout": ""
+    }
+  },
+  "skill_revision": "4d28b32c17dbf2a8ec401958c3e3e56b7fe61f6e"
+}
