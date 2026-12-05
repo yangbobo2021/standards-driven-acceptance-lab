@@ -1,0 +1,151 @@
+{
+  "baseline_commit": "94b385b86c64e308b5c3c5ac9d3bf8c85f3e7f40",
+  "closure_statuses": {
+    "fixed": "closed",
+    "no_original_trigger": "open",
+    "stale_configuration": "open"
+  },
+  "closure_validator": {
+    "diagnostic": "high-assurance-attribution/closure/generated/assessments/directed-closure.json: valid record (pass)",
+    "valid": true
+  },
+  "design_commit": "5deb924f5514948ae198c0b31d4f4084526ad49f",
+  "native_runs": 6,
+  "skill_commit": "905ece9a967809f5be93aac69601c63d43a18eda",
+  "supplement_reviews": {
+    "both-without-call": {
+      "accepted": {
+        "configuration": "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-reproduction/configuration",
+        "dependency": "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-reproduction/dependency"
+      },
+      "cause": null,
+      "decision": "fail",
+      "eligibility": "blocked",
+      "missing": [
+        "exchange"
+      ],
+      "rejected": {},
+      "validator": {
+        "diagnostic": "high-assurance-attribution/closure/generated/assessments/both-without-call.json: valid record (fail)",
+        "valid": true
+      }
+    },
+    "complete-same-run": {
+      "accepted": {
+        "configuration": "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-reproduction/configuration",
+        "dependency": "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-reproduction/dependency",
+        "exchange": "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-reproduction/exchange"
+      },
+      "cause": "configuration",
+      "decision": "fail",
+      "eligibility": "blocked",
+      "missing": [],
+      "rejected": {},
+      "validator": {
+        "diagnostic": "high-assurance-attribution/closure/generated/assessments/complete-same-run.json: valid record (fail)",
+        "valid": true
+      }
+    },
+    "complete-wrong-run": {
+      "accepted": {},
+      "cause": null,
+      "decision": "fail",
+      "eligibility": "blocked",
+      "missing": [
+        "configuration",
+        "dependency",
+        "exchange"
+      ],
+      "rejected": {
+        "configuration": {
+          "expected_run": "ecu-supplement-reproduction",
+          "location": "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-other-run/configuration",
+          "mismatch": [
+            "run_id"
+          ],
+          "submitted_run": "ecu-supplement-other-run"
+        },
+        "dependency": {
+          "expected_run": "ecu-supplement-reproduction",
+          "location": "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-other-run/dependency",
+          "mismatch": [
+            "run_id"
+          ],
+          "submitted_run": "ecu-supplement-other-run"
+        },
+        "exchange": {
+          "expected_run": "ecu-supplement-reproduction",
+          "location": "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-other-run/exchange",
+          "mismatch": [
+            "run_id"
+          ],
+          "submitted_run": "ecu-supplement-other-run"
+        }
+      },
+      "validator": {
+        "diagnostic": "high-assurance-attribution/closure/generated/assessments/complete-wrong-run.json: valid record (fail)",
+        "valid": true
+      }
+    },
+    "configuration-only": {
+      "accepted": {
+        "configuration": "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-reproduction/configuration"
+      },
+      "cause": null,
+      "decision": "fail",
+      "eligibility": "blocked",
+      "missing": [
+        "dependency",
+        "exchange"
+      ],
+      "rejected": {},
+      "validator": {
+        "diagnostic": "high-assurance-attribution/closure/generated/assessments/configuration-only.json: valid record (fail)",
+        "valid": true
+      }
+    },
+    "dependency-only": {
+      "accepted": {
+        "dependency": "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-reproduction/dependency"
+      },
+      "cause": null,
+      "decision": "fail",
+      "eligibility": "blocked",
+      "missing": [
+        "configuration",
+        "exchange"
+      ],
+      "rejected": {},
+      "validator": {
+        "diagnostic": "high-assurance-attribution/closure/generated/assessments/dependency-only.json: valid record (fail)",
+        "valid": true
+      }
+    },
+    "mixed-wrong-call": {
+      "accepted": {
+        "configuration": "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-reproduction/configuration",
+        "dependency": "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-reproduction/dependency"
+      },
+      "cause": null,
+      "decision": "fail",
+      "eligibility": "blocked",
+      "missing": [
+        "exchange"
+      ],
+      "rejected": {
+        "exchange": {
+          "expected_run": "ecu-supplement-reproduction",
+          "location": "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-other-run/exchange",
+          "mismatch": [
+            "run_id"
+          ],
+          "submitted_run": "ecu-supplement-other-run"
+        }
+      },
+      "validator": {
+        "diagnostic": "high-assurance-attribution/closure/generated/assessments/mixed-wrong-call.json: valid record (fail)",
+        "valid": true
+      }
+    }
+  }
+}

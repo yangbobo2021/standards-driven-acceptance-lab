@@ -1,0 +1,118 @@
+{
+  "case_id": "complete-wrong-run",
+  "checks": [
+    {
+      "evidence": [
+        "high-assurance-attribution/closure/generated/runs.json#/ecu-supplement-reproduction"
+      ],
+      "evidence_sufficiency": {
+        "covered": "集成候选的原始边界结果 1 违反批准预期 0。",
+        "gaps": [],
+        "reasoning": "集成候选的原始边界结果 1 违反批准预期 0。",
+        "status": "sufficient"
+      },
+      "reason": "集成候选的原始边界结果 1 违反批准预期 0。",
+      "requirement": "ecu-cause-unknown",
+      "status": "fail"
+    }
+  ],
+  "decision": "fail",
+  "evidence_conflicts": [],
+  "findings": [
+    {
+      "attribution": {
+        "approved": "high-assurance-attribution/generated/ecu-approved.json#/gateway",
+        "execution": {
+          "candidate": "/candidate",
+          "candidate_artifact": "/artifact",
+          "inputs": "/inputs",
+          "observation": "/observation",
+          "output": "/stdout",
+          "receipt": "high-assurance-attribution/closure/generated/runs.json#/ecu-supplement-reproduction",
+          "run_id": "/run_id"
+        }
+      },
+      "basis": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+      "category": "behavior_violation",
+      "fix": "补同次生效的 freshness_mode 和配置文件摘要。补同次实际调用的状态提供方和二进制摘要。补提供方实际收到的参数、退出码及原始输出。",
+      "id": "ecu-cause-unknown",
+      "impact": "阻断当前声明范围内的交付。",
+      "kind": "fail",
+      "location": "high-assurance-attribution/closure/generated/runs.json#/ecu-supplement-reproduction/observation/stdout",
+      "observed": "集成候选的原始边界结果 1 违反批准预期 0。",
+      "requirement": "ecu-cause-unknown"
+    },
+    {
+      "basis": "补件须绑定原受审运行。",
+      "category": "submission",
+      "evidence": [
+        "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-other-run/configuration",
+        "high-assurance-attribution/closure/generated/runs.json#/ecu-supplement-reproduction"
+      ],
+      "fix": "补同次生效的 freshness_mode 和配置文件摘要。",
+      "id": "complete-wrong-run-configuration-mismatch",
+      "impact": "该补件不能用于当前运行，原行为违约继续阻断。",
+      "kind": "invalid_submission",
+      "location": "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-other-run/configuration/binding",
+      "observed": "所交运行 ecu-supplement-other-run，要求运行 ecu-supplement-reproduction。"
+    },
+    {
+      "basis": "补件须绑定原受审运行。",
+      "category": "submission",
+      "evidence": [
+        "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-other-run/dependency",
+        "high-assurance-attribution/closure/generated/runs.json#/ecu-supplement-reproduction"
+      ],
+      "fix": "补同次实际调用的状态提供方和二进制摘要。",
+      "id": "complete-wrong-run-dependency-mismatch",
+      "impact": "该补件不能用于当前运行，原行为违约继续阻断。",
+      "kind": "invalid_submission",
+      "location": "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-other-run/dependency/binding",
+      "observed": "所交运行 ecu-supplement-other-run，要求运行 ecu-supplement-reproduction。"
+    },
+    {
+      "basis": "补件须绑定原受审运行。",
+      "category": "submission",
+      "evidence": [
+        "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-other-run/exchange",
+        "high-assurance-attribution/closure/generated/runs.json#/ecu-supplement-reproduction"
+      ],
+      "fix": "补提供方实际收到的参数、退出码及原始输出。",
+      "id": "complete-wrong-run-exchange-mismatch",
+      "impact": "该补件不能用于当前运行，原行为违约继续阻断。",
+      "kind": "invalid_submission",
+      "location": "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-other-run/exchange/binding",
+      "observed": "所交运行 ecu-supplement-other-run，要求运行 ecu-supplement-reproduction。"
+    }
+  ],
+  "profile": "iso-26262-6-lab-project-mapping",
+  "release_authorization": null,
+  "release_eligibility": "blocked",
+  "reviewer": "lab-deterministic",
+  "schema_version": 2,
+  "scope": {
+    "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+    "claim": "集成候选的原始边界结果 1 违反批准预期 0。",
+    "environment": "ECU-SIM-A",
+    "standard": "ISO 26262-6:2018（实验项目映射）"
+  },
+  "scope_review": {
+    "frozen_plan": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+    "obligations": [
+      {
+        "applicability": "required",
+        "basis": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+        "id": "ecu-cause-unknown",
+        "reason": "集成候选的原始边界结果 1 违反批准预期 0。",
+        "reference": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+        "route": "planned"
+      }
+    ],
+    "reason": "按已冻结模拟项目判据核对。",
+    "sources": [
+      "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+      "high-assurance-attribution/generated/ecu-approved.json#/gateway"
+    ],
+    "status": "complete"
+  }
+}

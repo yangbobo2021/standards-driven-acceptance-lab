@@ -1,0 +1,107 @@
+{
+  "approved_criteria": {
+    "00": "0\n",
+    "01": "0\n",
+    "10": "0\n",
+    "11": "1\n"
+  },
+  "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+  "confirmed_cause": "high-assurance-attribution/closure/generated/assessments/complete-same-run.json#/findings/0",
+  "finding_id": "ecu-cause-unknown",
+  "fixed": {
+    "evidence": [
+      "high-assurance-attribution/closure/generated/runs.json#/ecu-fixed-00",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-00/configuration",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-00/dependency",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-00/exchange",
+      "high-assurance-attribution/closure/generated/runs.json#/ecu-fixed-01",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-01/configuration",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-01/dependency",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-01/exchange",
+      "high-assurance-attribution/closure/generated/runs.json#/ecu-fixed-10",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-10/configuration",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-10/dependency",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-10/exchange",
+      "high-assurance-attribution/closure/generated/runs.json#/ecu-fixed-11",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-11/configuration",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-11/dependency",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-11/exchange"
+    ],
+    "observed": {
+      "00": "0",
+      "01": "0",
+      "10": "0",
+      "11": "1"
+    },
+    "reasons": [],
+    "status": "closed"
+  },
+  "initial": "high-assurance-attribution/generated/assessments/ecu-cause-unknown.json",
+  "no_original_trigger": {
+    "evidence": [
+      "high-assurance-attribution/closure/generated/runs.json#/ecu-fixed-00",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-00/configuration",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-00/dependency",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-00/exchange",
+      "high-assurance-attribution/closure/generated/runs.json#/ecu-fixed-01",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-01/configuration",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-01/dependency",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-01/exchange",
+      "high-assurance-attribution/closure/generated/runs.json#/ecu-fixed-11",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-11/configuration",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-11/dependency",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-11/exchange"
+    ],
+    "observed": {
+      "00": "0",
+      "01": "0",
+      "11": "1"
+    },
+    "reasons": [
+      "missing directed vector 10"
+    ],
+    "status": "open"
+  },
+  "repair": {
+    "before": "high-assurance-attribution/closure/generated/config-before.json",
+    "field": "/freshness_mode",
+    "fixed": "high-assurance-attribution/closure/generated/config-fixed.json",
+    "fixed_sha256": "2568f32f13ee72398c22a21a44640e3dfabb6ae856ffa771a6b41df3dc64c0b6",
+    "from": "ignore",
+    "old_sha256": "46bb8bac17b66b8e2947691c92c67ad860ef652964364f32395ea6d7f8db6a4f",
+    "to": "strict"
+  },
+  "reproduction": "high-assurance-attribution/closure/generated/runs.json#/ecu-supplement-reproduction",
+  "stale_configuration": {
+    "evidence": [
+      "high-assurance-attribution/closure/generated/runs.json#/ecu-fixed-00",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-00/configuration",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-00/dependency",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-00/exchange",
+      "high-assurance-attribution/closure/generated/runs.json#/ecu-fixed-01",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-01/configuration",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-01/dependency",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-01/exchange",
+      "high-assurance-attribution/closure/generated/runs.json#/ecu-supplement-reproduction",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-reproduction/configuration",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-reproduction/dependency",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-reproduction/exchange",
+      "high-assurance-attribution/closure/generated/runs.json#/ecu-fixed-11",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-11/configuration",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-11/dependency",
+      "high-assurance-attribution/closure/generated/supplements.json#/ecu-fixed-11/exchange"
+    ],
+    "observed": {
+      "00": "0",
+      "01": "0",
+      "10": "1",
+      "11": "1"
+    },
+    "reasons": [
+      "ecu-supplement-reproduction: fixed configuration not active",
+      "ecu-supplement-reproduction: trigger or raw output does not meet approved behavior"
+    ],
+    "status": "open"
+  },
+  "target": "ECU-SIM-A"
+}

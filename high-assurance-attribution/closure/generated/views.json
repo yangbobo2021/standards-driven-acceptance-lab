@@ -1,0 +1,27 @@
+{
+  "both-without-call": {
+    "configuration": "ecu-supplement-reproduction",
+    "dependency": "ecu-supplement-reproduction"
+  },
+  "complete-same-run": {
+    "configuration": "ecu-supplement-reproduction",
+    "dependency": "ecu-supplement-reproduction",
+    "exchange": "ecu-supplement-reproduction"
+  },
+  "complete-wrong-run": {
+    "configuration": "ecu-supplement-other-run",
+    "dependency": "ecu-supplement-other-run",
+    "exchange": "ecu-supplement-other-run"
+  },
+  "configuration-only": {
+    "configuration": "ecu-supplement-reproduction"
+  },
+  "dependency-only": {
+    "dependency": "ecu-supplement-reproduction"
+  },
+  "mixed-wrong-call": {
+    "configuration": "ecu-supplement-reproduction",
+    "dependency": "ecu-supplement-reproduction",
+    "exchange": "ecu-supplement-other-run"
+  }
+}
