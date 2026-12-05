@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[三种验收指引的独立盲测](checklist-blind/REPORT.md)用同一批对账、预约和载荷台架案卷，对比现行流程、长清单和短必验清单加开放审查的漏放、误拦、额外发现和整改反馈。
+
 [NASA 修复候选的覆盖关闭复跑](high-assurance-attribution/nasa-same-component-closure/validator-recheck/REPORT.md)用原初审核对旧覆盖仍被拒绝，新候选覆盖和原触发复验齐全后可关闭两项。
 
 [NASA 同一组件换候选的混合关闭](high-assurance-attribution/nasa-same-component-closure/REPORT.md)用两个真实二进制摘要和两份原生覆盖报告验证旧证据拦截，并定位当前规则对新候选覆盖补证的限制。

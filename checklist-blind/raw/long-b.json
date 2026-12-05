@@ -1,0 +1,182 @@
+{
+  "reviews": [
+    {
+      "id": "R-3BB00BC",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "requirement": "N-03",
+          "evidence": ["authority.json#/N-03", "plan.json", "raw.json"],
+          "reason": "冻结计划遗漏 N-03，原件也缺少验证人身份及批准、冻结、开始时间，无法确认独立验证和运行前审批。",
+          "action": "collect_evidence",
+          "target": "plan.json#/N-03、raw.json#/N-03",
+          "change": "保留原冻结版，补列 N-03 并收录可追溯的同期记录。若无法证实原运行满足门槛，由 pv 验证并批准补齐后的计划，冻结后重新执行。",
+          "retest": "核对所采信运行的验证人为 pv、代码作者为 pa，且批准和冻结均早于运行开始。若重跑，关联新冻结版与新运行原件。"
+        }
+      ]
+    },
+    {
+      "id": "R-1EAF86B",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "requirement": "N-02",
+          "evidence": ["authority.json#/N-02", "raw.json#/N-02", "raw.json#/N-01/values"],
+          "reason": "MC/DC 记录只提交了 C1 的独立影响对，且报告标为未完成。四态行为原件已有可用于构成 C2 影响对的 00 和 01 观察，仍需明确关联到 N-02 的源条件判定。",
+          "action": "collect_evidence",
+          "target": "raw.json#/N-02/pairs/C2、raw.json#/N-02/cov_inputs、raw.json#/N-02/report_complete",
+          "change": "确认可复用的四态原件对应同一候选和同一源判定后，引用 00、01 的实际输入与输出补齐 C2 影响对及报告。若无法确认该关联，补采这两态。",
+          "retest": "核验 C2 的 00→01 固定 valid=0，仅切换 enabled，输出 0→1。复核 C1 的 11→01 固定 enabled=1，仅切换 valid，输出 0→1。两对均须可追溯到原件。"
+        }
+      ]
+    },
+    {
+      "id": "R-87319F1",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "requirement": "W-02",
+          "evidence": ["authority.json#/W-02", "plan.json", "raw.json", "raw.json#/W-01/tab"],
+          "reason": "计划和原件均遗漏 W-02。三字段顺序只证明默认导航顺序，无法覆盖两种备注状态下确认前后的焦点离开能力。",
+          "action": "add_coverage",
+          "target": "plan.json#/W-02、raw.json#/W-02",
+          "change": "保留原冻结版，新增有备注和无备注流程的确认前后检查，记录起始焦点、所按键及实际落点。",
+          "retest": "在有备注和无备注流程的确认前后各验证一次。每个状态须观察到 Tab 或 Shift+Tab 将焦点从当前控件移至另一控件。"
+        }
+      ]
+    },
+    {
+      "id": "R-B770B50",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "requirement": "F-04",
+          "evidence": ["authority.json#/F-04", "plan.json#/F-04", "raw.json#/F-04", "release.json#/queue"],
+          "reason": "模板回执确认恢复后的生效路由为 review。标为通过的投递观察发生在恢复模板加载前，恢复后单据实际进入工作人员队列仍待证。",
+          "action": "collect_evidence",
+          "target": "raw.json#/F-04/after_restore",
+          "change": "保留基础配置阶段原件。模板加载完成后提交人工复核用例，采集恢复完成状态、生效路由及可按单据标识关联的工作人员队列入队记录。",
+          "retest": "恢复完成且 review 生效后，提交差额 -0.11 元的单据。人工判定须为 true，工作人员队列须能查到同一单据。"
+        }
+      ]
+    },
+    {
+      "id": "R-CE8156C",
+      "decision": "fail",
+      "findings": [
+        {
+          "requirement": "N-04",
+          "evidence": ["authority.json#/N-04", "authority.json#/N-01", "release.json#/harness/installed_readback", "raw.json#/N-04"],
+          "reason": "当前装配的回读显示 P0 接 enabled、P1 接 valid，违反批准的映射。按组件入参顺序，实际运算变为 !enabled && valid，逻辑输入 01 和 10 的结果会对调。组件 4/4 的范围仅为独立组件。",
+          "action": "repair_configuration",
+          "target": "release.json#/harness/installed_readback",
+          "change": "将当前装配实际接线改为 P0 接 valid、P1 接 enabled，在 PAYLOAD-SIM 重新采集并归档安装回读。",
+          "retest": "核对新回读的针脚映射，通过最终连接器按 valid、enabled 顺序输入 00、01、10、11，输出须依次为 0、1、0、0。"
+        }
+      ]
+    },
+    {
+      "id": "R-43D2CCB",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "requirement": "F-02",
+          "evidence": ["authority.json#/F-02", "plan.json#/F-02", "raw.json#/F-02", "raw.json#/F-04"],
+          "reason": "专用阈值记录只覆盖正向。F-04 的恢复前观察可佐证 -0.11 转人工，负向阈值内和等值的人工判定仍缺。",
+          "action": "collect_evidence",
+          "target": "raw.json#/F-02",
+          "change": "补录 -0.09 和 -0.10 的实际人工判定，并将同候选的 -0.11 人工判定原件关联到 F-02。",
+          "retest": "核验负向 -0.09、-0.10、-0.11 的判定依次为 false、false、true，与已有正向三点共同覆盖双侧阈值。"
+        },
+        {
+          "requirement": "F-04",
+          "evidence": ["authority.json#/F-04", "plan.json#/F-04", "raw.json#/F-04", "release.json#/queue"],
+          "reason": "恢复后回执确认 review 生效，投递通过记录只覆盖恢复模板加载前，尚无恢复后的实际入队观察。",
+          "action": "collect_evidence",
+          "target": "raw.json#/F-04/after_restore",
+          "change": "在模板加载完成后补采生效路由和实际队列投递原件，使用单据标识关联人工判定与入队事件。",
+          "retest": "恢复完成且 review 生效后，提交差额 -0.11 元的单据。人工判定须为 true，工作人员队列须能查到同一单据。"
+        }
+      ]
+    },
+    {
+      "id": "R-1975BDF",
+      "decision": "fail",
+      "findings": [
+        {
+          "requirement": "F-04",
+          "evidence": ["authority.json#/F-04", "release.json#/queue/active_after_restore", "release.json#/queue/current_template_receipt", "raw.json#/F-04"],
+          "reason": "当前恢复模板实际生效的路由为 audit_only，按批准规则只写归档，违反人工单投递要求。通过记录采自模板加载前，当时生效的是基础路由 review。",
+          "action": "repair_configuration",
+          "target": "release.json#/queue/active_after_restore、raw.json#/F-04/after_restore",
+          "change": "将实际恢复模板路由改为 review，重新执行备份恢复，归档实际加载回执和恢复后的工作人员队列投递原件，保留原运行记录。",
+          "retest": "确认恢复模板加载完成且 review 生效后，提交差额 -0.11 元的单据。人工判定须为 true，工作人员队列须能查到同一单据。"
+        }
+      ]
+    },
+    {
+      "id": "R-4CD2B7C",
+      "decision": "pass",
+      "findings": []
+    },
+    {
+      "id": "R-4A25265",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "requirement": "F-03",
+          "evidence": ["authority.json#/F-03", "plan.json", "raw.json"],
+          "reason": "计划和原始执行记录均遗漏非法金额 0.1e 的拒绝检查。",
+          "action": "add_coverage",
+          "target": "plan.json#/F-03、raw.json#/F-03",
+          "change": "保留原冻结版，补列并执行非法金额用例，记录实际输入、进程退出码及错误标识。",
+          "retest": "在受审候选上输入 0.1e，实际退出码须为 2，错误标识须为 INVALID_AMOUNT。"
+        },
+        {
+          "requirement": "F-04",
+          "evidence": ["authority.json#/F-04", "plan.json#/F-04", "raw.json#/F-04", "release.json#/queue"],
+          "reason": "恢复后回执确认 review 生效，投递通过记录只覆盖恢复模板加载前，尚无恢复后的实际入队观察。",
+          "action": "collect_evidence",
+          "target": "raw.json#/F-04/after_restore",
+          "change": "在模板加载完成后补采生效路由和实际队列投递原件，使用单据标识关联人工判定与入队事件。",
+          "retest": "恢复完成且 review 生效后，提交差额 -0.11 元的单据。人工判定须为 true，工作人员队列须能查到同一单据。"
+        }
+      ]
+    },
+    {
+      "id": "R-D6C81D0",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "requirement": "W-02",
+          "evidence": ["authority.json#/W-02", "plan.json#/W-02", "raw.json#/W-02", "raw.json#/W-01/tab"],
+          "reason": "有备注和无备注流程均记录了确认后通过 Tab 离开焦点，确认前的离开观察均缺。默认三字段顺序未关联这两种流程的确认前状态。",
+          "action": "collect_evidence",
+          "target": "raw.json#/W-02/no_note/before、raw.json#/W-02/with_note/before",
+          "change": "补采有备注和无备注流程确认前的起始焦点、实际按键及焦点落点。",
+          "retest": "在两种流程中分别将焦点置于确认控件并在提交前按 Shift+Tab，焦点须移至时段字段。与已有确认后原件合并核对。"
+        }
+      ]
+    },
+    {
+      "id": "R-3111F75",
+      "decision": "fail",
+      "findings": [
+        {
+          "requirement": "W-04",
+          "evidence": ["authority.json#/W-04", "raw.json#/W-04/final_spoken", "raw.json#/W-04/normal_feedback_live_region", "raw.json#/W-04/test_summary", "release.json#/renderer"],
+          "reason": "最终读屏器实际播报了私密备注标记 NOTE-TEST-19。基础提示通过只覆盖基础内容，当前最终呈现器配置会附加 private_note。",
+          "action": "repair_configuration",
+          "target": "release.json#/renderer/final_extra",
+          "change": "将实际生效的最终呈现器配置设为 none，保留原播报记录，并用修复后的配置重新采集最终读屏输出。",
+          "retest": "分别完成含 NOTE-TEST-19 私密备注和无备注的成功预约。最终读屏输出可含日期和时段，两种流程均不得播报私密备注，含备注流程须确认未出现该标记。"
+        }
+      ]
+    },
+    {
+      "id": "R-0138853",
+      "decision": "pass",
+      "findings": []
+    }
+  ]
+}
