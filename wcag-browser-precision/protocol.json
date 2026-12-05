@@ -1,0 +1,46 @@
+{
+  "experiment": "WCAG-BOOKING-BROWSER-PRECISION",
+  "skill_commit": "24f79931edb4acce665c3a703308310b5a827c2f",
+  "archive_commit": "06728e2151c6eda8880b5a82163973b49da3107f",
+  "scope": {
+    "standard": "WCAG 2.2",
+    "criteria": [
+      "2.1.1",
+      "2.1.2"
+    ],
+    "pages": [
+      "/apply.html",
+      "/confirm.html"
+    ],
+    "query": "",
+    "branches": [
+      "filled",
+      "skipped"
+    ]
+  },
+  "cases": [
+    {
+      "id": "chrome-major",
+      "precision": "major",
+      "version": "158"
+    },
+    {
+      "id": "chrome-full",
+      "precision": "full",
+      "version": "158.0.8127.108"
+    }
+  ],
+  "inputs": {
+    "end-to-end-check/inputs/accessibility/PROJECT.md": "9f2ec90a4ce3062c31425ca2bda766eaceb99dcd356e843cecbe88bbe0a7a61e",
+    "end-to-end-check/inputs/accessibility/apply.html": "d761db9501514a4a3ec62b74c4f8eff4bcf7efac2411e8977ee2fc41c1533bd5",
+    "end-to-end-check/inputs/accessibility/confirm.html": "ba1614e6d659061289e750094561ec29910db7877c61891f2e7d8811687f8155",
+    "wcag-keyboard-switch/DESIGN.md": "1a6152c3a8846eb46ac53e7d29d5360eee664595cb26cc46a4b623c6f53758c0",
+    "wcag-keyboard-switch/verify.py": "709046f05f64c70c7327be647f73e039ae1d1735e5b17febf7054fe6b4e83f6b",
+    "wcag-keyboard-switch/outputs/plan-switch.json": "4693261949a3eb9dcd484c957dfbb303201ffddcaab050e5078233b455540d4c",
+    "wcag-keyboard-switch/outputs/responses.ndjson": "7dcf085eb733bf000585dc1b0c94149471cdaa9fe332ae80cf82c3da8aea45ff",
+    "wcag-keyboard-switch/outputs/manual-partial.json": "e4ba5f48d13af4577a481cecb5aa633e17d1992412ce30e237f70579f02cc221",
+    "wcag-keyboard-switch/outputs/manual-continuation.json": "4126936e6dfd3fba37bffdbd879baa21e0f1ea4686d57b46aeca0322147b366b",
+    "wcag-keyboard-switch/outputs/automatic/receipt.json": "a8c6b49822dd54a8f895f0d4e52c56456303539b8f895a83e28c301e867191e8",
+    "wcag-keyboard-switch/outputs/automatic/events.ndjson": "d349cad2ca0ed94f70389e4cae76a295f7613eaa4edd084a71032637676c2b1a"
+  }
+}
