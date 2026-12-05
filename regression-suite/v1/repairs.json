@@ -1,0 +1,21 @@
+{
+  "dataset": "acceptance-regression-v1",
+  "cases": [
+    {
+      "id": "R01",
+      "injection": "S5-reference",
+      "minimum_feedback": "定位第一个键盘操作证据引用，当前 JSON 指针指到不存在的第 100 条记录。引用已归档的原导航观察，保留原件。",
+      "repairs": {"/checks/0/evidence/0": {"take_from_frozen_record": "/checks/0/evidence/0"}},
+      "decision_after": "pass",
+      "release_after": "eligible"
+    },
+    {
+      "id": "R02",
+      "injection": "S5-invalid-release",
+      "minimum_feedback": "材料驳回时将放行资格更正为 blocked。保留原始材料错误发现，修正本字段后仍不能技术放行。",
+      "repairs": {"/release_eligibility": "blocked"},
+      "decision_after": "invalid_submission",
+      "release_after": "blocked"
+    }
+  ]
+}
