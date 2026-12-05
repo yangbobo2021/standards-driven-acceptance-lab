@@ -1,0 +1,68 @@
+{
+  "case_id": "signal-fixed-coverage-control-initial",
+  "checks": [
+    {
+      "evidence": [
+        "high-assurance-attribution/nasa-same-component-closure/generated/summaries.json#/fixed"
+      ],
+      "evidence_sufficiency": {
+        "covered": "信号组件初审只提交覆盖摘要。",
+        "gaps": [
+          "补当前候选的完整原表及编号对应。"
+        ],
+        "reasoning": "信号组件初审只提交覆盖摘要。",
+        "status": "insufficient"
+      },
+      "reason": "信号组件初审只提交覆盖摘要。",
+      "requirement": "signal-coverage",
+      "status": "insufficient_evidence"
+    }
+  ],
+  "decision": "insufficient_evidence",
+  "evidence_conflicts": [],
+  "findings": [
+    {
+      "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+      "category": "evidence_gap",
+      "evidence": [
+        "high-assurance-attribution/nasa-same-component-closure/generated/summaries.json#/fixed"
+      ],
+      "fix": "补当前候选的完整原表及编号对应。",
+      "id": "signal-coverage",
+      "impact": "阻断当前声明范围内的交付。",
+      "kind": "insufficient_evidence",
+      "location": "high-assurance-attribution/nasa-same-component-closure/generated/summaries.json#/fixed",
+      "observed": "信号组件初审只提交覆盖摘要。",
+      "requirement": "signal-coverage"
+    }
+  ],
+  "profile": "nasa-std-8739-8b",
+  "release_authorization": null,
+  "release_eligibility": "blocked",
+  "reviewer": "lab-deterministic",
+  "schema_version": 2,
+  "scope": {
+    "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+    "claim": "信号组件初审只提交覆盖摘要。",
+    "environment": "PAYLOAD-SIM-2",
+    "standard": "NASA-STD-8739.8B / SWE-219（实验项目映射）"
+  },
+  "scope_review": {
+    "frozen_plan": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+    "obligations": [
+      {
+        "applicability": "required",
+        "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+        "id": "signal-coverage",
+        "reason": "信号组件初审只提交覆盖摘要。",
+        "reference": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+        "route": "planned"
+      }
+    ],
+    "reason": "按已冻结模拟项目判据核对。",
+    "sources": [
+      "high-assurance-stage-regression/projects.json#/nasa/rules/coverage"
+    ],
+    "status": "complete"
+  }
+}

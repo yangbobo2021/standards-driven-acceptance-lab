@@ -1,0 +1,17 @@
+{
+  "candidate": "c477df450b511f7ac7d4013fa30bcebd060a8cf26e315c9815ea8600e26fe10c",
+  "command": [
+    "xcrun",
+    "clang",
+    "-O0",
+    "-fprofile-instr-generate",
+    "-fcoverage-mapping",
+    "-fcoverage-mcdc",
+    "high-assurance-stage-regression/source/driver.c",
+    "high-assurance-attribution/nasa-same-component-closure/signal_notice_before.c",
+    "-o",
+    "high-assurance-attribution/nasa-same-component-closure/generated/old/signal_notice"
+  ],
+  "driver_sha256": "7ace2426d872d8ef2160ef5b866606f5774f9b4e8828100660c9efdaaea6d7f9",
+  "source_sha256": "2d5784dba1121542f907441c79457db31406756f5e6cbe8889915739afa2928a"
+}

@@ -1,0 +1,49 @@
+{
+  "archive_commit": "08e5e8d1cc49bf97bbcd984b160e9dc00dd27ae3",
+  "design_commit": "b80fab37690a9fad6ee25a2d1860f0d979f80d07",
+  "skill_commit": "327caae008bd6fb0f1202c8f0a4ea10476dd90d2",
+  "validator": {
+    "both-with-fixed-evidence": {
+      "accepted": false,
+      "diagnostic": "/retest/findings/0/coverage/receipt: coverage must be bound to the pinned complete campaign, candidate, component and target",
+      "effective_eligibility": "blocked",
+      "submitted_decision": "pass"
+    },
+    "fixed-code-only": {
+      "accepted": true,
+      "diagnostic": "high-assurance-attribution/nasa-same-component-closure/generated/assessments/fixed-code-only.json: valid record (insufficient_evidence)",
+      "effective_eligibility": "blocked",
+      "submitted_decision": "insufficient_evidence"
+    },
+    "fixed-coverage-independent": {
+      "accepted": true,
+      "diagnostic": "high-assurance-attribution/nasa-same-component-closure/generated/assessments/fixed-coverage-independent.json: valid record (pass)",
+      "effective_eligibility": "eligible",
+      "submitted_decision": "pass"
+    },
+    "missing-original": {
+      "accepted": false,
+      "diagnostic": "/retest/findings/0/coverage/receipt: coverage must be bound to the pinned complete campaign, candidate, component and target\n/retest/findings/1/runs/original: replay the original trigger on the repaired version\n/retest/findings/1/runs: missing approved retest scenarios: original",
+      "effective_eligibility": "blocked",
+      "submitted_decision": "pass"
+    },
+    "old-coverage-only": {
+      "accepted": true,
+      "diagnostic": "high-assurance-attribution/nasa-same-component-closure/generated/assessments/old-coverage-only.json: valid record (fail)",
+      "effective_eligibility": "blocked",
+      "submitted_decision": "fail"
+    },
+    "old-evidence-on-fixed": {
+      "accepted": false,
+      "diagnostic": "/retest/findings/0/coverage/receipt: coverage must be bound to the pinned complete campaign, candidate, component and target",
+      "effective_eligibility": "blocked",
+      "submitted_decision": "pass"
+    },
+    "old-plan-on-fixed": {
+      "accepted": false,
+      "diagnostic": "/retest/findings/0/plan: use the approved plan for the initial finding, candidate and target in scope_review.sources",
+      "effective_eligibility": "blocked",
+      "submitted_decision": "pass"
+    }
+  }
+}

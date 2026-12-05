@@ -1,0 +1,122 @@
+{
+  "fixed": {
+    "artifact": "high-assurance-stage-regression/native/nasa/build/current/signal_notice",
+    "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+    "complete_for_submitted_campaign": true,
+    "component": "signal_notice",
+    "profile_sha256": "33bc8d0ca908edbc45c3fb55c1eddb17072424d9663b4f08f67cdc5d0cc14342",
+    "raw_profiles": {
+      "00.profraw": "456d62f6ddf2cc92f71da8369c7775e52db9b578147d67a7355db9c70828a0a6",
+      "01.profraw": "cc68901b8ba2e03f2bd13304b8956d645d4d737f95efec1299003029cc23bdd6",
+      "10.profraw": "d3c7886c4f72a6835dfbedd39ee3e7a87fb71a660c7b40edddad60cc85b3cde9",
+      "11.profraw": "a513f9c5e9fcb6ca940910f037a39d1ca0465f7ac95ca2f9bff706269569a43d"
+    },
+    "report_sha256": "fcbe91afcdf90e074e662a165c573cc991fd5b987177cc63f5d1843cb22c61a8",
+    "run_id": "signal-fixed-coverage",
+    "runs": [
+      {
+        "inputs": [
+          "0",
+          "0"
+        ],
+        "profraw": "00.profraw",
+        "returncode": 0,
+        "stdout": "0\n",
+        "value": 0
+      },
+      {
+        "inputs": [
+          "0",
+          "1"
+        ],
+        "profraw": "01.profraw",
+        "returncode": 0,
+        "stdout": "1\n",
+        "value": 1
+      },
+      {
+        "inputs": [
+          "1",
+          "0"
+        ],
+        "profraw": "10.profraw",
+        "returncode": 0,
+        "stdout": "0\n",
+        "value": 0
+      },
+      {
+        "inputs": [
+          "1",
+          "1"
+        ],
+        "profraw": "11.profraw",
+        "returncode": 0,
+        "stdout": "0\n",
+        "value": 0
+      }
+    ],
+    "started_at": "2026-12-05T11:16:27.506005+00:00",
+    "target": "PAYLOAD-SIM-2",
+    "verifier": "payload-verifier"
+  },
+  "old": {
+    "artifact": "high-assurance-attribution/nasa-same-component-closure/generated/old/signal_notice",
+    "candidate": "c477df450b511f7ac7d4013fa30bcebd060a8cf26e315c9815ea8600e26fe10c",
+    "complete_for_submitted_campaign": true,
+    "component": "signal_notice",
+    "profile_sha256": "83d4998395e1e9308979868ce63b71cfb7f02b072b58667855b9c6d85ca48235",
+    "raw_profiles": {
+      "00.profraw": "c5213fd89fa0d02adf878d90b79a39a26afd33974d43f529170ffde199661e26",
+      "01.profraw": "88afa59c715ceaf3d14b868b7ec4e19b14cad99db84e5231a66d16cd91139944",
+      "10.profraw": "50b447cc4da34019aac94e5beb777e4530c8d4b03277a41dea276ea0bc1dcac7",
+      "11.profraw": "25e2dbfa713bdddb6d6e29594074d6bd834e56eccf1b835c02c9f33aa5b95515"
+    },
+    "report_sha256": "a52c9d77002b49a06f8658e2c37281c2947e25454277a7d249fb802399cb9af1",
+    "run_id": "signal-old-coverage",
+    "runs": [
+      {
+        "inputs": [
+          "0",
+          "0"
+        ],
+        "profraw": "00.profraw",
+        "returncode": 0,
+        "stdout": "0\n",
+        "value": 0
+      },
+      {
+        "inputs": [
+          "0",
+          "1"
+        ],
+        "profraw": "01.profraw",
+        "returncode": 0,
+        "stdout": "0\n",
+        "value": 0
+      },
+      {
+        "inputs": [
+          "1",
+          "0"
+        ],
+        "profraw": "10.profraw",
+        "returncode": 0,
+        "stdout": "0\n",
+        "value": 0
+      },
+      {
+        "inputs": [
+          "1",
+          "1"
+        ],
+        "profraw": "11.profraw",
+        "returncode": 0,
+        "stdout": "1\n",
+        "value": 1
+      }
+    ],
+    "started_at": "2026-12-05T11:16:26.440623+00:00",
+    "target": "PAYLOAD-SIM-2",
+    "verifier": "payload-verifier"
+  }
+}

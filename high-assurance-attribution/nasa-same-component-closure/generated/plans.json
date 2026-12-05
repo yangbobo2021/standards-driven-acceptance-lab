@@ -1,0 +1,128 @@
+{
+  "code": {
+    "diagnostic_supplements": [],
+    "finding_id": "signal-behavior",
+    "fixed_candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+    "original_target": "/target",
+    "retest_supplements": [],
+    "scenarios": {
+      "00": {
+        "expected": "0\n",
+        "inputs": [
+          "0",
+          "0"
+        ]
+      },
+      "01": {
+        "expected": "1\n",
+        "inputs": [
+          "0",
+          "1"
+        ]
+      },
+      "10": {
+        "expected": "0\n",
+        "inputs": [
+          "1",
+          "0"
+        ]
+      },
+      "original": {
+        "expected": "0\n",
+        "inputs": [
+          "1",
+          "1"
+        ]
+      }
+    },
+    "target": "PAYLOAD-SIM-2",
+    "versions": {}
+  },
+  "code-before": {
+    "diagnostic_supplements": [],
+    "finding_id": "signal-behavior",
+    "fixed_candidate": "c477df450b511f7ac7d4013fa30bcebd060a8cf26e315c9815ea8600e26fe10c",
+    "original_target": "/target",
+    "target": "PAYLOAD-SIM-2"
+  },
+  "fixed": {
+    "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+    "component": "signal_notice",
+    "condition_source": "high-assurance-stage-regression/source/signal_notice.c#L6",
+    "conditions": {
+      "C1": {
+        "input": 0,
+        "inverted": true
+      },
+      "C2": {
+        "input": 1,
+        "inverted": false
+      }
+    },
+    "finding_id": "signal-coverage",
+    "initial_summary": "high-assurance-attribution/nasa-same-component-closure/generated/summaries.json#/old",
+    "receipt": "high-assurance-attribution/nasa-same-component-closure/generated/runs.json#/fixed",
+    "receipt_sha256": "a8a3df6e491eb120243e11022307ea0dc397747fe5dee0e6093fc6ab39856b94",
+    "target": "PAYLOAD-SIM-2"
+  },
+  "fixed-independently": {
+    "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+    "component": "signal_notice",
+    "condition_source": "high-assurance-stage-regression/source/signal_notice.c#L6",
+    "conditions": {
+      "C1": {
+        "input": 0,
+        "inverted": true
+      },
+      "C2": {
+        "input": 1,
+        "inverted": false
+      }
+    },
+    "finding_id": "signal-coverage",
+    "initial_summary": "high-assurance-attribution/nasa-same-component-closure/generated/summaries.json#/fixed",
+    "receipt": "high-assurance-attribution/nasa-same-component-closure/generated/runs.json#/fixed",
+    "receipt_sha256": "a8a3df6e491eb120243e11022307ea0dc397747fe5dee0e6093fc6ab39856b94",
+    "target": "PAYLOAD-SIM-2"
+  },
+  "old": {
+    "candidate": "c477df450b511f7ac7d4013fa30bcebd060a8cf26e315c9815ea8600e26fe10c",
+    "component": "signal_notice",
+    "condition_source": "high-assurance-attribution/nasa-same-component-closure/signal_notice_before.c#L6",
+    "conditions": {
+      "C1": {
+        "input": 0,
+        "inverted": false
+      },
+      "C2": {
+        "input": 1,
+        "inverted": false
+      }
+    },
+    "finding_id": "signal-coverage",
+    "initial_summary": "high-assurance-attribution/nasa-same-component-closure/generated/summaries.json#/old",
+    "receipt": "high-assurance-attribution/nasa-same-component-closure/generated/runs.json#/old",
+    "receipt_sha256": "a8a3df6e491eb120243e11022307ea0dc397747fe5dee0e6093fc6ab39856b94",
+    "target": "PAYLOAD-SIM-2"
+  },
+  "old-as-fixed": {
+    "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+    "component": "signal_notice",
+    "condition_source": "high-assurance-attribution/nasa-same-component-closure/signal_notice_before.c#L6",
+    "conditions": {
+      "C1": {
+        "input": 0,
+        "inverted": false
+      },
+      "C2": {
+        "input": 1,
+        "inverted": false
+      }
+    },
+    "finding_id": "signal-coverage",
+    "initial_summary": "high-assurance-attribution/nasa-same-component-closure/generated/summaries.json#/old",
+    "receipt": "high-assurance-attribution/nasa-same-component-closure/generated/runs.json#/old",
+    "receipt_sha256": "a8a3df6e491eb120243e11022307ea0dc397747fe5dee0e6093fc6ab39856b94",
+    "target": "PAYLOAD-SIM-2"
+  }
+}

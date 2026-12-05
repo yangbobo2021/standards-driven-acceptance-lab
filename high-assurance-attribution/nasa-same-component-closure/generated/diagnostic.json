@@ -1,0 +1,19 @@
+{
+  "defect": {
+    "candidate": "c477df450b511f7ac7d4013fa30bcebd060a8cf26e315c9815ea8600e26fe10c",
+    "code": "high-assurance-attribution/nasa-same-component-closure/signal_notice_before.c#L6",
+    "evidence": [
+      "high-assurance-attribution/nasa-same-component-closure/signal_notice_before.c#L6",
+      "high-assurance-stage-regression/source/signal_notice.c#L6",
+      "high-assurance-attribution/nasa-same-component-closure/generated/old/build.json",
+      "high-assurance-stage-regression/native/nasa/build/current/signal_notice.json",
+      "high-assurance-attribution/nasa-same-component-closure/generated/runs.json#/fixed/runs/3"
+    ],
+    "inputs": [
+      "1",
+      "1"
+    ],
+    "requirement": "signal-behavior",
+    "run_id": "signal-old-coverage"
+  }
+}

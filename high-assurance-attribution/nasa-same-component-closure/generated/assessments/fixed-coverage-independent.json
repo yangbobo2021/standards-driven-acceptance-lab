@@ -1,0 +1,70 @@
+{
+  "case_id": "fixed-coverage-independent",
+  "checks": [
+    {
+      "evidence": [
+        "high-assurance-attribution/nasa-same-component-closure/generated/runs.json#/fixed",
+        "high-assurance-attribution/nasa-same-component-closure/generated/fixed/coverage.txt",
+        "high-assurance-attribution/nasa-same-component-closure/generated/mappings.json#/fixed"
+      ],
+      "evidence_sufficiency": {
+        "covered": "本轮选定范围",
+        "gaps": [],
+        "reasoning": "逐件校对已有原件。",
+        "status": "sufficient"
+      },
+      "reason": "原始依据见关闭索引。",
+      "requirement": "signal-coverage",
+      "status": "pass"
+    }
+  ],
+  "decision": "pass",
+  "evidence_conflicts": [],
+  "findings": [],
+  "profile": "nasa-std-8739-8b",
+  "release_authorization": null,
+  "release_eligibility": "eligible",
+  "retest": {
+    "findings": [
+      {
+        "coverage": {
+          "mapping": "high-assurance-attribution/nasa-same-component-closure/generated/mappings.json#/fixed",
+          "receipt": "high-assurance-attribution/nasa-same-component-closure/generated/runs.json#/fixed",
+          "table": "high-assurance-attribution/nasa-same-component-closure/generated/fixed/coverage.txt"
+        },
+        "id": "signal-coverage",
+        "method": "nasa_mcdc",
+        "plan": "high-assurance-attribution/nasa-same-component-closure/generated/plans.json#/fixed-independently",
+        "status": "closed"
+      }
+    ],
+    "prior": "high-assurance-attribution/nasa-same-component-closure/generated/fixed-coverage-initial.json"
+  },
+  "reviewer": "lab-deterministic",
+  "schema_version": 2,
+  "scope": {
+    "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+    "claim": "修复后的 signal_notice 候选覆盖证据独立核验。",
+    "environment": "PAYLOAD-SIM-2",
+    "standard": "NASA-STD-8739.8B / SWE-219（实验项目映射）"
+  },
+  "scope_review": {
+    "frozen_plan": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+    "obligations": [
+      {
+        "applicability": "required",
+        "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+        "id": "signal-coverage",
+        "reason": "信号组件初审只提交覆盖摘要。",
+        "reference": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+        "route": "planned"
+      }
+    ],
+    "reason": "按已冻结模拟项目判据核对。",
+    "sources": [
+      "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+      "high-assurance-attribution/nasa-same-component-closure/generated/plans.json#/fixed-independently"
+    ],
+    "status": "complete"
+  }
+}
