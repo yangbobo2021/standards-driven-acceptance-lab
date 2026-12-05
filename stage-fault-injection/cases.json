@@ -45,5 +45,11 @@
     {"id": "S6-wrong-finding", "stage": 6, "changes": {"/retest/finding": "R-71"}, "expect": "/retest/finding"},
     {"id": "S6-stale-candidate", "stage": 6, "changes": {"/retest/candidate": "build-a"}, "expect": "/retest/candidate"},
     {"id": "S6-trigger", "stage": 6, "changes": {"/retest/values": [-11, -9]}, "expect": "/retest/values"}
-  ]
+  ],
+  "scope_boundary": {
+    "approved_obligations": ["2.1.1", "2.1.2"],
+    "frozen_source": "end-to-end-check/inputs/accessibility/PROJECT.md",
+    "base_record": "complete",
+    "remove": "2.1.2"
+  }
 }
