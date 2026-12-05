@@ -1,0 +1,941 @@
+{
+  "reviewer": "Codex independent reviewer",
+  "candidate_sha256": "919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a",
+  "started_at": "2026-12-05T05:39:57.945Z",
+  "finished_at": "2026-12-05T05:40:01.312Z",
+  "chrome": "Chrome/158.0.8127.108",
+  "environment": "Apple Silicon macOS, Chrome headless with real CDP keyboard events, loopback HTTP",
+  "rows": [
+    {
+      "key": "load",
+      "path": "/",
+      "focus": "BODY",
+      "docFocus": true,
+      "checked": [],
+      "result": null,
+      "events": [
+        {
+          "type": "focus",
+          "target": "Window",
+          "active": "BODY",
+          "docFocus": true
+        }
+      ]
+    },
+    {
+      "key": "Tab",
+      "path": "/",
+      "focus": "open-review",
+      "docFocus": true,
+      "checked": [],
+      "result": null,
+      "events": [
+        {
+          "type": "focus",
+          "target": "open-review",
+          "active": "open-review",
+          "docFocus": true
+        },
+        {
+          "type": "focusin",
+          "target": "open-review",
+          "active": "open-review",
+          "docFocus": true
+        }
+      ]
+    },
+    {
+      "key": "Tab",
+      "path": "/",
+      "focus": "BODY",
+      "docFocus": true,
+      "checked": [],
+      "result": null,
+      "events": [
+        {
+          "type": "blur",
+          "target": "open-review",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focusout",
+          "target": "open-review",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "blur",
+          "target": "Window",
+          "active": "BODY",
+          "docFocus": false
+        },
+        {
+          "type": "focus",
+          "target": "Window",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focus",
+          "target": "Window",
+          "active": "BODY",
+          "docFocus": true
+        }
+      ]
+    },
+    {
+      "key": "Tab",
+      "path": "/",
+      "focus": "open-review",
+      "docFocus": true,
+      "checked": [],
+      "result": null,
+      "events": [
+        {
+          "type": "focus",
+          "target": "open-review",
+          "active": "open-review",
+          "docFocus": true
+        },
+        {
+          "type": "focusin",
+          "target": "open-review",
+          "active": "open-review",
+          "docFocus": true
+        }
+      ]
+    },
+    {
+      "key": "Enter",
+      "path": "/review",
+      "focus": "BODY",
+      "docFocus": false,
+      "checked": [],
+      "result": null,
+      "events": []
+    },
+    {
+      "key": "Tab",
+      "path": "/review",
+      "focus": "evidence",
+      "docFocus": true,
+      "checked": [],
+      "result": null,
+      "events": [
+        {
+          "type": "focus",
+          "target": "Window",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focus",
+          "target": "Window",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focus",
+          "target": "evidence",
+          "active": "evidence",
+          "docFocus": true
+        },
+        {
+          "type": "focusin",
+          "target": "evidence",
+          "active": "evidence",
+          "docFocus": true
+        }
+      ]
+    },
+    {
+      "key": "Space",
+      "path": "/review",
+      "focus": "evidence",
+      "docFocus": true,
+      "checked": [
+        "evidence"
+      ],
+      "result": null,
+      "events": []
+    },
+    {
+      "key": "Tab",
+      "path": "/review",
+      "focus": "reviewed",
+      "docFocus": true,
+      "checked": [
+        "evidence"
+      ],
+      "result": null,
+      "events": [
+        {
+          "type": "blur",
+          "target": "evidence",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focusout",
+          "target": "evidence",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focus",
+          "target": "reviewed",
+          "active": "reviewed",
+          "docFocus": true
+        },
+        {
+          "type": "focusin",
+          "target": "reviewed",
+          "active": "reviewed",
+          "docFocus": true
+        }
+      ]
+    },
+    {
+      "key": "Space",
+      "path": "/review",
+      "focus": "reviewed",
+      "docFocus": true,
+      "checked": [
+        "evidence",
+        "reviewed"
+      ],
+      "result": null,
+      "events": []
+    },
+    {
+      "key": "Tab",
+      "path": "/review",
+      "focus": "defect",
+      "docFocus": true,
+      "checked": [
+        "evidence",
+        "reviewed"
+      ],
+      "result": null,
+      "events": [
+        {
+          "type": "blur",
+          "target": "reviewed",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focusout",
+          "target": "reviewed",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focus",
+          "target": "defect",
+          "active": "defect",
+          "docFocus": true
+        },
+        {
+          "type": "focusin",
+          "target": "defect",
+          "active": "defect",
+          "docFocus": true
+        }
+      ]
+    },
+    {
+      "key": "Space",
+      "path": "/review",
+      "focus": "defect",
+      "docFocus": true,
+      "checked": [
+        "evidence",
+        "reviewed",
+        "defect"
+      ],
+      "result": null,
+      "events": []
+    },
+    {
+      "key": "Space",
+      "path": "/review",
+      "focus": "defect",
+      "docFocus": true,
+      "checked": [
+        "evidence",
+        "reviewed"
+      ],
+      "result": null,
+      "events": []
+    },
+    {
+      "key": "Tab",
+      "path": "/review",
+      "focus": "evaluate",
+      "docFocus": true,
+      "checked": [
+        "evidence",
+        "reviewed"
+      ],
+      "result": null,
+      "events": [
+        {
+          "type": "blur",
+          "target": "defect",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focusout",
+          "target": "defect",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focus",
+          "target": "evaluate",
+          "active": "evaluate",
+          "docFocus": true
+        },
+        {
+          "type": "focusin",
+          "target": "evaluate",
+          "active": "evaluate",
+          "docFocus": true
+        }
+      ]
+    },
+    {
+      "key": "Shift+Tab",
+      "path": "/review",
+      "focus": "defect",
+      "docFocus": true,
+      "checked": [
+        "evidence",
+        "reviewed"
+      ],
+      "result": null,
+      "events": [
+        {
+          "type": "blur",
+          "target": "evaluate",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focusout",
+          "target": "evaluate",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focus",
+          "target": "defect",
+          "active": "defect",
+          "docFocus": true
+        },
+        {
+          "type": "focusin",
+          "target": "defect",
+          "active": "defect",
+          "docFocus": true
+        }
+      ]
+    },
+    {
+      "key": "Tab",
+      "path": "/review",
+      "focus": "evaluate",
+      "docFocus": true,
+      "checked": [
+        "evidence",
+        "reviewed"
+      ],
+      "result": null,
+      "events": [
+        {
+          "type": "blur",
+          "target": "defect",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focusout",
+          "target": "defect",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focus",
+          "target": "evaluate",
+          "active": "evaluate",
+          "docFocus": true
+        },
+        {
+          "type": "focusin",
+          "target": "evaluate",
+          "active": "evaluate",
+          "docFocus": true
+        }
+      ]
+    },
+    {
+      "key": "Enter",
+      "path": "/result",
+      "focus": "BODY",
+      "docFocus": false,
+      "checked": [],
+      "result": "Ready",
+      "events": []
+    },
+    {
+      "key": "Tab",
+      "path": "/result",
+      "focus": "return-home",
+      "docFocus": true,
+      "checked": [],
+      "result": "Ready",
+      "events": [
+        {
+          "type": "focus",
+          "target": "Window",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focus",
+          "target": "Window",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focus",
+          "target": "return-home",
+          "active": "return-home",
+          "docFocus": true
+        },
+        {
+          "type": "focusin",
+          "target": "return-home",
+          "active": "return-home",
+          "docFocus": true
+        }
+      ]
+    },
+    {
+      "key": "Tab",
+      "path": "/result",
+      "focus": "redo-review",
+      "docFocus": true,
+      "checked": [],
+      "result": "Ready",
+      "events": [
+        {
+          "type": "blur",
+          "target": "return-home",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focusout",
+          "target": "return-home",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focus",
+          "target": "redo-review",
+          "active": "redo-review",
+          "docFocus": true
+        },
+        {
+          "type": "focusin",
+          "target": "redo-review",
+          "active": "redo-review",
+          "docFocus": true
+        }
+      ]
+    },
+    {
+      "key": "Shift+Tab",
+      "path": "/result",
+      "focus": "return-home",
+      "docFocus": true,
+      "checked": [],
+      "result": "Ready",
+      "events": [
+        {
+          "type": "blur",
+          "target": "redo-review",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focusout",
+          "target": "redo-review",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focus",
+          "target": "return-home",
+          "active": "return-home",
+          "docFocus": true
+        },
+        {
+          "type": "focusin",
+          "target": "return-home",
+          "active": "return-home",
+          "docFocus": true
+        }
+      ]
+    },
+    {
+      "key": "Tab",
+      "path": "/result",
+      "focus": "redo-review",
+      "docFocus": true,
+      "checked": [],
+      "result": "Ready",
+      "events": [
+        {
+          "type": "blur",
+          "target": "return-home",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focusout",
+          "target": "return-home",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focus",
+          "target": "redo-review",
+          "active": "redo-review",
+          "docFocus": true
+        },
+        {
+          "type": "focusin",
+          "target": "redo-review",
+          "active": "redo-review",
+          "docFocus": true
+        }
+      ]
+    },
+    {
+      "key": "Enter",
+      "path": "/review",
+      "focus": "BODY",
+      "docFocus": false,
+      "checked": [],
+      "result": null,
+      "events": []
+    },
+    {
+      "key": "Tab",
+      "path": "/review",
+      "focus": "evidence",
+      "docFocus": true,
+      "checked": [],
+      "result": null,
+      "events": [
+        {
+          "type": "focus",
+          "target": "Window",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focus",
+          "target": "Window",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focus",
+          "target": "evidence",
+          "active": "evidence",
+          "docFocus": true
+        },
+        {
+          "type": "focusin",
+          "target": "evidence",
+          "active": "evidence",
+          "docFocus": true
+        }
+      ]
+    },
+    {
+      "key": "Tab",
+      "path": "/review",
+      "focus": "reviewed",
+      "docFocus": true,
+      "checked": [],
+      "result": null,
+      "events": [
+        {
+          "type": "blur",
+          "target": "evidence",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focusout",
+          "target": "evidence",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focus",
+          "target": "reviewed",
+          "active": "reviewed",
+          "docFocus": true
+        },
+        {
+          "type": "focusin",
+          "target": "reviewed",
+          "active": "reviewed",
+          "docFocus": true
+        }
+      ]
+    },
+    {
+      "key": "Tab",
+      "path": "/review",
+      "focus": "defect",
+      "docFocus": true,
+      "checked": [],
+      "result": null,
+      "events": [
+        {
+          "type": "blur",
+          "target": "reviewed",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focusout",
+          "target": "reviewed",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focus",
+          "target": "defect",
+          "active": "defect",
+          "docFocus": true
+        },
+        {
+          "type": "focusin",
+          "target": "defect",
+          "active": "defect",
+          "docFocus": true
+        }
+      ]
+    },
+    {
+      "key": "Tab",
+      "path": "/review",
+      "focus": "evaluate",
+      "docFocus": true,
+      "checked": [],
+      "result": null,
+      "events": [
+        {
+          "type": "blur",
+          "target": "defect",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focusout",
+          "target": "defect",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focus",
+          "target": "evaluate",
+          "active": "evaluate",
+          "docFocus": true
+        },
+        {
+          "type": "focusin",
+          "target": "evaluate",
+          "active": "evaluate",
+          "docFocus": true
+        }
+      ]
+    },
+    {
+      "key": "Enter",
+      "path": "/result",
+      "focus": "BODY",
+      "docFocus": false,
+      "checked": [],
+      "result": "Hold",
+      "events": []
+    },
+    {
+      "key": "Tab",
+      "path": "/result",
+      "focus": "return-home",
+      "docFocus": true,
+      "checked": [],
+      "result": "Hold",
+      "events": [
+        {
+          "type": "focus",
+          "target": "Window",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focus",
+          "target": "Window",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focus",
+          "target": "return-home",
+          "active": "return-home",
+          "docFocus": true
+        },
+        {
+          "type": "focusin",
+          "target": "return-home",
+          "active": "return-home",
+          "docFocus": true
+        }
+      ]
+    },
+    {
+      "key": "Tab",
+      "path": "/result",
+      "focus": "redo-review",
+      "docFocus": true,
+      "checked": [],
+      "result": "Hold",
+      "events": [
+        {
+          "type": "blur",
+          "target": "return-home",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focusout",
+          "target": "return-home",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focus",
+          "target": "redo-review",
+          "active": "redo-review",
+          "docFocus": true
+        },
+        {
+          "type": "focusin",
+          "target": "redo-review",
+          "active": "redo-review",
+          "docFocus": true
+        }
+      ]
+    },
+    {
+      "key": "Shift+Tab",
+      "path": "/result",
+      "focus": "return-home",
+      "docFocus": true,
+      "checked": [],
+      "result": "Hold",
+      "events": [
+        {
+          "type": "blur",
+          "target": "redo-review",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focusout",
+          "target": "redo-review",
+          "active": "BODY",
+          "docFocus": true
+        },
+        {
+          "type": "focus",
+          "target": "return-home",
+          "active": "return-home",
+          "docFocus": true
+        },
+        {
+          "type": "focusin",
+          "target": "return-home",
+          "active": "return-home",
+          "docFocus": true
+        }
+      ]
+    },
+    {
+      "key": "Enter",
+      "path": "/",
+      "focus": "BODY",
+      "docFocus": false,
+      "checked": [],
+      "result": null,
+      "events": []
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "headers": {
+        "content-length": "270",
+        "content-type": "text/html; charset=utf-8",
+        "date": "Sat, 05 Dec 2026 05:40:01 GMT",
+        "referrer-policy": "no-referrer",
+        "server": "BaseHTTP/0.6 Python/3.14.2",
+        "x-content-type-options": "nosniff"
+      },
+      "body": "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Review Desk</title></head>\n<body><main>\n<h1>Review Desk</h1>\n<p>Training checklist for reviewing a sample work item.</p>\n<a id=\"open-review\" href=\"/review\">Open the checklist</a>\n</main></body>\n</html>\n"
+    },
+    {
+      "method": "GET",
+      "path": "/review",
+      "status": 200,
+      "headers": {
+        "content-length": "594",
+        "content-type": "text/html; charset=utf-8",
+        "date": "Sat, 05 Dec 2026 05:40:01 GMT",
+        "referrer-policy": "no-referrer",
+        "server": "BaseHTTP/0.6 Python/3.14.2",
+        "x-content-type-options": "nosniff"
+      },
+      "body": "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Training checklist</title></head>\n<body><main>\n<h1>Training checklist</h1>\n<form action=\"/result\" method=\"get\">\n  <p><label><input id=\"evidence\" name=\"evidence\" type=\"checkbox\" value=\"1\"> Evidence complete</label></p>\n  <p><label><input id=\"reviewed\" name=\"reviewed\" type=\"checkbox\" value=\"1\"> Independent review recorded</label></p>\n  <p><label><input id=\"defect\" name=\"defect\" type=\"checkbox\" value=\"1\"> Open blocking defect</label></p>\n  <button id=\"evaluate\" type=\"submit\">Evaluate</button>\n</form>\n</main></body>\n</html>\n"
+    },
+    {
+      "method": "GET",
+      "path": "/result?evidence=1&reviewed=1",
+      "status": 200,
+      "headers": {
+        "content-length": "299",
+        "content-type": "text/html; charset=utf-8",
+        "date": "Sat, 05 Dec 2026 05:40:01 GMT",
+        "referrer-policy": "no-referrer",
+        "server": "BaseHTTP/0.6 Python/3.14.2",
+        "x-content-type-options": "nosniff"
+      },
+      "body": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Training result</title></head>\n<body><main><h1>Training result</h1><p id=\"outcome\">Ready</p>\n<a id=\"return-home\" href=\"/\">Return to Review Desk</a>\n<a id=\"redo-review\" href=\"/review\">Review another work item</a></main></body></html>"
+    },
+    {
+      "method": "GET",
+      "path": "/unlisted",
+      "status": 404,
+      "headers": {
+        "content-length": "9",
+        "content-type": "text/plain; charset=utf-8",
+        "date": "Sat, 05 Dec 2026 05:40:01 GMT",
+        "referrer-policy": "no-referrer",
+        "server": "BaseHTTP/0.6 Python/3.14.2",
+        "x-content-type-options": "nosniff"
+      },
+      "body": "Not found"
+    },
+    {
+      "method": "POST",
+      "path": "/review",
+      "status": 405,
+      "headers": {
+        "content-length": "18",
+        "content-type": "text/plain; charset=utf-8",
+        "date": "Sat, 05 Dec 2026 05:40:01 GMT",
+        "referrer-policy": "no-referrer",
+        "server": "BaseHTTP/0.6 Python/3.14.2",
+        "x-content-type-options": "nosniff"
+      },
+      "body": "Method not allowed"
+    }
+  ],
+  "vectors": [
+    {
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "status": 200,
+      "actual": "Hold"
+    },
+    {
+      "input": [
+        0,
+        0,
+        1
+      ],
+      "status": 200,
+      "actual": "Hold"
+    },
+    {
+      "input": [
+        0,
+        1,
+        0
+      ],
+      "status": 200,
+      "actual": "Hold"
+    },
+    {
+      "input": [
+        0,
+        1,
+        1
+      ],
+      "status": 200,
+      "actual": "Hold"
+    },
+    {
+      "input": [
+        1,
+        0,
+        0
+      ],
+      "status": 200,
+      "actual": "Hold"
+    },
+    {
+      "input": [
+        1,
+        0,
+        1
+      ],
+      "status": 200,
+      "actual": "Hold"
+    },
+    {
+      "input": [
+        1,
+        1,
+        0
+      ],
+      "status": 200,
+      "actual": "Ready"
+    },
+    {
+      "input": [
+        1,
+        1,
+        1
+      ],
+      "status": 200,
+      "actual": "Hold"
+    }
+  ]
+}

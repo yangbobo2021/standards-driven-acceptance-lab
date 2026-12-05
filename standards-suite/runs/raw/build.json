@@ -1,0 +1,20 @@
+{
+  "candidate_sha256": "919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a",
+  "binary_sha256": "9b629a0f3e57e4c3af3ef4363e16ee08d032ea1a0b9a5a3080876ede19cd9058",
+  "decision_source_sha256": "8da07e310f6dd2baf8e08f2c30469978f786fc0ef9c3d2e2bcc8376126da41f4",
+  "clang": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+  "build_options": [
+    "-O0",
+    "-fprofile-instr-generate",
+    "-fcoverage-mapping",
+    "-fcoverage-mcdc"
+  ],
+  "os": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.2",
+  "node": "v25.5.0",
+  "build_tool": "clang",
+  "build_inputs": [
+    "project/adapter.c",
+    "project/decision.c"
+  ]
+}

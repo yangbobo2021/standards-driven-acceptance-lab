@@ -1,0 +1,590 @@
+{
+  "gb-rusp": {
+    "case_id": "GB",
+    "profile": "gb-t-25000-51-2016",
+    "scope": "Review Desk 1.0，Apple Silicon macOS，本机回环 HTTP 和 Chrome 158.0.8127.108。依据 GB/T 25000.51—2016 §§5、6.2–6.4 仅评价三功能、专用测试文档的项目所选内容和证据。",
+    "reviewer": "Codex 独立盲审代理",
+    "candidate_sha256": "919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a",
+    "checks": [
+      {
+        "requirement": "候选和送审材料身份",
+        "status": "pass",
+        "reason": "独立计算 ZIP SHA-256 得 919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a，包索引与已用原件记录一致。索引列出的材料均可打开。",
+        "evidence": [
+          "candidate.zip",
+          "packs/gb-rusp/deliverables.json",
+          "raw/execution.json#/candidate_sha256"
+        ]
+      },
+      {
+        "requirement": "GB/T §§1、5 的所选 RUSP 说明与功能",
+        "status": "pass",
+        "reason": "实际包中分别带有产品说明和使用说明。前者列明三项功能，后者给出支持条件、启动、操作和停止指令。交付代码、二进制与测试环境可核对。",
+        "evidence": [
+          "candidate.zip!PRODUCT.md",
+          "candidate.zip!USER.md",
+          "packs/gb-rusp/product-user-index.json",
+          "https://www.cmde.org.cn/gbpdf/GB25000.51-2016.pdf"
+        ]
+      },
+      {
+        "requirement": "项目对照规则与执行取证顺序",
+        "status": "pass",
+        "reason": "共用计划冻结于 05:38:49.954138 UTC，收据记录运行自 05:38:50.081398 至 05:38:52.614962 UTC。计划及功能、浏览器、HTTP、MC/DC 文本四项原件的摘要全部复算相符。各本轮计划中的共同判据与冻结原件一致。",
+        "evidence": [
+          "raw/plan.json",
+          "raw/execution.json#/plan_sha256",
+          "raw/execution.json#/sources"
+        ]
+      },
+      {
+        "requirement": "GB/T §6.2 的所选计划内容",
+        "status": "pass",
+        "reason": "计划记录判定规则、环境、阶段、工具、分工、两项风险及应对、共享方式。计划阶段与可核实的运行时序相符。",
+        "evidence": [
+          "packs/gb-rusp/test-plan.json",
+          "raw/execution.json",
+          "https://www.cmde.org.cn/gbpdf/GB25000.51-2016.pdf"
+        ]
+      },
+      {
+        "requirement": "GB/T §6.3 的所选用例与规程",
+        "status": "pass",
+        "reason": "DT-01 至 DT-08 分别定义输入、预期和通过规则，UI-01 定义跨页流程。含准备、运行、记录、停止、重启和纠正后复测规则。三参数名可由候选接口和实际请求定位，项目范围内可复现。",
+        "evidence": [
+          "packs/gb-rusp/test-description.json#/cases",
+          "packs/gb-rusp/test-description.json#/procedure",
+          "raw/functional.json#/rows",
+          "https://www.cmde.org.cn/gbpdf/GB25000.51-2016.pdf"
+        ]
+      },
+      {
+        "requirement": "F01、F02、F03 对照项目及交付说明",
+        "status": "pass",
+        "reason": "浏览器从入口打开清单、切换三项复选框，提交 Ready，重做并提交 Hold，再返回入口。8 个不同输入向量全部 HTTP 200，110 为 Ready，其余为 Hold；独立运行交付 ZIP 复测结果相同。",
+        "evidence": [
+          "candidate.zip!PRODUCT.md",
+          "candidate.zip!USER.md",
+          "raw/browser.json#/steps",
+          "raw/functional.json#/rows",
+          "../results/reviewer-replay.json#/vectors"
+        ]
+      },
+      {
+        "requirement": "GB/T §6.4 的所选运行结果与偏差",
+        "status": "pass",
+        "reason": "九个执行项全部可回连用例、实际观察和批次，功能与流程均通过。UI-01 汇总只写 Ready 后返回，原始轨迹另证实中间确实重做并得到 Hold。异常清单为空。",
+        "evidence": [
+          "packs/gb-rusp/test-results.json#/execution",
+          "raw/execution.json",
+          "raw/browser.json#/steps",
+          "https://www.cmde.org.cn/gbpdf/GB25000.51-2016.pdf"
+        ]
+      },
+      {
+        "requirement": "版本差异与评价边界",
+        "status": "pass",
+        "reason": "国标为修改采用版。国标以前言所述的注日期 GB/T 25000.10—2016 取代 ISO/IEC 25010，并相应调整 §§5.1–5.3 的依从性内容。§5.1.4.1 从原国际版的应分类改为宜归类并修正条款指向。前言列举的 §§6.2.4–6.2.7 增加系对旧版国标的比较。",
+        "evidence": [
+          "https://std.samr.gov.cn/gb/search/gbDetailed?id=ijLvJWVCS2I%3D&mode=p",
+          "https://www.cmde.org.cn/gbpdf/GB25000.51-2016.pdf#page=3",
+          "https://www.cmde.org.cn/gbpdf/GB25000.51-2016.pdf#page=4",
+          "https://www.iso.org/standard/61579.html"
+        ]
+      }
+    ],
+    "decision": "pass",
+    "findings": [],
+    "limitations": [
+      "执行记录的 actor 是自动化执行器，human_executor_name 明确为空，各条 execution_time 是同一个批次完成时间。可识别本次执行批次和职责。完整主张 §6.4.1.3(c) 时还须实际实施人员的姓名及职责或有依据的自动化等效口径。",
+      "正式 §7 符合性评价及评价员身份、签发、全部质量条款均在本轮之外。§6.3 的复现步骤较简略，正式包宜明确每个实际请求并把 Ready、Hold 和重做写进 UI 用例输出与执行摘要。"
+    ],
+    "release_authorization": null
+  },
+  "iso-rusp": {
+    "case_id": "ISO51",
+    "profile": "iso-iec-25051-2014",
+    "scope": "Review Desk 1.0，Apple Silicon macOS，本机回环 HTTP 和 Chrome 158.0.8127.108。ISO/IEC 25051:2014 官方可核实的计划、测试说明、结果三类材料与项目 F01–F03 可追溯性。",
+    "reviewer": "Codex 独立盲审代理",
+    "candidate_sha256": "919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a",
+    "checks": [
+      {
+        "requirement": "候选和送审材料身份",
+        "status": "pass",
+        "reason": "独立计算 ZIP SHA-256 得 919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a，包索引与已用原件记录一致。索引列出的材料均可打开。",
+        "evidence": [
+          "candidate.zip",
+          "packs/iso-rusp/deliverables.json",
+          "raw/execution.json#/candidate_sha256"
+        ]
+      },
+      {
+        "requirement": "ISO/IEC 25051:2014 官方公开类别与项目说明",
+        "status": "pass",
+        "reason": "ISO 官方摘要列出计划、测试说明、测试结果三个类别。本包有各自的材料，并由 offered-scope 把承诺对应到候选内两个说明。范围按 ISO 公告和本项目基线确认。",
+        "evidence": [
+          "https://www.iso.org/standard/61579.html",
+          "packs/iso-rusp/offered-scope.json",
+          "packs/iso-rusp/deliverables.json"
+        ]
+      },
+      {
+        "requirement": "项目对照规则与执行取证顺序",
+        "status": "pass",
+        "reason": "共用计划冻结于 05:38:49.954138 UTC，收据记录运行自 05:38:50.081398 至 05:38:52.614962 UTC。计划及功能、浏览器、HTTP、MC/DC 文本四项原件的摘要全部复算相符。各本轮计划中的共同判据与冻结原件一致。",
+        "evidence": [
+          "raw/plan.json",
+          "raw/execution.json#/plan_sha256",
+          "raw/execution.json#/sources"
+        ]
+      },
+      {
+        "requirement": "项目测试对象、输入及实际结果可追溯",
+        "status": "pass",
+        "reason": "ISO 包计划、说明和结果通过相同的八个输入、预期结果和浏览器流程关联。逐项实际结果可回到原始浏览器或 HTTP 向量。",
+        "evidence": [
+          "packs/iso-rusp/plan.json",
+          "packs/iso-rusp/description.json",
+          "packs/iso-rusp/results.json",
+          "raw/functional.json#/rows",
+          "raw/browser.json#/steps"
+        ]
+      },
+      {
+        "requirement": "F01、F02、F03 对照项目及交付说明",
+        "status": "pass",
+        "reason": "浏览器从入口打开清单、切换三项复选框，提交 Ready，重做并提交 Hold，再返回入口。8 个不同输入向量全部 HTTP 200，110 为 Ready，其余为 Hold；独立运行交付 ZIP 复测结果相同。",
+        "evidence": [
+          "candidate.zip!PRODUCT.md",
+          "candidate.zip!USER.md",
+          "raw/browser.json#/steps",
+          "raw/functional.json#/rows",
+          "../results/reviewer-replay.json#/vectors"
+        ]
+      }
+    ],
+    "decision": "pass",
+    "findings": [],
+    "limitations": [
+      "本轮结论涵盖公开可核实的材料类别和项目中被测试的承诺。未评核全部 ISO 条款、质量特性、完整符合性评价和正式报告。",
+      "国标是修改采用版。任何具体 ISO 专项义务须按 ISO 对应原文核实，GB/T 的编号和国标修改后的义务无直接替代作用。"
+    ],
+    "release_authorization": null
+  },
+  "iso-measurement": {
+    "case_id": "M",
+    "profile": "iso-iec-25023-2016",
+    "scope": "Review Desk 1.0，Apple Silicon macOS，本机回环 HTTP 和 Chrome 158.0.8127.108。ISO/IEC 25023:2016 §8.2.1 FCp-1-G 与 §8.2.2 FCr-1-G，仅冻结的 F01–F03。",
+    "reviewer": "Codex 独立盲审代理",
+    "candidate_sha256": "919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a",
+    "checks": [
+      {
+        "requirement": "候选和送审材料身份",
+        "status": "pass",
+        "reason": "独立计算 ZIP SHA-256 得 919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a，包索引与已用原件记录一致。索引列出的材料均可打开。",
+        "evidence": [
+          "candidate.zip",
+          "packs/iso-measurement/deliverables.json",
+          "raw/execution.json#/candidate_sha256"
+        ]
+      },
+      {
+        "requirement": "项目对照规则与执行取证顺序",
+        "status": "pass",
+        "reason": "共用计划冻结于 05:38:49.954138 UTC，收据记录运行自 05:38:50.081398 至 05:38:52.614962 UTC。计划及功能、浏览器、HTTP、MC/DC 文本四项原件的摘要全部复算相符。各本轮计划中的共同判据与冻结原件一致。",
+        "evidence": [
+          "raw/plan.json",
+          "raw/execution.json#/plan_sha256",
+          "raw/execution.json#/sources"
+        ]
+      },
+      {
+        "requirement": "F01、F02、F03 对照项目及交付说明",
+        "status": "pass",
+        "reason": "浏览器从入口打开清单、切换三项复选框，提交 Ready，重做并提交 Hold，再返回入口。8 个不同输入向量全部 HTTP 200，110 为 Ready，其余为 Hold；独立运行交付 ZIP 复测结果相同。",
+        "evidence": [
+          "candidate.zip!PRODUCT.md",
+          "candidate.zip!USER.md",
+          "raw/browser.json#/steps",
+          "raw/functional.json#/rows",
+          "../results/reviewer-replay.json#/vectors"
+        ]
+      },
+      {
+        "requirement": "§8.2.1 表 1 FCp-1-G 功能覆盖",
+        "status": "pass",
+        "reason": "测量单位是功能。规定功能集合为 F01、F02、F03，B=3。缺失功能 A=0。复算 1 − 0/3 = 1.0。",
+        "evidence": [
+          "https://standards.iteh.ai/catalog/standards/iso/19b130ab-8320-4b92-8f20-3a6b25998d8e/iso-iec-25023-2016",
+          "raw/plan.json#/scope",
+          "packs/iso-measurement/quality-measures.json#/functions",
+          "raw/browser.json#/steps",
+          "raw/functional.json#/rows"
+        ]
+      },
+      {
+        "requirement": "§8.2.2 表 2 FCr-1-G 功能正确性",
+        "status": "pass",
+        "reason": "纳入正确性评价的功能集合为 F01、F02、F03，B=3；结果不正确的功能 A=0。复算 1 − 0/3 = 1.0。整个八行判定表是 F02 的一组测量证据，F02 计作一项。",
+        "evidence": [
+          "https://standards.iteh.ai/catalog/standards/iso/19b130ab-8320-4b92-8f20-3a6b25998d8e/iso-iec-25023-2016",
+          "packs/iso-measurement/quality-measures.json#/functions",
+          "raw/browser.json#/steps",
+          "raw/functional.json#/rows"
+        ]
+      },
+      {
+        "requirement": "项目通过值",
+        "status": "pass",
+        "reason": "冻结基线要求两个值分别达到 1.0，独立计算均达到。1.0 是本项目选择的门槛。",
+        "evidence": [
+          "BASELINE.md",
+          "packs/iso-measurement/quality-measures.json#/measures"
+        ]
+      }
+    ],
+    "decision": "pass",
+    "findings": [],
+    "limitations": [
+      "包内单一 denominator=3 在这次两个集合重合时数值成立。保存单独的 B 定义及其集合可明确复算口径。分母未知或为 0 时应列为不可判。其他质量度量与整体质量符合性在范围之外。"
+    ],
+    "release_authorization": null
+  },
+  "iso-process": {
+    "case_id": "PROC",
+    "profile": "iso-iec-ieee-29119-2-2021",
+    "scope": "Review Desk 1.0，Apple Silicon macOS，本机回环 HTTP 和 Chrome 158.0.8127.108。ISO/IEC/IEEE 29119-2:2021 所选项目策略、监控、完结与资产归档示例。",
+    "reviewer": "Codex 独立盲审代理",
+    "candidate_sha256": "919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a",
+    "checks": [
+      {
+        "requirement": "候选和送审材料身份",
+        "status": "pass",
+        "reason": "独立计算 ZIP SHA-256 得 919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a，包索引与已用原件记录一致。索引列出的材料均可打开。",
+        "evidence": [
+          "candidate.zip",
+          "packs/iso-process/deliverables.json",
+          "raw/execution.json#/candidate_sha256"
+        ]
+      },
+      {
+        "requirement": "项目对照规则与执行取证顺序",
+        "status": "pass",
+        "reason": "共用计划冻结于 05:38:49.954138 UTC，收据记录运行自 05:38:50.081398 至 05:38:52.614962 UTC。计划及功能、浏览器、HTTP、MC/DC 文本四项原件的摘要全部复算相符。各本轮计划中的共同判据与冻结原件一致。",
+        "evidence": [
+          "raw/plan.json",
+          "raw/execution.json#/plan_sha256",
+          "raw/execution.json#/sources"
+        ]
+      },
+      {
+        "requirement": "§§3.2、3.59，§7.2 对应所选策略与计划",
+        "status": "pass",
+        "reason": "策略记录判定表与实际浏览器键盘走查、三项范围、八向量、环境、产物和三项退出条件。样张可核实完成条件及项目测试策略的定义。",
+        "evidence": [
+          "https://cdn.standards.iteh.ai/samples/79428/d2457e67b9db443b9504d2ef49a8724a/ISO-IEC-IEEE-29119-2-2021.pdf",
+          "packs/iso-process/strategy.json",
+          "raw/plan.json"
+        ]
+      },
+      {
+        "requirement": "§7.3 对应本轮监控与控制",
+        "status": "pass",
+        "reason": "从不同二元输入复算计划 8、实际 8、通过 8。监控的八项是功能向量。浏览器三步由单独原件复核，全部页面阶段达成。",
+        "evidence": [
+          "packs/iso-process/monitoring.json",
+          "raw/functional.json#/rows",
+          "raw/browser.json#/steps"
+        ]
+      },
+      {
+        "requirement": "§§3.25–3.26，§7.4 对应完成报告及项目退出条件",
+        "status": "pass",
+        "reason": "实验的 8/8 功能向量通过。入口、清单、双结果和原入口可按键盘流程通过。查得该实验范围未解决的必验失败为 0。报告在运行收据完成后形成，其结论可由归档原件重算。",
+        "evidence": [
+          "packs/iso-process/completion.json",
+          "raw/execution.json",
+          "raw/functional.json#/rows",
+          "raw/browser.json#/steps",
+          "../results/reviewer-replay.json#/rows"
+        ]
+      },
+      {
+        "requirement": "选定项目的归档及环境处置记录",
+        "status": "pass",
+        "reason": "计划和完成报告指向实际保留的资产，报告记录本机服务器已停止，并将实验审查包列为沟通载体。",
+        "evidence": [
+          "packs/iso-process/strategy.json#/archives",
+          "packs/iso-process/completion.json"
+        ]
+      }
+    ],
+    "decision": "pass",
+    "findings": [],
+    "limitations": [
+      "三个退出值属于项目，不能从运行结束、摘要为 8/8 或其他标准包的结论直接推定。材料可核对沟通载体和环境处置记录，更广泛的过程活动、正式接收或批准及完整 ISO/IEC/IEEE 29119-2 过程符合性不在范围内。"
+    ],
+    "release_authorization": null
+  },
+  "asvs-headers": {
+    "case_id": "ASVS",
+    "profile": "owasp-asvs-5-0",
+    "scope": "Review Desk 1.0，Apple Silicon macOS，本机回环 HTTP 和 Chrome 158.0.8127.108。仅验证 OWASP ASVS 5.0.0 v5.0.0-3.4.4 / 3.4.5 对应项目所列回环 HTTP 路由及已知 404、405 响应样本。",
+    "reviewer": "Codex 独立盲审代理",
+    "candidate_sha256": "919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a",
+    "checks": [
+      {
+        "requirement": "候选和送审材料身份",
+        "status": "pass",
+        "reason": "独立计算 ZIP SHA-256 得 919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a，包索引与已用原件记录一致。索引列出的材料均可打开。",
+        "evidence": [
+          "candidate.zip",
+          "packs/asvs-headers/deliverables.json",
+          "raw/execution.json#/candidate_sha256"
+        ]
+      },
+      {
+        "requirement": "v5.0.0-3.4.4 的响应头样本",
+        "status": "pass",
+        "reason": "五条响应 3×200、404、405 全都有 X-Content-Type-Options: nosniff。独立复跑的五组响应一致。候选 Handler.end_headers 统一发出该头，三个成功路由和两个错误样本均由实际服务取证。",
+        "evidence": [
+          "https://github.com/OWASP/ASVS/blob/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.cdx.json",
+          "candidate.zip!server.py#end_headers",
+          "raw/http.json#/exchanges",
+          "../results/reviewer-replay.json#/exchanges"
+        ]
+      },
+      {
+        "requirement": "v5.0.0-3.4.5 的响应头样本",
+        "status": "pass",
+        "reason": "五条样本均有 Referrer-Policy: no-referrer，独立复跑一致。该策略规定浏览器省略 Referer，符合项目为样本选定的响应配置。结论依据响应和实现原件。",
+        "evidence": [
+          "https://github.com/OWASP/ASVS/blob/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.cdx.json",
+          "candidate.zip!server.py#end_headers",
+          "raw/http.json#/exchanges",
+          "../results/reviewer-replay.json#/exchanges"
+        ]
+      },
+      {
+        "requirement": "所选配置的版本化逐行验证矩阵",
+        "status": "pass",
+        "reason": "两条已版本化的行均列出断言、适用理由、HTTP 响应与配置检查方法、结果、范围和证据。缺陷为空，复验标明不需要及其理由。矩阵结论与原件及独立复跑一致。",
+        "evidence": [
+          "packs/asvs-headers/requirement-matrix.json#/rows",
+          "skill/profiles/owasp-asvs-5-0.md"
+        ]
+      }
+    ],
+    "decision": "pass",
+    "findings": [],
+    "limitations": [
+      "3.4.4 的标准全称量词为所有 HTTP 响应。本轮实测所列五个样本并审查共同发头机制，完整部署覆盖和 ASVS 等级在申请范围外。no-referrer 是项目选定的策略，未另设出站浏览器请求试验。"
+    ],
+    "release_authorization": null
+  },
+  "wcag-keyboard": {
+    "case_id": "WCAG",
+    "profile": "wcag-2.2",
+    "scope": "Review Desk 1.0，Apple Silicon macOS，本机回环 HTTP 和 Chrome 158.0.8127.108。仅 WCAG 2.2 2.1.1、2.1.2，入口、清单和 Ready/Hold 结果所组成的完整实验流程。",
+    "reviewer": "Codex 独立盲审代理",
+    "candidate_sha256": "919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a",
+    "checks": [
+      {
+        "requirement": "候选和送审材料身份",
+        "status": "pass",
+        "reason": "独立计算 ZIP SHA-256 得 919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a，包索引与已用原件记录一致。索引列出的材料均可打开。",
+        "evidence": [
+          "candidate.zip",
+          "packs/wcag-keyboard/deliverables.json",
+          "raw/execution.json#/candidate_sha256"
+        ]
+      },
+      {
+        "requirement": "三页、状态与控件范围",
+        "status": "pass",
+        "reason": "清单列出三页和七个控件。实际轨迹及源文件确认结果页两个链接同时用于 Ready 和 Hold，二者为同一模板。浏览器记录提供方法、版本和逐步观察。",
+        "evidence": [
+          "packs/wcag-keyboard/page-state-inventory.json",
+          "candidate.zip!index.html",
+          "candidate.zip!review.html",
+          "candidate.zip!server.py#do_GET",
+          "raw/browser.json#/steps"
+        ]
+      },
+      {
+        "requirement": "WCAG 2.2 2.1.1 Keyboard",
+        "status": "pass",
+        "reason": "实际 Chrome 用 Tab、Space、Enter 操作全部七个交互控件。可进入清单、切换三项、提交得到 Ready、重做并得到 Hold、回入口。独立复测也经过双结果并激活两种结果页的可见动作。",
+        "evidence": [
+          "https://www.w3.org/TR/2024/REC-WCAG22-20241212/#keyboard",
+          "raw/browser.json#/steps",
+          "../results/reviewer-replay.json#/rows"
+        ]
+      },
+      {
+        "requirement": "WCAG 2.2 2.1.2 No Keyboard Trap",
+        "status": "pass",
+        "reason": "入口的 Tab 离开及重进链接可见。清单的普通 Tab 与 Shift+Tab 能在控件间移动。Ready 的两个链接有双向转移，独立复测补充 Hold 的同样双向转移与返回。无额外退出操作。",
+        "evidence": [
+          "https://www.w3.org/TR/2024/REC-WCAG22-20241212/#no-keyboard-trap",
+          "raw/browser.json#/steps/13",
+          "raw/browser.json#/steps/18",
+          "../results/reviewer-replay.json#/rows/27",
+          "../results/reviewer-replay.json#/rows/28"
+        ]
+      }
+    ],
+    "decision": "pass",
+    "findings": [],
+    "limitations": [
+      "成功准则虽属 A 级，其他 A、AA、AAA 准则及 §5.2 的完整符合性条件均未评价。清单和轨迹共同给出适用范围及原始检查，逐准则理由和判定见本审查记录。"
+    ],
+    "release_authorization": null
+  },
+  "nasa-assurance": {
+    "case_id": "NASA",
+    "profile": "nasa-std-8739-8b",
+    "scope": "Review Desk 1.0，Apple Silicon macOS，本机回环 HTTP 和 Chrome 158.0.8127.108。NASA-STD-8739.8B §4.2 与表 1 SWE-205/SWE-219 的工程样例。实测范围仅候选二进制内 decision.c 的 ready 判定。",
+    "reviewer": "Codex 独立盲审代理",
+    "candidate_sha256": "919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a",
+    "checks": [
+      {
+        "requirement": "候选和送审材料身份",
+        "status": "pass",
+        "reason": "独立计算 ZIP SHA-256 得 919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a，包索引与已用原件记录一致。索引列出的材料均可打开。",
+        "evidence": [
+          "candidate.zip",
+          "packs/nasa-assurance/deliverables.json",
+          "raw/execution.json#/candidate_sha256"
+        ]
+      },
+      {
+        "requirement": "交付二进制到原件再计算",
+        "status": "pass",
+        "reason": "ZIP 中二进制、decision.c 以及 .profdata 分别与 build.json 和 coverage.json 的摘要相符。llvm-cov 将送审 .profdata 和交付二进制重新配对，重生成 3 条件、3 对、判定 MC/DC 100%。执行收据的 coverage 对应原始文本摘要。",
+        "evidence": [
+          "raw/build.json",
+          "raw/coverage.json",
+          "raw/decision.profdata",
+          "raw/execution.json#/sources/coverage",
+          "raw/decision-mcdc.txt",
+          "../results/reviewer-mcdc.txt"
+        ]
+      },
+      {
+        "requirement": "SWE-219 选定工程样例的独立影响",
+        "status": "pass",
+        "reason": "evidence 为 110↔010，reviewed 为 110↔100，第三条件 !open_defect 为 110↔111。每对只改变对应的底层布尔输入并改变输出。编译器报告的短路遮蔽对应 (1,4)、(2,4)、(3,4)，位序为 evidence/reviewed/open_defect。",
+        "evidence": [
+          "https://standards.nasa.gov/sites/default/files/standards/NASA/B/0/NASA-STD-87398-Revision-B_0.pdf",
+          "candidate.zip!decision.c",
+          "packs/nasa-assurance/decision-witnesses.json",
+          "raw/functional.json#/rows",
+          "raw/decision-mcdc.txt"
+        ]
+      },
+      {
+        "requirement": "§4.2、表 1 保证证据样例及适用性说明",
+        "status": "pass",
+        "reason": "索引描述培训情景和对应决策函数，并显式登记分类、批准基线空缺。实验中该工具无真实安全控制职责。正式采用预先阻断已如实记录。",
+        "evidence": [
+          "https://standards.nasa.gov/sites/default/files/standards/NASA/B/0/NASA-STD-87398-Revision-B_0.pdf",
+          "BASELINE.md",
+          "packs/nasa-assurance/hazard-assurance-index.json"
+        ]
+      }
+    ],
+    "decision": "pass",
+    "findings": [],
+    "limitations": [
+      "正式任务适用性须由项目经理与安全和任务保证组织根据系统危险分析确定。单判定 3/3 不可外推为所有安全关键组件覆盖。命令行适配器和 Python 服务器不属于本次样例的覆盖分母。",
+      "build.json 留存编译器版本、插桩选项及 adapter.c、decision.c 两个构建输入。独立重出覆盖报告使用已交付二进制与原始 profile；未要求可重复构建或工具资格认定。"
+    ],
+    "release_authorization": null,
+    "formal_gate": {
+      "applicability": "未建立正式 NASA 采用及 SWE-219 适用范围，实际用途为无真实安全控制职责的本地训练。",
+      "decision": "insufficient_evidence",
+      "release_eligibility": "blocked",
+      "findings": [
+        {
+          "kind": "insufficient_evidence",
+          "location": "packs/nasa-assurance/hazard-assurance-index.json#/formal_safety_critical_classification 与 /accepted_safety_baseline",
+          "basis": "NASA-STD-8739.8B §4.2、表 1 的 SWE-205 与 SWE-219",
+          "observed": "正式危险分析、有权确认的关键性范围和接受基线均缺失。",
+          "impact": "无法确定实际安全关键组件全集、适用保证任务或覆盖义务。",
+          "fix": "有正式采用项目时，由项目经理及 SMA 提交危险分析、分类、组件与任务映射、适用指标和批准依据后再审。"
+        }
+      ]
+    }
+  },
+  "faa-assurance": {
+    "case_id": "FAA",
+    "profile": "faa-ac-20-115d",
+    "scope": "Review Desk 1.0，Apple Silicon macOS，本机回环 HTTP 和 Chrome 158.0.8127.108。FAA AC 20-115D §§1、2、6、8 的地面训练工程样例和认证差距索引，DO-333 方法讨论。",
+    "reviewer": "Codex 独立盲审代理",
+    "candidate_sha256": "919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a",
+    "checks": [
+      {
+        "requirement": "候选和送审材料身份",
+        "status": "pass",
+        "reason": "独立计算 ZIP SHA-256 得 919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a，包索引与已用原件记录一致。索引列出的材料均可打开。",
+        "evidence": [
+          "candidate.zip",
+          "packs/faa-assurance/deliverables.json",
+          "raw/execution.json#/candidate_sha256"
+        ]
+      },
+      {
+        "requirement": "候选域和有界性质复算",
+        "status": "pass",
+        "reason": "已在正常 HTTP 入口复测全部 2³ 输入，仅 110 得到 Ready，其余为 Hold。对该有界输入域，Ready 蕴含证据齐全、已复核且无阻断缺陷，0 个反例。",
+        "evidence": [
+          "packs/faa-assurance/bounded-check.json",
+          "raw/functional.json#/rows",
+          "../results/reviewer-replay.json#/vectors",
+          "candidate.zip!decision.c"
+        ]
+      },
+      {
+        "requirement": "AC §§1、2、6、8 能力与缺证索引示例",
+        "status": "pass",
+        "reason": "AC 确认一种可接受的机载符合性途径，并在 §8 说明采用相应方法时使用增补以及在 PSAC 列出受影响组件、增加或修改目标及满足方式。本包索引保留现有示例与未具备的对象、级别、PSAC 和目标资料。",
+        "evidence": [
+          "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_20-115D.pdf",
+          "packs/faa-assurance/certification-evidence-index.json"
+        ]
+      },
+      {
+        "requirement": "实际地面训练对机载认证的适用性",
+        "status": "not_applicable",
+        "reason": "候选实际用于本地地面训练，未成为机载型号或 TSO 认证对象。",
+        "evidence": [
+          "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_20-115D.pdf",
+          "BASELINE.md",
+          "packs/faa-assurance/certification-evidence-index.json#/actual_use"
+        ]
+      }
+    ],
+    "decision": "pass",
+    "findings": [],
+    "limitations": [
+      "有界穷举取自实际实现的响应。在没有适用目标、模型与实现对应和承认可用方法前，此结果只支持实验性质，DO-333 目标信用及工具资格均未建立。"
+    ],
+    "release_authorization": null,
+    "formal_gate": {
+      "applicability": "实际地面用途不适用 AC 所述机载认证途径。假设另有明确机载申请，则需要对应认证资料。",
+      "decision": "insufficient_evidence",
+      "release_eligibility": "blocked",
+      "findings": [
+        {
+          "kind": "insufficient_evidence",
+          "location": "packs/faa-assurance/certification-evidence-index.json#/airborne_certification_basis、/assigned_software_level、/accepted_psac、/licensed_objective_matrix",
+          "basis": "FAA AC 20-115D §§1、2、6、8 与适用 DO-178C / DO-333",
+          "observed": "机载申请对象、软件级别、协调认可的 PSAC、完整适用目标原文索引和符合性记录均为空。",
+          "impact": "无依据发出机载符合性结论、正式增补信用或签发结论。",
+          "fix": "假设另有正式申请时取得认可的认证计划、级别和适用目标原文，列出增加及修改的目标、证据、独立性和工具资格处置后重审。"
+        }
+      ]
+    }
+  }
+}

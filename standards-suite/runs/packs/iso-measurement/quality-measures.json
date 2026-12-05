@@ -1,0 +1,30 @@
+{
+  "candidate_sha256": "919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a",
+  "functions": [
+    {
+      "id": "F01",
+      "implemented": true,
+      "correct": true,
+      "evidence": "raw/browser.json#/steps"
+    },
+    {
+      "id": "F02",
+      "implemented": true,
+      "correct": true,
+      "evidence": "raw/functional.json#/rows"
+    },
+    {
+      "id": "F03",
+      "implemented": true,
+      "correct": true,
+      "evidence": "raw/browser.json#/steps"
+    }
+  ],
+  "denominator": 3,
+  "threshold_source": "BASELINE.md project decision",
+  "threshold": 1.0,
+  "measures": {
+    "FCp-1-G": 1.0,
+    "FCr-1-G": 1.0
+  }
+}

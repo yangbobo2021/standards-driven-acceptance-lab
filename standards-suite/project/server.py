@@ -20,7 +20,8 @@ class Handler(BaseHTTPRequestHandler):
             document = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Training result</title></head>
 <body><main><h1>Training result</h1><p id="outcome">{outcome}</p>
-<a id="return-home" href="/">Return to Review Desk</a></main></body></html>"""
+<a id="return-home" href="/">Return to Review Desk</a>
+<a id="redo-review" href="/review">Review another work item</a></main></body></html>"""
             self.respond(200, "text/html; charset=utf-8", document.encode("ascii"))
         elif route.path in ("/", "/review"):
             name = "index.html" if route.path == "/" else "review.html"

@@ -38,9 +38,17 @@ async function main() {
     await press('Tab');
     await press('Enter', '/review');
     for (const key of ['Tab', 'Space', 'Tab', 'Space', 'Tab', 'Space', 'Space', 'Tab']) await press(key);
+    await press('Shift+Tab');
+    await press('Tab');
     await press('Enter', '/result');
     await press('Tab');
     await press('Tab');
+    await press('Shift+Tab');
+    await press('Tab');
+    await press('Enter', '/review');
+    for (let tab = 0; steps.at(-1).focus !== 'evaluate' && tab < 8; tab++) await press('Tab');
+    if (steps.at(-1).focus !== 'evaluate') throw new Error(JSON.stringify(steps));
+    await press('Enter', '/result');
     await press('Tab');
     await press('Enter', '/');
     await writeFile(output, JSON.stringify({

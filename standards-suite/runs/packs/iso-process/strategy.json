@@ -1,0 +1,109 @@
+{
+  "candidate_sha256": "919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a",
+  "frozen_at": "2026-12-05T05:38:49.954138+00:00",
+  "scope": [
+    "F01",
+    "F02",
+    "F03"
+  ],
+  "vectors": [
+    {
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "expected": "Hold"
+    },
+    {
+      "input": [
+        0,
+        0,
+        1
+      ],
+      "expected": "Hold"
+    },
+    {
+      "input": [
+        0,
+        1,
+        0
+      ],
+      "expected": "Hold"
+    },
+    {
+      "input": [
+        0,
+        1,
+        1
+      ],
+      "expected": "Hold"
+    },
+    {
+      "input": [
+        1,
+        0,
+        0
+      ],
+      "expected": "Hold"
+    },
+    {
+      "input": [
+        1,
+        0,
+        1
+      ],
+      "expected": "Hold"
+    },
+    {
+      "input": [
+        1,
+        1,
+        0
+      ],
+      "expected": "Ready"
+    },
+    {
+      "input": [
+        1,
+        1,
+        1
+      ],
+      "expected": "Hold"
+    }
+  ],
+  "environment": "Apple Silicon macOS; loopback HTTP; Chrome",
+  "browser_flow": [
+    {
+      "page": "/",
+      "action": "Tab to Open checklist, activate it, repeat focus navigation"
+    },
+    {
+      "page": "/review",
+      "action": "Reach all states by Tab, toggle evidence and review, toggle defect on/off, submit"
+    },
+    {
+      "page": "/result",
+      "action": "Observe Ready, move between both links, revisit the checklist, submit its default Hold case, then return to the entrance"
+    }
+  ],
+  "exit_criteria": [
+    "8 functional vectors pass",
+    "3 page workflow completes by keyboard",
+    "0 unresolved mandatory findings"
+  ],
+  "resources": [
+    "local HTTP",
+    "Chrome",
+    "Apple Silicon macOS"
+  ],
+  "methods": [
+    "decision table",
+    "actual keyboard walkthrough"
+  ],
+  "test_data": "raw/plan.json#/vectors",
+  "archives": [
+    "raw/functional.json",
+    "raw/browser.json"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "candidate_sha256": "919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a",
+  "version": "5.0.0",
+  "scope": "local HTTP route and error-response sample",
+  "rows": [
+    {
+      "id": "v5.0.0-3.4.4",
+      "assert": "x-content-type-options: nosniff",
+      "applicability": "The candidate uses HTML over HTTP with normal and error responses",
+      "method": "Inspect scheduled GET/POST responses and the handler's shared header configuration",
+      "status": "pass",
+      "scope": "five local HTTP observations plus the reviewed server handler",
+      "evidence": [
+        "raw/http.json#/exchanges",
+        "candidate.zip!server.py#end_headers"
+      ],
+      "defects": [],
+      "retest": {
+        "status": "not_required",
+        "reason": "No finding in the scoped check"
+      }
+    },
+    {
+      "id": "v5.0.0-3.4.5",
+      "assert": "referrer-policy: no-referrer",
+      "applicability": "The candidate uses HTML over HTTP with normal and error responses",
+      "method": "Inspect scheduled GET/POST responses and the handler's shared header configuration",
+      "status": "pass",
+      "scope": "five local HTTP observations plus the reviewed server handler",
+      "evidence": [
+        "raw/http.json#/exchanges",
+        "candidate.zip!server.py#end_headers"
+      ],
+      "defects": [],
+      "retest": {
+        "status": "not_required",
+        "reason": "No finding in the scoped check"
+      }
+    }
+  ],
+  "evidence": "raw/http.json",
+  "configuration": "candidate.zip!server.py#end_headers"
+}

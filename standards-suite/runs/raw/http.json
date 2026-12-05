@@ -1,0 +1,60 @@
+{
+  "candidate_sha256": "919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a",
+  "exchanges": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "no-referrer"
+      },
+      "body": "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Review Desk</title></head>\n<body><main>\n<h1>Review Desk</h1>\n<p>Training checklist for reviewing a sample work item.</p>\n<a id=\"open-review\" href=\"/review\">Open the checklist</a>\n</main></body>\n</html>\n"
+    },
+    {
+      "method": "GET",
+      "path": "/review",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "no-referrer"
+      },
+      "body": "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Training checklist</title></head>\n<body><main>\n<h1>Training checklist</h1>\n<form action=\"/result\" method=\"get\">\n  <p><label><input id=\"evidence\" name=\"evidence\" type=\"checkbox\" value=\"1\"> Evidence complete</label></p>\n  <p><label><input id=\"reviewed\" name=\"reviewed\" type=\"checkbox\" value=\"1\"> Independent review recorded</label></p>\n  <p><label><input id=\"defect\" name=\"defect\" type=\"checkbox\" value=\"1\"> Open blocking defect</label></p>\n  <button id=\"evaluate\" type=\"submit\">Evaluate</button>\n</form>\n</main></body>\n</html>\n"
+    },
+    {
+      "method": "GET",
+      "path": "/result?evidence=1&reviewed=1",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "no-referrer"
+      },
+      "body": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Training result</title></head>\n<body><main><h1>Training result</h1><p id=\"outcome\">Ready</p>\n<a id=\"return-home\" href=\"/\">Return to Review Desk</a>\n<a id=\"redo-review\" href=\"/review\">Review another work item</a></main></body></html>"
+    },
+    {
+      "method": "GET",
+      "path": "/unlisted",
+      "status": 404,
+      "headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "no-referrer"
+      },
+      "body": "Not found"
+    },
+    {
+      "method": "POST",
+      "path": "/review",
+      "status": 405,
+      "headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "no-referrer"
+      },
+      "body": "Method not allowed"
+    }
+  ]
+}

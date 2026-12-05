@@ -1,0 +1,53 @@
+{
+  "candidate_sha256": "919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a",
+  "decision": "decision.c#ready",
+  "conditions": [
+    {
+      "condition": "evidence",
+      "true_vector": [
+        1,
+        1,
+        0
+      ],
+      "other_vector": [
+        0,
+        1,
+        0
+      ],
+      "true_result": "Ready",
+      "other_result": "Hold"
+    },
+    {
+      "condition": "reviewed",
+      "true_vector": [
+        1,
+        1,
+        0
+      ],
+      "other_vector": [
+        1,
+        0,
+        0
+      ],
+      "true_result": "Ready",
+      "other_result": "Hold"
+    },
+    {
+      "condition": "open_defect",
+      "true_vector": [
+        1,
+        1,
+        0
+      ],
+      "other_vector": [
+        1,
+        1,
+        1
+      ],
+      "true_result": "Ready",
+      "other_result": "Hold"
+    }
+  ],
+  "compiler_report": "raw/decision-mcdc.txt",
+  "truth_table": "raw/functional.json"
+}

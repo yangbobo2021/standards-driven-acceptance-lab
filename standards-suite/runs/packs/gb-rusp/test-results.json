@@ -1,0 +1,121 @@
+{
+  "candidate_sha256": "919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a",
+  "functional": "raw/functional.json",
+  "browser": "raw/browser.json",
+  "summary": [
+    {
+      "id": "F01",
+      "implemented": true,
+      "correct": true,
+      "evidence": "raw/browser.json#/steps"
+    },
+    {
+      "id": "F02",
+      "implemented": true,
+      "correct": true,
+      "evidence": "raw/functional.json#/rows"
+    },
+    {
+      "id": "F03",
+      "implemented": true,
+      "correct": true,
+      "evidence": "raw/browser.json#/steps"
+    }
+  ],
+  "execution": [
+    {
+      "case_id": "DT-01",
+      "execution_time": "2026-12-05T05:38:52.614962+00:00",
+      "actor": "Review Desk laboratory harness",
+      "role": "automated execution",
+      "expected": "Hold",
+      "actual": "Hold",
+      "evidence": "raw/functional.json#/rows/0",
+      "anomalies": []
+    },
+    {
+      "case_id": "DT-02",
+      "execution_time": "2026-12-05T05:38:52.614962+00:00",
+      "actor": "Review Desk laboratory harness",
+      "role": "automated execution",
+      "expected": "Hold",
+      "actual": "Hold",
+      "evidence": "raw/functional.json#/rows/1",
+      "anomalies": []
+    },
+    {
+      "case_id": "DT-03",
+      "execution_time": "2026-12-05T05:38:52.614962+00:00",
+      "actor": "Review Desk laboratory harness",
+      "role": "automated execution",
+      "expected": "Hold",
+      "actual": "Hold",
+      "evidence": "raw/functional.json#/rows/2",
+      "anomalies": []
+    },
+    {
+      "case_id": "DT-04",
+      "execution_time": "2026-12-05T05:38:52.614962+00:00",
+      "actor": "Review Desk laboratory harness",
+      "role": "automated execution",
+      "expected": "Hold",
+      "actual": "Hold",
+      "evidence": "raw/functional.json#/rows/3",
+      "anomalies": []
+    },
+    {
+      "case_id": "DT-05",
+      "execution_time": "2026-12-05T05:38:52.614962+00:00",
+      "actor": "Review Desk laboratory harness",
+      "role": "automated execution",
+      "expected": "Hold",
+      "actual": "Hold",
+      "evidence": "raw/functional.json#/rows/4",
+      "anomalies": []
+    },
+    {
+      "case_id": "DT-06",
+      "execution_time": "2026-12-05T05:38:52.614962+00:00",
+      "actor": "Review Desk laboratory harness",
+      "role": "automated execution",
+      "expected": "Hold",
+      "actual": "Hold",
+      "evidence": "raw/functional.json#/rows/5",
+      "anomalies": []
+    },
+    {
+      "case_id": "DT-07",
+      "execution_time": "2026-12-05T05:38:52.614962+00:00",
+      "actor": "Review Desk laboratory harness",
+      "role": "automated execution",
+      "expected": "Ready",
+      "actual": "Ready",
+      "evidence": "raw/functional.json#/rows/6",
+      "anomalies": []
+    },
+    {
+      "case_id": "DT-08",
+      "execution_time": "2026-12-05T05:38:52.614962+00:00",
+      "actor": "Review Desk laboratory harness",
+      "role": "automated execution",
+      "expected": "Hold",
+      "actual": "Hold",
+      "evidence": "raw/functional.json#/rows/7",
+      "anomalies": []
+    },
+    {
+      "case_id": "UI-01",
+      "execution_time": "2026-12-05T05:38:52.614962+00:00",
+      "actor": "Review Desk laboratory harness",
+      "role": "automated execution",
+      "expected": "Ready and returns to entrance",
+      "actual": "Ready and returned to /",
+      "evidence": "raw/browser.json#/steps",
+      "anomalies": []
+    }
+  ],
+  "execution_receipt": "raw/execution.json",
+  "anomalies": [],
+  "human_executor_name": null,
+  "scope_limit": "Automated lab identity; no human tester attestation"
+}

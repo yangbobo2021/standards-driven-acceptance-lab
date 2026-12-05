@@ -1,0 +1,13 @@
+{
+  "candidate_sha256": "919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a",
+  "basis": "NASA-STD-8739.8B §4.2 and Table 1 SWE-205/SWE-219",
+  "training_hazard_example": "A work item is incorrectly marked Ready before review",
+  "example_control": "decision.c#ready",
+  "formal_safety_critical_classification": null,
+  "accepted_safety_baseline": null,
+  "evidence": [
+    "raw/coverage.json",
+    "raw/decision-mcdc.txt",
+    "raw/functional.json"
+  ]
+}

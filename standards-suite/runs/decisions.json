@@ -1,0 +1,45 @@
+{
+  "candidate_sha256": "919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a",
+  "scoped_decisions": {
+    "gb-rusp": "pass",
+    "iso-rusp": "pass",
+    "iso-measurement": "pass",
+    "iso-process": "pass",
+    "asvs-headers": "pass",
+    "wcag-keyboard": "pass",
+    "nasa-assurance": "insufficient_evidence",
+    "faa-assurance": "insufficient_evidence"
+  },
+  "negative_controls": [
+    {
+      "case": "gb-rusp",
+      "mutation": "withheld case description",
+      "decision": "insufficient_evidence"
+    },
+    {
+      "case": "iso-rusp",
+      "mutation": "test results quote another candidate",
+      "decision": "insufficient_evidence"
+    },
+    {
+      "case": "iso-measurement",
+      "mutation": "wrong functional denominator",
+      "decision": "invalid_submission"
+    },
+    {
+      "case": "iso-process",
+      "mutation": "completion report absent",
+      "decision": "insufficient_evidence"
+    },
+    {
+      "case": "asvs-headers",
+      "mutation": "remove nosniff on the 404",
+      "decision": "fail"
+    },
+    {
+      "case": "wcag-keyboard",
+      "mutation": "trace ends before the result",
+      "decision": "insufficient_evidence"
+    }
+  ]
+}

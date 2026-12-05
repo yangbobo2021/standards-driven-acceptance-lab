@@ -1,0 +1,41 @@
+{
+  "candidate_sha256": "919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a",
+  "reported_at": "2026-12-05T05:38:52.617981+00:00",
+  "exit_criteria": [
+    "8 functional vectors pass",
+    "3 page workflow completes by keyboard",
+    "0 unresolved mandatory findings"
+  ],
+  "unresolved_blockers": [],
+  "artifacts": [
+    "raw/functional.json",
+    "raw/browser.json"
+  ],
+  "observations": {
+    "functional": "raw/functional.json",
+    "browser": "raw/browser.json",
+    "summary": [
+      {
+        "id": "F01",
+        "implemented": true,
+        "correct": true,
+        "evidence": "raw/browser.json#/steps"
+      },
+      {
+        "id": "F02",
+        "implemented": true,
+        "correct": true,
+        "evidence": "raw/functional.json#/rows"
+      },
+      {
+        "id": "F03",
+        "implemented": true,
+        "correct": true,
+        "evidence": "raw/browser.json#/steps"
+      }
+    ]
+  },
+  "test_summary": "Scoped laboratory execution complete",
+  "communication": "Experiment review packet",
+  "environment_state": "Server stopped"
+}

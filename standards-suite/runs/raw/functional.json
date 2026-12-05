@@ -1,0 +1,93 @@
+{
+  "candidate_sha256": "919103a4e71892aec0a088e895a3d6f8e589464706d5250dda354ef063d32c3a",
+  "rows": [
+    {
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "expected": "Hold",
+      "actual": "Hold",
+      "status": 200,
+      "path": "/result?evidence=0&reviewed=0&defect=0"
+    },
+    {
+      "input": [
+        0,
+        0,
+        1
+      ],
+      "expected": "Hold",
+      "actual": "Hold",
+      "status": 200,
+      "path": "/result?evidence=0&reviewed=0&defect=1"
+    },
+    {
+      "input": [
+        0,
+        1,
+        0
+      ],
+      "expected": "Hold",
+      "actual": "Hold",
+      "status": 200,
+      "path": "/result?evidence=0&reviewed=1&defect=0"
+    },
+    {
+      "input": [
+        0,
+        1,
+        1
+      ],
+      "expected": "Hold",
+      "actual": "Hold",
+      "status": 200,
+      "path": "/result?evidence=0&reviewed=1&defect=1"
+    },
+    {
+      "input": [
+        1,
+        0,
+        0
+      ],
+      "expected": "Hold",
+      "actual": "Hold",
+      "status": 200,
+      "path": "/result?evidence=1&reviewed=0&defect=0"
+    },
+    {
+      "input": [
+        1,
+        0,
+        1
+      ],
+      "expected": "Hold",
+      "actual": "Hold",
+      "status": 200,
+      "path": "/result?evidence=1&reviewed=0&defect=1"
+    },
+    {
+      "input": [
+        1,
+        1,
+        0
+      ],
+      "expected": "Ready",
+      "actual": "Ready",
+      "status": 200,
+      "path": "/result?evidence=1&reviewed=1&defect=0"
+    },
+    {
+      "input": [
+        1,
+        1,
+        1
+      ],
+      "expected": "Hold",
+      "actual": "Hold",
+      "status": 200,
+      "path": "/result?evidence=1&reviewed=1&defect=1"
+    }
+  ]
+}
