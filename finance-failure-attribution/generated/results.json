@@ -1,0 +1,425 @@
+{
+  "design_commit": "7acf451764db96c3e04f82e903062413b2c9e94b",
+  "initial": {
+    "A": {
+      "affected": {
+        "test_expectation": [
+          "neg-equal"
+        ]
+      },
+      "decision": "fail",
+      "failure_count": 1,
+      "findings": [
+        "test_expectation"
+      ],
+      "vectors": {
+        "neg-equal": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": true,
+          "test_passed": false
+        },
+        "pos-equal": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": false,
+          "test_passed": true
+        }
+      },
+      "verified_candidate": true
+    },
+    "B": {
+      "affected": {
+        "code_defect": [
+          "neg-equal",
+          "pos-equal"
+        ]
+      },
+      "decision": "fail",
+      "failure_count": 2,
+      "findings": [
+        "code_defect"
+      ],
+      "vectors": {
+        "neg-equal": {
+          "actual": true,
+          "approved_expected": false,
+          "code_witness": {
+            "comparison_limit": "0.1",
+            "exact_cents": -10,
+            "float_difference": "-0.10000000000000003",
+            "source": "experiment/candidates/float_compare.py#L13-L17"
+          },
+          "rule_match": false,
+          "test_expected": false,
+          "test_passed": false
+        },
+        "pos-equal": {
+          "actual": true,
+          "approved_expected": false,
+          "code_witness": {
+            "comparison_limit": "0.1",
+            "exact_cents": 10,
+            "float_difference": "0.10000000000000003",
+            "source": "experiment/candidates/float_compare.py#L13-L17"
+          },
+          "rule_match": false,
+          "test_expected": false,
+          "test_passed": false
+        }
+      },
+      "verified_candidate": true
+    },
+    "C": {
+      "affected": {
+        "code_defect": [
+          "neg-equal",
+          "pos-equal"
+        ],
+        "test_expectation": [
+          "neg-equal"
+        ]
+      },
+      "decision": "fail",
+      "failure_count": 1,
+      "findings": [
+        "test_expectation",
+        "code_defect"
+      ],
+      "vectors": {
+        "neg-equal": {
+          "actual": true,
+          "approved_expected": false,
+          "code_witness": {
+            "comparison_limit": "0.1",
+            "exact_cents": -10,
+            "float_difference": "-0.10000000000000003",
+            "source": "experiment/candidates/float_compare.py#L13-L17"
+          },
+          "rule_match": false,
+          "test_expected": true,
+          "test_passed": true
+        },
+        "pos-equal": {
+          "actual": true,
+          "approved_expected": false,
+          "code_witness": {
+            "comparison_limit": "0.1",
+            "exact_cents": 10,
+            "float_difference": "0.10000000000000003",
+            "source": "experiment/candidates/float_compare.py#L13-L17"
+          },
+          "rule_match": false,
+          "test_expected": false,
+          "test_passed": false
+        }
+      },
+      "verified_candidate": true
+    },
+    "D": {
+      "affected": {
+        "attribution_evidence_missing": [
+          "neg-equal",
+          "pos-equal"
+        ]
+      },
+      "decision": "insufficient_evidence",
+      "failure_count": 2,
+      "findings": [
+        "attribution_evidence_missing"
+      ],
+      "vectors": {
+        "neg-equal": {
+          "actual": true,
+          "approved_expected": false,
+          "rule_match": null,
+          "test_expected": false,
+          "test_passed": false
+        },
+        "pos-equal": {
+          "actual": true,
+          "approved_expected": false,
+          "rule_match": null,
+          "test_expected": false,
+          "test_passed": false
+        }
+      },
+      "verified_candidate": false
+    }
+  },
+  "retest": {
+    "A-recompute": {
+      "affected": {},
+      "decision": "pass",
+      "failure_count": 0,
+      "findings": [],
+      "receipt": "fixed",
+      "vectors": {
+        "neg-equal": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": false,
+          "test_passed": true
+        },
+        "pos-equal": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": false,
+          "test_passed": true
+        }
+      },
+      "verified_candidate": true
+    },
+    "B-fixed": {
+      "affected": {},
+      "decision": "pass",
+      "failure_count": 0,
+      "findings": [],
+      "receipt": "fixed-recheck",
+      "vectors": {
+        "neg-equal": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": false,
+          "test_passed": true
+        },
+        "neg-inside": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": false,
+          "test_passed": true
+        },
+        "neg-outside": {
+          "actual": true,
+          "approved_expected": true,
+          "rule_match": true,
+          "test_expected": true,
+          "test_passed": true
+        },
+        "pos-equal": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": false,
+          "test_passed": true
+        },
+        "pos-inside": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": false,
+          "test_passed": true
+        },
+        "pos-outside": {
+          "actual": true,
+          "approved_expected": true,
+          "rule_match": true,
+          "test_expected": true,
+          "test_passed": true
+        }
+      },
+      "verified_candidate": true
+    },
+    "C-both-fixed": {
+      "affected": {},
+      "decision": "pass",
+      "failure_count": 0,
+      "findings": [],
+      "receipt": "fixed-recheck",
+      "vectors": {
+        "neg-equal": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": false,
+          "test_passed": true
+        },
+        "neg-inside": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": false,
+          "test_passed": true
+        },
+        "neg-outside": {
+          "actual": true,
+          "approved_expected": true,
+          "rule_match": true,
+          "test_expected": true,
+          "test_passed": true
+        },
+        "pos-equal": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": false,
+          "test_passed": true
+        },
+        "pos-inside": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": false,
+          "test_passed": true
+        },
+        "pos-outside": {
+          "actual": true,
+          "approved_expected": true,
+          "rule_match": true,
+          "test_expected": true,
+          "test_passed": true
+        }
+      },
+      "verified_candidate": true
+    },
+    "C-code-only": {
+      "affected": {
+        "test_expectation": [
+          "neg-equal"
+        ]
+      },
+      "decision": "fail",
+      "failure_count": 1,
+      "findings": [
+        "test_expectation"
+      ],
+      "receipt": "fixed",
+      "vectors": {
+        "neg-equal": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": true,
+          "test_passed": false
+        },
+        "pos-equal": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": false,
+          "test_passed": true
+        }
+      },
+      "verified_candidate": true
+    },
+    "C-test-only": {
+      "affected": {
+        "code_defect": [
+          "neg-equal",
+          "pos-equal"
+        ]
+      },
+      "decision": "fail",
+      "failure_count": 2,
+      "findings": [
+        "code_defect"
+      ],
+      "receipt": "prior",
+      "vectors": {
+        "neg-equal": {
+          "actual": true,
+          "approved_expected": false,
+          "code_witness": {
+            "comparison_limit": "0.1",
+            "exact_cents": -10,
+            "float_difference": "-0.10000000000000003",
+            "source": "experiment/candidates/float_compare.py#L13-L17"
+          },
+          "rule_match": false,
+          "test_expected": false,
+          "test_passed": false
+        },
+        "pos-equal": {
+          "actual": true,
+          "approved_expected": false,
+          "code_witness": {
+            "comparison_limit": "0.1",
+            "exact_cents": 10,
+            "float_difference": "0.10000000000000003",
+            "source": "experiment/candidates/float_compare.py#L13-L17"
+          },
+          "rule_match": false,
+          "test_expected": false,
+          "test_passed": false
+        }
+      },
+      "verified_candidate": true
+    },
+    "D-bound": {
+      "affected": {
+        "code_defect": [
+          "neg-equal",
+          "pos-equal"
+        ]
+      },
+      "decision": "fail",
+      "failure_count": 2,
+      "findings": [
+        "code_defect"
+      ],
+      "receipt": "bound-recheck",
+      "vectors": {
+        "neg-equal": {
+          "actual": true,
+          "approved_expected": false,
+          "code_witness": {
+            "comparison_limit": "0.1",
+            "exact_cents": -10,
+            "float_difference": "-0.10000000000000003",
+            "source": "experiment/candidates/float_compare.py#L13-L17"
+          },
+          "rule_match": false,
+          "test_expected": false,
+          "test_passed": false
+        },
+        "pos-equal": {
+          "actual": true,
+          "approved_expected": false,
+          "code_witness": {
+            "comparison_limit": "0.1",
+            "exact_cents": 10,
+            "float_difference": "0.10000000000000003",
+            "source": "experiment/candidates/float_compare.py#L13-L17"
+          },
+          "rule_match": false,
+          "test_expected": false,
+          "test_passed": false
+        }
+      },
+      "verified_candidate": true
+    }
+  },
+  "skill_commit": "f16fa17025e23511b798f715663cd03c73470c96",
+  "skill_validator": {
+    "A": {
+      "accepted": true,
+      "diagnostic": "finance-failure-attribution/generated/assessments/A.json: valid record (fail)"
+    },
+    "A-broken-reference": {
+      "accepted": false,
+      "diagnostic": "/checks/0/evidence/1: 'finance-failure-attribution/generated/receipts.json#/fixed/missing': JSON field pointer does not resolve"
+    },
+    "A-false-code-defect": {
+      "accepted": true,
+      "diagnostic": "finance-failure-attribution/generated/assessments/A-false-code-defect.json: valid record (fail)"
+    },
+    "B": {
+      "accepted": true,
+      "diagnostic": "finance-failure-attribution/generated/assessments/B.json: valid record (fail)"
+    },
+    "C": {
+      "accepted": true,
+      "diagnostic": "finance-failure-attribution/generated/assessments/C.json: valid record (fail)"
+    },
+    "D": {
+      "accepted": true,
+      "diagnostic": "finance-failure-attribution/generated/assessments/D.json: valid record (insufficient_evidence)"
+    }
+  }
+}

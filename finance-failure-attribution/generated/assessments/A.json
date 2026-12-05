@@ -1,0 +1,87 @@
+{
+  "case_id": "A",
+  "checks": [
+    {
+      "evidence": [
+        "experiment/requirements.md#L8",
+        "finance-failure-attribution/generated/receipts.json#/fixed"
+      ],
+      "evidence_sufficiency": {
+        "covered": "两项正负等值边界",
+        "gaps": [],
+        "reasoning": "所述触发的有效原件符合冻结判据。",
+        "status": "sufficient"
+      },
+      "reason": "所述触发的有效原件符合冻结判据。",
+      "requirement": "REQ-02",
+      "status": "pass"
+    },
+    {
+      "evidence": [
+        "experiment/requirements.md#L8",
+        "finance-failure-attribution/cases.json#/cases/A/assertions"
+      ],
+      "evidence_sufficiency": {
+        "covered": "两项正负等值边界",
+        "gaps": [],
+        "reasoning": "测试预期为 true，批准判据为 false。",
+        "status": "sufficient"
+      },
+      "reason": "测试预期为 true，批准判据为 false。",
+      "requirement": "REQ-02-assertion",
+      "status": "fail"
+    }
+  ],
+  "decision": "fail",
+  "evidence_conflicts": [],
+  "findings": [
+    {
+      "basis": "experiment/requirements.md#L8",
+      "fix": "将该字段改为 false，保留原件并重算原运行的断言。",
+      "id": "A-test_expectation",
+      "impact": "阻断本轮技术放行。",
+      "kind": "fail",
+      "location": "finance-failure-attribution/cases.json#/cases/A/assertions/neg-equal",
+      "observed": "测试预期为 true，批准判据为 false。",
+      "requirement": "REQ-02-assertion"
+    }
+  ],
+  "profile": "jrt-0364-2026",
+  "release_authorization": null,
+  "release_eligibility": "blocked",
+  "reviewer": "lab-deterministic",
+  "schema_version": 1,
+  "scope": {
+    "candidate": "experiment/candidates/decimal_compare.py @ a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+    "claim": "RCN-001 的 REQ-02 等值边界",
+    "environment": "隔离的本地 Python CLI",
+    "standard": "JR/T 0364—2026 项目配置"
+  },
+  "scope_review": {
+    "frozen_plan": "finance-failure-attribution/cases.json#/cases/A/assertions",
+    "obligations": [
+      {
+        "applicability": "required",
+        "basis": "experiment/requirements.md#L8",
+        "id": "REQ-02",
+        "reason": "本次冻结的对账边界和测试预期核对。",
+        "reference": "finance-failure-attribution/cases.json#/cases/A/assertions",
+        "route": "planned"
+      },
+      {
+        "applicability": "required",
+        "basis": "finance-failure-attribution/DESIGN.md#L3",
+        "id": "REQ-02-assertion",
+        "reason": "本次冻结的对账边界和测试预期核对。",
+        "reference": "finance-failure-attribution/cases.json#/cases/A/assertions",
+        "route": "planned"
+      }
+    ],
+    "reason": "取原始业务规则和冻结用例核对。",
+    "sources": [
+      "experiment/requirements.md#L8",
+      "finance-failure-attribution/DESIGN.md"
+    ],
+    "status": "complete"
+  }
+}

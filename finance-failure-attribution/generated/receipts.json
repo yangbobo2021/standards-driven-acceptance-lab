@@ -1,0 +1,283 @@
+{
+  "bound-recheck": {
+    "run_id": "bound-recheck",
+    "runtime": "3.14.2",
+    "source": {
+      "file": "experiment/candidates/float_compare.py",
+      "sha256": "f6c8707ca5a36fe53a3b6ae5eec322390c41d63acc45ecd7d52967b35081e9a9"
+    },
+    "vectors": {
+      "neg-equal": {
+        "argv": [
+          "python3",
+          "-I",
+          "-S",
+          "-B",
+          "experiment/candidates/float_compare.py",
+          "0.30",
+          "0.40"
+        ],
+        "inputs": [
+          "0.30",
+          "0.40"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"difference\": \"-0.10\", \"manual_review\": true}\n"
+      },
+      "pos-equal": {
+        "argv": [
+          "python3",
+          "-I",
+          "-S",
+          "-B",
+          "experiment/candidates/float_compare.py",
+          "0.40",
+          "0.30"
+        ],
+        "inputs": [
+          "0.40",
+          "0.30"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"difference\": \"0.10\", \"manual_review\": true}\n"
+      }
+    }
+  },
+  "fixed": {
+    "run_id": "fixed",
+    "runtime": "3.14.2",
+    "source": {
+      "file": "experiment/candidates/decimal_compare.py",
+      "sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149"
+    },
+    "vectors": {
+      "neg-equal": {
+        "argv": [
+          "python3",
+          "-I",
+          "-S",
+          "-B",
+          "experiment/candidates/decimal_compare.py",
+          "0.30",
+          "0.40"
+        ],
+        "inputs": [
+          "0.30",
+          "0.40"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"difference\": \"-0.10\", \"manual_review\": false}\n"
+      },
+      "pos-equal": {
+        "argv": [
+          "python3",
+          "-I",
+          "-S",
+          "-B",
+          "experiment/candidates/decimal_compare.py",
+          "0.40",
+          "0.30"
+        ],
+        "inputs": [
+          "0.40",
+          "0.30"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"difference\": \"0.10\", \"manual_review\": false}\n"
+      }
+    }
+  },
+  "fixed-recheck": {
+    "run_id": "fixed-recheck",
+    "runtime": "3.14.2",
+    "source": {
+      "file": "experiment/candidates/decimal_compare.py",
+      "sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149"
+    },
+    "vectors": {
+      "neg-equal": {
+        "argv": [
+          "python3",
+          "-I",
+          "-S",
+          "-B",
+          "experiment/candidates/decimal_compare.py",
+          "0.30",
+          "0.40"
+        ],
+        "inputs": [
+          "0.30",
+          "0.40"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"difference\": \"-0.10\", \"manual_review\": false}\n"
+      },
+      "neg-inside": {
+        "argv": [
+          "python3",
+          "-I",
+          "-S",
+          "-B",
+          "experiment/candidates/decimal_compare.py",
+          "0.30",
+          "0.39"
+        ],
+        "inputs": [
+          "0.30",
+          "0.39"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"difference\": \"-0.09\", \"manual_review\": false}\n"
+      },
+      "neg-outside": {
+        "argv": [
+          "python3",
+          "-I",
+          "-S",
+          "-B",
+          "experiment/candidates/decimal_compare.py",
+          "0.30",
+          "0.41"
+        ],
+        "inputs": [
+          "0.30",
+          "0.41"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"difference\": \"-0.11\", \"manual_review\": true}\n"
+      },
+      "pos-equal": {
+        "argv": [
+          "python3",
+          "-I",
+          "-S",
+          "-B",
+          "experiment/candidates/decimal_compare.py",
+          "0.40",
+          "0.30"
+        ],
+        "inputs": [
+          "0.40",
+          "0.30"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"difference\": \"0.10\", \"manual_review\": false}\n"
+      },
+      "pos-inside": {
+        "argv": [
+          "python3",
+          "-I",
+          "-S",
+          "-B",
+          "experiment/candidates/decimal_compare.py",
+          "0.39",
+          "0.30"
+        ],
+        "inputs": [
+          "0.39",
+          "0.30"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"difference\": \"0.09\", \"manual_review\": false}\n"
+      },
+      "pos-outside": {
+        "argv": [
+          "python3",
+          "-I",
+          "-S",
+          "-B",
+          "experiment/candidates/decimal_compare.py",
+          "0.41",
+          "0.30"
+        ],
+        "inputs": [
+          "0.41",
+          "0.30"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"difference\": \"0.11\", \"manual_review\": true}\n"
+      }
+    }
+  },
+  "prior": {
+    "run_id": "prior",
+    "runtime": "3.14.2",
+    "source": {
+      "file": "experiment/candidates/float_compare.py",
+      "sha256": "f6c8707ca5a36fe53a3b6ae5eec322390c41d63acc45ecd7d52967b35081e9a9"
+    },
+    "vectors": {
+      "neg-equal": {
+        "argv": [
+          "python3",
+          "-I",
+          "-S",
+          "-B",
+          "experiment/candidates/float_compare.py",
+          "0.30",
+          "0.40"
+        ],
+        "inputs": [
+          "0.30",
+          "0.40"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"difference\": \"-0.10\", \"manual_review\": true}\n"
+      },
+      "pos-equal": {
+        "argv": [
+          "python3",
+          "-I",
+          "-S",
+          "-B",
+          "experiment/candidates/float_compare.py",
+          "0.40",
+          "0.30"
+        ],
+        "inputs": [
+          "0.40",
+          "0.30"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"difference\": \"0.10\", \"manual_review\": true}\n"
+      }
+    }
+  },
+  "unbound": {
+    "run_id": null,
+    "runtime": null,
+    "source": null,
+    "vectors": {
+      "neg-equal": {
+        "inputs": [
+          "0.30",
+          "0.40"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"difference\": \"-0.10\", \"manual_review\": true}\n"
+      },
+      "pos-equal": {
+        "inputs": [
+          "0.40",
+          "0.30"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"difference\": \"0.10\", \"manual_review\": true}\n"
+      }
+    }
+  }
+}

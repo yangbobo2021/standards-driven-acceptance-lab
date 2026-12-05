@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[对账失败的四组归因回归](finance-failure-attribution/REPORT.md)用同一阈值区分测试预期错误、代码缺陷、两者并存和证据不足，并测试现有 Skill 校验器能否识别错误归因。
+
 [原四案的精确整改定位复测](exact-repair-recheck/REPORT.md)实写 ECU 补件副本，检查含糊指令会否产生写入，并复算 NASA 和 FAA 的阻断条件。
 
 [原四案的反向补件盲审](reverse-supplement-blind/REPORT.md)检查不同运行的角色补件、缺原始向量表、错误编号映射，以及 FAA 迟批时能否继续阻断。
