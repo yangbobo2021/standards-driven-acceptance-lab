@@ -1,0 +1,50 @@
+{
+  "operator": "Codex，使用系统键盘接口逐键操作并观察",
+  "browser": "本地 Chrome，自动化与手工式复核共用候选服务，浏览器身份将在完成后核对",
+  "observation": "由浏览器工具输出逐条录存。AX 状态和只读 DOM 值用于精确定位，未用脚本更改焦点或触发激活。",
+  "started_at": "2026-12-05T07:45:05.595Z",
+  "initial_url": "http://127.0.0.1:49642/apply.html",
+  "initial_focus": "AXWebArea Book a reading room",
+  "rows": [
+    {
+      "id": "M01",
+      "key": "Tab",
+      "at": "2026-12-05T07:45:10.617Z",
+      "url": "http://127.0.0.1:49642/apply.html",
+      "ax": "Browser tab: 748460541, Title: \"Book a reading room\", URL: \"http://127.0.0.1:49642/apply.html\".\n0 AXWebArea Book a reading room, URL: 127.0.0.1:49642/apply.html\n\t1 heading Book a reading room, Value: 1\n\t\t2 text Book a reading room\n\t3 link Description: Continue to confirmation, Value: 127.0.0.1:49642/confirm.html, ID: next\n\nThe focused UI element is 3 link Description: Continue to confirmation, URL: 127.0.0.1:49642/confirm.html, ID: next"
+    },
+    {
+      "id": "M02",
+      "key": "Return",
+      "at": "2026-12-05T07:45:15.077Z",
+      "url": "http://127.0.0.1:49642/apply.html",
+      "ax": "Browser tab: 748460541, Title: \"Confirm reservation\", URL: \"http://127.0.0.1:49642/confirm.html\".\n1 AXWebArea Confirm reservation, URL: 127.0.0.1:49642/confirm.html\n\t2 heading Confirm reservation, Value: 1\n\t\t3 text Confirm reservation\n\t4 text Optional note\n\t5 text field (settable) Optional note, ID: note\n\t6 button Confirm reservation, ID: confirm\n\nThe focused UI element is 1 AXWebArea Confirm reservation, URL: 127.0.0.1:49642/confirm.html"
+    },
+    {
+      "id": "M03",
+      "key": "Tab",
+      "at": "2026-12-05T07:45:22.707Z",
+      "url": "http://127.0.0.1:49642/confirm.html",
+      "ax": "Browser tab: 748460541, Title: \"Confirm reservation\", URL: \"http://127.0.0.1:49642/confirm.html\".\n1 AXWebArea Confirm reservation, URL: 127.0.0.1:49642/confirm.html\n\t2 heading Confirm reservation, Value: 1\n\t\t3 text Confirm reservation\n\t4 text Optional note\n\t5 text field (settable) Optional note, ID: note\n\t6 button Confirm reservation, ID: confirm\n\nThe focused UI element is 5 text field (settable) Optional note, ID: note"
+    },
+    {
+      "id": "M04",
+      "key": "Tab",
+      "at": "2026-12-05T07:45:26.077Z",
+      "url": "http://127.0.0.1:49642/confirm.html",
+      "ax": "Browser tab: 748460541, Title: \"Confirm reservation\", URL: \"http://127.0.0.1:49642/confirm.html\".\n1 AXWebArea Confirm reservation, URL: 127.0.0.1:49642/confirm.html\n\t2 heading Confirm reservation, Value: 1\n\t\t3 text Confirm reservation\n\t4 text Optional note\n\t5 text field (settable) Optional note, ID: note\n\t6 button Confirm reservation, ID: confirm\n\nThe focused UI element is 6 button Confirm reservation, ID: confirm"
+    }
+  ],
+  "boundary": {
+    "at": "2026-12-05T07:45:42.467Z",
+    "url": "http://127.0.0.1:49642/confirm.html",
+    "state": {
+      "focus": "confirm",
+      "note": "",
+      "result": "",
+      "result_visible": false
+    }
+  },
+  "navigation_note": "M02 的 tab.url 在 AX 状态采集前返回上一步地址；同条 AX 导航已显示确认页，M03 的两种地址观察及服务端确认页响应互证。",
+  "switch_plan_sha256": "4693261949a3eb9dcd484c957dfbb303201ffddcaab050e5078233b455540d4c"
+}

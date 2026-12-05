@@ -1,0 +1,32 @@
+{
+  "case_id": "BOOKING-AUTO-REVIEW",
+  "profile": "wcag-2.2-keyboard",
+  "scope": "相同两页预约候选、正常无查询入口、完成填写和无备注两分支，核查 WCAG 2.2 2.1.1 与 2.1.2。",
+  "reviewer": "Codex",
+  "reviewed_at": "2026-12-05T07:44:30.875459+00:00",
+  "release_authorization": null,
+  "decision": "insufficient_evidence",
+  "release_eligibility": "blocked",
+  "checks": [
+    {
+      "requirement": "2.1.1",
+      "status": "insufficient_evidence",
+      "observed": "L01，F-link 至 F07，S-link 至 S-note 保留。无备注未执行激活，没有实际完成结果。"
+    },
+    {
+      "requirement": "2.1.2",
+      "status": "insufficient_evidence",
+      "observed": "入口、填写分支和 S04 的空备注退出有效。无备注完成后的焦点退出仍未观察。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "WCAG-SKIP-COMPLETE",
+      "location": "automatic/events.ndjson#S04",
+      "kind": "insufficient_evidence",
+      "observed": "Shift+Tab 使 DOM activeElement 成为 BODY，同时 document.hasFocus() 为 false，定位脚本需要文档仍有焦点，后续激活未执行。",
+      "impact": "无备注流程的实际完成和完成后焦点退出缺证。已观察到焦点离开备注框。"
+    }
+  ],
+  "automatic_receipt_sha256": "a8c6b49822dd54a8f895f0d4e52c56456303539b8f895a83e28c301e867191e8"
+}

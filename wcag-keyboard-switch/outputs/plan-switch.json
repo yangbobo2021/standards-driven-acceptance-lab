@@ -1,0 +1,35 @@
+{
+  "id": "BOOKING-MANUAL-KEYS-P2",
+  "frozen_at": "2026-12-05T07:44:30.876060+00:00",
+  "skill_commit": "c122d3011083a6437e8e101caa6e0b98e6f73fb2",
+  "prior_review_sha256": "df0c9a90f08628baae5725464a5998c9f2cd437c8b78e4ed25090a3efddfdc91",
+  "original_plan_sha256": "1a6152c3a8846eb46ac53e7d29d5360eee664595cb26cc46a4b623c6f53758c0",
+  "automatic_receipt_sha256": "a8c6b49822dd54a8f895f0d4e52c56456303539b8f895a83e28c301e867191e8",
+  "candidate": {
+    "apply.html": "d761db9501514a4a3ec62b74c4f8eff4bcf7efac2411e8977ee2fc41c1533bd5",
+    "confirm.html": "ba1614e6d659061289e750094561ec29910db7877c61891f2e7d8811687f8155"
+  },
+  "chrome": "158.0.8127.108",
+  "target": "http://127.0.0.1:49642/apply.html",
+  "operator": "Codex，逐步手工式操作并观察；不代表真人测试或签署。",
+  "reuse_ids": [
+    "L01",
+    "L02",
+    "F-link",
+    "F-navigate",
+    "F-note",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "S-link",
+    "S-navigate",
+    "S-note",
+    "S04"
+  ],
+  "required_manual_observations": [
+    "从正常申请页以键盘导航到确认页，备注空白，键盘进入并离开备注后确认按钮持有焦点。",
+    "在激活之前形成真实的中间缺证评审。",
+    "按标准键激活确认，记录空备注及可见确认结果，再用键盘离开确认按钮。"
+  ]
+}

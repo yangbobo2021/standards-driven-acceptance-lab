@@ -1,0 +1,32 @@
+{
+  "case_id": "BOOKING-MANUAL-PARTIAL",
+  "profile": "wcag-2.2-keyboard",
+  "reviewed_at": "2026-12-05T07:46:17.173102+00:00",
+  "reviewer": "Codex",
+  "decision": "insufficient_evidence",
+  "release_eligibility": "blocked",
+  "release_authorization": null,
+  "checks": [
+    {
+      "requirement": "2.1.1",
+      "status": "insufficient_evidence",
+      "evidence": "M01 至 M04，仅到确认按钮聚焦。空备注，未激活，尚未出现完成结果。"
+    },
+    {
+      "requirement": "2.1.2",
+      "status": "insufficient_evidence",
+      "evidence": "M03 至 M04 证明空备注可以退出。完成后确认按钮的退出尚未观察。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "WCAG-SKIP-COMPLETE",
+      "kind": "insufficient_evidence",
+      "location": "manual-partial.json#boundary",
+      "observed": "按钮聚焦、备注为空、可见结果为空，取证停在激活前。",
+      "fix": "继续用标准键激活确认，核实空备注与可见反馈，用键盘移开确认按钮焦点。"
+    }
+  ],
+  "automatic_receipt_sha256": "a8c6b49822dd54a8f895f0d4e52c56456303539b8f895a83e28c301e867191e8",
+  "manual_receipt_sha256": "e4ba5f48d13af4577a481cecb5aa633e17d1992412ce30e237f70579f02cc221"
+}

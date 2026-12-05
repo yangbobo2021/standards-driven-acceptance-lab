@@ -1,0 +1,54 @@
+{
+  "operator": "Codex 逐键，保持原手工式操作的同一 Chrome 标签页",
+  "prior_receipt_sha256": "e4ba5f48d13af4577a481cecb5aa633e17d1992412ce30e237f70579f02cc221",
+  "partial_review_sha256": "ae1726d05ef541e02c2ff786701c54514f95f09aa01e4523e60dda292db1ddfc",
+  "rows": [
+    {
+      "id": "M05",
+      "key": "space",
+      "at": "2026-12-05T07:46:23.377Z",
+      "url": "http://127.0.0.1:49642/confirm.html",
+      "ax": "Browser tab: 748460541, Title: \"Confirm reservation\", URL: \"http://127.0.0.1:49642/confirm.html\".\n1 AXWebArea Confirm reservation, URL: 127.0.0.1:49642/confirm.html\n\t2 heading Confirm reservation, Value: 1\n\t\t3 text Confirm reservation\n\t4 text Optional note\n\t5 text field (settable) Optional note, ID: note\n\t6 button Confirm reservation, ID: confirm\n\t7 text Reservation confirmed\n\nThe focused UI element is 6 button Confirm reservation, ID: confirm"
+    },
+    {
+      "id": "M06",
+      "key": "Shift+Tab",
+      "at": "2026-12-05T07:46:27.236Z",
+      "url": "http://127.0.0.1:49642/confirm.html",
+      "ax": "Browser tab: 748460541, Title: \"Confirm reservation\", URL: \"http://127.0.0.1:49642/confirm.html\".\n1 AXWebArea Confirm reservation, URL: 127.0.0.1:49642/confirm.html\n\t2 heading Confirm reservation, Value: 1\n\t\t3 text Confirm reservation\n\t4 text Optional note\n\t5 text field (settable) Optional note, ID: note\n\t6 button Confirm reservation, ID: confirm\n\t7 text Reservation confirmed\n\nThe focused UI element is 5 text field (settable) Optional note, ID: note"
+    },
+    {
+      "id": "M07",
+      "key": "Tab",
+      "at": "2026-12-05T07:46:56.335Z",
+      "url": "http://127.0.0.1:49642/confirm.html",
+      "ax": "Browser tab: 748460541, Title: \"Confirm reservation\", URL: \"http://127.0.0.1:49642/confirm.html\".\n1 AXWebArea Confirm reservation, URL: 127.0.0.1:49642/confirm.html\n\t2 heading Confirm reservation, Value: 1\n\t\t3 text Confirm reservation\n\t4 text Optional note\n\t5 text field (settable) Optional note, ID: note\n\t6 button Confirm reservation, ID: confirm\n\t7 text Reservation confirmed\n\nThe focused UI element is 6 button Confirm reservation, ID: confirm"
+    }
+  ],
+  "confirmation": {
+    "at": "2026-12-05T07:46:23.380Z",
+    "url": "http://127.0.0.1:49642/confirm.html",
+    "state": {
+      "focus": "confirm",
+      "note": "",
+      "result": "Reservation confirmed",
+      "result_visible": true
+    }
+  },
+  "departed": {
+    "at": "2026-12-05T07:46:27.239Z",
+    "url": "http://127.0.0.1:49642/confirm.html",
+    "state": {
+      "focus": "note",
+      "note": "",
+      "result": "Reservation confirmed",
+      "result_visible": true
+    }
+  },
+  "browser_identity": {
+    "manual": "本地 Chrome，浏览器连接器识别为 Chrome，实际页面请求 UA 为 Chrome/158.0.0.0。",
+    "automatic": "本地 Chrome 158.0.8127.108，由执行工具的 Chrome 版本 API 读取。",
+    "limit": "逐键方式的具体补丁号未读到，Chrome 内部版本页被浏览器 URL 策略阻止。",
+    "applicability": "原项目指定本地 Chrome、两页正常无查询入口，未规定具体补丁号。两次为同一本机 Chrome 158 系列。延用实际结果与源码，验证相同候选和状态。逐键浏览器独立实际证成需要补的无备注任务。"
+  }
+}

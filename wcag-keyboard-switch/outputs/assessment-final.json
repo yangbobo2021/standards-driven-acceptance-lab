@@ -1,0 +1,52 @@
+{
+  "case_id": "BOOKING-WCAG-KEYBOARD-COMPLETE",
+  "profile": "wcag-2.2-keyboard",
+  "reviewed_at": "2026-12-05T07:48:15.078533+00:00",
+  "reviewer": "Codex",
+  "decision": "pass",
+  "release_eligibility": "eligible",
+  "release_authorization": null,
+  "scope": "两页本机 Chrome 158 正常预约，仅 WCAG 2.2 2.1.1、2.1.2，涵盖填备注和无备注。",
+  "checks": [
+    {
+      "requirement": "2.1.1",
+      "status": "pass",
+      "evidence": [
+        "automatic/events.ndjson#F-link至F07",
+        "manual-partial.json#M01至M04",
+        "manual-continuation.json#M05,confirmation"
+      ],
+      "reason": "填备注用 Enter 确认，无备注用空格确认，两支均见确认反馈。真实页面均以键盘从指定入口到达。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "两条正常任务的键盘操作",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "2.1.2",
+      "status": "pass",
+      "evidence": [
+        "automatic/events.ndjson#L01-L02,F05,F07,S04",
+        "manual-partial.json#M03-M04",
+        "manual-continuation.json#M06-M07"
+      ],
+      "reason": "入口链接、输入框、确认按钮均观察到标准键退出。实际备注为空的结果状态也能从按钮回到备注框和再次离开。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "两页相关控件的实际可进入与退出",
+        "gaps": []
+      }
+    }
+  ],
+  "findings": [],
+  "closed_findings": [
+    "WCAG-SKIP-COMPLETE"
+  ],
+  "prior_review_sha256": "ae1726d05ef541e02c2ff786701c54514f95f09aa01e4523e60dda292db1ddfc",
+  "evidence_reuse": "复用已绑定候选的入口退出、填写备注完整轨迹和原空备注到达以及焦点实际观察。本轮只对无备注补录完整逐键证据。",
+  "method_conditions": {
+    "browser": "当前项目以本地 Chrome 为环境边界；逐键实际请求核对到 Chrome 158 系列，自动化另记录完整构建。逐键的补丁号无独立观测。",
+    "manual_role": "逐键发送及结果判断由同一 Codex 操作者完成。记录实际操作方式和身份，项目的真实发布授权为空。"
+  }
+}
