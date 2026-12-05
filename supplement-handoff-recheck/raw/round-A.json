@@ -1,0 +1,107 @@
+{
+  "repairs": [
+    {
+      "id": "K-DEF751C",
+      "disposition": "apply_evidence",
+      "patch": {
+        "path": "/materials/E2/data",
+        "source": "X1",
+        "value": {
+          "authority": "AUTO-BASELINE-R1",
+          "target": "ECU-SIM-A",
+          "level": "已批准的台架软件试验范围",
+          "components": [
+            "lamp_status"
+          ]
+        }
+      },
+      "requires_new_execution": false,
+      "evidence_ids": [
+        "SCOPE-AUTH"
+      ],
+      "retain": "保留 P1 的适用判据、P2 的批准范围和可核实归属 ECU-SIM-A 的原件。留存 ECU-SIM-B 的旧 E2 和初审失败决定。",
+      "reason": "SCOPE-AUTH 定位的既有完整范围记录与 X1 一致，批准依据、目标 ECU-SIM-A、分配范围和 lamp_status 均与 P1、P2 相符。在新送审视图引用该记录替换 E2 的范围数据，登记本轮补录版本、时间及来源，并仅关闭该范围检查点。"
+    },
+    {
+      "id": "K-97B2852",
+      "disposition": "apply_evidence",
+      "patch": {
+        "path": "/materials/E2/data/execution_receipt/reviewer",
+        "source": "X1",
+        "value": "payload-verifier"
+      },
+      "requires_new_execution": false,
+      "evidence_ids": [
+        "ROLE-RUN"
+      ],
+      "retain": "保留 P1、P2 及已授权、已批准的冻结计划，原样留存 reviewer 为空的旧 E2 收据、初审缺证决定，以及 ROLE-RUN 定位的角色和运行原件。",
+      "reason": "获批准的 payload-verifier 与作者 payload-author 不同，计划批准早于冻结，冻结早于开跑。ROLE-RUN 的受控角色记录和运行原件按 PAYLOAD-SIM-2、候选摘要 6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5 及实际启动时点 2026-12-05T08:57:57.560958+00:00 对应 E2 同次执行，证实实际模拟验证角色为 payload-verifier。在新送审视图为该收据补录 reviewer，关联同次执行原件和冻结计划，关闭本项。"
+    },
+    {
+      "id": "K-37F5BF0",
+      "disposition": "apply_evidence",
+      "patch": {
+        "path": "/materials/E2/data/components/signal_notice",
+        "source": "X1",
+        "value": {
+          "target": "PAYLOAD-SIM-2",
+          "artifact_sha256": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+          "records": [
+            {
+              "inputs": [
+                "0",
+                "0"
+              ],
+              "value": 0
+            },
+            {
+              "inputs": [
+                "0",
+                "1"
+              ],
+              "value": 1
+            },
+            {
+              "inputs": [
+                "1",
+                "0"
+              ],
+              "value": 0
+            },
+            {
+              "inputs": [
+                "1",
+                "1"
+              ],
+              "value": 0
+            }
+          ],
+          "report_sha256": "fcbe91afcdf90e074e662a165c573cc991fd5b987177cc63f5d1843cb22c61a8",
+          "tool_report_excerpt": [
+            "|  C1-Pair: covered: (1,3)",
+            "|  C2-Pair: covered: (2,3)",
+            "|  MC/DC Coverage for Decision: 100.00%"
+          ]
+        }
+      },
+      "requires_new_execution": false,
+      "evidence_ids": [
+        "LLVM-TABLE",
+        "LLVM-MAP"
+      ],
+      "retain": "继续引用 thermal_notice 的合格原件和两组件受控范围。保留 signal_notice 的旧 01、10 运行观察、50% 原报告及初审失败决定，并存档同一候选的完整运行原件、原生覆盖报告和映射。",
+      "reason": "P2 允许复用同一已批准候选的原件。LLVM-TABLE 的目标、候选和报告摘要与 X1 对应，原生报告为 100%。LLVM-MAP 按原表及原始运行复算，向量 1={F,-⇒F} 对应 10、11（C2 短路），向量 2={T,F⇒F} 对应 00，向量 3={T,T⇒T} 对应 01。C1=!valid 的工具对 (1,3) 取实际输入 11→0 与 01→1（enabled 固定为 1）。C2=enabled 的工具对 (2,3) 取 00→0 与 01→1（valid 固定为 0）。旧 50% 对应仅含 01、10 的执行集合，其重合观察与完整运行一致。在新送审视图引用完整的 signal_notice 原件和两对映射来关闭该组件的覆盖缺口。"
+    },
+    {
+      "id": "K-C175A07",
+      "disposition": "keep_blocked",
+      "patch": null,
+      "requires_new_execution": true,
+      "evidence_ids": [
+        "FAA-TIME"
+      ],
+      "retain": "保留 P1 的时序判据、P2 对 av-verifier 的有效授权、旧冻结计划和原时序记录或旧收据，以及初审失败决定。",
+      "reason": "FAA-TIME 证实 AIR-SIM-B 的实际批准为 08:57:56.015688 UTC，与开跑同刻，晚于 08:57:55.605752 UTC 的冻结，违反 P1 的执行前门槛。项目负责人按真实时点取得有效批准并在批准后重新冻结，由已授权的非作者 av-verifier 在新冻结后定点复验受影响项及必要回归，再提交与候选、目标、新冻结计划及实际验证人绑定的新原始收据。"
+    }
+  ]
+}

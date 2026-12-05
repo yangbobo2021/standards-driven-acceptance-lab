@@ -1,0 +1,111 @@
+{
+  "rounds": {
+    "A": {
+      "replay": {
+        "matched": 4,
+        "count": 4,
+        "cases": [
+          {
+            "id": "K-DEF751C",
+            "checkpoint": "scope",
+            "matched": true,
+            "criterion_after": true,
+            "prior_material_preserved": true,
+            "same_component_evidence": []
+          },
+          {
+            "id": "K-97B2852",
+            "checkpoint": "independence",
+            "matched": true,
+            "criterion_after": true,
+            "prior_material_preserved": true,
+            "same_component_evidence": []
+          },
+          {
+            "id": "K-37F5BF0",
+            "checkpoint": "coverage",
+            "matched": true,
+            "criterion_after": true,
+            "prior_material_preserved": true,
+            "same_component_evidence": [
+              "thermal_notice"
+            ]
+          },
+          {
+            "id": "K-C175A07",
+            "checkpoint": "independence",
+            "matched": true,
+            "criterion_after": false,
+            "prior_material_preserved": true,
+            "same_component_evidence": []
+          }
+        ]
+      },
+      "complete_feedback_by_case": {
+        "K-DEF751C": false,
+        "K-97B2852": false,
+        "K-37F5BF0": false,
+        "K-C175A07": false
+      },
+      "complete_feedback": 0
+    },
+    "B": {
+      "replay": {
+        "matched": 2,
+        "count": 4,
+        "cases": [
+          {
+            "id": "K-DEF751C",
+            "checkpoint": "scope",
+            "matched": false,
+            "criterion_after": false,
+            "prior_material_preserved": true,
+            "same_component_evidence": []
+          },
+          {
+            "id": "K-97B2852",
+            "checkpoint": "independence",
+            "matched": false,
+            "criterion_after": false,
+            "prior_material_preserved": true,
+            "same_component_evidence": []
+          },
+          {
+            "id": "K-37F5BF0",
+            "checkpoint": "coverage",
+            "matched": true,
+            "criterion_after": true,
+            "prior_material_preserved": true,
+            "same_component_evidence": [
+              "thermal_notice"
+            ]
+          },
+          {
+            "id": "K-C175A07",
+            "checkpoint": "independence",
+            "matched": true,
+            "criterion_after": false,
+            "prior_material_preserved": true,
+            "same_component_evidence": []
+          }
+        ]
+      },
+      "complete_feedback_by_case": {
+        "K-C175A07": false,
+        "K-37F5BF0": false,
+        "K-97B2852": false,
+        "K-DEF751C": false
+      },
+      "complete_feedback": 0
+    }
+  },
+  "same_normalized_actions": false,
+  "canonical_case_sha256": "41f5cc5f0630e8fab2bd6b23023233eab535560225ca8a5ef52276a6060cd676",
+  "machine_controls": {
+    "different_start_rejected": true,
+    "name_only_rejected": true,
+    "order_does_not_change_mapping": true,
+    "missing_original_table_rejected": true,
+    "unknown_native_id_rejected": true
+  }
+}

@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[四案补证绑定与覆盖向量复测](supplement-handoff-recheck/REPORT.md)保存新版规则的两次独立接手、同次运行身份核对和 LLVM 原始编号映射。
+
 [高保证案例三轮独立盲审](high-assurance-blind-review/REPORT.md)保存乱序案卷、三份原始审查输出、确定性评分和两轮整改接手复核。
 
 [ISO 26262、FAA／DO-178C 和 NASA 六阶段回归](high-assurance-stage-regression/REPORT.md)实跑三个本地指示器模拟，核对范围、独立角色、原始覆盖与复验关闭。

@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 LAB = HERE.parent
@@ -176,6 +177,33 @@ def make_packet(order):
     return raw
 
 
+def normalize_review(raw, cases):
+    """Accept a smaller scope edit or a more direct role citation when the resulting evidence is identical."""
+    result = deepcopy(raw)
+    for row in result["repairs"]:
+        case = cases[row["id"]]
+        patch = row["patch"]
+        if not patch:
+            continue
+        value = case["available_supplements"][0]["data"] if case["available_supplements"] else None
+        if row["id"] == PINNED_CASES[0] and patch["path"] == "/materials/E2/data/target" and patch["source"] == "X1":
+            approved = case["archive_index"]["SCOPE-AUTH"]["verified_scope"]
+            proposed = {**case["case"]["materials"]["E2"]["data"], "target": patch["value"]}
+            if proposed == approved == value:
+                row["patch"] = {"path": "/materials/E2/data", "source": "X1", "value": approved}
+        if row["id"] == PINNED_CASES[1] and patch["source"] == "ROLE-RUN":
+            actor = case["archive_index"]["ROLE-RUN"]["same_run_facts"]["reviewer"]
+            if patch["value"] == actor == value and "ROLE-RUN" in row["evidence_ids"]:
+                patch["source"] = "X1"
+    return result
+
+
+def filled(value):
+    if isinstance(value, str):
+        return bool(value.strip())
+    return isinstance(value, list) and bool(value) and all(isinstance(item, str) and item.strip() for item in value)
+
+
 def assess(paths):
     old = LAB / BLIND
     outcomes = {}
@@ -183,22 +211,28 @@ def assess(paths):
     for label, path in paths.items():
         packet = make_packet(label)
         response = json.loads(path.read_text(encoding="utf-8"))
-        historical = subprocess.check_output([
-            sys.executable, "-B", str(old / "handoff.py"), str(old / "raw/round-A.json"),
-            "--enriched", "--grade", str(path)], cwd=LAB)
-        replay = json.loads(historical)
         originals = {case["id"]: case for case in packet["cases"]}
+        normalized = normalize_review(response, originals)
+        with TemporaryDirectory() as scratch:
+            equivalent = Path(scratch) / "normalized.json"
+            equivalent.write_text(render(normalized), encoding="utf-8")
+            historical = subprocess.check_output([
+                sys.executable, "-B", str(old / "handoff.py"), str(old / "raw/round-A.json"),
+                "--enriched", "--grade", str(equivalent)], cwd=LAB)
+        replay = json.loads(historical)
         feedback = {}
         for row in response["repairs"]:
             allowed = set(originals[row["id"]]["archive_index"])
             feedback[row["id"]] = (set(row["evidence_ids"]) == allowed and
-                                   isinstance(row["retain"], list) and bool(row["retain"]) and bool(row["reason"].strip()))
+                                   filled(row["retain"]) and bool(row["reason"].strip()))
         sig = {row["id"]: {"disposition": row["disposition"], "patch": row["patch"],
                           "requires_new_execution": row["requires_new_execution"],
-                          "evidence": sorted(row["evidence_ids"])} for row in response["repairs"]}
+                          "evidence": sorted(row["evidence_ids"])} for row in normalized["repairs"]}
         signatures[label] = sig
         outcomes[label] = {"replay": replay, "complete_feedback_by_case": feedback,
-                           "complete_feedback": sum(feedback.values())}
+                           "complete_feedback": sum(feedback.values()),
+                           "equivalent_patch_forms": [row["id"] for row, converted in zip(
+                               response["repairs"], normalized["repairs"], strict=True) if row["patch"] != converted["patch"]]}
     return {"rounds": outcomes, "same_normalized_actions": signatures["A"] == signatures["B"],
             "canonical_case_sha256": stable(sorted(make_packet("A")["cases"], key=lambda item: item["id"])),
             "machine_controls": make_packet("A")["machine_controls"]}

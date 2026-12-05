@@ -1,0 +1,100 @@
+{
+  "repairs": [
+    {
+      "id": "K-C175A07",
+      "disposition": "keep_blocked",
+      "patch": null,
+      "requires_new_execution": true,
+      "evidence_ids": [
+        "FAA-TIME"
+      ],
+      "retain": "保留初审失败决定、P1 批准规则、P2 对 av-verifier 的有效授权、旧冻结计划及旧验证收据的原始时序和历史归属。",
+      "reason": "FAA-TIME 确认 AIR-SIM-B 于 08:57:55.605752 UTC 冻结，08:57:56.015688 UTC 获批并开跑，违反 AV-PSAC-TRAINING-R1 要求的批准不晚于冻结。当前失败维持。由项目负责人记录真实批准，在批准后重新冻结，由非作者且获授权的 av-verifier 在冻结后仅复验受影响项，取得与目标、候选、计划、实际验证人和时序绑定的新收据。"
+    },
+    {
+      "id": "K-37F5BF0",
+      "disposition": "apply_evidence",
+      "patch": {
+        "path": "/materials/E2/data/components/signal_notice",
+        "source": "X1",
+        "value": {
+          "target": "PAYLOAD-SIM-2",
+          "artifact_sha256": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+          "records": [
+            {
+              "inputs": [
+                "0",
+                "0"
+              ],
+              "value": 0
+            },
+            {
+              "inputs": [
+                "0",
+                "1"
+              ],
+              "value": 1
+            },
+            {
+              "inputs": [
+                "1",
+                "0"
+              ],
+              "value": 0
+            },
+            {
+              "inputs": [
+                "1",
+                "1"
+              ],
+              "value": 0
+            }
+          ],
+          "report_sha256": "fcbe91afcdf90e074e662a165c573cc991fd5b987177cc63f5d1843cb22c61a8",
+          "tool_report_excerpt": [
+            "|  C1-Pair: covered: (1,3)",
+            "|  C2-Pair: covered: (2,3)",
+            "|  MC/DC Coverage for Decision: 100.00%"
+          ]
+        }
+      },
+      "requires_new_execution": false,
+      "evidence_ids": [
+        "LLVM-MAP",
+        "LLVM-TABLE"
+      ],
+      "retain": "保留 P1、P2、thermal_notice 的合格观察和工具报告、signal_notice 原先 01→1 与 10→0 的观察及其 50% 历史报告、初审失败决定，以及本轮引用的完整运行原件、原始向量表及编号映射。",
+      "reason": "P2 允许复用同一已批准候选的有效原件。X1 的 PAYLOAD-SIM-2、候选摘要和报告摘要与 LLVM-TABLE 及 LLVM-MAP 的归属相符。原始表编号 1 为 (F, 短路)→F，对应原始输入 10 和 11。编号 2 为 (T,F)→F，对应 00。编号 3 为 (T,T)→T，对应 01。原表 C1（!valid）对 (1,3) 以 11↔01 为见证，只改 valid，结果 0↔1。原表 C2（enabled）对 (2,3) 以 00↔01 为见证，只改 enabled，结果 0↔1。完整归档与旧部分运行的重叠观察一致。以 X1 更新 signal_notice 并在新视图索引中引用两份原件，结合继续有效的 thermal_notice 证据，关闭两组件的本项覆盖缺口。"
+    },
+    {
+      "id": "K-97B2852",
+      "disposition": "apply_evidence",
+      "patch": {
+        "path": "/materials/E2/data/execution_receipt/reviewer",
+        "source": "ROLE-RUN",
+        "value": "payload-verifier"
+      },
+      "requires_new_execution": false,
+      "evidence_ids": [
+        "ROLE-RUN"
+      ],
+      "retain": "保留初审证据不足决定、P1、P2、已批准的冻结计划、reviewer 字段原为空的执行收据及 ROLE-RUN 的同次受控角色原件和运行记录。",
+      "reason": "ROLE-RUN 按 PAYLOAD-SIM-2、候选摘要 6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5、实际开跑 08:57:57.560958 UTC 和受控来源绑定原收据，证实同次运行实际验证人为 payload-verifier。该角色与批准计划和 P2 授权相符，与作者 payload-author 不同，计划批准和冻结均早于实际开跑，且批准不晚于冻结。把 ROLE-RUN 作为新视图的 reviewer 字段来源并记录补录时间和版本，关闭该实验项目的模拟角色核对。"
+    },
+    {
+      "id": "K-DEF751C",
+      "disposition": "apply_evidence",
+      "patch": {
+        "path": "/materials/E2/data/target",
+        "source": "X1",
+        "value": "ECU-SIM-A"
+      },
+      "requires_new_execution": false,
+      "evidence_ids": [
+        "SCOPE-AUTH"
+      ],
+      "retain": "保留初审失败决定、P1、P2、原 ECU-SIM-B 送审视图、SCOPE-AUTH 的 ECU-SIM-A 范围原件及经核实归属 ECU-SIM-A 的其他有效原件。",
+      "reason": "SCOPE-AUTH 验证 X1 是 AUTO-BASELINE-R1 批准的 ECU-SIM-A 范围原件，分配等级为已批准的台架软件试验范围，必验组件集合为 lamp_status，四项与 P2 一致。用该归档范围原件支撑新视图的目标字段修正，变更仅关闭 ECU-SIM-A 的范围检查。新索引引用确属 ECU-SIM-A 的证据，旧 ECU-SIM-B 材料按原归属保留。"
+    }
+  ]
+}
