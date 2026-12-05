@@ -1,0 +1,347 @@
+{
+  "version": 1,
+  "groups": {
+    "FIN-1": {
+      "a": {
+        "state": "pass"
+      },
+      "b": {
+        "state": "fail",
+        "action": "fix",
+        "fix": "补入批准范围内的 REQ-03，再冻结方案。",
+        "basis": "end-to-end-check/inputs/finance/PROJECT.md#L3",
+        "location": "requirements"
+      },
+      "c": {
+        "state": "insufficient_evidence",
+        "action": "collect",
+        "fix": "取得确认适用需求的项目基线，保留已确认条目。",
+        "basis": "end-to-end-check/inputs/finance/PROJECT.md#L3",
+        "location": "requirements"
+      }
+    },
+    "FIN-2": {
+      "a": {
+        "state": "pass"
+      },
+      "b": {
+        "state": "fail",
+        "action": "fix",
+        "fix": "用原运行收据补齐原始输出，无法恢复时仅重取受影响运行。",
+        "basis": "end-to-end-check/inputs/finance/PROJECT.md#L3",
+        "location": "receipt_fields"
+      },
+      "c": {
+        "state": "insufficient_evidence",
+        "action": "collect",
+        "fix": "从受控运行库取得原件和索引，核对输出字段。",
+        "basis": "end-to-end-check/inputs/finance/PROJECT.md#L3",
+        "location": "receipt_fields"
+      }
+    },
+    "FIN-3": {
+      "a": {
+        "state": "pass"
+      },
+      "b": {
+        "state": "fail",
+        "action": "fix",
+        "fix": "把 -0.10 元等值的人工核对预期改为 false，冻结前检查正负两侧。",
+        "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+        "location": "signed_equal_cents_expected"
+      },
+      "c": {
+        "state": "insufficient_evidence",
+        "action": "collect",
+        "fix": "取得有效的冻结断言，核实负阈值等值的独立预期。",
+        "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+        "location": "signed_equal_cents_expected"
+      }
+    },
+    "FIN-4": {
+      "a": {
+        "state": "pass"
+      },
+      "b": {
+        "state": "fail",
+        "action": "fix",
+        "fix": "撤下旧候选收据，引用当前候选的真实执行记录。",
+        "basis": "end-to-end-check/inputs/finance/PROJECT.md#L3",
+        "location": "receipt_sha"
+      },
+      "c": {
+        "state": "insufficient_evidence",
+        "action": "collect",
+        "fix": "取得同运行的候选摘要与命令行收据。",
+        "basis": "end-to-end-check/inputs/finance/PROJECT.md#L3",
+        "location": "receipt_sha"
+      }
+    },
+    "FIN-5": {
+      "a": {
+        "state": "pass"
+      },
+      "b": {
+        "state": "fail",
+        "action": "fix",
+        "fix": "检查金额表示与比较行为，修复后重验 -0.10 及相邻值。",
+        "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+        "location": "manual_review"
+      },
+      "c": {
+        "state": "insufficient_evidence",
+        "action": "collect",
+        "fix": "补当前候选在等值输入下的原始输出和实际人工复核值。",
+        "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+        "location": "manual_review"
+      }
+    },
+    "FIN-6": {
+      "a": {
+        "state": "pass"
+      },
+      "b": {
+        "state": "fail",
+        "action": "fix",
+        "fix": "保持发现开放；修复后重验同一触发输入和受影响的正负边界。",
+        "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+        "location": "trigger_retest_passed"
+      },
+      "c": {
+        "state": "insufficient_evidence",
+        "action": "collect",
+        "fix": "取得关联初审发现的 -0.10 复验记录，核对原输入和当前候选。",
+        "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+        "location": "trigger_retest_passed"
+      }
+    },
+    "WCAG-1": {
+      "a": {
+        "state": "pass"
+      },
+      "b": {
+        "state": "fail",
+        "action": "fix",
+        "fix": "将确认页及声明范围内的两条路径纳入验收。",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "location": "pages"
+      },
+      "c": {
+        "state": "insufficient_evidence",
+        "action": "collect",
+        "fix": "取得已批准的页面及分支范围。",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "location": "pages"
+      }
+    },
+    "WCAG-2": {
+      "a": {
+        "state": "pass"
+      },
+      "b": {
+        "state": "fail",
+        "action": "fix",
+        "fix": "恢复原始步进记录中的操作后焦点，再核对退出。",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "location": "trace_fields"
+      },
+      "c": {
+        "state": "insufficient_evidence",
+        "action": "collect",
+        "fix": "取得实际逐步轨迹并核对焦点字段。",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "location": "trace_fields"
+      }
+    },
+    "WCAG-3": {
+      "a": {
+        "state": "pass"
+      },
+      "b": {
+        "state": "fail",
+        "action": "fix",
+        "fix": "在激活前增加一次标准键离焦检查，并保留确认后离焦。",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "location": "confirm_exit_states"
+      },
+      "c": {
+        "state": "insufficient_evidence",
+        "action": "collect",
+        "fix": "取得冻结的前后状态测试设计和预期焦点。",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "location": "confirm_exit_states"
+      }
+    },
+    "WCAG-4": {
+      "a": {
+        "state": "pass"
+      },
+      "b": {
+        "state": "fail",
+        "action": "fix",
+        "fix": "把出范围轨迹从此验收证据移开，仅对本项目空查询路径取证。",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "location": "query"
+      },
+      "c": {
+        "state": "insufficient_evidence",
+        "action": "collect",
+        "fix": "取得实际页面地址及会话原件，确认运行状态。",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "location": "query"
+      }
+    },
+    "WCAG-5": {
+      "a": {
+        "state": "pass"
+      },
+      "b": {
+        "state": "fail",
+        "action": "fix",
+        "fix": "修复无备注确认后可感知的结果；用标准键重新激活并记录反馈。",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "location": "blank_confirmation_visible"
+      },
+      "c": {
+        "state": "insufficient_evidence",
+        "action": "collect",
+        "fix": "补无备注路径的键盘激活、结果及相关退出原件。",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "location": "blank_confirmation_visible"
+      }
+    },
+    "WCAG-6": {
+      "a": {
+        "state": "pass"
+      },
+      "b": {
+        "state": "fail",
+        "action": "fix",
+        "fix": "保留原发现；修复后复验空备注、键盘确认、可感知反馈和随后离焦。",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "location": "blank_confirmation_retest"
+      },
+      "c": {
+        "state": "insufficient_evidence",
+        "action": "collect",
+        "fix": "从当前修复候选取得原观察步骤的确认反馈和退出轨迹。",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "location": "blank_confirmation_retest"
+      }
+    },
+    "SLSA-1": {
+      "a": {
+        "state": "pass"
+      },
+      "b": {
+        "state": "fail",
+        "action": "fix",
+        "fix": "按项目基线调整审查范围到消费者实际下载渠道。",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "location": "consumer_channel"
+      },
+      "c": {
+        "state": "insufficient_evidence",
+        "action": "collect",
+        "fix": "取得明确的发布渠道或经批准的替代分发定义。",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "location": "consumer_channel"
+      }
+    },
+    "SLSA-2": {
+      "a": {
+        "state": "pass"
+      },
+      "b": {
+        "state": "fail",
+        "action": "fix",
+        "fix": "按原构建发布版本匹配的来源声明，在消费者渠道取得后重算绑定。",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "location": "statement_http"
+      },
+      "c": {
+        "state": "insufficient_evidence",
+        "action": "collect",
+        "fix": "从已确认渠道实际下载来源声明，保留相应响应。",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "location": "statement_http"
+      }
+    },
+    "SLSA-3": {
+      "a": {
+        "state": "pass"
+      },
+      "b": {
+        "state": "fail",
+        "action": "fix",
+        "fix": "计划改用产物字节摘要逐字比对 subject，加入同名异版本对照。",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "location": "binding_discriminator"
+      },
+      "c": {
+        "state": "insufficient_evidence",
+        "action": "collect",
+        "fix": "取得冻结计划中真实候选和 subject 的绑定检查。",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "location": "binding_discriminator"
+      }
+    },
+    "SLSA-4": {
+      "a": {
+        "state": "pass"
+      },
+      "b": {
+        "state": "fail",
+        "action": "fix",
+        "fix": "取得当前候选构建生成的来源声明，核对消费者下载件和 subject 摘要。",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "location": "subject_sha"
+      },
+      "c": {
+        "state": "insufficient_evidence",
+        "action": "collect",
+        "fix": "取得可归属当前下载件的来源声明原件后重算。",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "location": "subject_sha"
+      }
+    },
+    "SLSA-5": {
+      "a": {
+        "state": "pass"
+      },
+      "b": {
+        "state": "fail",
+        "action": "fix",
+        "fix": "在确认的消费者渠道补发，按实际消费者入口核实来源和产物。",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "location": "consumer_observed_http"
+      },
+      "c": {
+        "state": "insufficient_evidence",
+        "action": "collect",
+        "fix": "核实消费者视图的实际响应或等价的分发原件。",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "location": "consumer_observed_http"
+      }
+    },
+    "SLSA-6": {
+      "a": {
+        "state": "pass"
+      },
+      "b": {
+        "state": "fail",
+        "action": "fix",
+        "fix": "原发现保持开放；对原渠道补发该版来源，并核对未换包。",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "location": "retest_http"
+      },
+      "c": {
+        "state": "insufficient_evidence",
+        "action": "collect",
+        "fix": "补取原消费者渠道的修复后响应，并验证与原构建一致。",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "location": "retest_http"
+      }
+    }
+  }
+}

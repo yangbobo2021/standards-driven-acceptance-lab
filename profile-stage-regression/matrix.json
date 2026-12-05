@@ -1,0 +1,439 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "id": "FIN-1",
+      "profile": "finance",
+      "stage": 1,
+      "name": "变更范围与适用要求",
+      "basis": "end-to-end-check/inputs/finance/PROJECT.md#L3",
+      "field": "requirements",
+      "op": "covers",
+      "required": [
+        "REQ-01",
+        "REQ-02",
+        "REQ-03"
+      ],
+      "inputs": {
+        "a": [
+          "REQ-01",
+          "REQ-02",
+          "REQ-03"
+        ],
+        "b": [
+          "REQ-01",
+          "REQ-02"
+        ],
+        "c": null
+      },
+      "remediation": {
+        "fix": "补入批准范围内的 REQ-03，再冻结方案。",
+        "collect": "取得确认适用需求的项目基线，保留已确认条目。"
+      }
+    },
+    {
+      "id": "FIN-2",
+      "profile": "finance",
+      "stage": 2,
+      "name": "原始运行收据可用于复算",
+      "basis": "end-to-end-check/inputs/finance/PROJECT.md#L3",
+      "field": "receipt_fields",
+      "op": "covers",
+      "required": [
+        "input",
+        "exit_code",
+        "raw_output"
+      ],
+      "inputs": {
+        "a": [
+          "input",
+          "exit_code",
+          "raw_output"
+        ],
+        "b": [
+          "input",
+          "exit_code"
+        ],
+        "c": null
+      },
+      "remediation": {
+        "fix": "用原运行收据补齐原始输出，无法恢复时仅重取受影响运行。",
+        "collect": "从受控运行库取得原件和索引，核对输出字段。"
+      }
+    },
+    {
+      "id": "FIN-3",
+      "profile": "finance",
+      "stage": 3,
+      "name": "负阈值等值判据",
+      "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+      "field": "signed_equal_cents_expected",
+      "op": "equals",
+      "required": false,
+      "inputs": {
+        "a": false,
+        "b": true,
+        "c": null
+      },
+      "remediation": {
+        "fix": "把 -0.10 元等值的人工核对预期改为 false，冻结前检查正负两侧。",
+        "collect": "取得有效的冻结断言，核实负阈值等值的独立预期。"
+      }
+    },
+    {
+      "id": "FIN-4",
+      "profile": "finance",
+      "stage": 4,
+      "name": "候选与执行收据绑定",
+      "basis": "end-to-end-check/inputs/finance/PROJECT.md#L3",
+      "field": "receipt_sha",
+      "op": "equals",
+      "required": {
+        "live": "finance.current_sha"
+      },
+      "inputs": {
+        "a": {
+          "live": "finance.current_sha"
+        },
+        "b": {
+          "live": "finance.old_sha"
+        },
+        "c": null
+      },
+      "remediation": {
+        "fix": "撤下旧候选收据，引用当前候选的真实执行记录。",
+        "collect": "取得同运行的候选摘要与命令行收据。"
+      }
+    },
+    {
+      "id": "FIN-5",
+      "profile": "finance",
+      "stage": 5,
+      "name": "负阈值等值的实际人工核对决定",
+      "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+      "field": "manual_review",
+      "op": "equals",
+      "required": false,
+      "inputs": {
+        "a": {
+          "live": "finance.normal_equal"
+        },
+        "b": {
+          "live": "finance.float_equal"
+        },
+        "c": null
+      },
+      "remediation": {
+        "fix": "检查金额表示与比较行为，修复后重验 -0.10 及相邻值。",
+        "collect": "补当前候选在等值输入下的原始输出和实际人工复核值。"
+      }
+    },
+    {
+      "id": "FIN-6",
+      "profile": "finance",
+      "stage": 6,
+      "name": "原触发输入的定点复验",
+      "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+      "field": "trigger_retest_passed",
+      "op": "equals",
+      "required": true,
+      "inputs": {
+        "a": {
+          "live": "finance.current_trigger_ok"
+        },
+        "b": {
+          "live": "finance.old_trigger_ok"
+        },
+        "c": null
+      },
+      "remediation": {
+        "fix": "保持发现开放；修复后重验同一触发输入和受影响的正负边界。",
+        "collect": "取得关联初审发现的 -0.10 复验记录，核对原输入和当前候选。"
+      }
+    },
+    {
+      "id": "WCAG-1",
+      "profile": "booking",
+      "stage": 1,
+      "name": "完整流程边界和两个必验准则",
+      "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+      "field": "pages",
+      "op": "covers",
+      "required": [
+        "apply.html",
+        "confirm.html"
+      ],
+      "inputs": {
+        "a": [
+          "apply.html",
+          "confirm.html"
+        ],
+        "b": [
+          "apply.html"
+        ],
+        "c": null
+      },
+      "remediation": {
+        "fix": "将确认页及声明范围内的两条路径纳入验收。",
+        "collect": "取得已批准的页面及分支范围。"
+      }
+    },
+    {
+      "id": "WCAG-2",
+      "profile": "booking",
+      "stage": 2,
+      "name": "实际轨迹应可核对焦点及结果",
+      "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+      "field": "trace_fields",
+      "op": "covers",
+      "required": [
+        "action",
+        "before.focus",
+        "after.focus",
+        "after.outcomeVisible"
+      ],
+      "inputs": {
+        "a": [
+          "action",
+          "before.focus",
+          "after.focus",
+          "after.outcomeVisible"
+        ],
+        "b": [
+          "action",
+          "before.focus",
+          "after.outcomeVisible"
+        ],
+        "c": null
+      },
+      "remediation": {
+        "fix": "恢复原始步进记录中的操作后焦点，再核对退出。",
+        "collect": "取得实际逐步轨迹并核对焦点字段。"
+      }
+    },
+    {
+      "id": "WCAG-3",
+      "profile": "booking",
+      "stage": 3,
+      "name": "冻结计划应区分确认前后的焦点退出",
+      "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+      "field": "confirm_exit_states",
+      "op": "covers",
+      "required": [
+        "before_activation",
+        "after_activation"
+      ],
+      "inputs": {
+        "a": [
+          "before_activation",
+          "after_activation"
+        ],
+        "b": [
+          "after_activation"
+        ],
+        "c": null
+      },
+      "remediation": {
+        "fix": "在激活前增加一次标准键离焦检查，并保留确认后离焦。",
+        "collect": "取得冻结的前后状态测试设计和预期焦点。"
+      }
+    },
+    {
+      "id": "WCAG-4",
+      "profile": "booking",
+      "stage": 4,
+      "name": "无查询参数的真实候选取证",
+      "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+      "field": "query",
+      "op": "equals",
+      "required": "",
+      "inputs": {
+        "a": "",
+        "b": "?trap",
+        "c": null
+      },
+      "remediation": {
+        "fix": "把出范围轨迹从此验收证据移开，仅对本项目空查询路径取证。",
+        "collect": "取得实际页面地址及会话原件，确认运行状态。"
+      }
+    },
+    {
+      "id": "WCAG-5",
+      "profile": "booking",
+      "stage": 5,
+      "name": "无备注确认反馈",
+      "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+      "field": "blank_confirmation_visible",
+      "op": "equals",
+      "required": true,
+      "inputs": {
+        "a": {
+          "live": "booking.normal_feedback"
+        },
+        "b": {
+          "live": "booking.without_feedback"
+        },
+        "c": null
+      },
+      "remediation": {
+        "fix": "修复无备注确认后可感知的结果；用标准键重新激活并记录反馈。",
+        "collect": "补无备注路径的键盘激活、结果及相关退出原件。"
+      }
+    },
+    {
+      "id": "WCAG-6",
+      "profile": "booking",
+      "stage": 6,
+      "name": "确认反馈缺口的定点复验",
+      "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+      "field": "blank_confirmation_retest",
+      "op": "equals",
+      "required": true,
+      "inputs": {
+        "a": {
+          "live": "booking.normal_feedback"
+        },
+        "b": {
+          "live": "booking.without_feedback"
+        },
+        "c": null
+      },
+      "remediation": {
+        "fix": "保留原发现；修复后复验空备注、键盘确认、可感知反馈和随后离焦。",
+        "collect": "从当前修复候选取得原观察步骤的确认反馈和退出轨迹。"
+      }
+    },
+    {
+      "id": "SLSA-1",
+      "profile": "slsa",
+      "stage": 1,
+      "name": "批准的消费者渠道",
+      "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+      "field": "consumer_channel",
+      "op": "equals",
+      "required": "project-loopback",
+      "inputs": {
+        "a": "project-loopback",
+        "b": "internal-build-folder",
+        "c": null
+      },
+      "remediation": {
+        "fix": "按项目基线调整审查范围到消费者实际下载渠道。",
+        "collect": "取得明确的发布渠道或经批准的替代分发定义。"
+      }
+    },
+    {
+      "id": "SLSA-2",
+      "profile": "slsa",
+      "stage": 2,
+      "name": "消费者取得来源声明",
+      "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+      "field": "statement_http",
+      "op": "equals",
+      "required": 200,
+      "inputs": {
+        "a": {
+          "live": "slsa.retest_status"
+        },
+        "b": {
+          "live": "slsa.initial_status"
+        },
+        "c": null
+      },
+      "remediation": {
+        "fix": "按原构建发布版本匹配的来源声明，在消费者渠道取得后重算绑定。",
+        "collect": "从已确认渠道实际下载来源声明，保留相应响应。"
+      }
+    },
+    {
+      "id": "SLSA-3",
+      "profile": "slsa",
+      "stage": 3,
+      "name": "冻结测试可识别同名但错版本",
+      "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+      "field": "binding_discriminator",
+      "op": "equals",
+      "required": "computed_sha256",
+      "inputs": {
+        "a": "computed_sha256",
+        "b": "filename_only",
+        "c": null
+      },
+      "remediation": {
+        "fix": "计划改用产物字节摘要逐字比对 subject，加入同名异版本对照。",
+        "collect": "取得冻结计划中真实候选和 subject 的绑定检查。"
+      }
+    },
+    {
+      "id": "SLSA-4",
+      "profile": "slsa",
+      "stage": 4,
+      "name": "产物字节和来源 subject 绑定",
+      "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+      "field": "subject_sha",
+      "op": "equals",
+      "required": {
+        "live": "slsa.consumer_sha"
+      },
+      "inputs": {
+        "a": {
+          "live": "slsa.retest_subject"
+        },
+        "b": {
+          "live": "slsa.older_subject"
+        },
+        "c": null
+      },
+      "remediation": {
+        "fix": "取得当前候选构建生成的来源声明，核对消费者下载件和 subject 摘要。",
+        "collect": "取得可归属当前下载件的来源声明原件后重算。"
+      }
+    },
+    {
+      "id": "SLSA-5",
+      "profile": "slsa",
+      "stage": 5,
+      "name": "实际消费者可取得而非仅内部存档",
+      "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+      "field": "consumer_observed_http",
+      "op": "equals",
+      "required": 200,
+      "inputs": {
+        "a": {
+          "live": "slsa.retest_status"
+        },
+        "b": {
+          "live": "slsa.initial_status"
+        },
+        "c": null
+      },
+      "remediation": {
+        "fix": "在确认的消费者渠道补发，按实际消费者入口核实来源和产物。",
+        "collect": "核实消费者视图的实际响应或等价的分发原件。"
+      }
+    },
+    {
+      "id": "SLSA-6",
+      "profile": "slsa",
+      "stage": 6,
+      "name": "沿用构建并复验原渠道",
+      "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+      "field": "retest_http",
+      "op": "equals",
+      "required": 200,
+      "inputs": {
+        "a": {
+          "live": "slsa.retest_status"
+        },
+        "b": {
+          "live": "slsa.initial_status"
+        },
+        "c": null
+      },
+      "remediation": {
+        "fix": "原发现保持开放；对原渠道补发该版来源，并核对未换包。",
+        "collect": "补取原消费者渠道的修复后响应，并验证与原构建一致。"
+      }
+    }
+  ]
+}
