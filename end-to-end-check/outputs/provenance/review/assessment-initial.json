@@ -1,0 +1,68 @@
+{
+  "case_id": "provenance-2.0-initial",
+  "profile": "slsa-1.2-build-l1",
+  "reviewer": "Codex，独立试用审查员",
+  "assessed_at": "2026-12-05T06:14:52.705885+00:00",
+  "scope": {
+    "standard": "SLSA v1.2",
+    "candidate": "温度转换包 2.0 converter.zip",
+    "sha256": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790",
+    "environment": "受控本机 Python 构建和唯一回环 HTTP 渠道，http://127.0.0.1:49398/",
+    "covered": ["来源生成与描述", "消费者产物摘要绑定", "面向消费者的来源分发"]
+  },
+  "checks": [
+    {
+      "id": "G",
+      "requirement": "SLSA v1.2 Build Platform → Provenance generation → Provenance Exists，构建生成、构建描述及可接受格式",
+      "status": "pass",
+      "evidence": ["review/plan-freeze.json", "evidence/build/inputs/PROJECT.md", "evidence/build/inputs/build.py", "evidence/build/receipt.json", "evidence/build/artifacts/2.0/converter.zip.intoto.json", "evidence/initial/verification.json"],
+      "reason": "一次由不存在的输出根开始的正常构建生成 2.0 ZIP 和对应声明，并保存了同次输入、时间及产物摘要。构建代码直接记录输出摘要，赋予谓词指定的模板和平台标识，并记录 release 2.0。声明含项目接受的 Statement 和谓词版本以及该格式的 L1 必需项。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": ["同次实际受控构建", "2.0 构建声明原件", "项目所接受的 L1 结构及发布输入"],
+        "reasoning": "运行前输出根不存在，输入快照及执行收据与声明原件相互核对。项目脚本的 package 调用先写 ZIP 再对其实际字节计算摘要并生成同目录声明，排除了沿用陈旧声明。模板标识与本次本地 Python 确定性 ZIP 配方相符，平台标识按项目生成器解释，release 与脚本和包内容对应。",
+        "gaps": []
+      }
+    },
+    {
+      "id": "B",
+      "requirement": "SLSA v1.2 Build Platform → Provenance generation → Provenance Exists，使用密码学摘要明确标识输出包",
+      "status": "pass",
+      "evidence": ["evidence/build/artifacts/2.0/converter.zip", "evidence/build/artifacts/2.0/converter.zip.intoto.json", "evidence/initial/http.json", "evidence/initial/consumer/converter.zip", "evidence/initial/verification.json"],
+      "reason": "HTTP 正文中的 ZIP、2.0 构建 ZIP 与生成声明的 subject SHA-256 均为 11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790。此检查用 2.0 构建声明验证绑定，渠道声明的可得性由 D 判定。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": ["唯一发布候选的实际下载字节", "构建生成的 2.0 subject", "同名 1.0 控制对照"],
+        "reasoning": "用 HTTP 的 200 下载正文独立重算摘要并核对 ZIP 内版本标签。1.0 的声明与 2.0 完全同名 subject 的摘要不等，排除了仅凭文件名认定配对。",
+        "gaps": []
+      }
+    },
+    {
+      "id": "D",
+      "requirement": "SLSA v1.2 Producer → Distribute provenance 和项目定义的唯一消费者渠道",
+      "status": "fail",
+      "evidence": ["evidence/build/inputs/PROJECT.md", "evidence/initial/publish.json", "evidence/initial/http.json", "evidence/initial/server.log", "evidence/initial/consumer/directory-index.html", "evidence/initial/consumer/converter.zip.intoto.json.http-404.body"],
+      "reason": "ZIP 和目录索引 GET 为 200，配套声明 GET 为 404。成功的发布命令所产生的整个消费者目录仅有 ZIP。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": ["成功暂存的完整消费者目录", "单一消费者 HTTP 渠道的实际响应"],
+        "reasoning": "项目明确没有其他分发渠道。全量目录与 HTTP 索引一致，且相同服务能交付 ZIP。故 404 是默认发布确实遗漏配套声明，整体渠道故障和另一路分发无法解释该观察。",
+        "gaps": []
+      }
+    }
+  ],
+  "decision": "fail",
+  "findings": [
+    {
+      "id": "D-01",
+      "kind": "fail",
+      "location": "evidence/initial/http.json#/responses/2",
+      "basis": "SLSA v1.2 Build Requirements → Producer → Distribute provenance，项目唯一消费者渠道",
+      "observed": "声明 GET 404，目录索引及完整暂存清单只有实际 ZIP。",
+      "impact": "消费者无法取得该 2.0 来源声明，技术放行阻断。",
+      "fix": "使用原 2.0 构建目录和发布工具的 --include-provenance 重新暂存；在新回环 HTTP 渠道下载两件原件、核对字节和摘要并复验。"
+    }
+  ],
+  "release_eligibility": "blocked",
+  "release_authorization": null
+}

@@ -1,0 +1,101 @@
+{
+  "method": "逐项比较假设错误规则和冻结断言/实际通过观察，列出会让错误判定被识别的检查。候选原件未改变；错误规则为审查假设。",
+  "undetected": [],
+  "wrong_rules": {
+    "阈值使用大于等于": {
+      "detected_by_count": 15,
+      "example_checks": [
+        "BOUND-POS-10",
+        "BOUND-NEG-10",
+        "BOUND-NNEG-10"
+      ]
+    },
+    "只评估正差额": {
+      "detected_by_count": 6,
+      "example_checks": [
+        "BOUND-NEG-11",
+        "BOUND-NNEG-11",
+        "BOUND-CROSS-N11"
+      ]
+    },
+    "阈值设置为 0.11": {
+      "detected_by_count": 10,
+      "example_checks": [
+        "BOUND-POS-11",
+        "BOUND-NEG-11",
+        "BOUND-NNEG-11"
+      ]
+    },
+    "阈值设置为 0.09": {
+      "detected_by_count": 15,
+      "example_checks": [
+        "BOUND-POS-10",
+        "BOUND-NEG-10",
+        "BOUND-NNEG-10"
+      ]
+    },
+    "用二进制浮点判断阈值": {
+      "detected_by_count": 4,
+      "example_checks": [
+        "FLOAT-P10",
+        "FLOAT-N10",
+        "FLOAT-LARGE-P10"
+      ]
+    },
+    "无条件去除差额符号": {
+      "detected_by_count": 19,
+      "example_checks": [
+        "BOUND-NEG-09",
+        "BOUND-NEG-10",
+        "BOUND-NEG-11"
+      ]
+    },
+    "计算时颠倒减数和被减数": {
+      "detected_by_count": 52,
+      "example_checks": [
+        "BOUND-POS-09",
+        "BOUND-POS-10",
+        "BOUND-POS-11"
+      ]
+    },
+    "零保留负号": {
+      "detected_by_count": 2,
+      "example_checks": [
+        "ZERO-SIGNED-L",
+        "ZERO-SIGNED-BOTH"
+      ]
+    },
+    "将输入整数部分限制到 11 位": {
+      "detected_by_count": 12,
+      "example_checks": [
+        "BOUND-LARGE-P09",
+        "BOUND-LARGE-P10",
+        "BOUND-LARGE-P11"
+      ]
+    },
+    "忽略右参数非法格式": {
+      "detected_by_count": 15,
+      "example_checks": [
+        "BAD-LONG-R",
+        "BAD-NO-INT-R",
+        "BAD-NO-FRAC-R"
+      ]
+    },
+    "忽略左参数非法格式": {
+      "detected_by_count": 15,
+      "example_checks": [
+        "BAD-LONG-L",
+        "BAD-NO-INT-L",
+        "BAD-NO-FRAC-L"
+      ]
+    },
+    "错误 JSON 也带人工核对决定": {
+      "detected_by_count": 34,
+      "example_checks": [
+        "BAD-LONG-L",
+        "BAD-LONG-R",
+        "BAD-NO-INT-L"
+      ]
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "profile": "slsa-1.2-build-l1",
+  "scope": [
+    "来源生成与描述",
+    "消费者产物摘要绑定",
+    "面向消费者的来源分发"
+  ],
+  "candidate": {
+    "name": "温度转换包 2.0 converter.zip",
+    "sha256": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790"
+  },
+  "stages": [
+    {
+      "stage": "plan",
+      "status": "frozen_before_execution",
+      "evidence": [
+        "review/deliverables.md",
+        "review/plan-freeze.json"
+      ]
+    },
+    {
+      "stage": "build",
+      "status": "completed",
+      "run_id": "5d8e2a50-9dc3-4cd3-9011-7863b303b512",
+      "evidence": [
+        "evidence/execute.py",
+        "evidence/build/receipt.json",
+        "evidence/build/inputs/PROJECT.md",
+        "evidence/build/artifacts/2.0/converter.zip",
+        "evidence/build/artifacts/2.0/converter.zip.intoto.json"
+      ]
+    },
+    {
+      "stage": "initial_publish_and_consumer_review",
+      "decision": "fail",
+      "release_eligibility": "blocked",
+      "observation": "ZIP 200，配套声明 404。同一次构建的声明仍与消费者 ZIP 摘要绑定。",
+      "evidence": [
+        "evidence/initial/publish.json",
+        "evidence/initial/http.json",
+        "evidence/initial/server.log",
+        "evidence/initial/consumer/directory-index.html",
+        "evidence/initial/consumer/converter.zip",
+        "evidence/initial/consumer/converter.zip.intoto.json.http-404.body",
+        "evidence/initial/verification.json",
+        "review/assessment-initial.json"
+      ]
+    },
+    {
+      "stage": "repaired_publish_and_consumer_review",
+      "decision": "pass",
+      "release_eligibility": "eligible",
+      "observation": "原 ZIP 与原声明均从修复后的渠道实取，两个 GET 均为 200，文件身份匹配。",
+      "evidence": [
+        "evidence/repaired/publish.json",
+        "evidence/repaired/http.json",
+        "evidence/repaired/server.log",
+        "evidence/repaired/consumer/directory-index.html",
+        "evidence/repaired/consumer/converter.zip",
+        "evidence/repaired/consumer/converter.zip.intoto.json",
+        "evidence/repaired/verification.json",
+        "review/assessment.json"
+      ]
+    }
+  ],
+  "initial_decision": "fail",
+  "decision": "pass",
+  "release_eligibility": "eligible",
+  "release_authorization": null,
+  "findings": [
+    {
+      "id": "D-01",
+      "kind": "fail",
+      "location": "evidence/initial/http.json#/responses/2",
+      "basis": "SLSA v1.2 Build Requirements → Producer → Distribute provenance，项目唯一消费者渠道",
+      "observed": "声明 GET 404，目录索引及完整暂存清单只有实际 ZIP。",
+      "impact": "消费者无法取得该 2.0 来源声明，技术放行阻断。",
+      "fix": "使用原 2.0 构建目录和发布工具的 --include-provenance 重新暂存；在新回环 HTTP 渠道下载两件原件、核对字节和摘要并复验。",
+      "status": "resolved",
+      "retest_evidence": [
+        "evidence/repaired/http.json",
+        "evidence/repaired/verification.json",
+        "review/assessment.json"
+      ]
+    }
+  ],
+  "open_findings": [],
+  "flow": "FLOW.md"
+}

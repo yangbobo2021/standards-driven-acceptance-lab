@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-05T06:19:04.083178+00:00",
+  "reviewer": "Codex /root/e2e_finance（本地实验）",
+  "run_id": "RCN-001-ed9526d4-6103-480a-bfed-a7083214188d",
+  "decision": "insufficient_evidence",
+  "finding": {
+    "id": "G-01",
+    "kind": "insufficient_evidence",
+    "location": "plan.json#checks；review/counterexamples.json#undetected",
+    "basis": "REQ-02；JR/T 0364—2026 §4.2 f、§5.1.3；项目明确修复浮点导致的临界误判。",
+    "observed": "首轮 88 项检查均通过，但对所有首轮输入用二进制浮点计算阈值会得到相同的人工核对决定。",
+    "impact": "首轮无法动态识别待修复的误报回归。",
+    "fix": "冻结四组精确差额为 ±0.10 且二进制浮点计算会越界的反例；用同一候选全量回归，确认不做人工复核。"
+  }
+}

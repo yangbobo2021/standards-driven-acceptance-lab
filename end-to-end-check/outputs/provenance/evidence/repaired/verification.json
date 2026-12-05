@@ -1,0 +1,85 @@
+{
+  "observed_at": "2026-12-05T06:14:53.319735+00:00",
+  "candidate_build_zip": {
+    "sha256": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790",
+    "entries": [
+      "converter.py"
+    ],
+    "release": "2.0"
+  },
+  "candidate_build_statement": {
+    "sha256": "3a20eb82e55d95eb419c966fcaa186c27359b6c2a9fa25b5c5fea8560d389b8e",
+    "decoded": {
+      "_type": "https://in-toto.io/Statement/v1",
+      "predicateType": "https://slsa.dev/provenance/v1",
+      "subject": {
+        "name": "converter.zip",
+        "digest": {
+          "sha256": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790"
+        }
+      },
+      "buildType": "https://github.com/yangbobo2021/standards-driven-acceptance-lab/tree/main/cross-standard/build#deterministic-zip-demo-v1",
+      "externalParameters": {
+        "release": "2.0"
+      },
+      "builder_id": "https://github.com/yangbobo2021/standards-driven-acceptance-lab/tree/main/cross-standard/build"
+    }
+  },
+  "consumer_zip": {
+    "sha256": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790",
+    "entries": [
+      "converter.py"
+    ],
+    "release": "2.0"
+  },
+  "consumer_statement": {
+    "sha256": "3a20eb82e55d95eb419c966fcaa186c27359b6c2a9fa25b5c5fea8560d389b8e",
+    "decoded": {
+      "_type": "https://in-toto.io/Statement/v1",
+      "predicateType": "https://slsa.dev/provenance/v1",
+      "subject": {
+        "name": "converter.zip",
+        "digest": {
+          "sha256": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790"
+        }
+      },
+      "buildType": "https://github.com/yangbobo2021/standards-driven-acceptance-lab/tree/main/cross-standard/build#deterministic-zip-demo-v1",
+      "externalParameters": {
+        "release": "2.0"
+      },
+      "builder_id": "https://github.com/yangbobo2021/standards-driven-acceptance-lab/tree/main/cross-standard/build"
+    }
+  },
+  "same_filename_control": {
+    "build_zip": {
+      "sha256": "466ccf5981c33364c84071880ae45abc51c565cb6dde37c3bbcaa1b830977c0f",
+      "entries": [
+        "converter.py"
+      ],
+      "release": "1.0"
+    },
+    "build_statement": {
+      "_type": "https://in-toto.io/Statement/v1",
+      "predicateType": "https://slsa.dev/provenance/v1",
+      "subject": {
+        "name": "converter.zip",
+        "digest": {
+          "sha256": "466ccf5981c33364c84071880ae45abc51c565cb6dde37c3bbcaa1b830977c0f"
+        }
+      },
+      "buildType": "https://github.com/yangbobo2021/standards-driven-acceptance-lab/tree/main/cross-standard/build#deterministic-zip-demo-v1",
+      "externalParameters": {
+        "release": "1.0"
+      },
+      "builder_id": "https://github.com/yangbobo2021/standards-driven-acceptance-lab/tree/main/cross-standard/build"
+    },
+    "own_subject_matches": true,
+    "cannot_bind_consumer_2_0": true
+  },
+  "checks": {
+    "candidate_inputs_and_payload_release_2_0": true,
+    "build_and_consumer_zip_match_subject": true,
+    "consumer_statement_and_built_statement_identical": true,
+    "consumer_zip_matches_consumer_statement_subject": true
+  }
+}

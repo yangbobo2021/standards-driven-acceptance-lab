@@ -1,0 +1,109 @@
+{
+  "implementation": "Python stdlib ThreadingHTTPServer / SimpleHTTPRequestHandler",
+  "address": [
+    "127.0.0.1",
+    49491
+  ],
+  "document_root": "/private/tmp/acceptance-end-to-end.OXU1U3/work/provenance/http-repaired",
+  "client": "Python stdlib http.client，直接连接回环，无代理或自动跳转",
+  "responses": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:49491/",
+      "started_at": "2026-12-05T06:14:52.808968+00:00",
+      "finished_at": "2026-12-05T06:14:52.809784+00:00",
+      "http_version": 10,
+      "status": 200,
+      "reason": "OK",
+      "headers": [
+        [
+          "Server",
+          "SimpleHTTP/0.6 Python/3.14.2"
+        ],
+        [
+          "Date",
+          "Sat, 05 Dec 2026 06:14:52 GMT"
+        ],
+        [
+          "Content-type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "Content-Length",
+          "382"
+        ]
+      ],
+      "body": "consumer/directory-index.html",
+      "body_size": 382,
+      "body_sha256": "e7995627ca08eba27c537d38f961a63c64fdb6ac7c79fc7f05d0f4f7ead26720"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:49491/converter.zip",
+      "started_at": "2026-12-05T06:14:52.809798+00:00",
+      "finished_at": "2026-12-05T06:14:52.812014+00:00",
+      "http_version": 10,
+      "status": 200,
+      "reason": "OK",
+      "headers": [
+        [
+          "Server",
+          "SimpleHTTP/0.6 Python/3.14.2"
+        ],
+        [
+          "Date",
+          "Sat, 05 Dec 2026 06:14:52 GMT"
+        ],
+        [
+          "Content-type",
+          "application/zip"
+        ],
+        [
+          "Content-Length",
+          "204"
+        ],
+        [
+          "Last-Modified",
+          "Sat, 05 Dec 2026 06:14:52 GMT"
+        ]
+      ],
+      "body": "consumer/converter.zip",
+      "body_size": 204,
+      "body_sha256": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:49491/converter.zip.intoto.json",
+      "started_at": "2026-12-05T06:14:52.812031+00:00",
+      "finished_at": "2026-12-05T06:14:52.812561+00:00",
+      "http_version": 10,
+      "status": 200,
+      "reason": "OK",
+      "headers": [
+        [
+          "Server",
+          "SimpleHTTP/0.6 Python/3.14.2"
+        ],
+        [
+          "Date",
+          "Sat, 05 Dec 2026 06:14:52 GMT"
+        ],
+        [
+          "Content-type",
+          "application/json"
+        ],
+        [
+          "Content-Length",
+          "700"
+        ],
+        [
+          "Last-Modified",
+          "Sat, 05 Dec 2026 06:14:52 GMT"
+        ]
+      ],
+      "body": "consumer/converter.zip.intoto.json",
+      "body_size": 700,
+      "body_sha256": "3a20eb82e55d95eb419c966fcaa186c27359b6c2a9fa25b5c5fea8560d389b8e"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "run_id": "RCN-001-5ae56aab-d827-4ee3-8dfe-ca4a89d59bb8",
+  "baseline_sha256": "a03231bc79963542802b4fc511e47675312bff2967e3811bd17209aafec08525",
+  "plan_sha256": "99cbafff5ee0a912b60710c08a9bddf7465d0317635c9593cee549e3f25f7dac",
+  "candidate_sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+  "frozen_at": "2026-12-05T06:19:04.084213+00:00",
+  "run_started_at": "2026-12-05T06:19:04.159821+00:00",
+  "last_check_finished_at": "2026-12-05T06:19:06.329583+00:00",
+  "summary": {
+    "planned": 92,
+    "executed": 92,
+    "passed": 92
+  },
+  "execution_rate": {
+    "numerator": 92,
+    "denominator": 92
+  },
+  "executed_pass_rate": {
+    "numerator": 92,
+    "denominator": 92
+  },
+  "by_scenario": {
+    "阈值内侧、等号、外侧（两方向和不同输入背景）": {
+      "planned": 30,
+      "passed": 30
+    },
+    "相等、负零和前导零": {
+      "planned": 6,
+      "passed": 6
+    },
+    "最小非零差额、极值差、浮点回归和小数格式": {
+      "planned": 6,
+      "passed": 6
+    },
+    "整数宽度 1–12、前缀符号及两参数位置": {
+      "planned": 12,
+      "passed": 12
+    },
+    "左参数非法格式分区": {
+      "planned": 15,
+      "passed": 15
+    },
+    "右参数非法格式分区": {
+      "planned": 15,
+      "passed": 15
+    },
+    "两参数均非法": {
+      "planned": 1,
+      "passed": 1
+    },
+    "项目 CLI 两参数接口的反例": {
+      "planned": 3,
+      "passed": 3
+    },
+    "项目核心回归：精确值为 ±0.10 且二进制浮点误差会越界": {
+      "planned": 4,
+      "passed": 4
+    }
+  },
+  "algorithm": "从项目规则使用有理数独立复算冻结预期，使用真实退出码和原始 UTF-8 JSON 确定结果，未调用运行脚本的判分实现。"
+}

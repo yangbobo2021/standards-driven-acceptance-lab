@@ -1,0 +1,66 @@
+{
+  "case_id": "provenance-2.0-repaired",
+  "profile": "slsa-1.2-build-l1",
+  "reviewer": "Codex，独立试用审查员",
+  "assessed_at": "2026-12-05T06:15:47.075543+00:00",
+  "scope": {
+    "standard": "SLSA v1.2",
+    "candidate": "温度转换包 2.0 converter.zip",
+    "sha256": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790",
+    "environment": "原始本机 Python 构建和修复阶段唯一回环 HTTP 渠道，http://127.0.0.1:49491/",
+    "covered": ["来源生成与描述", "消费者产物摘要绑定", "面向消费者的来源分发"]
+  },
+  "checks": [
+    {
+      "id": "G",
+      "requirement": "SLSA v1.2 Build Platform → Provenance generation → Provenance Exists，构建生成、构建描述及可接受格式",
+      "status": "pass",
+      "evidence": ["review/assessment-initial.json", "evidence/build/inputs/PROJECT.md", "evidence/build/inputs/build.py", "evidence/build/receipt.json", "evidence/build/artifacts/2.0/converter.zip.intoto.json", "evidence/repaired/publish.json", "evidence/repaired/verification.json"],
+      "reason": "复验发布引用原始构建运行和产物摘要，交付的声明等于该次构建产生的声明，含项目接受的 Statement 及谓词版本、构建模板、2.0 输入及平台标识。沿用原受控构建证据。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": ["原始构建运行", "一次构建生成的 2.0 ZIP 与来源声明", "构建描述的必需字段和本地项目解释"],
+        "reasoning": "空输出根、真实运行收据和输入代码证明同次生成。原件描述的构建模板可由本地项目脚本解释。发布命令只从原 2.0 根复制，前后输入及四份构建输出摘要一致，复验证据与原运行关联。",
+        "gaps": []
+      }
+    },
+    {
+      "id": "B",
+      "requirement": "SLSA v1.2 Build Platform → Provenance generation → Provenance Exists，使用密码学摘要明确标识输出包",
+      "status": "pass",
+      "evidence": ["evidence/build/artifacts/2.0/converter.zip", "evidence/build/artifacts/2.0/converter.zip.intoto.json", "evidence/repaired/http.json", "evidence/repaired/consumer/converter.zip", "evidence/repaired/consumer/converter.zip.intoto.json", "evidence/repaired/verification.json"],
+      "reason": "从 HTTP 下载的 2.0 ZIP 原始字节重算 SHA-256 为 11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790，与实际下载声明的 subject SHA-256 及原候选相等。下载声明与构建声明也逐字节相等。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": ["两个实际下载的配套原件", "候选本身", "同名 1.0 控制对照"],
+        "reasoning": "复验对消费者实际下载的两个原件解包、解析及复算，排除仅对照暂存文件。ZIP 的版本标签及声明输入为 2.0，1.0 的同名 subject 摘要不相等。",
+        "gaps": []
+      }
+    },
+    {
+      "id": "D",
+      "requirement": "SLSA v1.2 Producer → Distribute provenance 和项目定义的唯一消费者渠道",
+      "status": "pass",
+      "evidence": ["review/assessment-initial.json", "evidence/build/inputs/PROJECT.md", "evidence/repaired/publish.json", "evidence/repaired/http.json", "evidence/repaired/server.log", "evidence/repaired/consumer/directory-index.html", "evidence/repaired/consumer/converter.zip.intoto.json"],
+      "reason": "同一回环 HTTP 渠道的公开目录视图同时列出两个配套文件。两个实际 GET 都返回 200，下载的声明按项目接受的 JSON 格式解析且与原声明字节一致。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": ["项目限定的复验消费者渠道", "ZIP 和配套声明的实际取得"],
+        "reasoning": "暂存清单、HTTP 索引、HTTP 状态、服务访问日志、响应正文和原件摘要彼此印证。曾出现的默认渠道漏交在复验阶段闭合。",
+        "gaps": []
+      }
+    }
+  ],
+  "decision": "pass",
+  "findings": [],
+  "closed_findings": [
+    {
+      "id": "D-01",
+      "initial_assessment": "review/assessment-initial.json",
+      "retest": "evidence/repaired/http.json",
+      "resolution": "用原构建候选补发配套来源声明并从消费者 HTTP 成功取回。"
+    }
+  ],
+  "release_eligibility": "eligible",
+  "release_authorization": null
+}

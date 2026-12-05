@@ -1,0 +1,57 @@
+{
+  "run_id": "RCN-001-ed9526d4-6103-480a-bfed-a7083214188d",
+  "check_id": "ZERO-PLUS",
+  "run_started_at": "2026-12-05T06:16:00.967570+00:00",
+  "started_at": "2026-12-05T06:16:01.743781+00:00",
+  "finished_at": "2026-12-05T06:16:01.764844+00:00",
+  "executor": "Codex /root/e2e_finance（本地实验）",
+  "tool": {
+    "executable": "/opt/homebrew/Cellar/python@3.14/3.14.2_1/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+    "version": "3.14.2",
+    "implementation": "CPython",
+    "runner_sha256": "eb67b0161b8b184cabea0a23432fc87a02d7ee72bef1839fdd4129127aafd781"
+  },
+  "candidate_id": "RCN-001-compare-sha256-a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+  "candidate_path": "evidence/source/compare.py",
+  "candidate_sha256_before": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+  "candidate_sha256_after": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+  "baseline_sha256": "a03231bc79963542802b4fc511e47675312bff2967e3811bd17209aafec08525",
+  "plan_sha256": "23205ad3c8f02c5b65ea57e5871265932b033934ec97b2dd6e880bd48ed0d95a",
+  "environment": {
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "work_directory": "/private/tmp/acceptance-end-to-end.OXU1U3/work/finance/cases/ZERO-PLUS-hmk1d94_",
+    "process_env": {
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PYTHONUTF8": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "work_directory_entries_after": [
+      "compare.py"
+    ]
+  },
+  "argv": [
+    "/opt/homebrew/Cellar/python@3.14/3.14.2_1/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+    "-B",
+    "compare.py",
+    "0.00",
+    "0.00"
+  ],
+  "inputs": [
+    "0.00",
+    "0.00"
+  ],
+  "timeout_seconds": 10,
+  "returncode": 0,
+  "runner_error": null,
+  "stdout": {
+    "file": "stdout.raw",
+    "bytes": 47,
+    "sha256": "1b0e07599b92d4cc61f63999d72b3986cd626ce7df08489b56c474acced57f76"
+  },
+  "stderr": {
+    "file": "stderr.raw",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

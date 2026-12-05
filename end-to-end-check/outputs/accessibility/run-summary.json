@@ -1,0 +1,40 @@
+{
+  "profile": "wcag-2.2-keyboard",
+  "case_id": "reading-room-keyboard",
+  "stages": [
+    {
+      "stage": "select_standard",
+      "status": "complete",
+      "result": "根据项目约定选用 WCAG 2.2 2024-12-12 推荐标准的键盘配置。范围为无查询参数的申请和确认页完整流程，以及 2.1.1、2.1.2 两项准则。",
+      "evidence": ["review/deliverables.md"]
+    },
+    {
+      "stage": "plan",
+      "status": "complete",
+      "result": "在浏览器执行前固定候选 SHA-256、适用准则、两条完整分支和独立退出用例。",
+      "evidence": ["review/deliverables.md", "raw/pre-execution-plan.sha256", "run-keyboard.cjs"]
+    },
+    {
+      "stage": "execute",
+      "status": "complete",
+      "result": "带界面的 Chrome 158.0.8127.108 执行 21 次键盘操作，两条预约流程显示 Reservation confirmed，70 条结构化观察匹配计划，5 个主文档响应的指纹均与候选一致。",
+      "evidence": ["run-keyboard.cjs", "raw/observations.json", "raw/filled-trace.zip", "raw/blank-trace.zip", "raw/link_exit-trace.zip", "raw/filled-result.png", "raw/blank-result.png"]
+    },
+    {
+      "stage": "review_evidence",
+      "status": "complete",
+      "result": "逐项比对标准原文、候选实现、计划、真实按键、焦点变化与截图。2.1.1、2.1.2 和项目完整流程、候选身份检查的证据均充分。",
+      "evidence": ["review/assessment.json", "raw/observations.json", "FLOW.md"]
+    },
+    {
+      "stage": "decide",
+      "status": "complete",
+      "result": "两项准则范围内的技术验收通过，实际发布授权由项目发布主管另行记录。",
+      "evidence": ["review/assessment.json"]
+    }
+  ],
+  "decision": "pass",
+  "release_eligibility": "eligible",
+  "release_authorization": null,
+  "findings": []
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "profile": "jrt-0364-2026",
+  "scope": "RCN-001 的 compare.py，合成金额，隔离本地 Python 3 CLI，覆盖 REQ-01 至 REQ-03。按 JR/T 0364—2026 所选条款执行本次变更验收。",
+  "sources": [
+    {
+      "id": "P-SCOPE",
+      "kind": "project",
+      "reference": "evidence/source/PROJECT.md",
+      "sha256": "be0631fe5e8cf05d6cd01042c2f3cf4f8316ba55448f725b9a06dc22452b4b53"
+    },
+    {
+      "id": "P-REQ",
+      "kind": "project",
+      "reference": "evidence/source/requirements.md",
+      "sha256": "22e033e1a213648532eeaccb491bad397e509c0fc3e85a630bac2232cfd35e6c"
+    },
+    {
+      "id": "STD",
+      "kind": "standard",
+      "reference": "JR/T 0364—2026 §§ 1、2、4.2 f/h、5.1.3、5.2.1 c、5.3.2 a/d、6、7，https://hbba.sacinfo.org.cn/portal/download/b4c288f1a5a69e62804ad3292f5377e2c52428da7ae87cbcbfbe1cab5e4647d4"
+    },
+    {
+      "id": "STD-APP",
+      "kind": "informative",
+      "reference": "JR/T 0364—2026 附录 A、B，https://hbba.sacinfo.org.cn/portal/download/b4c288f1a5a69e62804ad3292f5377e2c52428da7ae87cbcbfbe1cab5e4647d4"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "source_ids": [
+        "P-REQ"
+      ],
+      "disposition": "required",
+      "criterion": "两个金额各有 1 至 12 位整数，可带负号，小数两位。成功 JSON 的 difference 是精确账务减清算，保留两位，非零差额保留符号，所有零均显示 0.00。"
+    },
+    {
+      "id": "REQ-02",
+      "source_ids": [
+        "P-REQ"
+      ],
+      "disposition": "required",
+      "criterion": "成功 JSON 的 manual_review 值为布尔型，差额绝对值严格大于 0.10 元时为 true，否则为 false。正负方向一致。"
+    },
+    {
+      "id": "REQ-03",
+      "source_ids": [
+        "P-REQ"
+      ],
+      "disposition": "required",
+      "criterion": "任一金额非法时退出码为 2，失败 JSON 的 error 等于 INVALID_AMOUNT 且没有 manual_review 键。CLI 两参数输入约定的缺参及多参作为接口检查记录。"
+    }
+  ],
+  "process_controls": [
+    {
+      "source_ids": [
+        "STD"
+      ],
+      "clauses": "§4.2 f；§5.1.3",
+      "disposition": "required",
+      "criterion": "项目需求、方案、用例设计及执行前审查、执行原件、缺陷状态和报告均可由项目记录复核。"
+    },
+    {
+      "source_ids": [
+        "STD"
+      ],
+      "clauses": "§5.3.2 a；§6.1 d；§6.2；§6.3",
+      "disposition": "required",
+      "criterion": "记录分母、计算方式和项目门槛。采用项目规定的必验需求全部通过且无未决缺口；样本未规定其他机构指标或比率。"
+    },
+    {
+      "source_ids": [
+        "STD"
+      ],
+      "clauses": "§4.2 h；§5.3.2 d",
+      "disposition": "required",
+      "criterion": "只用构造的金额参数和本地运行目录，记录执行环境和实际参数。未接入真实业务系统，未处理真实敏感信息。"
+    },
+    {
+      "source_ids": [
+        "STD"
+      ],
+      "clauses": "§5.2.1 c；§7",
+      "disposition": "not_applicable",
+      "reason": "项目范围为单轮合成 CLI 变更，未将其指定为机构重点或高风险项目，机构专项评审和持续运行机制超出声明范围。项目仍留存用例及结果审查。"
+    },
+    {
+      "source_ids": [
+        "STD-APP"
+      ],
+      "clauses": "附录 A、B",
+      "disposition": "informative",
+      "selection": "A 用作活动与材料对照，B 用作测试进度和通过率记录思路。"
+    }
+  ],
+  "measures": [
+    {
+      "id": "M-01",
+      "name": "测试完成进度",
+      "category": "进度",
+      "objective": "监控冻结计划的有效执行",
+      "definition": "有效执行的检查占冻结计划全部检查的比例",
+      "formula": "executed / planned",
+      "source_data": "plan.json checks；results.json checks；原始运行收据及输出",
+      "dimension": "候选版本",
+      "stakeholders": "本次执行及验收审查角色",
+      "presentation": "results.json summary 和审查重算"
+    },
+    {
+      "id": "M-02",
+      "name": "实际通过率",
+      "category": "质量结果",
+      "objective": "观察已执行计划项的断言达成",
+      "definition": "符合冻结断言的检查占有效执行检查的比例",
+      "formula": "passed / executed",
+      "source_data": "results.json checks；原始运行收据及输出",
+      "dimension": "候选版本",
+      "stakeholders": "本次执行及验收审查角色",
+      "presentation": "results.json summary 和审查重算"
+    }
+  ],
+  "release_rule": {
+    "criterion": "三个必验业务要求全部通过，且无未决缺口。",
+    "source_id": "P-SCOPE",
+    "planned": "冻结计划唯一检查 ID 数量",
+    "executed": "有有效执行证据且产生实际观测的计划检查数量",
+    "passed": "执行结果满足该项所有冻结断言的有效检查数量",
+    "execution_rate": "executed / planned",
+    "executed_pass_rate": "passed / executed",
+    "authority": "生产放行须由负责人单独记录实际授权。"
+  }
+}

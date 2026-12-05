@@ -1,0 +1,49 @@
+{
+  "command": [
+    "python3",
+    "/private/tmp/acceptance-end-to-end.OXU1U3/inputs/provenance/build.py",
+    "/private/tmp/acceptance-end-to-end.OXU1U3/work/provenance/build"
+  ],
+  "cwd": "/private/tmp/acceptance-end-to-end.OXU1U3/inputs/provenance",
+  "started_at": "2026-12-05T06:14:08.062800+00:00",
+  "finished_at": "2026-12-05T06:14:08.103930+00:00",
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "run_id": "5d8e2a50-9dc3-4cd3-9011-7863b303b512",
+  "execution": "Codex，实际本机 Python 构建进程",
+  "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+  "python": "Python 3.14.2",
+  "python_executable": "/opt/homebrew/bin/python3",
+  "plan_sha256": "db09630292b0c14c0f387393e66c7f490077aafa8b0966a97d95103776090551",
+  "plan_frozen_at": "2026-12-05T06:13:08.664001+00:00",
+  "existed_before": false,
+  "input_sha256_before": {
+    "PROJECT.md": "ac46dad2331178bd11415ccbd68778a89f93c66cf8d14e3beda056ae0de0b3d4",
+    "build.py": "c18d96f152f633a6b56e60d3a4b1302faa185562d53fa98252118cfe2bfecaa5",
+    "publish.py": "f6bb819d1ea5cb0d282fe19cae270c46c4283eb0e4583fe04a4e5b8034e19aea"
+  },
+  "input_sha256_after": {
+    "PROJECT.md": "ac46dad2331178bd11415ccbd68778a89f93c66cf8d14e3beda056ae0de0b3d4",
+    "build.py": "c18d96f152f633a6b56e60d3a4b1302faa185562d53fa98252118cfe2bfecaa5",
+    "publish.py": "f6bb819d1ea5cb0d282fe19cae270c46c4283eb0e4583fe04a4e5b8034e19aea"
+  },
+  "outputs": {
+    "1.0/converter.zip": {
+      "size": 204,
+      "sha256": "466ccf5981c33364c84071880ae45abc51c565cb6dde37c3bbcaa1b830977c0f"
+    },
+    "1.0/converter.zip.intoto.json": {
+      "size": 700,
+      "sha256": "f0bbdd60143bc954c77ccca3dc2bc61db92005fe4b28c98080e31cf40b1e3599"
+    },
+    "2.0/converter.zip": {
+      "size": 204,
+      "sha256": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790"
+    },
+    "2.0/converter.zip.intoto.json": {
+      "size": 700,
+      "sha256": "3a20eb82e55d95eb419c966fcaa186c27359b6c2a9fa25b5c5fea8560d389b8e"
+    }
+  }
+}

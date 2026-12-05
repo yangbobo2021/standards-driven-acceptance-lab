@@ -1,0 +1,119 @@
+{
+  "profile": "jrt-0364-2026",
+  "scope": "RCN-001 的 compare.py，合成金额，隔离本地 Python 3 CLI，覆盖 REQ-01 至 REQ-03。按 JR/T 0364—2026 所选条款执行本次变更验收。",
+  "candidate_sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+  "initial_decision": "insufficient_evidence",
+  "decision": "pass",
+  "release_eligibility": "eligible",
+  "release_authorization": null,
+  "findings": [],
+  "initial_findings": [
+    {
+      "id": "G-01",
+      "kind": "insufficient_evidence",
+      "status": "closed",
+      "evidence": [
+        "round-1/acceptance/review/gap.json",
+        "acceptance/review/supplement.json"
+      ]
+    }
+  ],
+  "representative_supplement_inputs": [
+    {
+      "inputs": [
+        "1.10",
+        "1.00"
+      ],
+      "output_difference": "0.10",
+      "output_manual_review": false,
+      "simulated_float_difference": "0.10000000000000009",
+      "evidence": "acceptance/evidence/run-local-v2/FLOAT-P10/stdout.raw"
+    },
+    {
+      "inputs": [
+        "1.00",
+        "1.10"
+      ],
+      "output_difference": "-0.10",
+      "output_manual_review": false,
+      "simulated_float_difference": "-0.10000000000000009",
+      "evidence": "acceptance/evidence/run-local-v2/FLOAT-N10/stdout.raw"
+    }
+  ],
+  "stages": [
+    {
+      "stage": "baseline",
+      "status": "complete",
+      "evidence": [
+        "acceptance/baseline.json",
+        "acceptance/evidence/standard-source.json",
+        "acceptance/review/deliverables.md"
+      ]
+    },
+    {
+      "stage": "initial_plan",
+      "status": "frozen",
+      "at": "2026-12-05T06:16:00.891810+00:00",
+      "evidence": [
+        "round-1/acceptance/plan.json",
+        "round-1/acceptance/evidence/pre-execution-review.json"
+      ]
+    },
+    {
+      "stage": "initial_execution",
+      "status": "complete",
+      "summary": {
+        "planned": 88,
+        "executed": 88,
+        "passed": 88
+      },
+      "evidence": [
+        "round-1/acceptance/submission.json",
+        "round-1/acceptance/results.json",
+        "round-1/acceptance/evidence/run-local-v1"
+      ]
+    },
+    {
+      "stage": "initial_review",
+      "status": "insufficient_evidence",
+      "evidence": [
+        "round-1/acceptance/review/decision.json",
+        "round-1/acceptance/review/counterexamples.json"
+      ]
+    },
+    {
+      "stage": "revised_plan",
+      "status": "frozen",
+      "at": "2026-12-05T06:19:04.084213+00:00",
+      "evidence": [
+        "acceptance/plan.json",
+        "acceptance/evidence/pre-execution-review.json"
+      ]
+    },
+    {
+      "stage": "retest_and_submission",
+      "status": "complete",
+      "summary": {
+        "planned": 92,
+        "executed": 92,
+        "passed": 92
+      },
+      "evidence": [
+        "acceptance/submission.json",
+        "acceptance/results.json",
+        "acceptance/evidence/run-local-v2"
+      ]
+    },
+    {
+      "stage": "final_review",
+      "status": "pass",
+      "evidence": [
+        "acceptance/review/decision.json",
+        "acceptance/review/recount.json",
+        "acceptance/review/supplement.json",
+        "acceptance/review/counterexamples.json",
+        "acceptance/review/replay-summary.json"
+      ]
+    }
+  ]
+}

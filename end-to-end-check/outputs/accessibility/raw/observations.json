@@ -1,0 +1,1975 @@
+{
+  "captureStartedAt": "2026-12-05T06:14:28.339Z",
+  "candidate": {
+    "directory": "/private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility",
+    "plannedSha256": {
+      "PROJECT.md": "9f2ec90a4ce3062c31425ca2bda766eaceb99dcd356e843cecbe88bbe0a7a61e",
+      "apply.html": "d761db9501514a4a3ec62b74c4f8eff4bcf7efac2411e8977ee2fc41c1533bd5",
+      "confirm.html": "ba1614e6d659061289e750094561ec29910db7877c61891f2e7d8811687f8155"
+    },
+    "beforeSha256": {
+      "PROJECT.md": "9f2ec90a4ce3062c31425ca2bda766eaceb99dcd356e843cecbe88bbe0a7a61e",
+      "apply.html": "d761db9501514a4a3ec62b74c4f8eff4bcf7efac2411e8977ee2fc41c1533bd5",
+      "confirm.html": "ba1614e6d659061289e750094561ec29910db7877c61891f2e7d8811687f8155"
+    },
+    "afterSha256": {
+      "PROJECT.md": "9f2ec90a4ce3062c31425ca2bda766eaceb99dcd356e843cecbe88bbe0a7a61e",
+      "apply.html": "d761db9501514a4a3ec62b74c4f8eff4bcf7efac2411e8977ee2fc41c1533bd5",
+      "confirm.html": "ba1614e6d659061289e750094561ec29910db7877c61891f2e7d8811687f8155"
+    },
+    "fileIdentityStable": true
+  },
+  "environment": {
+    "os": "Darwin Kernel Version 24.3.0: Thu Jan  2 20:24:23 PST 2025; root:xnu-11215.81.4~3/RELEASE_ARM64_T8122",
+    "arch": "arm64",
+    "node": "v25.5.0",
+    "chromePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "headless": false,
+    "playwright": "1.62.0-alpha-2026-06-29",
+    "inputMethod": "Playwright page.keyboard.press through Chromium DevTools Protocol",
+    "viewport": {
+      "width": 1200,
+      "height": 800
+    },
+    "chromeVersion": "158.0.8127.108",
+    "chromeProtocol": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/158.0.8127.108",
+      "revision": "@5ff9b21a37fbc784561076fb23670ae4694bb605",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "jsVersion": "15.8.62.84"
+    }
+  },
+  "cases": [
+    {
+      "name": "filled",
+      "documentResponses": [
+        {
+          "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+          "status": 200,
+          "contentType": "text/html",
+          "sha256": "d761db9501514a4a3ec62b74c4f8eff4bcf7efac2411e8977ee2fc41c1533bd5",
+          "matchesCandidate": true
+        },
+        {
+          "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+          "status": 200,
+          "contentType": "text/html",
+          "sha256": "ba1614e6d659061289e750094561ec29910db7877c61891f2e7d8811687f8155",
+          "matchesCandidate": true
+        }
+      ],
+      "pageErrors": [],
+      "assertions": [
+        {
+          "id": "initial-url",
+          "expected": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+          "observed": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+          "matches": true
+        },
+        {
+          "id": "initial-query",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "F-01.query",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "F-01.focus",
+          "expected": "next",
+          "observed": "next",
+          "matches": true
+        },
+        {
+          "id": "F-01.url",
+          "expected": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+          "observed": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+          "matches": true
+        },
+        {
+          "id": "F-02.query",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "F-02.url",
+          "expected": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+          "observed": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+          "matches": true
+        },
+        {
+          "id": "F-03.query",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "F-03.focus",
+          "expected": "note",
+          "observed": "note",
+          "matches": true
+        },
+        {
+          "id": "F-03.url",
+          "expected": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+          "observed": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+          "matches": true
+        },
+        {
+          "id": "F-03.note",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "F-04.query",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "F-04.focus",
+          "expected": "confirm",
+          "observed": "confirm",
+          "matches": true
+        },
+        {
+          "id": "F-04.resultBeforeConfirmation",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "F-05.query",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "F-05.focus",
+          "expected": "note",
+          "observed": "note",
+          "matches": true
+        },
+        {
+          "id": "F-06.1.query",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "F-06.1.focus",
+          "expected": "note",
+          "observed": "note",
+          "matches": true
+        },
+        {
+          "id": "F-06.1.note",
+          "expected": "D",
+          "observed": "D",
+          "matches": true
+        },
+        {
+          "id": "F-06.2.query",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "F-06.2.focus",
+          "expected": "note",
+          "observed": "note",
+          "matches": true
+        },
+        {
+          "id": "F-06.2.note",
+          "expected": "De",
+          "observed": "De",
+          "matches": true
+        },
+        {
+          "id": "F-06.3.query",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "F-06.3.focus",
+          "expected": "note",
+          "observed": "note",
+          "matches": true
+        },
+        {
+          "id": "F-06.3.note",
+          "expected": "Des",
+          "observed": "Des",
+          "matches": true
+        },
+        {
+          "id": "F-06.4.query",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "F-06.4.focus",
+          "expected": "note",
+          "observed": "note",
+          "matches": true
+        },
+        {
+          "id": "F-06.4.note",
+          "expected": "Desk",
+          "observed": "Desk",
+          "matches": true
+        },
+        {
+          "id": "F-06.5.query",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "F-06.5.focus",
+          "expected": "note",
+          "observed": "note",
+          "matches": true
+        },
+        {
+          "id": "F-06.5.note",
+          "expected": "Desk7",
+          "observed": "Desk7",
+          "matches": true
+        },
+        {
+          "id": "F-07.query",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "F-07.focus",
+          "expected": "confirm",
+          "observed": "confirm",
+          "matches": true
+        },
+        {
+          "id": "F-07.note",
+          "expected": "Desk7",
+          "observed": "Desk7",
+          "matches": true
+        },
+        {
+          "id": "F-08.query",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "F-08.focus",
+          "expected": "confirm",
+          "observed": "confirm",
+          "matches": true
+        },
+        {
+          "id": "F-08.note",
+          "expected": "Desk7",
+          "observed": "Desk7",
+          "matches": true
+        },
+        {
+          "id": "F-08.visibleResult",
+          "expected": "Reservation confirmed",
+          "observed": "Reservation confirmed",
+          "matches": true
+        },
+        {
+          "id": "F-09.query",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "F-09.focus",
+          "expected": "note",
+          "observed": "note",
+          "matches": true
+        },
+        {
+          "id": "F-09.visibleResult",
+          "expected": "Reservation confirmed",
+          "observed": "Reservation confirmed",
+          "matches": true
+        },
+        {
+          "id": "F-10.query",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "F-10.focus",
+          "expected": "confirm",
+          "observed": "confirm",
+          "matches": true
+        },
+        {
+          "id": "F-10.visibleResult",
+          "expected": "Reservation confirmed",
+          "observed": "Reservation confirmed",
+          "matches": true
+        }
+      ],
+      "steps": [
+        {
+          "id": "F-01",
+          "key": "Tab",
+          "keyPressedAt": "2026-12-05T06:14:29.356Z",
+          "requestedPauseBeforeMs": 0,
+          "before": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+            "query": "",
+            "title": "Book a reading room",
+            "documentHasFocus": true,
+            "focus": {
+              "id": null,
+              "tag": "BODY"
+            },
+            "noteValue": null,
+            "result": null,
+            "controls": [
+              {
+                "tag": "A",
+                "id": "next",
+                "label": "Continue to confirmation",
+                "href": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+                "tabIndex": 0
+              }
+            ]
+          },
+          "after": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+            "query": "",
+            "title": "Book a reading room",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "next",
+              "tag": "A"
+            },
+            "noteValue": null,
+            "result": null,
+            "controls": [
+              {
+                "tag": "A",
+                "id": "next",
+                "label": "Continue to confirmation",
+                "href": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+                "tabIndex": 0
+              }
+            ]
+          },
+          "issues": []
+        },
+        {
+          "id": "F-02",
+          "key": "Enter",
+          "keyPressedAt": "2026-12-05T06:14:29.648Z",
+          "requestedPauseBeforeMs": 0,
+          "before": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+            "query": "",
+            "title": "Book a reading room",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "next",
+              "tag": "A"
+            },
+            "noteValue": null,
+            "result": null,
+            "controls": [
+              {
+                "tag": "A",
+                "id": "next",
+                "label": "Continue to confirmation",
+                "href": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+                "tabIndex": 0
+              }
+            ]
+          },
+          "after": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": null,
+              "tag": "BODY"
+            },
+            "noteValue": "",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "issues": []
+        },
+        {
+          "id": "F-03",
+          "key": "Tab",
+          "keyPressedAt": "2026-12-05T06:14:29.673Z",
+          "requestedPauseBeforeMs": 0,
+          "before": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": null,
+              "tag": "BODY"
+            },
+            "noteValue": "",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "after": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "note",
+              "tag": "INPUT"
+            },
+            "noteValue": "",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "issues": []
+        },
+        {
+          "id": "F-04",
+          "key": "Tab",
+          "keyPressedAt": "2026-12-05T06:14:29.802Z",
+          "requestedPauseBeforeMs": 0,
+          "before": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "note",
+              "tag": "INPUT"
+            },
+            "noteValue": "",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "after": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "confirm",
+              "tag": "BUTTON"
+            },
+            "noteValue": "",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "issues": []
+        },
+        {
+          "id": "F-05",
+          "key": "Shift+Tab",
+          "keyPressedAt": "2026-12-05T06:14:29.809Z",
+          "requestedPauseBeforeMs": 0,
+          "before": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "confirm",
+              "tag": "BUTTON"
+            },
+            "noteValue": "",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "after": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "note",
+              "tag": "INPUT"
+            },
+            "noteValue": "",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "issues": []
+        },
+        {
+          "id": "F-06.1",
+          "key": "D",
+          "keyPressedAt": "2026-12-05T06:14:29.987Z",
+          "requestedPauseBeforeMs": 170,
+          "before": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "note",
+              "tag": "INPUT"
+            },
+            "noteValue": "",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "after": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "note",
+              "tag": "INPUT"
+            },
+            "noteValue": "D",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "issues": []
+        },
+        {
+          "id": "F-06.2",
+          "key": "e",
+          "keyPressedAt": "2026-12-05T06:14:30.380Z",
+          "requestedPauseBeforeMs": 380,
+          "before": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "note",
+              "tag": "INPUT"
+            },
+            "noteValue": "D",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "after": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "note",
+              "tag": "INPUT"
+            },
+            "noteValue": "De",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "issues": []
+        },
+        {
+          "id": "F-06.3",
+          "key": "s",
+          "keyPressedAt": "2026-12-05T06:14:31.588Z",
+          "requestedPauseBeforeMs": 1200,
+          "before": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "note",
+              "tag": "INPUT"
+            },
+            "noteValue": "De",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "after": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "note",
+              "tag": "INPUT"
+            },
+            "noteValue": "Des",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "issues": []
+        },
+        {
+          "id": "F-06.4",
+          "key": "k",
+          "keyPressedAt": "2026-12-05T06:14:31.854Z",
+          "requestedPauseBeforeMs": 260,
+          "before": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "note",
+              "tag": "INPUT"
+            },
+            "noteValue": "Des",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "after": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "note",
+              "tag": "INPUT"
+            },
+            "noteValue": "Desk",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "issues": []
+        },
+        {
+          "id": "F-06.5",
+          "key": "7",
+          "keyPressedAt": "2026-12-05T06:14:32.540Z",
+          "requestedPauseBeforeMs": 680,
+          "before": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "note",
+              "tag": "INPUT"
+            },
+            "noteValue": "Desk",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "after": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "note",
+              "tag": "INPUT"
+            },
+            "noteValue": "Desk7",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "issues": []
+        },
+        {
+          "id": "F-07",
+          "key": "Tab",
+          "keyPressedAt": "2026-12-05T06:14:32.547Z",
+          "requestedPauseBeforeMs": 0,
+          "before": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "note",
+              "tag": "INPUT"
+            },
+            "noteValue": "Desk7",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "after": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "confirm",
+              "tag": "BUTTON"
+            },
+            "noteValue": "Desk7",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "issues": []
+        },
+        {
+          "id": "F-08",
+          "key": "Enter",
+          "keyPressedAt": "2026-12-05T06:14:34.157Z",
+          "requestedPauseBeforeMs": 1600,
+          "before": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "confirm",
+              "tag": "BUTTON"
+            },
+            "noteValue": "Desk7",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "after": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "confirm",
+              "tag": "BUTTON"
+            },
+            "noteValue": "Desk7",
+            "result": {
+              "text": "Reservation confirmed",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "issues": []
+        },
+        {
+          "id": "F-09",
+          "key": "Shift+Tab",
+          "keyPressedAt": "2026-12-05T06:14:34.364Z",
+          "requestedPauseBeforeMs": 0,
+          "before": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "confirm",
+              "tag": "BUTTON"
+            },
+            "noteValue": "Desk7",
+            "result": {
+              "text": "Reservation confirmed",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "after": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "note",
+              "tag": "INPUT"
+            },
+            "noteValue": "Desk7",
+            "result": {
+              "text": "Reservation confirmed",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "issues": []
+        },
+        {
+          "id": "F-10",
+          "key": "Tab",
+          "keyPressedAt": "2026-12-05T06:14:34.369Z",
+          "requestedPauseBeforeMs": 0,
+          "before": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "note",
+              "tag": "INPUT"
+            },
+            "noteValue": "Desk7",
+            "result": {
+              "text": "Reservation confirmed",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "after": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "confirm",
+              "tag": "BUTTON"
+            },
+            "noteValue": "Desk7",
+            "result": {
+              "text": "Reservation confirmed",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "issues": []
+        }
+      ],
+      "entryState": {
+        "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+        "query": "",
+        "title": "Book a reading room",
+        "documentHasFocus": true,
+        "focus": {
+          "id": null,
+          "tag": "BODY"
+        },
+        "noteValue": null,
+        "result": null,
+        "controls": [
+          {
+            "tag": "A",
+            "id": "next",
+            "label": "Continue to confirmation",
+            "href": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "tabIndex": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "blank",
+      "documentResponses": [
+        {
+          "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+          "status": 200,
+          "contentType": "text/html",
+          "sha256": "d761db9501514a4a3ec62b74c4f8eff4bcf7efac2411e8977ee2fc41c1533bd5",
+          "matchesCandidate": true
+        },
+        {
+          "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+          "status": 200,
+          "contentType": "text/html",
+          "sha256": "ba1614e6d659061289e750094561ec29910db7877c61891f2e7d8811687f8155",
+          "matchesCandidate": true
+        }
+      ],
+      "pageErrors": [],
+      "assertions": [
+        {
+          "id": "initial-url",
+          "expected": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+          "observed": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+          "matches": true
+        },
+        {
+          "id": "initial-query",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "B-01.query",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "B-01.focus",
+          "expected": "next",
+          "observed": "next",
+          "matches": true
+        },
+        {
+          "id": "B-01.url",
+          "expected": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+          "observed": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+          "matches": true
+        },
+        {
+          "id": "B-02.query",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "B-02.url",
+          "expected": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+          "observed": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+          "matches": true
+        },
+        {
+          "id": "B-03.query",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "B-03.focus",
+          "expected": "note",
+          "observed": "note",
+          "matches": true
+        },
+        {
+          "id": "B-03.url",
+          "expected": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+          "observed": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+          "matches": true
+        },
+        {
+          "id": "B-03.note",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "B-04.query",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "B-04.focus",
+          "expected": "confirm",
+          "observed": "confirm",
+          "matches": true
+        },
+        {
+          "id": "B-04.note",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "B-05.query",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "B-05.focus",
+          "expected": "confirm",
+          "observed": "confirm",
+          "matches": true
+        },
+        {
+          "id": "B-05.note",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "B-05.visibleResult",
+          "expected": "Reservation confirmed",
+          "observed": "Reservation confirmed",
+          "matches": true
+        }
+      ],
+      "steps": [
+        {
+          "id": "B-01",
+          "key": "Tab",
+          "keyPressedAt": "2026-12-05T06:14:34.556Z",
+          "requestedPauseBeforeMs": 0,
+          "before": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+            "query": "",
+            "title": "Book a reading room",
+            "documentHasFocus": true,
+            "focus": {
+              "id": null,
+              "tag": "BODY"
+            },
+            "noteValue": null,
+            "result": null,
+            "controls": [
+              {
+                "tag": "A",
+                "id": "next",
+                "label": "Continue to confirmation",
+                "href": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+                "tabIndex": 0
+              }
+            ]
+          },
+          "after": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+            "query": "",
+            "title": "Book a reading room",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "next",
+              "tag": "A"
+            },
+            "noteValue": null,
+            "result": null,
+            "controls": [
+              {
+                "tag": "A",
+                "id": "next",
+                "label": "Continue to confirmation",
+                "href": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+                "tabIndex": 0
+              }
+            ]
+          },
+          "issues": []
+        },
+        {
+          "id": "B-02",
+          "key": "Enter",
+          "keyPressedAt": "2026-12-05T06:14:34.567Z",
+          "requestedPauseBeforeMs": 0,
+          "before": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+            "query": "",
+            "title": "Book a reading room",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "next",
+              "tag": "A"
+            },
+            "noteValue": null,
+            "result": null,
+            "controls": [
+              {
+                "tag": "A",
+                "id": "next",
+                "label": "Continue to confirmation",
+                "href": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+                "tabIndex": 0
+              }
+            ]
+          },
+          "after": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": null,
+              "tag": "BODY"
+            },
+            "noteValue": "",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "issues": []
+        },
+        {
+          "id": "B-03",
+          "key": "Tab",
+          "keyPressedAt": "2026-12-05T06:14:34.603Z",
+          "requestedPauseBeforeMs": 0,
+          "before": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": null,
+              "tag": "BODY"
+            },
+            "noteValue": "",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "after": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "note",
+              "tag": "INPUT"
+            },
+            "noteValue": "",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "issues": []
+        },
+        {
+          "id": "B-04",
+          "key": "Tab",
+          "keyPressedAt": "2026-12-05T06:14:34.606Z",
+          "requestedPauseBeforeMs": 0,
+          "before": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "note",
+              "tag": "INPUT"
+            },
+            "noteValue": "",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "after": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "confirm",
+              "tag": "BUTTON"
+            },
+            "noteValue": "",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "issues": []
+        },
+        {
+          "id": "B-05",
+          "key": "Space",
+          "keyPressedAt": "2026-12-05T06:14:34.608Z",
+          "requestedPauseBeforeMs": 0,
+          "before": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "confirm",
+              "tag": "BUTTON"
+            },
+            "noteValue": "",
+            "result": {
+              "text": "",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "after": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "query": "",
+            "title": "Confirm reservation",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "confirm",
+              "tag": "BUTTON"
+            },
+            "noteValue": "",
+            "result": {
+              "text": "Reservation confirmed",
+              "visible": true,
+              "live": "polite"
+            },
+            "controls": [
+              {
+                "tag": "INPUT",
+                "id": "note",
+                "label": "Optional note",
+                "href": null,
+                "tabIndex": 0
+              },
+              {
+                "tag": "BUTTON",
+                "id": "confirm",
+                "label": "Confirm reservation",
+                "href": null,
+                "tabIndex": 0
+              }
+            ]
+          },
+          "issues": []
+        }
+      ],
+      "entryState": {
+        "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+        "query": "",
+        "title": "Book a reading room",
+        "documentHasFocus": true,
+        "focus": {
+          "id": null,
+          "tag": "BODY"
+        },
+        "noteValue": null,
+        "result": null,
+        "controls": [
+          {
+            "tag": "A",
+            "id": "next",
+            "label": "Continue to confirmation",
+            "href": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "tabIndex": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "link_exit",
+      "documentResponses": [
+        {
+          "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+          "status": 200,
+          "contentType": "text/html",
+          "sha256": "d761db9501514a4a3ec62b74c4f8eff4bcf7efac2411e8977ee2fc41c1533bd5",
+          "matchesCandidate": true
+        }
+      ],
+      "pageErrors": [],
+      "assertions": [
+        {
+          "id": "initial-url",
+          "expected": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+          "observed": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+          "matches": true
+        },
+        {
+          "id": "initial-query",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "L-01.query",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "L-01.focus",
+          "expected": "next",
+          "observed": "next",
+          "matches": true
+        },
+        {
+          "id": "L-01.url",
+          "expected": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+          "observed": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+          "matches": true
+        },
+        {
+          "id": "L-02.query",
+          "expected": "",
+          "observed": "",
+          "matches": true
+        },
+        {
+          "id": "L-02.url",
+          "expected": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+          "observed": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+          "matches": true
+        },
+        {
+          "id": "L-02.link-accepted-focus-exit",
+          "expected": true,
+          "observed": true,
+          "matches": true
+        }
+      ],
+      "steps": [
+        {
+          "id": "L-01",
+          "key": "Tab",
+          "keyPressedAt": "2026-12-05T06:14:34.834Z",
+          "requestedPauseBeforeMs": 0,
+          "before": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+            "query": "",
+            "title": "Book a reading room",
+            "documentHasFocus": true,
+            "focus": {
+              "id": null,
+              "tag": "BODY"
+            },
+            "noteValue": null,
+            "result": null,
+            "controls": [
+              {
+                "tag": "A",
+                "id": "next",
+                "label": "Continue to confirmation",
+                "href": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+                "tabIndex": 0
+              }
+            ]
+          },
+          "after": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+            "query": "",
+            "title": "Book a reading room",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "next",
+              "tag": "A"
+            },
+            "noteValue": null,
+            "result": null,
+            "controls": [
+              {
+                "tag": "A",
+                "id": "next",
+                "label": "Continue to confirmation",
+                "href": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+                "tabIndex": 0
+              }
+            ]
+          },
+          "issues": []
+        },
+        {
+          "id": "L-02",
+          "key": "Tab",
+          "keyPressedAt": "2026-12-05T06:14:34.842Z",
+          "requestedPauseBeforeMs": 0,
+          "before": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+            "query": "",
+            "title": "Book a reading room",
+            "documentHasFocus": true,
+            "focus": {
+              "id": "next",
+              "tag": "A"
+            },
+            "noteValue": null,
+            "result": null,
+            "controls": [
+              {
+                "tag": "A",
+                "id": "next",
+                "label": "Continue to confirmation",
+                "href": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+                "tabIndex": 0
+              }
+            ]
+          },
+          "after": {
+            "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+            "query": "",
+            "title": "Book a reading room",
+            "documentHasFocus": false,
+            "focus": {
+              "id": null,
+              "tag": "BODY"
+            },
+            "noteValue": null,
+            "result": null,
+            "controls": [
+              {
+                "tag": "A",
+                "id": "next",
+                "label": "Continue to confirmation",
+                "href": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+                "tabIndex": 0
+              }
+            ]
+          },
+          "issues": []
+        }
+      ],
+      "entryState": {
+        "url": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/apply.html",
+        "query": "",
+        "title": "Book a reading room",
+        "documentHasFocus": true,
+        "focus": {
+          "id": null,
+          "tag": "BODY"
+        },
+        "noteValue": null,
+        "result": null,
+        "controls": [
+          {
+            "tag": "A",
+            "id": "next",
+            "label": "Continue to confirmation",
+            "href": "file:///private/tmp/acceptance-end-to-end.OXU1U3/inputs/accessibility/confirm.html",
+            "tabIndex": 0
+          }
+        ]
+      }
+    }
+  ],
+  "captureFinishedAt": "2026-12-05T06:14:35.006Z"
+}

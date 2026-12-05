@@ -1,0 +1,83 @@
+{
+  "case_id": "reading-room-keyboard",
+  "profile": "wcag-2.2-keyboard",
+  "reviewer": "Codex 无障碍验收执行者",
+  "scope": {
+    "candidate": {
+      "apply.html": "sha256:d761db9501514a4a3ec62b74c4f8eff4bcf7efac2411e8977ee2fc41c1533bd5",
+      "confirm.html": "sha256:ba1614e6d659061289e750094561ec29910db7877c61891f2e7d8811687f8155"
+    },
+    "standard": "WCAG 2.2，W3C Recommendation 2024-12-12",
+    "criteria": ["2.1.1", "2.1.2"],
+    "process": "从无查询参数的本地申请页进入确认页，覆盖填备注或跳过备注、确认预约和显示确认结果。",
+    "environment": "macOS 15.3.1 arm64，带界面的 Google Chrome 158.0.8127.108，Playwright Core 1.62.0-alpha-2026-06-29，新浏览器上下文，file: 候选路径。",
+    "runtime_boundary": "两页的实际 URL 均无查询参数。确认页第 11 至 17 行仅在查询参数 trap 存在时启用的键盘处理属于另一运行状态。结论限于指定 Chrome、候选和两项准则。"
+  },
+  "checks": [
+    {
+      "requirement": "WCAG 2.2 (2024-12-12) 2.1.1 Keyboard",
+      "source": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/#keyboard",
+      "status": "pass",
+      "evidence": [
+        "raw/observations.json#filled/F-01..F-08",
+        "raw/observations.json#blank/B-01..B-05",
+        "raw/filled-trace.zip",
+        "raw/blank-trace.zip",
+        "raw/filled-result.png",
+        "raw/blank-result.png"
+      ],
+      "reason": "两条流程均能仅通过键盘完成。继续链接响应 Enter，备注按逐键输入产生 Desk7 或保持空白，确认按钮分别响应 Enter 和 Space，确认结果可见。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "两个页面、继续链接、可选文本输入、确认按钮、结果区域，含填备注和跳过备注。",
+        "reasoning": "若工具直接跳至确认页、用脚本写入备注或点击按钮，即使看到结果也会漏过键盘操作障碍。浏览器的 keyboardPress 记录及前后状态证实页面跳转、逐字输入和按钮激活都来自按键。F-06.1 至 F-06.5 有不同间隔，F-08 提交前停顿 1600 毫秒。已核对浏览器返回字节对应的源码，apply.html 第 6 至 8 行采用原生链接，confirm.html 第 6 至 8、18 至 20 行采用原生输入、按钮和不依赖按键时序的点击监听。功能不适用移动路径例外。结果以页面文字和截图复核。",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "WCAG 2.2 (2024-12-12) 2.1.2 No Keyboard Trap",
+      "source": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/#no-keyboard-trap",
+      "status": "pass",
+      "evidence": [
+        "raw/observations.json#link_exit/L-01..L-02",
+        "raw/observations.json#filled/F-03..F-05",
+        "raw/observations.json#filled/F-06.5..F-10",
+        "raw/observations.json#blank/B-03..B-05",
+        "raw/link_exit-trace.zip",
+        "raw/filled-trace.zip"
+      ],
+      "reason": "继续链接接受 Tab 后失焦。确认页的备注与按钮能以 Tab 和 Shift+Tab 相互移动，显示结果后焦点仍可在输入与按钮之间移动。退出方式为标准键盘操作。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "申请链接的独立退出、备注空白和有值时的退出、确认按钮在提交前后的退出、结果显示后的相关控件。",
+        "reasoning": "成功提交仍可能掩盖一个只能通过激活才能退出的组件，因此独立执行 L-01、L-02。第二个 Tab 使链接失焦，活动元素回到 BODY 且文档失去焦点，足以证实退出该组件。F-04、F-05、F-07、F-09、F-10 证实确认页的提交前后双向焦点转移。空白分支提交后使用同一点击监听，仅更新结果文本。源码无基于备注值或激活键的焦点分支，也未增添可聚焦组件。另一个能拦截 Tab 的运行状态由查询参数控制，两页的无查询参数 URL 均在浏览器逐步核对。",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "项目约定的完整流程与候选身份，使用 WCAG 2.2 §5.2.3 检查流程边界",
+      "source": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/#cc3",
+      "status": "pass",
+      "evidence": [
+        "review/deliverables.md",
+        "raw/pre-execution-plan.sha256",
+        "raw/observations.json#candidate",
+        "raw/observations.json#environment",
+        "raw/observations.json#cases",
+        "raw/filled-result.png",
+        "raw/blank-result.png"
+      ],
+      "reason": "两个分支均从申请页开始，经键盘触发原生链接进入确认页，直至结果显示。通过页面清单、逐步 URL、主文档响应 SHA-256 和文件读前后 SHA-256 绑定到候选。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "约定的两页和完整正常流程，包含两种备注状态和提交结果。",
+        "reasoning": "对照 PROJECT.md 的起止与状态要求，从实际候选读取组件和页面。两个测试均经过同一申请入口并导航到确认页。五个文档响应的字节均匹配对应候选文件，且各检查步的 URL 均无查询参数。该项判为项目范围覆盖通过。",
+        "gaps": []
+      }
+    }
+  ],
+  "decision": "pass",
+  "findings": [],
+  "release_eligibility": "eligible",
+  "release_authorization": null
+}

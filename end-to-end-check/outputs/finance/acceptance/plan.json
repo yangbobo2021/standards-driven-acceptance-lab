@@ -1,0 +1,3249 @@
+{
+  "id": "RCN-001-local-v2",
+  "candidate": {
+    "id": "RCN-001-compare-sha256-a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+    "path": "evidence/source/compare.py",
+    "sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149"
+  },
+  "baseline_sha256": "a03231bc79963542802b4fc511e47675312bff2967e3811bd17209aafec08525",
+  "freeze": {
+    "at": "2026-12-05T06:19:04.084213+00:00",
+    "basis": "项目原件 SHA-256、执行前用例评审记录及计划原始字节摘要；冻结后按计划启动。 G-01 补项，上一版计划及运行原件另存；原判据和原始候选保持一致。",
+    "pre_execution_review": "evidence/pre-execution-review.json",
+    "pre_execution_review_sha256": "daea0f6d37e0abe04df5d6249a872e5533c8853747d1a4283fbc67e662be8e0a"
+  },
+  "environment": {
+    "system": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.2",
+    "python_executable": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "isolation": "每项使用新建的本地工作目录与明确的精简进程环境；只调用候选 CLI。",
+    "test_data": "冻结计划中的所有参数由测试用例人员构造；无生产接口或生产数据。"
+  },
+  "checks": [
+    {
+      "id": "BOUND-POS-09",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "8.09",
+          "8.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "0.09",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-POS-10",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "8.10",
+          "8.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "0.10",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-POS-11",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "8.11",
+          "8.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "0.11",
+          "manual_review": true
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-NEG-09",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "8.00",
+          "8.09"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "-0.09",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-NEG-10",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "8.00",
+          "8.10"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "-0.10",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-NEG-11",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "8.00",
+          "8.11"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "-0.11",
+          "manual_review": true
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-NNEG-09",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "-8.09",
+          "-8.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "-0.09",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-NNEG-10",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "-8.10",
+          "-8.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "-0.10",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-NNEG-11",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "-8.11",
+          "-8.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "-0.11",
+          "manual_review": true
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-NPOS-09",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "-8.00",
+          "-8.09"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "0.09",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-NPOS-10",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "-8.00",
+          "-8.10"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "0.10",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-NPOS-11",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "-8.00",
+          "-8.11"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "0.11",
+          "manual_review": true
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-CROSS-P09",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "0.04",
+          "-0.05"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "0.09",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-CROSS-P10",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "0.04",
+          "-0.06"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "0.10",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-CROSS-P11",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "0.04",
+          "-0.07"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "0.11",
+          "manual_review": true
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-CROSS-N09",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "-0.05",
+          "0.04"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "-0.09",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-CROSS-N10",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "-0.06",
+          "0.04"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "-0.10",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-CROSS-N11",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "-0.07",
+          "0.04"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "-0.11",
+          "manual_review": true
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-LARGE-P09",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "999999999999.99",
+          "999999999999.90"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "0.09",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-LARGE-P10",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "999999999999.99",
+          "999999999999.89"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "0.10",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-LARGE-P11",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "999999999999.99",
+          "999999999999.88"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "0.11",
+          "manual_review": true
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-LARGE-N09",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "999999999999.90",
+          "999999999999.99"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "-0.09",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-LARGE-N10",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "999999999999.89",
+          "999999999999.99"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "-0.10",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-LARGE-N11",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "999999999999.88",
+          "999999999999.99"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "-0.11",
+          "manual_review": true
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-BORROW-P09",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "10.00",
+          "9.91"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "0.09",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-BORROW-P10",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "10.00",
+          "9.90"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "0.10",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-BORROW-P11",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "10.00",
+          "9.89"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "0.11",
+          "manual_review": true
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-BORROW-N09",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "9.91",
+          "10.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "-0.09",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-BORROW-N10",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "9.90",
+          "10.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "-0.10",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BOUND-BORROW-N11",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "阈值内侧、等号、外侧（两方向和不同输入背景）",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "9.89",
+          "10.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "-0.11",
+          "manual_review": true
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "ZERO-PLUS",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "相等、负零和前导零",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "0.00",
+          "0.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "0.00",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "ZERO-NEG",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "相等、负零和前导零",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "-12.00",
+          "-12.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "0.00",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "ZERO-SIGNED-L",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "相等、负零和前导零",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "-0.00",
+          "0.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "0.00",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "ZERO-SIGNED-R",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "相等、负零和前导零",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "0.00",
+          "-0.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "0.00",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "ZERO-SIGNED-BOTH",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "相等、负零和前导零",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "-0.00",
+          "-0.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "0.00",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "ZERO-LEADING",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "相等、负零和前导零",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "000000000001.23",
+          "1.23"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "0.00",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "VALUE-CENT-P",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "最小非零差额、极值差、浮点回归和小数格式",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "0.01",
+          "0.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "0.01",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "VALUE-CENT-N",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "最小非零差额、极值差、浮点回归和小数格式",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "0.00",
+          "0.01"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "-0.01",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "VALUE-LARGE-P",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "最小非零差额、极值差、浮点回归和小数格式",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "999999999999.99",
+          "-999999999999.99"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "1999999999999.98",
+          "manual_review": true
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "VALUE-LARGE-N",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "最小非零差额、极值差、浮点回归和小数格式",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "-999999999999.99",
+          "999999999999.99"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "-1999999999999.98",
+          "manual_review": true
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "VALUE-ROUNDING",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "最小非零差额、极值差、浮点回归和小数格式",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "0.30",
+          "0.20"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "0.10",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "VALUE-FRACTION",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "最小非零差额、极值差、浮点回归和小数格式",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "12.40",
+          "8.05"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "4.35",
+          "manual_review": true
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "WIDTH-01",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "整数宽度 1–12、前缀符号及两参数位置",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1.23",
+          "-1.23"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "2.46",
+          "manual_review": true
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "WIDTH-02",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "整数宽度 1–12、前缀符号及两参数位置",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "10.23",
+          "-10.23"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "20.46",
+          "manual_review": true
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "WIDTH-03",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "整数宽度 1–12、前缀符号及两参数位置",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "100.23",
+          "-100.23"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "200.46",
+          "manual_review": true
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "WIDTH-04",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "整数宽度 1–12、前缀符号及两参数位置",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1000.23",
+          "-1000.23"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "2000.46",
+          "manual_review": true
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "WIDTH-05",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "整数宽度 1–12、前缀符号及两参数位置",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "10000.23",
+          "-10000.23"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "20000.46",
+          "manual_review": true
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "WIDTH-06",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "整数宽度 1–12、前缀符号及两参数位置",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "100000.23",
+          "-100000.23"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "200000.46",
+          "manual_review": true
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "WIDTH-07",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "整数宽度 1–12、前缀符号及两参数位置",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1000000.23",
+          "-1000000.23"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "2000000.46",
+          "manual_review": true
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "WIDTH-08",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "整数宽度 1–12、前缀符号及两参数位置",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "10000000.23",
+          "-10000000.23"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "20000000.46",
+          "manual_review": true
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "WIDTH-09",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "整数宽度 1–12、前缀符号及两参数位置",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "100000000.23",
+          "-100000000.23"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "200000000.46",
+          "manual_review": true
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "WIDTH-10",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "整数宽度 1–12、前缀符号及两参数位置",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1000000000.23",
+          "-1000000000.23"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "2000000000.46",
+          "manual_review": true
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "WIDTH-11",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "整数宽度 1–12、前缀符号及两参数位置",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "10000000000.23",
+          "-10000000000.23"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "20000000000.46",
+          "manual_review": true
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "WIDTH-12",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "整数宽度 1–12、前缀符号及两参数位置",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "100000000000.23",
+          "-100000000000.23"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "200000000000.46",
+          "manual_review": true
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-LONG-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "左参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1000000000000.00",
+          "1.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-LONG-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "右参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1.00",
+          "1000000000000.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-NO-INT-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "左参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          ".10",
+          "1.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-NO-INT-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "右参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1.00",
+          ".10"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-NO-FRAC-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "左参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1.",
+          "1.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-NO-FRAC-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "右参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1.00",
+          "1."
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-INTEGER-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "左参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1",
+          "1.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-INTEGER-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "右参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1.00",
+          "1"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-SHORT-FRAC-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "左参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1.1",
+          "1.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-SHORT-FRAC-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "右参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1.00",
+          "1.1"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-LONG-FRAC-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "左参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1.100",
+          "1.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-LONG-FRAC-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "右参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1.00",
+          "1.100"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-PLUS-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "左参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "+1.00",
+          "1.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-PLUS-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "右参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1.00",
+          "+1.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-DOUBLE-SIGN-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "左参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "--1.00",
+          "1.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-DOUBLE-SIGN-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "右参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1.00",
+          "--1.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-EXPONENT-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "左参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1.00e0",
+          "1.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-EXPONENT-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "右参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1.00",
+          "1.00e0"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-SPACE-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "左参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          " 1.00",
+          "1.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-SPACE-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "右参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1.00",
+          " 1.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-TRAIL-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "左参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1.00\n",
+          "1.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-TRAIL-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "右参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1.00",
+          "1.00\n"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-COMMA-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "左参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1,00",
+          "1.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-COMMA-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "右参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1.00",
+          "1,00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-INTERNAL-SPACE-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "左参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1 .00",
+          "1.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-INTERNAL-SPACE-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "右参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1.00",
+          "1 .00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-EMPTY-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "左参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "",
+          "1.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-EMPTY-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "右参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1.00",
+          ""
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-TEXT-L",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "左参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "NaN",
+          "1.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-TEXT-R",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "右参数非法格式分区",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1.00",
+          "NaN"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "BAD-BOTH",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "两参数均非法",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "NaN",
+          ""
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "ARITY-ZERO",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "项目 CLI 两参数接口的反例",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "ARITY-ONE",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "项目 CLI 两参数接口的反例",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "ARITY-THREE",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "scenario": "项目 CLI 两参数接口的反例",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1.00",
+          "1.00",
+          "1.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 2,
+        "json_fields": {
+          "error": "INVALID_AMOUNT"
+        },
+        "absent_json_fields": [
+          "manual_review"
+        ]
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "FLOAT-P10",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "项目核心回归：精确值为 ±0.10 且二进制浮点误差会越界",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1.10",
+          "1.00"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "0.10",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "FLOAT-N10",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "项目核心回归：精确值为 ±0.10 且二进制浮点误差会越界",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "1.00",
+          "1.10"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "-0.10",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "FLOAT-LARGE-P10",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "项目核心回归：精确值为 ±0.10 且二进制浮点误差会越界",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "999999999999.17",
+          "999999999999.07"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "0.10",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    },
+    {
+      "id": "FLOAT-LARGE-N10",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "scenario": "项目核心回归：精确值为 ±0.10 且二进制浮点误差会越界",
+      "method": "CLI 黑盒；检查进程退出码、UTF-8 JSON 对象、字段值与布尔类型。",
+      "preconditions": "新建本地临时目录，将已校验摘要的候选原样复制为 compare.py；参数为合成金额。",
+      "operation": {
+        "argv": [
+          "python3",
+          "-B",
+          "compare.py",
+          "999999999999.07",
+          "999999999999.17"
+        ],
+        "timeout_seconds": 10
+      },
+      "expected": {
+        "exit_code": 0,
+        "json_fields": {
+          "difference": "-0.10",
+          "manual_review": false
+        },
+        "absent_json_fields": []
+      },
+      "evidence_required": [
+        "收据、原始 stdout、原始 stderr、候选及计划/基线摘要"
+      ],
+      "role": {
+        "executor": "Codex /root/e2e_finance（本地实验）",
+        "review_role": "执行后独立复算与证据审查"
+      }
+    }
+  ],
+  "revision": {
+    "previous_plan_sha256": "23205ad3c8f02c5b65ea57e5871265932b033934ec97b2dd6e880bd48ed0d95a",
+    "reason": "G-01",
+    "candidate_changed": false,
+    "baseline_changed": false,
+    "rerun": "完整重跑首轮 88 项和 4 项补验。"
+  }
+}
