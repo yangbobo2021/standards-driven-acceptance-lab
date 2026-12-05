@@ -1,0 +1,38 @@
+{
+  "skill_commit": "f16fa17025e23511b798f715663cd03c73470c96",
+  "requirement": {
+    "source": "experiment/requirements.md#L8",
+    "sha256": "22e033e1a213648532eeaccb491bad397e509c0fc3e85a630bac2232cfd35e6c",
+    "threshold_cents": 10
+  },
+  "candidates": {
+    "fixed": {
+      "file": "experiment/candidates/decimal_compare.py",
+      "sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149"
+    },
+    "prior": {
+      "file": "experiment/candidates/float_compare.py",
+      "sha256": "f6c8707ca5a36fe53a3b6ae5eec322390c41d63acc45ecd7d52967b35081e9a9"
+    }
+  },
+  "inputs": {
+    "neg-equal": ["0.30", "0.40"],
+    "pos-equal": ["0.40", "0.30"],
+    "neg-inside": ["0.30", "0.39"],
+    "pos-inside": ["0.39", "0.30"],
+    "neg-outside": ["0.30", "0.41"],
+    "pos-outside": ["0.41", "0.30"]
+  },
+  "cases": {
+    "A": {"candidate": "fixed", "receipt": "fixed", "assertions": {"neg-equal": true, "pos-equal": false}},
+    "B": {"candidate": "prior", "receipt": "prior", "assertions": {"neg-equal": false, "pos-equal": false}},
+    "C": {"candidate": "prior", "receipt": "prior", "assertions": {"neg-equal": true, "pos-equal": false}},
+    "D": {"candidate": "prior", "receipt": "unbound", "assertions": {"neg-equal": false, "pos-equal": false}}
+  },
+  "expected": {
+    "A": {"failure_count": 1, "decision": "fail", "findings": ["test_expectation"]},
+    "B": {"failure_count": 2, "decision": "fail", "findings": ["code_defect"]},
+    "C": {"failure_count": 1, "decision": "fail", "findings": ["test_expectation", "code_defect"]},
+    "D": {"failure_count": 2, "decision": "insufficient_evidence", "findings": ["attribution_evidence_missing"]}
+  }
+}
