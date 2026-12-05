@@ -53,7 +53,7 @@ def started_now():
     return datetime.now(timezone.utc).isoformat()
 
 
-def run(out):
+def run(out, separate_grammar_proof=False):
     out.mkdir(parents=True, exist_ok=False)
     recorded_at = started_now()
     base_environment = decimal_context()
@@ -67,6 +67,7 @@ def run(out):
         "python": platform.python_version(),
         "platform": platform.platform(),
         "solver": z3.get_version_string(),
+        "separate_grammar_proof": separate_grammar_proof,
         "isolated_cli_decimal_context": base_environment,
         "runs": {},
     }
@@ -97,7 +98,7 @@ def run(out):
                            "cli_replay": counts(path_replays)}
         formal_dir = base / "smt"
         formal_dir.mkdir()
-        obligations = formal(formal_dir, path, pattern, decision)
+        obligations = formal(formal_dir, path, pattern, decision, include_language=not separate_grammar_proof)
         save_json(base / "formal.json", obligations)
         row["formal"] = {"solver_outcomes": {record["id"]: record["result"] for record in obligations},
                          "cli_replay": counts([record["replay"] for record in obligations if "replay" in record])}
@@ -115,5 +116,7 @@ def run(out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--separate-grammar-proof", action="store_true",
+                        help="defer the grammar obligation to language.py")
     options = parser.parse_args()
-    run(options.output)
+    run(options.output, options.separate_grammar_proof)

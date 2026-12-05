@@ -222,12 +222,10 @@ def symbolic(directory, path, pattern, decision):
     return cases
 
 
-def formal(directory, path, pattern, decision):
+def formal(directory, path, pattern, decision, include_language=True):
     env = variables()
     difference = env["difference"]
     size = magnitude(difference)
-    accepted, spec = implementation_regex(pattern), specification_regex()
-    left, right = z3.Strings("ledger_text clearing_text")
     left_ok, right_ok = z3.Bools("left_valid right_valid")
     argc = z3.Int("count")
     enter_success = z3.Not(z3.Or(argc != 2, z3.Or(z3.Not(left_ok), z3.Not(right_ok))))
@@ -245,12 +243,15 @@ def formal(directory, path, pattern, decision):
           z3.Or(displayed_value != difference, z3.If(difference < 0, -1, 1) * size != difference,
                 z3.And(difference == 0, difference < 0), tens < 0, tens > 9, units < 0, units > 9)], sample),
         ("REQ02-threshold-violation", [env["bound"], z3.Xor(manual, required_manual)], sample),
-        ("REQ03-acceptance-language", [accepted != spec], None),
         ("REQ03-dispatch-violation", [argc >= 0, z3.Xor(enter_success, required_success)], None),
     ]
     rows = [query(directory, key, shape, witness) for key, shape, witness in formulas]
-    language_result = next(row["result"] for row in rows if row["id"] == "REQ03-acceptance-language")
-    if language_result == "sat":
+    if include_language:
+        accepted, spec = implementation_regex(pattern), specification_regex()
+        language = query(directory, "REQ03-acceptance-language", [accepted != spec])
+        rows.append(language)
+    if include_language and language["result"] == "sat":
+        left, right = z3.Strings("ledger_text clearing_text")
         different = z3.Xor(z3.InRe(left, accepted), z3.InRe(left, spec))
         rows.append(query(directory, "REQ03-language-counterexample",
                           [different, right == z3.StringVal("0.00"),
