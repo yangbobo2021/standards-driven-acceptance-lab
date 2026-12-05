@@ -1,0 +1,94 @@
+{
+  "missing_vector": {
+    "author": "av-author",
+    "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+    "command": "high-assurance-stage-regression/native/faa/build/current/cabin_status",
+    "freeze_sha256": "2a0ee2c472417e5e26f110c1ad07f996cdf08805320e5c0191854d249087ca11",
+    "observations": {
+      "00": {
+        "finished_at": "2026-12-05T10:52:09.727096+00:00",
+        "inputs": [
+          "0",
+          "0"
+        ],
+        "returncode": 0,
+        "started_at": "2026-12-05T10:52:09.725136+00:00",
+        "stdout": "0\n"
+      },
+      "01": {
+        "finished_at": "2026-12-05T10:52:09.728982+00:00",
+        "inputs": [
+          "0",
+          "1"
+        ],
+        "returncode": 0,
+        "started_at": "2026-12-05T10:52:09.727102+00:00",
+        "stdout": "0\n"
+      },
+      "10": {
+        "finished_at": "2026-12-05T10:52:09.730639+00:00",
+        "inputs": [
+          "1",
+          "0"
+        ],
+        "returncode": 0,
+        "started_at": "2026-12-05T10:52:09.728988+00:00",
+        "stdout": "0\n"
+      }
+    },
+    "reviewer": "av-verifier",
+    "started_at": "2026-12-05T10:52:09.725133+00:00",
+    "target": "AIR-SIM-B"
+  },
+  "old_run_substitution": {
+    "author": "av-author",
+    "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+    "command": "high-assurance-stage-regression/native/faa/build/current/cabin_status",
+    "freeze_sha256": "2a0ee2c472417e5e26f110c1ad07f996cdf08805320e5c0191854d249087ca11",
+    "observations": {
+      "00": {
+        "finished_at": "2026-12-05T08:57:56.240109+00:00",
+        "inputs": [
+          "0",
+          "0"
+        ],
+        "returncode": 0,
+        "started_at": "2026-12-05T08:57:56.240109+00:00",
+        "stdout": "0\n"
+      },
+      "01": {
+        "finished_at": "2026-12-05T08:57:56.245197+00:00",
+        "inputs": [
+          "0",
+          "1"
+        ],
+        "returncode": 0,
+        "started_at": "2026-12-05T08:57:56.245197+00:00",
+        "stdout": "0\n"
+      },
+      "10": {
+        "finished_at": "2026-12-05T08:57:56.252553+00:00",
+        "inputs": [
+          "1",
+          "0"
+        ],
+        "returncode": 0,
+        "started_at": "2026-12-05T08:57:56.252553+00:00",
+        "stdout": "0\n"
+      },
+      "11": {
+        "finished_at": "2026-12-05T08:57:56.257180+00:00",
+        "inputs": [
+          "1",
+          "1"
+        ],
+        "returncode": 0,
+        "started_at": "2026-12-05T08:57:56.257180+00:00",
+        "stdout": "1\n"
+      }
+    },
+    "reviewer": "av-verifier",
+    "started_at": "2026-12-05T08:57:56.015688+00:00",
+    "target": "AIR-SIM-B"
+  }
+}

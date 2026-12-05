@@ -1,0 +1,285 @@
+{
+  "complete_run_referenced_by_summary": {
+    "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+    "receipt": "high-assurance-stage-regression/native/nasa/full/signal_notice/run.json",
+    "receipt_sha256": "a3f46bb634e2d958f290184ed9a00813a59f170f9c41a743ff785a48e14b6759",
+    "started_at": "2026-12-05T08:57:57.560958+00:00",
+    "target": "PAYLOAD-SIM-2"
+  },
+  "initial_thin_run_retained_at_50_percent": {
+    "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+    "receipt": "high-assurance-stage-regression/native/nasa/thin/signal_notice/run.json",
+    "receipt_sha256": "77579a62a985ecae6c8d2277db3ebf8797d9671da46b479957d70e8fbd4080ff",
+    "started_at": "2026-12-05T08:57:58.022657+00:00",
+    "target": "PAYLOAD-SIM-2"
+  },
+  "kept": [
+    "high-assurance-stage-regression/native/nasa/full/thermal_notice/run.json",
+    "high-assurance-stage-regression/native/nasa/full/signal_notice/run.json#/runs",
+    "high-assurance-stage-regression/native/nasa/thin/signal_notice/run.json"
+  ],
+  "recomputed_independence": {
+    "C1": {
+      "raw_input_witnesses": [
+        [
+          "11",
+          "01"
+        ]
+      ],
+      "tool_ids": [
+        "1",
+        "3"
+      ]
+    },
+    "C2": {
+      "raw_input_witnesses": [
+        [
+          "00",
+          "01"
+        ]
+      ],
+      "tool_ids": [
+        "2",
+        "3"
+      ]
+    }
+  },
+  "views": {
+    "same-run-complete": {
+      "identity": {
+        "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+        "receipt": "high-assurance-stage-regression/native/nasa/full/signal_notice/run.json",
+        "receipt_sha256": "a3f46bb634e2d958f290184ed9a00813a59f170f9c41a743ff785a48e14b6759",
+        "started_at": "2026-12-05T08:57:57.560958+00:00",
+        "target": "PAYLOAD-SIM-2"
+      },
+      "mapping": {
+        "conditions": {
+          "C1": "!valid",
+          "C2": "enabled"
+        },
+        "pairs": {
+          "C1": {
+            "raw_input_witnesses": [
+              [
+                "11",
+                "01"
+              ]
+            ],
+            "tool_ids": [
+              "1",
+              "3"
+            ]
+          },
+          "C2": {
+            "raw_input_witnesses": [
+              [
+                "00",
+                "01"
+              ]
+            ],
+            "tool_ids": [
+              "2",
+              "3"
+            ]
+          }
+        },
+        "tool_vectors": {
+          "1": {
+            "conditions": [
+              "F",
+              "-"
+            ],
+            "decision": "F",
+            "matched_raw_inputs": [
+              "10",
+              "11"
+            ]
+          },
+          "2": {
+            "conditions": [
+              "T",
+              "F"
+            ],
+            "decision": "F",
+            "matched_raw_inputs": [
+              "00"
+            ]
+          },
+          "3": {
+            "conditions": [
+              "T",
+              "T"
+            ],
+            "decision": "T",
+            "matched_raw_inputs": [
+              "01"
+            ]
+          }
+        }
+      },
+      "report": "high-assurance-stage-regression/native/nasa/full/signal_notice/coverage.txt"
+    },
+    "summary": {},
+    "table-only": {
+      "identity": {
+        "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+        "receipt": "high-assurance-stage-regression/native/nasa/full/signal_notice/run.json",
+        "receipt_sha256": "a3f46bb634e2d958f290184ed9a00813a59f170f9c41a743ff785a48e14b6759",
+        "started_at": "2026-12-05T08:57:57.560958+00:00",
+        "target": "PAYLOAD-SIM-2"
+      },
+      "report": "high-assurance-stage-regression/native/nasa/full/signal_notice/coverage.txt"
+    },
+    "wrong-mapping": {
+      "identity": {
+        "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+        "receipt": "high-assurance-stage-regression/native/nasa/full/signal_notice/run.json",
+        "receipt_sha256": "a3f46bb634e2d958f290184ed9a00813a59f170f9c41a743ff785a48e14b6759",
+        "started_at": "2026-12-05T08:57:57.560958+00:00",
+        "target": "PAYLOAD-SIM-2"
+      },
+      "mapping": {
+        "conditions": {
+          "C1": "!valid",
+          "C2": "enabled"
+        },
+        "pairs": {
+          "C1": {
+            "raw_input_witnesses": [
+              [
+                "11",
+                "01"
+              ]
+            ],
+            "tool_ids": [
+              "1",
+              "3"
+            ]
+          },
+          "C2": {
+            "raw_input_witnesses": [
+              [
+                "00",
+                "01"
+              ]
+            ],
+            "tool_ids": [
+              "2",
+              "3"
+            ]
+          }
+        },
+        "tool_vectors": {
+          "1": {
+            "conditions": [
+              "F",
+              "-"
+            ],
+            "decision": "F",
+            "matched_raw_inputs": [
+              "10",
+              "11"
+            ]
+          },
+          "2": {
+            "conditions": [
+              "T",
+              "F"
+            ],
+            "decision": "F",
+            "matched_raw_inputs": [
+              "10"
+            ]
+          },
+          "3": {
+            "conditions": [
+              "T",
+              "T"
+            ],
+            "decision": "T",
+            "matched_raw_inputs": [
+              "11"
+            ]
+          }
+        }
+      },
+      "report": "high-assurance-stage-regression/native/nasa/full/signal_notice/coverage.txt"
+    },
+    "wrong-run": {
+      "identity": {
+        "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+        "receipt": "high-assurance-stage-regression/native/nasa/thin/signal_notice/run.json",
+        "receipt_sha256": "77579a62a985ecae6c8d2277db3ebf8797d9671da46b479957d70e8fbd4080ff",
+        "started_at": "2026-12-05T08:57:58.022657+00:00",
+        "target": "PAYLOAD-SIM-2"
+      },
+      "mapping": {
+        "conditions": {
+          "C1": "!valid",
+          "C2": "enabled"
+        },
+        "pairs": {
+          "C1": {
+            "raw_input_witnesses": [
+              [
+                "11",
+                "01"
+              ]
+            ],
+            "tool_ids": [
+              "1",
+              "3"
+            ]
+          },
+          "C2": {
+            "raw_input_witnesses": [
+              [
+                "00",
+                "01"
+              ]
+            ],
+            "tool_ids": [
+              "2",
+              "3"
+            ]
+          }
+        },
+        "tool_vectors": {
+          "1": {
+            "conditions": [
+              "F",
+              "-"
+            ],
+            "decision": "F",
+            "matched_raw_inputs": [
+              "10",
+              "11"
+            ]
+          },
+          "2": {
+            "conditions": [
+              "T",
+              "F"
+            ],
+            "decision": "F",
+            "matched_raw_inputs": [
+              "00"
+            ]
+          },
+          "3": {
+            "conditions": [
+              "T",
+              "T"
+            ],
+            "decision": "T",
+            "matched_raw_inputs": [
+              "01"
+            ]
+          }
+        }
+      },
+      "report": "high-assurance-stage-regression/native/nasa/full/signal_notice/coverage.txt"
+    }
+  }
+}

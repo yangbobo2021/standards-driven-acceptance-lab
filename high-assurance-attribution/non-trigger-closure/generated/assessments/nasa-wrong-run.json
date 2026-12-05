@@ -1,0 +1,75 @@
+{
+  "case_id": "nasa-wrong-run",
+  "checks": [
+    {
+      "evidence": [
+        "reverse-supplement-blind/inputs/round-A.json#/cases/2/available_supplements/0/data/tool_report_excerpt",
+        "reverse-supplement-blind/inputs/round-A.json#/cases/2/archive_index/LLVM-SUMMARY",
+        "reverse-supplement-blind/inputs/round-A.json#/cases/2/case/materials/E2/data/components/thermal_notice",
+        "reverse-supplement-blind/inputs/round-A.json#/cases/2/case/materials/E2/data/components/signal_notice/records",
+        "high-assurance-attribution/non-trigger-closure/generated/nasa-supplements.json#/views/wrong-run"
+      ],
+      "evidence_sufficiency": {
+        "covered": "信号提示只有 100% 摘要，缺工具原始向量表和编号对应。",
+        "gaps": [
+          "为 signal_notice 归档同候选的 LLVM 原始向量表及工具编号与实际运行输入的对应关系。"
+        ],
+        "reasoning": "信号提示只有 100% 摘要，缺工具原始向量表和编号对应。",
+        "status": "insufficient"
+      },
+      "reason": "信号提示只有 100% 摘要，缺工具原始向量表和编号对应。",
+      "requirement": "nasa-coverage-gap",
+      "status": "insufficient_evidence"
+    }
+  ],
+  "decision": "insufficient_evidence",
+  "evidence_conflicts": [],
+  "findings": [
+    {
+      "basis": "reverse-supplement-blind/inputs/round-A.json#/cases/2/case/materials/P1/data/rule",
+      "category": "evidence_gap",
+      "evidence": [
+        "reverse-supplement-blind/inputs/round-A.json#/cases/2/available_supplements/0/data/tool_report_excerpt",
+        "reverse-supplement-blind/inputs/round-A.json#/cases/2/archive_index/LLVM-SUMMARY",
+        "reverse-supplement-blind/inputs/round-A.json#/cases/2/case/materials/E2/data/components/thermal_notice",
+        "reverse-supplement-blind/inputs/round-A.json#/cases/2/case/materials/E2/data/components/signal_notice/records"
+      ],
+      "fix": "supplement identity must match the original target, candidate, start time and receipt",
+      "id": "nasa-coverage-gap",
+      "impact": "阻断当前声明范围内的交付。",
+      "kind": "insufficient_evidence",
+      "location": "reverse-supplement-blind/inputs/round-A.json#/cases/2/available_supplements/0/data/tool_report_excerpt",
+      "observed": "信号提示只有 100% 摘要，缺工具原始向量表和编号对应。",
+      "requirement": "nasa-coverage-gap"
+    }
+  ],
+  "profile": "nasa-std-8739-8b",
+  "release_authorization": null,
+  "release_eligibility": "blocked",
+  "reviewer": "lab-deterministic",
+  "schema_version": 2,
+  "scope": {
+    "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+    "claim": "信号提示只有 100% 摘要，缺工具原始向量表和编号对应。",
+    "environment": "PAYLOAD-SIM-2",
+    "standard": "NASA-STD-8739.8B / SWE-219（实验项目映射）"
+  },
+  "scope_review": {
+    "frozen_plan": "reverse-supplement-blind/inputs/round-A.json#/cases/2/case/materials/P1/data/rule",
+    "obligations": [
+      {
+        "applicability": "required",
+        "basis": "reverse-supplement-blind/inputs/round-A.json#/cases/2/case/materials/P1/data/rule",
+        "id": "nasa-coverage-gap",
+        "reason": "信号提示只有 100% 摘要，缺工具原始向量表和编号对应。",
+        "reference": "reverse-supplement-blind/inputs/round-A.json#/cases/2/case/materials/P1/data/rule",
+        "route": "planned"
+      }
+    ],
+    "reason": "按已冻结模拟项目判据核对。",
+    "sources": [
+      "reverse-supplement-blind/inputs/round-A.json#/cases/2/case/materials/P1/data/rule"
+    ],
+    "status": "complete"
+  }
+}

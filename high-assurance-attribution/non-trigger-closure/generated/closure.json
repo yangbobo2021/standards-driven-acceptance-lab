@@ -1,0 +1,27 @@
+{
+  "faa": {
+    "closure_evidence": [
+      "high-assurance-attribution/non-trigger-closure/generated/faa-capture.json#/approval",
+      "high-assurance-attribution/non-trigger-closure/generated/faa-capture.json#/freeze",
+      "high-assurance-attribution/non-trigger-closure/generated/faa-capture.json#/run"
+    ],
+    "finding_id": "faa-late-approval",
+    "initial": "high-assurance-attribution/generated/assessments/faa-late-approval.json",
+    "initial_sha256": "3b03bc3209798275e152c435416f4d83fede06c669c94c72b4dd413bd05a2e1b",
+    "reason": "重新批准、冻结后，获授权非作者复验原受影响范围的四条用例。",
+    "status": "closed"
+  },
+  "nasa": {
+    "closure_evidence": [
+      "high-assurance-attribution/non-trigger-closure/generated/nasa-supplements.json#/views/same-run-complete",
+      "high-assurance-stage-regression/native/nasa/full/signal_notice/coverage.txt",
+      "high-assurance-stage-regression/native/nasa/full/signal_notice/run.json",
+      "high-assurance-stage-regression/native/nasa/full/thermal_notice/run.json"
+    ],
+    "finding_id": "nasa-coverage-gap",
+    "initial": "high-assurance-attribution/generated/assessments/nasa-coverage-gap.json",
+    "initial_sha256": "96e2aa936cdd5bd0029fc905944612b552e23c53eb27d78f1da9da8e62ea0b4d",
+    "reason": "同次完整运行的 LLVM 原始向量和编号对应可独立复算。",
+    "status": "closed"
+  }
+}

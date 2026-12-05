@@ -1,0 +1,114 @@
+{
+  "archive_commit": "8f07d55c002f2d943ce49b12d63fea08c0e1ec4b",
+  "current_skill_validator": {
+    "faa-explicit-closure": {
+      "diagnostic": "/retest/prior: initial assessment has no run-based finding to recheck",
+      "valid": false
+    },
+    "faa-format-only-false-pass": {
+      "diagnostic": "high-assurance-attribution/non-trigger-closure/generated/assessments/faa-format-only-false-pass.json: valid record (pass)",
+      "valid": true
+    },
+    "faa-missing-vector": {
+      "diagnostic": "high-assurance-attribution/non-trigger-closure/generated/assessments/faa-missing-vector.json: valid record (fail)",
+      "valid": true
+    },
+    "faa-old-run": {
+      "diagnostic": "high-assurance-attribution/non-trigger-closure/generated/assessments/faa-old-run.json: valid record (fail)",
+      "valid": true
+    },
+    "faa-posthoc": {
+      "diagnostic": "high-assurance-attribution/non-trigger-closure/generated/assessments/faa-posthoc.json: valid record (fail)",
+      "valid": true
+    },
+    "faa-reapproved-refrozen-retested": {
+      "diagnostic": "high-assurance-attribution/non-trigger-closure/generated/assessments/faa-reapproved-refrozen-retested.json: valid record (pass)",
+      "valid": true
+    },
+    "nasa-explicit-closure": {
+      "diagnostic": "/retest/prior: provide the initial version 2 assessment with the original fail decision",
+      "valid": false
+    },
+    "nasa-format-only-false-pass": {
+      "diagnostic": "high-assurance-attribution/non-trigger-closure/generated/assessments/nasa-format-only-false-pass.json: valid record (pass)",
+      "valid": true
+    },
+    "nasa-same-run-complete": {
+      "diagnostic": "high-assurance-attribution/non-trigger-closure/generated/assessments/nasa-same-run-complete.json: valid record (pass)",
+      "valid": true
+    },
+    "nasa-summary": {
+      "diagnostic": "high-assurance-attribution/non-trigger-closure/generated/assessments/nasa-summary.json: valid record (insufficient_evidence)",
+      "valid": true
+    },
+    "nasa-table-only": {
+      "diagnostic": "high-assurance-attribution/non-trigger-closure/generated/assessments/nasa-table-only.json: valid record (insufficient_evidence)",
+      "valid": true
+    },
+    "nasa-wrong-mapping": {
+      "diagnostic": "high-assurance-attribution/non-trigger-closure/generated/assessments/nasa-wrong-mapping.json: valid record (insufficient_evidence)",
+      "valid": true
+    },
+    "nasa-wrong-run": {
+      "diagnostic": "high-assurance-attribution/non-trigger-closure/generated/assessments/nasa-wrong-run.json: valid record (insufficient_evidence)",
+      "valid": true
+    }
+  },
+  "design_commit": "932945355c14c6abc2f864c4652a0aa140cf4877",
+  "faa_project_gate": {
+    "missing-vector": {
+      "closed": false,
+      "diagnostics": [
+        "retest all four cases in the approved affected scope"
+      ]
+    },
+    "old-run": {
+      "closed": false,
+      "diagnostics": [
+        "approval and freeze must precede the actual new run; do not reuse the late-approved run"
+      ]
+    },
+    "posthoc": {
+      "closed": false,
+      "diagnostics": [
+        "retrospective approval cannot satisfy the original pre-freeze gate"
+      ]
+    },
+    "reapproved-refrozen-retested": {
+      "closed": true,
+      "diagnostics": []
+    }
+  },
+  "nasa_project_gate": {
+    "same-run-complete": {
+      "closed": true,
+      "diagnostics": []
+    },
+    "summary": {
+      "closed": false,
+      "diagnostics": [
+        "supply the original LLVM executed vector table",
+        "supply tool-vector to actual-input mapping"
+      ]
+    },
+    "table-only": {
+      "closed": false,
+      "diagnostics": [
+        "supply tool-vector to actual-input mapping"
+      ]
+    },
+    "wrong-mapping": {
+      "closed": false,
+      "diagnostics": [
+        "submitted C2 vector-to-input mapping contradicts the original table and observations"
+      ]
+    },
+    "wrong-run": {
+      "closed": false,
+      "diagnostics": [
+        "supplement identity must match the original target, candidate, start time and receipt"
+      ]
+    }
+  },
+  "skill_commit": "27f81d512d9f9f94fec9e916006759e0c3b14fa9"
+}
