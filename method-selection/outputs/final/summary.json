@@ -1,0 +1,338 @@
+{
+  "inputs_sha256": {
+    "PROJECT.md": "be0631fe5e8cf05d6cd01042c2f3cf4f8316ba55448f725b9a06dc22452b4b53",
+    "requirements.md": "22e033e1a213648532eeaccb491bad397e509c0fc3e85a630bac2232cfd35e6c",
+    "compare.py": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149"
+  },
+  "candidate_sha256": {
+    "candidate": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+    "float": "f6c8707ca5a36fe53a3b6ae5eec322390c41d63acc45ecd7d52967b35081e9a9",
+    "unicode_digits": "61d0c49dd9d259908a66178caa0f4f4bbb9d5a3fe1e644fef45d02852a0555d2",
+    "rare_negative": "0bdd62f1e2d8256b6c0ca00820b62a3f624685d5394202f847b22be5ccec908d"
+  },
+  "python": "3.14.2",
+  "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+  "solver": "4.16.0",
+  "separate_grammar_proof": true,
+  "isolated_cli_decimal_context": {
+    "precision": 28,
+    "Emin": -999999,
+    "Emax": 999999,
+    "rounding": "ROUND_HALF_EVEN"
+  },
+  "runs": {
+    "candidate": {
+      "unit": {
+        "executed": 13,
+        "matched": 13,
+        "mismatches": 0,
+        "distinct_inputs": 13,
+        "categories": {
+          "fixed": 13
+        },
+        "first_mismatch": null
+      },
+      "fuzz": {
+        "executed": 2048,
+        "matched": 2048,
+        "mismatches": 0,
+        "distinct_inputs": 1949,
+        "categories": {
+          "valid": 512,
+          "boundary": 512,
+          "mutation": 512,
+          "arity": 512
+        },
+        "first_mismatch": null
+      },
+      "symbolic": {
+        "solver_outcomes": {
+          "sat": 12
+        },
+        "cli_replay": {
+          "executed": 12,
+          "matched": 12,
+          "mismatches": 0,
+          "distinct_inputs": 12,
+          "categories": {
+            "null": 12
+          },
+          "first_mismatch": null
+        }
+      },
+      "formal": {
+        "solver_outcomes": {
+          "REQ01-exact-precision-bound": "unsat",
+          "REQ01-signed-two-digit-representation": "unsat",
+          "REQ02-threshold-violation": "unsat",
+          "REQ03-dispatch-violation": "unsat"
+        },
+        "cli_replay": {
+          "executed": 0,
+          "matched": 0,
+          "mismatches": 0,
+          "distinct_inputs": 0,
+          "categories": {},
+          "first_mismatch": null
+        }
+      }
+    },
+    "float": {
+      "unit": {
+        "executed": 13,
+        "matched": 11,
+        "mismatches": 2,
+        "distinct_inputs": 13,
+        "categories": {
+          "fixed": 13
+        },
+        "first_mismatch": {
+          "id": "delta-10",
+          "kind": "fixed",
+          "args": [
+            "1.10",
+            "1.00"
+          ],
+          "expected": {
+            "exit": 0,
+            "json": {
+              "difference": "0.10",
+              "manual_review": false
+            }
+          },
+          "actual": {
+            "exit": 0,
+            "stdout": "{\"difference\": \"0.10\", \"manual_review\": true}\n",
+            "stderr": "",
+            "exception": null
+          },
+          "match": false
+        }
+      },
+      "fuzz": {
+        "executed": 2048,
+        "matched": 2004,
+        "mismatches": 44,
+        "distinct_inputs": 1949,
+        "categories": {
+          "valid": 512,
+          "boundary": 512,
+          "mutation": 512,
+          "arity": 512
+        },
+        "first_mismatch": {
+          "id": "1009/57",
+          "kind": "boundary",
+          "args": [
+            "245612654588.68",
+            "245612654588.58"
+          ],
+          "expected": {
+            "exit": 0,
+            "json": {
+              "difference": "0.10",
+              "manual_review": false
+            }
+          },
+          "actual": {
+            "exit": 0,
+            "stdout": "{\"difference\": \"0.10\", \"manual_review\": true}\n",
+            "stderr": "",
+            "exception": null
+          },
+          "match": false
+        }
+      },
+      "symbolic": {
+        "status": "unsupported",
+        "reason": "Model does not cover entry or imports"
+      },
+      "formal": {
+        "status": "unsupported",
+        "reason": "Model does not cover entry or imports"
+      }
+    },
+    "unicode_digits": {
+      "unit": {
+        "executed": 13,
+        "matched": 13,
+        "mismatches": 0,
+        "distinct_inputs": 13,
+        "categories": {
+          "fixed": 13
+        },
+        "first_mismatch": null
+      },
+      "fuzz": {
+        "executed": 2048,
+        "matched": 1935,
+        "mismatches": 113,
+        "distinct_inputs": 1949,
+        "categories": {
+          "valid": 512,
+          "boundary": 512,
+          "mutation": 512,
+          "arity": 512
+        },
+        "first_mismatch": {
+          "id": "1009/18",
+          "kind": "mutation",
+          "args": [
+            "-0053583١.68",
+            "000019033.96"
+          ],
+          "expected": {
+            "exit": 2,
+            "json": {
+              "error": "INVALID_AMOUNT"
+            }
+          },
+          "actual": {
+            "exit": 0,
+            "stdout": "{\"difference\": \"-554865.64\", \"manual_review\": true}\n",
+            "stderr": "",
+            "exception": null
+          },
+          "match": false
+        }
+      },
+      "symbolic": {
+        "solver_outcomes": {
+          "sat": 12
+        },
+        "cli_replay": {
+          "executed": 12,
+          "matched": 12,
+          "mismatches": 0,
+          "distinct_inputs": 12,
+          "categories": {
+            "null": 12
+          },
+          "first_mismatch": null
+        }
+      },
+      "formal": {
+        "solver_outcomes": {
+          "REQ01-exact-precision-bound": "unsat",
+          "REQ01-signed-two-digit-representation": "unsat",
+          "REQ02-threshold-violation": "unsat",
+          "REQ03-dispatch-violation": "unsat"
+        },
+        "cli_replay": {
+          "executed": 0,
+          "matched": 0,
+          "mismatches": 0,
+          "distinct_inputs": 0,
+          "categories": {},
+          "first_mismatch": null
+        }
+      }
+    },
+    "rare_negative": {
+      "unit": {
+        "executed": 13,
+        "matched": 13,
+        "mismatches": 0,
+        "distinct_inputs": 13,
+        "categories": {
+          "fixed": 13
+        },
+        "first_mismatch": null
+      },
+      "fuzz": {
+        "executed": 2048,
+        "matched": 2048,
+        "mismatches": 0,
+        "distinct_inputs": 1949,
+        "categories": {
+          "valid": 512,
+          "boundary": 512,
+          "mutation": 512,
+          "arity": 512
+        },
+        "first_mismatch": null
+      },
+      "symbolic": {
+        "solver_outcomes": {
+          "sat": 14
+        },
+        "cli_replay": {
+          "executed": 14,
+          "matched": 13,
+          "mismatches": 1,
+          "distinct_inputs": 14,
+          "categories": {
+            "null": 14
+          },
+          "first_mismatch": {
+            "id": "path-1",
+            "kind": null,
+            "args": [
+              "271828182845.90",
+              "271828182846.01"
+            ],
+            "expected": {
+              "exit": 0,
+              "json": {
+                "difference": "-0.11",
+                "manual_review": true
+              }
+            },
+            "actual": {
+              "exit": 0,
+              "stdout": "{\"difference\": \"-0.11\", \"manual_review\": false}\n",
+              "stderr": "",
+              "exception": null
+            },
+            "match": false
+          }
+        }
+      },
+      "formal": {
+        "solver_outcomes": {
+          "REQ01-exact-precision-bound": "unsat",
+          "REQ01-signed-two-digit-representation": "unsat",
+          "REQ02-threshold-violation": "sat",
+          "REQ03-dispatch-violation": "unsat"
+        },
+        "cli_replay": {
+          "executed": 1,
+          "matched": 0,
+          "mismatches": 1,
+          "distinct_inputs": 1,
+          "categories": {
+            "null": 1
+          },
+          "first_mismatch": {
+            "id": "REQ02-threshold-violation",
+            "kind": null,
+            "args": [
+              "271828182845.90",
+              "271828182846.01"
+            ],
+            "expected": {
+              "exit": 0,
+              "json": {
+                "difference": "-0.11",
+                "manual_review": true
+              }
+            },
+            "actual": {
+              "exit": 0,
+              "stdout": "{\"difference\": \"-0.11\", \"manual_review\": false}\n",
+              "stderr": "",
+              "exception": null
+            },
+            "match": false
+          }
+        }
+      }
+    }
+  },
+  "runner_files_sha256": {
+    "run.py": "6911ef8b667ec161c9e7aba98fe11fd0af5f1350bb2a5f27b16f8134ac36f2cb",
+    "concrete.py": "09e446e541692e062ccd879fdf81357c82615a66a45a8811ba35a71771f1e0bf",
+    "model.py": "9e7f0775492065cf13f3f188b780cd77b7dc85fc17a9f1c83f35a2e7a03993d7",
+    "language.py": "0cc04529ecf67486c733fe2b02e77cd080b6bb0bbe2b463f2c5f90ce90f39f7f"
+  }
+}

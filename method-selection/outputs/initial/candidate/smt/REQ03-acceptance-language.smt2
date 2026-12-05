@@ -1,0 +1,17 @@
+; benchmark generated from python API
+(set-info :status unknown)
+(assert
+ (let ((?x2035 (re.union (re.union (str.to_re "0") (str.to_re "1")) (str.to_re "2"))))
+(let ((?x2770 (re.union (re.union (re.union ?x2035 (str.to_re "3")) (str.to_re "4")) (str.to_re "5"))))
+(let ((?x2155 (re.union (re.union (re.union ?x2770 (str.to_re "6")) (str.to_re "7")) (str.to_re "8"))))
+(let ((?x2326 (re.union ?x2155 (str.to_re "9"))))
+(let ((?x39 (str.to_re ".")))
+(let ((?x1168 (re.union (re.union (re.union ((_ re.loop 1 1) ?x2326) ((_ re.loop 2 2) ?x2326)) ((_ re.loop 3 3) ?x2326)) ((_ re.loop 4 4) ?x2326))))
+(let ((?x1736 (re.union (re.union (re.union ?x1168 ((_ re.loop 5 5) ?x2326)) ((_ re.loop 6 6) ?x2326)) ((_ re.loop 7 7) ?x2326))))
+(let ((?x1081 (re.union (re.union (re.union ?x1736 ((_ re.loop 8 8) ?x2326)) ((_ re.loop 9 9) ?x2326)) ((_ re.loop 10 10) ?x2326))))
+(let ((?x878 (re.++ (re.union (str.to_re "") (str.to_re "-")) (re.union (re.union ?x1081 ((_ re.loop 11 11) ?x2326)) ((_ re.loop 12 12) ?x2326)))))
+(let ((?x693 (re.++ (re.++ (re.++ ?x878 ?x39) ?x2326) ?x2326)))
+(let ((?x42 (re.++ (re.opt (str.to_re "-")) ((_ re.loop 1 12) (re.range "0" "9")))))
+(let ((?x44 (re.++ (re.++ ?x42 ?x39) ((_ re.loop 2 2) (re.range "0" "9")))))
+(and (distinct ?x44 ?x693) true))))))))))))))
+(check-sat)

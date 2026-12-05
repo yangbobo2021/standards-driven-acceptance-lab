@@ -1,0 +1,394 @@
+[
+  {
+    "id": "reject-arity",
+    "result": "sat",
+    "smt2": "candidate/sym/reject-arity.smt2",
+    "sha256": "bb899b4def12cac226145ad6e175ca84ea645dc8822d7a7ba3feea422ddb1d6c",
+    "witness": [],
+    "predicted_exit": 2,
+    "replay": {
+      "id": "reject-arity",
+      "kind": null,
+      "args": [],
+      "expected": {
+        "exit": 2,
+        "json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "actual": {
+        "exit": 2,
+        "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+        "stderr": "",
+        "exception": null
+      },
+      "match": true
+    }
+  },
+  {
+    "id": "reject-left",
+    "result": "sat",
+    "smt2": "candidate/sym/reject-left.smt2",
+    "sha256": "272a1071511d1322a1adee794770de5d7c5b8e1b90cc27e79c6a367de967862a",
+    "witness": [
+      "",
+      "0.00"
+    ],
+    "predicted_exit": 2,
+    "replay": {
+      "id": "reject-left",
+      "kind": null,
+      "args": [
+        "",
+        "0.00"
+      ],
+      "expected": {
+        "exit": 2,
+        "json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "actual": {
+        "exit": 2,
+        "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+        "stderr": "",
+        "exception": null
+      },
+      "match": true
+    }
+  },
+  {
+    "id": "reject-right",
+    "result": "sat",
+    "smt2": "candidate/sym/reject-right.smt2",
+    "sha256": "8a9db327669bb6c6abc4eed5046eb715f952dd41e3872eace9b5b3fda94220d3",
+    "witness": [
+      "0.00",
+      ""
+    ],
+    "predicted_exit": 2,
+    "replay": {
+      "id": "reject-right",
+      "kind": null,
+      "args": [
+        "0.00",
+        ""
+      ],
+      "expected": {
+        "exit": 2,
+        "json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "actual": {
+        "exit": 2,
+        "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+        "stderr": "",
+        "exception": null
+      },
+      "match": true
+    }
+  },
+  {
+    "id": "boundary--11",
+    "result": "sat",
+    "smt2": "candidate/sym/boundary--11.smt2",
+    "sha256": "bf0fd4577053e463192d46c155280323ef1984d9ef253d0c85023fbf0e657d35",
+    "witness": [
+      "648709173411.77",
+      "648709173411.88"
+    ],
+    "replay": {
+      "id": "boundary--11",
+      "kind": null,
+      "args": [
+        "648709173411.77",
+        "648709173411.88"
+      ],
+      "expected": {
+        "exit": 0,
+        "json": {
+          "difference": "-0.11",
+          "manual_review": true
+        }
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "{\"difference\": \"-0.11\", \"manual_review\": true}\n",
+        "stderr": "",
+        "exception": null
+      },
+      "match": true
+    }
+  },
+  {
+    "id": "boundary--10",
+    "result": "sat",
+    "smt2": "candidate/sym/boundary--10.smt2",
+    "sha256": "1ba365c0e3b69d42d702d7d2a4b77c3c6ab9666d5170b54fe6f3f204f097753f",
+    "witness": [
+      "56089348178.03",
+      "56089348178.13"
+    ],
+    "replay": {
+      "id": "boundary--10",
+      "kind": null,
+      "args": [
+        "56089348178.03",
+        "56089348178.13"
+      ],
+      "expected": {
+        "exit": 0,
+        "json": {
+          "difference": "-0.10",
+          "manual_review": false
+        }
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "{\"difference\": \"-0.10\", \"manual_review\": false}\n",
+        "stderr": "",
+        "exception": null
+      },
+      "match": true
+    }
+  },
+  {
+    "id": "boundary--9",
+    "result": "sat",
+    "smt2": "candidate/sym/boundary--9.smt2",
+    "sha256": "90f9e3a96be241168cec5e1fe003cd0fe6271a57d0a8ccb8ef25b3b8bd8e9a63",
+    "witness": [
+      "166078091591.69",
+      "166078091591.78"
+    ],
+    "replay": {
+      "id": "boundary--9",
+      "kind": null,
+      "args": [
+        "166078091591.69",
+        "166078091591.78"
+      ],
+      "expected": {
+        "exit": 0,
+        "json": {
+          "difference": "-0.09",
+          "manual_review": false
+        }
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "{\"difference\": \"-0.09\", \"manual_review\": false}\n",
+        "stderr": "",
+        "exception": null
+      },
+      "match": true
+    }
+  },
+  {
+    "id": "boundary-0",
+    "result": "sat",
+    "smt2": "candidate/sym/boundary-0.smt2",
+    "sha256": "b9def2e73aea3cf6cef011e06fe665967089fbc9a5d5d3af530c675a0f2f5d73",
+    "witness": [
+      "-625074011497.78",
+      "-625074011497.78"
+    ],
+    "replay": {
+      "id": "boundary-0",
+      "kind": null,
+      "args": [
+        "-625074011497.78",
+        "-625074011497.78"
+      ],
+      "expected": {
+        "exit": 0,
+        "json": {
+          "difference": "0.00",
+          "manual_review": false
+        }
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "{\"difference\": \"0.00\", \"manual_review\": false}\n",
+        "stderr": "",
+        "exception": null
+      },
+      "match": true
+    }
+  },
+  {
+    "id": "boundary-9",
+    "result": "sat",
+    "smt2": "candidate/sym/boundary-9.smt2",
+    "sha256": "da387b6b5f4e83a81903b3a7730d179283e246846e26f9a5156b9c2fcedf55b3",
+    "witness": [
+      "166078091919.46",
+      "166078091919.37"
+    ],
+    "replay": {
+      "id": "boundary-9",
+      "kind": null,
+      "args": [
+        "166078091919.46",
+        "166078091919.37"
+      ],
+      "expected": {
+        "exit": 0,
+        "json": {
+          "difference": "0.09",
+          "manual_review": false
+        }
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "{\"difference\": \"0.09\", \"manual_review\": false}\n",
+        "stderr": "",
+        "exception": null
+      },
+      "match": true
+    }
+  },
+  {
+    "id": "boundary-10",
+    "result": "sat",
+    "smt2": "candidate/sym/boundary-10.smt2",
+    "sha256": "ee57e9d11f4353fce9cb3e48277a0097a4b2335108a258623ec454e4c2a84c1f",
+    "witness": [
+      "56089505423.55",
+      "56089505423.45"
+    ],
+    "replay": {
+      "id": "boundary-10",
+      "kind": null,
+      "args": [
+        "56089505423.55",
+        "56089505423.45"
+      ],
+      "expected": {
+        "exit": 0,
+        "json": {
+          "difference": "0.10",
+          "manual_review": false
+        }
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "{\"difference\": \"0.10\", \"manual_review\": false}\n",
+        "stderr": "",
+        "exception": null
+      },
+      "match": true
+    }
+  },
+  {
+    "id": "boundary-11",
+    "result": "sat",
+    "smt2": "candidate/sym/boundary-11.smt2",
+    "sha256": "9f1b62aee7289a1cae449e5f588d5c1362398583c2b7aa82dfc4f86057e6a919",
+    "witness": [
+      "648709173411.84",
+      "648709173411.73"
+    ],
+    "replay": {
+      "id": "boundary-11",
+      "kind": null,
+      "args": [
+        "648709173411.84",
+        "648709173411.73"
+      ],
+      "expected": {
+        "exit": 0,
+        "json": {
+          "difference": "0.11",
+          "manual_review": true
+        }
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "{\"difference\": \"0.11\", \"manual_review\": true}\n",
+        "stderr": "",
+        "exception": null
+      },
+      "match": true
+    }
+  },
+  {
+    "id": "path-0",
+    "result": "sat",
+    "smt2": "candidate/sym/path-0.smt2",
+    "sha256": "833e51f3b74174da0b2773940594f972fba096f643e6bbbfbd9856c072ef5279",
+    "witness": [
+      "0.11",
+      "0.00"
+    ],
+    "predicted_manual_review": true,
+    "trace": [
+      [
+        "abs(difference) > Decimal('0.10')",
+        true
+      ]
+    ],
+    "replay": {
+      "id": "path-0",
+      "kind": null,
+      "args": [
+        "0.11",
+        "0.00"
+      ],
+      "expected": {
+        "exit": 0,
+        "json": {
+          "difference": "0.11",
+          "manual_review": true
+        }
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "{\"difference\": \"0.11\", \"manual_review\": true}\n",
+        "stderr": "",
+        "exception": null
+      },
+      "match": true
+    }
+  },
+  {
+    "id": "path-1",
+    "result": "sat",
+    "smt2": "candidate/sym/path-1.smt2",
+    "sha256": "484604fcb7a178dad9b766556c3cd058946afe63b64e84695ae0c88ca1ba05c1",
+    "witness": [
+      "0.00",
+      "0.00"
+    ],
+    "predicted_manual_review": false,
+    "trace": [
+      [
+        "abs(difference) > Decimal('0.10')",
+        false
+      ]
+    ],
+    "replay": {
+      "id": "path-1",
+      "kind": null,
+      "args": [
+        "0.00",
+        "0.00"
+      ],
+      "expected": {
+        "exit": 0,
+        "json": {
+          "difference": "0.00",
+          "manual_review": false
+        }
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "{\"difference\": \"0.00\", \"manual_review\": false}\n",
+        "stderr": "",
+        "exception": null
+      },
+      "match": true
+    }
+  }
+]

@@ -1,0 +1,286 @@
+[
+  {
+    "id": "delta--11",
+    "kind": "fixed",
+    "args": [
+      "0.89",
+      "1.00"
+    ],
+    "expected": {
+      "exit": 0,
+      "json": {
+        "difference": "-0.11",
+        "manual_review": true
+      }
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "{\"difference\": \"-0.11\", \"manual_review\": true}\n",
+      "stderr": "",
+      "exception": null
+    },
+    "match": true
+  },
+  {
+    "id": "delta--10",
+    "kind": "fixed",
+    "args": [
+      "0.90",
+      "1.00"
+    ],
+    "expected": {
+      "exit": 0,
+      "json": {
+        "difference": "-0.10",
+        "manual_review": false
+      }
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "{\"difference\": \"-0.10\", \"manual_review\": false}\n",
+      "stderr": "",
+      "exception": null
+    },
+    "match": true
+  },
+  {
+    "id": "delta--9",
+    "kind": "fixed",
+    "args": [
+      "0.91",
+      "1.00"
+    ],
+    "expected": {
+      "exit": 0,
+      "json": {
+        "difference": "-0.09",
+        "manual_review": false
+      }
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "{\"difference\": \"-0.09\", \"manual_review\": false}\n",
+      "stderr": "",
+      "exception": null
+    },
+    "match": true
+  },
+  {
+    "id": "delta-0",
+    "kind": "fixed",
+    "args": [
+      "1.00",
+      "1.00"
+    ],
+    "expected": {
+      "exit": 0,
+      "json": {
+        "difference": "0.00",
+        "manual_review": false
+      }
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "{\"difference\": \"0.00\", \"manual_review\": false}\n",
+      "stderr": "",
+      "exception": null
+    },
+    "match": true
+  },
+  {
+    "id": "delta-9",
+    "kind": "fixed",
+    "args": [
+      "1.09",
+      "1.00"
+    ],
+    "expected": {
+      "exit": 0,
+      "json": {
+        "difference": "0.09",
+        "manual_review": false
+      }
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "{\"difference\": \"0.09\", \"manual_review\": false}\n",
+      "stderr": "",
+      "exception": null
+    },
+    "match": true
+  },
+  {
+    "id": "delta-10",
+    "kind": "fixed",
+    "args": [
+      "1.10",
+      "1.00"
+    ],
+    "expected": {
+      "exit": 0,
+      "json": {
+        "difference": "0.10",
+        "manual_review": false
+      }
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "{\"difference\": \"0.10\", \"manual_review\": true}\n",
+      "stderr": "",
+      "exception": null
+    },
+    "match": false
+  },
+  {
+    "id": "delta-11",
+    "kind": "fixed",
+    "args": [
+      "1.11",
+      "1.00"
+    ],
+    "expected": {
+      "exit": 0,
+      "json": {
+        "difference": "0.11",
+        "manual_review": true
+      }
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "{\"difference\": \"0.11\", \"manual_review\": true}\n",
+      "stderr": "",
+      "exception": null
+    },
+    "match": true
+  },
+  {
+    "id": "negative-zero",
+    "kind": "fixed",
+    "args": [
+      "-0.00",
+      "0000.00"
+    ],
+    "expected": {
+      "exit": 0,
+      "json": {
+        "difference": "0.00",
+        "manual_review": false
+      }
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "{\"difference\": \"0.00\", \"manual_review\": false}\n",
+      "stderr": "",
+      "exception": null
+    },
+    "match": true
+  },
+  {
+    "id": "maximum-spread",
+    "kind": "fixed",
+    "args": [
+      "999999999999.99",
+      "-999999999999.99"
+    ],
+    "expected": {
+      "exit": 0,
+      "json": {
+        "difference": "1999999999999.98",
+        "manual_review": true
+      }
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "{\"difference\": \"1999999999999.98\", \"manual_review\": true}\n",
+      "stderr": "",
+      "exception": null
+    },
+    "match": true
+  },
+  {
+    "id": "high-equality",
+    "kind": "fixed",
+    "args": [
+      "999999999998.17",
+      "999999999998.07"
+    ],
+    "expected": {
+      "exit": 0,
+      "json": {
+        "difference": "0.10",
+        "manual_review": false
+      }
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "{\"difference\": \"0.10\", \"manual_review\": true}\n",
+      "stderr": "",
+      "exception": null
+    },
+    "match": false
+  },
+  {
+    "id": "bad-left-precision",
+    "kind": "fixed",
+    "args": [
+      ".1",
+      "0.00"
+    ],
+    "expected": {
+      "exit": 2,
+      "json": {
+        "error": "INVALID_AMOUNT"
+      }
+    },
+    "actual": {
+      "exit": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "exception": null
+    },
+    "match": true
+  },
+  {
+    "id": "bad-right-exponent",
+    "kind": "fixed",
+    "args": [
+      "0.00",
+      "1e0"
+    ],
+    "expected": {
+      "exit": 2,
+      "json": {
+        "error": "INVALID_AMOUNT"
+      }
+    },
+    "actual": {
+      "exit": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "exception": null
+    },
+    "match": true
+  },
+  {
+    "id": "arity",
+    "kind": "fixed",
+    "args": [
+      "1.00",
+      "0.00",
+      "0.00"
+    ],
+    "expected": {
+      "exit": 2,
+      "json": {
+        "error": "INVALID_AMOUNT"
+      }
+    },
+    "actual": {
+      "exit": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "exception": null
+    },
+    "match": true
+  }
+]

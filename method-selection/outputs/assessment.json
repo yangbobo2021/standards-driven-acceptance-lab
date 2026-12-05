@@ -1,0 +1,49 @@
+{
+  "case_id": "RCN-001-METHOD-SELECTION",
+  "profile": "jrt-0364-2026",
+  "reviewer": "Codex, experiment review",
+  "scope": "本地未修改候选，PROJECT.md 的 REQ-01 至 REQ-03，加上本实验明示的范围内模型保证。条件见 MODEL.md。",
+  "candidate_sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+  "checks": [
+    {
+      "requirement": "REQ-01",
+      "status": "pass",
+      "evidence": ["final/candidate/unit.json", "final/candidate/fuzz.jsonl.gz", "final/candidate/formal.json#REQ01-exact-precision-bound", "final/candidate/formal.json#REQ01-signed-two-digit-representation", "../MODEL.md"],
+      "reason": "实测差额格式和符号正确，建模差额及两位表达属性无反例，核对了实际精度与源码对应。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "项目允许的金额域与指定的 CLI 环境。",
+        "reasoning": "极值和负零观察确立实际输出。求解和 Decimal 对应覆盖范围内精度与两位分值表达。",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "REQ-02",
+      "status": "pass",
+      "evidence": ["final/candidate/unit.json", "final/candidate/symbolic.json", "final/candidate/formal.json#REQ02-threshold-violation", "final/rare_negative/symbolic.json#path-1"],
+      "reason": "阈值上下及等号的正负差额实际通过，全域违例查询为 UNSAT。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "所述整数分域中所有双向比较。",
+        "reasoning": "固定例和自动求解后重放的路径能区分目标错误。罕见分支受控版本实际复现漏报。",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "REQ-03",
+      "status": "pass",
+      "evidence": ["initial/candidate/formal.json#REQ03-acceptance-language", "final/language.json#candidate", "final/candidate/symbolic.json", "final/candidate/formal.json#REQ03-dispatch-violation", "final/unicode_digits/fuzz.jsonl.gz"],
+      "reason": "初轮语法查询超时，后续空差异的自动机闭包及实际拒绝观察补齐证据。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "项目允许语法、两侧非法输入和错误输出。",
+        "reasoning": "两台自动机的所有可达配对状态接受性一致。AST 绑定至原拒绝分支，CLI 重放验证实际退出码与错误字段。",
+        "gaps": []
+      }
+    }
+  ],
+  "decision": "pass",
+  "findings": [],
+  "release_eligibility": "eligible",
+  "release_authorization": null
+}

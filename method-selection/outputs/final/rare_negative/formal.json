@@ -1,0 +1,52 @@
+[
+  {
+    "id": "REQ01-exact-precision-bound",
+    "result": "unsat",
+    "smt2": "rare_negative/smt/REQ01-exact-precision-bound.smt2",
+    "sha256": "142a0906ed71562487c5d81a66a4682acc6542fc17f67b1d7a4599af612a0cca"
+  },
+  {
+    "id": "REQ01-signed-two-digit-representation",
+    "result": "unsat",
+    "smt2": "rare_negative/smt/REQ01-signed-two-digit-representation.smt2",
+    "sha256": "3e550fa72bf36460a2b19fa13142f5a9fcf16e01fa5f3137e6bd83cd99a4a745"
+  },
+  {
+    "id": "REQ02-threshold-violation",
+    "result": "sat",
+    "smt2": "rare_negative/smt/REQ02-threshold-violation.smt2",
+    "sha256": "f17acbdb80cdfadc51b941561bf053d9415a1f5befa2d51b157e9e569d05a495",
+    "witness": [
+      "271828182845.90",
+      "271828182846.01"
+    ],
+    "replay": {
+      "id": "REQ02-threshold-violation",
+      "kind": null,
+      "args": [
+        "271828182845.90",
+        "271828182846.01"
+      ],
+      "expected": {
+        "exit": 0,
+        "json": {
+          "difference": "-0.11",
+          "manual_review": true
+        }
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "{\"difference\": \"-0.11\", \"manual_review\": false}\n",
+        "stderr": "",
+        "exception": null
+      },
+      "match": false
+    }
+  },
+  {
+    "id": "REQ03-dispatch-violation",
+    "result": "unsat",
+    "smt2": "rare_negative/smt/REQ03-dispatch-violation.smt2",
+    "sha256": "c83ccaa01cb529b48aa0da9c906d033d442fe35d00685a80a079892ff3cf8b08"
+  }
+]

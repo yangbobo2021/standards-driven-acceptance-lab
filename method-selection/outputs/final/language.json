@@ -1,0 +1,864 @@
+{
+  "method": "product-automaton reachable-state equivalence",
+  "script_sha256": "0cc04529ecf67486c733fe2b02e77cd080b6bb0bbe2b463f2c5f90ce90f39f7f",
+  "alphabet_representatives": {
+    "minus": "-",
+    "dot": ".",
+    "ascii": "0",
+    "unicode_nd": "١",
+    "other": "X"
+  },
+  "unicode_database": "16.0.0",
+  "comparisons": {
+    "candidate": {
+      "candidate_sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+      "status": "equivalent",
+      "examined": [
+        {
+          "implementation_state": "start",
+          "specification_suffixes": [
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00",
+            "00000000.00",
+            "000000000.00",
+            "0000000000.00",
+            "00000000000.00",
+            "000000000000.00",
+            "-0.00",
+            "-00.00",
+            "-000.00",
+            "-0000.00",
+            "-00000.00",
+            "-000000.00",
+            "-0000000.00",
+            "-00000000.00",
+            "-000000000.00",
+            "-0000000000.00",
+            "-00000000000.00",
+            "-000000000000.00"
+          ],
+          "prefix": "",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": "signed",
+          "specification_suffixes": [
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00",
+            "00000000.00",
+            "000000000.00",
+            "0000000000.00",
+            "00000000000.00",
+            "000000000000.00"
+          ],
+          "prefix": "-",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": "dead",
+          "specification_suffixes": [],
+          "prefix": ".",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 1,
+          "specification_suffixes": [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00",
+            "00000000.00",
+            "000000000.00",
+            "0000000000.00",
+            "00000000000.00"
+          ],
+          "prefix": "0",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": "point",
+          "specification_suffixes": [
+            "00"
+          ],
+          "prefix": "0.",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 2,
+          "specification_suffixes": [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00",
+            "00000000.00",
+            "000000000.00",
+            "0000000000.00"
+          ],
+          "prefix": "00",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": "first_fraction",
+          "specification_suffixes": [
+            "0"
+          ],
+          "prefix": "0.0",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 3,
+          "specification_suffixes": [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00",
+            "00000000.00",
+            "000000000.00"
+          ],
+          "prefix": "000",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": "accept",
+          "specification_suffixes": [
+            ""
+          ],
+          "prefix": "0.00",
+          "accepts": [
+            true,
+            true
+          ]
+        },
+        {
+          "implementation_state": 4,
+          "specification_suffixes": [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00",
+            "00000000.00"
+          ],
+          "prefix": "0000",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 5,
+          "specification_suffixes": [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00"
+          ],
+          "prefix": "00000",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 6,
+          "specification_suffixes": [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00"
+          ],
+          "prefix": "000000",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 7,
+          "specification_suffixes": [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00"
+          ],
+          "prefix": "0000000",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 8,
+          "specification_suffixes": [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00"
+          ],
+          "prefix": "00000000",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 9,
+          "specification_suffixes": [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00"
+          ],
+          "prefix": "000000000",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 10,
+          "specification_suffixes": [
+            ".00",
+            "0.00",
+            "00.00"
+          ],
+          "prefix": "0000000000",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 11,
+          "specification_suffixes": [
+            ".00",
+            "0.00"
+          ],
+          "prefix": "00000000000",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 12,
+          "specification_suffixes": [
+            ".00"
+          ],
+          "prefix": "000000000000",
+          "accepts": [
+            false,
+            false
+          ]
+        }
+      ],
+      "transitions": 90
+    },
+    "unicode_digits": {
+      "candidate_sha256": "61d0c49dd9d259908a66178caa0f4f4bbb9d5a3fe1e644fef45d02852a0555d2",
+      "status": "different",
+      "witness": "0.0١",
+      "cli_replay": {
+        "id": "REQ03-lexical-witness",
+        "kind": null,
+        "args": [
+          "0.0١",
+          "0.00"
+        ],
+        "expected": {
+          "exit": 2,
+          "json": {
+            "error": "INVALID_AMOUNT"
+          }
+        },
+        "actual": {
+          "exit": 0,
+          "stdout": "{\"difference\": \"0.01\", \"manual_review\": false}\n",
+          "stderr": "",
+          "exception": null
+        },
+        "match": false
+      },
+      "examined": [
+        {
+          "implementation_state": "start",
+          "specification_suffixes": [
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00",
+            "00000000.00",
+            "000000000.00",
+            "0000000000.00",
+            "00000000000.00",
+            "000000000000.00",
+            "-0.00",
+            "-00.00",
+            "-000.00",
+            "-0000.00",
+            "-00000.00",
+            "-000000.00",
+            "-0000000.00",
+            "-00000000.00",
+            "-000000000.00",
+            "-0000000000.00",
+            "-00000000000.00",
+            "-000000000000.00"
+          ],
+          "prefix": "",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": "signed",
+          "specification_suffixes": [
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00",
+            "00000000.00",
+            "000000000.00",
+            "0000000000.00",
+            "00000000000.00",
+            "000000000000.00"
+          ],
+          "prefix": "-",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": "dead",
+          "specification_suffixes": [],
+          "prefix": ".",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 1,
+          "specification_suffixes": [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00",
+            "00000000.00",
+            "000000000.00",
+            "0000000000.00",
+            "00000000000.00"
+          ],
+          "prefix": "0",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 1,
+          "specification_suffixes": [],
+          "prefix": "١",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": "point",
+          "specification_suffixes": [
+            "00"
+          ],
+          "prefix": "0.",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 2,
+          "specification_suffixes": [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00",
+            "00000000.00",
+            "000000000.00",
+            "0000000000.00"
+          ],
+          "prefix": "00",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 2,
+          "specification_suffixes": [],
+          "prefix": "0١",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": "point",
+          "specification_suffixes": [],
+          "prefix": "١.",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": "first_fraction",
+          "specification_suffixes": [
+            "0"
+          ],
+          "prefix": "0.0",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": "first_fraction",
+          "specification_suffixes": [],
+          "prefix": "0.١",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 3,
+          "specification_suffixes": [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00",
+            "00000000.00",
+            "000000000.00"
+          ],
+          "prefix": "000",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 3,
+          "specification_suffixes": [],
+          "prefix": "00١",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": "accept",
+          "specification_suffixes": [
+            ""
+          ],
+          "prefix": "0.00",
+          "accepts": [
+            true,
+            true
+          ]
+        },
+        {
+          "implementation_state": "accept",
+          "specification_suffixes": [],
+          "prefix": "0.0١",
+          "accepts": [
+            true,
+            false
+          ]
+        }
+      ],
+      "transitions": 70
+    },
+    "rare_negative": {
+      "candidate_sha256": "0bdd62f1e2d8256b6c0ca00820b62a3f624685d5394202f847b22be5ccec908d",
+      "status": "equivalent",
+      "examined": [
+        {
+          "implementation_state": "start",
+          "specification_suffixes": [
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00",
+            "00000000.00",
+            "000000000.00",
+            "0000000000.00",
+            "00000000000.00",
+            "000000000000.00",
+            "-0.00",
+            "-00.00",
+            "-000.00",
+            "-0000.00",
+            "-00000.00",
+            "-000000.00",
+            "-0000000.00",
+            "-00000000.00",
+            "-000000000.00",
+            "-0000000000.00",
+            "-00000000000.00",
+            "-000000000000.00"
+          ],
+          "prefix": "",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": "signed",
+          "specification_suffixes": [
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00",
+            "00000000.00",
+            "000000000.00",
+            "0000000000.00",
+            "00000000000.00",
+            "000000000000.00"
+          ],
+          "prefix": "-",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": "dead",
+          "specification_suffixes": [],
+          "prefix": ".",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 1,
+          "specification_suffixes": [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00",
+            "00000000.00",
+            "000000000.00",
+            "0000000000.00",
+            "00000000000.00"
+          ],
+          "prefix": "0",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": "point",
+          "specification_suffixes": [
+            "00"
+          ],
+          "prefix": "0.",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 2,
+          "specification_suffixes": [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00",
+            "00000000.00",
+            "000000000.00",
+            "0000000000.00"
+          ],
+          "prefix": "00",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": "first_fraction",
+          "specification_suffixes": [
+            "0"
+          ],
+          "prefix": "0.0",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 3,
+          "specification_suffixes": [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00",
+            "00000000.00",
+            "000000000.00"
+          ],
+          "prefix": "000",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": "accept",
+          "specification_suffixes": [
+            ""
+          ],
+          "prefix": "0.00",
+          "accepts": [
+            true,
+            true
+          ]
+        },
+        {
+          "implementation_state": 4,
+          "specification_suffixes": [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00",
+            "00000000.00"
+          ],
+          "prefix": "0000",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 5,
+          "specification_suffixes": [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00"
+          ],
+          "prefix": "00000",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 6,
+          "specification_suffixes": [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00"
+          ],
+          "prefix": "000000",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 7,
+          "specification_suffixes": [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00"
+          ],
+          "prefix": "0000000",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 8,
+          "specification_suffixes": [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00"
+          ],
+          "prefix": "00000000",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 9,
+          "specification_suffixes": [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00"
+          ],
+          "prefix": "000000000",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 10,
+          "specification_suffixes": [
+            ".00",
+            "0.00",
+            "00.00"
+          ],
+          "prefix": "0000000000",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 11,
+          "specification_suffixes": [
+            ".00",
+            "0.00"
+          ],
+          "prefix": "00000000000",
+          "accepts": [
+            false,
+            false
+          ]
+        },
+        {
+          "implementation_state": 12,
+          "specification_suffixes": [
+            ".00"
+          ],
+          "prefix": "000000000000",
+          "accepts": [
+            false,
+            false
+          ]
+        }
+      ],
+      "transitions": 90
+    }
+  }
+}
