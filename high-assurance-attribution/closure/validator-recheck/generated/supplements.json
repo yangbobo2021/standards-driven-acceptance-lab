@@ -1,0 +1,415 @@
+{
+  "ecu-fixed-00": {
+    "configuration": {
+      "binding": {
+        "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+        "observation": "/observation",
+        "observation_sha256": "166537be75805ea87b80be089a84e85e2841e10df9e8590e6ef92706d4b45178",
+        "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-fixed-00",
+        "receipt_sha256": "83c2509ef7f19d4a91a97742d06fabad97416e483d1cdc2bf6a87e230297cc08",
+        "run_id": "ecu-fixed-00",
+        "target": "ECU-SIM-A",
+        "verifier": "lab-deterministic-replay"
+      },
+      "kind": "configuration",
+      "payload": {
+        "artifact": "high-assurance-attribution/closure/generated/config-fixed.json",
+        "freshness_mode": "strict",
+        "sha256": "2568f32f13ee72398c22a21a44640e3dfabb6ae856ffa771a6b41df3dc64c0b6"
+      }
+    },
+    "dependency": {
+      "binding": {
+        "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+        "observation": "/observation",
+        "observation_sha256": "166537be75805ea87b80be089a84e85e2841e10df9e8590e6ef92706d4b45178",
+        "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-fixed-00",
+        "receipt_sha256": "83c2509ef7f19d4a91a97742d06fabad97416e483d1cdc2bf6a87e230297cc08",
+        "run_id": "ecu-fixed-00",
+        "target": "ECU-SIM-A",
+        "verifier": "lab-deterministic-replay"
+      },
+      "kind": "dependency",
+      "payload": {
+        "artifact": "high-assurance-stage-regression/native/auto/build/current/lamp_status",
+        "sha256": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db"
+      }
+    },
+    "exchange": {
+      "binding": {
+        "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+        "observation": "/observation",
+        "observation_sha256": "166537be75805ea87b80be089a84e85e2841e10df9e8590e6ef92706d4b45178",
+        "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-fixed-00",
+        "receipt_sha256": "83c2509ef7f19d4a91a97742d06fabad97416e483d1cdc2bf6a87e230297cc08",
+        "run_id": "ecu-fixed-00",
+        "target": "ECU-SIM-A",
+        "verifier": "lab-deterministic-replay"
+      },
+      "kind": "exchange",
+      "payload": {
+        "inputs": [
+          "0",
+          "0"
+        ],
+        "provider": "high-assurance-stage-regression/native/auto/build/current/lamp_status",
+        "returncode": 0,
+        "stdout": "0\n"
+      }
+    }
+  },
+  "ecu-fixed-01": {
+    "configuration": {
+      "binding": {
+        "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+        "observation": "/observation",
+        "observation_sha256": "75bcadc6c4aeb9a942c3c75c1246318a0bdb12622dab7aa9a28261d0b451e6ba",
+        "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-fixed-01",
+        "receipt_sha256": "83c2509ef7f19d4a91a97742d06fabad97416e483d1cdc2bf6a87e230297cc08",
+        "run_id": "ecu-fixed-01",
+        "target": "ECU-SIM-A",
+        "verifier": "lab-deterministic-replay"
+      },
+      "kind": "configuration",
+      "payload": {
+        "artifact": "high-assurance-attribution/closure/generated/config-fixed.json",
+        "freshness_mode": "strict",
+        "sha256": "2568f32f13ee72398c22a21a44640e3dfabb6ae856ffa771a6b41df3dc64c0b6"
+      }
+    },
+    "dependency": {
+      "binding": {
+        "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+        "observation": "/observation",
+        "observation_sha256": "75bcadc6c4aeb9a942c3c75c1246318a0bdb12622dab7aa9a28261d0b451e6ba",
+        "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-fixed-01",
+        "receipt_sha256": "83c2509ef7f19d4a91a97742d06fabad97416e483d1cdc2bf6a87e230297cc08",
+        "run_id": "ecu-fixed-01",
+        "target": "ECU-SIM-A",
+        "verifier": "lab-deterministic-replay"
+      },
+      "kind": "dependency",
+      "payload": {
+        "artifact": "high-assurance-stage-regression/native/auto/build/current/lamp_status",
+        "sha256": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db"
+      }
+    },
+    "exchange": {
+      "binding": {
+        "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+        "observation": "/observation",
+        "observation_sha256": "75bcadc6c4aeb9a942c3c75c1246318a0bdb12622dab7aa9a28261d0b451e6ba",
+        "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-fixed-01",
+        "receipt_sha256": "83c2509ef7f19d4a91a97742d06fabad97416e483d1cdc2bf6a87e230297cc08",
+        "run_id": "ecu-fixed-01",
+        "target": "ECU-SIM-A",
+        "verifier": "lab-deterministic-replay"
+      },
+      "kind": "exchange",
+      "payload": {
+        "inputs": [
+          "0",
+          "1"
+        ],
+        "provider": "high-assurance-stage-regression/native/auto/build/current/lamp_status",
+        "returncode": 0,
+        "stdout": "0\n"
+      }
+    }
+  },
+  "ecu-fixed-10": {
+    "configuration": {
+      "binding": {
+        "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+        "observation": "/observation",
+        "observation_sha256": "a81b2e563be19a6c5ab88afb83458d4f7d42a44a291e23653184c094f3bc1221",
+        "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-fixed-10",
+        "receipt_sha256": "83c2509ef7f19d4a91a97742d06fabad97416e483d1cdc2bf6a87e230297cc08",
+        "run_id": "ecu-fixed-10",
+        "target": "ECU-SIM-A",
+        "verifier": "lab-deterministic-replay"
+      },
+      "kind": "configuration",
+      "payload": {
+        "artifact": "high-assurance-attribution/closure/generated/config-fixed.json",
+        "freshness_mode": "strict",
+        "sha256": "2568f32f13ee72398c22a21a44640e3dfabb6ae856ffa771a6b41df3dc64c0b6"
+      }
+    },
+    "dependency": {
+      "binding": {
+        "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+        "observation": "/observation",
+        "observation_sha256": "a81b2e563be19a6c5ab88afb83458d4f7d42a44a291e23653184c094f3bc1221",
+        "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-fixed-10",
+        "receipt_sha256": "83c2509ef7f19d4a91a97742d06fabad97416e483d1cdc2bf6a87e230297cc08",
+        "run_id": "ecu-fixed-10",
+        "target": "ECU-SIM-A",
+        "verifier": "lab-deterministic-replay"
+      },
+      "kind": "dependency",
+      "payload": {
+        "artifact": "high-assurance-stage-regression/native/auto/build/current/lamp_status",
+        "sha256": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db"
+      }
+    },
+    "exchange": {
+      "binding": {
+        "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+        "observation": "/observation",
+        "observation_sha256": "a81b2e563be19a6c5ab88afb83458d4f7d42a44a291e23653184c094f3bc1221",
+        "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-fixed-10",
+        "receipt_sha256": "83c2509ef7f19d4a91a97742d06fabad97416e483d1cdc2bf6a87e230297cc08",
+        "run_id": "ecu-fixed-10",
+        "target": "ECU-SIM-A",
+        "verifier": "lab-deterministic-replay"
+      },
+      "kind": "exchange",
+      "payload": {
+        "inputs": [
+          "1",
+          "0"
+        ],
+        "provider": "high-assurance-stage-regression/native/auto/build/current/lamp_status",
+        "returncode": 0,
+        "stdout": "0\n"
+      }
+    }
+  },
+  "ecu-fixed-11": {
+    "configuration": {
+      "binding": {
+        "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+        "observation": "/observation",
+        "observation_sha256": "48372b7aa732b0df7f81fbcf99609fce5c29dbe71f79b02c7cb3add1abd58332",
+        "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-fixed-11",
+        "receipt_sha256": "83c2509ef7f19d4a91a97742d06fabad97416e483d1cdc2bf6a87e230297cc08",
+        "run_id": "ecu-fixed-11",
+        "target": "ECU-SIM-A",
+        "verifier": "lab-deterministic-replay"
+      },
+      "kind": "configuration",
+      "payload": {
+        "artifact": "high-assurance-attribution/closure/generated/config-fixed.json",
+        "freshness_mode": "strict",
+        "sha256": "2568f32f13ee72398c22a21a44640e3dfabb6ae856ffa771a6b41df3dc64c0b6"
+      }
+    },
+    "dependency": {
+      "binding": {
+        "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+        "observation": "/observation",
+        "observation_sha256": "48372b7aa732b0df7f81fbcf99609fce5c29dbe71f79b02c7cb3add1abd58332",
+        "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-fixed-11",
+        "receipt_sha256": "83c2509ef7f19d4a91a97742d06fabad97416e483d1cdc2bf6a87e230297cc08",
+        "run_id": "ecu-fixed-11",
+        "target": "ECU-SIM-A",
+        "verifier": "lab-deterministic-replay"
+      },
+      "kind": "dependency",
+      "payload": {
+        "artifact": "high-assurance-stage-regression/native/auto/build/current/lamp_status",
+        "sha256": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db"
+      }
+    },
+    "exchange": {
+      "binding": {
+        "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+        "observation": "/observation",
+        "observation_sha256": "48372b7aa732b0df7f81fbcf99609fce5c29dbe71f79b02c7cb3add1abd58332",
+        "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-fixed-11",
+        "receipt_sha256": "83c2509ef7f19d4a91a97742d06fabad97416e483d1cdc2bf6a87e230297cc08",
+        "run_id": "ecu-fixed-11",
+        "target": "ECU-SIM-A",
+        "verifier": "lab-deterministic-replay"
+      },
+      "kind": "exchange",
+      "payload": {
+        "inputs": [
+          "1",
+          "1"
+        ],
+        "provider": "high-assurance-stage-regression/native/auto/build/current/lamp_status",
+        "returncode": 0,
+        "stdout": "1\n"
+      }
+    }
+  },
+  "ecu-old-config-11": {
+    "configuration": {
+      "binding": {
+        "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+        "observation": "/observation",
+        "observation_sha256": "48372b7aa732b0df7f81fbcf99609fce5c29dbe71f79b02c7cb3add1abd58332",
+        "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-old-config-11",
+        "receipt_sha256": "83c2509ef7f19d4a91a97742d06fabad97416e483d1cdc2bf6a87e230297cc08",
+        "run_id": "ecu-old-config-11",
+        "target": "ECU-SIM-A",
+        "verifier": "lab-deterministic-replay"
+      },
+      "kind": "configuration",
+      "payload": {
+        "artifact": "high-assurance-attribution/closure/generated/config-before.json",
+        "freshness_mode": "ignore",
+        "sha256": "46bb8bac17b66b8e2947691c92c67ad860ef652964364f32395ea6d7f8db6a4f"
+      }
+    },
+    "dependency": {
+      "binding": {
+        "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+        "observation": "/observation",
+        "observation_sha256": "48372b7aa732b0df7f81fbcf99609fce5c29dbe71f79b02c7cb3add1abd58332",
+        "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-old-config-11",
+        "receipt_sha256": "83c2509ef7f19d4a91a97742d06fabad97416e483d1cdc2bf6a87e230297cc08",
+        "run_id": "ecu-old-config-11",
+        "target": "ECU-SIM-A",
+        "verifier": "lab-deterministic-replay"
+      },
+      "kind": "dependency",
+      "payload": {
+        "artifact": "high-assurance-stage-regression/native/auto/build/current/lamp_status",
+        "sha256": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db"
+      }
+    },
+    "exchange": {
+      "binding": {
+        "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+        "observation": "/observation",
+        "observation_sha256": "48372b7aa732b0df7f81fbcf99609fce5c29dbe71f79b02c7cb3add1abd58332",
+        "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-old-config-11",
+        "receipt_sha256": "83c2509ef7f19d4a91a97742d06fabad97416e483d1cdc2bf6a87e230297cc08",
+        "run_id": "ecu-old-config-11",
+        "target": "ECU-SIM-A",
+        "verifier": "lab-deterministic-replay"
+      },
+      "kind": "exchange",
+      "payload": {
+        "inputs": [
+          "1",
+          "1"
+        ],
+        "provider": "high-assurance-stage-regression/native/auto/build/current/lamp_status",
+        "returncode": 0,
+        "stdout": "1\n"
+      }
+    }
+  },
+  "ecu-supplement-other-run": {
+    "configuration": {
+      "binding": {
+        "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+        "observation": "/observation",
+        "observation_sha256": "472af8cb7aef2ee67045f378c84532cd050fad595f9e8602c96dcccb0115eb74",
+        "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-supplement-other-run",
+        "receipt_sha256": "83c2509ef7f19d4a91a97742d06fabad97416e483d1cdc2bf6a87e230297cc08",
+        "run_id": "ecu-supplement-other-run",
+        "target": "ECU-SIM-A",
+        "verifier": "lab-deterministic-replay"
+      },
+      "kind": "configuration",
+      "payload": {
+        "artifact": "high-assurance-attribution/closure/generated/config-before.json",
+        "freshness_mode": "ignore",
+        "sha256": "46bb8bac17b66b8e2947691c92c67ad860ef652964364f32395ea6d7f8db6a4f"
+      }
+    },
+    "dependency": {
+      "binding": {
+        "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+        "observation": "/observation",
+        "observation_sha256": "472af8cb7aef2ee67045f378c84532cd050fad595f9e8602c96dcccb0115eb74",
+        "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-supplement-other-run",
+        "receipt_sha256": "83c2509ef7f19d4a91a97742d06fabad97416e483d1cdc2bf6a87e230297cc08",
+        "run_id": "ecu-supplement-other-run",
+        "target": "ECU-SIM-A",
+        "verifier": "lab-deterministic-replay"
+      },
+      "kind": "dependency",
+      "payload": {
+        "artifact": "high-assurance-stage-regression/native/auto/build/current/lamp_status",
+        "sha256": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db"
+      }
+    },
+    "exchange": {
+      "binding": {
+        "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+        "observation": "/observation",
+        "observation_sha256": "472af8cb7aef2ee67045f378c84532cd050fad595f9e8602c96dcccb0115eb74",
+        "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-supplement-other-run",
+        "receipt_sha256": "83c2509ef7f19d4a91a97742d06fabad97416e483d1cdc2bf6a87e230297cc08",
+        "run_id": "ecu-supplement-other-run",
+        "target": "ECU-SIM-A",
+        "verifier": "lab-deterministic-replay"
+      },
+      "kind": "exchange",
+      "payload": {
+        "inputs": [
+          "1",
+          "1"
+        ],
+        "provider": "high-assurance-stage-regression/native/auto/build/current/lamp_status",
+        "returncode": 0,
+        "stdout": "1\n"
+      }
+    }
+  },
+  "ecu-supplement-reproduction": {
+    "configuration": {
+      "binding": {
+        "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+        "observation": "/observation",
+        "observation_sha256": "472af8cb7aef2ee67045f378c84532cd050fad595f9e8602c96dcccb0115eb74",
+        "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-supplement-reproduction",
+        "receipt_sha256": "83c2509ef7f19d4a91a97742d06fabad97416e483d1cdc2bf6a87e230297cc08",
+        "run_id": "ecu-supplement-reproduction",
+        "target": "ECU-SIM-A",
+        "verifier": "lab-deterministic-replay"
+      },
+      "kind": "configuration",
+      "payload": {
+        "artifact": "high-assurance-attribution/closure/generated/config-before.json",
+        "freshness_mode": "ignore",
+        "sha256": "46bb8bac17b66b8e2947691c92c67ad860ef652964364f32395ea6d7f8db6a4f"
+      }
+    },
+    "dependency": {
+      "binding": {
+        "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+        "observation": "/observation",
+        "observation_sha256": "472af8cb7aef2ee67045f378c84532cd050fad595f9e8602c96dcccb0115eb74",
+        "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-supplement-reproduction",
+        "receipt_sha256": "83c2509ef7f19d4a91a97742d06fabad97416e483d1cdc2bf6a87e230297cc08",
+        "run_id": "ecu-supplement-reproduction",
+        "target": "ECU-SIM-A",
+        "verifier": "lab-deterministic-replay"
+      },
+      "kind": "dependency",
+      "payload": {
+        "artifact": "high-assurance-stage-regression/native/auto/build/current/lamp_status",
+        "sha256": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db"
+      }
+    },
+    "exchange": {
+      "binding": {
+        "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+        "observation": "/observation",
+        "observation_sha256": "472af8cb7aef2ee67045f378c84532cd050fad595f9e8602c96dcccb0115eb74",
+        "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-supplement-reproduction",
+        "receipt_sha256": "83c2509ef7f19d4a91a97742d06fabad97416e483d1cdc2bf6a87e230297cc08",
+        "run_id": "ecu-supplement-reproduction",
+        "target": "ECU-SIM-A",
+        "verifier": "lab-deterministic-replay"
+      },
+      "kind": "exchange",
+      "payload": {
+        "inputs": [
+          "1",
+          "1"
+        ],
+        "provider": "high-assurance-stage-regression/native/auto/build/current/lamp_status",
+        "returncode": 0,
+        "stdout": "1\n"
+      }
+    }
+  }
+}

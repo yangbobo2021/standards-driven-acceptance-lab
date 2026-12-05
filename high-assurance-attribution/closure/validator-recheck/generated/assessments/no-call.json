@@ -1,0 +1,159 @@
+{
+  "case_id": "no-call",
+  "checks": [
+    {
+      "evidence": [
+        "high-assurance-attribution/closure/validator-recheck/generated/retest-plan.json#/ecu",
+        "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-fixed-00",
+        "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-fixed-01",
+        "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-fixed-10",
+        "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-fixed-11"
+      ],
+      "evidence_sufficiency": {
+        "covered": "四个有效性和新鲜度组合",
+        "gaps": [],
+        "reasoning": "同一制品和提供方，新实效配置及调用参数已逐组绑定。",
+        "status": "sufficient"
+      },
+      "reason": "原触发和相邻状态的实测结果符合冻结判据。",
+      "requirement": "ecu-cause-unknown",
+      "status": "pass"
+    }
+  ],
+  "decision": "pass",
+  "evidence_conflicts": [],
+  "findings": [],
+  "profile": "iso-26262-6-lab-project-mapping",
+  "release_authorization": null,
+  "release_eligibility": "eligible",
+  "retest": {
+    "findings": [
+      {
+        "diagnosis": {
+          "execution": {
+            "candidate": "/candidate",
+            "candidate_artifact": "/artifact",
+            "inputs": "/inputs",
+            "observation": "/observation",
+            "output": "/stdout",
+            "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-supplement-reproduction",
+            "run_id": "/run_id",
+            "target": "/target",
+            "verifier": "/verifier"
+          },
+          "supplements": {
+            "configuration": "high-assurance-attribution/closure/validator-recheck/generated/supplements.json#/ecu-supplement-reproduction/configuration",
+            "dependency": "high-assurance-attribution/closure/validator-recheck/generated/supplements.json#/ecu-supplement-reproduction/dependency"
+          }
+        },
+        "id": "ecu-cause-unknown",
+        "plan": "high-assurance-attribution/closure/validator-recheck/generated/retest-plan.json#/ecu",
+        "runs": {
+          "invalid-fresh": {
+            "execution": {
+              "candidate": "/candidate",
+              "candidate_artifact": "/artifact",
+              "inputs": "/inputs",
+              "observation": "/observation",
+              "output": "/stdout",
+              "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-fixed-01",
+              "run_id": "/run_id",
+              "target": "/target",
+              "verifier": "/verifier"
+            },
+            "supplements": {
+              "configuration": "high-assurance-attribution/closure/validator-recheck/generated/supplements.json#/ecu-fixed-01/configuration",
+              "dependency": "high-assurance-attribution/closure/validator-recheck/generated/supplements.json#/ecu-fixed-01/dependency",
+              "exchange": "high-assurance-attribution/closure/validator-recheck/generated/supplements.json#/ecu-fixed-01/exchange"
+            }
+          },
+          "invalid-stale": {
+            "execution": {
+              "candidate": "/candidate",
+              "candidate_artifact": "/artifact",
+              "inputs": "/inputs",
+              "observation": "/observation",
+              "output": "/stdout",
+              "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-fixed-00",
+              "run_id": "/run_id",
+              "target": "/target",
+              "verifier": "/verifier"
+            },
+            "supplements": {
+              "configuration": "high-assurance-attribution/closure/validator-recheck/generated/supplements.json#/ecu-fixed-00/configuration",
+              "dependency": "high-assurance-attribution/closure/validator-recheck/generated/supplements.json#/ecu-fixed-00/dependency",
+              "exchange": "high-assurance-attribution/closure/validator-recheck/generated/supplements.json#/ecu-fixed-00/exchange"
+            }
+          },
+          "original": {
+            "execution": {
+              "candidate": "/candidate",
+              "candidate_artifact": "/artifact",
+              "inputs": "/inputs",
+              "observation": "/observation",
+              "output": "/stdout",
+              "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-fixed-10",
+              "run_id": "/run_id",
+              "target": "/target",
+              "verifier": "/verifier"
+            },
+            "supplements": {
+              "configuration": "high-assurance-attribution/closure/validator-recheck/generated/supplements.json#/ecu-fixed-10/configuration",
+              "dependency": "high-assurance-attribution/closure/validator-recheck/generated/supplements.json#/ecu-fixed-10/dependency",
+              "exchange": "high-assurance-attribution/closure/validator-recheck/generated/supplements.json#/ecu-fixed-10/exchange"
+            }
+          },
+          "valid-fresh": {
+            "execution": {
+              "candidate": "/candidate",
+              "candidate_artifact": "/artifact",
+              "inputs": "/inputs",
+              "observation": "/observation",
+              "output": "/stdout",
+              "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-fixed-11",
+              "run_id": "/run_id",
+              "target": "/target",
+              "verifier": "/verifier"
+            },
+            "supplements": {
+              "configuration": "high-assurance-attribution/closure/validator-recheck/generated/supplements.json#/ecu-fixed-11/configuration",
+              "dependency": "high-assurance-attribution/closure/validator-recheck/generated/supplements.json#/ecu-fixed-11/dependency",
+              "exchange": "high-assurance-attribution/closure/validator-recheck/generated/supplements.json#/ecu-fixed-11/exchange"
+            }
+          }
+        },
+        "status": "closed"
+      }
+    ],
+    "prior": "high-assurance-attribution/generated/assessments/ecu-cause-unknown.json"
+  },
+  "reviewer": "lab-deterministic",
+  "schema_version": 2,
+  "scope": {
+    "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+    "claim": "只关闭 ECU-SIM-A 集成入口的陈旧状态判断发现，运行配置绑定到当前定向复验。",
+    "environment": "ECU-SIM-A",
+    "standard": "ISO 26262-6:2018（实验项目映射）"
+  },
+  "scope_review": {
+    "frozen_plan": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+    "obligations": [
+      {
+        "applicability": "required",
+        "basis": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+        "id": "ecu-cause-unknown",
+        "reason": "集成候选的原始边界结果 1 违反批准预期 0。",
+        "reference": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+        "route": "planned"
+      }
+    ],
+    "reason": "按已冻结模拟项目判据核对。",
+    "sources": [
+      "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+      "high-assurance-attribution/generated/ecu-approved.json#/gateway",
+      "high-assurance-attribution/closure/validator-recheck/generated/retest-plan.json#/ecu",
+      "high-assurance-attribution/closure/validator-recheck/generated/retest-plan.json#/ecu"
+    ],
+    "status": "complete"
+  }
+}

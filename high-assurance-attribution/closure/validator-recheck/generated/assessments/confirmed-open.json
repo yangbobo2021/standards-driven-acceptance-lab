@@ -1,0 +1,102 @@
+{
+  "case_id": "confirmed-open",
+  "checks": [
+    {
+      "evidence": [
+        "high-assurance-attribution/closure/generated/runs.json#/ecu-supplement-reproduction",
+        "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-reproduction/configuration",
+        "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-reproduction/dependency",
+        "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-reproduction/exchange"
+      ],
+      "evidence_sufficiency": {
+        "covered": "集成候选的原始边界结果 1 违反批准预期 0。",
+        "gaps": [],
+        "reasoning": "实效 ignore 配置把网关收到的 1,0 改为 1,1 后调用原定提供方，提供方返回 1。",
+        "status": "sufficient"
+      },
+      "reason": "实效 ignore 配置把网关收到的 1,0 改为 1,1 后调用原定提供方，提供方返回 1。",
+      "requirement": "ecu-cause-unknown",
+      "status": "fail"
+    }
+  ],
+  "decision": "fail",
+  "evidence_conflicts": [],
+  "findings": [
+    {
+      "basis": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+      "category": "other_violation",
+      "evidence": [
+        "high-assurance-attribution/closure/generated/runs.json#/ecu-supplement-reproduction",
+        "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-reproduction/configuration",
+        "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-reproduction/dependency",
+        "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-reproduction/exchange"
+      ],
+      "fix": "将部署配置设为 strict，原制品和依赖保持固定，定向复验四个有效性与新鲜度组合。",
+      "id": "ecu-cause-unknown",
+      "impact": "阻断当前声明范围内的交付。",
+      "kind": "fail",
+      "location": "high-assurance-attribution/closure/generated/supplements.json#/ecu-supplement-reproduction/configuration/payload/freshness_mode",
+      "observed": "实效 ignore 配置把网关收到的 1,0 改为 1,1 后调用原定提供方，提供方返回 1。",
+      "requirement": "ecu-cause-unknown"
+    }
+  ],
+  "profile": "iso-26262-6-lab-project-mapping",
+  "release_authorization": null,
+  "release_eligibility": "blocked",
+  "retest": {
+    "findings": [
+      {
+        "diagnosis": {
+          "execution": {
+            "candidate": "/candidate",
+            "candidate_artifact": "/artifact",
+            "inputs": "/inputs",
+            "observation": "/observation",
+            "output": "/stdout",
+            "receipt": "high-assurance-attribution/closure/validator-recheck/generated/runs.json#/ecu-supplement-reproduction",
+            "run_id": "/run_id",
+            "target": "/target",
+            "verifier": "/verifier"
+          },
+          "supplements": {
+            "configuration": "high-assurance-attribution/closure/validator-recheck/generated/supplements.json#/ecu-supplement-reproduction/configuration",
+            "dependency": "high-assurance-attribution/closure/validator-recheck/generated/supplements.json#/ecu-supplement-reproduction/dependency",
+            "exchange": "high-assurance-attribution/closure/validator-recheck/generated/supplements.json#/ecu-supplement-reproduction/exchange"
+          }
+        },
+        "id": "ecu-cause-unknown",
+        "plan": "high-assurance-attribution/closure/validator-recheck/generated/retest-plan.json#/ecu",
+        "status": "open"
+      }
+    ],
+    "prior": "high-assurance-attribution/generated/assessments/ecu-cause-unknown.json"
+  },
+  "reviewer": "lab-deterministic",
+  "schema_version": 2,
+  "scope": {
+    "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+    "claim": "集成候选的原始边界结果 1 违反批准预期 0。",
+    "environment": "ECU-SIM-A",
+    "standard": "ISO 26262-6:2018（实验项目映射）"
+  },
+  "scope_review": {
+    "frozen_plan": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+    "obligations": [
+      {
+        "applicability": "required",
+        "basis": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+        "id": "ecu-cause-unknown",
+        "reason": "集成候选的原始边界结果 1 违反批准预期 0。",
+        "reference": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+        "route": "planned"
+      }
+    ],
+    "reason": "按已冻结模拟项目判据核对。",
+    "sources": [
+      "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+      "high-assurance-attribution/generated/ecu-approved.json#/gateway",
+      "high-assurance-attribution/closure/validator-recheck/generated/retest-plan.json#/ecu"
+    ],
+    "status": "complete"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "ecu": {
+    "diagnostic_supplements": [
+      "configuration",
+      "dependency",
+      "exchange"
+    ],
+    "finding_id": "ecu-cause-unknown",
+    "fixed_candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+    "original_target": "/target",
+    "retest_supplements": [
+      "configuration",
+      "dependency",
+      "exchange"
+    ],
+    "scenarios": {
+      "invalid-fresh": {
+        "expected": "0\n",
+        "inputs": [
+          "0",
+          "1"
+        ]
+      },
+      "invalid-stale": {
+        "expected": "0\n",
+        "inputs": [
+          "0",
+          "0"
+        ]
+      },
+      "original": {
+        "expected": "0\n",
+        "inputs": [
+          "1",
+          "0"
+        ]
+      },
+      "valid-fresh": {
+        "expected": "1\n",
+        "inputs": [
+          "1",
+          "1"
+        ]
+      }
+    },
+    "target": "ECU-SIM-A",
+    "versions": {
+      "configuration": "2568f32f13ee72398c22a21a44640e3dfabb6ae856ffa771a6b41df3dc64c0b6",
+      "dependency": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db"
+    }
+  }
+}

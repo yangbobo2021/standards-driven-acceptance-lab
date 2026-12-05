@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[ECU 关闭规则的校验器回归](high-assurance-attribution/closure/validator-recheck/REPORT.md)用实际收据验证同次运行绑定、原触发重放和修复配置摘要，并拦下十份错误关闭报告。
+
 [ECU 集成行为违约的补证与关闭](high-assurance-attribution/closure/REPORT.md)逐份核对配置、依赖和调用证据，用同候选的不同运行做错绑对照，再实跑配置修复的定向复验。
 
 [ECU、NASA 和 FAA 的归因复跑](high-assurance-attribution/REPORT.md)核对代码缺陷、覆盖证据不足、流程违约，以及已确认行为违约但缺少同次配置和依赖证据的对照。

@@ -1,0 +1,107 @@
+{
+  "ecu-fixed-00": {
+    "artifact": "high-assurance-attribution/generated/gateway-manifest.json",
+    "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+    "observation": {
+      "inputs": [
+        "0",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "0\n"
+    },
+    "run_id": "ecu-fixed-00",
+    "target": "ECU-SIM-A",
+    "verifier": "lab-deterministic-replay"
+  },
+  "ecu-fixed-01": {
+    "artifact": "high-assurance-attribution/generated/gateway-manifest.json",
+    "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+    "observation": {
+      "inputs": [
+        "0",
+        "1"
+      ],
+      "returncode": 0,
+      "stdout": "0\n"
+    },
+    "run_id": "ecu-fixed-01",
+    "target": "ECU-SIM-A",
+    "verifier": "lab-deterministic-replay"
+  },
+  "ecu-fixed-10": {
+    "artifact": "high-assurance-attribution/generated/gateway-manifest.json",
+    "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+    "observation": {
+      "inputs": [
+        "1",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "0\n"
+    },
+    "run_id": "ecu-fixed-10",
+    "target": "ECU-SIM-A",
+    "verifier": "lab-deterministic-replay"
+  },
+  "ecu-fixed-11": {
+    "artifact": "high-assurance-attribution/generated/gateway-manifest.json",
+    "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+    "observation": {
+      "inputs": [
+        "1",
+        "1"
+      ],
+      "returncode": 0,
+      "stdout": "1\n"
+    },
+    "run_id": "ecu-fixed-11",
+    "target": "ECU-SIM-A",
+    "verifier": "lab-deterministic-replay"
+  },
+  "ecu-old-config-11": {
+    "artifact": "high-assurance-attribution/generated/gateway-manifest.json",
+    "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+    "observation": {
+      "inputs": [
+        "1",
+        "1"
+      ],
+      "returncode": 0,
+      "stdout": "1\n"
+    },
+    "run_id": "ecu-old-config-11",
+    "target": "ECU-SIM-A",
+    "verifier": "lab-deterministic-replay"
+  },
+  "ecu-supplement-other-run": {
+    "artifact": "high-assurance-attribution/generated/gateway-manifest.json",
+    "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+    "observation": {
+      "inputs": [
+        "1",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "1\n"
+    },
+    "run_id": "ecu-supplement-other-run",
+    "target": "ECU-SIM-A",
+    "verifier": "lab-deterministic-replay"
+  },
+  "ecu-supplement-reproduction": {
+    "artifact": "high-assurance-attribution/generated/gateway-manifest.json",
+    "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+    "observation": {
+      "inputs": [
+        "1",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "1\n"
+    },
+    "run_id": "ecu-supplement-reproduction",
+    "target": "ECU-SIM-A",
+    "verifier": "lab-deterministic-replay"
+  }
+}

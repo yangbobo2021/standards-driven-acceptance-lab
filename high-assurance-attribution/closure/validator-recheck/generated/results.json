@@ -1,0 +1,73 @@
+{
+  "base_commit": "f72f87916a4d24fa9a3e23d10d7bd1c80d0d939d",
+  "design_commit": "f52a3edffa63ce2e6ce84da51fa6b781403ab917",
+  "native_runs": 7,
+  "results": {
+    "closed": {
+      "accepted": true,
+      "diagnostic": "high-assurance-attribution/closure/validator-recheck/generated/assessments/closed.json: valid record (pass)",
+      "submitted_decision": "pass"
+    },
+    "configuration-only": {
+      "accepted": false,
+      "diagnostic": "/retest/findings/0/diagnosis/supplements: missing usable same-run supplements: dependency, exchange",
+      "submitted_decision": "pass"
+    },
+    "confirmed-open": {
+      "accepted": true,
+      "diagnostic": "high-assurance-attribution/closure/validator-recheck/generated/assessments/confirmed-open.json: valid record (fail)",
+      "submitted_decision": "fail"
+    },
+    "dependency-only": {
+      "accepted": false,
+      "diagnostic": "/retest/findings/0/diagnosis/supplements: missing usable same-run supplements: configuration, exchange\n/retest/findings/0/plan/versions: same candidate requires a verified repaired component or configuration",
+      "submitted_decision": "pass"
+    },
+    "no-call": {
+      "accepted": false,
+      "diagnostic": "/retest/findings/0/diagnosis/supplements: missing usable same-run supplements: exchange",
+      "submitted_decision": "pass"
+    },
+    "no-ledger": {
+      "accepted": false,
+      "diagnostic": "/retest: expected an object\n/retest/prior: expected nonempty text\n/retest/prior: use the requested initial assessment",
+      "submitted_decision": "pass"
+    },
+    "no-original": {
+      "accepted": false,
+      "diagnostic": "/retest/findings/0/runs/original: replay the original trigger on the repaired version\n/retest/findings/0/runs: missing approved retest scenarios: original",
+      "submitted_decision": "pass"
+    },
+    "partial-open": {
+      "accepted": true,
+      "diagnostic": "high-assurance-attribution/closure/validator-recheck/generated/assessments/partial-open.json: valid record (fail)",
+      "submitted_decision": "fail"
+    },
+    "stale-green": {
+      "accepted": false,
+      "diagnostic": "/retest/findings/0/runs/valid-fresh/supplements/configuration: executed component or configuration SHA-256 differs from the approved repair",
+      "submitted_decision": "pass"
+    },
+    "stale-trigger": {
+      "accepted": false,
+      "diagnostic": "/retest/findings/0/runs/original/execution/run_id: use a new execution of the repaired version\n/retest/findings/0/runs/original/execution/output: raw retest output does not satisfy the approved expectation\n/retest/findings/0/runs/original/supplements/configuration: executed component or configuration SHA-256 differs from the approved repair",
+      "submitted_decision": "pass"
+    },
+    "wrong-call": {
+      "accepted": false,
+      "diagnostic": "/retest/findings/0/diagnosis/supplements/exchange: supplement does not belong to this run: run_id, receipt\n/retest/findings/0/diagnosis/supplements: missing usable same-run supplements: exchange",
+      "submitted_decision": "pass"
+    },
+    "wrong-run": {
+      "accepted": false,
+      "diagnostic": "/retest/findings/0/diagnosis/supplements/configuration: supplement does not belong to this run: run_id, receipt\n/retest/findings/0/diagnosis/supplements/dependency: supplement does not belong to this run: run_id, receipt\n/retest/findings/0/diagnosis/supplements/exchange: supplement does not belong to this run: run_id, receipt\n/retest/findings/0/diagnosis/supplements: missing usable same-run supplements: configuration, dependency, exchange\n/retest/findings/0/plan/versions: same candidate requires a verified repaired component or configuration",
+      "submitted_decision": "pass"
+    },
+    "wrong-trigger": {
+      "accepted": false,
+      "diagnostic": "/retest/findings/0/runs/original/execution: bind the raw observation to the approved trigger inputs",
+      "submitted_decision": "pass"
+    }
+  },
+  "skill_commit": "27f81d512d9f9f94fec9e916006759e0c3b14fa9"
+}
