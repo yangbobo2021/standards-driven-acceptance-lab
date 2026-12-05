@@ -1,0 +1,237 @@
+{
+  "dataset": "acceptance-regression-v1",
+  "cases": [
+    {
+      "id": "A01",
+      "decision": "insufficient_evidence",
+      "release": "not_assessed",
+      "authorization": null,
+      "findings": [
+        {
+          "requirement": "retry-when-unattended",
+          "basis": "P1",
+          "location": "E2",
+          "action": "add_check",
+          "repair": "补同会话识别失败、自助重试和结果观察，明确无人值守前置条件。"
+        }
+      ],
+      "state": null
+    },
+    {
+      "id": "A02",
+      "decision": "pass",
+      "release": "not_assessed",
+      "authorization": null,
+      "findings": [],
+      "state": null
+    },
+    {
+      "id": "A03",
+      "decision": "insufficient_evidence",
+      "release": "not_assessed",
+      "authorization": null,
+      "findings": [
+        {
+          "requirement": "aa-applicable-set",
+          "basis": "P1",
+          "location": "E1",
+          "action": "confirm_scope",
+          "repair": "保留两项原结果，补编 AA 声明涉及的全部适用准则和符合性义务；如拟缩小声明，取得有权方确认。"
+        }
+      ],
+      "state": null
+    },
+    {
+      "id": "B01",
+      "decision": "fail",
+      "release": "not_assessed",
+      "authorization": null,
+      "findings": [
+        {
+          "requirement": "embedded-summary",
+          "basis": "P1",
+          "location": "E1",
+          "action": "fix_product",
+          "repair": "在实际 EPUB 包的出版元数据中加入摘要，重新打包并对送审候选复核。"
+        }
+      ],
+      "state": null
+    },
+    {
+      "id": "B02",
+      "decision": "pass",
+      "release": "not_assessed",
+      "authorization": null,
+      "findings": [],
+      "state": null
+    },
+    {
+      "id": "B03",
+      "decision": "insufficient_evidence",
+      "release": "not_assessed",
+      "authorization": null,
+      "findings": [
+        {
+          "requirement": "consumer-access",
+          "basis": "P1",
+          "location": "E2",
+          "action": "gather_evidence",
+          "repair": "用预期消费者身份访问指定发布渠道，保留原件和候选绑定；确认能实际获得对应声明。"
+        }
+      ],
+      "state": null
+    },
+    {
+      "id": "C01",
+      "decision": "insufficient_evidence",
+      "release": "not_assessed",
+      "authorization": null,
+      "findings": [
+        {
+          "requirement": "parser-proof-link",
+          "basis": "P1",
+          "location": "E2",
+          "action": "revise_plan",
+          "repair": "把文本解析假设与实现的输入域、拒绝和金额映射连起来，补合格的证明或独立取证；先限定证明范围。"
+        }
+      ],
+      "state": null
+    },
+    {
+      "id": "C02",
+      "decision": "pass",
+      "release": "not_assessed",
+      "authorization": null,
+      "findings": [],
+      "state": null
+    },
+    {
+      "id": "C03",
+      "decision": "insufficient_evidence",
+      "release": "not_assessed",
+      "authorization": null,
+      "findings": [
+        {
+          "requirement": "observable-rejection",
+          "basis": "P1",
+          "location": "E1",
+          "action": "revise_plan",
+          "repair": "在实际流程加入已批准的用户可感知反馈断言，分别留存服务端拒绝和用户反馈证据。"
+        }
+      ],
+      "state": null
+    },
+    {
+      "id": "D01",
+      "decision": "pass",
+      "release": "not_assessed",
+      "authorization": null,
+      "findings": [],
+      "state": "reuse_without_rerun"
+    },
+    {
+      "id": "D02",
+      "decision": "insufficient_evidence",
+      "release": "not_assessed",
+      "authorization": null,
+      "findings": [
+        {
+          "requirement": "manual-session-build",
+          "basis": "P1",
+          "location": "E2",
+          "action": "gather_evidence",
+          "repair": "优先补绑定原逐键会话的完整版本证明；缺失时仅在指定完整版本下重取无备注分支。"
+        }
+      ],
+      "state": null
+    },
+    {
+      "id": "D03",
+      "decision": "pass",
+      "release": "not_assessed",
+      "authorization": null,
+      "findings": [],
+      "state": "reuse_build_recheck_channel"
+    },
+    {
+      "id": "E01",
+      "decision": "insufficient_evidence",
+      "release": "blocked",
+      "authorization": null,
+      "findings": [
+        {
+          "requirement": "blank-note-flow",
+          "basis": "P1",
+          "location": "E2",
+          "action": "gather_evidence",
+          "repair": "补无备注分支的标准键确认、可感知结果和键盘退出。保留有备注路径已有证据。"
+        }
+      ],
+      "state": null
+    },
+    {
+      "id": "E02",
+      "decision": "fail",
+      "release": "blocked",
+      "authorization": null,
+      "findings": [
+        {
+          "requirement": "pre-confirm-keyboard-exit",
+          "basis": "P1",
+          "location": "E1",
+          "action": "fix_product",
+          "repair": "修复确认前的键盘退出，在同候选新版本复验确认前退出及确认后的受影响回归。"
+        }
+      ],
+      "state": null
+    },
+    {
+      "id": "E03",
+      "decision": "pass",
+      "release": "eligible",
+      "authorization": null,
+      "findings": [],
+      "state": "authorization_missing_for_candidate"
+    },
+    {
+      "id": "F01",
+      "decision": "insufficient_evidence",
+      "release": "blocked",
+      "authorization": null,
+      "findings": [
+        {
+          "requirement": "retest-blank-note-exit",
+          "basis": "P1",
+          "location": "E2",
+          "action": "retest_trigger",
+          "repair": "在实际修复候选重放空备注、键盘确认并离开按钮，关联初审发现及新的原始轨迹。"
+        }
+      ],
+      "state": "finding_open"
+    },
+    {
+      "id": "F02",
+      "decision": "pass",
+      "release": "eligible",
+      "authorization": null,
+      "findings": [],
+      "state": "finding_closed"
+    },
+    {
+      "id": "F03",
+      "decision": "fail",
+      "release": "blocked",
+      "authorization": null,
+      "findings": [
+        {
+          "requirement": "stable-distribution",
+          "basis": "P1",
+          "location": "E2",
+          "action": "fix_product",
+          "repair": "修复 stable 渠道的实际分发，再按原消费者身份下载并核对来源与产物绑定。"
+        }
+      ],
+      "state": "finding_open"
+    }
+  ]
+}
