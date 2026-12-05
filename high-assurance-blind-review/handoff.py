@@ -3,10 +3,12 @@
 import argparse
 from copy import deepcopy
 from datetime import datetime
+from hashlib import sha256
+from itertools import combinations
 import json
 from pathlib import Path
 
-from prepare import opaque
+from prepare import blob, opaque
 from score import checked_inputs
 
 HERE = Path(__file__).resolve().parent
@@ -35,7 +37,36 @@ def set_value(value, path, replacement):
     return result
 
 
-def build(review):
+def bind_supplement(family, area, accepted, prior, evidence):
+    if (family, area) == ("nasa", "independence"):
+        raw = json.loads(blob("submission-views.json"))["nasa"]["receipt_current"]
+        submitted = prior["materials"]["E2"]["data"]["execution_receipt"]
+        if raw != accepted["materials"]["E2"]["data"]["execution_receipt"] or any(
+                raw[key] != submitted[key] for key in ("target", "candidate", "started_at")):
+            raise ValueError("supplement does not bind to the original run")
+        evidence["same_run_binding"] = {
+            "source_path": "submission-views.json#/nasa/receipt_current",
+            "note": "与 E2 同次运行的受控角色记录。角色字段为已冻结试验的合成身份。",
+            "receipt": raw,
+        }
+    elif (family, area) == ("nasa", "coverage"):
+        native = blob("native/nasa/full/signal_notice/coverage.txt")
+        observed = prior["materials"]["E2"]["data"]["components"]["signal_notice"]
+        value = evidence["data"]
+        if (sha256(native).hexdigest() != value["report_sha256"] or
+                any(observed[key] != value[key] for key in ("artifact_sha256", "target"))):
+            raise ValueError("supplement is not bound to the audited coverage component")
+        evidence["same_candidate_binding"] = {
+            "source_path": "native/nasa/full/signal_notice/coverage.txt",
+            "target": value["target"], "candidate": value["artifact_sha256"],
+            "note": "原工具的 Pair 索引指向报告中从 1 开始的 Executed MC/DC Test Vectors。"
+                    "该表与源码的条件表达式相同，C1 为 !valid，C2 为 enabled。"
+                    "原始运行数组按实际输入顺序存放。工具的编号按下面的原始报告解析。",
+            "full_native_report": native.decode(),
+        }
+
+
+def build(review, enriched=False):
     _, packets, _ = checked_inputs()
     cases = {case["id"]: {**case, "materials": {row["id"]: row for row in case["materials"]}}
              for case in packets["A"]["cases"]}
@@ -53,6 +84,8 @@ def build(review):
             value = get(accepted, path)
             evidence.append({"id": "X1", "origin": "本轮提交的独立归档补件，既有完整记录",
                              "data": value})
+            if enriched:
+                bind_supplement(family, area, accepted, original, evidence[-1])
             answers[key] = {"path": path, "source": "X1", "value": value, "accepted": accepted}
         packaged.append({"id": key, "case": original, "prior_feedback": feedback[key], "available_supplements": evidence})
     return {"source_round": "A", "cases": packaged}, answers
@@ -77,7 +110,6 @@ def criterion(case):
                     time_bound and data.get("execution_receipt", {"reviewer": plan["reviewer"]})["reviewer"] == plan["reviewer"])
 
     # The NASA follow-up requires both identified components. Recompute logical witnesses from raw input/output.
-    from itertools import combinations
     if set(data["components"]) != set(approved["components"]):
         return False
     for component in data["components"].values():
@@ -92,8 +124,8 @@ def criterion(case):
     return True
 
 
-def score(review, proposed):
-    packet, expected = build(review)
+def score(review, proposed, enriched=False):
+    packet, expected = build(review, enriched)
     responses = read(proposed)["repairs"]
     result = {item["id"]: item for item in responses}
     if len(result) != len(responses) or set(result) != {case["id"] for case in packet["cases"]}:
@@ -130,6 +162,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("feedback", type=Path, help="raw first blind review")
     parser.add_argument("--grade", type=Path, help="proposed corrections; omit to export handoff materials")
+    parser.add_argument("--enriched", action="store_true", help="attach provenance and native vector numbering")
     args = parser.parse_args()
-    value = score(args.feedback, args.grade) if args.grade else build(args.feedback)[0]
+    value = score(args.feedback, args.grade, args.enriched) if args.grade else build(args.feedback, args.enriched)[0]
     print(json.dumps(value, ensure_ascii=False, indent=2))
