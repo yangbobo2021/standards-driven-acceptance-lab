@@ -1,0 +1,69 @@
+{
+  "observations": {
+    "checked_at": "2026-12-05T06:32:03.098458+00:00",
+    "built_2_0": {
+      "path": "evidence/build/2.0/converter.zip.intoto.json",
+      "artifact_sha256": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790",
+      "statement_sha256": "3a20eb82e55d95eb419c966fcaa186c27359b6c2a9fa25b5c5fea8560d389b8e",
+      "external_parameters": {
+        "release": "2.0"
+      },
+      "build_type": "https://github.com/yangbobo2021/standards-driven-acceptance-lab/tree/main/cross-standard/build#deterministic-zip-demo-v1",
+      "builder_id": "https://github.com/yangbobo2021/standards-driven-acceptance-lab/tree/main/cross-standard/build"
+    },
+    "built_1_0_same_name_control": {
+      "path": "evidence/build/1.0/converter.zip.intoto.json",
+      "artifact_sha256": "466ccf5981c33364c84071880ae45abc51c565cb6dde37c3bbcaa1b830977c0f",
+      "statement_sha256": "f0bbdd60143bc954c77ccca3dc2bc61db92005fe4b28c98080e31cf40b1e3599",
+      "external_parameters": {
+        "release": "1.0"
+      },
+      "build_type": "https://github.com/yangbobo2021/standards-driven-acceptance-lab/tree/main/cross-standard/build#deterministic-zip-demo-v1",
+      "builder_id": "https://github.com/yangbobo2021/standards-driven-acceptance-lab/tree/main/cross-standard/build"
+    },
+    "built_1_0_archive_sha256": "466ccf5981c33364c84071880ae45abc51c565cb6dde37c3bbcaa1b830977c0f",
+    "built_2_0_archive_sha256": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790",
+    "download_2_0_sha256": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790",
+    "download_2_0_release_line": "RELEASE = \"2.0\"",
+    "listing_has_statement_link": true,
+    "consumer_tree_has_statement": true,
+    "http": {
+      "listing": {
+        "status": 200,
+        "url": "http://127.0.0.1:50728/",
+        "header": "HTTP/1.0 200 OK"
+      },
+      "package": {
+        "status": 200,
+        "url": "http://127.0.0.1:50728/converter.zip",
+        "header": "HTTP/1.0 200 OK"
+      },
+      "statement": {
+        "status": 200,
+        "url": "http://127.0.0.1:50728/converter.zip.intoto.json",
+        "header": "HTTP/1.0 200 OK"
+      }
+    },
+    "acquired_statement": {
+      "path": "evidence/retest-run/http/statement.body",
+      "artifact_sha256": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790",
+      "statement_sha256": "3a20eb82e55d95eb419c966fcaa186c27359b6c2a9fa25b5c5fea8560d389b8e",
+      "external_parameters": {
+        "release": "2.0"
+      },
+      "build_type": "https://github.com/yangbobo2021/standards-driven-acceptance-lab/tree/main/cross-standard/build#deterministic-zip-demo-v1",
+      "builder_id": "https://github.com/yangbobo2021/standards-driven-acceptance-lab/tree/main/cross-standard/build"
+    }
+  },
+  "checks": {
+    "fresh_build_root": true,
+    "fresh_consumer_root": true,
+    "build_exit_zero": true,
+    "unchanged_build_tree": true,
+    "unchanged_project_inputs": true,
+    "zip_link_and_http_success": true,
+    "zip_identity_and_binding": true,
+    "same_name_control_rejected": true,
+    "consumer_acquired_correct_statement": true
+  }
+}

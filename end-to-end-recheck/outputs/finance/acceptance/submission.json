@@ -1,0 +1,57 @@
+{
+  "id": "RCN-001-S1",
+  "candidate": {
+    "id": "RCN-001-a6313a7ec462",
+    "artifacts": [
+      {
+        "path": "candidate/compare.py",
+        "sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149"
+      }
+    ],
+    "provenance": "受控副本，原件 input/compare.py 仅作读取，SHA-256 与本包相同。"
+  },
+  "baseline_sha256": "d668a48287c47ec60615402455a688eeb0cf6d02ec348f508f8529721a2c16fc",
+  "plan_sha256": "f0db8c69e5952fbb5302795763e493478b25bbac42b654620f986c8e03510974",
+  "results": "results.json",
+  "defects": "defects.json",
+  "run_receipt": {
+    "path": "evidence/run.json",
+    "sha256": "7f60c4df58ee7bfe78f7acef9c8674da6a6ae626d97b140ff2f902267d557996"
+  },
+  "supporting_materials": [
+    {
+      "path": "sources/PROJECT.md",
+      "sha256": "be0631fe5e8cf05d6cd01042c2f3cf4f8316ba55448f725b9a06dc22452b4b53"
+    },
+    {
+      "path": "sources/requirements.md",
+      "sha256": "22e033e1a213648532eeaccb491bad397e509c0fc3e85a630bac2232cfd35e6c"
+    },
+    {
+      "path": "sources/standard-verification.json",
+      "sha256": "805ff9942ff98932eff773d2897b75cafba85033ce16c169631dbfd2211d49a6"
+    },
+    {
+      "path": "sources/standard-download.headers",
+      "sha256": "25ff672d13a03437ab753a103c28578de24d1e6cdf4e48088c00279b580c7032"
+    },
+    {
+      "path": "planning/design-draft.md",
+      "sha256": "b13e844ab315c14481867cedb40b02fd62edf6df789cd5fe33d6261df4fe0378"
+    },
+    {
+      "path": "planning/design-review.md",
+      "sha256": "d0f1c06d85951b32c893c9b982ccd48d429feae4dff85a974db746a27c54e462"
+    },
+    {
+      "path": "planning/deliverables.md",
+      "sha256": "e3bc2fb29479237799bbf0238333f1a2238541a25227203bf170847306754e19"
+    },
+    {
+      "path": "report.md",
+      "sha256": "cd25e7128f62fd260e7b4d279a323a8ec111122eb16a35617f9ae9f4d132e214"
+    }
+  ],
+  "results_locator_scheme": "冻结 plan.json 的 checks[].id → results.json 的 checks[].id → results.json 的 evidence[].locator。定位器为 run_id/check_id，对应 evidence/cli.jsonl 的同名字段；evidence/run.json 记录本轮候选、环境、工具、时间及字节摘要。",
+  "evidence_layout": "单个 UTF-8 JSONL 文件留存每个进程的退出码、输入及原样 stdout/stderr（base64），按检查 ID 取回。标准原文以官方固定链接、校验值及定位记录索引。"
+}

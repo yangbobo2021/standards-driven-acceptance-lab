@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[同样三个案例的流程改动复跑](end-to-end-recheck/REPORT.md)对照冻结前设计检查、实际证据索引与复验关闭。
+
 [三个标准的从零端到端试走](end-to-end-check/REPORT.md)检查验收引导、实际取证、交付审查及补证复验的衔接。
 
 [全绿对账提交的证据充分性盲审](evidence-sufficiency/REPORT.md)检查材料合规但验证范围不足时会不会误放行。

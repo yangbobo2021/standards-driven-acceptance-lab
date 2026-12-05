@@ -1,0 +1,152 @@
+{
+  "runId": "chrome-20261205-r1",
+  "startedAt": "2026-12-05T06:30:59.888Z",
+  "executor": "Codex /root/recheck_keyboard",
+  "mode": "headless",
+  "os": {
+    "platform": "darwin",
+    "release": "24.3.0",
+    "arch": "arm64"
+  },
+  "node": "v25.5.0",
+  "packagePath": "/Users/boboyang/.agents/skills/spex-playbook/node_modules/playwright-core",
+  "packageVersion": "1.62.0-alpha-2026-06-29",
+  "chromePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "profile": "/var/folders/jh/mt3s144j7wg98ww3zyqc1np00000gn/T/booking-chrome-w8bk2c",
+  "candidateRoot": "/private/tmp/acceptance-workflow-recheck.s0W7G4/accessibility/input",
+  "applyURL": "file:///private/tmp/acceptance-workflow-recheck.s0W7G4/accessibility/input/apply.html",
+  "expectedDestination": "file:///private/tmp/acceptance-workflow-recheck.s0W7G4/accessibility/input/confirm.html",
+  "candidateBefore": {
+    "PROJECT.md": "9f2ec90a4ce3062c31425ca2bda766eaceb99dcd356e843cecbe88bbe0a7a61e",
+    "apply.html": "d761db9501514a4a3ec62b74c4f8eff4bcf7efac2411e8977ee2fc41c1533bd5",
+    "confirm.html": "ba1614e6d659061289e750094561ec29910db7877c61891f2e7d8811687f8155"
+  },
+  "freezeSha256": "a6a5990886f30d95ec2e9517f655bce13785f68525f4b758aaed2ad619aa64bc",
+  "expectedFrozenCandidate": {
+    "PROJECT.md": "9f2ec90a4ce3062c31425ca2bda766eaceb99dcd356e843cecbe88bbe0a7a61e",
+    "apply.html": "d761db9501514a4a3ec62b74c4f8eff4bcf7efac2411e8977ee2fc41c1533bd5",
+    "confirm.html": "ba1614e6d659061289e750094561ec29910db7877c61891f2e7d8811687f8155"
+  },
+  "inputs": [
+    "Tab",
+    "Shift+Tab",
+    "Enter",
+    "Space",
+    "b",
+    "o",
+    "k",
+    "n",
+    "Backspace"
+  ],
+  "outputs": [
+    "trace.jsonl",
+    "playwright-trace.zip",
+    "filled.png",
+    "skip.png"
+  ],
+  "chrome": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.108",
+    "revision": "@5ff9b21a37fbc784561076fb23670ae4694bb605",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.84"
+  },
+  "candidateAfter": {
+    "PROJECT.md": "9f2ec90a4ce3062c31425ca2bda766eaceb99dcd356e843cecbe88bbe0a7a61e",
+    "apply.html": "d761db9501514a4a3ec62b74c4f8eff4bcf7efac2411e8977ee2fc41c1533bd5",
+    "confirm.html": "ba1614e6d659061289e750094561ec29910db7877c61891f2e7d8811687f8155"
+  },
+  "finishedAt": "2026-12-05T06:31:05.371Z",
+  "recordCount": 22,
+  "failedAssertions": [
+    {
+      "id": "NF-02",
+      "assertion": "focus"
+    },
+    {
+      "id": "NF-03",
+      "assertion": "focus"
+    },
+    {
+      "id": "NF-04",
+      "assertion": "actionCompleted"
+    },
+    {
+      "id": "NF-04",
+      "assertion": "url"
+    },
+    {
+      "id": "NF-04",
+      "assertion": "outcome"
+    },
+    {
+      "id": "NF-04",
+      "assertion": "activatedFocusedLink"
+    },
+    {
+      "id": "ERROR-fill",
+      "assertion": "completed"
+    },
+    {
+      "id": "S-02",
+      "assertion": "focus"
+    },
+    {
+      "id": "S-03",
+      "assertion": "focus"
+    },
+    {
+      "id": "S-04",
+      "assertion": "focus"
+    },
+    {
+      "id": "S-05",
+      "assertion": "focus"
+    },
+    {
+      "id": "S-06",
+      "assertion": "focus"
+    },
+    {
+      "id": "S-07",
+      "assertion": "focus"
+    },
+    {
+      "id": "S-07",
+      "assertion": "outcome"
+    },
+    {
+      "id": "S-07",
+      "assertion": "outcomeVisible"
+    },
+    {
+      "id": "S-08",
+      "assertion": "focus"
+    },
+    {
+      "id": "S-08",
+      "assertion": "outcome"
+    },
+    {
+      "id": "S-08",
+      "assertion": "outcomeVisible"
+    },
+    {
+      "id": "S-09",
+      "assertion": "focus"
+    },
+    {
+      "id": "S-09",
+      "assertion": "outcome"
+    },
+    {
+      "id": "S-09",
+      "assertion": "outcomeVisible"
+    }
+  ],
+  "outputSha256": {
+    "trace.jsonl": "823e9d49d82473160ed5b59bb351f08553b869a4e57b40405a64abbc4aa985e3",
+    "playwright-trace.zip": "e83bbcd09234651408de732447344c06b5a95fc5d795a0c7dc4a49ebbc990c86",
+    "skip.png": "0d547b81862e027c0f0f2ce15f12c597a3abc8a6c8b7d8756c91d5c634ad5f55"
+  }
+}

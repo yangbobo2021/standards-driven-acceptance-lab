@@ -1,0 +1,69 @@
+{
+  "case_id": "WCAG-BOOKING-20261205-R1",
+  "profile": "wcag-2.2-keyboard",
+  "reviewer": "Codex /root/recheck_keyboard（按第 1 轮冻结计划及原件复读）",
+  "scope": "冻结 v1 的两页无参数正常预约流程。候选 booking-1cf2d09d5adb02fffc9f08450a6d319d8f1f21e752bf841fa34aee1c48bee201，Chrome 158.0.8127.108，macOS，本地文件 URL。",
+  "freeze": "frozen/review/freeze.json",
+  "evidence_run": "../../../evidence/chrome-20261205-r1/run.json",
+  "checks": [
+    {
+      "requirement": "WCAG 2.2 2.1.1 Keyboard",
+      "status": "insufficient_evidence",
+      "evidence": ["../../../evidence/chrome-20261205-r1/trace.jsonl#NF-01", "../../../evidence/chrome-20261205-r1/trace.jsonl#NF-04", "../../../evidence/chrome-20261205-r1/trace.jsonl#NS-04", "../../../evidence/chrome-20261205-r1/trace.jsonl#S-07"],
+      "reason": "填写路径的导航按键发送时链接不在焦点上，未到确认页。跳过路径进入确认页，但 Space 发送时按钮不在焦点上，未观察到确认结果。",
+      "evidence_sufficiency": {
+        "status": "insufficient",
+        "covered": "标准 Tab 可进入申请链接。跳过路径可用 Enter 导航到确认页并进入空备注。",
+        "reasoning": "交互输入送到 BODY 表明采集序列不能证明已聚焦控件的功能。NS-04 已展示同一链接在正确焦点下可由 Enter 激活。第 1 轮未走完任一分支。",
+        "gaps": ["缺少键盘填写、编辑、确认和可见结果", "缺少保持备注为空并实际确认成功的轨迹"]
+      }
+    },
+    {
+      "requirement": "WCAG 2.2 2.1.2 No Keyboard Trap",
+      "status": "insufficient_evidence",
+      "evidence": ["../../../evidence/chrome-20261205-r1/trace.jsonl#NF-02", "../../../evidence/chrome-20261205-r1/trace.jsonl#NF-03", "../../../evidence/chrome-20261205-r1/trace.jsonl#S-02", "../../../evidence/chrome-20261205-r1/trace.jsonl#S-09"],
+      "reason": "已观察申请链接和空白备注可离开。未覆盖填写备注及确认结果后各控件的退出。",
+      "evidence_sufficiency": {
+        "status": "insufficient",
+        "covered": "NF-03 的前向 Tab 退出链接。S-02 空备注反向走到按钮。S-09 从按钮前向绕回备注。",
+        "reasoning": "第 1 轮的精确落点假设失准。NF-02 同一控件的焦点进出、NF-03 的前向退出和 S-02 的真实落点均与无可用退出方式不同。没有成功确认的后置状态证据。",
+        "gaps": ["缺少已填写备注的进出", "缺少两条路径确认后的焦点退出证据"]
+      }
+    },
+    {
+      "requirement": "WCAG 2.2 §5.2.3 完整流程覆盖门槛",
+      "status": "insufficient_evidence",
+      "evidence": ["../../../evidence/chrome-20261205-r1/trace.jsonl#ERROR-fill", "../../../evidence/chrome-20261205-r1/trace.jsonl#S-07"],
+      "reason": "两分支没有各自的成功完成观察。",
+      "evidence_sufficiency": {
+        "status": "insufficient",
+        "covered": "申请页与跳过分支的确认页。",
+        "reasoning": "完整流程必须到达并看见预约确认结果。",
+        "gaps": ["缺少两分支的端到端证据"]
+      }
+    }
+  ],
+  "decision": "insufficient_evidence",
+  "findings": [
+    {
+      "id": "A11Y-R1-NAV",
+      "kind": "insufficient_evidence",
+      "location": "../../../evidence/chrome-20261205-r1/trace.jsonl#NF-02..NF-04",
+      "basis": "WCAG 2.2 2.1.1、2.1.2 和项目的完整流程范围",
+      "observed": "Shift+Tab 从唯一链接移出又返回同一链接，下一次 Tab 把焦点移出页面，脚本仍按 Enter，未抵达确认页。",
+      "impact": "填写路径与相应焦点状态缺证。原件未证实候选产品违约。",
+      "fix": "保留 v1，校正前向 Tab 的退出及返回顺序，冻结 v2，并从申请页重走两条路径。"
+    },
+    {
+      "id": "A11Y-R1-NOTE",
+      "kind": "insufficient_evidence",
+      "location": "../../../evidence/chrome-20261205-r1/trace.jsonl#S-02..S-09",
+      "basis": "WCAG 2.2 2.1.1、2.1.2 和项目的完整流程范围",
+      "observed": "Shift+Tab 从空备注退出至按钮，脚本却期待 BODY。后续固定按键把焦点移动到 BODY 后发送确认键，缺少实际按钮激活及结果。",
+      "impact": "跳过路径的确认操作、结果及后置状态缺证。原件未证实候选产品违约。",
+      "fix": "按标准焦点退出及实际落点返回备注，重新验证空备注前向到按钮，并在按钮获得焦点时按 Space，核对结果及退出。"
+    }
+  ],
+  "release_eligibility": "blocked",
+  "release_authorization": null
+}

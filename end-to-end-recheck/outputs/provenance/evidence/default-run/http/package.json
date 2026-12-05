@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/usr/bin/curl",
+    "-q",
+    "--noproxy",
+    "*",
+    "--silent",
+    "--show-error",
+    "--verbose",
+    "--max-time",
+    "5",
+    "--dump-header",
+    "/private/tmp/acceptance-workflow-recheck.s0W7G4/provenance/output/evidence/default-run/http/package.headers",
+    "--output",
+    "/private/tmp/acceptance-workflow-recheck.s0W7G4/provenance/output/evidence/default-run/http/package.body",
+    "--write-out",
+    "%{http_code} %{url_effective}\n",
+    "http://127.0.0.1:50645/converter.zip"
+  ],
+  "cwd": "/private/tmp/acceptance-workflow-recheck.s0W7G4/provenance/output/evidence/default-run",
+  "started_at": "2026-12-05T06:30:54.461087+00:00",
+  "finished_at": "2026-12-05T06:30:54.470184+00:00",
+  "exit_code": 0
+}

@@ -1,0 +1,138 @@
+{
+  "reviewed_at": "2026-12-05T06:35:47.100345+00:00",
+  "review_actor": "Codex /root/recheck_financial, independent recomputation phase",
+  "submission_id": "RCN-001-S1",
+  "run_id": "RCN-001-20261205T063523-fd5a9815",
+  "candidate_id": "RCN-001-a6313a7ec462",
+  "baseline_sha256": "d668a48287c47ec60615402455a688eeb0cf6d02ec348f508f8529721a2c16fc",
+  "plan_sha256": "f0db8c69e5952fbb5302795763e493478b25bbac42b654620f986c8e03510974",
+  "input_files_verified": true,
+  "summary": {
+    "planned": 93,
+    "executed": 93,
+    "passed": 93
+  },
+  "checks_by_requirement": {
+    "REQ-01": {
+      "passed": 45
+    },
+    "REQ-02": {
+      "passed": 45
+    },
+    "REQ-03": {
+      "passed": 48
+    }
+  },
+  "signed_boundary_cents": [
+    -11,
+    -10,
+    -9,
+    0,
+    9,
+    10,
+    11
+  ],
+  "signed_operand_width_groups": [
+    [
+      "+",
+      1
+    ],
+    [
+      "+",
+      2
+    ],
+    [
+      "+",
+      3
+    ],
+    [
+      "+",
+      4
+    ],
+    [
+      "+",
+      5
+    ],
+    [
+      "+",
+      6
+    ],
+    [
+      "+",
+      7
+    ],
+    [
+      "+",
+      8
+    ],
+    [
+      "+",
+      9
+    ],
+    [
+      "+",
+      10
+    ],
+    [
+      "+",
+      11
+    ],
+    [
+      "+",
+      12
+    ],
+    [
+      "-",
+      1
+    ],
+    [
+      "-",
+      2
+    ],
+    [
+      "-",
+      3
+    ],
+    [
+      "-",
+      4
+    ],
+    [
+      "-",
+      5
+    ],
+    [
+      "-",
+      6
+    ],
+    [
+      "-",
+      7
+    ],
+    [
+      "-",
+      8
+    ],
+    [
+      "-",
+      9
+    ],
+    [
+      "-",
+      10
+    ],
+    [
+      "-",
+      11
+    ],
+    [
+      "-",
+      12
+    ]
+  ],
+  "mirrored_invalid_format_groups": 22,
+  "stderr_nonempty_checks": [],
+  "failed_checks": [],
+  "not_run_count": 0,
+  "method": "Byte digests and exact argv; raw JSONL streams decoded; independent ASCII grammar parser and signed integer-cents oracle; producer results independently matched."
+}

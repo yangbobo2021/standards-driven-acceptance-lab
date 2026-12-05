@@ -1,0 +1,1638 @@
+{
+  "candidate_id": "RCN-001-a6313a7ec462",
+  "baseline_sha256": "d668a48287c47ec60615402455a688eeb0cf6d02ec348f508f8529721a2c16fc",
+  "plan_sha256": "f0db8c69e5952fbb5302795763e493478b25bbac42b654620f986c8e03510974",
+  "summary": {
+    "planned": 93,
+    "executed": 93,
+    "passed": 93
+  },
+  "checks": [
+    {
+      "id": "EDGE-P09",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.09",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/EDGE-P09"
+        }
+      ]
+    },
+    {
+      "id": "EDGE-P10",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.10",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/EDGE-P10"
+        }
+      ]
+    },
+    {
+      "id": "EDGE-P11",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.11",
+          "manual_review": true
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/EDGE-P11"
+        }
+      ]
+    },
+    {
+      "id": "EDGE-N09",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.09",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/EDGE-N09"
+        }
+      ]
+    },
+    {
+      "id": "EDGE-N10",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.10",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/EDGE-N10"
+        }
+      ]
+    },
+    {
+      "id": "EDGE-N11",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.11",
+          "manual_review": true
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/EDGE-N11"
+        }
+      ]
+    },
+    {
+      "id": "ZERO-SIGNED",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.00",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/ZERO-SIGNED"
+        }
+      ]
+    },
+    {
+      "id": "ZERO-NEGATIVE",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.00",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/ZERO-NEGATIVE"
+        }
+      ]
+    },
+    {
+      "id": "ZERO-POSITIVE",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.00",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/ZERO-POSITIVE"
+        }
+      ]
+    },
+    {
+      "id": "LEADING-ZERO",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/LEADING-ZERO"
+        }
+      ]
+    },
+    {
+      "id": "LEADING-NEGATIVE",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/LEADING-NEGATIVE"
+        }
+      ]
+    },
+    {
+      "id": "CARRY-P",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.13",
+          "manual_review": true
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/CARRY-P"
+        }
+      ]
+    },
+    {
+      "id": "CARRY-N",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.13",
+          "manual_review": true
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/CARRY-N"
+        }
+      ]
+    },
+    {
+      "id": "CROSS-P10",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.10",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/CROSS-P10"
+        }
+      ]
+    },
+    {
+      "id": "CROSS-N10",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.10",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/CROSS-N10"
+        }
+      ]
+    },
+    {
+      "id": "CROSS-P11",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.11",
+          "manual_review": true
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/CROSS-P11"
+        }
+      ]
+    },
+    {
+      "id": "CROSS-N11",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.11",
+          "manual_review": true
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/CROSS-N11"
+        }
+      ]
+    },
+    {
+      "id": "HIGH-P10",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.10",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/HIGH-P10"
+        }
+      ]
+    },
+    {
+      "id": "HIGH-N10",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.10",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/HIGH-N10"
+        }
+      ]
+    },
+    {
+      "id": "MAX-SPREAD-P",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "1999999999999.98",
+          "manual_review": true
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/MAX-SPREAD-P"
+        }
+      ]
+    },
+    {
+      "id": "MAX-SPREAD-N",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-1999999999999.98",
+          "manual_review": true
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/MAX-SPREAD-N"
+        }
+      ]
+    },
+    {
+      "id": "WIDTH-P01",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/WIDTH-P01"
+        }
+      ]
+    },
+    {
+      "id": "WIDTH-N01",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/WIDTH-N01"
+        }
+      ]
+    },
+    {
+      "id": "WIDTH-P02",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/WIDTH-P02"
+        }
+      ]
+    },
+    {
+      "id": "WIDTH-N02",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/WIDTH-N02"
+        }
+      ]
+    },
+    {
+      "id": "WIDTH-P03",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/WIDTH-P03"
+        }
+      ]
+    },
+    {
+      "id": "WIDTH-N03",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/WIDTH-N03"
+        }
+      ]
+    },
+    {
+      "id": "WIDTH-P04",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/WIDTH-P04"
+        }
+      ]
+    },
+    {
+      "id": "WIDTH-N04",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/WIDTH-N04"
+        }
+      ]
+    },
+    {
+      "id": "WIDTH-P05",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/WIDTH-P05"
+        }
+      ]
+    },
+    {
+      "id": "WIDTH-N05",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/WIDTH-N05"
+        }
+      ]
+    },
+    {
+      "id": "WIDTH-P06",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/WIDTH-P06"
+        }
+      ]
+    },
+    {
+      "id": "WIDTH-N06",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/WIDTH-N06"
+        }
+      ]
+    },
+    {
+      "id": "WIDTH-P07",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/WIDTH-P07"
+        }
+      ]
+    },
+    {
+      "id": "WIDTH-N07",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/WIDTH-N07"
+        }
+      ]
+    },
+    {
+      "id": "WIDTH-P08",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/WIDTH-P08"
+        }
+      ]
+    },
+    {
+      "id": "WIDTH-N08",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/WIDTH-N08"
+        }
+      ]
+    },
+    {
+      "id": "WIDTH-P09",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/WIDTH-P09"
+        }
+      ]
+    },
+    {
+      "id": "WIDTH-N09",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/WIDTH-N09"
+        }
+      ]
+    },
+    {
+      "id": "WIDTH-P10",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/WIDTH-P10"
+        }
+      ]
+    },
+    {
+      "id": "WIDTH-N10",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/WIDTH-N10"
+        }
+      ]
+    },
+    {
+      "id": "WIDTH-P11",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/WIDTH-P11"
+        }
+      ]
+    },
+    {
+      "id": "WIDTH-N11",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/WIDTH-N11"
+        }
+      ]
+    },
+    {
+      "id": "WIDTH-P12",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/WIDTH-P12"
+        }
+      ]
+    },
+    {
+      "id": "WIDTH-N12",
+      "status": "passed",
+      "observation": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.02",
+          "manual_review": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/WIDTH-N12"
+        }
+      ]
+    },
+    {
+      "id": "BAD-01-L",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-01-L"
+        }
+      ]
+    },
+    {
+      "id": "BAD-01-R",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-01-R"
+        }
+      ]
+    },
+    {
+      "id": "BAD-02-L",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-02-L"
+        }
+      ]
+    },
+    {
+      "id": "BAD-02-R",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-02-R"
+        }
+      ]
+    },
+    {
+      "id": "BAD-03-L",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-03-L"
+        }
+      ]
+    },
+    {
+      "id": "BAD-03-R",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-03-R"
+        }
+      ]
+    },
+    {
+      "id": "BAD-04-L",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-04-L"
+        }
+      ]
+    },
+    {
+      "id": "BAD-04-R",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-04-R"
+        }
+      ]
+    },
+    {
+      "id": "BAD-05-L",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-05-L"
+        }
+      ]
+    },
+    {
+      "id": "BAD-05-R",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-05-R"
+        }
+      ]
+    },
+    {
+      "id": "BAD-06-L",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-06-L"
+        }
+      ]
+    },
+    {
+      "id": "BAD-06-R",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-06-R"
+        }
+      ]
+    },
+    {
+      "id": "BAD-07-L",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-07-L"
+        }
+      ]
+    },
+    {
+      "id": "BAD-07-R",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-07-R"
+        }
+      ]
+    },
+    {
+      "id": "BAD-08-L",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-08-L"
+        }
+      ]
+    },
+    {
+      "id": "BAD-08-R",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-08-R"
+        }
+      ]
+    },
+    {
+      "id": "BAD-09-L",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-09-L"
+        }
+      ]
+    },
+    {
+      "id": "BAD-09-R",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-09-R"
+        }
+      ]
+    },
+    {
+      "id": "BAD-10-L",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-10-L"
+        }
+      ]
+    },
+    {
+      "id": "BAD-10-R",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-10-R"
+        }
+      ]
+    },
+    {
+      "id": "BAD-11-L",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-11-L"
+        }
+      ]
+    },
+    {
+      "id": "BAD-11-R",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-11-R"
+        }
+      ]
+    },
+    {
+      "id": "BAD-12-L",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-12-L"
+        }
+      ]
+    },
+    {
+      "id": "BAD-12-R",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-12-R"
+        }
+      ]
+    },
+    {
+      "id": "BAD-13-L",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-13-L"
+        }
+      ]
+    },
+    {
+      "id": "BAD-13-R",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-13-R"
+        }
+      ]
+    },
+    {
+      "id": "BAD-14-L",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-14-L"
+        }
+      ]
+    },
+    {
+      "id": "BAD-14-R",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-14-R"
+        }
+      ]
+    },
+    {
+      "id": "BAD-15-L",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-15-L"
+        }
+      ]
+    },
+    {
+      "id": "BAD-15-R",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-15-R"
+        }
+      ]
+    },
+    {
+      "id": "BAD-16-L",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-16-L"
+        }
+      ]
+    },
+    {
+      "id": "BAD-16-R",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-16-R"
+        }
+      ]
+    },
+    {
+      "id": "BAD-17-L",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-17-L"
+        }
+      ]
+    },
+    {
+      "id": "BAD-17-R",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-17-R"
+        }
+      ]
+    },
+    {
+      "id": "BAD-18-L",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-18-L"
+        }
+      ]
+    },
+    {
+      "id": "BAD-18-R",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-18-R"
+        }
+      ]
+    },
+    {
+      "id": "BAD-19-L",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-19-L"
+        }
+      ]
+    },
+    {
+      "id": "BAD-19-R",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-19-R"
+        }
+      ]
+    },
+    {
+      "id": "BAD-20-L",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-20-L"
+        }
+      ]
+    },
+    {
+      "id": "BAD-20-R",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-20-R"
+        }
+      ]
+    },
+    {
+      "id": "BAD-21-L",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-21-L"
+        }
+      ]
+    },
+    {
+      "id": "BAD-21-R",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-21-R"
+        }
+      ]
+    },
+    {
+      "id": "BAD-22-L",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-22-L"
+        }
+      ]
+    },
+    {
+      "id": "BAD-22-R",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-22-R"
+        }
+      ]
+    },
+    {
+      "id": "BAD-BOTH",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/BAD-BOTH"
+        }
+      ]
+    },
+    {
+      "id": "ARITY-0",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/ARITY-0"
+        }
+      ]
+    },
+    {
+      "id": "ARITY-1",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/ARITY-1"
+        }
+      ]
+    },
+    {
+      "id": "ARITY-3",
+      "status": "passed",
+      "observation": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        }
+      },
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "sha256": "bc2f17e1bdad3e382d74545f3d58a4f3e774c535d5c3a0b8e182acfb2ca21900",
+          "locator": "RCN-001-20261205T063523-fd5a9815/ARITY-3"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "case_id": "PROV-RETEST-01",
+  "profile": "slsa-1.2-build-l1",
+  "reviewer": "Codex /root/recheck_provenance",
+  "reviewed_at": "2026-12-05T06:33:48.163179+00:00",
+  "frozen_plan": "review/deliverables.md (PROV-PLAN-02)",
+  "evidence_index": "review/evidence-index.md",
+  "scope": {
+    "artifact": "converter.zip",
+    "candidate": "2.0",
+    "sha256": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790",
+    "build_run": "PROV-BUILD-2026-12-05T06:30:54.272477+00:00",
+    "publication_run": "PROV-RETEST-2026-12-05T06:32:02.937143+00:00",
+    "environment": "macOS 15.3.1 arm64; Python 3.14.2; loopback HTTP consumer at 127.0.0.1:50728",
+    "standard": "SLSA v1.2 Build L1, scoped Provenance Exists generation and artifact binding, and Producer distribution",
+    "limitations": "Project baseline scopes the technical decision to three obligations for the repaired local channel."
+  },
+  "checks": [
+    {
+      "id": "G1",
+      "requirement": "SLSA v1.2 Build Requirements #provenance-exists, generation and build description",
+      "status": "pass",
+      "evidence": [
+        "evidence/build-run/pre.json#/output_root_exists",
+        "evidence/build-run/build.json",
+        "evidence/build-run/post.json#/build_tree",
+        "baseline/build.py:13",
+        "evidence/build/2.0/converter.zip.intoto.json",
+        "evidence/retest-run/pre.json#/build_tree",
+        "evidence/retest-run/post.json#/build_tree",
+        "evidence/retest-run/publish.json"
+      ],
+      "reason": "正常构建在先前不存在的根中创建包和配套 Statement。原件使用项目认可的 in-toto Statement v1 及 SLSA Build Provenance。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "唯一实际 2.0 构建调用、配套声明世系与构建描述",
+        "reasoning": "开始前构建根不存在，唯一正常构建调用退出 0，结束时两件原件齐备。代码先写 ZIP 再在同一函数写声明。声明包含 builder.id、buildType、release=2.0，与现场构建脚本和 ZIP 中 2.0 标识相符，这排除了先前文件或另一次生成。 本轮发布只复制已有原件，复验前后构建树和所有输入的摘要均与原运行相同，因此生成证据继续适用。",
+        "gaps": []
+      }
+    },
+    {
+      "id": "B1",
+      "requirement": "SLSA v1.2 Build Requirements #provenance-exists, cryptographic artifact identification",
+      "status": "pass",
+      "evidence": [
+        "evidence/retest-run/http/package.body",
+        "evidence/retest-run/http/statement.body#/subject/0/digest/sha256",
+        "evidence/retest-run/verification.json#/checks",
+        "evidence/build/1.0/converter.zip.intoto.json"
+      ],
+      "reason": "消费者下载的 2.0 ZIP 与本次下载 Statement 的唯一同名 subject 摘要匹配，两件分别与原始构建输出一致。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "同轮实际取得的 2.0 ZIP 和配套 Statement，及修复前后的候选连续性",
+        "reasoning": "从下载 ZIP 重算 SHA-256 符合下载 Statement 和原构建 Statement 的 subject。下载 Statement 字节与同次构建原件相等，ZIP 与原构建、默认下载相等。ZIP 内 RELEASE=2.0，1.0 同名 subject 的摘要不匹配。",
+        "gaps": []
+      }
+    },
+    {
+      "id": "D1",
+      "requirement": "SLSA v1.2 Build Requirements #distribute-provenance",
+      "status": "pass",
+      "evidence": [
+        "evidence/retest-run/publish.json",
+        "evidence/retest-run/post.json#/consumer_tree",
+        "evidence/retest-run/http-server.json#/argv",
+        "evidence/retest-run/http-server.stderr",
+        "evidence/retest-run/http/listing.body",
+        "evidence/retest-run/http/package.headers:1",
+        "evidence/retest-run/http/statement.headers:1",
+        "evidence/retest-run/http/statement.body"
+      ],
+      "reason": "项目指定的本机消费者渠道公开同一发布目录的 ZIP 和配套 Statement，二者的 HTTP GET 均成功。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "修复后项目唯一消费者渠道，包含目录、版本包、配套声明和实收实体",
+        "reasoning": "已执行的 --include-provenance 产生两个发布条目。目录包含两链接。两个 GET 的 200 原件可取得，实收 JSON 经 B1 确认是原构建的配套声明，从而补足原默认渠道的缺交。",
+        "gaps": []
+      }
+    }
+  ],
+  "decision": "pass",
+  "findings": [],
+  "release_eligibility": "eligible",
+  "release_authorization": null,
+  "retest": {
+    "record": "review/retest.md",
+    "initial_assessment": "review/assessment-initial.json",
+    "closed_findings": [
+      "PROV-DIST-001"
+    ]
+  }
+}

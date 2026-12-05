@@ -1,0 +1,25 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "name": "converter.zip",
+      "digest": {
+        "sha256": "466ccf5981c33364c84071880ae45abc51c565cb6dde37c3bbcaa1b830977c0f"
+      }
+    }
+  ],
+  "predicateType": "https://slsa.dev/provenance/v1",
+  "predicate": {
+    "buildDefinition": {
+      "buildType": "https://github.com/yangbobo2021/standards-driven-acceptance-lab/tree/main/cross-standard/build#deterministic-zip-demo-v1",
+      "externalParameters": {
+        "release": "1.0"
+      }
+    },
+    "runDetails": {
+      "builder": {
+        "id": "https://github.com/yangbobo2021/standards-driven-acceptance-lab/tree/main/cross-standard/build"
+      }
+    }
+  }
+}

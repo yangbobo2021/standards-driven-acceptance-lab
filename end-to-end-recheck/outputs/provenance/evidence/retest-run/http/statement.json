@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/usr/bin/curl",
+    "-q",
+    "--noproxy",
+    "*",
+    "--silent",
+    "--show-error",
+    "--verbose",
+    "--max-time",
+    "5",
+    "--dump-header",
+    "/private/tmp/acceptance-workflow-recheck.s0W7G4/provenance/output/evidence/retest-run/http/statement.headers",
+    "--output",
+    "/private/tmp/acceptance-workflow-recheck.s0W7G4/provenance/output/evidence/retest-run/http/statement.body",
+    "--write-out",
+    "%{http_code} %{url_effective}\n",
+    "http://127.0.0.1:50728/converter.zip.intoto.json"
+  ],
+  "cwd": "/private/tmp/acceptance-workflow-recheck.s0W7G4/provenance/output/evidence/retest-run",
+  "started_at": "2026-12-05T06:32:03.045918+00:00",
+  "finished_at": "2026-12-05T06:32:03.053690+00:00",
+  "exit_code": 0
+}

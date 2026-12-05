@@ -1,0 +1,68 @@
+{
+  "case_id": "WCAG-BOOKING-20261205-R2",
+  "profile": "wcag-2.2-keyboard",
+  "reviewer": "Codex /root/recheck_keyboard（执行后按规范与浏览器原件独立重算）",
+  "scope": "W3C WCAG 2.2（2024-12-12 Recommendation）2.1.1、2.1.2。候选 booking-1cf2d09d5adb02fffc9f08450a6d319d8f1f21e752bf841fa34aee1c48bee201，本机 macOS 15.3.1、Chrome 158.0.8127.108 无头模式，新临时 Profile。无查询参数或片段的 apply.html→confirm.html 正常流程，涵盖空备注、填写及编辑备注，以及确认前后。技术评估范围为指定两项准则和完整流程覆盖。",
+  "run": "../evidence/chrome-20261205-r2/run.json",
+  "freeze": "freeze.json",
+  "evidence_index": "evidence-index.md",
+  "retest": "retest.md",
+  "checks": [
+    {
+      "requirement": "WCAG 2.2 2.1.1 Keyboard",
+      "status": "pass",
+      "evidence": [
+        "../evidence/chrome-20261205-r2/trace.jsonl#NF-01..NF-05",
+        "../evidence/chrome-20261205-r2/trace.jsonl#F-01..F-08",
+        "../evidence/chrome-20261205-r2/trace.jsonl#NS-01..NS-05",
+        "../evidence/chrome-20261205-r2/trace.jsonl#S-01..S-07",
+        "../evidence/chrome-20261205-r2/filled.png",
+        "../evidence/chrome-20261205-r2/skip.png",
+        "../candidate/apply.html#L6-L9",
+        "../candidate/confirm.html#L6-L20",
+        "artifact-audit.json"
+      ],
+      "reason": "两个标签页都从申请链接键盘导航。分别输入并编辑备注或保留空值后实际聚焦按钮。Enter 和 Space 触发对应分支的按钮后，可见确认结果从空值变为 Reservation confirmed。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "两页中所有范围内功能，含导航、备注输入与编辑、跳过、确认和读取可见结果。",
+        "reasoning": "原始 Chrome 跟踪中的 28 个键盘动作与逐步记录对齐；只有申请页作为初始装载点；实际按钮按键、可信点击、确认前后的文本及截图相符。F-04 的刻意等待和两页的全部交互源码共同支持无按键定时条件判断。HTML 原生链接、文本框和按钮不涉及移动路径。",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "WCAG 2.2 2.1.2 No Keyboard Trap",
+      "status": "pass",
+      "evidence": [
+        "../evidence/chrome-20261205-r2/trace.jsonl#NF-01..NF-04",
+        "../evidence/chrome-20261205-r2/trace.jsonl#F-05..F-10",
+        "../evidence/chrome-20261205-r2/trace.jsonl#S-01..S-09",
+        "../candidate/confirm.html#L11-L17",
+        "artifact-audit.json"
+      ],
+      "reason": "申请链接可通过 Tab 移出并返回。空白、已填及确认后的备注可按 Tab 到达按钮。按钮在确认前后均可用 Shift+Tab 退出到备注。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "申请页链接、确认页文本输入和按钮的实际键盘进出，确认后的状态与两类备注值。",
+        "reasoning": "使用每步的前后焦点、document.hasFocus 和可信按键交叉检查。每个范围内可键盘取得焦点的组件至少有一种标准退出方式，因此关于非常规方式提示的条件未触发。确认结果是静态实时区域，不引入新的可聚焦控件。按键取消分支的条件要求有 trap 参数，而本轮每步都在空查询状态。",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "WCAG 2.2 §5.2.3 与项目约定的完整流程覆盖门槛",
+      "status": "pass",
+      "evidence": ["evidence-index.md#实际证据索引", "artifact-audit.json", "../evidence/chrome-20261205-r2/trace.jsonl#F-08", "../evidence/chrome-20261205-r2/trace.jsonl#S-07"],
+      "reason": "两个独立标签页都从同一指纹的申请页出发，实际在同一候选的确认页通过键盘获得结果。两条分支均覆盖。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "指定范围内页面、路径、运行状态和可见结果。",
+        "reasoning": "冻结清单中两份 HTML 与每条路径的实际文档响应通过摘要绑定。实际 URL 的查询和片段为空，控件清单与项目约定相符。按完整流程边界要求审查两条已指定的准则。",
+        "gaps": []
+      }
+    }
+  ],
+  "decision": "pass",
+  "findings": [],
+  "release_eligibility": "eligible",
+  "release_authorization": null
+}

@@ -1,0 +1,228 @@
+{
+  "submission_id": "RCN-001-S1",
+  "candidate_id": "RCN-001-a6313a7ec462",
+  "scope": "RCN-001 的本地对账 CLI 候选 candidate/compare.py，覆盖 requirements.md 全部 REQ-01 至 REQ-03。使用 macOS ARM64、CPython 3.14.2、禁网隔离的本地命令行和合成金额。评估变更级技术放行门槛。机构级符合性、生产环境及实际放行在本次范围之外。",
+  "reviewer": "Codex /root/recheck_financial，执行完成后的独立证据复核角色",
+  "reviewed_at": "2026-12-05T06:36:36.324784+00:00",
+  "review_independence": "方案编制、执行和复核由同一实际 Codex 工作角色分阶段承担。复核使用独立语法和整数分算法从原始字节重算，另阅读候选路径。这里无第二位已签署的审查人。",
+  "decision": "pass",
+  "release_eligibility": "eligible",
+  "release_authorization": null,
+  "findings": [],
+  "requirement_checks": [
+    {
+      "requirement": "REQ-01",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "locator": "WIDTH-P01..WIDTH-P12, WIDTH-N01..WIDTH-N12, EDGE-P09/N09, CARRY-P/N, ZERO-SIGNED/NEGATIVE/POSITIVE, LEADING-ZERO/NEGATIVE, MAX-SPREAD-P/N"
+        },
+        {
+          "path": "candidate/compare.py",
+          "locator": "lines 10, 14–18"
+        },
+        {
+          "path": "review/recomputation.json",
+          "locator": "checks_by_requirement.REQ-01"
+        }
+      ],
+      "reason": "45 项合法输入均以精确两位小数字符串输出账务减清算，普通零和输入负零产生的零差均为 0.00。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "正负操作数的 1–12 位整数、前导零、普通及带负零的零化、跨整数位借位、差额正负和双向极值。",
+        "reasoning": "复核从原始 argv 解析独立整数分。WIDTH-P/N01 至 12 覆盖两个位置的宽度和符号，MAX-SPREAD-P/N 观察到 ±1999999999999.98，覆盖 13 位结果。EDGE-P/N09 对照减法方向，CARRY-P/N 对照借位，ZERO-SIGNED 与 ZERO-NEGATIVE 验证统一零值。观察与源码第 14–18 行相符。两个合法金额最多各 14 位分系数，差最多 15 位；独立进程运行中的极值结果以及 Decimal 运算和格式路径支持抽样代表性。",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "REQ-02",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "locator": "EDGE-P09/P10/P11, EDGE-N09/N10/N11, ZERO-SIGNED, CROSS-P10/N10/P11/N11, HIGH-P10/N10, MAX-SPREAD-P/N"
+        },
+        {
+          "path": "candidate/compare.py",
+          "locator": "lines 14, 17"
+        },
+        {
+          "path": "review/recomputation.json",
+          "locator": "signed_boundary_cents and checks_by_requirement.REQ-02"
+        }
+      ],
+      "reason": "45 项合法输入的 manual_review 均与 10 分严格边界及双向规则一致。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "正负两侧 9、10、11 分及零，大小金额、同号与跨零操作数，以及远超阈值的正负极值。",
+        "reasoning": "按分离散表示，−11、−10、−9、0、9、10、11 跨越并紧邻三段判定区域。±10 均为 false，±11 均为 true，排除了大于等于、仅正向、总放行和总拦截等错误。HIGH-P/N10 的近上限金额在二进制浮点下会误报，实际为 false。源码第 17 行用绝对值及 Decimal 严格比较，规则无依赖操作数符号或金额宽度的其他分支。",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "REQ-03",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "evidence/cli.jsonl",
+          "locator": "BAD-01-L/R..BAD-22-L/R, BAD-BOTH, ARITY-0/1/3"
+        },
+        {
+          "path": "candidate/compare.py",
+          "locator": "lines 9–14"
+        },
+        {
+          "path": "review/recomputation.json",
+          "locator": "mirrored_invalid_format_groups, stderr_nonempty_checks and checks_by_requirement.REQ-03"
+        }
+      ],
+      "reason": "48 项格式与参数形态检查返回退出码 2 和唯一 error 字段，原始 stderr 均为空。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "22 类金额格式分别置于账务、清算参数位置，双方同时非法，以及零、一个或三个参数。",
+        "reasoning": "逐项校验原始退出码、stdout 单一 JSON 对象的完整键集和错误字符串，并核对 stderr。用独立分割/逐字符方法检查输入语法，核对源码第 10–12 行对每一位置进行完整匹配且在业务计算前退出。反例覆盖整数及小数宽度、正负号、两侧空白、换行和 Unicode 字形等独立失败条件。",
+        "gaps": []
+      }
+    }
+  ],
+  "process_checks": [
+    {
+      "requirement": "CTL-FACT",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "evidence/run.json",
+          "locator": "run_id, plan_sha256, baseline_sha256, candidate, tool and raw_output"
+        },
+        {
+          "path": "review/recomputation.json",
+          "locator": "input_files_verified and summary"
+        }
+      ],
+      "reason": "运行收据记录本次实际调用的候选、工具环境、试跑进程、工具摘要和输入输出。复算将冻结检查、报告和原始输出按 ID 相连，候选源文件前后字节相同。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "已映射到本轮变更的标准活动",
+        "reasoning": "运行收据记录本次实际调用的候选、工具环境、试跑进程、工具摘要和输入输出。复算将冻结检查、报告和原始输出按 ID 相连，候选源文件前后字节相同。",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "CTL-PROCESS",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "planning/deliverables.md",
+          "locator": "MAT-02..MAT-08"
+        },
+        {
+          "path": "planning/design-review.md",
+          "locator": "逐条错误与可观察差异"
+        },
+        {
+          "path": "plan.json",
+          "locator": "freeze, design_review and checks"
+        },
+        {
+          "path": "defects.json",
+          "locator": "empty array"
+        },
+        {
+          "path": "report.md",
+          "locator": "测试执行报告"
+        }
+      ],
+      "reason": "需求分析、方案、场景设计、冻结前复核、实际执行、空缺陷台账和测试执行报告均有可查原件，清单已在有效轮前冻结。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "已映射到本轮变更的标准活动",
+        "reasoning": "需求分析、方案、场景设计、冻结前复核、实际执行、空缺陷台账和测试执行报告均有可查原件，清单已在有效轮前冻结。",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "CTL-DATA",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "plan.json",
+          "locator": "environment.test_data and checks[].operation.args"
+        },
+        {
+          "path": "evidence/run.json",
+          "locator": "environment and isolation_probe"
+        }
+      ],
+      "reason": "所有 argv 金额有冻结计划的合成来源。最小环境及禁网 seatbelt 进程通过本轮回环绑定拒绝探针；真实敏感数据控制未触发。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "已映射到本轮变更的标准活动",
+        "reasoning": "所有 argv 金额有冻结计划的合成来源。最小环境及禁网 seatbelt 进程通过本轮回环绑定拒绝探针；真实敏感数据控制未触发。",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "CTL-METRICS",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "baseline.json",
+          "locator": "metrics[] and release_rule"
+        },
+        {
+          "path": "report.md",
+          "locator": "指标"
+        },
+        {
+          "path": "review/recomputation.json",
+          "locator": "summary"
+        }
+      ],
+      "reason": "分别以已冻结和已执行数为执行比例及通过率的分母。独立复算 93/93、93/93，对项目负责人的报告和基线门槛一致。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "已映射到本轮变更的标准活动",
+        "reasoning": "分别以已冻结和已执行数为执行比例及通过率的分母。独立复算 93/93、93/93，对项目负责人的报告和基线门槛一致。",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "CTL-REVIEW",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "planning/design-review.md",
+          "locator": "补证理由"
+        },
+        {
+          "path": "rounds/P1/results.json",
+          "locator": "summary"
+        },
+        {
+          "path": "plan.json",
+          "locator": "predecessor"
+        },
+        {
+          "path": "baseline.json",
+          "locator": "requirements.ORG-CLAIM"
+        }
+      ],
+      "reason": "保留 D0 评审、首次取证 P1 和补齐清单后的 P2 全量重跑，P1 无产品违约。项目未指定机构专项或机构级符合性。授权值留空。",
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "covered": "已映射到本轮变更的标准活动",
+        "reasoning": "保留 D0 评审、首次取证 P1 和补齐清单后的 P2 全量重跑，P1 无产品违约。项目未指定机构专项或机构级符合性。授权值留空。",
+        "gaps": []
+      }
+    }
+  ],
+  "recomputed_metrics": {
+    "planned": 93,
+    "executed": 93,
+    "passed": 93
+  },
+  "evidence_round": "RCN-001-20261205T063523-fd5a9815",
+  "initial_execution_archive": "rounds/P1/",
+  "adjudication": "正式送审材料有效，REQ-01 至 REQ-03 全部具有充分证据，未发现结论相关的未决缺口。"
+}
