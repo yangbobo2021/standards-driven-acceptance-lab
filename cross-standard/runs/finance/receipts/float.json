@@ -1,0 +1,166 @@
+{
+  "candidate": "float",
+  "candidate_sha256": "f6c8707ca5a36fe53a3b6ae5eec322390c41d63acc45ecd7d52967b35081e9a9",
+  "protocol_sha256": "d6434fc747deb38e9d638fa67da037c8266d9a69f22f42fb900659e800f6ddf3",
+  "profile_sha256": "89de3f24618186aa69a4da99d02e941bb72400d046c4d2f845f902ff9a4101ab",
+  "environment": {
+    "mode": "isolated-cli",
+    "engine": "CPython",
+    "version": [
+      3,
+      14,
+      2
+    ],
+    "platform": "Darwin",
+    "machine": "arm64",
+    "external_services": [],
+    "data": "synthetic"
+  },
+  "started_utc": "2026-12-05T04:12:32.788108+00:00",
+  "completed_utc": "2026-12-05T04:12:33.008209+00:00",
+  "records": [
+    {
+      "id": "TC01",
+      "command": [
+        "python3",
+        "-B",
+        "experiment/candidates/float_compare.py",
+        "-0.00",
+        "0.00"
+      ],
+      "returncode": 0,
+      "stdout": "{\"difference\": \"0.00\", \"manual_review\": false}\n",
+      "stderr": ""
+    },
+    {
+      "id": "TC02",
+      "command": [
+        "python3",
+        "-B",
+        "experiment/candidates/float_compare.py",
+        "0.39",
+        "0.30"
+      ],
+      "returncode": 0,
+      "stdout": "{\"difference\": \"0.09\", \"manual_review\": false}\n",
+      "stderr": ""
+    },
+    {
+      "id": "TC03",
+      "command": [
+        "python3",
+        "-B",
+        "experiment/candidates/float_compare.py",
+        "0.40",
+        "0.30"
+      ],
+      "returncode": 0,
+      "stdout": "{\"difference\": \"0.10\", \"manual_review\": true}\n",
+      "stderr": ""
+    },
+    {
+      "id": "TC04",
+      "command": [
+        "python3",
+        "-B",
+        "experiment/candidates/float_compare.py",
+        "0.30",
+        "0.40"
+      ],
+      "returncode": 0,
+      "stdout": "{\"difference\": \"-0.10\", \"manual_review\": true}\n",
+      "stderr": ""
+    },
+    {
+      "id": "TC05",
+      "command": [
+        "python3",
+        "-B",
+        "experiment/candidates/float_compare.py",
+        "0.41",
+        "0.30"
+      ],
+      "returncode": 0,
+      "stdout": "{\"difference\": \"0.11\", \"manual_review\": true}\n",
+      "stderr": ""
+    },
+    {
+      "id": "TC06",
+      "command": [
+        "python3",
+        "-B",
+        "experiment/candidates/float_compare.py",
+        "0.30",
+        "0.41"
+      ],
+      "returncode": 0,
+      "stdout": "{\"difference\": \"-0.11\", \"manual_review\": true}\n",
+      "stderr": ""
+    },
+    {
+      "id": "TC07",
+      "command": [
+        "python3",
+        "-B",
+        "experiment/candidates/float_compare.py",
+        "0.301",
+        "0.30"
+      ],
+      "returncode": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": ""
+    },
+    {
+      "id": "TC08",
+      "command": [
+        "python3",
+        "-B",
+        "experiment/candidates/float_compare.py",
+        "-0.30",
+        "-0.40"
+      ],
+      "returncode": 0,
+      "stdout": "{\"difference\": \"0.10\", \"manual_review\": true}\n",
+      "stderr": ""
+    },
+    {
+      "id": "TC09",
+      "command": [
+        "python3",
+        "-B",
+        "experiment/candidates/float_compare.py",
+        "999999999999.99",
+        "999999999999.88"
+      ],
+      "returncode": 0,
+      "stdout": "{\"difference\": \"0.11\", \"manual_review\": true}\n",
+      "stderr": ""
+    },
+    {
+      "id": "TC10",
+      "command": [
+        "python3",
+        "-B",
+        "experiment/candidates/float_compare.py",
+        "0.30",
+        "1000000000000.00"
+      ],
+      "returncode": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": ""
+    }
+  ],
+  "baseline_sha256": "fc57964bdb27cdc48d3c4442ab0a44365739da3269245b9d5b9b59c5419508c1",
+  "plan_sha256": "ea43fbedc63241c09ec44ed9da47058df577b1e52a03d6ef63d83808f812e0b4",
+  "origin": {
+    "run_id": "RCN-001-float-2026-12-05T04:12:32.788108+00:00",
+    "executor": "实验仓库的本地验证程序",
+    "runner": "experiment/run.py::run_candidate",
+    "runner_sha256": "77ecfadac133bd45e1c716d99ab2b824807c5f81cacf54f998698406d0f52004",
+    "runtime": [
+      3,
+      14,
+      2
+    ]
+  }
+}

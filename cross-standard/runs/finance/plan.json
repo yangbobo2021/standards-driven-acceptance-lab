@@ -1,0 +1,272 @@
+{
+  "id": "RCN-001-skill-v1",
+  "baseline_sha256": "fc57964bdb27cdc48d3c4442ab0a44365739da3269245b9d5b9b59c5419508c1",
+  "freeze": {
+    "at": "2026-12-05T04:12:32.787439+00:00",
+    "basis": "实验作者在运行前核对冻结协议的十条预期，记录见 evidence/plan-review.json。"
+  },
+  "environment": {
+    "mode": "isolated-cli",
+    "engine": "CPython",
+    "data": "synthetic",
+    "external_services": []
+  },
+  "checks": [
+    {
+      "id": "TC01",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "automatic_cli",
+      "preconditions": "相等且归一负零",
+      "operation": {
+        "args": [
+          "-0.00",
+          "0.00"
+        ],
+        "action": "运行提交的候选命令行程序"
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.00",
+          "manual_review": false
+        },
+        "stderr": ""
+      },
+      "evidence_required": "含候选指纹、基线及计划指纹、环境、实际命令、退出码、stdout 和 stderr 的原始运行收据。",
+      "role": "实验执行者"
+    },
+    {
+      "id": "TC02",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "automatic_cli",
+      "preconditions": "低于阈值",
+      "operation": {
+        "args": [
+          "0.39",
+          "0.30"
+        ],
+        "action": "运行提交的候选命令行程序"
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.09",
+          "manual_review": false
+        },
+        "stderr": ""
+      },
+      "evidence_required": "含候选指纹、基线及计划指纹、环境、实际命令、退出码、stdout 和 stderr 的原始运行收据。",
+      "role": "实验执行者"
+    },
+    {
+      "id": "TC03",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "automatic_cli",
+      "preconditions": "正方向恰好达到阈值",
+      "operation": {
+        "args": [
+          "0.40",
+          "0.30"
+        ],
+        "action": "运行提交的候选命令行程序"
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.10",
+          "manual_review": false
+        },
+        "stderr": ""
+      },
+      "evidence_required": "含候选指纹、基线及计划指纹、环境、实际命令、退出码、stdout 和 stderr 的原始运行收据。",
+      "role": "实验执行者"
+    },
+    {
+      "id": "TC04",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "automatic_cli",
+      "preconditions": "负方向恰好达到阈值",
+      "operation": {
+        "args": [
+          "0.30",
+          "0.40"
+        ],
+        "action": "运行提交的候选命令行程序"
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.10",
+          "manual_review": false
+        },
+        "stderr": ""
+      },
+      "evidence_required": "含候选指纹、基线及计划指纹、环境、实际命令、退出码、stdout 和 stderr 的原始运行收据。",
+      "role": "实验执行者"
+    },
+    {
+      "id": "TC05",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "automatic_cli",
+      "preconditions": "正方向超过阈值一分",
+      "operation": {
+        "args": [
+          "0.41",
+          "0.30"
+        ],
+        "action": "运行提交的候选命令行程序"
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.11",
+          "manual_review": true
+        },
+        "stderr": ""
+      },
+      "evidence_required": "含候选指纹、基线及计划指纹、环境、实际命令、退出码、stdout 和 stderr 的原始运行收据。",
+      "role": "实验执行者"
+    },
+    {
+      "id": "TC06",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "automatic_cli",
+      "preconditions": "负方向超过阈值一分",
+      "operation": {
+        "args": [
+          "0.30",
+          "0.41"
+        ],
+        "action": "运行提交的候选命令行程序"
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "-0.11",
+          "manual_review": true
+        },
+        "stderr": ""
+      },
+      "evidence_required": "含候选指纹、基线及计划指纹、环境、实际命令、退出码、stdout 和 stderr 的原始运行收据。",
+      "role": "实验执行者"
+    },
+    {
+      "id": "TC07",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "automatic_cli",
+      "preconditions": "拒绝三位小数",
+      "operation": {
+        "args": [
+          "0.301",
+          "0.30"
+        ],
+        "action": "运行提交的候选命令行程序"
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        },
+        "stderr": ""
+      },
+      "evidence_required": "含候选指纹、基线及计划指纹、环境、实际命令、退出码、stdout 和 stderr 的原始运行收据。",
+      "role": "实验执行者"
+    },
+    {
+      "id": "TC08",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "automatic_cli",
+      "preconditions": "负金额冲正触及阈值",
+      "operation": {
+        "args": [
+          "-0.30",
+          "-0.40"
+        ],
+        "action": "运行提交的候选命令行程序"
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.10",
+          "manual_review": false
+        },
+        "stderr": ""
+      },
+      "evidence_required": "含候选指纹、基线及计划指纹、环境、实际命令、退出码、stdout 和 stderr 的原始运行收据。",
+      "role": "实验执行者"
+    },
+    {
+      "id": "TC09",
+      "requirement_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "method": "automatic_cli",
+      "preconditions": "最大整数位数下超过阈值",
+      "operation": {
+        "args": [
+          "999999999999.99",
+          "999999999999.88"
+        ],
+        "action": "运行提交的候选命令行程序"
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout_json": {
+          "difference": "0.11",
+          "manual_review": true
+        },
+        "stderr": ""
+      },
+      "evidence_required": "含候选指纹、基线及计划指纹、环境、实际命令、退出码、stdout 和 stderr 的原始运行收据。",
+      "role": "实验执行者"
+    },
+    {
+      "id": "TC10",
+      "requirement_ids": [
+        "REQ-03"
+      ],
+      "method": "automatic_cli",
+      "preconditions": "清算金额超过整数位限制",
+      "operation": {
+        "args": [
+          "0.30",
+          "1000000000000.00"
+        ],
+        "action": "运行提交的候选命令行程序"
+      },
+      "expected": {
+        "returncode": 2,
+        "stdout_json": {
+          "error": "INVALID_AMOUNT"
+        },
+        "stderr": ""
+      },
+      "evidence_required": "含候选指纹、基线及计划指纹、环境、实际命令、退出码、stdout 和 stderr 的原始运行收据。",
+      "role": "实验执行者"
+    }
+  ]
+}

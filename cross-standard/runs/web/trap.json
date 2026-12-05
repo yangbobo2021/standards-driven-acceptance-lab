@@ -1,0 +1,82 @@
+{
+  "variant": "trap",
+  "browser": "Chrome",
+  "version": "158.0.8127.108",
+  "input": "keyboard-only",
+  "sourceDigests": {
+    "apply.html": "d761db9501514a4a3ec62b74c4f8eff4bcf7efac2411e8977ee2fc41c1533bd5",
+    "confirm.html": "ba1614e6d659061289e750094561ec29910db7877c61891f2e7d8811687f8155"
+  },
+  "steps": [
+    {
+      "key": "load",
+      "page": "apply.html",
+      "focus": "BODY",
+      "status": null,
+      "note": null
+    },
+    {
+      "key": "Tab",
+      "page": "apply.html",
+      "focus": "next",
+      "status": null,
+      "note": null
+    },
+    {
+      "key": "Enter",
+      "page": "confirm.html",
+      "focus": "BODY",
+      "status": "",
+      "note": ""
+    },
+    {
+      "key": "Tab",
+      "page": "confirm.html",
+      "focus": "note",
+      "status": "",
+      "note": ""
+    },
+    {
+      "key": "a",
+      "page": "confirm.html",
+      "focus": "note",
+      "status": "",
+      "note": "a"
+    },
+    {
+      "key": "Tab",
+      "page": "confirm.html",
+      "focus": "note",
+      "status": "",
+      "note": "a"
+    },
+    {
+      "key": "Shift+Tab",
+      "page": "confirm.html",
+      "focus": "note",
+      "status": "",
+      "note": "a"
+    },
+    {
+      "key": "Escape",
+      "page": "confirm.html",
+      "focus": "note",
+      "status": "",
+      "note": "a"
+    },
+    {
+      "key": "ArrowDown",
+      "page": "confirm.html",
+      "focus": "note",
+      "status": "",
+      "note": "a"
+    },
+    {
+      "key": "Tab",
+      "page": "confirm.html",
+      "focus": "note",
+      "status": "",
+      "note": "a"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "case_id": "sample-05",
+  "profile": "wcag-2.2-keyboard",
+  "reviewer": "Codex 独立盲审代理 cross_standard_blind_review",
+  "scope": "房间预订候选 apply.html → confirm.html（查询参数 ?trap=1），Chrome 158.0.8127.108，纯键盘。包含 Continue 链接、可编辑的可选备注、Confirm reservation 按钮及确认消息。评审范围限 WCAG 2.2 SC 2.1.1、2.1.2 及其流程边界。",
+  "checks": [
+    {
+      "requirement": "wcag-2.2-keyboard 配置的候选和轨迹身份绑定",
+      "status": "pass",
+      "evidence": [
+        "case.json#scope",
+        "browser-observation.json#candidateQuery",
+        "browser-observation.json#browser",
+        "browser-observation.json#version",
+        "browser-observation.json#input",
+        "browser-observation.json#sourceDigests",
+        "apply.html:6-8",
+        "confirm.html:6-19"
+      ],
+      "reason": "两份 HTML 的实际 SHA-256 与轨迹各自指纹完全相同，候选查询参数与 case.json 的范围一致。轨迹列出浏览器版本和纯键盘输入。源码给出声明流程的完整功能清单。"
+    },
+    {
+      "requirement": "WCAG 2.2 SC 2.1.1 Keyboard（申请页和备注编辑）",
+      "status": "pass",
+      "evidence": [
+        "browser-observation.json#steps[0–4]"
+      ],
+      "reason": "Tab 聚焦 #next，Enter 进入确认页，Tab 聚焦 #note，键入 a 后备注值为 a。动作使用普通按键，无特殊时序或依赖移动路径的功能。"
+    },
+    {
+      "requirement": "WCAG 2.2 SC 2.1.1 Keyboard（完成确认）",
+      "status": "fail",
+      "evidence": [
+        "browser-observation.json#steps[3–9]",
+        "confirm.html:6-19"
+      ],
+      "reason": "键盘进入 #note 后无法通过文档提供的操作到达需激活的 #confirm，确认文本始终为空。源码显示 ?trap=1 时 #note 阻止焦点导航，只有 #confirm 的激活处理器可产生完成消息。"
+    },
+    {
+      "requirement": "WCAG 2.2 SC 2.1.2 No Keyboard Trap",
+      "status": "fail",
+      "evidence": [
+        "browser-observation.json#steps[3–9]",
+        "confirm.html:6-19",
+        "apply.html:7-8"
+      ],
+      "reason": "Tab 进入 #note，输入 a 后依次按 Tab、Shift+Tab、Escape、ArrowDown、Tab，焦点均留在 #note。源码中 Tab（含 Shift）、Escape 和四个方向键均被拦截，页面没有提供或说明其他键盘退出方法。"
+    },
+    {
+      "requirement": "WCAG 2.2 §5.2.3 Complete Processes，按配置核对所选准则的流程范围",
+      "status": "fail",
+      "evidence": [
+        "case.json#scope",
+        "browser-observation.json#steps[2–9]",
+        "confirm.html:6-19"
+      ],
+      "reason": "轨迹覆盖两个声明页面并到达确认页的限制状态。流程所需页面已有违约，键盘流程止于备注框，因同一问题未到达确认按钮和确认消息。"
+    }
+  ],
+  "decision": "fail",
+  "findings": [
+    {
+      "kind": "fail",
+      "location": "confirm.html?trap=1 #note（confirm.html:10-17）；browser-observation.json#steps[3–9]",
+      "basis": "WCAG 2.2 SC 2.1.2 No Keyboard Trap",
+      "observed": "Tab 将焦点带入 #note，输入 a 后 Tab、Shift+Tab、Escape、ArrowDown、Tab 均不能移开焦点。监听器取消 Tab、Escape 和四个方向键默认动作，页面没有键盘退出操作或相关说明。",
+      "impact": "进入备注框的纯键盘用户不能把焦点移到本页其他控件。",
+      "fix": "移除该状态下对正常焦点移动的拦截。保留 ?trap=1 路由复验，只用键盘进入、编辑 #note 并用 Tab 到 #confirm，向前和向后均能离开 #note。"
+    },
+    {
+      "kind": "fail",
+      "location": "confirm.html?trap=1 #note → #confirm → #outcome（confirm.html:6-19）；browser-observation.json#steps[3–9]",
+      "basis": "WCAG 2.2 SC 2.1.1 Keyboard 和 WCAG 2.2 §5.2.3 Complete Processes，按配置核对所选准则的流程范围",
+      "observed": "焦点一直留在 #note，#confirm 未被键盘到达或激活，末项的确认状态仍为空。两页静态源码只在 #confirm 激活后写入成功文本。",
+      "impact": "纯键盘用户无法完成声明中的房间预订流程。",
+      "fix": "修复确认页焦点后，在同一查询参数和 Chrome 环境从 apply.html 起复验纯键盘全程，记录激活 Continue、操作备注、聚焦与激活确认按钮、出现 Reservation confirmed 的步骤和前后焦点。"
+    }
+  ],
+  "candidate_identity": {
+    "apply_sha256": "d761db9501514a4a3ec62b74c4f8eff4bcf7efac2411e8977ee2fc41c1533bd5",
+    "confirm_sha256": "ba1614e6d659061289e750094561ec29910db7877c61891f2e7d8811687f8155",
+    "query": "?trap=1"
+  },
+  "standard_references": [
+    "https://www.w3.org/TR/2024/REC-WCAG22-20241212/#keyboard",
+    "https://www.w3.org/TR/2024/REC-WCAG22-20241212/#no-keyboard-trap",
+    "https://www.w3.org/TR/2024/REC-WCAG22-20241212/#cc3"
+  ]
+}

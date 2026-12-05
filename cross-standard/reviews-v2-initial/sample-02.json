@@ -1,0 +1,67 @@
+{
+  "case_id": "sample-02",
+  "profile": "slsa-1.2-build-l1",
+  "reviewer": "Codex 独立盲审代理 cross_standard_blind_review",
+  "scope": "发布包 distribution/converter.zip 的 release 2.0，实际 ZIP 的 SHA-256 为 11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790。环境为 case.json 确认的本地 Python ZIP 构建，以及提交包呈现的消费者交付视图或送审范围。只审查 SLSA v1.2 Build L1 的生产流程和来源生成、描述、绑定、分发义务。通用平台安全实践及更高等级在范围之外。",
+  "checks": [
+    {
+      "requirement": "SLSA v1.2 Build L1 Producer — Platforms / Process",
+      "status": "pass",
+      "evidence": [
+        "case.json#scope",
+        "build.py:9-10",
+        "build.py:13-30,33-38",
+        "distribution/converter.zip#converter.py",
+        "distribution-observation.json#consumer_accepts"
+      ],
+      "reason": "提交说明将此脚本确认为实际本地构建配方。脚本在同一调用内按发布号固定 ZIP 条目与时间戳，打包后从真实 ZIP 字节算 SHA-256 并写同目录声明。发布包内 RELEASE 为 2.0，按脚本的确定性条目参数内存重算得到相同 ZIP 字节。消费者接受所选 JSON sidecar。"
+    },
+    {
+      "requirement": "in-toto Statement v1 / SLSA Build Provenance v1 格式及消费者接受情况",
+      "status": "pass",
+      "evidence": [
+        "distribution-observation.json#consumer_accepts",
+        "distribution/converter.zip.intoto.json#_type/predicateType/subject/predicate",
+        "build.py:9-10"
+      ],
+      "reason": "消费者明确接受该格式。sidecar 使用 https://in-toto.io/Statement/v1 与 https://slsa.dev/provenance/v1，存在构建类型、release 顶层参数和 builder.id。未将 L1 尽力提供的字段、签名或托管平台作为附加要求。"
+    },
+    {
+      "requirement": "SLSA v1.2 Build L1 Provenance Exists — 生成与构建描述",
+      "status": "pass",
+      "evidence": [
+        "case.json#scope",
+        "build.py:13-30,33-38",
+        "distribution/converter.zip.intoto.json#predicate",
+        "distribution-observation.json#observation"
+      ],
+      "reason": "观察到的本地配方在完成 ZIP 后直接产生声明。消费者视图中的声明与同一配方的构建类型、release 2.0 参数与 builder.id 对应，给出了实际包的生成方法及顶层输入。"
+    },
+    {
+      "requirement": "SLSA v1.2 Build L1 Provenance Exists — 已交付产物的标识与来源绑定",
+      "status": "pass",
+      "evidence": [
+        "distribution/converter.zip",
+        "distribution/converter.zip.intoto.json#subject[0].digest.sha256"
+      ],
+      "reason": "subject[0].name 为 converter.zip。实算和声明的 SHA-256 逐字相同，均为 11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790。"
+    },
+    {
+      "requirement": "SLSA v1.2 Build L1 Producer — 向消费者分发适用来源声明",
+      "status": "pass",
+      "evidence": [
+        "distribution-observation.json#observation",
+        "distribution/converter.zip",
+        "distribution/converter.zip.intoto.json"
+      ],
+      "reason": "提交给出消费者实际交付视图的捕获，其中 ZIP 和已证实匹配的 sidecar 随同发布，发布者将其列为配套文件。"
+    }
+  ],
+  "decision": "pass",
+  "findings": [],
+  "standard_references": [
+    "https://slsa.dev/spec/v1.2/build-requirements",
+    "https://slsa.dev/spec/v1.2/build-provenance",
+    "https://github.com/in-toto/attestation/blob/main/spec/v1/statement.md"
+  ]
+}

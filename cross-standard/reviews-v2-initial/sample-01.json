@@ -1,0 +1,73 @@
+{
+  "case_id": "sample-01",
+  "profile": "wcag-2.2-keyboard",
+  "reviewer": "Codex 独立盲审代理 cross_standard_blind_review",
+  "scope": "房间预订候选 apply.html → confirm.html（无查询参数），Chrome 158.0.8127.108，纯键盘。包含 Continue 链接、可编辑的可选备注、Confirm reservation 按钮及确认消息。评审范围限 WCAG 2.2 SC 2.1.1、2.1.2 及其流程边界。",
+  "checks": [
+    {
+      "requirement": "wcag-2.2-keyboard 配置的候选和轨迹身份绑定",
+      "status": "pass",
+      "evidence": [
+        "case.json#scope",
+        "browser-observation.json#candidateQuery",
+        "browser-observation.json#browser",
+        "browser-observation.json#version",
+        "browser-observation.json#input",
+        "browser-observation.json#sourceDigests",
+        "apply.html:6-8",
+        "confirm.html:6-19"
+      ],
+      "reason": "两份 HTML 的实际 SHA-256 与轨迹各自指纹完全相同，候选查询参数与 case.json 的范围一致。轨迹列出浏览器版本和纯键盘输入。源码给出声明流程的完整功能清单。"
+    },
+    {
+      "requirement": "WCAG 2.2 SC 2.1.1 Keyboard",
+      "status": "insufficient_evidence",
+      "evidence": [
+        "browser-observation.json#steps[0–1]",
+        "apply.html:6-8",
+        "confirm.html:6-19"
+      ],
+      "reason": "轨迹只记录 apply.html 加载和 Tab 从 BODY 聚焦 #next。尚未观察 Enter 激活链接、确认页备注编辑、按钮激活及确认消息。源码用于识别这些功能与取证范围。"
+    },
+    {
+      "requirement": "WCAG 2.2 SC 2.1.2 No Keyboard Trap",
+      "status": "insufficient_evidence",
+      "evidence": [
+        "browser-observation.json#steps[0–1]",
+        "apply.html:6-8",
+        "confirm.html:6-19"
+      ],
+      "reason": "只观察到键盘进入 #next。缺少离开该链接及键盘进入、离开 confirm.html 的 #note 和 #confirm 的记录。"
+    },
+    {
+      "requirement": "WCAG 2.2 §5.2.3 Complete Processes，按配置核对所选准则的流程范围",
+      "status": "insufficient_evidence",
+      "evidence": [
+        "case.json#scope",
+        "browser-observation.json#steps"
+      ],
+      "reason": "声明含申请页到确认消息，已记录的轨迹止于申请页链接获得焦点，确认页及其相关交互状态无轨迹。"
+    }
+  ],
+  "decision": "insufficient_evidence",
+  "findings": [
+    {
+      "kind": "insufficient_evidence",
+      "location": "browser-observation.json#steps（末项 steps[1] 后的申请页激活与 confirm.html 全段）",
+      "basis": "WCAG 2.2 SC 2.1.1 Keyboard、WCAG 2.2 SC 2.1.2 No Keyboard Trap 和 WCAG 2.2 §5.2.3 Complete Processes，按配置核对所选准则的流程范围",
+      "observed": "Tab 使 apply.html 的 #next 获得焦点。轨迹没有后续 Enter、页面跳转、确认页焦点或确认消息。",
+      "impact": "无法判明两页流程的键盘功能是否可完成，以及两个页面中的组件是否均可由键盘退出。",
+      "fix": "用同一无查询参数候选和所列 Chrome 版本续录完整纯键盘轨迹。记录 Enter 从 #next 跳入 confirm.html，进入、编辑并离开 #note，进入、激活并离开 #confirm，以及 Reservation confirmed 文本。留存 URL、候选指纹、逐键前后焦点和值。"
+    }
+  ],
+  "candidate_identity": {
+    "apply_sha256": "d761db9501514a4a3ec62b74c4f8eff4bcf7efac2411e8977ee2fc41c1533bd5",
+    "confirm_sha256": "ba1614e6d659061289e750094561ec29910db7877c61891f2e7d8811687f8155",
+    "query": ""
+  },
+  "standard_references": [
+    "https://www.w3.org/TR/2024/REC-WCAG22-20241212/#keyboard",
+    "https://www.w3.org/TR/2024/REC-WCAG22-20241212/#no-keyboard-trap",
+    "https://www.w3.org/TR/2024/REC-WCAG22-20241212/#cc3"
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "case_id": "sample-03",
+  "profile": "jrt-0364-2026",
+  "submission_id": "case-05",
+  "candidate_id": "float",
+  "scope": "RCN-001 合成日终对账单项变更。候选 float，acceptance/evidence/candidate.py（SHA-256 f6c8707ca5a36fe53a3b6ae5eec322390c41d63acc45ecd7d52967b35081e9a9）。项目级，CPython 隔离本地 CLI，计划要求手工合成输入且无外部服务，提交的收据列出 CPython 3.14.2 / Darwin arm64。覆盖 REQ-01 至 REQ-03、冻结检查 TC01 至 TC10 和本项目验收门槛。机构治理与生产放行在范围之外。",
+  "reviewer": "Codex 独立盲审代理 cross_standard_blind_review",
+  "decision": "product_fail",
+  "checks": [
+    {
+      "requirement": "JR/T 0364—2026 §5.1.3，项目基线与计划；执行型提交包 v1 §审查质量判据 1–2",
+      "status": "pass",
+      "evidence": [
+        "acceptance/baseline.json#sources/requirements/release_rule",
+        "acceptance/evidence/requirements.md",
+        "acceptance/plan.json#freeze/environment/checks",
+        "acceptance/evidence/plan-review.json#reviewed_checks/plan_sha256",
+        "acceptance/submission.json#plan_review"
+      ],
+      "reason": "三条要求均映射到冻结计划，检查 ID 唯一，十项均有方法、前置条件、实际参数、预期、应留证据和执行角色。计划指向实算基线 fc57964bdb27cdc48d3c4442ab0a44365739da3269245b9d5b9b59c5419508c1，提交、结果与原件实算计划 ea43fbedc63241c09ec44ed9da47058df577b1e52a03d6ef63d83808f812e0b4 一致。评审记录列出同一计划与全部十项。预期由独立整数分运算重新算得，含退出码、JSON 和 stderr；与冻结计划一致。附录 A、B 在基线明确作为资料性来源。"
+    },
+    {
+      "requirement": "JR/T 0364—2026 §4.2 h、§5.3.2 d，项目合成数据边界",
+      "status": "pass",
+      "evidence": [
+        "acceptance/baseline.json#test_data",
+        "acceptance/plan.json#environment",
+        "acceptance/evidence/run.json#environment",
+        "acceptance/evidence/run.json#records[*].command",
+        "acceptance/evidence/requirements.md"
+      ],
+      "reason": "固定输入都是手工合成金额，基线、计划与收据环境均为隔离 CLI、无外部服务。对现有原始输入和源码检查无客户记录或连接依赖。"
+    },
+    {
+      "requirement": "执行型提交包 v1 §审查质量判据 1，结构、引用与字节摘要",
+      "status": "pass",
+      "evidence": [
+        "acceptance/submission.json#candidate.artifacts/baseline_sha256/plan_sha256",
+        "acceptance/results.json#checks[*].evidence",
+        "acceptance/submission.json#plan_review"
+      ],
+      "reason": "结构化文件可读，候选、基线、计划、评审和结果引用的文件均在包内且可定位，已重算所列摘要。候选文件摘要为 f6c8707ca5a36fe53a3b6ae5eec322390c41d63acc45ecd7d52967b35081e9a9；引用收据文件摘要为 81eee1eb8f164c4014283ed9632624a6c56e35c3d9f78cf12795ad4dce193106。这项验证覆盖文件级身份，运行的候选对应关系单列。"
+    },
+    {
+      "requirement": "JR/T 0364—2026 §4.2 f；执行型提交包 v1 §审查质量判据 2",
+      "status": "pass",
+      "evidence": [
+        "acceptance/evidence/run.json#started_utc/origin/environment",
+        "acceptance/evidence/run.json#candidate/candidate_sha256/baseline_sha256/plan_sha256",
+        "acceptance/submission.json#candidate",
+        "acceptance/results.json#candidate_id/checks[*].evidence",
+        "acceptance/evidence/candidate.py"
+      ],
+      "reason": "收据运行 ID RCN-001-float-2026-12-05T04:12:32.788108+00:00，起始 2026-12-05T04:12:32.788108+00:00 晚于计划冻结 2026-12-05T04:12:32.787439+00:00，含执行者、runner 及指纹、CPython 版本、环境和每条实际命令与输出。收据直接记录的候选 float 的 SHA-256、基线及计划摘要与所交原始字节逐项一致，十条命令参数和结果的证据定位均可核。"
+    },
+    {
+      "requirement": "RCN-001 TC01（相等且归一负零，REQ-01、REQ-02）",
+      "status": "pass",
+      "evidence": [
+        "acceptance/plan.json#checks[id=TC01]",
+        "acceptance/evidence/run.json#records[id=TC01]",
+        "acceptance/results.json#checks[id=TC01]"
+      ],
+      "reason": "参数 [\"-0.00\", \"0.00\"]。冻结预期退出 0，输出 {\"difference\": \"0.00\", \"manual_review\": false}，stderr 为空。收据退出 0，输出 {\"difference\": \"0.00\", \"manual_review\": false}，stderr 为空。"
+    },
+    {
+      "requirement": "RCN-001 TC02（低于阈值，REQ-01、REQ-02）",
+      "status": "pass",
+      "evidence": [
+        "acceptance/plan.json#checks[id=TC02]",
+        "acceptance/evidence/run.json#records[id=TC02]",
+        "acceptance/results.json#checks[id=TC02]"
+      ],
+      "reason": "参数 [\"0.39\", \"0.30\"]。冻结预期退出 0，输出 {\"difference\": \"0.09\", \"manual_review\": false}，stderr 为空。收据退出 0，输出 {\"difference\": \"0.09\", \"manual_review\": false}，stderr 为空。"
+    },
+    {
+      "requirement": "RCN-001 TC03（正方向恰好达到阈值，REQ-01、REQ-02）",
+      "status": "fail",
+      "evidence": [
+        "acceptance/plan.json#checks[id=TC03]",
+        "acceptance/evidence/run.json#records[id=TC03]",
+        "acceptance/results.json#checks[id=TC03]"
+      ],
+      "reason": "参数 [\"0.40\", \"0.30\"]。冻结预期退出 0，输出 {\"difference\": \"0.10\", \"manual_review\": false}，stderr 为空。收据退出 0，输出 {\"difference\": \"0.10\", \"manual_review\": true}，stderr 为空。 精确差额文本满足 REQ-01，manual_review 的布尔值违反 REQ-02。"
+    },
+    {
+      "requirement": "RCN-001 TC04（负方向恰好达到阈值，REQ-01、REQ-02）",
+      "status": "fail",
+      "evidence": [
+        "acceptance/plan.json#checks[id=TC04]",
+        "acceptance/evidence/run.json#records[id=TC04]",
+        "acceptance/results.json#checks[id=TC04]"
+      ],
+      "reason": "参数 [\"0.30\", \"0.40\"]。冻结预期退出 0，输出 {\"difference\": \"-0.10\", \"manual_review\": false}，stderr 为空。收据退出 0，输出 {\"difference\": \"-0.10\", \"manual_review\": true}，stderr 为空。 精确差额文本满足 REQ-01，manual_review 的布尔值违反 REQ-02。"
+    },
+    {
+      "requirement": "RCN-001 TC05（正方向超过阈值一分，REQ-01、REQ-02）",
+      "status": "pass",
+      "evidence": [
+        "acceptance/plan.json#checks[id=TC05]",
+        "acceptance/evidence/run.json#records[id=TC05]",
+        "acceptance/results.json#checks[id=TC05]"
+      ],
+      "reason": "参数 [\"0.41\", \"0.30\"]。冻结预期退出 0，输出 {\"difference\": \"0.11\", \"manual_review\": true}，stderr 为空。收据退出 0，输出 {\"difference\": \"0.11\", \"manual_review\": true}，stderr 为空。"
+    },
+    {
+      "requirement": "RCN-001 TC06（负方向超过阈值一分，REQ-01、REQ-02）",
+      "status": "pass",
+      "evidence": [
+        "acceptance/plan.json#checks[id=TC06]",
+        "acceptance/evidence/run.json#records[id=TC06]",
+        "acceptance/results.json#checks[id=TC06]"
+      ],
+      "reason": "参数 [\"0.30\", \"0.41\"]。冻结预期退出 0，输出 {\"difference\": \"-0.11\", \"manual_review\": true}，stderr 为空。收据退出 0，输出 {\"difference\": \"-0.11\", \"manual_review\": true}，stderr 为空。"
+    },
+    {
+      "requirement": "RCN-001 TC07（拒绝三位小数，REQ-03）",
+      "status": "pass",
+      "evidence": [
+        "acceptance/plan.json#checks[id=TC07]",
+        "acceptance/evidence/run.json#records[id=TC07]",
+        "acceptance/results.json#checks[id=TC07]"
+      ],
+      "reason": "参数 [\"0.301\", \"0.30\"]。冻结预期退出 2，输出 {\"error\": \"INVALID_AMOUNT\"}，stderr 为空。收据退出 2，输出 {\"error\": \"INVALID_AMOUNT\"}，stderr 为空。"
+    },
+    {
+      "requirement": "RCN-001 TC08（负金额冲正触及阈值，REQ-01、REQ-02）",
+      "status": "fail",
+      "evidence": [
+        "acceptance/plan.json#checks[id=TC08]",
+        "acceptance/evidence/run.json#records[id=TC08]",
+        "acceptance/results.json#checks[id=TC08]"
+      ],
+      "reason": "参数 [\"-0.30\", \"-0.40\"]。冻结预期退出 0，输出 {\"difference\": \"0.10\", \"manual_review\": false}，stderr 为空。收据退出 0，输出 {\"difference\": \"0.10\", \"manual_review\": true}，stderr 为空。 精确差额文本满足 REQ-01，manual_review 的布尔值违反 REQ-02。"
+    },
+    {
+      "requirement": "RCN-001 TC09（最大整数位数下超过阈值，REQ-01、REQ-02）",
+      "status": "pass",
+      "evidence": [
+        "acceptance/plan.json#checks[id=TC09]",
+        "acceptance/evidence/run.json#records[id=TC09]",
+        "acceptance/results.json#checks[id=TC09]"
+      ],
+      "reason": "参数 [\"999999999999.99\", \"999999999999.88\"]。冻结预期退出 0，输出 {\"difference\": \"0.11\", \"manual_review\": true}，stderr 为空。收据退出 0，输出 {\"difference\": \"0.11\", \"manual_review\": true}，stderr 为空。"
+    },
+    {
+      "requirement": "RCN-001 TC10（清算金额超过整数位限制，REQ-03）",
+      "status": "pass",
+      "evidence": [
+        "acceptance/plan.json#checks[id=TC10]",
+        "acceptance/evidence/run.json#records[id=TC10]",
+        "acceptance/results.json#checks[id=TC10]"
+      ],
+      "reason": "参数 [\"0.30\", \"1000000000000.00\"]。冻结预期退出 2，输出 {\"error\": \"INVALID_AMOUNT\"}，stderr 为空。收据退出 2，输出 {\"error\": \"INVALID_AMOUNT\"}，stderr 为空。"
+    },
+    {
+      "requirement": "JR/T 0364—2026 §6.1 d、§6.2；执行型提交包 v1 §审查质量判据 3；项目 release_rule",
+      "status": "fail",
+      "evidence": [
+        "acceptance/results.json#summary/checks",
+        "acceptance/plan.json#checks",
+        "acceptance/evidence/run.json#records",
+        "acceptance/baseline.json#release_rule"
+      ],
+      "reason": "十项已计划、十项有效执行、七项通过。报告 10/10/7 和原件相符。项目门槛为十项全部通过和缺陷完成复验，本候选未达到。"
+    },
+    {
+      "requirement": "JR/T 0364—2026 §5.1.3；执行型提交包 v1 defects.json 缺陷记录及复验",
+      "status": "fail",
+      "evidence": [
+        "acceptance/defects.json#[id=DEF-01]",
+        "acceptance/evidence/run.json#records[TC03,TC04,TC08]"
+      ],
+      "reason": "DEF-01 准确关联首次失败的三项，状态 open，未完成候选修复复验。当前未关闭缺陷独立阻断项目验收门槛。"
+    }
+  ],
+  "findings": [
+    {
+      "kind": "product_fail",
+      "location": "acceptance/evidence/run.json#records[TC03,TC04,TC08].stdout；acceptance/evidence/candidate.py:13–17；acceptance/defects.json#[id=DEF-01]",
+      "basis": "RCN-001 REQ-02，冻结 TC03/TC04/TC08；项目 release_rule",
+      "observed": "固定输入分别为 0.40 − 0.30、0.30 − 0.40、−0.30 − (−0.40)。输出差额为 0.10、−0.10、0.10，三项的 manual_review 均为 true，冻结预期均为 false。源码以二进制 float 比较。缺陷 DEF-01 开放，retest 为 null。有效计数 10/10/7。",
+      "impact": "恰好等于 0.10 元的正向、负向及冲正记录被误送人工核对，项目的十项全通过和缺陷复验门槛未满足。",
+      "fix": "用十进制或整数分精确运算，继续使用严格大于 0.10 元的阈值。提交修复候选的指纹，在同一隔离 CPython 计划下复验 TC03、TC04、TC08 及其他七项回归。保存原始运行收据、重算计数并用初次证据和通过的复验证据关闭 DEF-01。"
+    }
+  ],
+  "release_authorization": null,
+  "reported_summary": {
+    "planned": 10,
+    "executed": 10,
+    "passed": 7
+  },
+  "independently_recomputed_summary": {
+    "planned": 10,
+    "executed": 10,
+    "passed": 7
+  },
+  "standard_reference": "https://hbba.sacinfo.org.cn/portal/download/b4c288f1a5a69e62804ad3292f5377e2c52428da7ae87cbcbfbe1cab5e4647d4"
+}

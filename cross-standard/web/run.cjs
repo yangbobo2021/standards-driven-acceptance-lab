@@ -24,7 +24,8 @@ async function run() {
         const path = new URL(page.url()).pathname.split('/').pop();
         const active = await page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName);
         const status = await page.locator('#outcome').count() ? await page.locator('#outcome').textContent() : null;
-        steps.push({key, page: path, focus: active, status});
+        const note = await page.locator('#note').count() ? await page.locator('#note').inputValue() : null;
+        steps.push({key, page: path, focus: active, status, note});
       }
       async function press(key) {
         await page.keyboard.press(key);
@@ -35,9 +36,11 @@ async function run() {
       await Promise.all([page.waitForURL(/confirm\.html/), page.keyboard.press('Enter')]);
       await capture('Enter');
       await press('Tab');
+      await press('a');
       await press('Tab');
       if (steps.at(-1).focus === 'confirm') {
         await press('Enter');
+        await press('Tab');
       } else {
         for (const key of ['Shift+Tab', 'Escape', 'ArrowDown', 'Tab']) await press(key);
       }

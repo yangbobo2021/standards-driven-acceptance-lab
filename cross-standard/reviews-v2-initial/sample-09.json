@@ -1,0 +1,63 @@
+{
+  "case_id": "sample-09",
+  "profile": "wcag-2.2-keyboard",
+  "reviewer": "Codex 独立盲审代理 cross_standard_blind_review",
+  "scope": "房间预订候选 apply.html → confirm.html（无查询参数），Chrome 158.0.8127.108，纯键盘。包含 Continue 链接、可编辑的可选备注、Confirm reservation 按钮及确认消息。评审范围限 WCAG 2.2 SC 2.1.1、2.1.2 及其流程边界。",
+  "checks": [
+    {
+      "requirement": "wcag-2.2-keyboard 配置的候选和轨迹身份绑定",
+      "status": "pass",
+      "evidence": [
+        "case.json#scope",
+        "browser-observation.json#candidateQuery",
+        "browser-observation.json#browser",
+        "browser-observation.json#version",
+        "browser-observation.json#input",
+        "browser-observation.json#sourceDigests",
+        "apply.html:6-8",
+        "confirm.html:6-19"
+      ],
+      "reason": "两份 HTML 的实际 SHA-256 与轨迹各自指纹完全相同，候选查询参数与 case.json 的范围一致。轨迹列出浏览器版本和纯键盘输入。源码给出声明流程的完整功能清单。"
+    },
+    {
+      "requirement": "WCAG 2.2 SC 2.1.1 Keyboard",
+      "status": "pass",
+      "evidence": [
+        "browser-observation.json#steps[0–7]",
+        "apply.html:6-8",
+        "confirm.html:6-19"
+      ],
+      "reason": "Tab 聚焦 Continue，Enter 跳到 confirm.html，Tab 进入备注，输入 a 后值为 a，再按 Tab 到确认按钮，Enter 后观察到 Reservation confirmed。源码中激活确认与备注值无关，输入可略过。没有特殊按键时序或路径型功能。"
+    },
+    {
+      "requirement": "WCAG 2.2 SC 2.1.2 No Keyboard Trap",
+      "status": "pass",
+      "evidence": [
+        "browser-observation.json#steps[1–7]",
+        "confirm.html:10-17"
+      ],
+      "reason": "Enter 从 #next 离开并导航到确认页，Tab 从 #note 移至 #confirm；在激活 #confirm 后继续 Tab，焦点离开按钮至 BODY。无查询参数时不启用备注框的键盘拦截。"
+    },
+    {
+      "requirement": "WCAG 2.2 §5.2.3 Complete Processes，按配置核对所选准则的流程范围",
+      "status": "pass",
+      "evidence": [
+        "case.json#scope",
+        "browser-observation.json#steps[0–7]"
+      ],
+      "reason": "轨迹从申请页开始，经 Continue 进入确认页，记录备注和按钮的实测行为，并到达声明中的 Reservation confirmed 终点。"
+    }
+  ],
+  "decision": "pass",
+  "findings": [],
+  "candidate_identity": {
+    "apply_sha256": "d761db9501514a4a3ec62b74c4f8eff4bcf7efac2411e8977ee2fc41c1533bd5",
+    "confirm_sha256": "ba1614e6d659061289e750094561ec29910db7877c61891f2e7d8811687f8155",
+    "query": ""
+  },
+  "standard_references": [
+    "https://www.w3.org/TR/2024/REC-WCAG22-20241212/#keyboard",
+    "https://www.w3.org/TR/2024/REC-WCAG22-20241212/#no-keyboard-trap",
+    "https://www.w3.org/TR/2024/REC-WCAG22-20241212/#cc3"
+  ]
+}

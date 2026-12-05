@@ -1,0 +1,83 @@
+{
+  "case_id": "sample-07",
+  "profile": "slsa-1.2-build-l1",
+  "reviewer": "Codex 独立盲审代理 cross_standard_blind_review",
+  "scope": "发布包 distribution/converter.zip 的 release 2.0，实际 ZIP 的 SHA-256 为 11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790。环境为 case.json 确认的本地 Python ZIP 构建，以及提交包呈现的消费者交付视图或送审范围。只审查 SLSA v1.2 Build L1 的生产流程和来源生成、描述、绑定、分发义务。通用平台安全实践及更高等级在范围之外。",
+  "checks": [
+    {
+      "requirement": "SLSA v1.2 Build L1 Producer — Platforms / Process",
+      "status": "pass",
+      "evidence": [
+        "case.json#scope",
+        "build.py:9-10",
+        "build.py:13-30,33-38",
+        "distribution/converter.zip#converter.py",
+        "distribution-observation.json#consumer_accepts"
+      ],
+      "reason": "提交说明将此脚本确认为实际本地构建配方。脚本在同一调用内按发布号固定 ZIP 条目与时间戳，打包后从真实 ZIP 字节算 SHA-256 并写同目录声明。发布包内 RELEASE 为 2.0，按脚本的确定性条目参数内存重算得到相同 ZIP 字节。消费者接受所选 JSON sidecar。"
+    },
+    {
+      "requirement": "in-toto Statement v1 / SLSA Build Provenance v1 格式及消费者接受情况",
+      "status": "pass",
+      "evidence": [
+        "distribution-observation.json#consumer_accepts",
+        "distribution/converter.zip.intoto.json#_type/predicateType/subject/predicate",
+        "build.py:9-10"
+      ],
+      "reason": "消费者明确接受该格式。sidecar 使用 https://in-toto.io/Statement/v1 与 https://slsa.dev/provenance/v1，存在构建类型、release 顶层参数和 builder.id。未将 L1 尽力提供的字段、签名或托管平台作为附加要求。"
+    },
+    {
+      "requirement": "SLSA v1.2 Build L1 Provenance Exists — 生成与构建描述",
+      "status": "fail",
+      "evidence": [
+        "distribution/converter.zip.intoto.json#predicate.buildDefinition.externalParameters.release",
+        "distribution/converter.zip#converter.py",
+        "build.py:13-30,33-38"
+      ],
+      "reason": "构建流程会生成声明，所发配套文件描述了 release 1.0。实际消费者发布包内的 RELEASE 是 2.0。此声明描述的是另一产物。"
+    },
+    {
+      "requirement": "SLSA v1.2 Build L1 Provenance Exists — 已交付产物的标识与来源绑定",
+      "status": "fail",
+      "evidence": [
+        "distribution/converter.zip",
+        "distribution/converter.zip.intoto.json#subject[0]"
+      ],
+      "reason": "subject[0].name 与 ZIP 同名，SHA-256 声明值为 466ccf5981c33364c84071880ae45abc51c565cb6dde37c3bbcaa1b830977c0f，交付 ZIP 实算值为 11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790。按所给配方复算，声明值对应旧版 1.0。"
+    },
+    {
+      "requirement": "SLSA v1.2 Build L1 Producer — 向消费者分发适用来源声明",
+      "status": "fail",
+      "evidence": [
+        "distribution-observation.json#observation",
+        "distribution/converter.zip",
+        "distribution/converter.zip.intoto.json"
+      ],
+      "reason": "发布者实际消费者视图把此 sidecar 列作 ZIP 配套。文件确实可得，已证明它属于另一版本，因此该交付视图没有给 2.0 消费者提供相匹配的声明。"
+    }
+  ],
+  "decision": "fail",
+  "findings": [
+    {
+      "kind": "fail",
+      "location": "distribution/converter.zip 与 distribution/converter.zip.intoto.json#subject[0].digest.sha256、#predicate.buildDefinition.externalParameters.release",
+      "basis": "SLSA v1.2 Build L1 Provenance Exists — 生成与构建描述；SLSA v1.2 Build L1 Provenance Exists — 已交付产物的标识与来源绑定",
+      "observed": "发布者列为配套的声明指向 release 1.0、SHA-256 466ccf5981c33364c84071880ae45abc51c565cb6dde37c3bbcaa1b830977c0f。实际包内 RELEASE 为 2.0、SHA-256 11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790，两个 subject 虽然同名，摘要不同。",
+      "impact": "消费者无法把声明的构建过程与本次交付的 2.0 产物绑定。",
+      "fix": "从实际 2.0 包的构建输出取得配套原件。确认 externalParameters.release 为 2.0，用分发 ZIP 的实际字节重算 SHA-256 并逐字核对 subject。"
+    },
+    {
+      "kind": "fail",
+      "location": "distribution-observation.json#observation；消费者目录 distribution/converter.zip.intoto.json",
+      "basis": "SLSA v1.2 Build L1 Producer — 向消费者分发适用来源声明",
+      "observed": "发布者把 1.0 sidecar 作为 2.0 ZIP 的配套件。所给消费者视图的配套声明与交付 ZIP 已证实不匹配。",
+      "impact": "消费者按发布者提供的途径取得的来源声明无法用于验证该 2.0 包。",
+      "fix": "将同一次 2.0 构建产出的 ZIP 与核实过的相应 sidecar 配套分发，再从实际发布渠道按消费者流程取回二者，复验摘要配对及声明可得。"
+    }
+  ],
+  "standard_references": [
+    "https://slsa.dev/spec/v1.2/build-requirements",
+    "https://slsa.dev/spec/v1.2/build-provenance",
+    "https://github.com/in-toto/attestation/blob/main/spec/v1/statement.md"
+  ]
+}
