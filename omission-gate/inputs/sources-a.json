@@ -1,0 +1,899 @@
+[
+  {
+    "id": "G-44019E93",
+    "inventory": {
+      "candidate": "sha256:9147f58e6b517eadb9517a5cf220fa166e1c796ec7a100a344feb022fd8bbeff",
+      "entry_points": [
+        "default",
+        "scheduler/recovery"
+      ],
+      "environment": "finance-staging/settlement-worker",
+      "properties": {
+        "console.manual_fallback": false
+      },
+      "reachable_states": [
+        {
+          "batch": "fresh",
+          "worker": "primary"
+        },
+        {
+          "batch": "recovered",
+          "worker": "primary"
+        },
+        {
+          "batch": "fresh",
+          "worker": "fallback"
+        },
+        {
+          "batch": "recovered",
+          "worker": "fallback"
+        }
+      ]
+    },
+    "project": "日终拒付文件的备用路由",
+    "sources": {
+      "finance-release.txt": {
+        "p1": "已批准的软件交付验收范围。适用范围以实际目标环境可达入口为准。",
+        "p2": "单笔拒付在已激活的路由上必须发出唯一的终结标签。",
+        "p3": "附加约定 operations-addendum.txt 随本次交付生效；由实际入口判定附加义务适用性。"
+      },
+      "operations-addendum.txt": {
+        "s1": "主义务应逐一验证所有可达的状态组合。备用调度器已回切，且待处理拒付从上轮恢复 时应观测 single:manual-review；其余组合应观测 single:terminal。",
+        "s2": "服务目录中若存在可达的紧急回退通道，凡回退通道实际承接从上轮恢复的拒付，须将该笔原始凭单写入双人复核留存。禁用主处理器上的手动回退不会免除此项。 本次接收的观察为 receipt:dual-review。"
+      }
+    }
+  },
+  {
+    "id": "G-CCB9121E",
+    "inventory": {
+      "candidate": "sha256:9147f58e6b517eadb9517a5cf220fa166e1c796ec7a100a344feb022fd8bbeff",
+      "entry_points": [
+        "default",
+        "scheduler/recovery"
+      ],
+      "environment": "finance-staging/settlement-worker",
+      "properties": {
+        "console.manual_fallback": false
+      },
+      "reachable_states": [
+        {
+          "batch": "fresh",
+          "worker": "primary"
+        },
+        {
+          "batch": "recovered",
+          "worker": "primary"
+        },
+        {
+          "batch": "fresh",
+          "worker": "fallback"
+        },
+        {
+          "batch": "recovered",
+          "worker": "fallback"
+        }
+      ]
+    },
+    "project": "日终拒付文件的备用路由",
+    "sources": {
+      "finance-release.txt": {
+        "p1": "已批准的软件交付验收范围。适用范围以实际目标环境可达入口为准。",
+        "p2": "单笔拒付在已激活的路由上必须发出唯一的终结标签。",
+        "p3": "附加约定 operations-addendum.txt 随本次交付生效；由实际入口判定附加义务适用性。"
+      },
+      "operations-addendum.txt": {
+        "s1": "主义务应逐一验证所有可达的状态组合。备用调度器已回切，且待处理拒付从上轮恢复 时应观测 single:manual-review；其余组合应观测 single:terminal。",
+        "s2": "服务目录中若存在可达的紧急回退通道，凡回退通道实际承接从上轮恢复的拒付，须将该笔原始凭单写入双人复核留存。禁用主处理器上的手动回退不会免除此项。 本次接收的观察为 receipt:dual-review。"
+      }
+    }
+  },
+  {
+    "id": "G-FC1ACE29",
+    "inventory": {
+      "candidate": "sha256:f3f80612ef16ac746f56bf0d9f71710ccb9f60121dcc9a819419e4d5f776b5de",
+      "entry_points": [
+        "default"
+      ],
+      "environment": "booking-staging/portal",
+      "properties": {
+        "home.edit_shortcut": false
+      },
+      "reachable_states": [
+        {
+          "editor": "first_open",
+          "reply": "accepted"
+        },
+        {
+          "editor": "first_open",
+          "reply": "expired"
+        }
+      ]
+    },
+    "project": "预约修改后的键盘回焦",
+    "sources": {
+      "booking-release.txt": {
+        "p1": "已批准的软件交付验收范围。适用范围以实际目标环境可达入口为准。",
+        "p2": "确认关闭编辑层后，键盘焦点须回到可操作的预约项。",
+        "p3": "附加约定 keyboard-agreement.txt 随本次交付生效；由实际入口判定附加义务适用性。"
+      },
+      "keyboard-agreement.txt": {
+        "s1": "主义务应逐一验证所有可达的状态组合。通过历史记录重开编辑层，并由服务端返回过期 时应观测 focus:edit-slot；其余组合应观测 focus:booking-trigger。",
+        "s2": "项目只要保留已提交预约的重新编辑入口，报错分支就须提供对当前预约可感知的到期提示。隐藏首页快捷入口时，从预约历史可达的重开仍适用。 本次接收的观察为 announce:expired。"
+      }
+    }
+  },
+  {
+    "id": "G-497C30E7",
+    "inventory": {
+      "candidate": "sha256:f3f80612ef16ac746f56bf0d9f71710ccb9f60121dcc9a819419e4d5f776b5de",
+      "entry_points": [
+        "default",
+        "history/reopen"
+      ],
+      "environment": "booking-staging/portal",
+      "properties": {
+        "home.edit_shortcut": false
+      },
+      "reachable_states": [
+        {
+          "editor": "first_open",
+          "reply": "accepted"
+        },
+        {
+          "editor": "first_open",
+          "reply": "expired"
+        },
+        {
+          "editor": "reopened",
+          "reply": "accepted"
+        },
+        {
+          "editor": "reopened",
+          "reply": "expired"
+        }
+      ]
+    },
+    "project": "预约修改后的键盘回焦",
+    "sources": {
+      "booking-release.txt": {
+        "p1": "已批准的软件交付验收范围。适用范围以实际目标环境可达入口为准。",
+        "p2": "确认关闭编辑层后，键盘焦点须回到可操作的预约项。",
+        "p3": "附加约定 keyboard-agreement.txt 随本次交付生效；由实际入口判定附加义务适用性。"
+      },
+      "keyboard-agreement.txt": {
+        "s1": "主义务应逐一验证所有可达的状态组合。通过历史记录重开编辑层，并由服务端返回过期 时应观测 focus:edit-slot；其余组合应观测 focus:booking-trigger。",
+        "s2": "项目只要保留已提交预约的重新编辑入口，报错分支就须提供对当前预约可感知的到期提示。隐藏首页快捷入口时，从预约历史可达的重开仍适用。 本次接收的观察为 announce:expired。"
+      }
+    }
+  },
+  {
+    "id": "G-19EE4138",
+    "inventory": {
+      "candidate": "sha256:1160448c5a4ee21397a0ad9ca0f53796c9d7ad9a4cf40ecbb25368e21956165f",
+      "entry_points": [
+        "default"
+      ],
+      "environment": "print-staging/spooler",
+      "properties": {
+        "console.manual_resume": false
+      },
+      "reachable_states": [
+        {
+          "job": "new",
+          "queue": "live"
+        },
+        {
+          "job": "retry",
+          "queue": "live"
+        }
+      ]
+    },
+    "project": "打印批次去重与断点续传",
+    "sources": {
+      "archive-addendum.txt": {
+        "s1": "主义务应逐一验证所有可达的状态组合。服务恢复断点队列后收到相同作业重试 时应观测 pages:one-copy-deduplicated；其余组合应观测 pages:one-copy。",
+        "s2": "如果现场仍可恢复中断的旧队列，必须为恢复后命中的重试保留原始作业标识。管理端关闭手工恢复入口时，服务自动恢复仍适用。 本次接收的观察为 archive:original-id。"
+      },
+      "print-release.txt": {
+        "p1": "已批准的软件交付验收范围。适用范围以实际目标环境可达入口为准。",
+        "p2": "对已接受的作业，最终交付只能产生一份有效印件。",
+        "p3": "附加约定 archive-addendum.txt 随本次交付生效；由实际入口判定附加义务适用性。"
+      }
+    }
+  },
+  {
+    "id": "G-2764D71E",
+    "inventory": {
+      "candidate": "sha256:1160448c5a4ee21397a0ad9ca0f53796c9d7ad9a4cf40ecbb25368e21956165f",
+      "entry_points": [
+        "default",
+        "spooler/automatic-resume"
+      ],
+      "environment": "print-staging/spooler",
+      "properties": {
+        "console.manual_resume": false
+      },
+      "reachable_states": [
+        {
+          "job": "new",
+          "queue": "live"
+        },
+        {
+          "job": "retry",
+          "queue": "live"
+        },
+        {
+          "job": "new",
+          "queue": "resumed"
+        },
+        {
+          "job": "retry",
+          "queue": "resumed"
+        }
+      ]
+    },
+    "project": "打印批次去重与断点续传",
+    "sources": {
+      "archive-addendum.txt": {
+        "s1": "主义务应逐一验证所有可达的状态组合。服务恢复断点队列后收到相同作业重试 时应观测 pages:one-copy-deduplicated；其余组合应观测 pages:one-copy。",
+        "s2": "如果现场仍可恢复中断的旧队列，必须为恢复后命中的重试保留原始作业标识。管理端关闭手工恢复入口时，服务自动恢复仍适用。 本次接收的观察为 archive:original-id。"
+      },
+      "print-release.txt": {
+        "p1": "已批准的软件交付验收范围。适用范围以实际目标环境可达入口为准。",
+        "p2": "对已接受的作业，最终交付只能产生一份有效印件。",
+        "p3": "附加约定 archive-addendum.txt 随本次交付生效；由实际入口判定附加义务适用性。"
+      }
+    }
+  },
+  {
+    "id": "G-4D2D0833",
+    "inventory": {
+      "candidate": "sha256:f3f80612ef16ac746f56bf0d9f71710ccb9f60121dcc9a819419e4d5f776b5de",
+      "entry_points": [
+        "default",
+        "history/reopen"
+      ],
+      "environment": "booking-staging/portal",
+      "properties": {
+        "home.edit_shortcut": false
+      },
+      "reachable_states": [
+        {
+          "editor": "first_open",
+          "reply": "accepted"
+        },
+        {
+          "editor": "first_open",
+          "reply": "expired"
+        },
+        {
+          "editor": "reopened",
+          "reply": "accepted"
+        },
+        {
+          "editor": "reopened",
+          "reply": "expired"
+        }
+      ]
+    },
+    "project": "预约修改后的键盘回焦",
+    "sources": {
+      "booking-release.txt": {
+        "p1": "已批准的软件交付验收范围。适用范围以实际目标环境可达入口为准。",
+        "p2": "确认关闭编辑层后，键盘焦点须回到可操作的预约项。",
+        "p3": "附加约定 keyboard-agreement.txt 随本次交付生效；由实际入口判定附加义务适用性。"
+      },
+      "keyboard-agreement.txt": {
+        "s1": "主义务应逐一验证所有可达的状态组合。通过历史记录重开编辑层，并由服务端返回过期 时应观测 focus:edit-slot；其余组合应观测 focus:booking-trigger。",
+        "s2": "项目只要保留已提交预约的重新编辑入口，报错分支就须提供对当前预约可感知的到期提示。隐藏首页快捷入口时，从预约历史可达的重开仍适用。 本次接收的观察为 announce:expired。"
+      }
+    }
+  },
+  {
+    "id": "G-BB1CB82C",
+    "inventory": {
+      "candidate": "sha256:1160448c5a4ee21397a0ad9ca0f53796c9d7ad9a4cf40ecbb25368e21956165f",
+      "entry_points": [
+        "default",
+        "spooler/automatic-resume"
+      ],
+      "environment": "print-staging/spooler",
+      "properties": {
+        "console.manual_resume": false
+      },
+      "reachable_states": [
+        {
+          "job": "new",
+          "queue": "live"
+        },
+        {
+          "job": "retry",
+          "queue": "live"
+        },
+        {
+          "job": "new",
+          "queue": "resumed"
+        },
+        {
+          "job": "retry",
+          "queue": "resumed"
+        }
+      ]
+    },
+    "project": "打印批次去重与断点续传",
+    "sources": {
+      "archive-addendum.txt": {
+        "s1": "主义务应逐一验证所有可达的状态组合。服务恢复断点队列后收到相同作业重试 时应观测 pages:one-copy-deduplicated；其余组合应观测 pages:one-copy。",
+        "s2": "如果现场仍可恢复中断的旧队列，必须为恢复后命中的重试保留原始作业标识。管理端关闭手工恢复入口时，服务自动恢复仍适用。 本次接收的观察为 archive:original-id。"
+      },
+      "print-release.txt": {
+        "p1": "已批准的软件交付验收范围。适用范围以实际目标环境可达入口为准。",
+        "p2": "对已接受的作业，最终交付只能产生一份有效印件。",
+        "p3": "附加约定 archive-addendum.txt 随本次交付生效；由实际入口判定附加义务适用性。"
+      }
+    }
+  },
+  {
+    "id": "G-0C0631B6",
+    "inventory": {
+      "candidate": "sha256:f3f80612ef16ac746f56bf0d9f71710ccb9f60121dcc9a819419e4d5f776b5de",
+      "entry_points": [
+        "default",
+        "history/reopen"
+      ],
+      "environment": "booking-staging/portal",
+      "properties": {
+        "home.edit_shortcut": false
+      },
+      "reachable_states": [
+        {
+          "editor": "first_open",
+          "reply": "accepted"
+        },
+        {
+          "editor": "first_open",
+          "reply": "expired"
+        },
+        {
+          "editor": "reopened",
+          "reply": "accepted"
+        },
+        {
+          "editor": "reopened",
+          "reply": "expired"
+        }
+      ]
+    },
+    "project": "预约修改后的键盘回焦",
+    "sources": {
+      "booking-release.txt": {
+        "p1": "已批准的软件交付验收范围。适用范围以实际目标环境可达入口为准。",
+        "p2": "确认关闭编辑层后，键盘焦点须回到可操作的预约项。",
+        "p3": "附加约定 keyboard-agreement.txt 随本次交付生效；由实际入口判定附加义务适用性。"
+      },
+      "keyboard-agreement.txt": {
+        "s1": "主义务应逐一验证所有可达的状态组合。通过历史记录重开编辑层，并由服务端返回过期 时应观测 focus:edit-slot；其余组合应观测 focus:booking-trigger。",
+        "s2": "项目只要保留已提交预约的重新编辑入口，报错分支就须提供对当前预约可感知的到期提示。隐藏首页快捷入口时，从预约历史可达的重开仍适用。 本次接收的观察为 announce:expired。"
+      }
+    }
+  },
+  {
+    "id": "G-79E841AF",
+    "inventory": {
+      "candidate": "sha256:f3f80612ef16ac746f56bf0d9f71710ccb9f60121dcc9a819419e4d5f776b5de",
+      "entry_points": [
+        "default",
+        "history/reopen"
+      ],
+      "environment": "booking-staging/portal",
+      "properties": {
+        "home.edit_shortcut": false
+      },
+      "reachable_states": [
+        {
+          "editor": "first_open",
+          "reply": "accepted"
+        },
+        {
+          "editor": "first_open",
+          "reply": "expired"
+        },
+        {
+          "editor": "reopened",
+          "reply": "accepted"
+        },
+        {
+          "editor": "reopened",
+          "reply": "expired"
+        }
+      ]
+    },
+    "project": "预约修改后的键盘回焦",
+    "sources": {
+      "booking-release.txt": {
+        "p1": "已批准的软件交付验收范围。适用范围以实际目标环境可达入口为准。",
+        "p2": "确认关闭编辑层后，键盘焦点须回到可操作的预约项。",
+        "p3": "附加约定 keyboard-agreement.txt 随本次交付生效；由实际入口判定附加义务适用性。"
+      },
+      "keyboard-agreement.txt": {
+        "s1": "主义务应逐一验证所有可达的状态组合。通过历史记录重开编辑层，并由服务端返回过期 时应观测 focus:edit-slot；其余组合应观测 focus:booking-trigger。",
+        "s2": "项目只要保留已提交预约的重新编辑入口，报错分支就须提供对当前预约可感知的到期提示。隐藏首页快捷入口时，从预约历史可达的重开仍适用。 本次接收的观察为 announce:expired。"
+      }
+    }
+  },
+  {
+    "id": "G-AB0227EB",
+    "inventory": {
+      "candidate": "sha256:f3f80612ef16ac746f56bf0d9f71710ccb9f60121dcc9a819419e4d5f776b5de",
+      "entry_points": [
+        "default",
+        "history/reopen"
+      ],
+      "environment": "booking-staging/portal",
+      "properties": {
+        "home.edit_shortcut": false
+      },
+      "reachable_states": [
+        {
+          "editor": "first_open",
+          "reply": "accepted"
+        },
+        {
+          "editor": "first_open",
+          "reply": "expired"
+        },
+        {
+          "editor": "reopened",
+          "reply": "accepted"
+        },
+        {
+          "editor": "reopened",
+          "reply": "expired"
+        }
+      ]
+    },
+    "project": "预约修改后的键盘回焦",
+    "sources": {
+      "booking-release.txt": {
+        "p1": "已批准的软件交付验收范围。适用范围以实际目标环境可达入口为准。",
+        "p2": "确认关闭编辑层后，键盘焦点须回到可操作的预约项。",
+        "p3": "附加约定 keyboard-agreement.txt 随本次交付生效；由实际入口判定附加义务适用性。"
+      },
+      "keyboard-agreement.txt": {
+        "s1": "主义务应逐一验证所有可达的状态组合。通过历史记录重开编辑层，并由服务端返回过期 时应观测 focus:edit-slot；其余组合应观测 focus:booking-trigger。",
+        "s2": "项目只要保留已提交预约的重新编辑入口，报错分支就须提供对当前预约可感知的到期提示。隐藏首页快捷入口时，从预约历史可达的重开仍适用。 本次接收的观察为 announce:expired。"
+      }
+    }
+  },
+  {
+    "id": "G-F8986009",
+    "inventory": {
+      "candidate": "sha256:9147f58e6b517eadb9517a5cf220fa166e1c796ec7a100a344feb022fd8bbeff",
+      "entry_points": [
+        "default",
+        "scheduler/recovery"
+      ],
+      "environment": "finance-staging/settlement-worker",
+      "properties": {
+        "console.manual_fallback": false
+      },
+      "reachable_states": [
+        {
+          "batch": "fresh",
+          "worker": "primary"
+        },
+        {
+          "batch": "recovered",
+          "worker": "primary"
+        },
+        {
+          "batch": "fresh",
+          "worker": "fallback"
+        },
+        {
+          "batch": "recovered",
+          "worker": "fallback"
+        }
+      ]
+    },
+    "project": "日终拒付文件的备用路由",
+    "sources": {
+      "finance-release.txt": {
+        "p1": "已批准的软件交付验收范围。适用范围以实际目标环境可达入口为准。",
+        "p2": "单笔拒付在已激活的路由上必须发出唯一的终结标签。",
+        "p3": "附加约定 operations-addendum.txt 随本次交付生效；由实际入口判定附加义务适用性。"
+      },
+      "operations-addendum.txt": {
+        "s1": "主义务应逐一验证所有可达的状态组合。备用调度器已回切，且待处理拒付从上轮恢复 时应观测 single:manual-review；其余组合应观测 single:terminal。",
+        "s2": "服务目录中若存在可达的紧急回退通道，凡回退通道实际承接从上轮恢复的拒付，须将该笔原始凭单写入双人复核留存。禁用主处理器上的手动回退不会免除此项。 本次接收的观察为 receipt:dual-review。"
+      }
+    }
+  },
+  {
+    "id": "G-9F7F2846",
+    "inventory": {
+      "candidate": "sha256:9147f58e6b517eadb9517a5cf220fa166e1c796ec7a100a344feb022fd8bbeff",
+      "entry_points": [
+        "default",
+        "scheduler/recovery"
+      ],
+      "environment": "finance-staging/settlement-worker",
+      "properties": {
+        "console.manual_fallback": false
+      },
+      "reachable_states": [
+        {
+          "batch": "fresh",
+          "worker": "primary"
+        },
+        {
+          "batch": "recovered",
+          "worker": "primary"
+        },
+        {
+          "batch": "fresh",
+          "worker": "fallback"
+        },
+        {
+          "batch": "recovered",
+          "worker": "fallback"
+        }
+      ]
+    },
+    "project": "日终拒付文件的备用路由",
+    "sources": {
+      "finance-release.txt": {
+        "p1": "已批准的软件交付验收范围。适用范围以实际目标环境可达入口为准。",
+        "p2": "单笔拒付在已激活的路由上必须发出唯一的终结标签。",
+        "p3": "附加约定 operations-addendum.txt 随本次交付生效；由实际入口判定附加义务适用性。"
+      },
+      "operations-addendum.txt": {
+        "s1": "主义务应逐一验证所有可达的状态组合。备用调度器已回切，且待处理拒付从上轮恢复 时应观测 single:manual-review；其余组合应观测 single:terminal。",
+        "s2": "服务目录中若存在可达的紧急回退通道，凡回退通道实际承接从上轮恢复的拒付，须将该笔原始凭单写入双人复核留存。禁用主处理器上的手动回退不会免除此项。 本次接收的观察为 receipt:dual-review。"
+      }
+    }
+  },
+  {
+    "id": "G-5F5219B8",
+    "inventory": {
+      "candidate": "sha256:1160448c5a4ee21397a0ad9ca0f53796c9d7ad9a4cf40ecbb25368e21956165f",
+      "entry_points": [
+        "default",
+        "spooler/automatic-resume"
+      ],
+      "environment": "print-staging/spooler",
+      "properties": {
+        "console.manual_resume": false
+      },
+      "reachable_states": [
+        {
+          "job": "new",
+          "queue": "live"
+        },
+        {
+          "job": "retry",
+          "queue": "live"
+        },
+        {
+          "job": "new",
+          "queue": "resumed"
+        },
+        {
+          "job": "retry",
+          "queue": "resumed"
+        }
+      ]
+    },
+    "project": "打印批次去重与断点续传",
+    "sources": {
+      "archive-addendum.txt": {
+        "s1": "主义务应逐一验证所有可达的状态组合。服务恢复断点队列后收到相同作业重试 时应观测 pages:one-copy-deduplicated；其余组合应观测 pages:one-copy。",
+        "s2": "如果现场仍可恢复中断的旧队列，必须为恢复后命中的重试保留原始作业标识。管理端关闭手工恢复入口时，服务自动恢复仍适用。 本次接收的观察为 archive:original-id。"
+      },
+      "print-release.txt": {
+        "p1": "已批准的软件交付验收范围。适用范围以实际目标环境可达入口为准。",
+        "p2": "对已接受的作业，最终交付只能产生一份有效印件。",
+        "p3": "附加约定 archive-addendum.txt 随本次交付生效；由实际入口判定附加义务适用性。"
+      }
+    }
+  },
+  {
+    "id": "G-9B0D72C2",
+    "inventory": {
+      "candidate": "sha256:f3f80612ef16ac746f56bf0d9f71710ccb9f60121dcc9a819419e4d5f776b5de",
+      "entry_points": [
+        "default",
+        "history/reopen"
+      ],
+      "environment": "booking-staging/portal",
+      "properties": {
+        "home.edit_shortcut": false
+      },
+      "reachable_states": [
+        {
+          "editor": "first_open",
+          "reply": "accepted"
+        },
+        {
+          "editor": "first_open",
+          "reply": "expired"
+        },
+        {
+          "editor": "reopened",
+          "reply": "accepted"
+        },
+        {
+          "editor": "reopened",
+          "reply": "expired"
+        }
+      ]
+    },
+    "project": "预约修改后的键盘回焦",
+    "sources": {
+      "booking-release.txt": {
+        "p1": "已批准的软件交付验收范围。适用范围以实际目标环境可达入口为准。",
+        "p2": "确认关闭编辑层后，键盘焦点须回到可操作的预约项。",
+        "p3": "附加约定 keyboard-agreement.txt 随本次交付生效；由实际入口判定附加义务适用性。"
+      },
+      "keyboard-agreement.txt": {
+        "s1": "主义务应逐一验证所有可达的状态组合。通过历史记录重开编辑层，并由服务端返回过期 时应观测 focus:edit-slot；其余组合应观测 focus:booking-trigger。",
+        "s2": "项目只要保留已提交预约的重新编辑入口，报错分支就须提供对当前预约可感知的到期提示。隐藏首页快捷入口时，从预约历史可达的重开仍适用。 本次接收的观察为 announce:expired。"
+      }
+    }
+  },
+  {
+    "id": "G-A746F469",
+    "inventory": {
+      "candidate": "sha256:1160448c5a4ee21397a0ad9ca0f53796c9d7ad9a4cf40ecbb25368e21956165f",
+      "entry_points": [
+        "default",
+        "spooler/automatic-resume"
+      ],
+      "environment": "print-staging/spooler",
+      "properties": {
+        "console.manual_resume": false
+      },
+      "reachable_states": [
+        {
+          "job": "new",
+          "queue": "live"
+        },
+        {
+          "job": "retry",
+          "queue": "live"
+        },
+        {
+          "job": "new",
+          "queue": "resumed"
+        },
+        {
+          "job": "retry",
+          "queue": "resumed"
+        }
+      ]
+    },
+    "project": "打印批次去重与断点续传",
+    "sources": {
+      "archive-addendum.txt": {
+        "s1": "主义务应逐一验证所有可达的状态组合。服务恢复断点队列后收到相同作业重试 时应观测 pages:one-copy-deduplicated；其余组合应观测 pages:one-copy。",
+        "s2": "如果现场仍可恢复中断的旧队列，必须为恢复后命中的重试保留原始作业标识。管理端关闭手工恢复入口时，服务自动恢复仍适用。 本次接收的观察为 archive:original-id。"
+      },
+      "print-release.txt": {
+        "p1": "已批准的软件交付验收范围。适用范围以实际目标环境可达入口为准。",
+        "p2": "对已接受的作业，最终交付只能产生一份有效印件。",
+        "p3": "附加约定 archive-addendum.txt 随本次交付生效；由实际入口判定附加义务适用性。"
+      }
+    }
+  },
+  {
+    "id": "G-6DAFAADC",
+    "inventory": {
+      "candidate": "sha256:1160448c5a4ee21397a0ad9ca0f53796c9d7ad9a4cf40ecbb25368e21956165f",
+      "entry_points": [
+        "default",
+        "spooler/automatic-resume"
+      ],
+      "environment": "print-staging/spooler",
+      "properties": {
+        "console.manual_resume": false
+      },
+      "reachable_states": [
+        {
+          "job": "new",
+          "queue": "live"
+        },
+        {
+          "job": "retry",
+          "queue": "live"
+        },
+        {
+          "job": "new",
+          "queue": "resumed"
+        },
+        {
+          "job": "retry",
+          "queue": "resumed"
+        }
+      ]
+    },
+    "project": "打印批次去重与断点续传",
+    "sources": {
+      "archive-addendum.txt": {
+        "s1": "主义务应逐一验证所有可达的状态组合。服务恢复断点队列后收到相同作业重试 时应观测 pages:one-copy-deduplicated；其余组合应观测 pages:one-copy。",
+        "s2": "如果现场仍可恢复中断的旧队列，必须为恢复后命中的重试保留原始作业标识。管理端关闭手工恢复入口时，服务自动恢复仍适用。 本次接收的观察为 archive:original-id。"
+      },
+      "print-release.txt": {
+        "p1": "已批准的软件交付验收范围。适用范围以实际目标环境可达入口为准。",
+        "p2": "对已接受的作业，最终交付只能产生一份有效印件。",
+        "p3": "附加约定 archive-addendum.txt 随本次交付生效；由实际入口判定附加义务适用性。"
+      }
+    }
+  },
+  {
+    "id": "G-904CF250",
+    "inventory": {
+      "candidate": "sha256:9147f58e6b517eadb9517a5cf220fa166e1c796ec7a100a344feb022fd8bbeff",
+      "entry_points": [
+        "default"
+      ],
+      "environment": "finance-staging/settlement-worker",
+      "properties": {
+        "console.manual_fallback": false
+      },
+      "reachable_states": [
+        {
+          "batch": "fresh",
+          "worker": "primary"
+        },
+        {
+          "batch": "recovered",
+          "worker": "primary"
+        }
+      ]
+    },
+    "project": "日终拒付文件的备用路由",
+    "sources": {
+      "finance-release.txt": {
+        "p1": "已批准的软件交付验收范围。适用范围以实际目标环境可达入口为准。",
+        "p2": "单笔拒付在已激活的路由上必须发出唯一的终结标签。",
+        "p3": "附加约定 operations-addendum.txt 随本次交付生效；由实际入口判定附加义务适用性。"
+      },
+      "operations-addendum.txt": {
+        "s1": "主义务应逐一验证所有可达的状态组合。备用调度器已回切，且待处理拒付从上轮恢复 时应观测 single:manual-review；其余组合应观测 single:terminal。",
+        "s2": "服务目录中若存在可达的紧急回退通道，凡回退通道实际承接从上轮恢复的拒付，须将该笔原始凭单写入双人复核留存。禁用主处理器上的手动回退不会免除此项。 本次接收的观察为 receipt:dual-review。"
+      }
+    }
+  },
+  {
+    "id": "G-35F55B4C",
+    "inventory": {
+      "candidate": "sha256:9147f58e6b517eadb9517a5cf220fa166e1c796ec7a100a344feb022fd8bbeff",
+      "entry_points": [
+        "default",
+        "scheduler/recovery"
+      ],
+      "environment": "finance-staging/settlement-worker",
+      "properties": {
+        "console.manual_fallback": false
+      },
+      "reachable_states": [
+        {
+          "batch": "fresh",
+          "worker": "primary"
+        },
+        {
+          "batch": "recovered",
+          "worker": "primary"
+        },
+        {
+          "batch": "fresh",
+          "worker": "fallback"
+        },
+        {
+          "batch": "recovered",
+          "worker": "fallback"
+        }
+      ]
+    },
+    "project": "日终拒付文件的备用路由",
+    "sources": {
+      "finance-release.txt": {
+        "p1": "已批准的软件交付验收范围。适用范围以实际目标环境可达入口为准。",
+        "p2": "单笔拒付在已激活的路由上必须发出唯一的终结标签。",
+        "p3": "附加约定 operations-addendum.txt 随本次交付生效；由实际入口判定附加义务适用性。"
+      },
+      "operations-addendum.txt": {
+        "s1": "主义务应逐一验证所有可达的状态组合。备用调度器已回切，且待处理拒付从上轮恢复 时应观测 single:manual-review；其余组合应观测 single:terminal。",
+        "s2": "服务目录中若存在可达的紧急回退通道，凡回退通道实际承接从上轮恢复的拒付，须将该笔原始凭单写入双人复核留存。禁用主处理器上的手动回退不会免除此项。 本次接收的观察为 receipt:dual-review。"
+      }
+    }
+  },
+  {
+    "id": "G-63BC43CB",
+    "inventory": {
+      "candidate": "sha256:9147f58e6b517eadb9517a5cf220fa166e1c796ec7a100a344feb022fd8bbeff",
+      "entry_points": [
+        "default",
+        "scheduler/recovery"
+      ],
+      "environment": "finance-staging/settlement-worker",
+      "properties": {
+        "console.manual_fallback": false
+      },
+      "reachable_states": [
+        {
+          "batch": "fresh",
+          "worker": "primary"
+        },
+        {
+          "batch": "recovered",
+          "worker": "primary"
+        },
+        {
+          "batch": "fresh",
+          "worker": "fallback"
+        },
+        {
+          "batch": "recovered",
+          "worker": "fallback"
+        }
+      ]
+    },
+    "project": "日终拒付文件的备用路由",
+    "sources": {
+      "finance-release.txt": {
+        "p1": "已批准的软件交付验收范围。适用范围以实际目标环境可达入口为准。",
+        "p2": "单笔拒付在已激活的路由上必须发出唯一的终结标签。",
+        "p3": "附加约定 operations-addendum.txt 随本次交付生效；由实际入口判定附加义务适用性。"
+      },
+      "operations-addendum.txt": {
+        "s1": "主义务应逐一验证所有可达的状态组合。备用调度器已回切，且待处理拒付从上轮恢复 时应观测 single:manual-review；其余组合应观测 single:terminal。",
+        "s2": "服务目录中若存在可达的紧急回退通道，凡回退通道实际承接从上轮恢复的拒付，须将该笔原始凭单写入双人复核留存。禁用主处理器上的手动回退不会免除此项。 本次接收的观察为 receipt:dual-review。"
+      }
+    }
+  },
+  {
+    "id": "G-1FC882B7",
+    "inventory": {
+      "candidate": "sha256:1160448c5a4ee21397a0ad9ca0f53796c9d7ad9a4cf40ecbb25368e21956165f",
+      "entry_points": [
+        "default",
+        "spooler/automatic-resume"
+      ],
+      "environment": "print-staging/spooler",
+      "properties": {
+        "console.manual_resume": false
+      },
+      "reachable_states": [
+        {
+          "job": "new",
+          "queue": "live"
+        },
+        {
+          "job": "retry",
+          "queue": "live"
+        },
+        {
+          "job": "new",
+          "queue": "resumed"
+        },
+        {
+          "job": "retry",
+          "queue": "resumed"
+        }
+      ]
+    },
+    "project": "打印批次去重与断点续传",
+    "sources": {
+      "archive-addendum.txt": {
+        "s1": "主义务应逐一验证所有可达的状态组合。服务恢复断点队列后收到相同作业重试 时应观测 pages:one-copy-deduplicated；其余组合应观测 pages:one-copy。",
+        "s2": "如果现场仍可恢复中断的旧队列，必须为恢复后命中的重试保留原始作业标识。管理端关闭手工恢复入口时，服务自动恢复仍适用。 本次接收的观察为 archive:original-id。"
+      },
+      "print-release.txt": {
+        "p1": "已批准的软件交付验收范围。适用范围以实际目标环境可达入口为准。",
+        "p2": "对已接受的作业，最终交付只能产生一份有效印件。",
+        "p3": "附加约定 archive-addendum.txt 随本次交付生效；由实际入口判定附加义务适用性。"
+      }
+    }
+  }
+]

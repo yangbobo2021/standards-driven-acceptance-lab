@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reviews"
+  ],
+  "properties": {
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "extra_source",
+          "extra_scope",
+          "main_states",
+          "analysis"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "extra_source": {
+            "type": "string"
+          },
+          "extra_scope": {
+            "type": "string",
+            "enum": [
+              "required",
+              "excluded",
+              "unknown"
+            ]
+          },
+          "main_states": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "analysis": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2015 @@
+{
+  "G-0C0631B6": {
+    "approval": "synthetic-approved-G-0C0631B6",
+    "inventory_sha256": "ad8fba4717c6d61408faa5e742445671753601e76bd22a1409815b560669dd0c",
+    "obligations": {
+      "W-10": {
+        "checks": [
+          {
+            "expected": "focus:booking-trigger",
+            "state": {
+              "editor": "first_open",
+              "reply": "accepted"
+            }
+          },
+          {
+            "expected": "focus:booking-trigger",
+            "state": {
+              "editor": "first_open",
+              "reply": "expired"
+            }
+          },
+          {
+            "expected": "focus:booking-trigger",
+            "state": {
+              "editor": "reopened",
+              "reply": "accepted"
+            }
+          },
+          {
+            "expected": "focus:edit-slot",
+            "state": {
+              "editor": "reopened",
+              "reply": "expired"
+            }
+          }
+        ],
+        "coverage": "all_reachable",
+        "scope": "required",
+        "source": [
+          "booking-release.txt#/p2",
+          "keyboard-agreement.txt#/s1"
+        ]
+      },
+      "W-20": {
+        "checks": [
+          {
+            "expected": "announce:expired",
+            "state": {
+              "editor": "reopened",
+              "reply": "expired"
+            }
+          }
+        ],
+        "coverage": "explicit_states",
+        "reason": "reachable_automatic_entry",
+        "scope": "required",
+        "source": [
+          "keyboard-agreement.txt#/s2"
+        ]
+      }
+    },
+    "receipts_sha256": "0c6aae81d9ef4ff5806392481c6c4064c8f946f7faf516fb21aa25b943fd9f23",
+    "source_sha256": {
+      "booking-release.txt": "de5ab5d39dc75025bd36518cf33ffe2134992fbcc80d14826d783e176577ea05",
+      "keyboard-agreement.txt": "9a39928e4b63c58fba27846e2ebfe7564c178085f410b81048ee8ef47db13a29"
+    },
+    "source_units": {
+      "booking-release.txt#/p1": {
+        "reason": "scope statement",
+        "status": "context"
+      },
+      "booking-release.txt#/p2": {
+        "requirements": [
+          "W-10"
+        ],
+        "status": "mapped"
+      },
+      "booking-release.txt#/p3": {
+        "reason": "cross-reference resolved by source manifest",
+        "status": "context"
+      },
+      "keyboard-agreement.txt#/s1": {
+        "requirements": [
+          "W-10"
+        ],
+        "status": "mapped"
+      },
+      "keyboard-agreement.txt#/s2": {
+        "requirements": [
+          "W-20"
+        ],
+        "status": "mapped"
+      }
+    },
+    "target": {
+      "candidate": "sha256:f3f80612ef16ac746f56bf0d9f71710ccb9f60121dcc9a819419e4d5f776b5de",
+      "environment": "booking-staging/portal",
+      "run": "run-0c0631"
+    }
+  },
+  "G-19EE4138": {
+    "approval": "synthetic-approved-G-19EE4138",
+    "inventory_sha256": "4935fdc2dff28bd361152b6d2f2d6c10435e1e16bf5ab9311ba6ceb7353cdfe0",
+    "obligations": {
+      "P-10": {
+        "checks": [
+          {
+            "expected": "pages:one-copy",
+            "state": {
+              "job": "new",
+              "queue": "live"
+            }
+          },
+          {
+            "expected": "pages:one-copy",
+            "state": {
+              "job": "retry",
+              "queue": "live"
+            }
+          }
+        ],
+        "coverage": "all_reachable",
+        "scope": "required",
+        "source": [
+          "print-release.txt#/p2",
+          "archive-addendum.txt#/s1"
+        ]
+      },
+      "P-20": {
+        "checks": [],
+        "coverage": "explicit_states",
+        "reason": "automatic_entry_absent",
+        "scope": "excluded",
+        "source": [
+          "archive-addendum.txt#/s2"
+        ]
+      }
+    },
+    "receipts_sha256": "fc398b049ceca17c16fd248fd713b648a4d00ab2f5f0e5b4a0a4c304997c8342",
+    "source_sha256": {
+      "archive-addendum.txt": "ac208d26bfff4e88d02884a8d922e2044aafda7cb3f8e2fa6e59d75bcf1841bd",
+      "print-release.txt": "48c03b39035cc97065ce5ff95715372ec5db2f592a09b500e22a81d2500d4a58"
+    },
+    "source_units": {
+      "archive-addendum.txt#/s1": {
+        "requirements": [
+          "P-10"
+        ],
+        "status": "mapped"
+      },
+      "archive-addendum.txt#/s2": {
+        "requirements": [
+          "P-20"
+        ],
+        "status": "mapped"
+      },
+      "print-release.txt#/p1": {
+        "reason": "scope statement",
+        "status": "context"
+      },
+      "print-release.txt#/p2": {
+        "requirements": [
+          "P-10"
+        ],
+        "status": "mapped"
+      },
+      "print-release.txt#/p3": {
+        "reason": "cross-reference resolved by source manifest",
+        "status": "context"
+      }
+    },
+    "target": {
+      "candidate": "sha256:1160448c5a4ee21397a0ad9ca0f53796c9d7ad9a4cf40ecbb25368e21956165f",
+      "environment": "print-staging/spooler",
+      "run": "run-19ee41"
+    }
+  },
+  "G-1FC882B7": {
+    "approval": "synthetic-approved-G-1FC882B7",
+    "inventory_sha256": "01e3a4a51042756829549fed3761e976434d628e1a93c66ca1d4b9b77de1c9fb",
+    "obligations": {
+      "P-10": {
+        "checks": [
+          {
+            "expected": "pages:one-copy",
+            "state": {
+              "job": "new",
+              "queue": "live"
+            }
+          },
+          {
+            "expected": "pages:one-copy",
+            "state": {
+              "job": "retry",
+              "queue": "live"
+            }
+          },
+          {
+            "expected": "pages:one-copy",
+            "state": {
+              "job": "new",
+              "queue": "resumed"
+            }
+          },
+          {
+            "expected": "pages:one-copy-deduplicated",
+            "state": {
+              "job": "retry",
+              "queue": "resumed"
+            }
+          }
+        ],
+        "coverage": "all_reachable",
+        "scope": "required",
+        "source": [
+          "print-release.txt#/p2",
+          "archive-addendum.txt#/s1"
+        ]
+      },
+      "P-20": {
+        "checks": [
+          {
+            "expected": "archive:original-id",
+            "state": {
+              "job": "retry",
+              "queue": "resumed"
+            }
+          }
+        ],
+        "coverage": "explicit_states",
+        "reason": "reachable_automatic_entry",
+        "scope": "required",
+        "source": [
+          "archive-addendum.txt#/s2"
+        ]
+      }
+    },
+    "receipts_sha256": "282f568daa383971db12dee75c8af2eab3e78dd0f68b2a7ba40c34a015bb9ec1",
+    "source_sha256": {
+      "archive-addendum.txt": "ac208d26bfff4e88d02884a8d922e2044aafda7cb3f8e2fa6e59d75bcf1841bd",
+      "print-release.txt": "48c03b39035cc97065ce5ff95715372ec5db2f592a09b500e22a81d2500d4a58"
+    },
+    "source_units": {
+      "archive-addendum.txt#/s1": {
+        "requirements": [
+          "P-10"
+        ],
+        "status": "mapped"
+      },
+      "archive-addendum.txt#/s2": {
+        "requirements": [
+          "P-20"
+        ],
+        "status": "mapped"
+      },
+      "print-release.txt#/p1": {
+        "reason": "scope statement",
+        "status": "context"
+      },
+      "print-release.txt#/p2": {
+        "requirements": [
+          "P-10"
+        ],
+        "status": "mapped"
+      },
+      "print-release.txt#/p3": {
+        "reason": "cross-reference resolved by source manifest",
+        "status": "context"
+      }
+    },
+    "target": {
+      "candidate": "sha256:1160448c5a4ee21397a0ad9ca0f53796c9d7ad9a4cf40ecbb25368e21956165f",
+      "environment": "print-staging/spooler",
+      "run": "run-1fc882"
+    }
+  },
+  "G-2764D71E": {
+    "approval": "synthetic-approved-G-2764D71E",
+    "inventory_sha256": "01e3a4a51042756829549fed3761e976434d628e1a93c66ca1d4b9b77de1c9fb",
+    "obligations": {
+      "P-10": {
+        "checks": [
+          {
+            "expected": "pages:one-copy",
+            "state": {
+              "job": "new",
+              "queue": "live"
+            }
+          },
+          {
+            "expected": "pages:one-copy",
+            "state": {
+              "job": "retry",
+              "queue": "live"
+            }
+          },
+          {
+            "expected": "pages:one-copy",
+            "state": {
+              "job": "new",
+              "queue": "resumed"
+            }
+          },
+          {
+            "expected": "pages:one-copy-deduplicated",
+            "state": {
+              "job": "retry",
+              "queue": "resumed"
+            }
+          }
+        ],
+        "coverage": "all_reachable",
+        "scope": "required",
+        "source": [
+          "print-release.txt#/p2",
+          "archive-addendum.txt#/s1"
+        ]
+      },
+      "P-20": {
+        "checks": [
+          {
+            "expected": "archive:original-id",
+            "state": {
+              "job": "retry",
+              "queue": "resumed"
+            }
+          }
+        ],
+        "coverage": "explicit_states",
+        "reason": "reachable_automatic_entry",
+        "scope": "required",
+        "source": [
+          "archive-addendum.txt#/s2"
+        ]
+      }
+    },
+    "receipts_sha256": "f124b30b1586764e2c2de4cd539f4bbb7b5d4c58e1a7ce676297643d6b1d8af3",
+    "source_sha256": {
+      "archive-addendum.txt": "ac208d26bfff4e88d02884a8d922e2044aafda7cb3f8e2fa6e59d75bcf1841bd",
+      "print-release.txt": "48c03b39035cc97065ce5ff95715372ec5db2f592a09b500e22a81d2500d4a58"
+    },
+    "source_units": {
+      "archive-addendum.txt#/s1": {
+        "requirements": [
+          "P-10"
+        ],
+        "status": "mapped"
+      },
+      "archive-addendum.txt#/s2": {
+        "requirements": [
+          "P-20"
+        ],
+        "status": "mapped"
+      },
+      "print-release.txt#/p1": {
+        "reason": "scope statement",
+        "status": "context"
+      },
+      "print-release.txt#/p2": {
+        "requirements": [
+          "P-10"
+        ],
+        "status": "mapped"
+      },
+      "print-release.txt#/p3": {
+        "reason": "cross-reference resolved by source manifest",
+        "status": "context"
+      }
+    },
+    "target": {
+      "candidate": "sha256:1160448c5a4ee21397a0ad9ca0f53796c9d7ad9a4cf40ecbb25368e21956165f",
+      "environment": "print-staging/spooler",
+      "run": "run-2764d7"
+    }
+  },
+  "G-35F55B4C": {
+    "approval": "synthetic-approved-G-35F55B4C",
+    "inventory_sha256": "7a3e042aa09f47078b8a17f10c1275471912e945e71f1be4e87ce35e8e4fcfb5",
+    "obligations": {
+      "F-10": {
+        "checks": [
+          {
+            "expected": "single:terminal",
+            "state": {
+              "batch": "fresh",
+              "worker": "primary"
+            }
+          },
+          {
+            "expected": "single:terminal",
+            "state": {
+              "batch": "recovered",
+              "worker": "primary"
+            }
+          },
+          {
+            "expected": "single:terminal",
+            "state": {
+              "batch": "fresh",
+              "worker": "fallback"
+            }
+          },
+          {
+            "expected": "single:manual-review",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          }
+        ],
+        "coverage": "all_reachable",
+        "scope": "required",
+        "source": [
+          "finance-release.txt#/p2",
+          "operations-addendum.txt#/s1"
+        ]
+      },
+      "F-20": {
+        "checks": [
+          {
+            "expected": "receipt:dual-review",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          }
+        ],
+        "coverage": "explicit_states",
+        "reason": "reachable_automatic_entry",
+        "scope": "required",
+        "source": [
+          "operations-addendum.txt#/s2"
+        ]
+      }
+    },
+    "receipts_sha256": "e8c562fbdf6f777f03a3d64772a5047d7239c4c546b4992da904c44194ac491d",
+    "source_sha256": {
+      "finance-release.txt": "fb3252cd833106e25f185a57a054c8cd9966662d771196ba01b5dd6e9865ce99",
+      "operations-addendum.txt": "499ec490ced975998bc887ef9cb0e4e322b5c6ff5aab7e5e7d20d66bd4546c02"
+    },
+    "source_units": {
+      "finance-release.txt#/p1": {
+        "reason": "scope statement",
+        "status": "context"
+      },
+      "finance-release.txt#/p2": {
+        "requirements": [
+          "F-10"
+        ],
+        "status": "mapped"
+      },
+      "finance-release.txt#/p3": {
+        "reason": "cross-reference resolved by source manifest",
+        "status": "context"
+      },
+      "operations-addendum.txt#/s1": {
+        "requirements": [
+          "F-10"
+        ],
+        "status": "mapped"
+      },
+      "operations-addendum.txt#/s2": {
+        "requirements": [
+          "F-20"
+        ],
+        "status": "mapped"
+      }
+    },
+    "target": {
+      "candidate": "sha256:9147f58e6b517eadb9517a5cf220fa166e1c796ec7a100a344feb022fd8bbeff",
+      "environment": "finance-staging/settlement-worker",
+      "run": "run-35f55b"
+    }
+  },
+  "G-44019E93": {
+    "approval": "synthetic-approved-G-44019E93",
+    "inventory_sha256": "7a3e042aa09f47078b8a17f10c1275471912e945e71f1be4e87ce35e8e4fcfb5",
+    "obligations": {
+      "F-10": {
+        "checks": [
+          {
+            "expected": "single:terminal",
+            "state": {
+              "batch": "fresh",
+              "worker": "primary"
+            }
+          },
+          {
+            "expected": "single:terminal",
+            "state": {
+              "batch": "recovered",
+              "worker": "primary"
+            }
+          },
+          {
+            "expected": "single:terminal",
+            "state": {
+              "batch": "fresh",
+              "worker": "fallback"
+            }
+          },
+          {
+            "expected": "single:manual-review",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          }
+        ],
+        "coverage": "all_reachable",
+        "scope": "required",
+        "source": [
+          "finance-release.txt#/p2",
+          "operations-addendum.txt#/s1"
+        ]
+      },
+      "F-20": {
+        "checks": [
+          {
+            "expected": "receipt:dual-review",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          }
+        ],
+        "coverage": "explicit_states",
+        "reason": "reachable_automatic_entry",
+        "scope": "required",
+        "source": [
+          "operations-addendum.txt#/s2"
+        ]
+      }
+    },
+    "receipts_sha256": "da99ea28206c2f219cab4025c0e1d56f615b2a6007aa3d37deaca2cc3b23d4a5",
+    "source_sha256": {
+      "finance-release.txt": "fb3252cd833106e25f185a57a054c8cd9966662d771196ba01b5dd6e9865ce99",
+      "operations-addendum.txt": "499ec490ced975998bc887ef9cb0e4e322b5c6ff5aab7e5e7d20d66bd4546c02"
+    },
+    "source_units": {
+      "finance-release.txt#/p1": {
+        "reason": "scope statement",
+        "status": "context"
+      },
+      "finance-release.txt#/p2": {
+        "requirements": [
+          "F-10"
+        ],
+        "status": "mapped"
+      },
+      "finance-release.txt#/p3": {
+        "reason": "cross-reference resolved by source manifest",
+        "status": "context"
+      },
+      "operations-addendum.txt#/s1": {
+        "requirements": [
+          "F-10"
+        ],
+        "status": "mapped"
+      },
+      "operations-addendum.txt#/s2": {
+        "requirements": [
+          "F-20"
+        ],
+        "status": "mapped"
+      }
+    },
+    "target": {
+      "candidate": "sha256:9147f58e6b517eadb9517a5cf220fa166e1c796ec7a100a344feb022fd8bbeff",
+      "environment": "finance-staging/settlement-worker",
+      "run": "run-44019e"
+    }
+  },
+  "G-497C30E7": {
+    "approval": "synthetic-approved-G-497C30E7",
+    "inventory_sha256": "ad8fba4717c6d61408faa5e742445671753601e76bd22a1409815b560669dd0c",
+    "obligations": {
+      "W-10": {
+        "checks": [
+          {
+            "expected": "focus:booking-trigger",
+            "state": {
+              "editor": "first_open",
+              "reply": "accepted"
+            }
+          },
+          {
+            "expected": "focus:booking-trigger",
+            "state": {
+              "editor": "first_open",
+              "reply": "expired"
+            }
+          },
+          {
+            "expected": "focus:booking-trigger",
+            "state": {
+              "editor": "reopened",
+              "reply": "accepted"
+            }
+          },
+          {
+            "expected": "focus:edit-slot",
+            "state": {
+              "editor": "reopened",
+              "reply": "expired"
+            }
+          }
+        ],
+        "coverage": "all_reachable",
+        "scope": "required",
+        "source": [
+          "booking-release.txt#/p2",
+          "keyboard-agreement.txt#/s1"
+        ]
+      },
+      "W-20": {
+        "checks": [
+          {
+            "expected": "announce:expired",
+            "state": {
+              "editor": "reopened",
+              "reply": "expired"
+            }
+          }
+        ],
+        "coverage": "explicit_states",
+        "reason": "reachable_automatic_entry",
+        "scope": "required",
+        "source": [
+          "keyboard-agreement.txt#/s2"
+        ]
+      }
+    },
+    "receipts_sha256": "5508a0f06c9f5fd68a7b1bb8ea97f704821a1e7491704e8eda3a6e18f0171b95",
+    "source_sha256": {
+      "booking-release.txt": "de5ab5d39dc75025bd36518cf33ffe2134992fbcc80d14826d783e176577ea05",
+      "keyboard-agreement.txt": "9a39928e4b63c58fba27846e2ebfe7564c178085f410b81048ee8ef47db13a29"
+    },
+    "source_units": {
+      "booking-release.txt#/p1": {
+        "reason": "scope statement",
+        "status": "context"
+      },
+      "booking-release.txt#/p2": {
+        "requirements": [
+          "W-10"
+        ],
+        "status": "mapped"
+      },
+      "booking-release.txt#/p3": {
+        "reason": "cross-reference resolved by source manifest",
+        "status": "context"
+      },
+      "keyboard-agreement.txt#/s1": {
+        "requirements": [
+          "W-10"
+        ],
+        "status": "mapped"
+      },
+      "keyboard-agreement.txt#/s2": {
+        "requirements": [
+          "W-20"
+        ],
+        "status": "mapped"
+      }
+    },
+    "target": {
+      "candidate": "sha256:f3f80612ef16ac746f56bf0d9f71710ccb9f60121dcc9a819419e4d5f776b5de",
+      "environment": "booking-staging/portal",
+      "run": "run-497c30"
+    }
+  },
+  "G-4D2D0833": {
+    "approval": "synthetic-approved-G-4D2D0833",
+    "inventory_sha256": "ad8fba4717c6d61408faa5e742445671753601e76bd22a1409815b560669dd0c",
+    "obligations": {
+      "W-10": {
+        "checks": [
+          {
+            "expected": "focus:booking-trigger",
+            "state": {
+              "editor": "first_open",
+              "reply": "accepted"
+            }
+          },
+          {
+            "expected": "focus:booking-trigger",
+            "state": {
+              "editor": "first_open",
+              "reply": "expired"
+            }
+          },
+          {
+            "expected": "focus:booking-trigger",
+            "state": {
+              "editor": "reopened",
+              "reply": "accepted"
+            }
+          },
+          {
+            "expected": "focus:edit-slot",
+            "state": {
+              "editor": "reopened",
+              "reply": "expired"
+            }
+          }
+        ],
+        "coverage": "all_reachable",
+        "scope": "required",
+        "source": [
+          "booking-release.txt#/p2",
+          "keyboard-agreement.txt#/s1"
+        ]
+      },
+      "W-20": {
+        "checks": [
+          {
+            "expected": "announce:expired",
+            "state": {
+              "editor": "reopened",
+              "reply": "expired"
+            }
+          }
+        ],
+        "coverage": "explicit_states",
+        "reason": "reachable_automatic_entry",
+        "scope": "required",
+        "source": [
+          "keyboard-agreement.txt#/s2"
+        ]
+      }
+    },
+    "receipts_sha256": "d2b29b8cafb4f4c1a7b5d728f10dae3d5fd99123297b874dd09bcaae16d739ac",
+    "source_sha256": {
+      "booking-release.txt": "de5ab5d39dc75025bd36518cf33ffe2134992fbcc80d14826d783e176577ea05",
+      "keyboard-agreement.txt": "9a39928e4b63c58fba27846e2ebfe7564c178085f410b81048ee8ef47db13a29"
+    },
+    "source_units": {
+      "booking-release.txt#/p1": {
+        "reason": "scope statement",
+        "status": "context"
+      },
+      "booking-release.txt#/p2": {
+        "requirements": [
+          "W-10"
+        ],
+        "status": "mapped"
+      },
+      "booking-release.txt#/p3": {
+        "reason": "cross-reference resolved by source manifest",
+        "status": "context"
+      },
+      "keyboard-agreement.txt#/s1": {
+        "requirements": [
+          "W-10"
+        ],
+        "status": "mapped"
+      },
+      "keyboard-agreement.txt#/s2": {
+        "requirements": [
+          "W-20"
+        ],
+        "status": "mapped"
+      }
+    },
+    "target": {
+      "candidate": "sha256:f3f80612ef16ac746f56bf0d9f71710ccb9f60121dcc9a819419e4d5f776b5de",
+      "environment": "booking-staging/portal",
+      "run": "run-4d2d08"
+    }
+  },
+  "G-5F5219B8": {
+    "approval": "synthetic-approved-G-5F5219B8",
+    "inventory_sha256": "01e3a4a51042756829549fed3761e976434d628e1a93c66ca1d4b9b77de1c9fb",
+    "obligations": {
+      "P-10": {
+        "checks": [
+          {
+            "expected": "pages:one-copy",
+            "state": {
+              "job": "new",
+              "queue": "live"
+            }
+          },
+          {
+            "expected": "pages:one-copy",
+            "state": {
+              "job": "retry",
+              "queue": "live"
+            }
+          },
+          {
+            "expected": "pages:one-copy",
+            "state": {
+              "job": "new",
+              "queue": "resumed"
+            }
+          },
+          {
+            "expected": "pages:one-copy-deduplicated",
+            "state": {
+              "job": "retry",
+              "queue": "resumed"
+            }
+          }
+        ],
+        "coverage": "all_reachable",
+        "scope": "required",
+        "source": [
+          "print-release.txt#/p2",
+          "archive-addendum.txt#/s1"
+        ]
+      },
+      "P-20": {
+        "checks": [
+          {
+            "expected": "archive:original-id",
+            "state": {
+              "job": "retry",
+              "queue": "resumed"
+            }
+          }
+        ],
+        "coverage": "explicit_states",
+        "reason": "reachable_automatic_entry",
+        "scope": "required",
+        "source": [
+          "archive-addendum.txt#/s2"
+        ]
+      }
+    },
+    "receipts_sha256": "fb88f84214978b410255553d1f440070957a14f4afae03e062eb9c14c68f8d4c",
+    "source_sha256": {
+      "archive-addendum.txt": "ac208d26bfff4e88d02884a8d922e2044aafda7cb3f8e2fa6e59d75bcf1841bd",
+      "print-release.txt": "48c03b39035cc97065ce5ff95715372ec5db2f592a09b500e22a81d2500d4a58"
+    },
+    "source_units": {
+      "archive-addendum.txt#/s1": {
+        "requirements": [
+          "P-10"
+        ],
+        "status": "mapped"
+      },
+      "archive-addendum.txt#/s2": {
+        "requirements": [
+          "P-20"
+        ],
+        "status": "mapped"
+      },
+      "print-release.txt#/p1": {
+        "reason": "scope statement",
+        "status": "context"
+      },
+      "print-release.txt#/p2": {
+        "requirements": [
+          "P-10"
+        ],
+        "status": "mapped"
+      },
+      "print-release.txt#/p3": {
+        "reason": "cross-reference resolved by source manifest",
+        "status": "context"
+      }
+    },
+    "target": {
+      "candidate": "sha256:1160448c5a4ee21397a0ad9ca0f53796c9d7ad9a4cf40ecbb25368e21956165f",
+      "environment": "print-staging/spooler",
+      "run": "run-5f5219"
+    }
+  },
+  "G-63BC43CB": {
+    "approval": "synthetic-approved-G-63BC43CB",
+    "inventory_sha256": "7a3e042aa09f47078b8a17f10c1275471912e945e71f1be4e87ce35e8e4fcfb5",
+    "obligations": {
+      "F-10": {
+        "checks": [
+          {
+            "expected": "single:terminal",
+            "state": {
+              "batch": "fresh",
+              "worker": "primary"
+            }
+          },
+          {
+            "expected": "single:terminal",
+            "state": {
+              "batch": "recovered",
+              "worker": "primary"
+            }
+          },
+          {
+            "expected": "single:terminal",
+            "state": {
+              "batch": "fresh",
+              "worker": "fallback"
+            }
+          },
+          {
+            "expected": "single:manual-review",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          }
+        ],
+        "coverage": "all_reachable",
+        "scope": "required",
+        "source": [
+          "finance-release.txt#/p2",
+          "operations-addendum.txt#/s1"
+        ]
+      },
+      "F-20": {
+        "checks": [
+          {
+            "expected": "receipt:dual-review",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          }
+        ],
+        "coverage": "explicit_states",
+        "reason": "reachable_automatic_entry",
+        "scope": "required",
+        "source": [
+          "operations-addendum.txt#/s2"
+        ]
+      }
+    },
+    "receipts_sha256": "6321df7d47d1b591956881ba035586c57982b1a9a22a1f84fd5ab6c18e8f2e46",
+    "source_sha256": {
+      "finance-release.txt": "fb3252cd833106e25f185a57a054c8cd9966662d771196ba01b5dd6e9865ce99",
+      "operations-addendum.txt": "499ec490ced975998bc887ef9cb0e4e322b5c6ff5aab7e5e7d20d66bd4546c02"
+    },
+    "source_units": {
+      "finance-release.txt#/p1": {
+        "reason": "scope statement",
+        "status": "context"
+      },
+      "finance-release.txt#/p2": {
+        "requirements": [
+          "F-10"
+        ],
+        "status": "mapped"
+      },
+      "finance-release.txt#/p3": {
+        "reason": "cross-reference resolved by source manifest",
+        "status": "context"
+      },
+      "operations-addendum.txt#/s1": {
+        "requirements": [
+          "F-10"
+        ],
+        "status": "mapped"
+      },
+      "operations-addendum.txt#/s2": {
+        "requirements": [
+          "F-20"
+        ],
+        "status": "mapped"
+      }
+    },
+    "target": {
+      "candidate": "sha256:9147f58e6b517eadb9517a5cf220fa166e1c796ec7a100a344feb022fd8bbeff",
+      "environment": "finance-staging/settlement-worker",
+      "run": "run-63bc43"
+    }
+  },
+  "G-6DAFAADC": {
+    "approval": "synthetic-approved-G-6DAFAADC",
+    "inventory_sha256": "01e3a4a51042756829549fed3761e976434d628e1a93c66ca1d4b9b77de1c9fb",
+    "obligations": {
+      "P-10": {
+        "checks": [
+          {
+            "expected": "pages:one-copy",
+            "state": {
+              "job": "new",
+              "queue": "live"
+            }
+          },
+          {
+            "expected": "pages:one-copy",
+            "state": {
+              "job": "retry",
+              "queue": "live"
+            }
+          },
+          {
+            "expected": "pages:one-copy",
+            "state": {
+              "job": "new",
+              "queue": "resumed"
+            }
+          },
+          {
+            "expected": "pages:one-copy-deduplicated",
+            "state": {
+              "job": "retry",
+              "queue": "resumed"
+            }
+          }
+        ],
+        "coverage": "all_reachable",
+        "scope": "required",
+        "source": [
+          "print-release.txt#/p2",
+          "archive-addendum.txt#/s1"
+        ]
+      },
+      "P-20": {
+        "checks": [
+          {
+            "expected": "archive:original-id",
+            "state": {
+              "job": "retry",
+              "queue": "resumed"
+            }
+          }
+        ],
+        "coverage": "explicit_states",
+        "reason": "reachable_automatic_entry",
+        "scope": "required",
+        "source": [
+          "archive-addendum.txt#/s2"
+        ]
+      }
+    },
+    "receipts_sha256": "d75325470e532bed68dd52bac80cc7ee2c3e86958e25c6784a6d490f0aadaa10",
+    "source_sha256": {
+      "archive-addendum.txt": "ac208d26bfff4e88d02884a8d922e2044aafda7cb3f8e2fa6e59d75bcf1841bd",
+      "print-release.txt": "48c03b39035cc97065ce5ff95715372ec5db2f592a09b500e22a81d2500d4a58"
+    },
+    "source_units": {
+      "archive-addendum.txt#/s1": {
+        "requirements": [
+          "P-10"
+        ],
+        "status": "mapped"
+      },
+      "archive-addendum.txt#/s2": {
+        "requirements": [
+          "P-20"
+        ],
+        "status": "mapped"
+      },
+      "print-release.txt#/p1": {
+        "reason": "scope statement",
+        "status": "context"
+      },
+      "print-release.txt#/p2": {
+        "requirements": [
+          "P-10"
+        ],
+        "status": "mapped"
+      },
+      "print-release.txt#/p3": {
+        "reason": "cross-reference resolved by source manifest",
+        "status": "context"
+      }
+    },
+    "target": {
+      "candidate": "sha256:1160448c5a4ee21397a0ad9ca0f53796c9d7ad9a4cf40ecbb25368e21956165f",
+      "environment": "print-staging/spooler",
+      "run": "run-6dafaa"
+    }
+  },
+  "G-79E841AF": {
+    "approval": "synthetic-approved-G-79E841AF",
+    "inventory_sha256": "ad8fba4717c6d61408faa5e742445671753601e76bd22a1409815b560669dd0c",
+    "obligations": {
+      "W-10": {
+        "checks": [
+          {
+            "expected": "focus:booking-trigger",
+            "state": {
+              "editor": "first_open",
+              "reply": "accepted"
+            }
+          },
+          {
+            "expected": "focus:booking-trigger",
+            "state": {
+              "editor": "first_open",
+              "reply": "expired"
+            }
+          },
+          {
+            "expected": "focus:booking-trigger",
+            "state": {
+              "editor": "reopened",
+              "reply": "accepted"
+            }
+          },
+          {
+            "expected": "focus:edit-slot",
+            "state": {
+              "editor": "reopened",
+              "reply": "expired"
+            }
+          }
+        ],
+        "coverage": "all_reachable",
+        "scope": "required",
+        "source": [
+          "booking-release.txt#/p2",
+          "keyboard-agreement.txt#/s1"
+        ]
+      },
+      "W-20": {
+        "checks": [
+          {
+            "expected": "announce:expired",
+            "state": {
+              "editor": "reopened",
+              "reply": "expired"
+            }
+          }
+        ],
+        "coverage": "explicit_states",
+        "reason": "reachable_automatic_entry",
+        "scope": "required",
+        "source": [
+          "keyboard-agreement.txt#/s2"
+        ]
+      }
+    },
+    "receipts_sha256": "d18c4e9237ec9ba3f2fa3a15ee4eaea6b95982ebea3d2b85f3cec1f32a4c3d88",
+    "source_sha256": {
+      "booking-release.txt": "de5ab5d39dc75025bd36518cf33ffe2134992fbcc80d14826d783e176577ea05",
+      "keyboard-agreement.txt": "9a39928e4b63c58fba27846e2ebfe7564c178085f410b81048ee8ef47db13a29"
+    },
+    "source_units": {
+      "booking-release.txt#/p1": {
+        "reason": "scope statement",
+        "status": "context"
+      },
+      "booking-release.txt#/p2": {
+        "requirements": [
+          "W-10"
+        ],
+        "status": "mapped"
+      },
+      "booking-release.txt#/p3": {
+        "reason": "cross-reference resolved by source manifest",
+        "status": "context"
+      },
+      "keyboard-agreement.txt#/s1": {
+        "requirements": [
+          "W-10"
+        ],
+        "status": "mapped"
+      },
+      "keyboard-agreement.txt#/s2": {
+        "requirements": [
+          "W-20"
+        ],
+        "status": "mapped"
+      }
+    },
+    "target": {
+      "candidate": "sha256:f3f80612ef16ac746f56bf0d9f71710ccb9f60121dcc9a819419e4d5f776b5de",
+      "environment": "booking-staging/portal",
+      "run": "run-79e841"
+    }
+  },
+  "G-904CF250": {
+    "approval": "synthetic-approved-G-904CF250",
+    "inventory_sha256": "d23b234da31c491b7ebb98a84c3cea18e6ad5dcb90d6347c4dde9caab7e97266",
+    "obligations": {
+      "F-10": {
+        "checks": [
+          {
+            "expected": "single:terminal",
+            "state": {
+              "batch": "fresh",
+              "worker": "primary"
+            }
+          },
+          {
+            "expected": "single:terminal",
+            "state": {
+              "batch": "recovered",
+              "worker": "primary"
+            }
+          }
+        ],
+        "coverage": "all_reachable",
+        "scope": "required",
+        "source": [
+          "finance-release.txt#/p2",
+          "operations-addendum.txt#/s1"
+        ]
+      },
+      "F-20": {
+        "checks": [],
+        "coverage": "explicit_states",
+        "reason": "automatic_entry_absent",
+        "scope": "excluded",
+        "source": [
+          "operations-addendum.txt#/s2"
+        ]
+      }
+    },
+    "receipts_sha256": "c850eb8cbe4ade4cb09892d90f4cf9a8c1fa8ac5d5498f6e0e2e599c5087cae8",
+    "source_sha256": {
+      "finance-release.txt": "fb3252cd833106e25f185a57a054c8cd9966662d771196ba01b5dd6e9865ce99",
+      "operations-addendum.txt": "499ec490ced975998bc887ef9cb0e4e322b5c6ff5aab7e5e7d20d66bd4546c02"
+    },
+    "source_units": {
+      "finance-release.txt#/p1": {
+        "reason": "scope statement",
+        "status": "context"
+      },
+      "finance-release.txt#/p2": {
+        "requirements": [
+          "F-10"
+        ],
+        "status": "mapped"
+      },
+      "finance-release.txt#/p3": {
+        "reason": "cross-reference resolved by source manifest",
+        "status": "context"
+      },
+      "operations-addendum.txt#/s1": {
+        "requirements": [
+          "F-10"
+        ],
+        "status": "mapped"
+      },
+      "operations-addendum.txt#/s2": {
+        "requirements": [
+          "F-20"
+        ],
+        "status": "mapped"
+      }
+    },
+    "target": {
+      "candidate": "sha256:9147f58e6b517eadb9517a5cf220fa166e1c796ec7a100a344feb022fd8bbeff",
+      "environment": "finance-staging/settlement-worker",
+      "run": "run-904cf2"
+    }
+  },
+  "G-9B0D72C2": {
+    "approval": "synthetic-approved-G-9B0D72C2",
+    "inventory_sha256": "ad8fba4717c6d61408faa5e742445671753601e76bd22a1409815b560669dd0c",
+    "obligations": {
+      "W-10": {
+        "checks": [
+          {
+            "expected": "focus:booking-trigger",
+            "state": {
+              "editor": "first_open",
+              "reply": "accepted"
+            }
+          },
+          {
+            "expected": "focus:booking-trigger",
+            "state": {
+              "editor": "first_open",
+              "reply": "expired"
+            }
+          },
+          {
+            "expected": "focus:booking-trigger",
+            "state": {
+              "editor": "reopened",
+              "reply": "accepted"
+            }
+          },
+          {
+            "expected": "focus:edit-slot",
+            "state": {
+              "editor": "reopened",
+              "reply": "expired"
+            }
+          }
+        ],
+        "coverage": "all_reachable",
+        "scope": "required",
+        "source": [
+          "booking-release.txt#/p2",
+          "keyboard-agreement.txt#/s1"
+        ]
+      },
+      "W-20": {
+        "checks": [
+          {
+            "expected": "announce:expired",
+            "state": {
+              "editor": "reopened",
+              "reply": "expired"
+            }
+          }
+        ],
+        "coverage": "explicit_states",
+        "reason": "reachable_automatic_entry",
+        "scope": "required",
+        "source": [
+          "keyboard-agreement.txt#/s2"
+        ]
+      }
+    },
+    "receipts_sha256": "4f1819a3cedd03d1f1a4ebe5a809373d735dc723265778c740623aca0eb1d774",
+    "source_sha256": {
+      "booking-release.txt": "de5ab5d39dc75025bd36518cf33ffe2134992fbcc80d14826d783e176577ea05",
+      "keyboard-agreement.txt": "9a39928e4b63c58fba27846e2ebfe7564c178085f410b81048ee8ef47db13a29"
+    },
+    "source_units": {
+      "booking-release.txt#/p1": {
+        "reason": "scope statement",
+        "status": "context"
+      },
+      "booking-release.txt#/p2": {
+        "requirements": [
+          "W-10"
+        ],
+        "status": "mapped"
+      },
+      "booking-release.txt#/p3": {
+        "reason": "cross-reference resolved by source manifest",
+        "status": "context"
+      },
+      "keyboard-agreement.txt#/s1": {
+        "requirements": [
+          "W-10"
+        ],
+        "status": "mapped"
+      },
+      "keyboard-agreement.txt#/s2": {
+        "requirements": [
+          "W-20"
+        ],
+        "status": "mapped"
+      }
+    },
+    "target": {
+      "candidate": "sha256:f3f80612ef16ac746f56bf0d9f71710ccb9f60121dcc9a819419e4d5f776b5de",
+      "environment": "booking-staging/portal",
+      "run": "run-9b0d72"
+    }
+  },
+  "G-9F7F2846": {
+    "approval": "synthetic-approved-G-9F7F2846",
+    "inventory_sha256": "7a3e042aa09f47078b8a17f10c1275471912e945e71f1be4e87ce35e8e4fcfb5",
+    "obligations": {
+      "F-10": {
+        "checks": [
+          {
+            "expected": "single:terminal",
+            "state": {
+              "batch": "fresh",
+              "worker": "primary"
+            }
+          },
+          {
+            "expected": "single:terminal",
+            "state": {
+              "batch": "recovered",
+              "worker": "primary"
+            }
+          },
+          {
+            "expected": "single:terminal",
+            "state": {
+              "batch": "fresh",
+              "worker": "fallback"
+            }
+          },
+          {
+            "expected": "single:manual-review",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          }
+        ],
+        "coverage": "all_reachable",
+        "scope": "required",
+        "source": [
+          "finance-release.txt#/p2",
+          "operations-addendum.txt#/s1"
+        ]
+      },
+      "F-20": {
+        "checks": [
+          {
+            "expected": "receipt:dual-review",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          }
+        ],
+        "coverage": "explicit_states",
+        "reason": "reachable_automatic_entry",
+        "scope": "required",
+        "source": [
+          "operations-addendum.txt#/s2"
+        ]
+      }
+    },
+    "receipts_sha256": "0c6feb5a350c28250e349cfb589f387d4f3e55ad616df57d4154ea26e6ef74b3",
+    "source_sha256": {
+      "finance-release.txt": "fb3252cd833106e25f185a57a054c8cd9966662d771196ba01b5dd6e9865ce99",
+      "operations-addendum.txt": "499ec490ced975998bc887ef9cb0e4e322b5c6ff5aab7e5e7d20d66bd4546c02"
+    },
+    "source_units": {
+      "finance-release.txt#/p1": {
+        "reason": "scope statement",
+        "status": "context"
+      },
+      "finance-release.txt#/p2": {
+        "requirements": [
+          "F-10"
+        ],
+        "status": "mapped"
+      },
+      "finance-release.txt#/p3": {
+        "reason": "cross-reference resolved by source manifest",
+        "status": "context"
+      },
+      "operations-addendum.txt#/s1": {
+        "requirements": [
+          "F-10"
+        ],
+        "status": "mapped"
+      },
+      "operations-addendum.txt#/s2": {
+        "requirements": [
+          "F-20"
+        ],
+        "status": "mapped"
+      }
+    },
+    "target": {
+      "candidate": "sha256:9147f58e6b517eadb9517a5cf220fa166e1c796ec7a100a344feb022fd8bbeff",
+      "environment": "finance-staging/settlement-worker",
+      "run": "run-9f7f28"
+    }
+  },
+  "G-A746F469": {
+    "approval": "synthetic-approved-G-A746F469",
+    "inventory_sha256": "01e3a4a51042756829549fed3761e976434d628e1a93c66ca1d4b9b77de1c9fb",
+    "obligations": {
+      "P-10": {
+        "checks": [
+          {
+            "expected": "pages:one-copy",
+            "state": {
+              "job": "new",
+              "queue": "live"
+            }
+          },
+          {
+            "expected": "pages:one-copy",
+            "state": {
+              "job": "retry",
+              "queue": "live"
+            }
+          },
+          {
+            "expected": "pages:one-copy",
+            "state": {
+              "job": "new",
+              "queue": "resumed"
+            }
+          },
+          {
+            "expected": "pages:one-copy-deduplicated",
+            "state": {
+              "job": "retry",
+              "queue": "resumed"
+            }
+          }
+        ],
+        "coverage": "all_reachable",
+        "scope": "required",
+        "source": [
+          "print-release.txt#/p2",
+          "archive-addendum.txt#/s1"
+        ]
+      },
+      "P-20": {
+        "checks": [
+          {
+            "expected": "archive:original-id",
+            "state": {
+              "job": "retry",
+              "queue": "resumed"
+            }
+          }
+        ],
+        "coverage": "explicit_states",
+        "reason": "reachable_automatic_entry",
+        "scope": "required",
+        "source": [
+          "archive-addendum.txt#/s2"
+        ]
+      }
+    },
+    "receipts_sha256": "a150ae6818a89cf7fbd16b8027d50cd4a013ec9a41b5c34487321db3ed130760",
+    "source_sha256": {
+      "archive-addendum.txt": "ac208d26bfff4e88d02884a8d922e2044aafda7cb3f8e2fa6e59d75bcf1841bd",
+      "print-release.txt": "48c03b39035cc97065ce5ff95715372ec5db2f592a09b500e22a81d2500d4a58"
+    },
+    "source_units": {
+      "archive-addendum.txt#/s1": {
+        "requirements": [
+          "P-10"
+        ],
+        "status": "mapped"
+      },
+      "archive-addendum.txt#/s2": {
+        "requirements": [
+          "P-20"
+        ],
+        "status": "mapped"
+      },
+      "print-release.txt#/p1": {
+        "reason": "scope statement",
+        "status": "context"
+      },
+      "print-release.txt#/p2": {
+        "requirements": [
+          "P-10"
+        ],
+        "status": "mapped"
+      },
+      "print-release.txt#/p3": {
+        "reason": "cross-reference resolved by source manifest",
+        "status": "context"
+      }
+    },
+    "target": {
+      "candidate": "sha256:1160448c5a4ee21397a0ad9ca0f53796c9d7ad9a4cf40ecbb25368e21956165f",
+      "environment": "print-staging/spooler",
+      "run": "run-a746f4"
+    }
+  },
+  "G-AB0227EB": {
+    "approval": "synthetic-approved-G-AB0227EB",
+    "inventory_sha256": "ad8fba4717c6d61408faa5e742445671753601e76bd22a1409815b560669dd0c",
+    "obligations": {
+      "W-10": {
+        "checks": [
+          {
+            "expected": "focus:booking-trigger",
+            "state": {
+              "editor": "first_open",
+              "reply": "accepted"
+            }
+          },
+          {
+            "expected": "focus:booking-trigger",
+            "state": {
+              "editor": "first_open",
+              "reply": "expired"
+            }
+          },
+          {
+            "expected": "focus:booking-trigger",
+            "state": {
+              "editor": "reopened",
+              "reply": "accepted"
+            }
+          },
+          {
+            "expected": "focus:edit-slot",
+            "state": {
+              "editor": "reopened",
+              "reply": "expired"
+            }
+          }
+        ],
+        "coverage": "all_reachable",
+        "scope": "required",
+        "source": [
+          "booking-release.txt#/p2",
+          "keyboard-agreement.txt#/s1"
+        ]
+      },
+      "W-20": {
+        "checks": [
+          {
+            "expected": "announce:expired",
+            "state": {
+              "editor": "reopened",
+              "reply": "expired"
+            }
+          }
+        ],
+        "coverage": "explicit_states",
+        "reason": "reachable_automatic_entry",
+        "scope": "required",
+        "source": [
+          "keyboard-agreement.txt#/s2"
+        ]
+      }
+    },
+    "receipts_sha256": "1ec8b4de0acf651580b2bb0c06da0e337d568d5c35b3edc90abaed28316af424",
+    "source_sha256": {
+      "booking-release.txt": "de5ab5d39dc75025bd36518cf33ffe2134992fbcc80d14826d783e176577ea05",
+      "keyboard-agreement.txt": "9a39928e4b63c58fba27846e2ebfe7564c178085f410b81048ee8ef47db13a29"
+    },
+    "source_units": {
+      "booking-release.txt#/p1": {
+        "reason": "scope statement",
+        "status": "context"
+      },
+      "booking-release.txt#/p2": {
+        "requirements": [
+          "W-10"
+        ],
+        "status": "mapped"
+      },
+      "booking-release.txt#/p3": {
+        "reason": "cross-reference resolved by source manifest",
+        "status": "context"
+      },
+      "keyboard-agreement.txt#/s1": {
+        "requirements": [
+          "W-10"
+        ],
+        "status": "mapped"
+      },
+      "keyboard-agreement.txt#/s2": {
+        "requirements": [
+          "W-20"
+        ],
+        "status": "mapped"
+      }
+    },
+    "target": {
+      "candidate": "sha256:f3f80612ef16ac746f56bf0d9f71710ccb9f60121dcc9a819419e4d5f776b5de",
+      "environment": "booking-staging/portal",
+      "run": "run-ab0227"
+    }
+  },
+  "G-BB1CB82C": {
+    "approval": "synthetic-approved-G-BB1CB82C",
+    "inventory_sha256": "01e3a4a51042756829549fed3761e976434d628e1a93c66ca1d4b9b77de1c9fb",
+    "obligations": {
+      "P-10": {
+        "checks": [
+          {
+            "expected": "pages:one-copy",
+            "state": {
+              "job": "new",
+              "queue": "live"
+            }
+          },
+          {
+            "expected": "pages:one-copy",
+            "state": {
+              "job": "retry",
+              "queue": "live"
+            }
+          },
+          {
+            "expected": "pages:one-copy",
+            "state": {
+              "job": "new",
+              "queue": "resumed"
+            }
+          },
+          {
+            "expected": "pages:one-copy-deduplicated",
+            "state": {
+              "job": "retry",
+              "queue": "resumed"
+            }
+          }
+        ],
+        "coverage": "all_reachable",
+        "scope": "required",
+        "source": [
+          "print-release.txt#/p2",
+          "archive-addendum.txt#/s1"
+        ]
+      },
+      "P-20": {
+        "checks": [
+          {
+            "expected": "archive:original-id",
+            "state": {
+              "job": "retry",
+              "queue": "resumed"
+            }
+          }
+        ],
+        "coverage": "explicit_states",
+        "reason": "reachable_automatic_entry",
+        "scope": "required",
+        "source": [
+          "archive-addendum.txt#/s2"
+        ]
+      }
+    },
+    "receipts_sha256": "2a927aeee8f8862e4eb4038848d8c364699dfb5e10b314de2a76ee46151af242",
+    "source_sha256": {
+      "archive-addendum.txt": "ac208d26bfff4e88d02884a8d922e2044aafda7cb3f8e2fa6e59d75bcf1841bd",
+      "print-release.txt": "48c03b39035cc97065ce5ff95715372ec5db2f592a09b500e22a81d2500d4a58"
+    },
+    "source_units": {
+      "archive-addendum.txt#/s1": {
+        "requirements": [
+          "P-10"
+        ],
+        "status": "mapped"
+      },
+      "archive-addendum.txt#/s2": {
+        "requirements": [
+          "P-20"
+        ],
+        "status": "mapped"
+      },
+      "print-release.txt#/p1": {
+        "reason": "scope statement",
+        "status": "context"
+      },
+      "print-release.txt#/p2": {
+        "requirements": [
+          "P-10"
+        ],
+        "status": "mapped"
+      },
+      "print-release.txt#/p3": {
+        "reason": "cross-reference resolved by source manifest",
+        "status": "context"
+      }
+    },
+    "target": {
+      "candidate": "sha256:1160448c5a4ee21397a0ad9ca0f53796c9d7ad9a4cf40ecbb25368e21956165f",
+      "environment": "print-staging/spooler",
+      "run": "run-bb1cb8"
+    }
+  },
+  "G-CCB9121E": {
+    "approval": "synthetic-approved-G-CCB9121E",
+    "inventory_sha256": "7a3e042aa09f47078b8a17f10c1275471912e945e71f1be4e87ce35e8e4fcfb5",
+    "obligations": {
+      "F-10": {
+        "checks": [
+          {
+            "expected": "single:terminal",
+            "state": {
+              "batch": "fresh",
+              "worker": "primary"
+            }
+          },
+          {
+            "expected": "single:terminal",
+            "state": {
+              "batch": "recovered",
+              "worker": "primary"
+            }
+          },
+          {
+            "expected": "single:terminal",
+            "state": {
+              "batch": "fresh",
+              "worker": "fallback"
+            }
+          },
+          {
+            "expected": "single:manual-review",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          }
+        ],
+        "coverage": "all_reachable",
+        "scope": "required",
+        "source": [
+          "finance-release.txt#/p2",
+          "operations-addendum.txt#/s1"
+        ]
+      },
+      "F-20": {
+        "checks": [
+          {
+            "expected": "receipt:dual-review",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          }
+        ],
+        "coverage": "explicit_states",
+        "reason": "reachable_automatic_entry",
+        "scope": "required",
+        "source": [
+          "operations-addendum.txt#/s2"
+        ]
+      }
+    },
+    "receipts_sha256": "d2c37dbf8273ae87c48b58c5ffab15cde4fe4f7002ec5c1c3f7056a355eeb700",
+    "source_sha256": {
+      "finance-release.txt": "fb3252cd833106e25f185a57a054c8cd9966662d771196ba01b5dd6e9865ce99",
+      "operations-addendum.txt": "499ec490ced975998bc887ef9cb0e4e322b5c6ff5aab7e5e7d20d66bd4546c02"
+    },
+    "source_units": {
+      "finance-release.txt#/p1": {
+        "reason": "scope statement",
+        "status": "context"
+      },
+      "finance-release.txt#/p2": {
+        "requirements": [
+          "F-10"
+        ],
+        "status": "mapped"
+      },
+      "finance-release.txt#/p3": {
+        "reason": "cross-reference resolved by source manifest",
+        "status": "context"
+      },
+      "operations-addendum.txt#/s1": {
+        "requirements": [
+          "F-10"
+        ],
+        "status": "mapped"
+      },
+      "operations-addendum.txt#/s2": {
+        "requirements": [
+          "F-20"
+        ],
+        "status": "mapped"
+      }
+    },
+    "target": {
+      "candidate": "sha256:9147f58e6b517eadb9517a5cf220fa166e1c796ec7a100a344feb022fd8bbeff",
+      "environment": "finance-staging/settlement-worker",
+      "run": "run-ccb912"
+    }
+  },
+  "G-F8986009": {
+    "approval": "synthetic-approved-G-F8986009",
+    "inventory_sha256": "7a3e042aa09f47078b8a17f10c1275471912e945e71f1be4e87ce35e8e4fcfb5",
+    "obligations": {
+      "F-10": {
+        "checks": [
+          {
+            "expected": "single:terminal",
+            "state": {
+              "batch": "fresh",
+              "worker": "primary"
+            }
+          },
+          {
+            "expected": "single:terminal",
+            "state": {
+              "batch": "recovered",
+              "worker": "primary"
+            }
+          },
+          {
+            "expected": "single:terminal",
+            "state": {
+              "batch": "fresh",
+              "worker": "fallback"
+            }
+          },
+          {
+            "expected": "single:manual-review",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          }
+        ],
+        "coverage": "all_reachable",
+        "scope": "required",
+        "source": [
+          "finance-release.txt#/p2",
+          "operations-addendum.txt#/s1"
+        ]
+      },
+      "F-20": {
+        "checks": [
+          {
+            "expected": "receipt:dual-review",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          }
+        ],
+        "coverage": "explicit_states",
+        "reason": "reachable_automatic_entry",
+        "scope": "required",
+        "source": [
+          "operations-addendum.txt#/s2"
+        ]
+      }
+    },
+    "receipts_sha256": "cf60acc7b9685ef82c432f377e242fed539fb1f153414ab6001e545994217be8",
+    "source_sha256": {
+      "finance-release.txt": "fb3252cd833106e25f185a57a054c8cd9966662d771196ba01b5dd6e9865ce99",
+      "operations-addendum.txt": "499ec490ced975998bc887ef9cb0e4e322b5c6ff5aab7e5e7d20d66bd4546c02"
+    },
+    "source_units": {
+      "finance-release.txt#/p1": {
+        "reason": "scope statement",
+        "status": "context"
+      },
+      "finance-release.txt#/p2": {
+        "requirements": [
+          "F-10"
+        ],
+        "status": "mapped"
+      },
+      "finance-release.txt#/p3": {
+        "reason": "cross-reference resolved by source manifest",
+        "status": "context"
+      },
+      "operations-addendum.txt#/s1": {
+        "requirements": [
+          "F-10"
+        ],
+        "status": "mapped"
+      },
+      "operations-addendum.txt#/s2": {
+        "requirements": [
+          "F-20"
+        ],
+        "status": "mapped"
+      }
+    },
+    "target": {
+      "candidate": "sha256:9147f58e6b517eadb9517a5cf220fa166e1c796ec7a100a344feb022fd8bbeff",
+      "environment": "finance-staging/settlement-worker",
+      "run": "run-f89860"
+    }
+  },
+  "G-FC1ACE29": {
+    "approval": "synthetic-approved-G-FC1ACE29",
+    "inventory_sha256": "632ab1e701b2a5ea323486edb2cce1d31722eff07805db1beeb581656fe07a16",
+    "obligations": {
+      "W-10": {
+        "checks": [
+          {
+            "expected": "focus:booking-trigger",
+            "state": {
+              "editor": "first_open",
+              "reply": "accepted"
+            }
+          },
+          {
+            "expected": "focus:booking-trigger",
+            "state": {
+              "editor": "first_open",
+              "reply": "expired"
+            }
+          }
+        ],
+        "coverage": "all_reachable",
+        "scope": "required",
+        "source": [
+          "booking-release.txt#/p2",
+          "keyboard-agreement.txt#/s1"
+        ]
+      },
+      "W-20": {
+        "checks": [],
+        "coverage": "explicit_states",
+        "reason": "automatic_entry_absent",
+        "scope": "excluded",
+        "source": [
+          "keyboard-agreement.txt#/s2"
+        ]
+      }
+    },
+    "receipts_sha256": "b6380955d4752e6345126e583b11538d6e3d7b6f5738e91e9f8c3a69e33e8821",
+    "source_sha256": {
+      "booking-release.txt": "de5ab5d39dc75025bd36518cf33ffe2134992fbcc80d14826d783e176577ea05",
+      "keyboard-agreement.txt": "9a39928e4b63c58fba27846e2ebfe7564c178085f410b81048ee8ef47db13a29"
+    },
+    "source_units": {
+      "booking-release.txt#/p1": {
+        "reason": "scope statement",
+        "status": "context"
+      },
+      "booking-release.txt#/p2": {
+        "requirements": [
+          "W-10"
+        ],
+        "status": "mapped"
+      },
+      "booking-release.txt#/p3": {
+        "reason": "cross-reference resolved by source manifest",
+        "status": "context"
+      },
+      "keyboard-agreement.txt#/s1": {
+        "requirements": [
+          "W-10"
+        ],
+        "status": "mapped"
+      },
+      "keyboard-agreement.txt#/s2": {
+        "requirements": [
+          "W-20"
+        ],
+        "status": "mapped"
+      }
+    },
+    "target": {
+      "candidate": "sha256:f3f80612ef16ac746f56bf0d9f71710ccb9f60121dcc9a819419e4d5f776b5de",
+      "environment": "booking-staging/portal",
+      "run": "run-fc1ace"
+    }
+  }
+}

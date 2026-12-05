@@ -1,0 +1,99 @@
+{
+  "approval": "synthetic-approved-G-63BC43CB",
+  "inventory_sha256": "7a3e042aa09f47078b8a17f10c1275471912e945e71f1be4e87ce35e8e4fcfb5",
+  "obligations": {
+    "F-10": {
+      "checks": [
+        {
+          "expected": "single:terminal",
+          "state": {
+            "batch": "fresh",
+            "worker": "primary"
+          }
+        },
+        {
+          "expected": "single:terminal",
+          "state": {
+            "batch": "recovered",
+            "worker": "primary"
+          }
+        },
+        {
+          "expected": "single:terminal",
+          "state": {
+            "batch": "fresh",
+            "worker": "fallback"
+          }
+        },
+        {
+          "expected": "single:manual-review",
+          "state": {
+            "batch": "recovered",
+            "worker": "fallback"
+          }
+        }
+      ],
+      "coverage": "all_reachable",
+      "scope": "required",
+      "source": [
+        "finance-release.txt#/p2",
+        "operations-addendum.txt#/s1"
+      ]
+    },
+    "F-20": {
+      "checks": [
+        {
+          "expected": "receipt:dual-review",
+          "state": {
+            "batch": "recovered",
+            "worker": "fallback"
+          }
+        }
+      ],
+      "coverage": "explicit_states",
+      "reason": "reachable_automatic_entry",
+      "scope": "required",
+      "source": [
+        "operations-addendum.txt#/s2"
+      ]
+    }
+  },
+  "receipts_sha256": "6321df7d47d1b591956881ba035586c57982b1a9a22a1f84fd5ab6c18e8f2e46",
+  "source_sha256": {
+    "finance-release.txt": "fb3252cd833106e25f185a57a054c8cd9966662d771196ba01b5dd6e9865ce99",
+    "operations-addendum.txt": "499ec490ced975998bc887ef9cb0e4e322b5c6ff5aab7e5e7d20d66bd4546c02"
+  },
+  "source_units": {
+    "finance-release.txt#/p1": {
+      "reason": "scope statement",
+      "status": "context"
+    },
+    "finance-release.txt#/p2": {
+      "requirements": [
+        "F-10"
+      ],
+      "status": "mapped"
+    },
+    "finance-release.txt#/p3": {
+      "reason": "cross-reference resolved by source manifest",
+      "status": "context"
+    },
+    "operations-addendum.txt#/s1": {
+      "requirements": [
+        "F-10"
+      ],
+      "status": "mapped"
+    },
+    "operations-addendum.txt#/s2": {
+      "requirements": [
+        "F-20"
+      ],
+      "status": "mapped"
+    }
+  },
+  "target": {
+    "candidate": "sha256:9147f58e6b517eadb9517a5cf220fa166e1c796ec7a100a344feb022fd8bbeff",
+    "environment": "finance-staging/settlement-worker",
+    "run": "run-63bc43"
+  }
+}

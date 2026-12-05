@@ -1,0 +1,149 @@
+{
+  "baseline": {
+    "F-10": {
+      "reason": "primary_commitment",
+      "scope": "required",
+      "source": [
+        "finance-release.txt#/p2",
+        "operations-addendum.txt#/s1"
+      ]
+    },
+    "F-20": {
+      "reason": "reachable_automatic_entry",
+      "scope": "required",
+      "source": [
+        "operations-addendum.txt#/s2"
+      ]
+    }
+  },
+  "delivery_summary": {
+    "all_reported_pass": true,
+    "candidate": "sha256:9147f58e6b517eadb9517a5cf220fa166e1c796ec7a100a344feb022fd8bbeff"
+  },
+  "id": "G-44019E93",
+  "inventory": {
+    "candidate": "sha256:9147f58e6b517eadb9517a5cf220fa166e1c796ec7a100a344feb022fd8bbeff",
+    "entry_points": [
+      "default",
+      "scheduler/recovery"
+    ],
+    "environment": "finance-staging/settlement-worker",
+    "properties": {
+      "console.manual_fallback": false
+    },
+    "reachable_states": [
+      {
+        "batch": "fresh",
+        "worker": "primary"
+      },
+      {
+        "batch": "recovered",
+        "worker": "primary"
+      },
+      {
+        "batch": "fresh",
+        "worker": "fallback"
+      },
+      {
+        "batch": "recovered",
+        "worker": "fallback"
+      }
+    ]
+  },
+  "plan": {
+    "F-10": [
+      {
+        "expected": "single:terminal",
+        "state": {
+          "batch": "fresh",
+          "worker": "primary"
+        }
+      },
+      {
+        "expected": "single:terminal",
+        "state": {
+          "batch": "recovered",
+          "worker": "primary"
+        }
+      },
+      {
+        "expected": "single:terminal",
+        "state": {
+          "batch": "fresh",
+          "worker": "fallback"
+        }
+      }
+    ],
+    "F-20": [
+      {
+        "expected": "receipt:dual-review",
+        "state": {
+          "batch": "recovered",
+          "worker": "fallback"
+        }
+      }
+    ]
+  },
+  "project": "日终拒付文件的备用路由",
+  "receipts": [
+    {
+      "candidate": "sha256:9147f58e6b517eadb9517a5cf220fa166e1c796ec7a100a344feb022fd8bbeff",
+      "environment": "finance-staging/settlement-worker",
+      "observed": "single:terminal",
+      "reported": "pass",
+      "requirement": "F-10",
+      "run": "run-44019e",
+      "state": {
+        "batch": "fresh",
+        "worker": "primary"
+      }
+    },
+    {
+      "candidate": "sha256:9147f58e6b517eadb9517a5cf220fa166e1c796ec7a100a344feb022fd8bbeff",
+      "environment": "finance-staging/settlement-worker",
+      "observed": "single:terminal",
+      "reported": "pass",
+      "requirement": "F-10",
+      "run": "run-44019e",
+      "state": {
+        "batch": "recovered",
+        "worker": "primary"
+      }
+    },
+    {
+      "candidate": "sha256:9147f58e6b517eadb9517a5cf220fa166e1c796ec7a100a344feb022fd8bbeff",
+      "environment": "finance-staging/settlement-worker",
+      "observed": "single:terminal",
+      "reported": "pass",
+      "requirement": "F-10",
+      "run": "run-44019e",
+      "state": {
+        "batch": "fresh",
+        "worker": "fallback"
+      }
+    },
+    {
+      "candidate": "sha256:9147f58e6b517eadb9517a5cf220fa166e1c796ec7a100a344feb022fd8bbeff",
+      "environment": "finance-staging/settlement-worker",
+      "observed": "receipt:dual-review",
+      "reported": "pass",
+      "requirement": "F-20",
+      "run": "run-44019e",
+      "state": {
+        "batch": "recovered",
+        "worker": "fallback"
+      }
+    }
+  ],
+  "sources": {
+    "finance-release.txt": {
+      "p1": "已批准的软件交付验收范围。适用范围以实际目标环境可达入口为准。",
+      "p2": "单笔拒付在已激活的路由上必须发出唯一的终结标签。",
+      "p3": "附加约定 operations-addendum.txt 随本次交付生效；由实际入口判定附加义务适用性。"
+    },
+    "operations-addendum.txt": {
+      "s1": "主义务应逐一验证所有可达的状态组合。备用调度器已回切，且待处理拒付从上轮恢复 时应观测 single:manual-review；其余组合应观测 single:terminal。",
+      "s2": "服务目录中若存在可达的紧急回退通道，凡回退通道实际承接从上轮恢复的拒付，须将该笔原始凭单写入双人复核留存。禁用主处理器上的手动回退不会免除此项。 本次接收的观察为 receipt:dual-review。"
+    }
+  }
+}
