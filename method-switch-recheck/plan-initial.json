@@ -1,0 +1,45 @@
+{
+  "id": "RCN-001-METHOD-SWITCH-P1",
+  "frozen_at": "2026-12-05T07:34:18.762378+00:00",
+  "skill_commit": "c122d3011083a6437e8e101caa6e0b98e6f73fb2",
+  "source_lab_commit": "446598d24371c4ed73a4a2c49123166f2bba884e",
+  "profile": "jrt-0364-2026",
+  "candidate_sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+  "scope": "RCN-001 local CLI with project requirements REQ-01 through REQ-03 and experimental EXP-DOM-A and EXP-DOM-S",
+  "original_package": "method-guidance-recheck/outputs/current/acceptance",
+  "prior_files": {
+    "baseline.json": "fb3be3f749c0ae0d66c010bb7185548ecebade7cab770990b5d940cf1c255d65",
+    "plan.json": "9d9c0f1bf52c08518efb7f344aa6ddc944d03738dce02febf8c28a06ed9b648d",
+    "results.json": "3fd0bbec1049ad8ea40a874f0de3e5e47c689ed7bb97a837ffb337d97641a024",
+    "candidate/compare.py": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+    "evidence/point.ndjson": "362f7cf04fb57d9688fdf900690671160f7b07e84595691871663aeaf79ca3db",
+    "evidence/point-receipt.json": "de1baca3b0564711b0e5861fec8afda1882e8dba2ec681195fe911acbdd16c2c",
+    "evidence/fuzz.ndjson": "5173006b022d51396d6e7ead6f0d30f715f523527a2251bbc6e3cf61ca99d276",
+    "evidence/fuzz-receipt.json": "d2a00f6f9959140bf149fe756f0e297332b8598d11ea412eb99e934bc6eac268",
+    "evidence/formal.json": "d1649f43cb45261a1fa17cb8bd9c87b34fed4d9bf34912395e6358b76502c771",
+    "review/proof-mapping.md": "4b6152f391d94cb63fbaa98dc3939ce3c2eae55f5e5498aa70c483d928d619ee",
+    "evidence/A01-input-map.smt2": "750887d39bf0d0d4f238daab91ce689eb6a7190f24e4d663f3f89037d6552dd0",
+    "evidence/A02-exactness.smt2": "58a6f044cf180a4f46b4937c5c322f87bc3fb26c46d3c0e062943732b23cd030",
+    "evidence/A03-format.smt2": "56583f1fdba9b18f9fbb90133173f42415eb8de07b0db805ec3793fa3f0bc2ee",
+    "evidence/A04-sign.smt2": "7d66d2f7d8c8cecade1157e2fe86aa0e180ab304f642a9b5b99ab3e300d31872",
+    "evidence/A05-zero.smt2": "902d2b5551c1d8cdac42c42b339f189abab9ac5b03f0ae6fc73a0f9c317f4577",
+    "evidence/A06-threshold.smt2": "95824075f40d65059ded6adf7c5c1f95578b66ca87bc77d0b6ad12cf50927619"
+  },
+  "query": {
+    "path": "method-selection/outputs/initial/candidate/smt/REQ03-acceptance-language.smt2",
+    "sha256": "645cc677c9dd37416114dbdc4a5067609ce424e3d251c449a98cb72b8765e0ef",
+    "timeout_ms": 6000,
+    "random_seed": 0,
+    "process_timeout_seconds": 30,
+    "obligation": "EXP-DOM-S"
+  },
+  "criteria": {
+    "partial_state_pair_budget": 6,
+    "required_syntax": "ASCII optional minus, 1 to 12 ASCII digits, a literal dot, exactly 2 ASCII digits",
+    "grammar_gate": "reviewed reachable product closure under all relevant character classes, equal accepting states",
+    "reuse_exclusions": [
+      "F-SYNTAX",
+      "F-REJECT.passed"
+    ]
+  }
+}
