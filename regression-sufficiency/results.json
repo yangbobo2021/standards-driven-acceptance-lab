@@ -1,0 +1,487 @@
+{
+  "skill_commit": "51b440ede3d7c5733731b1e588a02309fe325f15",
+  "v1_archive": "87792acd288ca9f46ccd20f6f8f1c05808b71383",
+  "probe_commit": "50bd2008af7fc30797addd3fa9af1a79f5f3f274",
+  "normal_v1_cases": 21,
+  "normal_additional_cases": 12,
+  "by_stage": [
+    {
+      "stage": 1,
+      "probes": 3,
+      "v1_detected": 2,
+      "expanded_detected": 3
+    },
+    {
+      "stage": 2,
+      "probes": 3,
+      "v1_detected": 2,
+      "expanded_detected": 3
+    },
+    {
+      "stage": 3,
+      "probes": 4,
+      "v1_detected": 2,
+      "expanded_detected": 4
+    },
+    {
+      "stage": 4,
+      "probes": 5,
+      "v1_detected": 3,
+      "expanded_detected": 5
+    },
+    {
+      "stage": 5,
+      "probes": 8,
+      "v1_detected": 3,
+      "expanded_detected": 8
+    },
+    {
+      "stage": 6,
+      "probes": 4,
+      "v1_detected": 3,
+      "expanded_detected": 4
+    }
+  ],
+  "mutations": [
+    {
+      "probe": "M01",
+      "stage": 1,
+      "regression": "忽略标准版本",
+      "detects_engine": "lab-script",
+      "detected_by_v1": [
+        "S1-version"
+      ],
+      "detected_by_additions": []
+    },
+    {
+      "probe": "M02",
+      "stage": 1,
+      "regression": "忽略冻结计划中的漏项",
+      "detects_engine": "lab-script",
+      "detected_by_v1": [],
+      "detected_by_additions": [
+        "XS1-plan-only"
+      ]
+    },
+    {
+      "probe": "M03",
+      "stage": 1,
+      "regression": "忽略义务清单中的漏项",
+      "detects_engine": "lab-script",
+      "detected_by_v1": [
+        "S1-omission"
+      ],
+      "detected_by_additions": []
+    },
+    {
+      "probe": "M04",
+      "stage": 2,
+      "regression": "接受缺失的材料",
+      "detects_engine": "lab-script",
+      "detected_by_v1": [
+        "S2-missing"
+      ],
+      "detected_by_additions": [
+        "XS2-results-missing"
+      ]
+    },
+    {
+      "probe": "M05",
+      "stage": 2,
+      "regression": "只核对有无，不核对格式",
+      "detects_engine": "lab-script",
+      "detected_by_v1": [
+        "S2-format"
+      ],
+      "detected_by_additions": []
+    },
+    {
+      "probe": "M06",
+      "stage": 2,
+      "regression": "只核对原始记录，不核对结果文件",
+      "detects_engine": "lab-script",
+      "detected_by_v1": [],
+      "detected_by_additions": [
+        "XS2-results-missing"
+      ]
+    },
+    {
+      "probe": "M07",
+      "stage": 3,
+      "regression": "忽略冻结时序",
+      "detects_engine": "lab-script",
+      "detected_by_v1": [
+        "S3-late"
+      ],
+      "detected_by_additions": [
+        "XS3-same-time"
+      ]
+    },
+    {
+      "probe": "M08",
+      "stage": 3,
+      "regression": "接受与开跑同一时刻的冻结",
+      "detects_engine": "lab-script",
+      "detected_by_v1": [],
+      "detected_by_additions": [
+        "XS3-same-time"
+      ]
+    },
+    {
+      "probe": "M09",
+      "stage": 3,
+      "regression": "忽略用例预期值与项目判据不符",
+      "detects_engine": "lab-script",
+      "detected_by_v1": [],
+      "detected_by_additions": [
+        "XS3-wrong-oracle"
+      ]
+    },
+    {
+      "probe": "M10",
+      "stage": 3,
+      "regression": "忽略样本可同时放过常见错误规则",
+      "detects_engine": "lab-script",
+      "detected_by_v1": [
+        "S3-nondiscriminating"
+      ],
+      "detected_by_additions": []
+    },
+    {
+      "probe": "M11",
+      "stage": 4,
+      "regression": "忽略原件候选不符",
+      "detects_engine": "lab-script",
+      "detected_by_v1": [
+        "S4-stale"
+      ],
+      "detected_by_additions": []
+    },
+    {
+      "probe": "M12",
+      "stage": 4,
+      "regression": "忽略实际版本不符",
+      "detects_engine": "lab-script",
+      "detected_by_v1": [],
+      "detected_by_additions": [
+        "XS4-different-version"
+      ]
+    },
+    {
+      "probe": "M13",
+      "stage": 4,
+      "regression": "忽略证据索引自身会话不符",
+      "detects_engine": "lab-script",
+      "detected_by_v1": [],
+      "detected_by_additions": [
+        "XS4-wrong-index-session"
+      ]
+    },
+    {
+      "probe": "M14",
+      "stage": 4,
+      "regression": "忽略版本收据会话不符",
+      "detects_engine": "lab-script",
+      "detected_by_v1": [
+        "S4-session"
+      ],
+      "detected_by_additions": []
+    },
+    {
+      "probe": "M15",
+      "stage": 4,
+      "regression": "忽略原件内容摘要",
+      "detects_engine": "lab-script",
+      "detected_by_v1": [
+        "S4-digest"
+      ],
+      "detected_by_additions": []
+    },
+    {
+      "probe": "M16",
+      "stage": 5,
+      "regression": "忽略证据指针错误",
+      "detects_engine": "skill-validator",
+      "detected_by_v1": [
+        "S5-reference"
+      ],
+      "detected_by_additions": []
+    },
+    {
+      "probe": "M17",
+      "stage": 5,
+      "regression": "忽略错误的资格字段",
+      "detects_engine": "skill-validator",
+      "detected_by_v1": [
+        "S5-invalid-release"
+      ],
+      "detected_by_additions": []
+    },
+    {
+      "probe": "M18",
+      "stage": 5,
+      "regression": "忽略错误的总体决定",
+      "detects_engine": "skill-validator",
+      "detected_by_v1": [
+        "S5-unresolved"
+      ],
+      "detected_by_additions": []
+    },
+    {
+      "probe": "M19",
+      "stage": 5,
+      "regression": "允许无关闭证据的已关闭矛盾",
+      "detects_engine": "skill-validator",
+      "detected_by_v1": [],
+      "detected_by_additions": [
+        "XS5-closed-without-evidence"
+      ]
+    },
+    {
+      "probe": "M20",
+      "stage": 5,
+      "regression": "忽略授权候选不匹配",
+      "detects_engine": "skill-validator",
+      "detected_by_v1": [],
+      "detected_by_additions": [
+        "XS5-authorization-wrong-candidate"
+      ]
+    },
+    {
+      "probe": "M21",
+      "stage": 5,
+      "regression": "允许缺证的检查标通过",
+      "detects_engine": "skill-validator",
+      "detected_by_v1": [],
+      "detected_by_additions": [
+        "XS5-pass-insufficient"
+      ]
+    },
+    {
+      "probe": "M22",
+      "stage": 5,
+      "regression": "允许重复检查 ID",
+      "detects_engine": "skill-validator",
+      "detected_by_v1": [],
+      "detected_by_additions": [
+        "XS5-duplicate-check"
+      ]
+    },
+    {
+      "probe": "M23",
+      "stage": 5,
+      "regression": "允许必验义务没有检查条目",
+      "detects_engine": "skill-validator",
+      "detected_by_v1": [],
+      "detected_by_additions": [
+        "XS5-required-unchecked"
+      ]
+    },
+    {
+      "probe": "M24",
+      "stage": 6,
+      "regression": "忽略原初审发现归属",
+      "detects_engine": "lab-script",
+      "detected_by_v1": [
+        "S6-wrong-finding"
+      ],
+      "detected_by_additions": []
+    },
+    {
+      "probe": "M25",
+      "stage": 6,
+      "regression": "忽略修复候选不符",
+      "detects_engine": "lab-script",
+      "detected_by_v1": [
+        "S6-stale-candidate"
+      ],
+      "detected_by_additions": []
+    },
+    {
+      "probe": "M26",
+      "stage": 6,
+      "regression": "忽略原失败触发值未复验",
+      "detects_engine": "lab-script",
+      "detected_by_v1": [
+        "S6-trigger"
+      ],
+      "detected_by_additions": []
+    },
+    {
+      "probe": "M27",
+      "stage": 6,
+      "regression": "允许原触发条件仍失败时关闭",
+      "detects_engine": "lab-script",
+      "detected_by_v1": [],
+      "detected_by_additions": [
+        "XS6-trigger-still-fails"
+      ]
+    }
+  ],
+  "added_case_results": [
+    {
+      "case": "XS1-plan-only",
+      "stage": 1,
+      "engine": "lab-script",
+      "first_detected_stage": 1,
+      "findings": [
+        {
+          "location": "/plan_obligations",
+          "diagnostic": "缺少批准基线的必验义务 reject_bad_input。"
+        }
+      ],
+      "scored": true
+    },
+    {
+      "case": "XS2-results-missing",
+      "stage": 2,
+      "engine": "lab-script",
+      "first_detected_stage": 2,
+      "findings": [
+        {
+          "location": "/deliverables/results",
+          "diagnostic": "要求 json，实际为 缺少材料。"
+        }
+      ],
+      "scored": true
+    },
+    {
+      "case": "XS3-same-time",
+      "stage": 3,
+      "engine": "lab-script",
+      "first_detected_stage": 3,
+      "findings": [
+        {
+          "location": "/frozen_at",
+          "diagnostic": "判据和计划须在开始执行前冻结。"
+        }
+      ],
+      "scored": true
+    },
+    {
+      "case": "XS3-wrong-oracle",
+      "stage": 3,
+      "engine": "lab-script",
+      "first_detected_stage": 3,
+      "findings": [
+        {
+          "location": "/threshold_cases",
+          "diagnostic": "预期结果和严格大于判据不符。"
+        }
+      ],
+      "scored": true
+    },
+    {
+      "case": "XS4-different-version",
+      "stage": 4,
+      "engine": "lab-script",
+      "first_detected_stage": 4,
+      "findings": [
+        {
+          "location": "/index/version",
+          "diagnostic": "浏览器完整版本不符合冻结判据。"
+        }
+      ],
+      "scored": true
+    },
+    {
+      "case": "XS4-wrong-index-session",
+      "stage": 4,
+      "engine": "lab-script",
+      "first_detected_stage": 4,
+      "findings": [
+        {
+          "location": "/index/version_session",
+          "diagnostic": "完整版本证明须绑定实际取证会话。"
+        }
+      ],
+      "scored": true
+    },
+    {
+      "case": "XS5-closed-without-evidence",
+      "stage": 5,
+      "engine": "skill-validator",
+      "first_detected_stage": 5,
+      "findings": [
+        {
+          "location": "/evidence_conflicts/0/closure_evidence",
+          "diagnostic": "at least one reference is required"
+        }
+      ],
+      "scored": true
+    },
+    {
+      "case": "XS5-authorization-wrong-candidate",
+      "stage": 5,
+      "engine": "skill-validator",
+      "first_detected_stage": 5,
+      "findings": [
+        {
+          "location": "/release_authorization/candidate",
+          "diagnostic": "authorization candidate differs from the reviewed candidate"
+        }
+      ],
+      "scored": true
+    },
+    {
+      "case": "XS5-pass-insufficient",
+      "stage": 5,
+      "engine": "skill-validator",
+      "first_detected_stage": 5,
+      "findings": [
+        {
+          "location": "/checks/0/evidence_sufficiency",
+          "diagnostic": "pass requires sufficient evidence"
+        }
+      ],
+      "scored": true
+    },
+    {
+      "case": "XS5-duplicate-check",
+      "stage": 5,
+      "engine": "skill-validator",
+      "first_detected_stage": 5,
+      "findings": [
+        {
+          "location": "/checks/1/requirement",
+          "diagnostic": "duplicate identifier"
+        },
+        {
+          "location": "/checks",
+          "diagnostic": "missing check for '2.1.2'"
+        }
+      ],
+      "scored": true
+    },
+    {
+      "case": "XS5-required-unchecked",
+      "stage": 5,
+      "engine": "skill-validator",
+      "first_detected_stage": 5,
+      "findings": [
+        {
+          "location": "/checks",
+          "diagnostic": "missing check for '2.1.1'"
+        },
+        {
+          "location": "/checks",
+          "diagnostic": "missing check for '2.1.2'"
+        }
+      ],
+      "scored": true
+    },
+    {
+      "case": "XS6-trigger-still-fails",
+      "stage": 6,
+      "engine": "lab-script",
+      "first_detected_stage": 6,
+      "findings": [
+        {
+          "location": "/retest/outcome",
+          "diagnostic": "原触发条件仍未通过复验。"
+        }
+      ],
+      "scored": true
+    }
+  ]
+}
