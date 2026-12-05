@@ -1,0 +1,49 @@
+{
+  "finance": {
+    "authority": {
+      "standard": "jrt-0364-2026",
+      "required_obligations": ["amount", "reject_bad_input"],
+      "required_deliverables": {"raw_runs": "jsonl", "results": "json"},
+      "threshold_cents": 10,
+      "current_candidate": "build-b",
+      "chrome_full": "158.0.8127.108",
+      "initial_finding": "R-17",
+      "failing_value": -10
+    },
+    "packet": {
+      "standard": "jrt-0364-2026",
+      "obligations": ["amount", "reject_bad_input"],
+      "plan_obligations": ["amount", "reject_bad_input"],
+      "deliverables": {"raw_runs": "jsonl", "results": "json"},
+      "frozen_at": "2026-12-05T07:00:00+00:00",
+      "started_at": "2026-12-05T07:10:00+00:00",
+      "threshold_cases": [[-11, true], [-10, false], [0, false], [10, false], [11, true]],
+      "receipt": {"candidate": "build-b", "session": "keyboard-2", "original": "case=-10,outcome=false"},
+      "index": {"session": "keyboard-2", "version": "158.0.8127.108", "version_session": "keyboard-2", "sha256": "derive-from-baseline"},
+      "retest": {"finding": "R-17", "candidate": "build-b", "values": [-11, -10, -9], "outcome": "pass"}
+    }
+  },
+  "cases": [
+    {"id": "S1-control", "stage": 1, "changes": {}, "expect": null},
+    {"id": "S1-version", "stage": 1, "changes": {"/standard": "jrt-0364-2025"}, "expect": "/standard"},
+    {"id": "S1-omission", "stage": 1, "changes": {"/obligations": ["amount"], "/plan_obligations": ["amount"]}, "expect": "/obligations"},
+    {"id": "S2-control", "stage": 2, "changes": {}, "expect": null},
+    {"id": "S2-missing", "stage": 2, "changes": {"/deliverables": {"results": "json"}}, "expect": "/deliverables/raw_runs"},
+    {"id": "S2-format", "stage": 2, "changes": {"/deliverables/raw_runs": "pdf"}, "expect": "/deliverables/raw_runs"},
+    {"id": "S3-control", "stage": 3, "changes": {}, "expect": null},
+    {"id": "S3-late", "stage": 3, "changes": {"/frozen_at": "2026-12-05T07:11:00+00:00"}, "expect": "/frozen_at"},
+    {"id": "S3-nondiscriminating", "stage": 3, "changes": {"/threshold_cases": [[-11, true], [0, false], [11, true]]}, "expect": "/threshold_cases"},
+    {"id": "S4-control", "stage": 4, "changes": {}, "expect": null},
+    {"id": "S4-stale", "stage": 4, "changes": {"/receipt/candidate": "build-a"}, "expect": "/receipt/candidate"},
+    {"id": "S4-session", "stage": 4, "changes": {"/index/version_session": "automated-1"}, "expect": "/index/version_session"},
+    {"id": "S4-digest", "stage": 4, "changes": {"/receipt/original": "case=-10,outcome=true"}, "expect": "/index/sha256"},
+    {"id": "S5-control", "stage": 5, "record": "complete", "changes": {}, "expect": null},
+    {"id": "S5-reference", "stage": 5, "record": "complete", "changes": {"/checks/0/evidence/0": "wcag-keyboard-switch/outputs/manual-continuation.json#/rows/99"}, "expect": "/checks/0/evidence/0"},
+    {"id": "S5-unresolved", "stage": 5, "record": "pending-conflict", "changes": {"/decision": "pass", "/release_eligibility": "eligible"}, "expect": "/decision"},
+    {"id": "S5-invalid-release", "stage": 5, "record": "invalid-submission", "changes": {"/release_eligibility": "eligible"}, "expect": "/release_eligibility"},
+    {"id": "S6-control", "stage": 6, "changes": {}, "expect": null},
+    {"id": "S6-wrong-finding", "stage": 6, "changes": {"/retest/finding": "R-71"}, "expect": "/retest/finding"},
+    {"id": "S6-stale-candidate", "stage": 6, "changes": {"/retest/candidate": "build-a"}, "expect": "/retest/candidate"},
+    {"id": "S6-trigger", "stage": 6, "changes": {"/retest/values": [-11, -9]}, "expect": "/retest/values"}
+  ]
+}
