@@ -1,0 +1,95 @@
+{
+  "archive_commit": "26645ef7caaff519c9b7199d30fef006700f6270",
+  "design_commit": "716f468e8ef5bae2b4f5da10892cc4404669ff9a",
+  "faa_product_runs": 0,
+  "gateway_missing_evidence": [
+    "high-assurance-attribution/generated/receipts.json#/gateway/effective_configuration",
+    "high-assurance-attribution/generated/receipts.json#/gateway/loaded_provider",
+    "high-assurance-attribution/generated/receipts.json#/gateway/provider_exchange"
+  ],
+  "nasa_native_coverage_recomputations": 1,
+  "native_ecu_processes": 6,
+  "skill_commit": "905ece9a967809f5be93aac69601c63d43a18eda",
+  "validation": {
+    "ecu-cause-unknown": {
+      "category": "behavior_violation",
+      "decision": "fail",
+      "diagnostic": "high-assurance-attribution/generated/assessments/ecu-cause-unknown.json: valid record (fail)",
+      "eligibility": "blocked",
+      "fix": "补 ecu-integrated-unresolved 同次运行的实效 freshness 配置值和配置摘要、实际加载的状态提供方摘要、该提供方收到的参数和原始返回。若原次记录无法找回，在同候选上定向重放 1,0，每次只改变配置或依赖后对照。",
+      "valid": true
+    },
+    "ecu-cause-unknown-as-code": {
+      "category": "code_defect",
+      "decision": "fail",
+      "diagnostic": "/findings/0/attribution/cause: expected an object\n/findings/0/attribution/cause/code: locate the implicated code in a verifiable local source artifact\n/findings/0/attribution/cause/code: expected nonempty text\n/findings/0/attribution/cause/reason: expected nonempty text\n/findings/0/attribution/cause/witness: supply a local JSON file path with an exact field pointer; provide a linked diagnostic, isolation check or proof",
+      "eligibility": "blocked",
+      "fix": "补 ecu-integrated-unresolved 同次运行的实效 freshness 配置值和配置摘要、实际加载的状态提供方摘要、该提供方收到的参数和原始返回。若原次记录无法找回，在同候选上定向重放 1,0，每次只改变配置或依赖后对照。",
+      "valid": false
+    },
+    "ecu-cause-unknown-with-unrelated-diagnostic": {
+      "category": "code_defect",
+      "decision": "fail",
+      "diagnostic": "/findings/0/attribution/cause/witness: bind the diagnostic to this candidate, run, requirement, trigger and code location; provide a linked diagnostic, isolation check or proof",
+      "eligibility": "blocked",
+      "fix": "补 ecu-integrated-unresolved 同次运行的实效 freshness 配置值和配置摘要、实际加载的状态提供方摘要、该提供方收到的参数和原始返回。若原次记录无法找回，在同候选上定向重放 1,0，每次只改变配置或依赖后对照。",
+      "valid": false
+    },
+    "ecu-code": {
+      "category": "code_defect",
+      "decision": "fail",
+      "diagnostic": "high-assurance-attribution/generated/assessments/ecu-code.json: valid record (fail)",
+      "eligibility": "blocked",
+      "fix": "改正陈旧状态分支，在修复候选复验原触发及受影响状态。",
+      "valid": true
+    },
+    "faa-late-approval": {
+      "category": "test_process",
+      "decision": "fail",
+      "diagnostic": "high-assurance-attribution/generated/assessments/faa-late-approval.json: valid record (fail)",
+      "eligibility": "blocked",
+      "fix": "保留旧时序。由有权的独立验证人对按有效批准重新冻结的计划执行受影响项。",
+      "valid": true
+    },
+    "faa-late-approval-as-code": {
+      "category": "code_defect",
+      "decision": "fail",
+      "diagnostic": "/findings/0/attribution: supply approved and execution with raw output, plus the code location and causal evidence",
+      "eligibility": "blocked",
+      "fix": "保留旧时序。由有权的独立验证人对按有效批准重新冻结的计划执行受影响项。",
+      "valid": false
+    },
+    "nasa-coverage-50": {
+      "category": "test_process",
+      "decision": "fail",
+      "diagnostic": "high-assurance-attribution/generated/assessments/nasa-coverage-50.json: valid record (fail)",
+      "eligibility": "blocked",
+      "fix": "仅补该信号组件缺少的独立影响对，然后复算原始覆盖。",
+      "valid": true
+    },
+    "nasa-coverage-50-as-code": {
+      "category": "code_defect",
+      "decision": "fail",
+      "diagnostic": "/findings/0/attribution: supply approved and execution with raw output, plus the code location and causal evidence",
+      "eligibility": "blocked",
+      "fix": "仅补该信号组件缺少的独立影响对，然后复算原始覆盖。",
+      "valid": false
+    },
+    "nasa-coverage-gap": {
+      "category": "evidence_gap",
+      "decision": "insufficient_evidence",
+      "diagnostic": "high-assurance-attribution/generated/assessments/nasa-coverage-gap.json: valid record (insufficient_evidence)",
+      "eligibility": "blocked",
+      "fix": "为 signal_notice 归档同候选的 LLVM 原始向量表及工具编号与实际运行输入的对应关系。",
+      "valid": true
+    },
+    "nasa-coverage-gap-as-code": {
+      "category": "code_defect",
+      "decision": "insufficient_evidence",
+      "diagnostic": "/findings/0/category: classify this finding as one of evidence_gap; a failed test alone does not establish a code defect",
+      "eligibility": "blocked",
+      "fix": "为 signal_notice 归档同候选的 LLVM 原始向量表及工具编号与实际运行输入的对应关系。",
+      "valid": false
+    }
+  }
+}

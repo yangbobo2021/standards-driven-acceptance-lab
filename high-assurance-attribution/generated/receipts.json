@@ -1,0 +1,47 @@
+{
+  "defect": {
+    "artifact": "high-assurance-stage-regression/native/auto/build/defect-control/lamp_status",
+    "candidate": "84ed6d76f04dfe06cd394493568e77c77ebb6d4f765ee7ca585a0ee9b07be470",
+    "observation": {
+      "inputs": [
+        "1",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "1\n"
+    },
+    "run_id": "ecu-direct-defect",
+    "target": "ECU-SIM-A"
+  },
+  "fixed": {
+    "artifact": "high-assurance-stage-regression/native/auto/build/current/lamp_status",
+    "candidate": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db",
+    "observation": {
+      "inputs": [
+        "1",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "0\n"
+    },
+    "run_id": "ecu-direct-fixed",
+    "target": "ECU-SIM-A"
+  },
+  "gateway": {
+    "artifact": "high-assurance-attribution/generated/gateway-manifest.json",
+    "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+    "effective_configuration": null,
+    "loaded_provider": null,
+    "observation": {
+      "inputs": [
+        "1",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "1\n"
+    },
+    "provider_exchange": null,
+    "run_id": "ecu-integrated-unresolved",
+    "target": "ECU-SIM-A"
+  }
+}

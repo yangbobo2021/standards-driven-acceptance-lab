@@ -1,0 +1,38 @@
+{
+  "configuration_only": {
+    "mode": "ignore",
+    "observation": {
+      "inputs": [
+        "1",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "1\n"
+    },
+    "provider_sha256": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db"
+  },
+  "dependency_only": {
+    "mode": "strict",
+    "observation": {
+      "inputs": [
+        "1",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "1\n"
+    },
+    "provider_sha256": "84ed6d76f04dfe06cd394493568e77c77ebb6d4f765ee7ca585a0ee9b07be470"
+  },
+  "nominal": {
+    "mode": "strict",
+    "observation": {
+      "inputs": [
+        "1",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "0\n"
+    },
+    "provider_sha256": "4eec311e3932a5d06425b8b2386fcf92d4668181ec60845f114a8163daf1e4db"
+  }
+}

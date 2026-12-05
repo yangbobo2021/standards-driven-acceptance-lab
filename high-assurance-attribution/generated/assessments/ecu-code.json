@@ -1,0 +1,84 @@
+{
+  "case_id": "ecu-code",
+  "checks": [
+    {
+      "evidence": [
+        "high-assurance-attribution/generated/receipts.json#/defect",
+        "high-assurance-attribution/generated/receipts.json#/fixed",
+        "high-assurance-stage-regression/native/auto/build/defect-control/lamp_status.json",
+        "high-assurance-stage-regression/native/auto/build/current/lamp_status.json"
+      ],
+      "evidence_sufficiency": {
+        "covered": "候选把有效但陈旧输入报告为健康，隔离回放确认该构建分支忽略 fresh。",
+        "gaps": [],
+        "reasoning": "候选把有效但陈旧输入报告为健康，隔离回放确认该构建分支忽略 fresh。",
+        "status": "sufficient"
+      },
+      "reason": "候选把有效但陈旧输入报告为健康，隔离回放确认该构建分支忽略 fresh。",
+      "requirement": "ecu-code",
+      "status": "fail"
+    }
+  ],
+  "decision": "fail",
+  "evidence_conflicts": [],
+  "findings": [
+    {
+      "attribution": {
+        "approved": "high-assurance-attribution/generated/ecu-approved.json#/defect",
+        "cause": {
+          "code": "high-assurance-stage-regression/source/lamp_status.c#L2-L10",
+          "reason": "同源、同驱动、同触发与同运行环境。只含缺陷选项的构建按 valid 返回，忽略 fresh。",
+          "witness": "high-assurance-attribution/generated/ecu-diagnostic.json#/direct"
+        },
+        "execution": {
+          "candidate": "/candidate",
+          "candidate_artifact": "/artifact",
+          "inputs": "/inputs",
+          "observation": "/observation",
+          "output": "/stdout",
+          "receipt": "high-assurance-attribution/generated/receipts.json#/defect",
+          "run_id": "/run_id"
+        }
+      },
+      "basis": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+      "category": "code_defect",
+      "fix": "改正陈旧状态分支，在修复候选复验原触发及受影响状态。",
+      "id": "ecu-code",
+      "impact": "阻断当前声明范围内的交付。",
+      "kind": "fail",
+      "location": "high-assurance-stage-regression/source/lamp_status.c#L2-L10",
+      "observed": "候选把有效但陈旧输入报告为健康，隔离回放确认该构建分支忽略 fresh。",
+      "requirement": "ecu-code"
+    }
+  ],
+  "profile": "iso-26262-6-lab-project-mapping",
+  "release_authorization": null,
+  "release_eligibility": "blocked",
+  "reviewer": "lab-deterministic",
+  "schema_version": 2,
+  "scope": {
+    "candidate": "84ed6d76f04dfe06cd394493568e77c77ebb6d4f765ee7ca585a0ee9b07be470",
+    "claim": "候选把有效但陈旧输入报告为健康，隔离回放确认该构建分支忽略 fresh。",
+    "environment": "ECU-SIM-A",
+    "standard": "ISO 26262-6:2018（实验项目映射）"
+  },
+  "scope_review": {
+    "frozen_plan": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+    "obligations": [
+      {
+        "applicability": "required",
+        "basis": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+        "id": "ecu-code",
+        "reason": "候选把有效但陈旧输入报告为健康，隔离回放确认该构建分支忽略 fresh。",
+        "reference": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+        "route": "planned"
+      }
+    ],
+    "reason": "按已冻结模拟项目判据核对。",
+    "sources": [
+      "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+      "high-assurance-attribution/generated/ecu-approved.json#/defect"
+    ],
+    "status": "complete"
+  }
+}

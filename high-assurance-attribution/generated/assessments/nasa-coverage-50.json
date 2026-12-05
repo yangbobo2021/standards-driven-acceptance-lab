@@ -1,0 +1,68 @@
+{
+  "case_id": "nasa-coverage-50",
+  "checks": [
+    {
+      "evidence": [
+        "high-assurance-stage-regression/native/nasa/thin/signal_notice/run.json",
+        "high-assurance-attribution/generated/nasa-native-coverage.json#/percent"
+      ],
+      "evidence_sufficiency": {
+        "covered": "完整少采样收据和 LLVM 原生重算均证实 signal_notice 覆盖为 50%。",
+        "gaps": [],
+        "reasoning": "完整少采样收据和 LLVM 原生重算均证实 signal_notice 覆盖为 50%。",
+        "status": "sufficient"
+      },
+      "reason": "完整少采样收据和 LLVM 原生重算均证实 signal_notice 覆盖为 50%。",
+      "requirement": "nasa-coverage-50",
+      "status": "fail"
+    }
+  ],
+  "decision": "fail",
+  "evidence_conflicts": [],
+  "findings": [
+    {
+      "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+      "category": "test_process",
+      "evidence": [
+        "high-assurance-stage-regression/native/nasa/thin/signal_notice/run.json",
+        "high-assurance-attribution/generated/nasa-native-coverage.json#/percent"
+      ],
+      "fix": "仅补该信号组件缺少的独立影响对，然后复算原始覆盖。",
+      "id": "nasa-coverage-50",
+      "impact": "阻断当前声明范围内的交付。",
+      "kind": "fail",
+      "location": "high-assurance-attribution/generated/nasa-native-coverage.json#/percent",
+      "observed": "完整少采样收据和 LLVM 原生重算均证实 signal_notice 覆盖为 50%。",
+      "requirement": "nasa-coverage-50"
+    }
+  ],
+  "profile": "nasa-std-8739-8b",
+  "release_authorization": null,
+  "release_eligibility": "blocked",
+  "reviewer": "lab-deterministic",
+  "schema_version": 2,
+  "scope": {
+    "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+    "claim": "完整少采样收据和 LLVM 原生重算均证实 signal_notice 覆盖为 50%。",
+    "environment": "PAYLOAD-SIM-2",
+    "standard": "NASA-STD-8739.8B / SWE-219（实验项目映射）"
+  },
+  "scope_review": {
+    "frozen_plan": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+    "obligations": [
+      {
+        "applicability": "required",
+        "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+        "id": "nasa-coverage-50",
+        "reason": "完整少采样收据和 LLVM 原生重算均证实 signal_notice 覆盖为 50%。",
+        "reference": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+        "route": "planned"
+      }
+    ],
+    "reason": "按已冻结模拟项目判据核对。",
+    "sources": [
+      "high-assurance-stage-regression/projects.json#/nasa/rules/coverage"
+    ],
+    "status": "complete"
+  }
+}

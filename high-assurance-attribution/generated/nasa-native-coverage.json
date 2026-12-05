@@ -1,0 +1,15 @@
+{
+  "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+  "command": [
+    "xcrun",
+    "llvm-cov",
+    "show",
+    "high-assurance-stage-regression/native/nasa/build/current/signal_notice",
+    "-instr-profile=high-assurance-stage-regression/native/nasa/thin/signal_notice/coverage.profdata",
+    "--show-mcdc",
+    "--show-branches=count",
+    "high-assurance-stage-regression/source/signal_notice.c"
+  ],
+  "percent": 50,
+  "stdout": "    1|       |/* This is a local display model for a disabled or invalid input. */\n    2|      2|int indicator(int valid, int enabled) {\n    3|       |#ifdef DEFECT_CONTROL\n    4|       |    return enabled;\n    5|       |#else\n    6|      2|    if (!valid && enabled) {\n  ------------------\n  |  Branch (6:9): [True: 1, False: 1]\n  |  Branch (6:19): [True: 1, False: 0]\n  ------------------\n  |---> MC/DC Decision Region (6:9) to (6:26)\n  |\n  |  Number of Conditions: 2\n  |     Condition C1 --> (6:9)\n  |     Condition C2 --> (6:19)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2    Result\n  |  1 { F,  -  = F      }\n  |  2 { T,  T  = T      }\n  |\n  |  C1-Pair: covered: (1,2)\n  |  C2-Pair: not covered\n  |  MC/DC Coverage for Decision: 50.00%\n  |\n  ------------------\n    7|      1|        return 1;\n    8|      1|    }\n    9|      1|    return 0;\n   10|      2|#endif\n   11|      2|}\n\n"
+}

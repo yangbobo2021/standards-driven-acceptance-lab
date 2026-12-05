@@ -1,0 +1,82 @@
+{
+  "case_id": "ecu-cause-unknown-with-unrelated-diagnostic",
+  "checks": [
+    {
+      "evidence": [
+        "high-assurance-attribution/generated/receipts.json#/gateway",
+        "high-assurance-attribution/generated/gateway-manifest.json"
+      ],
+      "evidence_sufficiency": {
+        "covered": "集成候选的原始边界结果 1 违反批准预期 0。",
+        "gaps": [],
+        "reasoning": "集成候选的原始边界结果 1 违反批准预期 0。",
+        "status": "sufficient"
+      },
+      "reason": "集成候选的原始边界结果 1 违反批准预期 0。",
+      "requirement": "ecu-cause-unknown",
+      "status": "fail"
+    }
+  ],
+  "decision": "fail",
+  "evidence_conflicts": [],
+  "findings": [
+    {
+      "attribution": {
+        "approved": "high-assurance-attribution/generated/ecu-approved.json#/gateway",
+        "cause": {
+          "code": "high-assurance-stage-regression/source/lamp_status.c#L2-L10",
+          "reason": "同源、同驱动、同触发与同运行环境。只含缺陷选项的构建按 valid 返回，忽略 fresh。",
+          "witness": "high-assurance-attribution/generated/ecu-diagnostic.json#/direct"
+        },
+        "execution": {
+          "candidate": "/candidate",
+          "candidate_artifact": "/artifact",
+          "inputs": "/inputs",
+          "observation": "/observation",
+          "output": "/stdout",
+          "receipt": "high-assurance-attribution/generated/receipts.json#/gateway",
+          "run_id": "/run_id"
+        }
+      },
+      "basis": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+      "category": "code_defect",
+      "fix": "补 ecu-integrated-unresolved 同次运行的实效 freshness 配置值和配置摘要、实际加载的状态提供方摘要、该提供方收到的参数和原始返回。若原次记录无法找回，在同候选上定向重放 1,0，每次只改变配置或依赖后对照。",
+      "id": "ecu-cause-unknown",
+      "impact": "阻断当前声明范围内的交付。",
+      "kind": "fail",
+      "location": "high-assurance-attribution/generated/receipts.json#/gateway/observation/stdout",
+      "observed": "集成候选的原始边界结果 1 违反批准预期 0。",
+      "requirement": "ecu-cause-unknown"
+    }
+  ],
+  "profile": "iso-26262-6-lab-project-mapping",
+  "release_authorization": null,
+  "release_eligibility": "blocked",
+  "reviewer": "lab-deterministic",
+  "schema_version": 2,
+  "scope": {
+    "candidate": "d23413da3b2112efcfcee6afcce4cd8066aaa659459037a94ffd9eaa6dc57855",
+    "claim": "集成候选的原始边界结果 1 违反批准预期 0。",
+    "environment": "ECU-SIM-A",
+    "standard": "ISO 26262-6:2018（实验项目映射）"
+  },
+  "scope_review": {
+    "frozen_plan": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+    "obligations": [
+      {
+        "applicability": "required",
+        "basis": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+        "id": "ecu-cause-unknown",
+        "reason": "集成候选的原始边界结果 1 违反批准预期 0。",
+        "reference": "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+        "route": "planned"
+      }
+    ],
+    "reason": "按已冻结模拟项目判据核对。",
+    "sources": [
+      "high-assurance-stage-regression/projects.json#/auto/rules/closure",
+      "high-assurance-attribution/generated/ecu-approved.json#/gateway"
+    ],
+    "status": "complete"
+  }
+}

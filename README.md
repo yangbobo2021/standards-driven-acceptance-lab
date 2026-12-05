@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[ECU、NASA 和 FAA 的归因复跑](high-assurance-attribution/REPORT.md)核对代码缺陷、覆盖证据不足、流程违约，以及已确认行为违约但缺少同次配置和依赖证据的对照。
+
 [对账代码缺陷的强制归因复测](finance-failure-attribution/v2/REPORT.md)用更新后的 Skill 校验原四组，并检验原错归因报告和字段齐全的错归因报告均被拦截。
 
 [对账失败的四组归因回归](finance-failure-attribution/REPORT.md)用同一阈值区分测试预期错误、代码缺陷、两者并存和证据不足，并测试现有 Skill 校验器能否识别错误归因。
