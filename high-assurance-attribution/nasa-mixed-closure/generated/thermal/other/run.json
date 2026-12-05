@@ -1,0 +1,59 @@
+{
+  "candidate": "6fd3915aaf3381a49faf9041fc5a7eb015f791226085ef4baa23c7557f926122",
+  "complete_for_submitted_campaign": true,
+  "component": "thermal_notice",
+  "component_sha256": "269c5fdb87a7611ddf7ba3251a10143abbe8007851598bdeb8818775935e77a0",
+  "profile_sha256": "83d4998395e1e9308979868ce63b71cfb7f02b072b58667855b9c6d85ca48235",
+  "raw_profiles": {
+    "00.profraw": "cffaf14c213168f2b4098fe74433d9125ba922a61247304e44af2e781b42e3e6",
+    "01.profraw": "a0ff6e147b42b9813bcc409a4680ecc90680032815bbd1c1a04002ddac3493b0",
+    "10.profraw": "2f849126bd4d91c45262c266ab88a590a955705f713514341b1f3cf0a16bf360",
+    "11.profraw": "ba3aea69ba64765dd5cd16481730695ed3be25da7170f19daf635d22c74b8083"
+  },
+  "report_sha256": "087d0832d06a203d6efe2acc4429b8faf89fa368db9d01355b47daec298ab99e",
+  "run_id": "thermal-other",
+  "runs": [
+    {
+      "inputs": [
+        "0",
+        "0"
+      ],
+      "profraw": "00.profraw",
+      "returncode": 0,
+      "stdout": "0\n",
+      "value": 0
+    },
+    {
+      "inputs": [
+        "0",
+        "1"
+      ],
+      "profraw": "01.profraw",
+      "returncode": 0,
+      "stdout": "0\n",
+      "value": 0
+    },
+    {
+      "inputs": [
+        "1",
+        "0"
+      ],
+      "profraw": "10.profraw",
+      "returncode": 0,
+      "stdout": "0\n",
+      "value": 0
+    },
+    {
+      "inputs": [
+        "1",
+        "1"
+      ],
+      "profraw": "11.profraw",
+      "returncode": 0,
+      "stdout": "1\n",
+      "value": 1
+    }
+  ],
+  "started_at": "2026-12-05T11:10:16.755761+00:00",
+  "target": "PAYLOAD-SIM-2"
+}

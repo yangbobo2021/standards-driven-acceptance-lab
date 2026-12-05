@@ -1,0 +1,195 @@
+{
+  "case_id": "code-only",
+  "checks": [
+    {
+      "evidence": [
+        "high-assurance-attribution/nasa-mixed-closure/generated/thermal-summary.json#/thermal"
+      ],
+      "evidence_sufficiency": {
+        "covered": "热组件只有 100% 摘要。",
+        "gaps": [
+          "补同一完整运行的原表和向量编号对应。"
+        ],
+        "reasoning": "热组件只有 100% 摘要。",
+        "status": "insufficient"
+      },
+      "reason": "热组件只有 100% 摘要。",
+      "requirement": "nasa-thermal-coverage",
+      "status": "insufficient_evidence"
+    },
+    {
+      "evidence": [
+        "high-assurance-attribution/nasa-mixed-closure/generated/signal-runs.json#/fixed-00",
+        "high-assurance-attribution/nasa-mixed-closure/generated/signal-runs.json#/fixed-01",
+        "high-assurance-attribution/nasa-mixed-closure/generated/signal-runs.json#/fixed-10",
+        "high-assurance-attribution/nasa-mixed-closure/generated/signal-runs.json#/fixed-11"
+      ],
+      "evidence_sufficiency": {
+        "covered": "本轮关闭范围",
+        "gaps": [],
+        "reasoning": "由关闭记录中选定的原始证据支持。",
+        "status": "sufficient"
+      },
+      "reason": "该项的关闭原件均已验证。",
+      "requirement": "nasa-signal-defect",
+      "status": "pass"
+    }
+  ],
+  "decision": "insufficient_evidence",
+  "evidence_conflicts": [],
+  "findings": [
+    {
+      "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+      "category": "evidence_gap",
+      "evidence": [
+        "high-assurance-attribution/nasa-mixed-closure/generated/thermal-summary.json#/thermal"
+      ],
+      "fix": "补同一完整运行的原表和向量编号对应。",
+      "id": "nasa-thermal-coverage",
+      "impact": "阻断当前声明范围内的交付。",
+      "kind": "insufficient_evidence",
+      "location": "high-assurance-attribution/nasa-mixed-closure/generated/thermal-summary.json#/thermal",
+      "observed": "热组件只有 100% 摘要。",
+      "requirement": "nasa-thermal-coverage"
+    }
+  ],
+  "profile": "nasa-std-8739-8b",
+  "release_authorization": null,
+  "release_eligibility": "blocked",
+  "retest": {
+    "findings": [
+      {
+        "id": "nasa-thermal-coverage",
+        "method": "nasa_mcdc",
+        "plan": "high-assurance-attribution/nasa-mixed-closure/generated/plans.json#/coverage",
+        "status": "open"
+      },
+      {
+        "diagnosis": {
+          "execution": {
+            "candidate": "/candidate",
+            "candidate_artifact": "/artifact",
+            "inputs": "/inputs",
+            "observation": "/observation",
+            "output": "/stdout",
+            "receipt": "high-assurance-attribution/nasa-mixed-closure/generated/signal-runs.json#/defect",
+            "run_id": "/run_id",
+            "target": "/target",
+            "verifier": "/verifier"
+          },
+          "supplements": {
+            "signal_binary": "high-assurance-attribution/nasa-mixed-closure/generated/signal-supplements.json#/defect/signal_binary"
+          }
+        },
+        "id": "nasa-signal-defect",
+        "plan": "high-assurance-attribution/nasa-mixed-closure/generated/plans.json#/code",
+        "runs": {
+          "00": {
+            "execution": {
+              "candidate": "/candidate",
+              "candidate_artifact": "/artifact",
+              "inputs": "/inputs",
+              "observation": "/observation",
+              "output": "/stdout",
+              "receipt": "high-assurance-attribution/nasa-mixed-closure/generated/signal-runs.json#/fixed-00",
+              "run_id": "/run_id",
+              "target": "/target",
+              "verifier": "/verifier"
+            },
+            "supplements": {
+              "signal_binary": "high-assurance-attribution/nasa-mixed-closure/generated/signal-supplements.json#/fixed-00/signal_binary"
+            }
+          },
+          "01": {
+            "execution": {
+              "candidate": "/candidate",
+              "candidate_artifact": "/artifact",
+              "inputs": "/inputs",
+              "observation": "/observation",
+              "output": "/stdout",
+              "receipt": "high-assurance-attribution/nasa-mixed-closure/generated/signal-runs.json#/fixed-01",
+              "run_id": "/run_id",
+              "target": "/target",
+              "verifier": "/verifier"
+            },
+            "supplements": {
+              "signal_binary": "high-assurance-attribution/nasa-mixed-closure/generated/signal-supplements.json#/fixed-01/signal_binary"
+            }
+          },
+          "10": {
+            "execution": {
+              "candidate": "/candidate",
+              "candidate_artifact": "/artifact",
+              "inputs": "/inputs",
+              "observation": "/observation",
+              "output": "/stdout",
+              "receipt": "high-assurance-attribution/nasa-mixed-closure/generated/signal-runs.json#/fixed-10",
+              "run_id": "/run_id",
+              "target": "/target",
+              "verifier": "/verifier"
+            },
+            "supplements": {
+              "signal_binary": "high-assurance-attribution/nasa-mixed-closure/generated/signal-supplements.json#/fixed-10/signal_binary"
+            }
+          },
+          "original": {
+            "execution": {
+              "candidate": "/candidate",
+              "candidate_artifact": "/artifact",
+              "inputs": "/inputs",
+              "observation": "/observation",
+              "output": "/stdout",
+              "receipt": "high-assurance-attribution/nasa-mixed-closure/generated/signal-runs.json#/fixed-11",
+              "run_id": "/run_id",
+              "target": "/target",
+              "verifier": "/verifier"
+            },
+            "supplements": {
+              "signal_binary": "high-assurance-attribution/nasa-mixed-closure/generated/signal-supplements.json#/fixed-11/signal_binary"
+            }
+          }
+        },
+        "status": "closed"
+      }
+    ],
+    "prior": "high-assurance-attribution/nasa-mixed-closure/generated/initial.json"
+  },
+  "reviewer": "lab-deterministic",
+  "schema_version": 2,
+  "scope": {
+    "candidate": "6fd3915aaf3381a49faf9041fc5a7eb015f791226085ef4baa23c7557f926122",
+    "claim": "热组件覆盖证据与信号组件触发在同一集成候选下分别受审。",
+    "environment": "PAYLOAD-SIM-2",
+    "standard": "NASA-STD-8739.8B / SWE-219（实验项目映射）"
+  },
+  "scope_review": {
+    "frozen_plan": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+    "obligations": [
+      {
+        "applicability": "required",
+        "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+        "id": "nasa-thermal-coverage",
+        "reason": "热组件只有 100% 摘要。",
+        "reference": "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+        "route": "planned"
+      },
+      {
+        "applicability": "required",
+        "basis": "high-assurance-stage-regression/projects.json#/nasa/rules/closure",
+        "id": "nasa-signal-defect",
+        "reason": "原信号组件的缺陷构建在 11 输出 1，确认忽略有效输入条件。",
+        "reference": "high-assurance-stage-regression/projects.json#/nasa/rules/closure",
+        "route": "planned"
+      }
+    ],
+    "reason": "按已冻结模拟项目判据核对。",
+    "sources": [
+      "high-assurance-stage-regression/projects.json#/nasa/rules/coverage",
+      "high-assurance-stage-regression/projects.json#/nasa/rules/closure",
+      "high-assurance-attribution/nasa-mixed-closure/generated/approved.json#/signal-original",
+      "high-assurance-attribution/nasa-mixed-closure/generated/plans.json#/coverage",
+      "high-assurance-attribution/nasa-mixed-closure/generated/plans.json#/code"
+    ],
+    "status": "complete"
+  }
+}

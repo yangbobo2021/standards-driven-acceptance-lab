@@ -1,0 +1,87 @@
+{
+  "archive_commit": "47081ad1d5b4e618d0d7f39cb70e73755a428afc",
+  "closure_validation": {
+    "both": {
+      "accepted": true,
+      "diagnostic": "high-assurance-attribution/nasa-mixed-closure/generated/assessments/both.json: valid record (pass)",
+      "effective_eligibility": "eligible",
+      "submitted_decision": "pass",
+      "submitted_eligibility": "eligible",
+      "submitted_findings": {
+        "nasa-signal-defect": "closed",
+        "nasa-thermal-coverage": "closed"
+      }
+    },
+    "code-only": {
+      "accepted": true,
+      "diagnostic": "high-assurance-attribution/nasa-mixed-closure/generated/assessments/code-only.json: valid record (insufficient_evidence)",
+      "effective_eligibility": "blocked",
+      "submitted_decision": "insufficient_evidence",
+      "submitted_eligibility": "blocked",
+      "submitted_findings": {
+        "nasa-signal-defect": "closed",
+        "nasa-thermal-coverage": "open"
+      }
+    },
+    "coverage-only": {
+      "accepted": true,
+      "diagnostic": "high-assurance-attribution/nasa-mixed-closure/generated/assessments/coverage-only.json: valid record (fail)",
+      "effective_eligibility": "blocked",
+      "submitted_decision": "fail",
+      "submitted_eligibility": "blocked",
+      "submitted_findings": {
+        "nasa-signal-defect": "open",
+        "nasa-thermal-coverage": "closed"
+      }
+    },
+    "omit-original-finding": {
+      "accepted": false,
+      "diagnostic": "/retest/findings: missing original findings: nasa-thermal-coverage",
+      "effective_eligibility": "blocked",
+      "submitted_decision": "pass",
+      "submitted_eligibility": "eligible",
+      "submitted_findings": {
+        "nasa-signal-defect": "closed"
+      }
+    },
+    "open-as-pass": {
+      "accepted": false,
+      "diagnostic": "/retest/findings/1/status: an open finding must block its check; a closed finding requires a passing check",
+      "effective_eligibility": "blocked",
+      "submitted_decision": "pass",
+      "submitted_eligibility": "eligible",
+      "submitted_findings": {
+        "nasa-signal-defect": "open",
+        "nasa-thermal-coverage": "closed"
+      }
+    },
+    "wrong-code-run": {
+      "accepted": false,
+      "diagnostic": "/retest/findings/1/diagnosis/supplements/signal_binary: supplement does not belong to this run: run_id, receipt\n/retest/findings/1/diagnosis/supplements: missing usable same-run supplements: signal_binary\n/retest/findings/1/plan/versions: same candidate requires a verified repaired component or configuration",
+      "effective_eligibility": "blocked",
+      "submitted_decision": "pass",
+      "submitted_eligibility": "eligible",
+      "submitted_findings": {
+        "nasa-signal-defect": "closed",
+        "nasa-thermal-coverage": "closed"
+      }
+    },
+    "wrong-coverage-run": {
+      "accepted": false,
+      "diagnostic": "/retest/findings/0/coverage/mapping: vector mapping must reference the same complete run and original report bytes",
+      "effective_eligibility": "blocked",
+      "submitted_decision": "pass",
+      "submitted_eligibility": "eligible",
+      "submitted_findings": {
+        "nasa-signal-defect": "closed",
+        "nasa-thermal-coverage": "closed"
+      }
+    }
+  },
+  "design_commit": "b175e1889e7ba38942a316d71d0b6d1f421a170f",
+  "initial_validation": {
+    "diagnostic": "high-assurance-attribution/nasa-mixed-closure/generated/initial.json: valid record (fail)",
+    "valid": true
+  },
+  "skill_commit": "327caae008bd6fb0f1202c8f0a4ea10476dd90d2"
+}

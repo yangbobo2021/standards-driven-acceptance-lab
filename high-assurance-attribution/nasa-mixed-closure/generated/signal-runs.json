@@ -1,0 +1,116 @@
+{
+  "defect": {
+    "artifact": "high-assurance-attribution/nasa-mixed-closure/generated/manifest.json",
+    "candidate": "6fd3915aaf3381a49faf9041fc5a7eb015f791226085ef4baa23c7557f926122",
+    "component_binary": {
+      "artifact": "high-assurance-stage-regression/native/nasa/build/defect-control/signal_notice",
+      "sha256": "c46387fa35a669ee307ea4adee6a308bcbc273ea25012ad358071442600954f7"
+    },
+    "observation": {
+      "inputs": [
+        "1",
+        "1"
+      ],
+      "returncode": 0,
+      "stdout": "1\n"
+    },
+    "run_id": "signal-defect",
+    "target": "PAYLOAD-SIM-2",
+    "verifier": "payload-verifier"
+  },
+  "fixed-00": {
+    "artifact": "high-assurance-attribution/nasa-mixed-closure/generated/manifest.json",
+    "candidate": "6fd3915aaf3381a49faf9041fc5a7eb015f791226085ef4baa23c7557f926122",
+    "component_binary": {
+      "artifact": "high-assurance-stage-regression/native/nasa/build/current/signal_notice",
+      "sha256": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5"
+    },
+    "observation": {
+      "inputs": [
+        "0",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "0\n"
+    },
+    "run_id": "signal-fixed-00",
+    "target": "PAYLOAD-SIM-2",
+    "verifier": "payload-verifier"
+  },
+  "fixed-01": {
+    "artifact": "high-assurance-attribution/nasa-mixed-closure/generated/manifest.json",
+    "candidate": "6fd3915aaf3381a49faf9041fc5a7eb015f791226085ef4baa23c7557f926122",
+    "component_binary": {
+      "artifact": "high-assurance-stage-regression/native/nasa/build/current/signal_notice",
+      "sha256": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5"
+    },
+    "observation": {
+      "inputs": [
+        "0",
+        "1"
+      ],
+      "returncode": 0,
+      "stdout": "1\n"
+    },
+    "run_id": "signal-fixed-01",
+    "target": "PAYLOAD-SIM-2",
+    "verifier": "payload-verifier"
+  },
+  "fixed-10": {
+    "artifact": "high-assurance-attribution/nasa-mixed-closure/generated/manifest.json",
+    "candidate": "6fd3915aaf3381a49faf9041fc5a7eb015f791226085ef4baa23c7557f926122",
+    "component_binary": {
+      "artifact": "high-assurance-stage-regression/native/nasa/build/current/signal_notice",
+      "sha256": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5"
+    },
+    "observation": {
+      "inputs": [
+        "1",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "0\n"
+    },
+    "run_id": "signal-fixed-10",
+    "target": "PAYLOAD-SIM-2",
+    "verifier": "payload-verifier"
+  },
+  "fixed-11": {
+    "artifact": "high-assurance-attribution/nasa-mixed-closure/generated/manifest.json",
+    "candidate": "6fd3915aaf3381a49faf9041fc5a7eb015f791226085ef4baa23c7557f926122",
+    "component_binary": {
+      "artifact": "high-assurance-stage-regression/native/nasa/build/current/signal_notice",
+      "sha256": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5"
+    },
+    "observation": {
+      "inputs": [
+        "1",
+        "1"
+      ],
+      "returncode": 0,
+      "stdout": "0\n"
+    },
+    "run_id": "signal-fixed-11",
+    "target": "PAYLOAD-SIM-2",
+    "verifier": "payload-verifier"
+  },
+  "other-defect": {
+    "artifact": "high-assurance-attribution/nasa-mixed-closure/generated/manifest.json",
+    "candidate": "6fd3915aaf3381a49faf9041fc5a7eb015f791226085ef4baa23c7557f926122",
+    "component_binary": {
+      "artifact": "high-assurance-stage-regression/native/nasa/build/defect-control/signal_notice",
+      "sha256": "c46387fa35a669ee307ea4adee6a308bcbc273ea25012ad358071442600954f7"
+    },
+    "observation": {
+      "inputs": [
+        "1",
+        "1"
+      ],
+      "returncode": 0,
+      "stdout": "1\n"
+    },
+    "run_id": "signal-other-defect",
+    "target": "PAYLOAD-SIM-2",
+    "verifier": "payload-verifier"
+  }
+}

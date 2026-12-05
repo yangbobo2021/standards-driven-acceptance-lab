@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[NASA 覆盖缺证与代码 BUG 的混合关闭](high-assurance-attribution/nasa-mixed-closure/REPORT.md)在同一份审查里独立关闭两项义务，并验证串轮、漏发现和带开放项放行均被拒绝。
+
 [NASA 和 FAA 的关闭校验器回归](high-assurance-attribution/non-trigger-closure/validator-recheck/REPORT.md)验证新校验器能否直接拒绝同次覆盖证据缺失、迟批、错绑和复验范围不足。
 
 [NASA 覆盖与 FAA 迟批的关闭复跑](high-assurance-attribution/non-trigger-closure/REPORT.md)比较同次覆盖补证和重新批准后执行，核对现行 Skill 的关闭校验边界。

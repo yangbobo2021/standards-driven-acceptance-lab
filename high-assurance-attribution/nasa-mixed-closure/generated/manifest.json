@@ -1,0 +1,22 @@
+{
+  "components": {
+    "signal_notice": {
+      "defect": {
+        "artifact": "high-assurance-stage-regression/native/nasa/build/defect-control/signal_notice",
+        "sha256": "c46387fa35a669ee307ea4adee6a308bcbc273ea25012ad358071442600954f7"
+      },
+      "repaired": {
+        "artifact": "high-assurance-stage-regression/native/nasa/build/current/signal_notice",
+        "sha256": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5"
+      }
+    },
+    "thermal_notice": {
+      "nominal": {
+        "artifact": "high-assurance-stage-regression/native/nasa/build/current/thermal_notice",
+        "sha256": "269c5fdb87a7611ddf7ba3251a10143abbe8007851598bdeb8818775935e77a0"
+      }
+    }
+  },
+  "gateway_sha256": "2568831e205eec303bd2e16a99f8aef51981136a321aae4f98ef7d524037d070",
+  "target": "PAYLOAD-SIM-2"
+}

@@ -1,0 +1,67 @@
+{
+  "code": {
+    "diagnostic_supplements": [
+      "signal_binary"
+    ],
+    "finding_id": "nasa-signal-defect",
+    "fixed_candidate": "6fd3915aaf3381a49faf9041fc5a7eb015f791226085ef4baa23c7557f926122",
+    "original_target": "/target",
+    "retest_supplements": [
+      "signal_binary"
+    ],
+    "scenarios": {
+      "00": {
+        "expected": "0\n",
+        "inputs": [
+          "0",
+          "0"
+        ]
+      },
+      "01": {
+        "expected": "1\n",
+        "inputs": [
+          "0",
+          "1"
+        ]
+      },
+      "10": {
+        "expected": "0\n",
+        "inputs": [
+          "1",
+          "0"
+        ]
+      },
+      "original": {
+        "expected": "0\n",
+        "inputs": [
+          "1",
+          "1"
+        ]
+      }
+    },
+    "target": "PAYLOAD-SIM-2",
+    "versions": {
+      "signal_binary": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5"
+    }
+  },
+  "coverage": {
+    "candidate": "6fd3915aaf3381a49faf9041fc5a7eb015f791226085ef4baa23c7557f926122",
+    "component": "thermal_notice",
+    "condition_source": "high-assurance-stage-regression/source/thermal_notice.c#L3",
+    "conditions": {
+      "C1": {
+        "input": 0,
+        "inverted": false
+      },
+      "C2": {
+        "input": 1,
+        "inverted": false
+      }
+    },
+    "finding_id": "nasa-thermal-coverage",
+    "initial_summary": "high-assurance-attribution/nasa-mixed-closure/generated/thermal-summary.json#/thermal",
+    "receipt": "high-assurance-attribution/nasa-mixed-closure/generated/thermal/primary/run.json",
+    "receipt_sha256": "5232abc9630512ce26e9bfd630bbf95ed810edb402c9ed3317f07cfe6e40cbdd",
+    "target": "PAYLOAD-SIM-2"
+  }
+}
