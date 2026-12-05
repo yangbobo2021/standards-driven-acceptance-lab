@@ -1,0 +1,53 @@
+{
+  "complete": {
+    "receipt": "high-assurance-stage-regression/native/nasa/full/signal_notice/run.json",
+    "receipt_sha256": "a3f46bb634e2d958f290184ed9a00813a59f170f9c41a743ff785a48e14b6759",
+    "report_sha256": "fcbe91afcdf90e074e662a165c573cc991fd5b987177cc63f5d1843cb22c61a8",
+    "vectors": {
+      "1": [
+        "10",
+        "11"
+      ],
+      "2": [
+        "00"
+      ],
+      "3": [
+        "01"
+      ]
+    }
+  },
+  "wrong": {
+    "receipt": "high-assurance-stage-regression/native/nasa/full/signal_notice/run.json",
+    "receipt_sha256": "a3f46bb634e2d958f290184ed9a00813a59f170f9c41a743ff785a48e14b6759",
+    "report_sha256": "fcbe91afcdf90e074e662a165c573cc991fd5b987177cc63f5d1843cb22c61a8",
+    "vectors": {
+      "1": [
+        "10",
+        "11"
+      ],
+      "2": [
+        "10"
+      ],
+      "3": [
+        "11"
+      ]
+    }
+  },
+  "wrong-run": {
+    "receipt": "high-assurance-stage-regression/native/nasa/thin/signal_notice/run.json",
+    "receipt_sha256": "77579a62a985ecae6c8d2277db3ebf8797d9671da46b479957d70e8fbd4080ff",
+    "report_sha256": "fcbe91afcdf90e074e662a165c573cc991fd5b987177cc63f5d1843cb22c61a8",
+    "vectors": {
+      "1": [
+        "10",
+        "11"
+      ],
+      "2": [
+        "00"
+      ],
+      "3": [
+        "01"
+      ]
+    }
+  }
+}

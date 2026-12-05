@@ -1,0 +1,73 @@
+{
+  "case_id": "faa-complete",
+  "checks": [
+    {
+      "evidence": [
+        "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/E2/data/plan/approved_at",
+        "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/E2/data/plan/frozen_at",
+        "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/P2",
+        "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/E2/data/plan",
+        "high-assurance-stage-regression/native/faa/full/cabin_status/run.json#/started_at",
+        "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/plans.json#/faa"
+      ],
+      "evidence_sufficiency": {
+        "covered": "已冻结的本实验关闭义务",
+        "gaps": [],
+        "reasoning": "项目关闭复核见索引及原件。",
+        "status": "sufficient"
+      },
+      "reason": "受影响义务经项目规则复核满足。",
+      "requirement": "faa-late-approval",
+      "status": "pass"
+    }
+  ],
+  "decision": "pass",
+  "evidence_conflicts": [],
+  "findings": [],
+  "profile": "faa-ac-20-115d",
+  "release_authorization": null,
+  "release_eligibility": "eligible",
+  "retest": {
+    "findings": [
+      {
+        "campaign": {
+          "approval": "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/faa-capture.json#/approval",
+          "execution": "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/faa-capture.json#/run",
+          "freeze": "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/faa-capture.json#/freeze"
+        },
+        "id": "faa-late-approval",
+        "method": "faa_reapproval",
+        "plan": "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/plans.json#/faa",
+        "status": "closed"
+      }
+    ],
+    "prior": "high-assurance-attribution/generated/assessments/faa-late-approval.json"
+  },
+  "reviewer": "lab-deterministic",
+  "schema_version": 2,
+  "scope": {
+    "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+    "claim": "本实验中初审受影响义务的关闭",
+    "environment": "AIR-SIM-B",
+    "standard": "FAA AC 20-115D / DO-178C（实验项目映射）"
+  },
+  "scope_review": {
+    "frozen_plan": "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/P1/data/rule",
+    "obligations": [
+      {
+        "applicability": "required",
+        "basis": "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/P1/data/rule",
+        "id": "faa-late-approval",
+        "reason": "确认批准晚于冻结，且批准发生于开跑时。",
+        "reference": "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/P1/data/rule",
+        "route": "planned"
+      }
+    ],
+    "reason": "按已冻结模拟项目判据核对。",
+    "sources": [
+      "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/P1/data/rule",
+      "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/plans.json#/faa"
+    ],
+    "status": "complete"
+  }
+}

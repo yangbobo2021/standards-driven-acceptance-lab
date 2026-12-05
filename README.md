@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[NASA 和 FAA 的关闭校验器回归](high-assurance-attribution/non-trigger-closure/validator-recheck/REPORT.md)验证新校验器能否直接拒绝同次覆盖证据缺失、迟批、错绑和复验范围不足。
+
 [NASA 覆盖与 FAA 迟批的关闭复跑](high-assurance-attribution/non-trigger-closure/REPORT.md)比较同次覆盖补证和重新批准后执行，核对现行 Skill 的关闭校验边界。
 
 [ECU 关闭规则的校验器回归](high-assurance-attribution/closure/validator-recheck/REPORT.md)用实际收据验证同次运行绑定、原触发重放和修复配置摘要，并拦下十份错误关闭报告。

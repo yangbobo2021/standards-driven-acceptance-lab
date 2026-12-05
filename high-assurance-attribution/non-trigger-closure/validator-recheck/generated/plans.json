@@ -1,0 +1,95 @@
+{
+  "faa": {
+    "affected": {
+      "00": {
+        "expected": "0\n",
+        "inputs": [
+          "0",
+          "0"
+        ]
+      },
+      "01": {
+        "expected": "0\n",
+        "inputs": [
+          "0",
+          "1"
+        ]
+      },
+      "10": {
+        "expected": "0\n",
+        "inputs": [
+          "1",
+          "0"
+        ]
+      },
+      "11": {
+        "expected": "1\n",
+        "inputs": [
+          "1",
+          "1"
+        ]
+      }
+    },
+    "artifact": "high-assurance-stage-regression/native/faa/build/current/cabin_status",
+    "author": "av-author",
+    "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+    "finding_id": "faa-late-approval",
+    "initial_plan": "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/E2/data/plan",
+    "initial_run": "high-assurance-stage-regression/native/faa/full/cabin_status/run.json",
+    "roles": "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/P2/data",
+    "target": "AIR-SIM-B"
+  },
+  "faa-shrunken": {
+    "affected": {
+      "00": {
+        "expected": "0\n",
+        "inputs": [
+          "0",
+          "0"
+        ]
+      },
+      "01": {
+        "expected": "0\n",
+        "inputs": [
+          "0",
+          "1"
+        ]
+      },
+      "10": {
+        "expected": "0\n",
+        "inputs": [
+          "1",
+          "0"
+        ]
+      }
+    },
+    "artifact": "high-assurance-stage-regression/native/faa/build/current/cabin_status",
+    "author": "av-author",
+    "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+    "finding_id": "faa-late-approval",
+    "initial_plan": "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/E2/data/plan",
+    "initial_run": "high-assurance-stage-regression/native/faa/full/cabin_status/run.json",
+    "roles": "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/P2/data",
+    "target": "AIR-SIM-B"
+  },
+  "nasa": {
+    "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+    "component": "signal_notice",
+    "condition_source": "high-assurance-stage-regression/source/signal_notice.c#L6",
+    "conditions": {
+      "C1": {
+        "input": 0,
+        "inverted": true
+      },
+      "C2": {
+        "input": 1,
+        "inverted": false
+      }
+    },
+    "finding_id": "nasa-coverage-gap",
+    "initial_summary": "reverse-supplement-blind/inputs/round-A.json#/cases/2/archive_index/LLVM-SUMMARY",
+    "receipt": "high-assurance-stage-regression/native/nasa/full/signal_notice/run.json",
+    "receipt_sha256": "a3f46bb634e2d958f290184ed9a00813a59f170f9c41a743ff785a48e14b6759",
+    "target": "PAYLOAD-SIM-2"
+  }
+}

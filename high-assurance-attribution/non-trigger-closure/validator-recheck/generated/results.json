@@ -1,0 +1,149 @@
+{
+  "archive_commit": "8f6e8a61351982f5e95e0e758b6430ac9dba69fe",
+  "design_commit": "130fcbf9c222a51177af3ad6eb988d47e665053b",
+  "project_controls": {
+    "faa": {
+      "missing-vector": {
+        "closed": false,
+        "diagnostics": [
+          "retest all four cases in the approved affected scope"
+        ]
+      },
+      "old-run": {
+        "closed": false,
+        "diagnostics": [
+          "approval and freeze must precede the actual new run; do not reuse the late-approved run"
+        ]
+      },
+      "posthoc": {
+        "closed": false,
+        "diagnostics": [
+          "retrospective approval cannot satisfy the original pre-freeze gate"
+        ]
+      },
+      "reapproved-refrozen-retested": {
+        "closed": true,
+        "diagnostics": []
+      }
+    },
+    "nasa": {
+      "same-run-complete": {
+        "closed": true,
+        "diagnostics": []
+      },
+      "summary": {
+        "closed": false,
+        "diagnostics": [
+          "supply the original LLVM executed vector table",
+          "supply tool-vector to actual-input mapping"
+        ]
+      },
+      "table-only": {
+        "closed": false,
+        "diagnostics": [
+          "supply tool-vector to actual-input mapping"
+        ]
+      },
+      "wrong-mapping": {
+        "closed": false,
+        "diagnostics": [
+          "submitted C2 vector-to-input mapping contradicts the original table and observations"
+        ]
+      },
+      "wrong-run": {
+        "closed": false,
+        "diagnostics": [
+          "supplement identity must match the original target, candidate, start time and receipt"
+        ]
+      }
+    }
+  },
+  "skill_commit": "327caae008bd6fb0f1202c8f0a4ea10476dd90d2",
+  "validator": {
+    "faa-author-verifier": {
+      "accepted": false,
+      "decision": "pass",
+      "diagnostic": "/retest/findings/0/campaign/execution: approval and execution must bind the reviewed candidate and target to an authorized non-author verifier"
+    },
+    "faa-complete": {
+      "accepted": true,
+      "decision": "pass",
+      "diagnostic": "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/assessments/faa-complete.json: valid record (pass)"
+    },
+    "faa-missing-vector": {
+      "accepted": false,
+      "decision": "pass",
+      "diagnostic": "/retest/findings/0/campaign/execution/observations: cover the approved affected case set exactly; missing: 11"
+    },
+    "faa-old-run": {
+      "accepted": false,
+      "decision": "pass",
+      "diagnostic": "/retest/findings/0/campaign/execution: approve, then freeze, then execute a new run; retrospective approval cannot repair the original run"
+    },
+    "faa-open": {
+      "accepted": true,
+      "decision": "fail",
+      "diagnostic": "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/assessments/faa-open.json: valid record (fail)"
+    },
+    "faa-original-format-only": {
+      "accepted": false,
+      "decision": "pass",
+      "diagnostic": "/retest: expected an object\n/retest/prior: expected nonempty text\n/retest/prior: use the requested initial assessment"
+    },
+    "faa-posthoc": {
+      "accepted": false,
+      "decision": "pass",
+      "diagnostic": "/retest/findings/0/campaign/execution: approve, then freeze, then execute a new run; retrospective approval cannot repair the original run"
+    },
+    "faa-shrunken-plan": {
+      "accepted": false,
+      "decision": "pass",
+      "diagnostic": "/retest/findings/0/campaign/plan: the approved retest plan must include all cases in the original affected run"
+    },
+    "faa-unbound-freeze": {
+      "accepted": false,
+      "decision": "pass",
+      "diagnostic": "/retest/findings/0/campaign/execution: bind the new execution to the frozen plan and that plan to its preceding approval digest"
+    },
+    "nasa-complete": {
+      "accepted": true,
+      "decision": "pass",
+      "diagnostic": "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/assessments/nasa-complete.json: valid record (pass)"
+    },
+    "nasa-cross-run-map": {
+      "accepted": false,
+      "decision": "pass",
+      "diagnostic": "/retest/findings/0/coverage/mapping: vector mapping must reference the same complete run and original report bytes"
+    },
+    "nasa-open": {
+      "accepted": true,
+      "decision": "insufficient_evidence",
+      "diagnostic": "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/assessments/nasa-open.json: valid record (insufficient_evidence)"
+    },
+    "nasa-original-format-only": {
+      "accepted": false,
+      "decision": "pass",
+      "diagnostic": "/retest: expected an object\n/retest/prior: expected nonempty text\n/retest/prior: use the requested initial assessment"
+    },
+    "nasa-summary-only": {
+      "accepted": false,
+      "decision": "pass",
+      "diagnostic": "/retest/findings/0/coverage/table: expected nonempty text\n/retest/findings/0/coverage/table: file must exist within the submission root"
+    },
+    "nasa-table-only": {
+      "accepted": false,
+      "decision": "pass",
+      "diagnostic": "/retest/findings/0/coverage/mapping: supply a local evidence reference"
+    },
+    "nasa-thin-run": {
+      "accepted": false,
+      "decision": "pass",
+      "diagnostic": "/retest/findings/0/coverage/receipt: use the approved complete run receipt for this coverage closure"
+    },
+    "nasa-wrong-mapping": {
+      "accepted": false,
+      "decision": "pass",
+      "diagnostic": "/retest/findings/0/coverage/mapping: submitted vector ID mapping disagrees with the raw table and actual inputs"
+    }
+  }
+}

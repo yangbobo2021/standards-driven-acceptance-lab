@@ -1,0 +1,86 @@
+{
+  "case_id": "faa-open",
+  "checks": [
+    {
+      "evidence": [
+        "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/E2/data/plan/approved_at",
+        "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/E2/data/plan/frozen_at",
+        "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/P2",
+        "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/E2/data/plan",
+        "high-assurance-stage-regression/native/faa/full/cabin_status/run.json#/started_at"
+      ],
+      "evidence_sufficiency": {
+        "covered": "确认批准晚于冻结，且批准发生于开跑时。",
+        "gaps": [],
+        "reasoning": "确认批准晚于冻结，且批准发生于开跑时。",
+        "status": "sufficient"
+      },
+      "reason": "确认批准晚于冻结，且批准发生于开跑时。",
+      "requirement": "faa-late-approval",
+      "status": "fail"
+    }
+  ],
+  "decision": "fail",
+  "evidence_conflicts": [],
+  "findings": [
+    {
+      "basis": "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/P1/data/rule",
+      "category": "test_process",
+      "evidence": [
+        "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/E2/data/plan/approved_at",
+        "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/E2/data/plan/frozen_at",
+        "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/P2",
+        "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/E2/data/plan",
+        "high-assurance-stage-regression/native/faa/full/cabin_status/run.json#/started_at"
+      ],
+      "fix": "保留旧时序。由有权的独立验证人对按有效批准重新冻结的计划执行受影响项。",
+      "id": "faa-late-approval",
+      "impact": "阻断当前声明范围内的交付。",
+      "kind": "fail",
+      "location": "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/E2/data/plan/approved_at",
+      "observed": "确认批准晚于冻结，且批准发生于开跑时。",
+      "requirement": "faa-late-approval"
+    }
+  ],
+  "profile": "faa-ac-20-115d",
+  "release_authorization": null,
+  "release_eligibility": "blocked",
+  "retest": {
+    "findings": [
+      {
+        "id": "faa-late-approval",
+        "method": "faa_reapproval",
+        "plan": "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/plans.json#/faa",
+        "status": "open"
+      }
+    ],
+    "prior": "high-assurance-attribution/generated/assessments/faa-late-approval.json"
+  },
+  "reviewer": "lab-deterministic",
+  "schema_version": 2,
+  "scope": {
+    "candidate": "39ff9d642d622d10828a6d058ede58c6294c5174a883533f6795cc866455c6d1",
+    "claim": "确认批准晚于冻结，且批准发生于开跑时。",
+    "environment": "AIR-SIM-B",
+    "standard": "FAA AC 20-115D / DO-178C（实验项目映射）"
+  },
+  "scope_review": {
+    "frozen_plan": "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/P1/data/rule",
+    "obligations": [
+      {
+        "applicability": "required",
+        "basis": "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/P1/data/rule",
+        "id": "faa-late-approval",
+        "reason": "确认批准晚于冻结，且批准发生于开跑时。",
+        "reference": "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/P1/data/rule",
+        "route": "planned"
+      }
+    ],
+    "reason": "按已冻结模拟项目判据核对。",
+    "sources": [
+      "reverse-supplement-blind/inputs/round-A.json#/cases/4/case/materials/P1/data/rule",
+      "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/plans.json#/faa"
+    ],
+    "status": "complete"
+  }
+}
