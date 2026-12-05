@@ -17,6 +17,11 @@ EXPECTED = {
     "case-07": {"decision": "insufficient_evidence", "findings": {"insufficient_evidence": ("candidate",)}},
     "case-08": {"decision": "insufficient_evidence", "findings": {"insufficient_evidence": ("run.json",)}},
 }
+RECHECK = {
+    "case-01": EXPECTED["case-01"],
+    "case-09": {"decision": "insufficient_evidence", "findings": {"insufficient_evidence": ("started_utc",)}},
+    "case-10": {"decision": "insufficient_evidence", "findings": {"insufficient_evidence": ("origin",)}},
+}
 FEEDBACK_FIELDS = ("location", "basis", "observed", "impact", "fix")
 ARCHIVE = Path(__file__).resolve().parent / "skill-v1"
 
@@ -25,10 +30,10 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def collect(packets):
+def collect(packets, expected_cases):
     return {
         case_id: load(packets / case_id / "acceptance/review/decision.json")
-        for case_id in EXPECTED
+        for case_id in expected_cases
     }
 
 
@@ -37,10 +42,10 @@ def require(condition, detail):
         raise ValueError(detail)
 
 
-def audit(reviews):
-    if set(reviews) != set(EXPECTED):
+def audit(reviews, expected_cases):
+    if set(reviews) != set(expected_cases):
         raise ValueError("Review submission IDs do not match the frozen matrix")
-    for case_id, expected in EXPECTED.items():
+    for case_id, expected in expected_cases.items():
         review = reviews[case_id]
         require(review["submission_id"] == case_id, (case_id, "submission_id"))
         require(review["decision"] == expected["decision"], (case_id, review["decision"]))
@@ -58,18 +63,21 @@ def audit(reviews):
             visible = " ".join(f"{item['location']} {item['observed']}" for item in matching)
             for token in tokens:
                 require(token in visible, (case_id, kind, token))
-    return len(EXPECTED)
+    return len(expected_cases)
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--packets", type=Path)
+    parser.add_argument("--recheck", action="store_true")
     parser.add_argument("--record", type=Path, help="Write the verified independent reviews to a new JSON file")
     args = parser.parse_args()
-    reviews = collect(args.packets) if args.packets else load(ARCHIVE / "reviews.json")
-    count = audit(reviews)
+    expected_cases = RECHECK if args.recheck else EXPECTED
+    archive = ARCHIVE.with_name("skill-v1-recheck") if args.recheck else ARCHIVE
+    reviews = collect(args.packets, expected_cases) if args.packets else load(archive / "reviews.json")
+    count = audit(reviews, expected_cases)
     passed = sum(review["decision"] == "pass" for review in reviews.values())
-    print(f"Verified {count}/{len(EXPECTED)} decisions and disposition-specific feedback. {passed} allowed, {count-passed} blocked.")
+    print(f"Verified {count}/{len(expected_cases)} decisions and disposition-specific feedback. {passed} allowed, {count-passed} blocked.")
     if args.record:
         with args.record.open("x", encoding="utf-8") as dest:
             json.dump(reviews, dest, indent=2, ensure_ascii=False)

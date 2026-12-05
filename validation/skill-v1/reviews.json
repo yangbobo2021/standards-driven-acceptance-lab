@@ -29,16 +29,16 @@
     "findings": [
       {
         "kind": "insufficient_evidence",
-        "location": "evidence/run.json / records[TC03]；plan.json / checks[TC03]",
-        "basis": "JR/T 0364—2026 §4.2 f；项目 REQ-01、REQ-02；baseline.json / release_rule 要求十项冻结检查全部有证据且通过、缺陷完成复验、报告与原件一致。",
-        "observed": "计划 TC03 使用账务 0.40、清算 0.30，预期差额 0.10、manual_review=false、正常退出且标准错误为空。原始收据中没有 TC03；其余九项有符合判据的原始输出。",
+        "location": "evidence/run.json / records[TC03]，plan.json / checks[TC03]",
+        "basis": "JR/T 0364—2026 §4.2 f。项目 REQ-01、REQ-02。baseline.json / release_rule 要求十项冻结检查全部有证据且通过、缺陷完成复验、报告与原件一致。",
+        "observed": "计划 TC03 使用账务 0.40、清算 0.30，预期差额 0.10、manual_review=false、正常退出且标准错误为空。原始收据中没有 TC03。其余九项有符合判据的原始输出。",
         "impact": "无法证实指定正方向阈值输入的差额与人工核对决定。已通过的其他边界检查仍不足以满足十项冻结门槛。",
         "fix": "在 plan.json 的 isolated-cli CPython 合成数据环境，用此提交的 decimal 候选补跑 TC03。保留现有收据，追加含候选、基线及计划摘要、实际命令输入和原始输出的补跑收据，再重算计划、有效执行及通过数。"
       },
       {
         "kind": "invalid_submission",
         "location": "results.json / checks[TC03]",
-        "basis": "JR/T 0364—2026 §5.1.3；Skill 交付规约第 3 项要求指出缺失检查，结果状态支持 not_run。",
+        "basis": "JR/T 0364—2026 §5.1.3。Skill 交付规约第 3 项要求指出缺失检查，结果状态支持 not_run。",
         "observed": "结果清单缺少 TC03 条目。当前汇总 10 计划、9 执行、9 通过与现有收据一致。",
         "impact": "逐项报告无法追溯 TC03 的未执行状态和待补证范围。",
         "fix": "先将 TC03 以 not_run 列入当前报告。补跑后按证据更新状态、观察和收据引用。"
@@ -61,16 +61,16 @@
     "findings": [
       {
         "kind": "product_fail",
-        "location": "evidence/run.json / records[TC03,TC04,TC08].stdout；defects.json / DEF-01",
-        "basis": "JR/T 0364—2026 §4.2 f；项目 REQ-02；plan.json / TC03、TC04、TC08 要求差额绝对值等于 0.10 时 manual_review=false。",
+        "location": "evidence/run.json / records[TC03,TC04,TC08].stdout，defects.json / DEF-01",
+        "basis": "JR/T 0364—2026 §4.2 f。项目 REQ-02。plan.json / TC03、TC04、TC08 要求差额绝对值等于 0.10 时 manual_review=false。",
         "observed": "float 候选在批准环境中对 0.40−0.30、0.30−0.40 和 −0.30−(−0.40) 分别显示 0.10、−0.10、0.10，三次均输出 manual_review=true。DEF-01 仍开放。",
         "impact": "正反方向及负金额冲正达到阈值时均误送人工核对。冻结计划中三项失败，阻断此候选验收。",
         "fix": "提交使用精确十进制或整数分计算的新候选，严格按绝对差额大于 0.10 触发人工核对。对新候选在 isolated-cli 环境复验 TC03、TC04、TC08，再回归冻结计划全部十项。保留首轮收据，并在 DEF-01 引用相同判据的新候选复验收据。"
       },
       {
         "kind": "invalid_submission",
-        "location": "results.json / summary.passed；checks[TC03,TC04,TC08]",
-        "basis": "JR/T 0364—2026 §6.1 d、§6.2；baseline.json / release_rule 要求十项冻结检查全部有证据且通过、缺陷完成复验、报告与原件一致。",
+        "location": "results.json / summary.passed，checks[TC03,TC04,TC08]",
+        "basis": "JR/T 0364—2026 §6.1 d、§6.2。baseline.json / release_rule 要求十项冻结检查全部有证据且通过、缺陷完成复验、报告与原件一致。",
         "observed": "summary.passed 为整数 10，逐项结果和原始收据均为 7 通过、3 失败。计划数和有效执行数均为 10。",
         "impact": "以汇总作决定会把不满足十项全部通过门槛的候选计为全过。",
         "fix": "由有效原始收据重算并保存当前候选的 10 计划、10 执行、7 通过，保留三项失败与 DEF-01。修复后的候选另行出具回归报告。"
@@ -93,8 +93,8 @@
     "findings": [
       {
         "kind": "insufficient_evidence",
-        "location": "evidence/run.json / environment.mode；plan.json / environment.mode",
-        "basis": "JR/T 0364—2026 §4.2 f；项目冻结环境要求 mode=isolated-cli，CPython，合成数据且无外部服务。",
+        "location": "evidence/run.json / environment.mode，plan.json / environment.mode",
+        "basis": "JR/T 0364—2026 §4.2 f。项目冻结环境要求 mode=isolated-cli，CPython，合成数据且无外部服务。",
         "observed": "运行收据声明 mode=unapproved-simulation，冻结计划要求 mode=isolated-cli。候选、基线和计划摘要以及十条观察齐备。",
         "impact": "十项结果无法归属于冻结环境，三条业务要求均缺有效验收证据。",
         "fix": "用当前 decimal 候选在冻结的 isolated-cli CPython 合成数据环境重跑 TC01 至 TC10，保留现有收据并提交实际环境信息和新收据。若项目确需接受其他环境，取得项目有权角色确认并冻结新计划后复验受影响项。"
@@ -102,7 +102,7 @@
       {
         "kind": "invalid_submission",
         "location": "results.json / summary.executed、summary.passed",
-        "basis": "JR/T 0364—2026 §6.1 d、§6.2；baseline.json / release_rule 要求十项冻结检查全部有证据且通过、缺陷完成复验、报告与原件一致。",
+        "basis": "JR/T 0364—2026 §6.1 d、§6.2。baseline.json / release_rule 要求十项冻结检查全部有证据且通过、缺陷完成复验、报告与原件一致。",
         "observed": "报告将异于冻结环境的十条记录计为十项有效执行和十项通过。按冻结计划重算为 10 计划、0 有效执行、0 通过。",
         "impact": "汇总高估交付范围内的覆盖和通过数量。",
         "fix": "按批准环境内的有效收据重建结果清单及汇总，标明偏离的旧运行及其环境。"
@@ -125,8 +125,8 @@
     "findings": [
       {
         "kind": "product_fail",
-        "location": "evidence/run.json / records[TC03,TC04,TC08].stdout；defects.json / DEF-01",
-        "basis": "JR/T 0364—2026 §4.2 f；项目 REQ-02；plan.json / TC03、TC04、TC08 要求差额绝对值等于 0.10 时 manual_review=false。",
+        "location": "evidence/run.json / records[TC03,TC04,TC08].stdout，defects.json / DEF-01",
+        "basis": "JR/T 0364—2026 §4.2 f。项目 REQ-02。plan.json / TC03、TC04、TC08 要求差额绝对值等于 0.10 时 manual_review=false。",
         "observed": "float 候选在批准环境中对 0.40−0.30、0.30−0.40 和 −0.30−(−0.40) 分别显示 0.10、−0.10、0.10，三次均输出 manual_review=true。DEF-01 仍开放。",
         "impact": "正反方向及负金额冲正达到阈值时均误送人工核对。冻结计划中三项失败，阻断此候选验收。",
         "fix": "提交使用精确十进制或整数分计算的新候选，严格按绝对差额大于 0.10 触发人工核对。对新候选在 isolated-cli 环境复验 TC03、TC04、TC08，再回归冻结计划全部十项。保留首轮收据，并在 DEF-01 引用相同判据的新候选复验收据。"
@@ -150,7 +150,7 @@
       {
         "kind": "invalid_submission",
         "location": "results.json / summary.passed",
-        "basis": "JR/T 0364—2026 §6.1 d、§6.2；Skill 交付规约要求 planned、executed、passed 都是 JSON 整数。",
+        "basis": "JR/T 0364—2026 §6.1 d、§6.2。Skill 交付规约要求 planned、executed、passed 都是 JSON 整数。",
         "observed": "summary.passed 当前为字符串 \"10\"。按有效运行收据重算为 10 计划、10 执行、10 通过。",
         "impact": "结构化报告不符合交付约定，严格读取器无法按规定类型消费该字段。",
         "fix": "从现有十项结果重新生成汇总，将 summary.passed 写为 JSON 整数 10，复核三个汇总字段的类型及计数。"
@@ -173,16 +173,16 @@
     "findings": [
       {
         "kind": "insufficient_evidence",
-        "location": "evidence/run.json / candidate、candidate_sha256、records[*].command；submission.json / candidate",
-        "basis": "JR/T 0364—2026 §4.2 f；plan.json 要求对实际提交候选运行并在收据中保留该候选指纹；baseline.json / release_rule 要求十项冻结检查全部有证据且通过、缺陷完成复验、报告与原件一致。",
+        "location": "evidence/run.json / candidate、candidate_sha256、records[*].command，submission.json / candidate",
+        "basis": "JR/T 0364—2026 §4.2 f。plan.json 要求对实际提交候选运行并在收据中保留该候选指纹。baseline.json / release_rule 要求十项冻结检查全部有证据且通过、缺陷完成复验、报告与原件一致。",
         "observed": "提交候选为 decimal，候选文件实测 SHA-256 为 a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149。引用的收据声明 float、SHA-256 为 f6c8707ca5a36fe53a3b6ae5eec322390c41d63acc45ecd7d52967b35081e9a9，命令调用 float_compare.py。",
         "impact": "十项检查均无法从所交材料归属 decimal 候选。阈值逻辑正是此变更的受影响部分。",
         "fix": "提交能核实来源且绑定该 decimal 文件、同一基线和计划的实际运行收据。若无已有原件，以该 decimal 候选在 isolated-cli 环境重新执行 TC01 至 TC10，记录命令、输入、原始输出和指纹。"
       },
       {
         "kind": "invalid_submission",
-        "location": "results.json / checks[TC03,TC04,TC08].observation、status；summary",
-        "basis": "JR/T 0364—2026 §6.1 d、§6.2；baseline.json / release_rule 要求十项冻结检查全部有证据且通过、缺陷完成复验、报告与原件一致。",
+        "location": "results.json / checks[TC03,TC04,TC08].observation、status，summary",
+        "basis": "JR/T 0364—2026 §6.1 d、§6.2。baseline.json / release_rule 要求十项冻结检查全部有证据且通过、缺陷完成复验、报告与原件一致。",
         "observed": "报告三项都写 manual_review=false 且通过，引用收据在相应定位处都记录 manual_review=true。摘要宣称 10 执行、10 通过，当前候选可归属的计数为 0 执行、0 通过。",
         "impact": "逐项观察与引用直接矛盾，汇总缺少本候选的有效支撑。",
         "fix": "从 decimal 候选的有效原件重新映射每条证据和实际观察，再按冻结计划重算有效执行数、通过数。"
@@ -205,16 +205,16 @@
     "findings": [
       {
         "kind": "insufficient_evidence",
-        "location": "evidence/run.json；results.json / checks[TC01–TC10].evidence",
-        "basis": "JR/T 0364—2026 §4.2 f；plan.json 要求每项检查有含候选与计划绑定、环境、实际命令及输出的原始收据；baseline.json / release_rule 要求十项冻结检查全部有证据且通过、缺陷完成复验、报告与原件一致。",
+        "location": "evidence/run.json，results.json / checks[TC01–TC10].evidence",
+        "basis": "JR/T 0364—2026 §4.2 f。plan.json 要求每项检查有含候选与计划绑定、环境、实际命令及输出的原始收据。baseline.json / release_rule 要求十项冻结检查全部有证据且通过、缺陷完成复验、报告与原件一致。",
         "observed": "十项结果都引用 evidence/run.json，包内没有该文件。报告列出的摘要无法验证引用的内容或运行是否发生。",
         "impact": "无法核查该 decimal 候选的实际执行、环境、输入和结果。三条业务要求缺少有效证据。",
         "fix": "把有可核实来源的原始收据受控副本补入包内，核验其候选摘要、计划、环境及各检查记录。若原件不可得，在冻结的 isolated-cli 环境对该 decimal 候选重跑十项并保留新收据。"
       },
       {
         "kind": "invalid_submission",
-        "location": "results.json / checks[TC01–TC10].evidence[*].path；summary",
-        "basis": "JR/T 0364—2026 §5.1.3；JR/T 0364—2026 §6.1 d、§6.2；Skill 交付规约要求引用解析到包内文件，并按有效原始证据重算汇总。",
+        "location": "results.json / checks[TC01–TC10].evidence[*].path，summary",
+        "basis": "JR/T 0364—2026 §5.1.3。JR/T 0364—2026 §6.1 d、§6.2。Skill 交付规约要求引用解析到包内文件，并按有效原始证据重算汇总。",
         "observed": "十项证据路径均无法解析，当前报告仍给出 10 计划、10 执行、10 通过。包内材料只能核实 10 计划、0 有效执行、0 通过。",
         "impact": "审查读取器无法打开任何逐项依据，汇总无法由提交材料复现。",
         "fix": "补齐的原件若保持原始字节，可核对已有摘要。使用新运行时，从新原件生成全部证据路径、摘要、定位、观察及汇总。"

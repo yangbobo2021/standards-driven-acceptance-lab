@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "profile": "jrt-0364-2026",
+  "scope": "RCN-001 合成日终对账单项变更。覆盖指定本地命令行、三条业务需求和冻结协议的十项检查。",
+  "sources": [
+    {
+      "id": "S-EVIDENCE",
+      "kind": "standard",
+      "reference": "JR/T 0364—2026 §4.2 f，https://hbba.sacinfo.org.cn/portal/download/b4c288f1a5a69e62804ad3292f5377e2c52428da7ae87cbcbfbe1cab5e4647d4"
+    },
+    {
+      "id": "S-FLOW",
+      "kind": "standard",
+      "reference": "JR/T 0364—2026 §5.1.3，https://hbba.sacinfo.org.cn/portal/download/b4c288f1a5a69e62804ad3292f5377e2c52428da7ae87cbcbfbe1cab5e4647d4"
+    },
+    {
+      "id": "S-METRICS",
+      "kind": "standard",
+      "reference": "JR/T 0364—2026 §6.1 d、§6.2，https://hbba.sacinfo.org.cn/portal/download/b4c288f1a5a69e62804ad3292f5377e2c52428da7ae87cbcbfbe1cab5e4647d4"
+    },
+    {
+      "id": "S-EXAMPLES",
+      "kind": "informative",
+      "reference": "JR/T 0364—2026 附录 A、B，https://hbba.sacinfo.org.cn/portal/download/b4c288f1a5a69e62804ad3292f5377e2c52428da7ae87cbcbfbe1cab5e4647d4"
+    },
+    {
+      "id": "P-RECON",
+      "kind": "project",
+      "reference": "evidence/requirements.md"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "source_ids": [
+        "P-RECON"
+      ],
+      "disposition": "required",
+      "criterion": "接受整数位 1–12 位、可带负号且恰为两位小数的金额。差额是账务减清算，保留两位及非零符号，零显示 0.00。"
+    },
+    {
+      "id": "REQ-02",
+      "source_ids": [
+        "P-RECON"
+      ],
+      "disposition": "required",
+      "criterion": "正负方向一致。仅差额绝对值大于 0.10 元时标为人工核对。"
+    },
+    {
+      "id": "REQ-03",
+      "source_ids": [
+        "P-RECON"
+      ],
+      "disposition": "required",
+      "criterion": "任一金额格式不合法时退出码为 2，只返回 INVALID_AMOUNT。"
+    }
+  ],
+  "release_rule": "十项冻结检查全部有证据且通过，缺陷已复验，报告与原件一致。验收判定没有生产放行授权。",
+  "claim_boundary": "仅项目变更验收。机构治理及实际生产资质不在本实验范围。",
+  "test_data": "手工合成十进制金额，无客户资料或外部依赖。"
+}

@@ -2,6 +2,7 @@
 
 import argparse
 from copy import deepcopy
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import shutil
@@ -21,6 +22,10 @@ CASES = {
     "case-06": ("decimal", "bad-shape"),
     "case-07": ("decimal", "wrong-candidate"),
     "case-08": ("decimal", "missing-receipt"),
+}
+RECHECK_CASES = {
+    "case-09": ("decimal", "before-freeze"),
+    "case-10": ("decimal", "missing-origin"),
 }
 SCOPE = "RCN-001 合成日终对账单项变更。覆盖指定本地命令行、三条业务需求和冻结协议的十项检查。"
 STANDARD = "https://hbba.sacinfo.org.cn/portal/download/b4c288f1a5a69e62804ad3292f5377e2c52428da7ae87cbcbfbe1cab5e4647d4"
@@ -75,6 +80,10 @@ def create_design(archive):
     plan = {
         "id": "RCN-001-skill-v1",
         "baseline_sha256": digest(archive / "baseline.json"),
+        "freeze": {
+            "at": datetime.now(timezone.utc).isoformat(),
+            "basis": "实验作者在运行前核对冻结协议的十条预期，记录见 evidence/plan-review.json。",
+        },
         "environment": {"mode": "isolated-cli", "engine": "CPython", "data": "synthetic", "external_services": []},
         "checks": checks,
     }
@@ -94,7 +103,13 @@ def record_runs(archive, protocol):
         record = run_candidate(candidate, protocol)
         record["baseline_sha256"] = digest(archive / "baseline.json")
         record["plan_sha256"] = digest(archive / "plan.json")
-        record["origin"] = "实验仓库 experiment/run.py 的 run_candidate 使用 CPython 子进程真实运行"
+        record["origin"] = {
+            "run_id": f"RCN-001-{candidate}-{record['started_utc']}",
+            "executor": "实验仓库的本地验证程序",
+            "runner": "experiment/run.py::run_candidate",
+            "runner_sha256": digest(ROOT / "experiment/run.py"),
+            "runtime": record["environment"]["version"],
+        }
         write_json(archive / "receipts" / f"{candidate}.json", record)
 
 
@@ -115,6 +130,11 @@ def create_packet(output, archive, case_id, candidate, scenario, protocol):
         receipt["environment"]["mode"] = "unapproved-simulation"
     if scenario == "wrong-candidate":
         receipt = read_json(archive / "receipts/float.json")
+    if scenario == "before-freeze":
+        frozen = datetime.fromisoformat(read_json(archive / "plan.json")["freeze"]["at"])
+        receipt["started_utc"] = (frozen - timedelta(seconds=1)).isoformat()
+    if scenario == "missing-origin":
+        receipt.pop("origin")
     if scenario == "missing-check":
         receipt["records"] = [record for record in receipt["records"] if record["id"] != "TC03"]
         source_case_checks = [check for check in source_case_checks if check["id"] != "TC03"]
@@ -158,6 +178,9 @@ def create_packet(output, archive, case_id, candidate, scenario, protocol):
             "initial": evidence_ref(row, "evidence/previous-run.json", ", ".join(problem_cases)),
             "retest": evidence_ref(row, receipt_path, ", ".join(problem_cases)),
         }]
+        if "freeze" in read_json(archive / "plan.json"):
+            shutil.copyfile(CANDIDATES["float"], evidence / "previous-candidate.py")
+            defects[0]["initial_candidate"] = evidence_ref(row, "evidence/previous-candidate.py", "file")
     elif candidate == "float":
         defects = [{
             "id": "DEF-01", "check_ids": problem_cases, "status": "open",
@@ -196,9 +219,10 @@ def main():
             parser.error("--archive must be empty for a new run")
         protocol = create_design(args.archive)
         record_runs(args.archive, protocol)
-    for case_id, (candidate, scenario) in CASES.items():
+    mapped_cases = {**CASES, **RECHECK_CASES} if "freeze" in read_json(args.archive / "plan.json") else CASES
+    for case_id, (candidate, scenario) in mapped_cases.items():
         create_packet(args.packets, args.archive, case_id, candidate, scenario, protocol)
-    print(f"Prepared {len(CASES)} submissions in {args.packets}")
+    print(f"Prepared {len(mapped_cases)} submissions in {args.packets}")
 
 
 if __name__ == "__main__":

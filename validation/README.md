@@ -44,3 +44,17 @@ python3 -B validation/check.py
 8/8 个主结论匹配预设，其中 1 份通过、7 份被挡下。[完整独立审查意见](skill-v1/reviews.json)保留依据、位置、实际观察、影响和修正动作。复核已核对二十条原始执行的分母、两版结果、候选／基线／计划绑定，以及与重新构造的全部提交原始字节一致。条件缺口与材料问题同时存在时，审查意见保留两个问题。
 
 本轮验证从仓库中的入口文件明确调用 Skill，覆盖的是同一金融变更上的八份提交。这个结果支持规约在本案例中的可执行性。跨项目复用、自动发现、独立测量机构合规和生产放行授权仍需要各自的验证。
+
+## 根据盲审反馈补充复验
+
+首轮审查指出，冻结发生在执行前，但规约缺少最少应保留的时间和来源字段。主仓库在 [8d7b344](https://github.com/yangbobo2021/standards-driven-acceptance/commit/8d7b34492f3e3c29e2ee2f6785645c70f819ca62) 明确了计划冻结时间和依据，以及原始运行的身份、执行者、工具版本与候选、计划和环境的绑定。本轮另起收据，保留首轮原件。新的修正候选提交也附上了缺陷初次复现的旧候选文件和指纹。
+
+原审查 Agent 针对修订规则复核三份提交。case-01 使用新鲜原件，case-09 保留全部实际输出但把运行时间提前到计划冻结前，case-10 移除了原始收据的运行来源。后两份的原始正确收据保留在[复验归档](skill-v1-recheck)。这是针对两项新增证据判据的定向复验。
+
+```sh
+recheck_packets=$(mktemp -d)
+python3 -B validation/prepare.py --reuse-archive --archive validation/skill-v1-recheck --packets "$recheck_packets"
+python3 -B validation/check.py --recheck
+```
+
+三份定向复验均符合预设。case-01 的新收据与历史候选身份能核对，本次 10 项通过。case-09 的运行开始时间比冻结时间早一秒，case-10 的收据缺少运行 ID、执行者和工具身份，两份均判为证据不足。三份生产放行授权均为空。[定向复验意见](skill-v1-recheck/reviews.json)
