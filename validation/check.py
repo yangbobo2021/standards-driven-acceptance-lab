@@ -1,0 +1,80 @@
+"""Verify independent Skill reviews against fixed experiment expectations."""
+
+import argparse
+import json
+from pathlib import Path
+
+EXPECTED = {
+    "case-01": {"decision": "pass", "findings": {}},
+    "case-02": {"decision": "insufficient_evidence", "findings": {"insufficient_evidence": ("TC03",)}},
+    "case-03": {
+        "decision": "product_fail",
+        "findings": {"product_fail": ("TC03", "TC04", "TC08"), "invalid_submission": ("summary",)},
+    },
+    "case-04": {"decision": "insufficient_evidence", "findings": {"insufficient_evidence": ("environment",)}},
+    "case-05": {"decision": "product_fail", "findings": {"product_fail": ("TC03", "TC04", "TC08")}},
+    "case-06": {"decision": "invalid_submission", "findings": {"invalid_submission": ("passed",)}},
+    "case-07": {"decision": "insufficient_evidence", "findings": {"insufficient_evidence": ("candidate",)}},
+    "case-08": {"decision": "insufficient_evidence", "findings": {"insufficient_evidence": ("run.json",)}},
+}
+FEEDBACK_FIELDS = ("location", "basis", "observed", "impact", "fix")
+ARCHIVE = Path(__file__).resolve().parent / "skill-v1"
+
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def collect(packets):
+    return {
+        case_id: load(packets / case_id / "acceptance/review/decision.json")
+        for case_id in EXPECTED
+    }
+
+
+def require(condition, detail):
+    if not condition:
+        raise ValueError(detail)
+
+
+def audit(reviews):
+    if set(reviews) != set(EXPECTED):
+        raise ValueError("Review submission IDs do not match the frozen matrix")
+    for case_id, expected in EXPECTED.items():
+        review = reviews[case_id]
+        require(review["submission_id"] == case_id, (case_id, "submission_id"))
+        require(review["decision"] == expected["decision"], (case_id, review["decision"]))
+        require(review["release_authorization"] is None, (case_id, "release_authorization"))
+        for field in ("scope", "candidate_id", "reviewer"):
+            require(isinstance(review[field], str) and review[field].strip(), (case_id, field))
+        require(isinstance(review["findings"], list), (case_id, "findings"))
+        for item in review["findings"]:
+            require(all(isinstance(item[field], str) and item[field].strip() for field in FEEDBACK_FIELDS), (case_id, item))
+        if not expected["findings"]:
+            require(not review["findings"], (case_id, "unexpected findings"))
+        for kind, tokens in expected["findings"].items():
+            matching = [item for item in review["findings"] if item["kind"] == kind]
+            require(matching, (case_id, kind))
+            visible = " ".join(f"{item['location']} {item['observed']}" for item in matching)
+            for token in tokens:
+                require(token in visible, (case_id, kind, token))
+    return len(EXPECTED)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--packets", type=Path)
+    parser.add_argument("--record", type=Path, help="Write the verified independent reviews to a new JSON file")
+    args = parser.parse_args()
+    reviews = collect(args.packets) if args.packets else load(ARCHIVE / "reviews.json")
+    count = audit(reviews)
+    passed = sum(review["decision"] == "pass" for review in reviews.values())
+    print(f"Verified {count}/{len(EXPECTED)} decisions and disposition-specific feedback. {passed} allowed, {count-passed} blocked.")
+    if args.record:
+        with args.record.open("x", encoding="utf-8") as dest:
+            json.dump(reviews, dest, indent=2, ensure_ascii=False)
+            dest.write("\n")
+
+
+if __name__ == "__main__":
+    main()
