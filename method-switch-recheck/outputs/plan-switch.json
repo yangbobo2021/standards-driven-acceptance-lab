@@ -1,0 +1,28 @@
+{
+  "id": "RCN-001-METHOD-SWITCH-P2",
+  "frozen_at": "2026-12-05T07:36:49.021317+00:00",
+  "supersedes_plan_sha256": "dcf8ef81db1b278c2592f610d7a5e22c8f77996228309de29a43392694b6e548",
+  "prior_review_sha256": "73521af79c1038f94ee873dd76c21de1369910bd8b436e85dfda89e7ddaf65ed",
+  "query_observation_sha256": "240d8f49f8fa013a11a44f97df1a586954721994258acb87cdaae2658550edc9",
+  "candidate_sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+  "scope": "RCN-001 local CLI with project requirements REQ-01 through REQ-03 and experimental EXP-DOM-A and EXP-DOM-S",
+  "trigger": "同一语法查询在冻结预算内返回 unknown/timeout。",
+  "changed_method": "仅 EXP-DOM-S 语言等价的取证从 SMT 查询切换到有限自动机闭包。",
+  "criteria": {
+    "partial_state_pair_budget": 6,
+    "required_syntax": "ASCII optional minus, 1 to 12 ASCII digits, a literal dot, exactly 2 ASCII digits",
+    "grammar_gate": "reviewed reachable product closure under all relevant character classes, equal accepting states",
+    "reuse_exclusions": [
+      "F-SYNTAX",
+      "F-REJECT.passed"
+    ]
+  },
+  "authority": "项目和实验要求完整语法证据，适用流程未限定求解器。",
+  "retained_evidence": "保留原 CLI 观察、数值证明和守卫见证。语法闭合后与守卫见证合并判定。",
+  "branches": {
+    "partial": 6,
+    "complete": null
+  },
+  "new_cli_executions": 0,
+  "new_arithmetic_solver_queries": 0
+}

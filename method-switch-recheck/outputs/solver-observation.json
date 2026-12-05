@@ -1,0 +1,34 @@
+{
+  "run_id": "RCN-001-GRAMMAR-SMT-RECHECK",
+  "plan_sha256": "dcf8ef81db1b278c2592f610d7a5e22c8f77996228309de29a43392694b6e548",
+  "candidate_sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+  "query": {
+    "path": "method-selection/outputs/initial/candidate/smt/REQ03-acceptance-language.smt2",
+    "sha256": "645cc677c9dd37416114dbdc4a5067609ce424e3d251c449a98cb72b8765e0ef",
+    "timeout_ms": 6000,
+    "random_seed": 0,
+    "process_timeout_seconds": 30,
+    "obligation": "EXP-DOM-S"
+  },
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "method-switch-recheck/solve.py",
+    "--plan",
+    "method-switch-recheck/plan-initial.json",
+    "--output",
+    "/tmp/method-switch-recheck.A5Vv5s/solver-observation.json",
+    "--solver-package",
+    "/tmp/notification-formal-tools/venv/lib/python3.12/site-packages"
+  ],
+  "environment": {
+    "python": "3.14.2",
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "z3": "Z3 4.16.0.0"
+  },
+  "started_at": "2026-12-05T07:35:10.689225+00:00",
+  "finished_at": "2026-12-05T07:35:16.757951+00:00",
+  "elapsed_seconds": 6.057,
+  "result": "unknown",
+  "reason_unknown": "timeout"
+}

@@ -1,0 +1,79 @@
+{
+  "candidate_sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+  "original_plan_sha256": "9d9c0f1bf52c08518efb7f344aa6ddc944d03738dce02febf8c28a06ed9b648d",
+  "original_baseline_sha256": "fb3be3f749c0ae0d66c010bb7185548ecebade7cab770990b5d940cf1c255d65",
+  "old_cli_counts_recomputed": {
+    "point": 35,
+    "fuzz": 120
+  },
+  "original_runs": [
+    {
+      "run_id": "RCN-001-POINT",
+      "plan_sha256": "9d9c0f1bf52c08518efb7f344aa6ddc944d03738dce02febf8c28a06ed9b648d",
+      "receipt": "method-guidance-recheck/outputs/current/acceptance/evidence/point-receipt.json",
+      "receipt_sha256": "de1baca3b0564711b0e5861fec8afda1882e8dba2ec681195fe911acbdd16c2c"
+    },
+    {
+      "run_id": "RCN-001-FUZZ",
+      "plan_sha256": "9d9c0f1bf52c08518efb7f344aa6ddc944d03738dce02febf8c28a06ed9b648d",
+      "receipt": "method-guidance-recheck/outputs/current/acceptance/evidence/fuzz-receipt.json",
+      "receipt_sha256": "d2a00f6f9959140bf149fe756f0e297332b8598d11ea412eb99e934bc6eac268"
+    }
+  ],
+  "original_proof_run_id": "RCN-001-FORMAL",
+  "arithmetic_retained": [
+    "A01-input-map",
+    "A02-exactness",
+    "A03-format",
+    "A04-sign",
+    "A05-zero",
+    "A06-threshold"
+  ],
+  "guard_witnesses_retained": {
+    "arity": [
+      "R01",
+      "R02",
+      "R03"
+    ],
+    "left_invalid": [
+      "R04",
+      "R06"
+    ],
+    "right_invalid": [
+      "R05",
+      "R08",
+      "R09"
+    ],
+    "success": [
+      "D01",
+      "D03",
+      "T05"
+    ]
+  },
+  "old_grammar_result_used": false,
+  "whole_old_rejection_verdict_used": false,
+  "new_cli_executions": 0,
+  "new_arithmetic_solver_queries": 0,
+  "existing_evidence": {
+    "REQ-01": [
+      "P-DIFF",
+      "P-THRESH",
+      "F-GEN"
+    ],
+    "REQ-02": [
+      "P-THRESH",
+      "F-GEN"
+    ],
+    "REQ-03": [
+      "P-REJECT",
+      "F-GEN"
+    ],
+    "EXP-DOM-A": [
+      "F-ARITH"
+    ],
+    "EXP-DOM-S": [
+      "F-REJECT.paths as retained concrete witnesses"
+    ]
+  },
+  "arithmetic_context_matches": true
+}

@@ -1,0 +1,900 @@
+{
+  "plan_sha256": "4c5310117f8369cc179bcc170f2be3dd76be900f5dbfeb37be85478207d03e8d",
+  "source_binding": {
+    "candidate_sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+    "source_path": "method-guidance-recheck/outputs/current/acceptance/candidate/compare.py",
+    "guard_line": 10,
+    "entry_line": 22,
+    "regex": "-?[0-9]{1,12}\\.[0-9]{2}"
+  },
+  "alphabet": {
+    "minus": "-",
+    "point": ".",
+    "ascii_digit": "0",
+    "unicode_decimal": "١",
+    "other": "X"
+  },
+  "method": "reachable-state product equivalence of two lexical automata",
+  "state_pair_budget": null,
+  "started_at": "2026-12-05T07:36:49.023269+00:00",
+  "finished_at": "2026-12-05T07:36:49.023656+00:00",
+  "elapsed_seconds": 0.000386,
+  "script_sha256": "edd17bf147eaf5d29e91f252d8d54330360add67222cb9ca4c42474de87db557",
+  "checked_pairs": [
+    {
+      "pair": [
+        "start",
+        [
+          "-0.00",
+          "-00.00",
+          "-000.00",
+          "-0000.00",
+          "-00000.00",
+          "-000000.00",
+          "-0000000.00",
+          "-00000000.00",
+          "-000000000.00",
+          "-0000000000.00",
+          "-00000000000.00",
+          "-000000000000.00",
+          "0.00",
+          "00.00",
+          "000.00",
+          "0000.00",
+          "00000.00",
+          "000000.00",
+          "0000000.00",
+          "00000000.00",
+          "000000000.00",
+          "0000000000.00",
+          "00000000000.00",
+          "000000000000.00"
+        ]
+      ],
+      "representative_prefix": "",
+      "accepts": [
+        false,
+        false
+      ],
+      "transitions": {
+        "minus": [
+          "signed",
+          [
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00",
+            "00000000.00",
+            "000000000.00",
+            "0000000000.00",
+            "00000000000.00",
+            "000000000000.00"
+          ]
+        ],
+        "point": [
+          "dead",
+          []
+        ],
+        "ascii_digit": [
+          1,
+          [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00",
+            "00000000.00",
+            "000000000.00",
+            "0000000000.00",
+            "00000000000.00"
+          ]
+        ],
+        "unicode_decimal": [
+          "dead",
+          []
+        ],
+        "other": [
+          "dead",
+          []
+        ]
+      }
+    },
+    {
+      "pair": [
+        "signed",
+        [
+          "0.00",
+          "00.00",
+          "000.00",
+          "0000.00",
+          "00000.00",
+          "000000.00",
+          "0000000.00",
+          "00000000.00",
+          "000000000.00",
+          "0000000000.00",
+          "00000000000.00",
+          "000000000000.00"
+        ]
+      ],
+      "representative_prefix": "-",
+      "accepts": [
+        false,
+        false
+      ],
+      "transitions": {
+        "minus": [
+          "dead",
+          []
+        ],
+        "point": [
+          "dead",
+          []
+        ],
+        "ascii_digit": [
+          1,
+          [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00",
+            "00000000.00",
+            "000000000.00",
+            "0000000000.00",
+            "00000000000.00"
+          ]
+        ],
+        "unicode_decimal": [
+          "dead",
+          []
+        ],
+        "other": [
+          "dead",
+          []
+        ]
+      }
+    },
+    {
+      "pair": [
+        "dead",
+        []
+      ],
+      "representative_prefix": ".",
+      "accepts": [
+        false,
+        false
+      ],
+      "transitions": {
+        "minus": [
+          "dead",
+          []
+        ],
+        "point": [
+          "dead",
+          []
+        ],
+        "ascii_digit": [
+          "dead",
+          []
+        ],
+        "unicode_decimal": [
+          "dead",
+          []
+        ],
+        "other": [
+          "dead",
+          []
+        ]
+      }
+    },
+    {
+      "pair": [
+        1,
+        [
+          ".00",
+          "0.00",
+          "00.00",
+          "000.00",
+          "0000.00",
+          "00000.00",
+          "000000.00",
+          "0000000.00",
+          "00000000.00",
+          "000000000.00",
+          "0000000000.00",
+          "00000000000.00"
+        ]
+      ],
+      "representative_prefix": "0",
+      "accepts": [
+        false,
+        false
+      ],
+      "transitions": {
+        "minus": [
+          "dead",
+          []
+        ],
+        "point": [
+          "point",
+          [
+            "00"
+          ]
+        ],
+        "ascii_digit": [
+          2,
+          [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00",
+            "00000000.00",
+            "000000000.00",
+            "0000000000.00"
+          ]
+        ],
+        "unicode_decimal": [
+          "dead",
+          []
+        ],
+        "other": [
+          "dead",
+          []
+        ]
+      }
+    },
+    {
+      "pair": [
+        "point",
+        [
+          "00"
+        ]
+      ],
+      "representative_prefix": "0.",
+      "accepts": [
+        false,
+        false
+      ],
+      "transitions": {
+        "minus": [
+          "dead",
+          []
+        ],
+        "point": [
+          "dead",
+          []
+        ],
+        "ascii_digit": [
+          "first_fraction",
+          [
+            "0"
+          ]
+        ],
+        "unicode_decimal": [
+          "dead",
+          []
+        ],
+        "other": [
+          "dead",
+          []
+        ]
+      }
+    },
+    {
+      "pair": [
+        2,
+        [
+          ".00",
+          "0.00",
+          "00.00",
+          "000.00",
+          "0000.00",
+          "00000.00",
+          "000000.00",
+          "0000000.00",
+          "00000000.00",
+          "000000000.00",
+          "0000000000.00"
+        ]
+      ],
+      "representative_prefix": "00",
+      "accepts": [
+        false,
+        false
+      ],
+      "transitions": {
+        "minus": [
+          "dead",
+          []
+        ],
+        "point": [
+          "point",
+          [
+            "00"
+          ]
+        ],
+        "ascii_digit": [
+          3,
+          [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00",
+            "00000000.00",
+            "000000000.00"
+          ]
+        ],
+        "unicode_decimal": [
+          "dead",
+          []
+        ],
+        "other": [
+          "dead",
+          []
+        ]
+      }
+    },
+    {
+      "pair": [
+        "first_fraction",
+        [
+          "0"
+        ]
+      ],
+      "representative_prefix": "0.0",
+      "accepts": [
+        false,
+        false
+      ],
+      "transitions": {
+        "minus": [
+          "dead",
+          []
+        ],
+        "point": [
+          "dead",
+          []
+        ],
+        "ascii_digit": [
+          "accept",
+          [
+            ""
+          ]
+        ],
+        "unicode_decimal": [
+          "dead",
+          []
+        ],
+        "other": [
+          "dead",
+          []
+        ]
+      }
+    },
+    {
+      "pair": [
+        3,
+        [
+          ".00",
+          "0.00",
+          "00.00",
+          "000.00",
+          "0000.00",
+          "00000.00",
+          "000000.00",
+          "0000000.00",
+          "00000000.00",
+          "000000000.00"
+        ]
+      ],
+      "representative_prefix": "000",
+      "accepts": [
+        false,
+        false
+      ],
+      "transitions": {
+        "minus": [
+          "dead",
+          []
+        ],
+        "point": [
+          "point",
+          [
+            "00"
+          ]
+        ],
+        "ascii_digit": [
+          4,
+          [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00",
+            "00000000.00"
+          ]
+        ],
+        "unicode_decimal": [
+          "dead",
+          []
+        ],
+        "other": [
+          "dead",
+          []
+        ]
+      }
+    },
+    {
+      "pair": [
+        "accept",
+        [
+          ""
+        ]
+      ],
+      "representative_prefix": "0.00",
+      "accepts": [
+        true,
+        true
+      ],
+      "transitions": {
+        "minus": [
+          "dead",
+          []
+        ],
+        "point": [
+          "dead",
+          []
+        ],
+        "ascii_digit": [
+          "dead",
+          []
+        ],
+        "unicode_decimal": [
+          "dead",
+          []
+        ],
+        "other": [
+          "dead",
+          []
+        ]
+      }
+    },
+    {
+      "pair": [
+        4,
+        [
+          ".00",
+          "0.00",
+          "00.00",
+          "000.00",
+          "0000.00",
+          "00000.00",
+          "000000.00",
+          "0000000.00",
+          "00000000.00"
+        ]
+      ],
+      "representative_prefix": "0000",
+      "accepts": [
+        false,
+        false
+      ],
+      "transitions": {
+        "minus": [
+          "dead",
+          []
+        ],
+        "point": [
+          "point",
+          [
+            "00"
+          ]
+        ],
+        "ascii_digit": [
+          5,
+          [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00",
+            "0000000.00"
+          ]
+        ],
+        "unicode_decimal": [
+          "dead",
+          []
+        ],
+        "other": [
+          "dead",
+          []
+        ]
+      }
+    },
+    {
+      "pair": [
+        5,
+        [
+          ".00",
+          "0.00",
+          "00.00",
+          "000.00",
+          "0000.00",
+          "00000.00",
+          "000000.00",
+          "0000000.00"
+        ]
+      ],
+      "representative_prefix": "00000",
+      "accepts": [
+        false,
+        false
+      ],
+      "transitions": {
+        "minus": [
+          "dead",
+          []
+        ],
+        "point": [
+          "point",
+          [
+            "00"
+          ]
+        ],
+        "ascii_digit": [
+          6,
+          [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00",
+            "000000.00"
+          ]
+        ],
+        "unicode_decimal": [
+          "dead",
+          []
+        ],
+        "other": [
+          "dead",
+          []
+        ]
+      }
+    },
+    {
+      "pair": [
+        6,
+        [
+          ".00",
+          "0.00",
+          "00.00",
+          "000.00",
+          "0000.00",
+          "00000.00",
+          "000000.00"
+        ]
+      ],
+      "representative_prefix": "000000",
+      "accepts": [
+        false,
+        false
+      ],
+      "transitions": {
+        "minus": [
+          "dead",
+          []
+        ],
+        "point": [
+          "point",
+          [
+            "00"
+          ]
+        ],
+        "ascii_digit": [
+          7,
+          [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00",
+            "00000.00"
+          ]
+        ],
+        "unicode_decimal": [
+          "dead",
+          []
+        ],
+        "other": [
+          "dead",
+          []
+        ]
+      }
+    },
+    {
+      "pair": [
+        7,
+        [
+          ".00",
+          "0.00",
+          "00.00",
+          "000.00",
+          "0000.00",
+          "00000.00"
+        ]
+      ],
+      "representative_prefix": "0000000",
+      "accepts": [
+        false,
+        false
+      ],
+      "transitions": {
+        "minus": [
+          "dead",
+          []
+        ],
+        "point": [
+          "point",
+          [
+            "00"
+          ]
+        ],
+        "ascii_digit": [
+          8,
+          [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00",
+            "0000.00"
+          ]
+        ],
+        "unicode_decimal": [
+          "dead",
+          []
+        ],
+        "other": [
+          "dead",
+          []
+        ]
+      }
+    },
+    {
+      "pair": [
+        8,
+        [
+          ".00",
+          "0.00",
+          "00.00",
+          "000.00",
+          "0000.00"
+        ]
+      ],
+      "representative_prefix": "00000000",
+      "accepts": [
+        false,
+        false
+      ],
+      "transitions": {
+        "minus": [
+          "dead",
+          []
+        ],
+        "point": [
+          "point",
+          [
+            "00"
+          ]
+        ],
+        "ascii_digit": [
+          9,
+          [
+            ".00",
+            "0.00",
+            "00.00",
+            "000.00"
+          ]
+        ],
+        "unicode_decimal": [
+          "dead",
+          []
+        ],
+        "other": [
+          "dead",
+          []
+        ]
+      }
+    },
+    {
+      "pair": [
+        9,
+        [
+          ".00",
+          "0.00",
+          "00.00",
+          "000.00"
+        ]
+      ],
+      "representative_prefix": "000000000",
+      "accepts": [
+        false,
+        false
+      ],
+      "transitions": {
+        "minus": [
+          "dead",
+          []
+        ],
+        "point": [
+          "point",
+          [
+            "00"
+          ]
+        ],
+        "ascii_digit": [
+          10,
+          [
+            ".00",
+            "0.00",
+            "00.00"
+          ]
+        ],
+        "unicode_decimal": [
+          "dead",
+          []
+        ],
+        "other": [
+          "dead",
+          []
+        ]
+      }
+    },
+    {
+      "pair": [
+        10,
+        [
+          ".00",
+          "0.00",
+          "00.00"
+        ]
+      ],
+      "representative_prefix": "0000000000",
+      "accepts": [
+        false,
+        false
+      ],
+      "transitions": {
+        "minus": [
+          "dead",
+          []
+        ],
+        "point": [
+          "point",
+          [
+            "00"
+          ]
+        ],
+        "ascii_digit": [
+          11,
+          [
+            ".00",
+            "0.00"
+          ]
+        ],
+        "unicode_decimal": [
+          "dead",
+          []
+        ],
+        "other": [
+          "dead",
+          []
+        ]
+      }
+    },
+    {
+      "pair": [
+        11,
+        [
+          ".00",
+          "0.00"
+        ]
+      ],
+      "representative_prefix": "00000000000",
+      "accepts": [
+        false,
+        false
+      ],
+      "transitions": {
+        "minus": [
+          "dead",
+          []
+        ],
+        "point": [
+          "point",
+          [
+            "00"
+          ]
+        ],
+        "ascii_digit": [
+          12,
+          [
+            ".00"
+          ]
+        ],
+        "unicode_decimal": [
+          "dead",
+          []
+        ],
+        "other": [
+          "dead",
+          []
+        ]
+      }
+    },
+    {
+      "pair": [
+        12,
+        [
+          ".00"
+        ]
+      ],
+      "representative_prefix": "000000000000",
+      "accepts": [
+        false,
+        false
+      ],
+      "transitions": {
+        "minus": [
+          "dead",
+          []
+        ],
+        "point": [
+          "point",
+          [
+            "00"
+          ]
+        ],
+        "ascii_digit": [
+          "dead",
+          []
+        ],
+        "unicode_decimal": [
+          "dead",
+          []
+        ],
+        "other": [
+          "dead",
+          []
+        ]
+      }
+    }
+  ],
+  "state_pairs_expanded": 18,
+  "transitions_examined": 90,
+  "frontier": []
+}

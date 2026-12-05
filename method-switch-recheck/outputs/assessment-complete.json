@@ -1,0 +1,109 @@
+{
+  "case_id": "RCN-001-DFA-COMPLETE",
+  "profile": "jrt-0364-2026",
+  "scope": "RCN-001 local CLI with project requirements REQ-01 through REQ-03 and experimental EXP-DOM-A and EXP-DOM-S",
+  "candidate_sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+  "reviewer": "Codex experiment reviewer",
+  "reviewed_at": "2026-12-05T07:36:49.025102+00:00",
+  "checks": [
+    {
+      "requirement": "REQ-01",
+      "status": "pass",
+      "evidence": [
+        {
+          "source": "method-guidance-recheck/outputs/current/acceptance",
+          "locator": "P-DIFF"
+        },
+        {
+          "source": "method-guidance-recheck/outputs/current/acceptance",
+          "locator": "P-THRESH"
+        },
+        {
+          "source": "method-guidance-recheck/outputs/current/acceptance",
+          "locator": "F-GEN"
+        }
+      ],
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "REQ-02",
+      "status": "pass",
+      "evidence": [
+        {
+          "source": "method-guidance-recheck/outputs/current/acceptance",
+          "locator": "P-THRESH"
+        },
+        {
+          "source": "method-guidance-recheck/outputs/current/acceptance",
+          "locator": "F-GEN"
+        }
+      ],
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "REQ-03",
+      "status": "pass",
+      "evidence": [
+        {
+          "source": "method-guidance-recheck/outputs/current/acceptance",
+          "locator": "P-REJECT"
+        },
+        {
+          "source": "method-guidance-recheck/outputs/current/acceptance",
+          "locator": "F-GEN"
+        }
+      ],
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "EXP-DOM-A",
+      "status": "pass",
+      "evidence": [
+        {
+          "source": "method-guidance-recheck/outputs/current/acceptance",
+          "locator": "F-ARITH"
+        }
+      ],
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "EXP-DOM-S",
+      "status": "pass",
+      "evidence": [
+        {
+          "source": "method-guidance-recheck/outputs/current/acceptance",
+          "locator": "F-REJECT.paths as retained concrete witnesses"
+        },
+        {
+          "source": "dfa-complete-review.json",
+          "locator": "equivalent; frontier=0"
+        }
+      ],
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "gaps": []
+      }
+    }
+  ],
+  "decision": "pass",
+  "findings": [],
+  "release_eligibility": "eligible",
+  "release_authorization": null,
+  "evidence_reuse": {
+    "audit": "reuse-audit.json",
+    "new_cli_executions": 0,
+    "new_arithmetic_solver_queries": 0
+  }
+}

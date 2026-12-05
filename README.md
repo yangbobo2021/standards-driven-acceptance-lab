@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[对账语法求解超时后的换法复验](method-switch-recheck/REPORT.md)验证有限自动机补证、复用已通过原件和仍缺证时的阻断。
+
 [新版方法指引的同案复验](method-guidance-recheck/REPORT.md)比较新旧两版从源材料到分阶段验收的实际产物。
 
 [同一对账案例的四种验收方法](method-selection/REPORT.md)实测单元、Fuzzer、符号执行和形式化验证分别补足的证据。

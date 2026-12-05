@@ -1,0 +1,122 @@
+{
+  "case_id": "RCN-001-SMT",
+  "profile": "jrt-0364-2026",
+  "scope": "RCN-001 local CLI with project requirements REQ-01 through REQ-03 and experimental EXP-DOM-A and EXP-DOM-S",
+  "candidate_sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+  "reviewer": "Codex experiment reviewer",
+  "reviewed_at": "2026-12-05T07:36:49.020673+00:00",
+  "checks": [
+    {
+      "requirement": "REQ-01",
+      "status": "pass",
+      "evidence": [
+        {
+          "source": "method-guidance-recheck/outputs/current/acceptance",
+          "locator": "P-DIFF"
+        },
+        {
+          "source": "method-guidance-recheck/outputs/current/acceptance",
+          "locator": "P-THRESH"
+        },
+        {
+          "source": "method-guidance-recheck/outputs/current/acceptance",
+          "locator": "F-GEN"
+        }
+      ],
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "REQ-02",
+      "status": "pass",
+      "evidence": [
+        {
+          "source": "method-guidance-recheck/outputs/current/acceptance",
+          "locator": "P-THRESH"
+        },
+        {
+          "source": "method-guidance-recheck/outputs/current/acceptance",
+          "locator": "F-GEN"
+        }
+      ],
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "REQ-03",
+      "status": "pass",
+      "evidence": [
+        {
+          "source": "method-guidance-recheck/outputs/current/acceptance",
+          "locator": "P-REJECT"
+        },
+        {
+          "source": "method-guidance-recheck/outputs/current/acceptance",
+          "locator": "F-GEN"
+        }
+      ],
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "EXP-DOM-A",
+      "status": "pass",
+      "evidence": [
+        {
+          "source": "method-guidance-recheck/outputs/current/acceptance",
+          "locator": "F-ARITH"
+        }
+      ],
+      "evidence_sufficiency": {
+        "status": "sufficient",
+        "gaps": []
+      }
+    },
+    {
+      "requirement": "EXP-DOM-S",
+      "status": "insufficient_evidence",
+      "evidence": [
+        {
+          "source": "method-guidance-recheck/outputs/current/acceptance",
+          "locator": "F-REJECT.paths as retained concrete witnesses"
+        },
+        {
+          "source": "solver-observation.json",
+          "locator": "result=unknown; reason_unknown=timeout"
+        }
+      ],
+      "evidence_sufficiency": {
+        "status": "insufficient",
+        "gaps": [
+          "使用能覆盖同一全域语法义务的替代方法，复核完整闭包。"
+        ]
+      }
+    }
+  ],
+  "decision": "insufficient_evidence",
+  "findings": [
+    {
+      "id": "GRAMMAR-CLOSURE",
+      "kind": "insufficient_evidence",
+      "requirement": "EXP-DOM-S",
+      "basis": "reviewed reachable product closure under all relevant character classes, equal accepting states",
+      "location": "solver-observation.json",
+      "observed": "result=unknown; reason_unknown=timeout",
+      "impact": "当前范围含全域语法义务，技术门槛阻断。",
+      "fix": "使用能覆盖同一全域语法义务的替代方法，复核完整闭包。"
+    }
+  ],
+  "release_eligibility": "blocked",
+  "release_authorization": null,
+  "evidence_reuse": {
+    "audit": "reuse-audit.json",
+    "new_cli_executions": 0,
+    "new_arithmetic_solver_queries": 0
+  }
+}

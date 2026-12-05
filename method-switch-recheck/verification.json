@@ -1,0 +1,28 @@
+{
+  "original_query": "unknown/timeout",
+  "old_cli_records_rechecked": {
+    "point": 35,
+    "fuzz": 120
+  },
+  "old_arithmetic_results_retained": 6,
+  "old_guard_partitions_retained": 4,
+  "model_cross_checks_against_original_cli_records": 155,
+  "new_cli_executions": 0,
+  "new_arithmetic_solver_queries": 0,
+  "partial": {
+    "proof": "incomplete",
+    "expanded": 6,
+    "transitions": 30,
+    "frontier": 2,
+    "decision": "insufficient_evidence",
+    "release_eligibility": "blocked"
+  },
+  "complete": {
+    "proof": "equivalent",
+    "expanded": 18,
+    "transitions": 90,
+    "frontier": 0,
+    "decision": "pass",
+    "release_eligibility": "eligible"
+  }
+}
