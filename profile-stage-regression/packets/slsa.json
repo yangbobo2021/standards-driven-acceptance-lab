@@ -1,0 +1,275 @@
+{
+  "stages": [
+    {
+      "id": "SLSA-1-a",
+      "group": "SLSA-1",
+      "profile": "slsa",
+      "stage": 1,
+      "name": "批准的消费者渠道",
+      "decision": "pass",
+      "value": "project-loopback",
+      "expected_condition": "project-loopback",
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/12/inputs/a"
+      ],
+      "finding": null,
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "SLSA-2-a",
+      "group": "SLSA-2",
+      "profile": "slsa",
+      "stage": 2,
+      "name": "消费者取得来源声明",
+      "decision": "pass",
+      "value": 200,
+      "expected_condition": 200,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/13/inputs/a",
+        "profile-stage-regression/live/observations.json#/slsa/retest_status",
+        "profile-stage-regression/live/slsa/retest-run/http/statement.headers#L1"
+      ],
+      "finding": null,
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "SLSA-3-a",
+      "group": "SLSA-3",
+      "profile": "slsa",
+      "stage": 3,
+      "name": "冻结测试可识别同名但错版本",
+      "decision": "pass",
+      "value": "computed_sha256",
+      "expected_condition": "computed_sha256",
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/14/inputs/a"
+      ],
+      "finding": null,
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "SLSA-4-a",
+      "group": "SLSA-4",
+      "profile": "slsa",
+      "stage": 4,
+      "name": "产物字节和来源 subject 绑定",
+      "decision": "pass",
+      "value": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790",
+      "expected_condition": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790",
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/15/inputs/a",
+        "profile-stage-regression/live/observations.json#/slsa/retest_subject",
+        "profile-stage-regression/live/slsa/retest-run/http/statement.body#/subject/0/digest/sha256"
+      ],
+      "finding": null,
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "SLSA-5-a",
+      "group": "SLSA-5",
+      "profile": "slsa",
+      "stage": 5,
+      "name": "实际消费者可取得而非仅内部存档",
+      "decision": "pass",
+      "value": 200,
+      "expected_condition": 200,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/16/inputs/a",
+        "profile-stage-regression/live/observations.json#/slsa/retest_status",
+        "profile-stage-regression/live/slsa/retest-run/http/statement.headers#L1"
+      ],
+      "finding": null,
+      "eligibility": "eligible"
+    },
+    {
+      "id": "SLSA-6-a",
+      "group": "SLSA-6",
+      "profile": "slsa",
+      "stage": 6,
+      "name": "沿用构建并复验原渠道",
+      "decision": "pass",
+      "value": 200,
+      "expected_condition": 200,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/17/inputs/a",
+        "profile-stage-regression/live/observations.json#/slsa/retest_status",
+        "profile-stage-regression/live/slsa/retest-run/http/statement.headers#L1"
+      ],
+      "finding": null,
+      "eligibility": "eligible"
+    }
+  ],
+  "initial_finding_and_retest": [
+    "profile-stage-regression/live/slsa/initial.json",
+    "profile-stage-regression/live/slsa/retest-run/http/statement.headers"
+  ],
+  "assessment": {
+    "schema_version": 1,
+    "case_id": "slsa-complete",
+    "profile": "slsa-1.2-build-l1",
+    "reviewer": "确定性实验回放",
+    "scope": {
+      "candidate": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790",
+      "standard": "SLSA v1.2 Build L1",
+      "environment": "批准的本机 HTTP 消费者渠道",
+      "claim": "2.0 的来源生成、绑定及分发"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "按已冻结的实验项目义务和受审范围反查。",
+      "sources": [
+        "end-to-end-check/inputs/provenance/PROJECT.md#L3"
+      ],
+      "frozen_plan": "profile-stage-regression/live/capture-plan.json",
+      "obligations": [
+        {
+          "id": "SLSA-1",
+          "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "批准的消费者渠道",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/12"
+        },
+        {
+          "id": "SLSA-2",
+          "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "消费者取得来源声明",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/13"
+        },
+        {
+          "id": "SLSA-3",
+          "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "冻结测试可识别同名但错版本",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/14"
+        },
+        {
+          "id": "SLSA-4",
+          "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "产物字节和来源 subject 绑定",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/15"
+        },
+        {
+          "id": "SLSA-5",
+          "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "实际消费者可取得而非仅内部存档",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/16"
+        },
+        {
+          "id": "SLSA-6",
+          "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "沿用构建并复验原渠道",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/17"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "SLSA-1",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/12/inputs/a"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "批准的消费者渠道",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "SLSA-2",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/13/inputs/a",
+          "profile-stage-regression/live/observations.json#/slsa/retest_status",
+          "profile-stage-regression/live/slsa/retest-run/http/statement.headers#L1"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "消费者取得来源声明",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "SLSA-3",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/14/inputs/a"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "冻结测试可识别同名但错版本",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "SLSA-4",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/15/inputs/a",
+          "profile-stage-regression/live/observations.json#/slsa/retest_subject",
+          "profile-stage-regression/live/slsa/retest-run/http/statement.body#/subject/0/digest/sha256"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "产物字节和来源 subject 绑定",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "SLSA-5",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/16/inputs/a",
+          "profile-stage-regression/live/observations.json#/slsa/retest_status",
+          "profile-stage-regression/live/slsa/retest-run/http/statement.headers#L1"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "实际消费者可取得而非仅内部存档",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "SLSA-6",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/17/inputs/a",
+          "profile-stage-regression/live/observations.json#/slsa/retest_status",
+          "profile-stage-regression/live/slsa/retest-run/http/statement.headers#L1"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "沿用构建并复验原渠道",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [],
+    "evidence_conflicts": [],
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null
+  }
+}

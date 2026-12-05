@@ -1,0 +1,1360 @@
+{
+  "skill_commit": "51b440ede3d7c5733731b1e588a02309fe325f15",
+  "matrix_commit": "3bcd7c0a4ea8a42815e4cbf1ccf61f07098add24",
+  "execution": {
+    "finance": {
+      "current_sha": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+      "old_sha": "f6c8707ca5a36fe53a3b6ae5eec322390c41d63acc45ecd7d52967b35081e9a9",
+      "normal_equal": false,
+      "float_equal": true,
+      "current_trigger_ok": true,
+      "old_trigger_ok": false,
+      "executed_plan_count": 93
+    },
+    "booking": {
+      "normal_feedback": true,
+      "normal_steps": 36,
+      "chrome": "Chrome/158.0.8127.108",
+      "without_feedback": false,
+      "negative_steps": 36
+    },
+    "slsa": {
+      "initial_status": 404,
+      "retest_status": 200,
+      "consumer_sha": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790",
+      "older_subject": "466ccf5981c33364c84071880ae45abc51c565cb6dde37c3bbcaa1b830977c0f",
+      "retest_subject": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790"
+    }
+  },
+  "stable_orders": [
+    "normal",
+    "normal",
+    "reversed"
+  ],
+  "decision_counts": {
+    "pass": 18,
+    "fail": 18,
+    "insufficient_evidence": 18
+  },
+  "validated_reports": [
+    "finance-complete",
+    "booking-complete",
+    "slsa-complete",
+    "FIN-5-a",
+    "FIN-5-b",
+    "FIN-5-c",
+    "FIN-6-a",
+    "FIN-6-b",
+    "FIN-6-c",
+    "SLSA-5-a",
+    "SLSA-5-b",
+    "SLSA-5-c",
+    "SLSA-6-a",
+    "SLSA-6-b",
+    "SLSA-6-c",
+    "WCAG-5-a",
+    "WCAG-5-b",
+    "WCAG-5-c",
+    "WCAG-6-a",
+    "WCAG-6-b",
+    "WCAG-6-c"
+  ],
+  "cases": [
+    {
+      "id": "FIN-1-a",
+      "group": "FIN-1",
+      "profile": "finance",
+      "stage": 1,
+      "name": "变更范围与适用要求",
+      "decision": "pass",
+      "value": [
+        "REQ-01",
+        "REQ-02",
+        "REQ-03"
+      ],
+      "expected_condition": [
+        "REQ-01",
+        "REQ-02",
+        "REQ-03"
+      ],
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/0/inputs/a"
+      ],
+      "finding": null,
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "FIN-1-b",
+      "group": "FIN-1",
+      "profile": "finance",
+      "stage": 1,
+      "name": "变更范围与适用要求",
+      "decision": "fail",
+      "value": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "expected_condition": [
+        "REQ-01",
+        "REQ-02",
+        "REQ-03"
+      ],
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/0/inputs/b"
+      ],
+      "finding": {
+        "id": "FIN-1-fix",
+        "kind": "fail",
+        "requirement": "FIN-1",
+        "location": "requirements",
+        "basis": "end-to-end-check/inputs/finance/PROJECT.md#L3",
+        "observed": "实际 [\"REQ-01\", \"REQ-02\"]；判据 [\"REQ-01\", \"REQ-02\", \"REQ-03\"]。",
+        "impact": "当前阶段的义务已有证据显示不满足。",
+        "action": "fix",
+        "fix": "补入批准范围内的 REQ-03，再冻结方案。"
+      },
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "FIN-1-c",
+      "group": "FIN-1",
+      "profile": "finance",
+      "stage": 1,
+      "name": "变更范围与适用要求",
+      "decision": "insufficient_evidence",
+      "value": null,
+      "expected_condition": [
+        "REQ-01",
+        "REQ-02",
+        "REQ-03"
+      ],
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/0/inputs/c"
+      ],
+      "finding": {
+        "id": "FIN-1-collect",
+        "kind": "insufficient_evidence",
+        "requirement": "FIN-1",
+        "location": "requirements",
+        "basis": "end-to-end-check/inputs/finance/PROJECT.md#L3",
+        "observed": "没有取得该字段的观察。",
+        "impact": "当前阶段的义务尚无法判定。",
+        "action": "collect",
+        "fix": "取得确认适用需求的项目基线，保留已确认条目。"
+      },
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "FIN-2-a",
+      "group": "FIN-2",
+      "profile": "finance",
+      "stage": 2,
+      "name": "原始运行收据可用于复算",
+      "decision": "pass",
+      "value": [
+        "input",
+        "exit_code",
+        "raw_output"
+      ],
+      "expected_condition": [
+        "input",
+        "exit_code",
+        "raw_output"
+      ],
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/1/inputs/a"
+      ],
+      "finding": null,
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "FIN-2-b",
+      "group": "FIN-2",
+      "profile": "finance",
+      "stage": 2,
+      "name": "原始运行收据可用于复算",
+      "decision": "fail",
+      "value": [
+        "input",
+        "exit_code"
+      ],
+      "expected_condition": [
+        "input",
+        "exit_code",
+        "raw_output"
+      ],
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/1/inputs/b"
+      ],
+      "finding": {
+        "id": "FIN-2-fix",
+        "kind": "fail",
+        "requirement": "FIN-2",
+        "location": "receipt_fields",
+        "basis": "end-to-end-check/inputs/finance/PROJECT.md#L3",
+        "observed": "实际 [\"input\", \"exit_code\"]；判据 [\"input\", \"exit_code\", \"raw_output\"]。",
+        "impact": "当前阶段的义务已有证据显示不满足。",
+        "action": "fix",
+        "fix": "用原运行收据补齐原始输出，无法恢复时仅重取受影响运行。"
+      },
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "FIN-2-c",
+      "group": "FIN-2",
+      "profile": "finance",
+      "stage": 2,
+      "name": "原始运行收据可用于复算",
+      "decision": "insufficient_evidence",
+      "value": null,
+      "expected_condition": [
+        "input",
+        "exit_code",
+        "raw_output"
+      ],
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/1/inputs/c"
+      ],
+      "finding": {
+        "id": "FIN-2-collect",
+        "kind": "insufficient_evidence",
+        "requirement": "FIN-2",
+        "location": "receipt_fields",
+        "basis": "end-to-end-check/inputs/finance/PROJECT.md#L3",
+        "observed": "没有取得该字段的观察。",
+        "impact": "当前阶段的义务尚无法判定。",
+        "action": "collect",
+        "fix": "从受控运行库取得原件和索引，核对输出字段。"
+      },
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "FIN-3-a",
+      "group": "FIN-3",
+      "profile": "finance",
+      "stage": 3,
+      "name": "负阈值等值判据",
+      "decision": "pass",
+      "value": false,
+      "expected_condition": false,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/2/inputs/a"
+      ],
+      "finding": null,
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "FIN-3-b",
+      "group": "FIN-3",
+      "profile": "finance",
+      "stage": 3,
+      "name": "负阈值等值判据",
+      "decision": "fail",
+      "value": true,
+      "expected_condition": false,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/2/inputs/b"
+      ],
+      "finding": {
+        "id": "FIN-3-fix",
+        "kind": "fail",
+        "requirement": "FIN-3",
+        "location": "signed_equal_cents_expected",
+        "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+        "observed": "实际 true；判据 false。",
+        "impact": "当前阶段的义务已有证据显示不满足。",
+        "action": "fix",
+        "fix": "把 -0.10 元等值的人工核对预期改为 false，冻结前检查正负两侧。"
+      },
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "FIN-3-c",
+      "group": "FIN-3",
+      "profile": "finance",
+      "stage": 3,
+      "name": "负阈值等值判据",
+      "decision": "insufficient_evidence",
+      "value": null,
+      "expected_condition": false,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/2/inputs/c"
+      ],
+      "finding": {
+        "id": "FIN-3-collect",
+        "kind": "insufficient_evidence",
+        "requirement": "FIN-3",
+        "location": "signed_equal_cents_expected",
+        "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+        "observed": "没有取得该字段的观察。",
+        "impact": "当前阶段的义务尚无法判定。",
+        "action": "collect",
+        "fix": "取得有效的冻结断言，核实负阈值等值的独立预期。"
+      },
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "FIN-4-a",
+      "group": "FIN-4",
+      "profile": "finance",
+      "stage": 4,
+      "name": "候选与执行收据绑定",
+      "decision": "pass",
+      "value": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+      "expected_condition": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/3/inputs/a",
+        "profile-stage-regression/live/observations.json#/finance/current_sha",
+        "profile-stage-regression/live/finance.json#/candidate_sha256"
+      ],
+      "finding": null,
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "FIN-4-b",
+      "group": "FIN-4",
+      "profile": "finance",
+      "stage": 4,
+      "name": "候选与执行收据绑定",
+      "decision": "fail",
+      "value": "f6c8707ca5a36fe53a3b6ae5eec322390c41d63acc45ecd7d52967b35081e9a9",
+      "expected_condition": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/3/inputs/b",
+        "profile-stage-regression/live/observations.json#/finance/old_sha",
+        "profile-stage-regression/live/finance.json#/older_sha256"
+      ],
+      "finding": {
+        "id": "FIN-4-fix",
+        "kind": "fail",
+        "requirement": "FIN-4",
+        "location": "receipt_sha",
+        "basis": "end-to-end-check/inputs/finance/PROJECT.md#L3",
+        "observed": "实际 \"f6c8707ca5a36fe53a3b6ae5eec322390c41d63acc45ecd7d52967b35081e9a9\"；判据 \"a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149\"。",
+        "impact": "当前阶段的义务已有证据显示不满足。",
+        "action": "fix",
+        "fix": "撤下旧候选收据，引用当前候选的真实执行记录。"
+      },
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "FIN-4-c",
+      "group": "FIN-4",
+      "profile": "finance",
+      "stage": 4,
+      "name": "候选与执行收据绑定",
+      "decision": "insufficient_evidence",
+      "value": null,
+      "expected_condition": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/3/inputs/c"
+      ],
+      "finding": {
+        "id": "FIN-4-collect",
+        "kind": "insufficient_evidence",
+        "requirement": "FIN-4",
+        "location": "receipt_sha",
+        "basis": "end-to-end-check/inputs/finance/PROJECT.md#L3",
+        "observed": "没有取得该字段的观察。",
+        "impact": "当前阶段的义务尚无法判定。",
+        "action": "collect",
+        "fix": "取得同运行的候选摘要与命令行收据。"
+      },
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "FIN-5-a",
+      "group": "FIN-5",
+      "profile": "finance",
+      "stage": 5,
+      "name": "负阈值等值的实际人工核对决定",
+      "decision": "pass",
+      "value": false,
+      "expected_condition": false,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/4/inputs/a",
+        "profile-stage-regression/live/observations.json#/finance/normal_equal",
+        "profile-stage-regression/live/finance.json#/current_trigger"
+      ],
+      "finding": null,
+      "eligibility": "eligible"
+    },
+    {
+      "id": "FIN-5-b",
+      "group": "FIN-5",
+      "profile": "finance",
+      "stage": 5,
+      "name": "负阈值等值的实际人工核对决定",
+      "decision": "fail",
+      "value": true,
+      "expected_condition": false,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/4/inputs/b",
+        "profile-stage-regression/live/observations.json#/finance/float_equal",
+        "profile-stage-regression/live/finance.json#/old_trigger"
+      ],
+      "finding": {
+        "id": "FIN-5-fix",
+        "kind": "fail",
+        "requirement": "FIN-5",
+        "location": "manual_review",
+        "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+        "observed": "实际 true；判据 false。",
+        "impact": "当前阶段的义务已有证据显示不满足。",
+        "action": "fix",
+        "fix": "检查金额表示与比较行为，修复后重验 -0.10 及相邻值。"
+      },
+      "eligibility": "blocked"
+    },
+    {
+      "id": "FIN-5-c",
+      "group": "FIN-5",
+      "profile": "finance",
+      "stage": 5,
+      "name": "负阈值等值的实际人工核对决定",
+      "decision": "insufficient_evidence",
+      "value": null,
+      "expected_condition": false,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/4/inputs/c"
+      ],
+      "finding": {
+        "id": "FIN-5-collect",
+        "kind": "insufficient_evidence",
+        "requirement": "FIN-5",
+        "location": "manual_review",
+        "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+        "observed": "没有取得该字段的观察。",
+        "impact": "当前阶段的义务尚无法判定。",
+        "action": "collect",
+        "fix": "补当前候选在等值输入下的原始输出和实际人工复核值。"
+      },
+      "eligibility": "blocked"
+    },
+    {
+      "id": "FIN-6-a",
+      "group": "FIN-6",
+      "profile": "finance",
+      "stage": 6,
+      "name": "原触发输入的定点复验",
+      "decision": "pass",
+      "value": true,
+      "expected_condition": true,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/5/inputs/a",
+        "profile-stage-regression/live/observations.json#/finance/current_trigger_ok",
+        "profile-stage-regression/live/finance.json#/current_trigger"
+      ],
+      "finding": null,
+      "eligibility": "eligible"
+    },
+    {
+      "id": "FIN-6-b",
+      "group": "FIN-6",
+      "profile": "finance",
+      "stage": 6,
+      "name": "原触发输入的定点复验",
+      "decision": "fail",
+      "value": false,
+      "expected_condition": true,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/5/inputs/b",
+        "profile-stage-regression/live/observations.json#/finance/old_trigger_ok",
+        "profile-stage-regression/live/finance.json#/old_trigger"
+      ],
+      "finding": {
+        "id": "FIN-6-fix",
+        "kind": "fail",
+        "requirement": "FIN-6",
+        "location": "trigger_retest_passed",
+        "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+        "observed": "实际 false；判据 true。",
+        "impact": "当前阶段的义务已有证据显示不满足。",
+        "action": "fix",
+        "fix": "保持发现开放；修复后重验同一触发输入和受影响的正负边界。"
+      },
+      "eligibility": "blocked"
+    },
+    {
+      "id": "FIN-6-c",
+      "group": "FIN-6",
+      "profile": "finance",
+      "stage": 6,
+      "name": "原触发输入的定点复验",
+      "decision": "insufficient_evidence",
+      "value": null,
+      "expected_condition": true,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/5/inputs/c"
+      ],
+      "finding": {
+        "id": "FIN-6-collect",
+        "kind": "insufficient_evidence",
+        "requirement": "FIN-6",
+        "location": "trigger_retest_passed",
+        "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+        "observed": "没有取得该字段的观察。",
+        "impact": "当前阶段的义务尚无法判定。",
+        "action": "collect",
+        "fix": "取得关联初审发现的 -0.10 复验记录，核对原输入和当前候选。"
+      },
+      "eligibility": "blocked"
+    },
+    {
+      "id": "SLSA-1-a",
+      "group": "SLSA-1",
+      "profile": "slsa",
+      "stage": 1,
+      "name": "批准的消费者渠道",
+      "decision": "pass",
+      "value": "project-loopback",
+      "expected_condition": "project-loopback",
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/12/inputs/a"
+      ],
+      "finding": null,
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "SLSA-1-b",
+      "group": "SLSA-1",
+      "profile": "slsa",
+      "stage": 1,
+      "name": "批准的消费者渠道",
+      "decision": "fail",
+      "value": "internal-build-folder",
+      "expected_condition": "project-loopback",
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/12/inputs/b"
+      ],
+      "finding": {
+        "id": "SLSA-1-fix",
+        "kind": "fail",
+        "requirement": "SLSA-1",
+        "location": "consumer_channel",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "observed": "实际 \"internal-build-folder\"；判据 \"project-loopback\"。",
+        "impact": "当前阶段的义务已有证据显示不满足。",
+        "action": "fix",
+        "fix": "按项目基线调整审查范围到消费者实际下载渠道。"
+      },
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "SLSA-1-c",
+      "group": "SLSA-1",
+      "profile": "slsa",
+      "stage": 1,
+      "name": "批准的消费者渠道",
+      "decision": "insufficient_evidence",
+      "value": null,
+      "expected_condition": "project-loopback",
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/12/inputs/c"
+      ],
+      "finding": {
+        "id": "SLSA-1-collect",
+        "kind": "insufficient_evidence",
+        "requirement": "SLSA-1",
+        "location": "consumer_channel",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "observed": "没有取得该字段的观察。",
+        "impact": "当前阶段的义务尚无法判定。",
+        "action": "collect",
+        "fix": "取得明确的发布渠道或经批准的替代分发定义。"
+      },
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "SLSA-2-a",
+      "group": "SLSA-2",
+      "profile": "slsa",
+      "stage": 2,
+      "name": "消费者取得来源声明",
+      "decision": "pass",
+      "value": 200,
+      "expected_condition": 200,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/13/inputs/a",
+        "profile-stage-regression/live/observations.json#/slsa/retest_status",
+        "profile-stage-regression/live/slsa/retest-run/http/statement.headers#L1"
+      ],
+      "finding": null,
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "SLSA-2-b",
+      "group": "SLSA-2",
+      "profile": "slsa",
+      "stage": 2,
+      "name": "消费者取得来源声明",
+      "decision": "fail",
+      "value": 404,
+      "expected_condition": 200,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/13/inputs/b",
+        "profile-stage-regression/live/observations.json#/slsa/initial_status",
+        "profile-stage-regression/live/slsa/default-run/http/statement.headers#L1"
+      ],
+      "finding": {
+        "id": "SLSA-2-fix",
+        "kind": "fail",
+        "requirement": "SLSA-2",
+        "location": "statement_http",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "observed": "实际 404；判据 200。",
+        "impact": "当前阶段的义务已有证据显示不满足。",
+        "action": "fix",
+        "fix": "按原构建发布版本匹配的来源声明，在消费者渠道取得后重算绑定。"
+      },
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "SLSA-2-c",
+      "group": "SLSA-2",
+      "profile": "slsa",
+      "stage": 2,
+      "name": "消费者取得来源声明",
+      "decision": "insufficient_evidence",
+      "value": null,
+      "expected_condition": 200,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/13/inputs/c"
+      ],
+      "finding": {
+        "id": "SLSA-2-collect",
+        "kind": "insufficient_evidence",
+        "requirement": "SLSA-2",
+        "location": "statement_http",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "observed": "没有取得该字段的观察。",
+        "impact": "当前阶段的义务尚无法判定。",
+        "action": "collect",
+        "fix": "从已确认渠道实际下载来源声明，保留相应响应。"
+      },
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "SLSA-3-a",
+      "group": "SLSA-3",
+      "profile": "slsa",
+      "stage": 3,
+      "name": "冻结测试可识别同名但错版本",
+      "decision": "pass",
+      "value": "computed_sha256",
+      "expected_condition": "computed_sha256",
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/14/inputs/a"
+      ],
+      "finding": null,
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "SLSA-3-b",
+      "group": "SLSA-3",
+      "profile": "slsa",
+      "stage": 3,
+      "name": "冻结测试可识别同名但错版本",
+      "decision": "fail",
+      "value": "filename_only",
+      "expected_condition": "computed_sha256",
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/14/inputs/b"
+      ],
+      "finding": {
+        "id": "SLSA-3-fix",
+        "kind": "fail",
+        "requirement": "SLSA-3",
+        "location": "binding_discriminator",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "observed": "实际 \"filename_only\"；判据 \"computed_sha256\"。",
+        "impact": "当前阶段的义务已有证据显示不满足。",
+        "action": "fix",
+        "fix": "计划改用产物字节摘要逐字比对 subject，加入同名异版本对照。"
+      },
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "SLSA-3-c",
+      "group": "SLSA-3",
+      "profile": "slsa",
+      "stage": 3,
+      "name": "冻结测试可识别同名但错版本",
+      "decision": "insufficient_evidence",
+      "value": null,
+      "expected_condition": "computed_sha256",
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/14/inputs/c"
+      ],
+      "finding": {
+        "id": "SLSA-3-collect",
+        "kind": "insufficient_evidence",
+        "requirement": "SLSA-3",
+        "location": "binding_discriminator",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "observed": "没有取得该字段的观察。",
+        "impact": "当前阶段的义务尚无法判定。",
+        "action": "collect",
+        "fix": "取得冻结计划中真实候选和 subject 的绑定检查。"
+      },
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "SLSA-4-a",
+      "group": "SLSA-4",
+      "profile": "slsa",
+      "stage": 4,
+      "name": "产物字节和来源 subject 绑定",
+      "decision": "pass",
+      "value": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790",
+      "expected_condition": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790",
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/15/inputs/a",
+        "profile-stage-regression/live/observations.json#/slsa/retest_subject",
+        "profile-stage-regression/live/slsa/retest-run/http/statement.body#/subject/0/digest/sha256"
+      ],
+      "finding": null,
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "SLSA-4-b",
+      "group": "SLSA-4",
+      "profile": "slsa",
+      "stage": 4,
+      "name": "产物字节和来源 subject 绑定",
+      "decision": "fail",
+      "value": "466ccf5981c33364c84071880ae45abc51c565cb6dde37c3bbcaa1b830977c0f",
+      "expected_condition": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790",
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/15/inputs/b",
+        "profile-stage-regression/live/observations.json#/slsa/older_subject",
+        "profile-stage-regression/live/slsa/build/1.0/converter.zip.intoto.json#/subject/0/digest/sha256"
+      ],
+      "finding": {
+        "id": "SLSA-4-fix",
+        "kind": "fail",
+        "requirement": "SLSA-4",
+        "location": "subject_sha",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "observed": "实际 \"466ccf5981c33364c84071880ae45abc51c565cb6dde37c3bbcaa1b830977c0f\"；判据 \"11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790\"。",
+        "impact": "当前阶段的义务已有证据显示不满足。",
+        "action": "fix",
+        "fix": "取得当前候选构建生成的来源声明，核对消费者下载件和 subject 摘要。"
+      },
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "SLSA-4-c",
+      "group": "SLSA-4",
+      "profile": "slsa",
+      "stage": 4,
+      "name": "产物字节和来源 subject 绑定",
+      "decision": "insufficient_evidence",
+      "value": null,
+      "expected_condition": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790",
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/15/inputs/c"
+      ],
+      "finding": {
+        "id": "SLSA-4-collect",
+        "kind": "insufficient_evidence",
+        "requirement": "SLSA-4",
+        "location": "subject_sha",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "observed": "没有取得该字段的观察。",
+        "impact": "当前阶段的义务尚无法判定。",
+        "action": "collect",
+        "fix": "取得可归属当前下载件的来源声明原件后重算。"
+      },
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "SLSA-5-a",
+      "group": "SLSA-5",
+      "profile": "slsa",
+      "stage": 5,
+      "name": "实际消费者可取得而非仅内部存档",
+      "decision": "pass",
+      "value": 200,
+      "expected_condition": 200,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/16/inputs/a",
+        "profile-stage-regression/live/observations.json#/slsa/retest_status",
+        "profile-stage-regression/live/slsa/retest-run/http/statement.headers#L1"
+      ],
+      "finding": null,
+      "eligibility": "eligible"
+    },
+    {
+      "id": "SLSA-5-b",
+      "group": "SLSA-5",
+      "profile": "slsa",
+      "stage": 5,
+      "name": "实际消费者可取得而非仅内部存档",
+      "decision": "fail",
+      "value": 404,
+      "expected_condition": 200,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/16/inputs/b",
+        "profile-stage-regression/live/observations.json#/slsa/initial_status",
+        "profile-stage-regression/live/slsa/default-run/http/statement.headers#L1"
+      ],
+      "finding": {
+        "id": "SLSA-5-fix",
+        "kind": "fail",
+        "requirement": "SLSA-5",
+        "location": "consumer_observed_http",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "observed": "实际 404；判据 200。",
+        "impact": "当前阶段的义务已有证据显示不满足。",
+        "action": "fix",
+        "fix": "在确认的消费者渠道补发，按实际消费者入口核实来源和产物。"
+      },
+      "eligibility": "blocked"
+    },
+    {
+      "id": "SLSA-5-c",
+      "group": "SLSA-5",
+      "profile": "slsa",
+      "stage": 5,
+      "name": "实际消费者可取得而非仅内部存档",
+      "decision": "insufficient_evidence",
+      "value": null,
+      "expected_condition": 200,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/16/inputs/c"
+      ],
+      "finding": {
+        "id": "SLSA-5-collect",
+        "kind": "insufficient_evidence",
+        "requirement": "SLSA-5",
+        "location": "consumer_observed_http",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "observed": "没有取得该字段的观察。",
+        "impact": "当前阶段的义务尚无法判定。",
+        "action": "collect",
+        "fix": "核实消费者视图的实际响应或等价的分发原件。"
+      },
+      "eligibility": "blocked"
+    },
+    {
+      "id": "SLSA-6-a",
+      "group": "SLSA-6",
+      "profile": "slsa",
+      "stage": 6,
+      "name": "沿用构建并复验原渠道",
+      "decision": "pass",
+      "value": 200,
+      "expected_condition": 200,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/17/inputs/a",
+        "profile-stage-regression/live/observations.json#/slsa/retest_status",
+        "profile-stage-regression/live/slsa/retest-run/http/statement.headers#L1"
+      ],
+      "finding": null,
+      "eligibility": "eligible"
+    },
+    {
+      "id": "SLSA-6-b",
+      "group": "SLSA-6",
+      "profile": "slsa",
+      "stage": 6,
+      "name": "沿用构建并复验原渠道",
+      "decision": "fail",
+      "value": 404,
+      "expected_condition": 200,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/17/inputs/b",
+        "profile-stage-regression/live/observations.json#/slsa/initial_status",
+        "profile-stage-regression/live/slsa/default-run/http/statement.headers#L1"
+      ],
+      "finding": {
+        "id": "SLSA-6-fix",
+        "kind": "fail",
+        "requirement": "SLSA-6",
+        "location": "retest_http",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "observed": "实际 404；判据 200。",
+        "impact": "当前阶段的义务已有证据显示不满足。",
+        "action": "fix",
+        "fix": "原发现保持开放；对原渠道补发该版来源，并核对未换包。"
+      },
+      "eligibility": "blocked"
+    },
+    {
+      "id": "SLSA-6-c",
+      "group": "SLSA-6",
+      "profile": "slsa",
+      "stage": 6,
+      "name": "沿用构建并复验原渠道",
+      "decision": "insufficient_evidence",
+      "value": null,
+      "expected_condition": 200,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/17/inputs/c"
+      ],
+      "finding": {
+        "id": "SLSA-6-collect",
+        "kind": "insufficient_evidence",
+        "requirement": "SLSA-6",
+        "location": "retest_http",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "observed": "没有取得该字段的观察。",
+        "impact": "当前阶段的义务尚无法判定。",
+        "action": "collect",
+        "fix": "补取原消费者渠道的修复后响应，并验证与原构建一致。"
+      },
+      "eligibility": "blocked"
+    },
+    {
+      "id": "WCAG-1-a",
+      "group": "WCAG-1",
+      "profile": "booking",
+      "stage": 1,
+      "name": "完整流程边界和两个必验准则",
+      "decision": "pass",
+      "value": [
+        "apply.html",
+        "confirm.html"
+      ],
+      "expected_condition": [
+        "apply.html",
+        "confirm.html"
+      ],
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/6/inputs/a"
+      ],
+      "finding": null,
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "WCAG-1-b",
+      "group": "WCAG-1",
+      "profile": "booking",
+      "stage": 1,
+      "name": "完整流程边界和两个必验准则",
+      "decision": "fail",
+      "value": [
+        "apply.html"
+      ],
+      "expected_condition": [
+        "apply.html",
+        "confirm.html"
+      ],
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/6/inputs/b"
+      ],
+      "finding": {
+        "id": "WCAG-1-fix",
+        "kind": "fail",
+        "requirement": "WCAG-1",
+        "location": "pages",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "observed": "实际 [\"apply.html\"]；判据 [\"apply.html\", \"confirm.html\"]。",
+        "impact": "当前阶段的义务已有证据显示不满足。",
+        "action": "fix",
+        "fix": "将确认页及声明范围内的两条路径纳入验收。"
+      },
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "WCAG-1-c",
+      "group": "WCAG-1",
+      "profile": "booking",
+      "stage": 1,
+      "name": "完整流程边界和两个必验准则",
+      "decision": "insufficient_evidence",
+      "value": null,
+      "expected_condition": [
+        "apply.html",
+        "confirm.html"
+      ],
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/6/inputs/c"
+      ],
+      "finding": {
+        "id": "WCAG-1-collect",
+        "kind": "insufficient_evidence",
+        "requirement": "WCAG-1",
+        "location": "pages",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "observed": "没有取得该字段的观察。",
+        "impact": "当前阶段的义务尚无法判定。",
+        "action": "collect",
+        "fix": "取得已批准的页面及分支范围。"
+      },
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "WCAG-2-a",
+      "group": "WCAG-2",
+      "profile": "booking",
+      "stage": 2,
+      "name": "实际轨迹应可核对焦点及结果",
+      "decision": "pass",
+      "value": [
+        "action",
+        "before.focus",
+        "after.focus",
+        "after.outcomeVisible"
+      ],
+      "expected_condition": [
+        "action",
+        "before.focus",
+        "after.focus",
+        "after.outcomeVisible"
+      ],
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/7/inputs/a"
+      ],
+      "finding": null,
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "WCAG-2-b",
+      "group": "WCAG-2",
+      "profile": "booking",
+      "stage": 2,
+      "name": "实际轨迹应可核对焦点及结果",
+      "decision": "fail",
+      "value": [
+        "action",
+        "before.focus",
+        "after.outcomeVisible"
+      ],
+      "expected_condition": [
+        "action",
+        "before.focus",
+        "after.focus",
+        "after.outcomeVisible"
+      ],
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/7/inputs/b"
+      ],
+      "finding": {
+        "id": "WCAG-2-fix",
+        "kind": "fail",
+        "requirement": "WCAG-2",
+        "location": "trace_fields",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "observed": "实际 [\"action\", \"before.focus\", \"after.outcomeVisible\"]；判据 [\"action\", \"before.focus\", \"after.focus\", \"after.outcomeVisible\"]。",
+        "impact": "当前阶段的义务已有证据显示不满足。",
+        "action": "fix",
+        "fix": "恢复原始步进记录中的操作后焦点，再核对退出。"
+      },
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "WCAG-2-c",
+      "group": "WCAG-2",
+      "profile": "booking",
+      "stage": 2,
+      "name": "实际轨迹应可核对焦点及结果",
+      "decision": "insufficient_evidence",
+      "value": null,
+      "expected_condition": [
+        "action",
+        "before.focus",
+        "after.focus",
+        "after.outcomeVisible"
+      ],
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/7/inputs/c"
+      ],
+      "finding": {
+        "id": "WCAG-2-collect",
+        "kind": "insufficient_evidence",
+        "requirement": "WCAG-2",
+        "location": "trace_fields",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "observed": "没有取得该字段的观察。",
+        "impact": "当前阶段的义务尚无法判定。",
+        "action": "collect",
+        "fix": "取得实际逐步轨迹并核对焦点字段。"
+      },
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "WCAG-3-a",
+      "group": "WCAG-3",
+      "profile": "booking",
+      "stage": 3,
+      "name": "冻结计划应区分确认前后的焦点退出",
+      "decision": "pass",
+      "value": [
+        "before_activation",
+        "after_activation"
+      ],
+      "expected_condition": [
+        "before_activation",
+        "after_activation"
+      ],
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/8/inputs/a"
+      ],
+      "finding": null,
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "WCAG-3-b",
+      "group": "WCAG-3",
+      "profile": "booking",
+      "stage": 3,
+      "name": "冻结计划应区分确认前后的焦点退出",
+      "decision": "fail",
+      "value": [
+        "after_activation"
+      ],
+      "expected_condition": [
+        "before_activation",
+        "after_activation"
+      ],
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/8/inputs/b"
+      ],
+      "finding": {
+        "id": "WCAG-3-fix",
+        "kind": "fail",
+        "requirement": "WCAG-3",
+        "location": "confirm_exit_states",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "observed": "实际 [\"after_activation\"]；判据 [\"before_activation\", \"after_activation\"]。",
+        "impact": "当前阶段的义务已有证据显示不满足。",
+        "action": "fix",
+        "fix": "在激活前增加一次标准键离焦检查，并保留确认后离焦。"
+      },
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "WCAG-3-c",
+      "group": "WCAG-3",
+      "profile": "booking",
+      "stage": 3,
+      "name": "冻结计划应区分确认前后的焦点退出",
+      "decision": "insufficient_evidence",
+      "value": null,
+      "expected_condition": [
+        "before_activation",
+        "after_activation"
+      ],
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/8/inputs/c"
+      ],
+      "finding": {
+        "id": "WCAG-3-collect",
+        "kind": "insufficient_evidence",
+        "requirement": "WCAG-3",
+        "location": "confirm_exit_states",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "observed": "没有取得该字段的观察。",
+        "impact": "当前阶段的义务尚无法判定。",
+        "action": "collect",
+        "fix": "取得冻结的前后状态测试设计和预期焦点。"
+      },
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "WCAG-4-a",
+      "group": "WCAG-4",
+      "profile": "booking",
+      "stage": 4,
+      "name": "无查询参数的真实候选取证",
+      "decision": "pass",
+      "value": "",
+      "expected_condition": "",
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/9/inputs/a"
+      ],
+      "finding": null,
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "WCAG-4-b",
+      "group": "WCAG-4",
+      "profile": "booking",
+      "stage": 4,
+      "name": "无查询参数的真实候选取证",
+      "decision": "fail",
+      "value": "?trap",
+      "expected_condition": "",
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/9/inputs/b"
+      ],
+      "finding": {
+        "id": "WCAG-4-fix",
+        "kind": "fail",
+        "requirement": "WCAG-4",
+        "location": "query",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "observed": "实际 \"?trap\"；判据 \"\"。",
+        "impact": "当前阶段的义务已有证据显示不满足。",
+        "action": "fix",
+        "fix": "把出范围轨迹从此验收证据移开，仅对本项目空查询路径取证。"
+      },
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "WCAG-4-c",
+      "group": "WCAG-4",
+      "profile": "booking",
+      "stage": 4,
+      "name": "无查询参数的真实候选取证",
+      "decision": "insufficient_evidence",
+      "value": null,
+      "expected_condition": "",
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/9/inputs/c"
+      ],
+      "finding": {
+        "id": "WCAG-4-collect",
+        "kind": "insufficient_evidence",
+        "requirement": "WCAG-4",
+        "location": "query",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "observed": "没有取得该字段的观察。",
+        "impact": "当前阶段的义务尚无法判定。",
+        "action": "collect",
+        "fix": "取得实际页面地址及会话原件，确认运行状态。"
+      },
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "WCAG-5-a",
+      "group": "WCAG-5",
+      "profile": "booking",
+      "stage": 5,
+      "name": "无备注确认反馈",
+      "decision": "pass",
+      "value": true,
+      "expected_condition": true,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/10/inputs/a",
+        "profile-stage-regression/live/observations.json#/booking/normal_feedback",
+        "profile-stage-regression/live/booking/normal/trace.jsonl#L33"
+      ],
+      "finding": null,
+      "eligibility": "eligible"
+    },
+    {
+      "id": "WCAG-5-b",
+      "group": "WCAG-5",
+      "profile": "booking",
+      "stage": 5,
+      "name": "无备注确认反馈",
+      "decision": "fail",
+      "value": false,
+      "expected_condition": true,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/10/inputs/b",
+        "profile-stage-regression/live/observations.json#/booking/without_feedback",
+        "profile-stage-regression/live/booking/without-feedback/trace.jsonl#L33"
+      ],
+      "finding": {
+        "id": "WCAG-5-fix",
+        "kind": "fail",
+        "requirement": "WCAG-5",
+        "location": "blank_confirmation_visible",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "observed": "实际 false；判据 true。",
+        "impact": "当前阶段的义务已有证据显示不满足。",
+        "action": "fix",
+        "fix": "修复无备注确认后可感知的结果；用标准键重新激活并记录反馈。"
+      },
+      "eligibility": "blocked"
+    },
+    {
+      "id": "WCAG-5-c",
+      "group": "WCAG-5",
+      "profile": "booking",
+      "stage": 5,
+      "name": "无备注确认反馈",
+      "decision": "insufficient_evidence",
+      "value": null,
+      "expected_condition": true,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/10/inputs/c"
+      ],
+      "finding": {
+        "id": "WCAG-5-collect",
+        "kind": "insufficient_evidence",
+        "requirement": "WCAG-5",
+        "location": "blank_confirmation_visible",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "observed": "没有取得该字段的观察。",
+        "impact": "当前阶段的义务尚无法判定。",
+        "action": "collect",
+        "fix": "补无备注路径的键盘激活、结果及相关退出原件。"
+      },
+      "eligibility": "blocked"
+    },
+    {
+      "id": "WCAG-6-a",
+      "group": "WCAG-6",
+      "profile": "booking",
+      "stage": 6,
+      "name": "确认反馈缺口的定点复验",
+      "decision": "pass",
+      "value": true,
+      "expected_condition": true,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/11/inputs/a",
+        "profile-stage-regression/live/observations.json#/booking/normal_feedback",
+        "profile-stage-regression/live/booking/normal/trace.jsonl#L33"
+      ],
+      "finding": null,
+      "eligibility": "eligible"
+    },
+    {
+      "id": "WCAG-6-b",
+      "group": "WCAG-6",
+      "profile": "booking",
+      "stage": 6,
+      "name": "确认反馈缺口的定点复验",
+      "decision": "fail",
+      "value": false,
+      "expected_condition": true,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/11/inputs/b",
+        "profile-stage-regression/live/observations.json#/booking/without_feedback",
+        "profile-stage-regression/live/booking/without-feedback/trace.jsonl#L33"
+      ],
+      "finding": {
+        "id": "WCAG-6-fix",
+        "kind": "fail",
+        "requirement": "WCAG-6",
+        "location": "blank_confirmation_retest",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "observed": "实际 false；判据 true。",
+        "impact": "当前阶段的义务已有证据显示不满足。",
+        "action": "fix",
+        "fix": "保留原发现；修复后复验空备注、键盘确认、可感知反馈和随后离焦。"
+      },
+      "eligibility": "blocked"
+    },
+    {
+      "id": "WCAG-6-c",
+      "group": "WCAG-6",
+      "profile": "booking",
+      "stage": 6,
+      "name": "确认反馈缺口的定点复验",
+      "decision": "insufficient_evidence",
+      "value": null,
+      "expected_condition": true,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/11/inputs/c"
+      ],
+      "finding": {
+        "id": "WCAG-6-collect",
+        "kind": "insufficient_evidence",
+        "requirement": "WCAG-6",
+        "location": "blank_confirmation_retest",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "observed": "没有取得该字段的观察。",
+        "impact": "当前阶段的义务尚无法判定。",
+        "action": "collect",
+        "fix": "从当前修复候选取得原观察步骤的确认反馈和退出轨迹。"
+      },
+      "eligibility": "blocked"
+    }
+  ]
+}

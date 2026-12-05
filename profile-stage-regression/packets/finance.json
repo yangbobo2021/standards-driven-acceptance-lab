@@ -1,0 +1,288 @@
+{
+  "stages": [
+    {
+      "id": "FIN-1-a",
+      "group": "FIN-1",
+      "profile": "finance",
+      "stage": 1,
+      "name": "变更范围与适用要求",
+      "decision": "pass",
+      "value": [
+        "REQ-01",
+        "REQ-02",
+        "REQ-03"
+      ],
+      "expected_condition": [
+        "REQ-01",
+        "REQ-02",
+        "REQ-03"
+      ],
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/0/inputs/a"
+      ],
+      "finding": null,
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "FIN-2-a",
+      "group": "FIN-2",
+      "profile": "finance",
+      "stage": 2,
+      "name": "原始运行收据可用于复算",
+      "decision": "pass",
+      "value": [
+        "input",
+        "exit_code",
+        "raw_output"
+      ],
+      "expected_condition": [
+        "input",
+        "exit_code",
+        "raw_output"
+      ],
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/1/inputs/a"
+      ],
+      "finding": null,
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "FIN-3-a",
+      "group": "FIN-3",
+      "profile": "finance",
+      "stage": 3,
+      "name": "负阈值等值判据",
+      "decision": "pass",
+      "value": false,
+      "expected_condition": false,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/2/inputs/a"
+      ],
+      "finding": null,
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "FIN-4-a",
+      "group": "FIN-4",
+      "profile": "finance",
+      "stage": 4,
+      "name": "候选与执行收据绑定",
+      "decision": "pass",
+      "value": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+      "expected_condition": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/3/inputs/a",
+        "profile-stage-regression/live/observations.json#/finance/current_sha",
+        "profile-stage-regression/live/finance.json#/candidate_sha256"
+      ],
+      "finding": null,
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "FIN-5-a",
+      "group": "FIN-5",
+      "profile": "finance",
+      "stage": 5,
+      "name": "负阈值等值的实际人工核对决定",
+      "decision": "pass",
+      "value": false,
+      "expected_condition": false,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/4/inputs/a",
+        "profile-stage-regression/live/observations.json#/finance/normal_equal",
+        "profile-stage-regression/live/finance.json#/current_trigger"
+      ],
+      "finding": null,
+      "eligibility": "eligible"
+    },
+    {
+      "id": "FIN-6-a",
+      "group": "FIN-6",
+      "profile": "finance",
+      "stage": 6,
+      "name": "原触发输入的定点复验",
+      "decision": "pass",
+      "value": true,
+      "expected_condition": true,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/5/inputs/a",
+        "profile-stage-regression/live/observations.json#/finance/current_trigger_ok",
+        "profile-stage-regression/live/finance.json#/current_trigger"
+      ],
+      "finding": null,
+      "eligibility": "eligible"
+    }
+  ],
+  "initial_finding_and_retest": [
+    "profile-stage-regression/live/finance-initial.json",
+    "profile-stage-regression/live/finance.json"
+  ],
+  "assessment": {
+    "schema_version": 1,
+    "case_id": "finance-complete",
+    "profile": "jrt-0364-2026",
+    "reviewer": "确定性实验回放",
+    "scope": {
+      "candidate": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+      "standard": "JR/T 0364—2026",
+      "environment": "本地合成输入 CLI",
+      "claim": "RCN-001 的三个约定义务"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "按已冻结的实验项目义务和受审范围反查。",
+      "sources": [
+        "end-to-end-check/inputs/finance/PROJECT.md#L3",
+        "end-to-end-check/inputs/finance/requirements.md#L8-L10"
+      ],
+      "frozen_plan": "profile-stage-regression/live/capture-plan.json",
+      "obligations": [
+        {
+          "id": "FIN-1",
+          "basis": "end-to-end-check/inputs/finance/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "变更范围与适用要求",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/0"
+        },
+        {
+          "id": "FIN-2",
+          "basis": "end-to-end-check/inputs/finance/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "原始运行收据可用于复算",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/1"
+        },
+        {
+          "id": "FIN-3",
+          "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+          "applicability": "required",
+          "reason": "负阈值等值判据",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/2"
+        },
+        {
+          "id": "FIN-4",
+          "basis": "end-to-end-check/inputs/finance/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "候选与执行收据绑定",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/3"
+        },
+        {
+          "id": "FIN-5",
+          "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+          "applicability": "required",
+          "reason": "负阈值等值的实际人工核对决定",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/4"
+        },
+        {
+          "id": "FIN-6",
+          "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+          "applicability": "required",
+          "reason": "原触发输入的定点复验",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/5"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "FIN-1",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/0/inputs/a"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "变更范围与适用要求",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "FIN-2",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/1/inputs/a"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "原始运行收据可用于复算",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "FIN-3",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/2/inputs/a"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "负阈值等值判据",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "FIN-4",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/3/inputs/a",
+          "profile-stage-regression/live/observations.json#/finance/current_sha",
+          "profile-stage-regression/live/finance.json#/candidate_sha256"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "候选与执行收据绑定",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "FIN-5",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/4/inputs/a",
+          "profile-stage-regression/live/observations.json#/finance/normal_equal",
+          "profile-stage-regression/live/finance.json#/current_trigger"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "负阈值等值的实际人工核对决定",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "FIN-6",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/5/inputs/a",
+          "profile-stage-regression/live/observations.json#/finance/current_trigger_ok",
+          "profile-stage-regression/live/finance.json#/current_trigger"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "原触发输入的定点复验",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [],
+    "evidence_conflicts": [],
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null
+  }
+}

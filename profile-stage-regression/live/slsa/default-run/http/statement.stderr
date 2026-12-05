@@ -1,0 +1,18 @@
+*   Trying 127.0.0.1:58489...
+* Connected to 127.0.0.1 (127.0.0.1) port 58489
+> GET /converter.zip.intoto.json HTTP/1.1
+> Host: 127.0.0.1:58489
+> User-Agent: curl/8.7.1
+> Accept: */*
+> 
+* Request completely sent off
+* HTTP 1.0, assume close after body
+< HTTP/1.0 404 File not found
+< Server: SimpleHTTP/0.6 Python/3.14.2
+< Date: Sat, 05 Dec 2026 08:49:22 GMT
+< Connection: close
+< Content-Type: text/html;charset=utf-8
+< Content-Length: 460
+< 
+{ [460 bytes data]
+* Closing connection

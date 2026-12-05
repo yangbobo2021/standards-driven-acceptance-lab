@@ -1,0 +1,68 @@
+{
+  "runId": "normal",
+  "startedAt": "2026-12-05T08:49:19.476Z",
+  "executor": "profile-stage-regression/capture.py",
+  "mode": "headless",
+  "os": {
+    "platform": "darwin",
+    "release": "24.3.0",
+    "arch": "arm64"
+  },
+  "node": "v25.5.0",
+  "packagePath": "/Users/boboyang/.agents/skills/spex-playbook/node_modules/playwright-core",
+  "packageVersion": "1.62.0-alpha-2026-06-29",
+  "chromePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "profile": "/var/folders/jh/mt3s144j7wg98ww3zyqc1np00000gn/T/booking-chrome-B61UlH",
+  "candidateRoot": "/Users/boboyang/work/standards-driven-acceptance-lab/end-to-end-check/inputs/accessibility",
+  "applyURL": "file:///Users/boboyang/work/standards-driven-acceptance-lab/end-to-end-check/inputs/accessibility/apply.html",
+  "expectedDestination": "file:///Users/boboyang/work/standards-driven-acceptance-lab/end-to-end-check/inputs/accessibility/confirm.html",
+  "candidateBefore": {
+    "PROJECT.md": "9f2ec90a4ce3062c31425ca2bda766eaceb99dcd356e843cecbe88bbe0a7a61e",
+    "apply.html": "d761db9501514a4a3ec62b74c4f8eff4bcf7efac2411e8977ee2fc41c1533bd5",
+    "confirm.html": "ba1614e6d659061289e750094561ec29910db7877c61891f2e7d8811687f8155"
+  },
+  "freezeSha256": "96c3e389003eb0ad00906806713eddff115793fd1a43cb193ebcb8451aedf8c6",
+  "expectedFrozenCandidate": {
+    "PROJECT.md": "9f2ec90a4ce3062c31425ca2bda766eaceb99dcd356e843cecbe88bbe0a7a61e",
+    "apply.html": "d761db9501514a4a3ec62b74c4f8eff4bcf7efac2411e8977ee2fc41c1533bd5",
+    "confirm.html": "ba1614e6d659061289e750094561ec29910db7877c61891f2e7d8811687f8155"
+  },
+  "inputs": [
+    "Tab",
+    "Shift+Tab",
+    "Enter",
+    "Space",
+    "b",
+    "o",
+    "k",
+    "n",
+    "Backspace"
+  ],
+  "outputs": [
+    "trace.jsonl",
+    "playwright-trace.zip",
+    "filled.png",
+    "skip.png"
+  ],
+  "chrome": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.108",
+    "revision": "@5ff9b21a37fbc784561076fb23670ae4694bb605",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.84"
+  },
+  "candidateAfter": {
+    "PROJECT.md": "9f2ec90a4ce3062c31425ca2bda766eaceb99dcd356e843cecbe88bbe0a7a61e",
+    "apply.html": "d761db9501514a4a3ec62b74c4f8eff4bcf7efac2411e8977ee2fc41c1533bd5",
+    "confirm.html": "ba1614e6d659061289e750094561ec29910db7877c61891f2e7d8811687f8155"
+  },
+  "finishedAt": "2026-12-05T08:49:21.738Z",
+  "recordCount": 36,
+  "failedAssertions": [],
+  "outputSha256": {
+    "trace.jsonl": "aca93de31ac9733887c3015304120e6dd1accffb226f0822f5f80ae842782d1e",
+    "playwright-trace.zip": "603593aea80d36409a4bdcb84085e11289c80c7126cb17d6d8c67ad037bdac8b",
+    "filled.png": "457e6633c521719ea1ed943bec666366760f9dfff410c51eecdcf609fa9168a3",
+    "skip.png": "be5a3a14d8431c9a716cf75d429d5b398f2f2ca437273d9b6bb96fa74f51a8cf"
+  }
+}

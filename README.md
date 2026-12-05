@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[三个标准配置的六阶段配对回归](profile-stage-regression/REPORT.md)用实际对账、预约和构建来源原件及受控边界输入验证阶段判定。另有汽车电子、FAA／DO-178C 和 NASA 的高保证回归优先输入。
+
 [六阶段回归充分性复核](regression-sufficiency/REPORT.md)用 27 处逐条削弱的规则检验既有和补充用例各自能发现哪些退步。
 
 [交付验收回归套件 v1](regression-suite/v1/README.md)归档阶段职责、场景输入、预期判定、修正对照和稳定性评分工具。

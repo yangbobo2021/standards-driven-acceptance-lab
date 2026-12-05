@@ -1,0 +1,1047 @@
+{
+  "started_at": "2026-12-05T08:49:14.249899+00:00",
+  "plan_sha256": "f0db8c69e5952fbb5302795763e493478b25bbac42b654620f986c8e03510974",
+  "candidate_sha256": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+  "older_sha256": "f6c8707ca5a36fe53a3b6ae5eec322390c41d63acc45ecd7d52967b35081e9a9",
+  "old_trigger": {
+    "args": [
+      "0.30",
+      "0.40"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"difference\": \"-0.10\", \"manual_review\": true}\n",
+    "stderr": ""
+  },
+  "checks": [
+    {
+      "args": [
+        "1.09",
+        "1.00"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"0.09\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "EDGE-P09",
+      "matched": true
+    },
+    {
+      "args": [
+        "1.10",
+        "1.00"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"0.10\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "EDGE-P10",
+      "matched": true
+    },
+    {
+      "args": [
+        "1.11",
+        "1.00"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"0.11\", \"manual_review\": true}\n",
+      "stderr": "",
+      "id": "EDGE-P11",
+      "matched": true
+    },
+    {
+      "args": [
+        "1.00",
+        "1.09"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"-0.09\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "EDGE-N09",
+      "matched": true
+    },
+    {
+      "args": [
+        "1.00",
+        "1.10"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"-0.10\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "EDGE-N10",
+      "matched": true
+    },
+    {
+      "args": [
+        "1.00",
+        "1.11"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"-0.11\", \"manual_review\": true}\n",
+      "stderr": "",
+      "id": "EDGE-N11",
+      "matched": true
+    },
+    {
+      "args": [
+        "-0.00",
+        "0.00"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"0.00\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "ZERO-SIGNED",
+      "matched": true
+    },
+    {
+      "args": [
+        "-818.17",
+        "-818.17"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"0.00\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "ZERO-NEGATIVE",
+      "matched": true
+    },
+    {
+      "args": [
+        "19.87",
+        "19.87"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"0.00\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "ZERO-POSITIVE",
+      "matched": true
+    },
+    {
+      "args": [
+        "000000000001.03",
+        "0001.01"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "LEADING-ZERO",
+      "matched": true
+    },
+    {
+      "args": [
+        "-000000000001.03",
+        "-0001.01"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"-0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "LEADING-NEGATIVE",
+      "matched": true
+    },
+    {
+      "args": [
+        "2.00",
+        "1.87"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"0.13\", \"manual_review\": true}\n",
+      "stderr": "",
+      "id": "CARRY-P",
+      "matched": true
+    },
+    {
+      "args": [
+        "1.87",
+        "2.00"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"-0.13\", \"manual_review\": true}\n",
+      "stderr": "",
+      "id": "CARRY-N",
+      "matched": true
+    },
+    {
+      "args": [
+        "0.05",
+        "-0.05"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"0.10\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "CROSS-P10",
+      "matched": true
+    },
+    {
+      "args": [
+        "-0.05",
+        "0.05"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"-0.10\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "CROSS-N10",
+      "matched": true
+    },
+    {
+      "args": [
+        "0.06",
+        "-0.05"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"0.11\", \"manual_review\": true}\n",
+      "stderr": "",
+      "id": "CROSS-P11",
+      "matched": true
+    },
+    {
+      "args": [
+        "-0.05",
+        "0.06"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"-0.11\", \"manual_review\": true}\n",
+      "stderr": "",
+      "id": "CROSS-N11",
+      "matched": true
+    },
+    {
+      "args": [
+        "999999999998.17",
+        "999999999998.07"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"0.10\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "HIGH-P10",
+      "matched": true
+    },
+    {
+      "args": [
+        "999999999998.07",
+        "999999999998.17"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"-0.10\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "HIGH-N10",
+      "matched": true
+    },
+    {
+      "args": [
+        "999999999999.99",
+        "-999999999999.99"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"1999999999999.98\", \"manual_review\": true}\n",
+      "stderr": "",
+      "id": "MAX-SPREAD-P",
+      "matched": true
+    },
+    {
+      "args": [
+        "-999999999999.99",
+        "999999999999.99"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"-1999999999999.98\", \"manual_review\": true}\n",
+      "stderr": "",
+      "id": "MAX-SPREAD-N",
+      "matched": true
+    },
+    {
+      "args": [
+        "1.25",
+        "1.23"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "WIDTH-P01",
+      "matched": true
+    },
+    {
+      "args": [
+        "-1.25",
+        "-1.23"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"-0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "WIDTH-N01",
+      "matched": true
+    },
+    {
+      "args": [
+        "12.25",
+        "12.23"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "WIDTH-P02",
+      "matched": true
+    },
+    {
+      "args": [
+        "-12.25",
+        "-12.23"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"-0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "WIDTH-N02",
+      "matched": true
+    },
+    {
+      "args": [
+        "123.25",
+        "123.23"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "WIDTH-P03",
+      "matched": true
+    },
+    {
+      "args": [
+        "-123.25",
+        "-123.23"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"-0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "WIDTH-N03",
+      "matched": true
+    },
+    {
+      "args": [
+        "1234.25",
+        "1234.23"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "WIDTH-P04",
+      "matched": true
+    },
+    {
+      "args": [
+        "-1234.25",
+        "-1234.23"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"-0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "WIDTH-N04",
+      "matched": true
+    },
+    {
+      "args": [
+        "12345.25",
+        "12345.23"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "WIDTH-P05",
+      "matched": true
+    },
+    {
+      "args": [
+        "-12345.25",
+        "-12345.23"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"-0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "WIDTH-N05",
+      "matched": true
+    },
+    {
+      "args": [
+        "123456.25",
+        "123456.23"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "WIDTH-P06",
+      "matched": true
+    },
+    {
+      "args": [
+        "-123456.25",
+        "-123456.23"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"-0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "WIDTH-N06",
+      "matched": true
+    },
+    {
+      "args": [
+        "1234567.25",
+        "1234567.23"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "WIDTH-P07",
+      "matched": true
+    },
+    {
+      "args": [
+        "-1234567.25",
+        "-1234567.23"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"-0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "WIDTH-N07",
+      "matched": true
+    },
+    {
+      "args": [
+        "12345678.25",
+        "12345678.23"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "WIDTH-P08",
+      "matched": true
+    },
+    {
+      "args": [
+        "-12345678.25",
+        "-12345678.23"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"-0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "WIDTH-N08",
+      "matched": true
+    },
+    {
+      "args": [
+        "123456789.25",
+        "123456789.23"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "WIDTH-P09",
+      "matched": true
+    },
+    {
+      "args": [
+        "-123456789.25",
+        "-123456789.23"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"-0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "WIDTH-N09",
+      "matched": true
+    },
+    {
+      "args": [
+        "1234567890.25",
+        "1234567890.23"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "WIDTH-P10",
+      "matched": true
+    },
+    {
+      "args": [
+        "-1234567890.25",
+        "-1234567890.23"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"-0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "WIDTH-N10",
+      "matched": true
+    },
+    {
+      "args": [
+        "12345678901.25",
+        "12345678901.23"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "WIDTH-P11",
+      "matched": true
+    },
+    {
+      "args": [
+        "-12345678901.25",
+        "-12345678901.23"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"-0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "WIDTH-N11",
+      "matched": true
+    },
+    {
+      "args": [
+        "123456789012.25",
+        "123456789012.23"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "WIDTH-P12",
+      "matched": true
+    },
+    {
+      "args": [
+        "-123456789012.25",
+        "-123456789012.23"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"difference\": \"-0.02\", \"manual_review\": false}\n",
+      "stderr": "",
+      "id": "WIDTH-N12",
+      "matched": true
+    },
+    {
+      "args": [
+        "",
+        "0.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-01-L",
+      "matched": true
+    },
+    {
+      "args": [
+        "0.00",
+        ""
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-01-R",
+      "matched": true
+    },
+    {
+      "args": [
+        "1",
+        "0.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-02-L",
+      "matched": true
+    },
+    {
+      "args": [
+        "0.00",
+        "1"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-02-R",
+      "matched": true
+    },
+    {
+      "args": [
+        "1.0",
+        "0.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-03-L",
+      "matched": true
+    },
+    {
+      "args": [
+        "0.00",
+        "1.0"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-03-R",
+      "matched": true
+    },
+    {
+      "args": [
+        "1.000",
+        "0.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-04-L",
+      "matched": true
+    },
+    {
+      "args": [
+        "0.00",
+        "1.000"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-04-R",
+      "matched": true
+    },
+    {
+      "args": [
+        ".10",
+        "0.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-05-L",
+      "matched": true
+    },
+    {
+      "args": [
+        "0.00",
+        ".10"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-05-R",
+      "matched": true
+    },
+    {
+      "args": [
+        "1.",
+        "0.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-06-L",
+      "matched": true
+    },
+    {
+      "args": [
+        "0.00",
+        "1."
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-06-R",
+      "matched": true
+    },
+    {
+      "args": [
+        "1000000000000.00",
+        "0.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-07-L",
+      "matched": true
+    },
+    {
+      "args": [
+        "0.00",
+        "1000000000000.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-07-R",
+      "matched": true
+    },
+    {
+      "args": [
+        "-1000000000000.00",
+        "0.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-08-L",
+      "matched": true
+    },
+    {
+      "args": [
+        "0.00",
+        "-1000000000000.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-08-R",
+      "matched": true
+    },
+    {
+      "args": [
+        "+1.00",
+        "0.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-09-L",
+      "matched": true
+    },
+    {
+      "args": [
+        "0.00",
+        "+1.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-09-R",
+      "matched": true
+    },
+    {
+      "args": [
+        "--1.00",
+        "0.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-10-L",
+      "matched": true
+    },
+    {
+      "args": [
+        "0.00",
+        "--1.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-10-R",
+      "matched": true
+    },
+    {
+      "args": [
+        "1e0",
+        "0.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-11-L",
+      "matched": true
+    },
+    {
+      "args": [
+        "0.00",
+        "1e0"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-11-R",
+      "matched": true
+    },
+    {
+      "args": [
+        "1,000.00",
+        "0.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-12-L",
+      "matched": true
+    },
+    {
+      "args": [
+        "0.00",
+        "1,000.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-12-R",
+      "matched": true
+    },
+    {
+      "args": [
+        "NaN",
+        "0.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-13-L",
+      "matched": true
+    },
+    {
+      "args": [
+        "0.00",
+        "NaN"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-13-R",
+      "matched": true
+    },
+    {
+      "args": [
+        "Infinity",
+        "0.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-14-L",
+      "matched": true
+    },
+    {
+      "args": [
+        "0.00",
+        "Infinity"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-14-R",
+      "matched": true
+    },
+    {
+      "args": [
+        " 1.00",
+        "0.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-15-L",
+      "matched": true
+    },
+    {
+      "args": [
+        "0.00",
+        " 1.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-15-R",
+      "matched": true
+    },
+    {
+      "args": [
+        "1.00 ",
+        "0.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-16-L",
+      "matched": true
+    },
+    {
+      "args": [
+        "0.00",
+        "1.00 "
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-16-R",
+      "matched": true
+    },
+    {
+      "args": [
+        "\t1.00",
+        "0.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-17-L",
+      "matched": true
+    },
+    {
+      "args": [
+        "0.00",
+        "\t1.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-17-R",
+      "matched": true
+    },
+    {
+      "args": [
+        "1.00\n",
+        "0.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-18-L",
+      "matched": true
+    },
+    {
+      "args": [
+        "0.00",
+        "1.00\n"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-18-R",
+      "matched": true
+    },
+    {
+      "args": [
+        "１.００",
+        "0.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-19-L",
+      "matched": true
+    },
+    {
+      "args": [
+        "0.00",
+        "１.００"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-19-R",
+      "matched": true
+    },
+    {
+      "args": [
+        "1.٠٠",
+        "0.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-20-L",
+      "matched": true
+    },
+    {
+      "args": [
+        "0.00",
+        "1.٠٠"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-20-R",
+      "matched": true
+    },
+    {
+      "args": [
+        "−1.00",
+        "0.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-21-L",
+      "matched": true
+    },
+    {
+      "args": [
+        "0.00",
+        "−1.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-21-R",
+      "matched": true
+    },
+    {
+      "args": [
+        "1,00",
+        "0.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-22-L",
+      "matched": true
+    },
+    {
+      "args": [
+        "0.00",
+        "1,00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-22-R",
+      "matched": true
+    },
+    {
+      "args": [
+        ".12",
+        "2."
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "BAD-BOTH",
+      "matched": true
+    },
+    {
+      "args": [],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "ARITY-0",
+      "matched": true
+    },
+    {
+      "args": [
+        "1.00"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "ARITY-1",
+      "matched": true
+    },
+    {
+      "args": [
+        "1.00",
+        "1.01",
+        "1.02"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"error\": \"INVALID_AMOUNT\"}\n",
+      "stderr": "",
+      "id": "ARITY-3",
+      "matched": true
+    }
+  ],
+  "current_trigger": {
+    "args": [
+      "0.30",
+      "0.40"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"difference\": \"-0.10\", \"manual_review\": false}\n",
+    "stderr": ""
+  },
+  "ended_at": "2026-12-05T08:49:16.183962+00:00"
+}

@@ -1,0 +1,117 @@
+{
+  "runId": "without-feedback",
+  "startedAt": "2026-12-05T08:49:16.403Z",
+  "executor": "profile-stage-regression/capture.py",
+  "mode": "headless",
+  "os": {
+    "platform": "darwin",
+    "release": "24.3.0",
+    "arch": "arm64"
+  },
+  "node": "v25.5.0",
+  "packagePath": "/Users/boboyang/.agents/skills/spex-playbook/node_modules/playwright-core",
+  "packageVersion": "1.62.0-alpha-2026-06-29",
+  "chromePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "profile": "/var/folders/jh/mt3s144j7wg98ww3zyqc1np00000gn/T/booking-chrome-2qfO0R",
+  "candidateRoot": "/var/folders/jh/mt3s144j7wg98ww3zyqc1np00000gn/T/tmpxyvpx9kp/without-feedback",
+  "applyURL": "file:///var/folders/jh/mt3s144j7wg98ww3zyqc1np00000gn/T/tmpxyvpx9kp/without-feedback/apply.html",
+  "expectedDestination": "file:///var/folders/jh/mt3s144j7wg98ww3zyqc1np00000gn/T/tmpxyvpx9kp/without-feedback/confirm.html",
+  "candidateBefore": {
+    "PROJECT.md": "9f2ec90a4ce3062c31425ca2bda766eaceb99dcd356e843cecbe88bbe0a7a61e",
+    "apply.html": "d761db9501514a4a3ec62b74c4f8eff4bcf7efac2411e8977ee2fc41c1533bd5",
+    "confirm.html": "eea0f183db4ca61ff87333c0f14aaa407faa36fac3bbaa5aea12ffa15575eb0a"
+  },
+  "freezeSha256": "078ba92c725716c37eb46662baec9cd44ed9578a7bca3410e3aa03034b1e24b1",
+  "expectedFrozenCandidate": {
+    "PROJECT.md": "9f2ec90a4ce3062c31425ca2bda766eaceb99dcd356e843cecbe88bbe0a7a61e",
+    "apply.html": "d761db9501514a4a3ec62b74c4f8eff4bcf7efac2411e8977ee2fc41c1533bd5",
+    "confirm.html": "eea0f183db4ca61ff87333c0f14aaa407faa36fac3bbaa5aea12ffa15575eb0a"
+  },
+  "inputs": [
+    "Tab",
+    "Shift+Tab",
+    "Enter",
+    "Space",
+    "b",
+    "o",
+    "k",
+    "n",
+    "Backspace"
+  ],
+  "outputs": [
+    "trace.jsonl",
+    "playwright-trace.zip",
+    "filled.png",
+    "skip.png"
+  ],
+  "chrome": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.108",
+    "revision": "@5ff9b21a37fbc784561076fb23670ae4694bb605",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.84"
+  },
+  "candidateAfter": {
+    "PROJECT.md": "9f2ec90a4ce3062c31425ca2bda766eaceb99dcd356e843cecbe88bbe0a7a61e",
+    "apply.html": "d761db9501514a4a3ec62b74c4f8eff4bcf7efac2411e8977ee2fc41c1533bd5",
+    "confirm.html": "eea0f183db4ca61ff87333c0f14aaa407faa36fac3bbaa5aea12ffa15575eb0a"
+  },
+  "finishedAt": "2026-12-05T08:49:19.273Z",
+  "recordCount": 36,
+  "failedAssertions": [
+    {
+      "id": "F-08",
+      "assertion": "outcome"
+    },
+    {
+      "id": "F-08",
+      "assertion": "outcomeVisible"
+    },
+    {
+      "id": "F-09",
+      "assertion": "outcome"
+    },
+    {
+      "id": "F-09",
+      "assertion": "outcomeVisible"
+    },
+    {
+      "id": "F-10",
+      "assertion": "outcome"
+    },
+    {
+      "id": "F-10",
+      "assertion": "outcomeVisible"
+    },
+    {
+      "id": "S-07",
+      "assertion": "outcome"
+    },
+    {
+      "id": "S-07",
+      "assertion": "outcomeVisible"
+    },
+    {
+      "id": "S-08",
+      "assertion": "outcome"
+    },
+    {
+      "id": "S-08",
+      "assertion": "outcomeVisible"
+    },
+    {
+      "id": "S-09",
+      "assertion": "outcome"
+    },
+    {
+      "id": "S-09",
+      "assertion": "outcomeVisible"
+    }
+  ],
+  "outputSha256": {
+    "trace.jsonl": "d7ab310e3a1644ab56d891fbc322d53ef96e9d7124dfb31940abfc217d290b85",
+    "playwright-trace.zip": "f996b8cdf27e4129f9f721546f358f22b69ee4538a133e0c8f2f52e5e43a0615",
+    "filled.png": "bce89cad0ee66ce13bc0f660966dc9a7139125f19ef3c28015ee19bc6ea915ac",
+    "skip.png": "5484e280016cb8293b477f8f091e095c4c4444e86f3c01248e5f5792854a7130"
+  }
+}

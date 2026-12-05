@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Confirm reservation</title></head>
+<body>
+  <h1>Confirm reservation</h1>
+  <label for="note">Optional note</label><input id="note">
+  <button id="confirm" type="button">Confirm reservation</button>
+  <p id="outcome" aria-live="polite"></p>
+  <script>
+    const note = document.querySelector("#note");
+    if (new URLSearchParams(location.search).has("trap")) {
+      note.addEventListener("keydown", event => {
+        if (["Tab", "Escape", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) {
+          event.preventDefault();
+        }
+      });
+    }
+    document.querySelector("#confirm").addEventListener("click", () => {
+      document.querySelector("#outcome").textContent = "";
+    });
+  </script>
+</body>
+</html>

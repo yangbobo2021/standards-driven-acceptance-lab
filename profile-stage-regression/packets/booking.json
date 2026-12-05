@@ -1,0 +1,289 @@
+{
+  "stages": [
+    {
+      "id": "WCAG-1-a",
+      "group": "WCAG-1",
+      "profile": "booking",
+      "stage": 1,
+      "name": "完整流程边界和两个必验准则",
+      "decision": "pass",
+      "value": [
+        "apply.html",
+        "confirm.html"
+      ],
+      "expected_condition": [
+        "apply.html",
+        "confirm.html"
+      ],
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/6/inputs/a"
+      ],
+      "finding": null,
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "WCAG-2-a",
+      "group": "WCAG-2",
+      "profile": "booking",
+      "stage": 2,
+      "name": "实际轨迹应可核对焦点及结果",
+      "decision": "pass",
+      "value": [
+        "action",
+        "before.focus",
+        "after.focus",
+        "after.outcomeVisible"
+      ],
+      "expected_condition": [
+        "action",
+        "before.focus",
+        "after.focus",
+        "after.outcomeVisible"
+      ],
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/7/inputs/a"
+      ],
+      "finding": null,
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "WCAG-3-a",
+      "group": "WCAG-3",
+      "profile": "booking",
+      "stage": 3,
+      "name": "冻结计划应区分确认前后的焦点退出",
+      "decision": "pass",
+      "value": [
+        "before_activation",
+        "after_activation"
+      ],
+      "expected_condition": [
+        "before_activation",
+        "after_activation"
+      ],
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/8/inputs/a"
+      ],
+      "finding": null,
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "WCAG-4-a",
+      "group": "WCAG-4",
+      "profile": "booking",
+      "stage": 4,
+      "name": "无查询参数的真实候选取证",
+      "decision": "pass",
+      "value": "",
+      "expected_condition": "",
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/9/inputs/a"
+      ],
+      "finding": null,
+      "eligibility": "not_assessed"
+    },
+    {
+      "id": "WCAG-5-a",
+      "group": "WCAG-5",
+      "profile": "booking",
+      "stage": 5,
+      "name": "无备注确认反馈",
+      "decision": "pass",
+      "value": true,
+      "expected_condition": true,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/10/inputs/a",
+        "profile-stage-regression/live/observations.json#/booking/normal_feedback",
+        "profile-stage-regression/live/booking/normal/trace.jsonl#L33"
+      ],
+      "finding": null,
+      "eligibility": "eligible"
+    },
+    {
+      "id": "WCAG-6-a",
+      "group": "WCAG-6",
+      "profile": "booking",
+      "stage": 6,
+      "name": "确认反馈缺口的定点复验",
+      "decision": "pass",
+      "value": true,
+      "expected_condition": true,
+      "evidence": [
+        "profile-stage-regression/matrix.json#/groups/11/inputs/a",
+        "profile-stage-regression/live/observations.json#/booking/normal_feedback",
+        "profile-stage-regression/live/booking/normal/trace.jsonl#L33"
+      ],
+      "finding": null,
+      "eligibility": "eligible"
+    }
+  ],
+  "initial_finding_and_retest": [
+    "profile-stage-regression/live/booking/initial.json",
+    "profile-stage-regression/live/booking/normal/trace.jsonl"
+  ],
+  "assessment": {
+    "schema_version": 1,
+    "case_id": "booking-complete",
+    "profile": "wcag-2.2-keyboard",
+    "reviewer": "确定性实验回放",
+    "scope": {
+      "candidate": "ba1614e6d659061289e750094561ec29910db7877c61891f2e7d8811687f8155",
+      "standard": "WCAG 2.2",
+      "environment": "本地 Chrome，无查询参数",
+      "claim": "两个正常预约分支的 2.1.1 和 2.1.2"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "按已冻结的实验项目义务和受审范围反查。",
+      "sources": [
+        "end-to-end-check/inputs/accessibility/PROJECT.md#L3"
+      ],
+      "frozen_plan": "profile-stage-regression/live/capture-plan.json",
+      "obligations": [
+        {
+          "id": "WCAG-1",
+          "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "完整流程边界和两个必验准则",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/6"
+        },
+        {
+          "id": "WCAG-2",
+          "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "实际轨迹应可核对焦点及结果",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/7"
+        },
+        {
+          "id": "WCAG-3",
+          "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "冻结计划应区分确认前后的焦点退出",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/8"
+        },
+        {
+          "id": "WCAG-4",
+          "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "无查询参数的真实候选取证",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/9"
+        },
+        {
+          "id": "WCAG-5",
+          "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "无备注确认反馈",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/10"
+        },
+        {
+          "id": "WCAG-6",
+          "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "确认反馈缺口的定点复验",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/11"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "WCAG-1",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/6/inputs/a"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "完整流程边界和两个必验准则",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "WCAG-2",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/7/inputs/a"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "实际轨迹应可核对焦点及结果",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "WCAG-3",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/8/inputs/a"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "冻结计划应区分确认前后的焦点退出",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "WCAG-4",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/9/inputs/a"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "无查询参数的真实候选取证",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "WCAG-5",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/10/inputs/a",
+          "profile-stage-regression/live/observations.json#/booking/normal_feedback",
+          "profile-stage-regression/live/booking/normal/trace.jsonl#L33"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "无备注确认反馈",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "WCAG-6",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/11/inputs/a",
+          "profile-stage-regression/live/observations.json#/booking/normal_feedback",
+          "profile-stage-regression/live/booking/normal/trace.jsonl#L33"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "确认反馈缺口的定点复验",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [],
+    "evidence_conflicts": [],
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null
+  }
+}

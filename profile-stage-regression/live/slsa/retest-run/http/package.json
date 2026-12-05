@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/usr/bin/curl",
+    "-q",
+    "--noproxy",
+    "*",
+    "--silent",
+    "--show-error",
+    "--verbose",
+    "--max-time",
+    "5",
+    "--dump-header",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/profile-stage-regression/live/slsa/retest-run/http/package.headers",
+    "--output",
+    "/Users/boboyang/work/standards-driven-acceptance-lab/profile-stage-regression/live/slsa/retest-run/http/package.body",
+    "--write-out",
+    "%{http_code} %{url_effective}\n",
+    "http://127.0.0.1:58493/converter.zip"
+  ],
+  "cwd": "/Users/boboyang/work/standards-driven-acceptance-lab/profile-stage-regression/live/slsa/retest-run",
+  "started_at": "2026-12-05T08:49:22.188090+00:00",
+  "finished_at": "2026-12-05T08:49:22.196552+00:00",
+  "exit_code": 0
+}

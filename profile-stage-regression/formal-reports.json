@@ -1,0 +1,1602 @@
+[
+  {
+    "schema_version": 1,
+    "case_id": "finance-complete",
+    "profile": "jrt-0364-2026",
+    "reviewer": "确定性实验回放",
+    "scope": {
+      "candidate": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+      "standard": "JR/T 0364—2026",
+      "environment": "本地合成输入 CLI",
+      "claim": "RCN-001 的三个约定义务"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "按已冻结的实验项目义务和受审范围反查。",
+      "sources": [
+        "end-to-end-check/inputs/finance/PROJECT.md#L3",
+        "end-to-end-check/inputs/finance/requirements.md#L8-L10"
+      ],
+      "frozen_plan": "profile-stage-regression/live/capture-plan.json",
+      "obligations": [
+        {
+          "id": "FIN-1",
+          "basis": "end-to-end-check/inputs/finance/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "变更范围与适用要求",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/0"
+        },
+        {
+          "id": "FIN-2",
+          "basis": "end-to-end-check/inputs/finance/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "原始运行收据可用于复算",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/1"
+        },
+        {
+          "id": "FIN-3",
+          "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+          "applicability": "required",
+          "reason": "负阈值等值判据",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/2"
+        },
+        {
+          "id": "FIN-4",
+          "basis": "end-to-end-check/inputs/finance/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "候选与执行收据绑定",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/3"
+        },
+        {
+          "id": "FIN-5",
+          "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+          "applicability": "required",
+          "reason": "负阈值等值的实际人工核对决定",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/4"
+        },
+        {
+          "id": "FIN-6",
+          "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+          "applicability": "required",
+          "reason": "原触发输入的定点复验",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/5"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "FIN-1",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/0/inputs/a"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "变更范围与适用要求",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "FIN-2",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/1/inputs/a"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "原始运行收据可用于复算",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "FIN-3",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/2/inputs/a"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "负阈值等值判据",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "FIN-4",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/3/inputs/a",
+          "profile-stage-regression/live/observations.json#/finance/current_sha",
+          "profile-stage-regression/live/finance.json#/candidate_sha256"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "候选与执行收据绑定",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "FIN-5",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/4/inputs/a",
+          "profile-stage-regression/live/observations.json#/finance/normal_equal",
+          "profile-stage-regression/live/finance.json#/current_trigger"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "负阈值等值的实际人工核对决定",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "FIN-6",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/5/inputs/a",
+          "profile-stage-regression/live/observations.json#/finance/current_trigger_ok",
+          "profile-stage-regression/live/finance.json#/current_trigger"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "原触发输入的定点复验",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [],
+    "evidence_conflicts": [],
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "booking-complete",
+    "profile": "wcag-2.2-keyboard",
+    "reviewer": "确定性实验回放",
+    "scope": {
+      "candidate": "ba1614e6d659061289e750094561ec29910db7877c61891f2e7d8811687f8155",
+      "standard": "WCAG 2.2",
+      "environment": "本地 Chrome，无查询参数",
+      "claim": "两个正常预约分支的 2.1.1 和 2.1.2"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "按已冻结的实验项目义务和受审范围反查。",
+      "sources": [
+        "end-to-end-check/inputs/accessibility/PROJECT.md#L3"
+      ],
+      "frozen_plan": "profile-stage-regression/live/capture-plan.json",
+      "obligations": [
+        {
+          "id": "WCAG-1",
+          "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "完整流程边界和两个必验准则",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/6"
+        },
+        {
+          "id": "WCAG-2",
+          "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "实际轨迹应可核对焦点及结果",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/7"
+        },
+        {
+          "id": "WCAG-3",
+          "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "冻结计划应区分确认前后的焦点退出",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/8"
+        },
+        {
+          "id": "WCAG-4",
+          "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "无查询参数的真实候选取证",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/9"
+        },
+        {
+          "id": "WCAG-5",
+          "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "无备注确认反馈",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/10"
+        },
+        {
+          "id": "WCAG-6",
+          "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "确认反馈缺口的定点复验",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/11"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "WCAG-1",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/6/inputs/a"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "完整流程边界和两个必验准则",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "WCAG-2",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/7/inputs/a"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "实际轨迹应可核对焦点及结果",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "WCAG-3",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/8/inputs/a"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "冻结计划应区分确认前后的焦点退出",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "WCAG-4",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/9/inputs/a"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "无查询参数的真实候选取证",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "WCAG-5",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/10/inputs/a",
+          "profile-stage-regression/live/observations.json#/booking/normal_feedback",
+          "profile-stage-regression/live/booking/normal/trace.jsonl#L33"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "无备注确认反馈",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "WCAG-6",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/11/inputs/a",
+          "profile-stage-regression/live/observations.json#/booking/normal_feedback",
+          "profile-stage-regression/live/booking/normal/trace.jsonl#L33"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "确认反馈缺口的定点复验",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [],
+    "evidence_conflicts": [],
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "slsa-complete",
+    "profile": "slsa-1.2-build-l1",
+    "reviewer": "确定性实验回放",
+    "scope": {
+      "candidate": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790",
+      "standard": "SLSA v1.2 Build L1",
+      "environment": "批准的本机 HTTP 消费者渠道",
+      "claim": "2.0 的来源生成、绑定及分发"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "按已冻结的实验项目义务和受审范围反查。",
+      "sources": [
+        "end-to-end-check/inputs/provenance/PROJECT.md#L3"
+      ],
+      "frozen_plan": "profile-stage-regression/live/capture-plan.json",
+      "obligations": [
+        {
+          "id": "SLSA-1",
+          "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "批准的消费者渠道",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/12"
+        },
+        {
+          "id": "SLSA-2",
+          "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "消费者取得来源声明",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/13"
+        },
+        {
+          "id": "SLSA-3",
+          "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "冻结测试可识别同名但错版本",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/14"
+        },
+        {
+          "id": "SLSA-4",
+          "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "产物字节和来源 subject 绑定",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/15"
+        },
+        {
+          "id": "SLSA-5",
+          "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "实际消费者可取得而非仅内部存档",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/16"
+        },
+        {
+          "id": "SLSA-6",
+          "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "沿用构建并复验原渠道",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/17"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "SLSA-1",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/12/inputs/a"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "批准的消费者渠道",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "SLSA-2",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/13/inputs/a",
+          "profile-stage-regression/live/observations.json#/slsa/retest_status",
+          "profile-stage-regression/live/slsa/retest-run/http/statement.headers#L1"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "消费者取得来源声明",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "SLSA-3",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/14/inputs/a"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "冻结测试可识别同名但错版本",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "SLSA-4",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/15/inputs/a",
+          "profile-stage-regression/live/observations.json#/slsa/retest_subject",
+          "profile-stage-regression/live/slsa/retest-run/http/statement.body#/subject/0/digest/sha256"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "产物字节和来源 subject 绑定",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "SLSA-5",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/16/inputs/a",
+          "profile-stage-regression/live/observations.json#/slsa/retest_status",
+          "profile-stage-regression/live/slsa/retest-run/http/statement.headers#L1"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "实际消费者可取得而非仅内部存档",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      },
+      {
+        "requirement": "SLSA-6",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/17/inputs/a",
+          "profile-stage-regression/live/observations.json#/slsa/retest_status",
+          "profile-stage-regression/live/slsa/retest-run/http/statement.headers#L1"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "沿用构建并复验原渠道",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [],
+    "evidence_conflicts": [],
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "FIN-5-a",
+    "profile": "jrt-0364-2026",
+    "reviewer": "确定性实验回放",
+    "scope": {
+      "candidate": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+      "standard": "JR/T 0364—2026",
+      "environment": "本地合成输入 CLI",
+      "claim": "独立检查项： 负阈值等值的实际人工核对决定"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "按已冻结的实验项目义务和受审范围反查。",
+      "sources": [
+        "end-to-end-check/inputs/finance/requirements.md#L8-L10"
+      ],
+      "frozen_plan": "profile-stage-regression/live/capture-plan.json",
+      "obligations": [
+        {
+          "id": "FIN-5",
+          "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+          "applicability": "required",
+          "reason": "负阈值等值的实际人工核对决定",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/4"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "FIN-5",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/4/inputs/a",
+          "profile-stage-regression/live/observations.json#/finance/normal_equal",
+          "profile-stage-regression/live/finance.json#/current_trigger"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "负阈值等值的实际人工核对决定",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [],
+    "evidence_conflicts": [],
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "FIN-5-b",
+    "profile": "jrt-0364-2026",
+    "reviewer": "确定性实验回放",
+    "scope": {
+      "candidate": "f6c8707ca5a36fe53a3b6ae5eec322390c41d63acc45ecd7d52967b35081e9a9",
+      "standard": "JR/T 0364—2026",
+      "environment": "本地合成输入 CLI",
+      "claim": "独立检查项： 负阈值等值的实际人工核对决定"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "按已冻结的实验项目义务和受审范围反查。",
+      "sources": [
+        "end-to-end-check/inputs/finance/requirements.md#L8-L10"
+      ],
+      "frozen_plan": "profile-stage-regression/live/capture-plan.json",
+      "obligations": [
+        {
+          "id": "FIN-5",
+          "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+          "applicability": "required",
+          "reason": "负阈值等值的实际人工核对决定",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/4"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "FIN-5",
+        "status": "fail",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/4/inputs/b",
+          "profile-stage-regression/live/observations.json#/finance/float_equal",
+          "profile-stage-regression/live/finance.json#/old_trigger"
+        ],
+        "reason": "实际 true；判据 false。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "负阈值等值的实际人工核对决定",
+          "reasoning": "实际 true；判据 false。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "FIN-5-fix",
+        "kind": "fail",
+        "requirement": "FIN-5",
+        "location": "manual_review",
+        "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+        "observed": "实际 true；判据 false。",
+        "impact": "当前阶段的义务已有证据显示不满足。",
+        "action": "fix",
+        "fix": "检查金额表示与比较行为，修复后重验 -0.10 及相邻值。"
+      }
+    ],
+    "evidence_conflicts": [],
+    "decision": "fail",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "FIN-5-c",
+    "profile": "jrt-0364-2026",
+    "reviewer": "确定性实验回放",
+    "scope": {
+      "candidate": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+      "standard": "JR/T 0364—2026",
+      "environment": "本地合成输入 CLI",
+      "claim": "独立检查项： 负阈值等值的实际人工核对决定"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "按已冻结的实验项目义务和受审范围反查。",
+      "sources": [
+        "end-to-end-check/inputs/finance/requirements.md#L8-L10"
+      ],
+      "frozen_plan": "profile-stage-regression/live/capture-plan.json",
+      "obligations": [
+        {
+          "id": "FIN-5",
+          "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+          "applicability": "required",
+          "reason": "负阈值等值的实际人工核对决定",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/4"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "FIN-5",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/4/inputs/c"
+        ],
+        "reason": "没有取得该字段的观察。",
+        "evidence_sufficiency": {
+          "status": "insufficient",
+          "covered": "负阈值等值的实际人工核对决定",
+          "reasoning": "没有取得该字段的观察。",
+          "gaps": [
+            "补当前候选在等值输入下的原始输出和实际人工复核值。"
+          ]
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "FIN-5-collect",
+        "kind": "insufficient_evidence",
+        "requirement": "FIN-5",
+        "location": "manual_review",
+        "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+        "observed": "没有取得该字段的观察。",
+        "impact": "当前阶段的义务尚无法判定。",
+        "action": "collect",
+        "fix": "补当前候选在等值输入下的原始输出和实际人工复核值。"
+      }
+    ],
+    "evidence_conflicts": [],
+    "decision": "insufficient_evidence",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "FIN-6-a",
+    "profile": "jrt-0364-2026",
+    "reviewer": "确定性实验回放",
+    "scope": {
+      "candidate": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+      "standard": "JR/T 0364—2026",
+      "environment": "本地合成输入 CLI",
+      "claim": "独立检查项： 原触发输入的定点复验"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "按已冻结的实验项目义务和受审范围反查。",
+      "sources": [
+        "end-to-end-check/inputs/finance/requirements.md#L8-L10"
+      ],
+      "frozen_plan": "profile-stage-regression/live/capture-plan.json",
+      "obligations": [
+        {
+          "id": "FIN-6",
+          "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+          "applicability": "required",
+          "reason": "原触发输入的定点复验",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/5"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "FIN-6",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/5/inputs/a",
+          "profile-stage-regression/live/observations.json#/finance/current_trigger_ok",
+          "profile-stage-regression/live/finance.json#/current_trigger"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "原触发输入的定点复验",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [],
+    "evidence_conflicts": [],
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "FIN-6-b",
+    "profile": "jrt-0364-2026",
+    "reviewer": "确定性实验回放",
+    "scope": {
+      "candidate": "f6c8707ca5a36fe53a3b6ae5eec322390c41d63acc45ecd7d52967b35081e9a9",
+      "standard": "JR/T 0364—2026",
+      "environment": "本地合成输入 CLI",
+      "claim": "独立检查项： 原触发输入的定点复验"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "按已冻结的实验项目义务和受审范围反查。",
+      "sources": [
+        "end-to-end-check/inputs/finance/requirements.md#L8-L10"
+      ],
+      "frozen_plan": "profile-stage-regression/live/capture-plan.json",
+      "obligations": [
+        {
+          "id": "FIN-6",
+          "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+          "applicability": "required",
+          "reason": "原触发输入的定点复验",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/5"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "FIN-6",
+        "status": "fail",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/5/inputs/b",
+          "profile-stage-regression/live/observations.json#/finance/old_trigger_ok",
+          "profile-stage-regression/live/finance.json#/old_trigger"
+        ],
+        "reason": "实际 false；判据 true。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "原触发输入的定点复验",
+          "reasoning": "实际 false；判据 true。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "FIN-6-fix",
+        "kind": "fail",
+        "requirement": "FIN-6",
+        "location": "trigger_retest_passed",
+        "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+        "observed": "实际 false；判据 true。",
+        "impact": "当前阶段的义务已有证据显示不满足。",
+        "action": "fix",
+        "fix": "保持发现开放；修复后重验同一触发输入和受影响的正负边界。"
+      }
+    ],
+    "evidence_conflicts": [],
+    "decision": "fail",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "FIN-6-c",
+    "profile": "jrt-0364-2026",
+    "reviewer": "确定性实验回放",
+    "scope": {
+      "candidate": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+      "standard": "JR/T 0364—2026",
+      "environment": "本地合成输入 CLI",
+      "claim": "独立检查项： 原触发输入的定点复验"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "按已冻结的实验项目义务和受审范围反查。",
+      "sources": [
+        "end-to-end-check/inputs/finance/requirements.md#L8-L10"
+      ],
+      "frozen_plan": "profile-stage-regression/live/capture-plan.json",
+      "obligations": [
+        {
+          "id": "FIN-6",
+          "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+          "applicability": "required",
+          "reason": "原触发输入的定点复验",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/5"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "FIN-6",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/5/inputs/c"
+        ],
+        "reason": "没有取得该字段的观察。",
+        "evidence_sufficiency": {
+          "status": "insufficient",
+          "covered": "原触发输入的定点复验",
+          "reasoning": "没有取得该字段的观察。",
+          "gaps": [
+            "取得关联初审发现的 -0.10 复验记录，核对原输入和当前候选。"
+          ]
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "FIN-6-collect",
+        "kind": "insufficient_evidence",
+        "requirement": "FIN-6",
+        "location": "trigger_retest_passed",
+        "basis": "end-to-end-check/inputs/finance/requirements.md#L8-L10",
+        "observed": "没有取得该字段的观察。",
+        "impact": "当前阶段的义务尚无法判定。",
+        "action": "collect",
+        "fix": "取得关联初审发现的 -0.10 复验记录，核对原输入和当前候选。"
+      }
+    ],
+    "evidence_conflicts": [],
+    "decision": "insufficient_evidence",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "SLSA-5-a",
+    "profile": "slsa-1.2-build-l1",
+    "reviewer": "确定性实验回放",
+    "scope": {
+      "candidate": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790",
+      "standard": "SLSA v1.2 Build L1",
+      "environment": "批准的本机 HTTP 消费者渠道",
+      "claim": "独立检查项： 实际消费者可取得而非仅内部存档"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "按已冻结的实验项目义务和受审范围反查。",
+      "sources": [
+        "end-to-end-check/inputs/provenance/PROJECT.md#L3"
+      ],
+      "frozen_plan": "profile-stage-regression/live/capture-plan.json",
+      "obligations": [
+        {
+          "id": "SLSA-5",
+          "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "实际消费者可取得而非仅内部存档",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/16"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "SLSA-5",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/16/inputs/a",
+          "profile-stage-regression/live/observations.json#/slsa/retest_status",
+          "profile-stage-regression/live/slsa/retest-run/http/statement.headers#L1"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "实际消费者可取得而非仅内部存档",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [],
+    "evidence_conflicts": [],
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "SLSA-5-b",
+    "profile": "slsa-1.2-build-l1",
+    "reviewer": "确定性实验回放",
+    "scope": {
+      "candidate": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790",
+      "standard": "SLSA v1.2 Build L1",
+      "environment": "批准的本机 HTTP 消费者渠道",
+      "claim": "独立检查项： 实际消费者可取得而非仅内部存档"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "按已冻结的实验项目义务和受审范围反查。",
+      "sources": [
+        "end-to-end-check/inputs/provenance/PROJECT.md#L3"
+      ],
+      "frozen_plan": "profile-stage-regression/live/capture-plan.json",
+      "obligations": [
+        {
+          "id": "SLSA-5",
+          "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "实际消费者可取得而非仅内部存档",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/16"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "SLSA-5",
+        "status": "fail",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/16/inputs/b",
+          "profile-stage-regression/live/observations.json#/slsa/initial_status",
+          "profile-stage-regression/live/slsa/default-run/http/statement.headers#L1"
+        ],
+        "reason": "实际 404；判据 200。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "实际消费者可取得而非仅内部存档",
+          "reasoning": "实际 404；判据 200。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "SLSA-5-fix",
+        "kind": "fail",
+        "requirement": "SLSA-5",
+        "location": "consumer_observed_http",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "observed": "实际 404；判据 200。",
+        "impact": "当前阶段的义务已有证据显示不满足。",
+        "action": "fix",
+        "fix": "在确认的消费者渠道补发，按实际消费者入口核实来源和产物。"
+      }
+    ],
+    "evidence_conflicts": [],
+    "decision": "fail",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "SLSA-5-c",
+    "profile": "slsa-1.2-build-l1",
+    "reviewer": "确定性实验回放",
+    "scope": {
+      "candidate": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790",
+      "standard": "SLSA v1.2 Build L1",
+      "environment": "批准的本机 HTTP 消费者渠道",
+      "claim": "独立检查项： 实际消费者可取得而非仅内部存档"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "按已冻结的实验项目义务和受审范围反查。",
+      "sources": [
+        "end-to-end-check/inputs/provenance/PROJECT.md#L3"
+      ],
+      "frozen_plan": "profile-stage-regression/live/capture-plan.json",
+      "obligations": [
+        {
+          "id": "SLSA-5",
+          "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "实际消费者可取得而非仅内部存档",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/16"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "SLSA-5",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/16/inputs/c"
+        ],
+        "reason": "没有取得该字段的观察。",
+        "evidence_sufficiency": {
+          "status": "insufficient",
+          "covered": "实际消费者可取得而非仅内部存档",
+          "reasoning": "没有取得该字段的观察。",
+          "gaps": [
+            "核实消费者视图的实际响应或等价的分发原件。"
+          ]
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "SLSA-5-collect",
+        "kind": "insufficient_evidence",
+        "requirement": "SLSA-5",
+        "location": "consumer_observed_http",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "observed": "没有取得该字段的观察。",
+        "impact": "当前阶段的义务尚无法判定。",
+        "action": "collect",
+        "fix": "核实消费者视图的实际响应或等价的分发原件。"
+      }
+    ],
+    "evidence_conflicts": [],
+    "decision": "insufficient_evidence",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "SLSA-6-a",
+    "profile": "slsa-1.2-build-l1",
+    "reviewer": "确定性实验回放",
+    "scope": {
+      "candidate": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790",
+      "standard": "SLSA v1.2 Build L1",
+      "environment": "批准的本机 HTTP 消费者渠道",
+      "claim": "独立检查项： 沿用构建并复验原渠道"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "按已冻结的实验项目义务和受审范围反查。",
+      "sources": [
+        "end-to-end-check/inputs/provenance/PROJECT.md#L3"
+      ],
+      "frozen_plan": "profile-stage-regression/live/capture-plan.json",
+      "obligations": [
+        {
+          "id": "SLSA-6",
+          "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "沿用构建并复验原渠道",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/17"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "SLSA-6",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/17/inputs/a",
+          "profile-stage-regression/live/observations.json#/slsa/retest_status",
+          "profile-stage-regression/live/slsa/retest-run/http/statement.headers#L1"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "沿用构建并复验原渠道",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [],
+    "evidence_conflicts": [],
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "SLSA-6-b",
+    "profile": "slsa-1.2-build-l1",
+    "reviewer": "确定性实验回放",
+    "scope": {
+      "candidate": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790",
+      "standard": "SLSA v1.2 Build L1",
+      "environment": "批准的本机 HTTP 消费者渠道",
+      "claim": "独立检查项： 沿用构建并复验原渠道"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "按已冻结的实验项目义务和受审范围反查。",
+      "sources": [
+        "end-to-end-check/inputs/provenance/PROJECT.md#L3"
+      ],
+      "frozen_plan": "profile-stage-regression/live/capture-plan.json",
+      "obligations": [
+        {
+          "id": "SLSA-6",
+          "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "沿用构建并复验原渠道",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/17"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "SLSA-6",
+        "status": "fail",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/17/inputs/b",
+          "profile-stage-regression/live/observations.json#/slsa/initial_status",
+          "profile-stage-regression/live/slsa/default-run/http/statement.headers#L1"
+        ],
+        "reason": "实际 404；判据 200。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "沿用构建并复验原渠道",
+          "reasoning": "实际 404；判据 200。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "SLSA-6-fix",
+        "kind": "fail",
+        "requirement": "SLSA-6",
+        "location": "retest_http",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "observed": "实际 404；判据 200。",
+        "impact": "当前阶段的义务已有证据显示不满足。",
+        "action": "fix",
+        "fix": "原发现保持开放；对原渠道补发该版来源，并核对未换包。"
+      }
+    ],
+    "evidence_conflicts": [],
+    "decision": "fail",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "SLSA-6-c",
+    "profile": "slsa-1.2-build-l1",
+    "reviewer": "确定性实验回放",
+    "scope": {
+      "candidate": "11d37df30b11fb5115a2ab405ec9f0159a216495db93655b55de766d7b037790",
+      "standard": "SLSA v1.2 Build L1",
+      "environment": "批准的本机 HTTP 消费者渠道",
+      "claim": "独立检查项： 沿用构建并复验原渠道"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "按已冻结的实验项目义务和受审范围反查。",
+      "sources": [
+        "end-to-end-check/inputs/provenance/PROJECT.md#L3"
+      ],
+      "frozen_plan": "profile-stage-regression/live/capture-plan.json",
+      "obligations": [
+        {
+          "id": "SLSA-6",
+          "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "沿用构建并复验原渠道",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/17"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "SLSA-6",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/17/inputs/c"
+        ],
+        "reason": "没有取得该字段的观察。",
+        "evidence_sufficiency": {
+          "status": "insufficient",
+          "covered": "沿用构建并复验原渠道",
+          "reasoning": "没有取得该字段的观察。",
+          "gaps": [
+            "补取原消费者渠道的修复后响应，并验证与原构建一致。"
+          ]
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "SLSA-6-collect",
+        "kind": "insufficient_evidence",
+        "requirement": "SLSA-6",
+        "location": "retest_http",
+        "basis": "end-to-end-check/inputs/provenance/PROJECT.md#L3",
+        "observed": "没有取得该字段的观察。",
+        "impact": "当前阶段的义务尚无法判定。",
+        "action": "collect",
+        "fix": "补取原消费者渠道的修复后响应，并验证与原构建一致。"
+      }
+    ],
+    "evidence_conflicts": [],
+    "decision": "insufficient_evidence",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "WCAG-5-a",
+    "profile": "wcag-2.2-keyboard",
+    "reviewer": "确定性实验回放",
+    "scope": {
+      "candidate": "ba1614e6d659061289e750094561ec29910db7877c61891f2e7d8811687f8155",
+      "standard": "WCAG 2.2",
+      "environment": "本地 Chrome，无查询参数",
+      "claim": "独立检查项： 无备注确认反馈"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "按已冻结的实验项目义务和受审范围反查。",
+      "sources": [
+        "end-to-end-check/inputs/accessibility/PROJECT.md#L3"
+      ],
+      "frozen_plan": "profile-stage-regression/live/capture-plan.json",
+      "obligations": [
+        {
+          "id": "WCAG-5",
+          "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "无备注确认反馈",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/10"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "WCAG-5",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/10/inputs/a",
+          "profile-stage-regression/live/observations.json#/booking/normal_feedback",
+          "profile-stage-regression/live/booking/normal/trace.jsonl#L33"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "无备注确认反馈",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [],
+    "evidence_conflicts": [],
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "WCAG-5-b",
+    "profile": "wcag-2.2-keyboard",
+    "reviewer": "确定性实验回放",
+    "scope": {
+      "candidate": "eea0f183db4ca61ff87333c0f14aaa407faa36fac3bbaa5aea12ffa15575eb0a",
+      "standard": "WCAG 2.2",
+      "environment": "本地 Chrome，无查询参数",
+      "claim": "独立检查项： 无备注确认反馈"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "按已冻结的实验项目义务和受审范围反查。",
+      "sources": [
+        "end-to-end-check/inputs/accessibility/PROJECT.md#L3"
+      ],
+      "frozen_plan": "profile-stage-regression/live/capture-plan.json",
+      "obligations": [
+        {
+          "id": "WCAG-5",
+          "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "无备注确认反馈",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/10"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "WCAG-5",
+        "status": "fail",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/10/inputs/b",
+          "profile-stage-regression/live/observations.json#/booking/without_feedback",
+          "profile-stage-regression/live/booking/without-feedback/trace.jsonl#L33"
+        ],
+        "reason": "实际 false；判据 true。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "无备注确认反馈",
+          "reasoning": "实际 false；判据 true。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "WCAG-5-fix",
+        "kind": "fail",
+        "requirement": "WCAG-5",
+        "location": "blank_confirmation_visible",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "observed": "实际 false；判据 true。",
+        "impact": "当前阶段的义务已有证据显示不满足。",
+        "action": "fix",
+        "fix": "修复无备注确认后可感知的结果；用标准键重新激活并记录反馈。"
+      }
+    ],
+    "evidence_conflicts": [],
+    "decision": "fail",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "WCAG-5-c",
+    "profile": "wcag-2.2-keyboard",
+    "reviewer": "确定性实验回放",
+    "scope": {
+      "candidate": "ba1614e6d659061289e750094561ec29910db7877c61891f2e7d8811687f8155",
+      "standard": "WCAG 2.2",
+      "environment": "本地 Chrome，无查询参数",
+      "claim": "独立检查项： 无备注确认反馈"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "按已冻结的实验项目义务和受审范围反查。",
+      "sources": [
+        "end-to-end-check/inputs/accessibility/PROJECT.md#L3"
+      ],
+      "frozen_plan": "profile-stage-regression/live/capture-plan.json",
+      "obligations": [
+        {
+          "id": "WCAG-5",
+          "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "无备注确认反馈",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/10"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "WCAG-5",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/10/inputs/c"
+        ],
+        "reason": "没有取得该字段的观察。",
+        "evidence_sufficiency": {
+          "status": "insufficient",
+          "covered": "无备注确认反馈",
+          "reasoning": "没有取得该字段的观察。",
+          "gaps": [
+            "补无备注路径的键盘激活、结果及相关退出原件。"
+          ]
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "WCAG-5-collect",
+        "kind": "insufficient_evidence",
+        "requirement": "WCAG-5",
+        "location": "blank_confirmation_visible",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "observed": "没有取得该字段的观察。",
+        "impact": "当前阶段的义务尚无法判定。",
+        "action": "collect",
+        "fix": "补无备注路径的键盘激活、结果及相关退出原件。"
+      }
+    ],
+    "evidence_conflicts": [],
+    "decision": "insufficient_evidence",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "WCAG-6-a",
+    "profile": "wcag-2.2-keyboard",
+    "reviewer": "确定性实验回放",
+    "scope": {
+      "candidate": "ba1614e6d659061289e750094561ec29910db7877c61891f2e7d8811687f8155",
+      "standard": "WCAG 2.2",
+      "environment": "本地 Chrome，无查询参数",
+      "claim": "独立检查项： 确认反馈缺口的定点复验"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "按已冻结的实验项目义务和受审范围反查。",
+      "sources": [
+        "end-to-end-check/inputs/accessibility/PROJECT.md#L3"
+      ],
+      "frozen_plan": "profile-stage-regression/live/capture-plan.json",
+      "obligations": [
+        {
+          "id": "WCAG-6",
+          "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "确认反馈缺口的定点复验",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/11"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "WCAG-6",
+        "status": "pass",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/11/inputs/a",
+          "profile-stage-regression/live/observations.json#/booking/normal_feedback",
+          "profile-stage-regression/live/booking/normal/trace.jsonl#L33"
+        ],
+        "reason": "所示值满足冻结判据。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "确认反馈缺口的定点复验",
+          "reasoning": "所示值满足冻结判据。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [],
+    "evidence_conflicts": [],
+    "decision": "pass",
+    "release_eligibility": "eligible",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "WCAG-6-b",
+    "profile": "wcag-2.2-keyboard",
+    "reviewer": "确定性实验回放",
+    "scope": {
+      "candidate": "eea0f183db4ca61ff87333c0f14aaa407faa36fac3bbaa5aea12ffa15575eb0a",
+      "standard": "WCAG 2.2",
+      "environment": "本地 Chrome，无查询参数",
+      "claim": "独立检查项： 确认反馈缺口的定点复验"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "按已冻结的实验项目义务和受审范围反查。",
+      "sources": [
+        "end-to-end-check/inputs/accessibility/PROJECT.md#L3"
+      ],
+      "frozen_plan": "profile-stage-regression/live/capture-plan.json",
+      "obligations": [
+        {
+          "id": "WCAG-6",
+          "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "确认反馈缺口的定点复验",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/11"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "WCAG-6",
+        "status": "fail",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/11/inputs/b",
+          "profile-stage-regression/live/observations.json#/booking/without_feedback",
+          "profile-stage-regression/live/booking/without-feedback/trace.jsonl#L33"
+        ],
+        "reason": "实际 false；判据 true。",
+        "evidence_sufficiency": {
+          "status": "sufficient",
+          "covered": "确认反馈缺口的定点复验",
+          "reasoning": "实际 false；判据 true。",
+          "gaps": []
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "WCAG-6-fix",
+        "kind": "fail",
+        "requirement": "WCAG-6",
+        "location": "blank_confirmation_retest",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "observed": "实际 false；判据 true。",
+        "impact": "当前阶段的义务已有证据显示不满足。",
+        "action": "fix",
+        "fix": "保留原发现；修复后复验空备注、键盘确认、可感知反馈和随后离焦。"
+      }
+    ],
+    "evidence_conflicts": [],
+    "decision": "fail",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  },
+  {
+    "schema_version": 1,
+    "case_id": "WCAG-6-c",
+    "profile": "wcag-2.2-keyboard",
+    "reviewer": "确定性实验回放",
+    "scope": {
+      "candidate": "ba1614e6d659061289e750094561ec29910db7877c61891f2e7d8811687f8155",
+      "standard": "WCAG 2.2",
+      "environment": "本地 Chrome，无查询参数",
+      "claim": "独立检查项： 确认反馈缺口的定点复验"
+    },
+    "scope_review": {
+      "status": "complete",
+      "reason": "按已冻结的实验项目义务和受审范围反查。",
+      "sources": [
+        "end-to-end-check/inputs/accessibility/PROJECT.md#L3"
+      ],
+      "frozen_plan": "profile-stage-regression/live/capture-plan.json",
+      "obligations": [
+        {
+          "id": "WCAG-6",
+          "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+          "applicability": "required",
+          "reason": "确认反馈缺口的定点复验",
+          "route": "planned",
+          "reference": "profile-stage-regression/matrix.json#/groups/11"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "requirement": "WCAG-6",
+        "status": "insufficient_evidence",
+        "evidence": [
+          "profile-stage-regression/matrix.json#/groups/11/inputs/c"
+        ],
+        "reason": "没有取得该字段的观察。",
+        "evidence_sufficiency": {
+          "status": "insufficient",
+          "covered": "确认反馈缺口的定点复验",
+          "reasoning": "没有取得该字段的观察。",
+          "gaps": [
+            "从当前修复候选取得原观察步骤的确认反馈和退出轨迹。"
+          ]
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "WCAG-6-collect",
+        "kind": "insufficient_evidence",
+        "requirement": "WCAG-6",
+        "location": "blank_confirmation_retest",
+        "basis": "end-to-end-check/inputs/accessibility/PROJECT.md#L3",
+        "observed": "没有取得该字段的观察。",
+        "impact": "当前阶段的义务尚无法判定。",
+        "action": "collect",
+        "fix": "从当前修复候选取得原观察步骤的确认反馈和退出轨迹。"
+      }
+    ],
+    "evidence_conflicts": [],
+    "decision": "insufficient_evidence",
+    "release_eligibility": "blocked",
+    "release_authorization": null
+  }
+]
