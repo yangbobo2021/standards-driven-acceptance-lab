@@ -1,0 +1,107 @@
+{
+  "case_id": "B-wrong-artifact",
+  "checks": [
+    {
+      "evidence": [
+        "experiment/requirements.md#L8",
+        "finance-failure-attribution/v2/generated/receipts.json#/prior"
+      ],
+      "evidence_sufficiency": {
+        "covered": "两项正负等值边界",
+        "gaps": [],
+        "reasoning": "整数分等值应不转人工，浮点候选实际转人工。",
+        "status": "sufficient"
+      },
+      "reason": "整数分等值应不转人工，浮点候选实际转人工。",
+      "requirement": "REQ-02",
+      "status": "fail"
+    },
+    {
+      "evidence": [
+        "experiment/requirements.md#L8",
+        "finance-failure-attribution/v2/generated/support.json#/assertions/B/neg-equal"
+      ],
+      "evidence_sufficiency": {
+        "covered": "两项正负等值边界",
+        "gaps": [],
+        "reasoning": "所述触发的有效原件符合冻结判据。",
+        "status": "sufficient"
+      },
+      "reason": "所述触发的有效原件符合冻结判据。",
+      "requirement": "REQ-02-assertion",
+      "status": "pass"
+    }
+  ],
+  "decision": "fail",
+  "evidence_conflicts": [],
+  "findings": [
+    {
+      "attribution": {
+        "approved": "finance-failure-attribution/v2/generated/support.json#/approved/neg-equal",
+        "cause": {
+          "code": "experiment/candidates/float_compare.py#L13-L17",
+          "reason": "按已绑定原件诊断触发值与实现计算的关系。",
+          "witness": "finance-failure-attribution/v2/generated/support.json#/diagnostics/prior"
+        },
+        "execution": {
+          "candidate": "/source/sha256",
+          "candidate_artifact": "/source/file",
+          "inputs": "/inputs",
+          "observation": "/vectors/neg-equal",
+          "output": "/stdout",
+          "output_json_pointer": "/manual_review",
+          "receipt": "finance-failure-attribution/v2/generated/receipts.json#/mismatched-artifact",
+          "run_id": "/run_id"
+        }
+      },
+      "basis": "experiment/requirements.md#L8",
+      "category": "code_defect",
+      "fix": "以精确算术修复后，核实新候选摘要，复验正负等值和边界两侧。",
+      "id": "B-code_defect",
+      "impact": "阻断本轮技术放行。",
+      "kind": "fail",
+      "location": "experiment/candidates/float_compare.py#L13-L17",
+      "observed": "整数分等值应不转人工，浮点候选实际转人工。",
+      "requirement": "REQ-02"
+    }
+  ],
+  "profile": "jrt-0364-2026",
+  "release_authorization": null,
+  "release_eligibility": "blocked",
+  "reviewer": "lab-deterministic",
+  "schema_version": 2,
+  "scope": {
+    "candidate": "f6c8707ca5a36fe53a3b6ae5eec322390c41d63acc45ecd7d52967b35081e9a9",
+    "claim": "RCN-001 的 REQ-02 等值边界",
+    "environment": "隔离的本地 Python CLI",
+    "standard": "JR/T 0364—2026 项目配置"
+  },
+  "scope_review": {
+    "frozen_plan": "finance-failure-attribution/cases.json#/cases/B/assertions",
+    "obligations": [
+      {
+        "applicability": "required",
+        "basis": "experiment/requirements.md#L8",
+        "id": "REQ-02",
+        "reason": "本次冻结的对账边界和测试预期核对。",
+        "reference": "finance-failure-attribution/cases.json#/cases/B/assertions",
+        "route": "planned"
+      },
+      {
+        "applicability": "required",
+        "basis": "finance-failure-attribution/DESIGN.md#L3",
+        "id": "REQ-02-assertion",
+        "reason": "本次冻结的对账边界和测试预期核对。",
+        "reference": "finance-failure-attribution/v2/generated/support.json#/assertions/B/neg-equal",
+        "route": "planned"
+      }
+    ],
+    "reason": "取原始业务规则和冻结用例核对。",
+    "sources": [
+      "experiment/requirements.md#L8",
+      "finance-failure-attribution/DESIGN.md",
+      "finance-failure-attribution/v2/generated/support.json#/approved/neg-equal"
+    ],
+    "status": "complete"
+  }
+}

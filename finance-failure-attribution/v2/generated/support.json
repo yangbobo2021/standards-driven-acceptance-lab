@@ -1,0 +1,220 @@
+{
+  "approved": {
+    "neg-equal": {
+      "basis": "experiment/requirements.md#L8",
+      "expected": false,
+      "inputs": [
+        "0.30",
+        "0.40"
+      ],
+      "output": "/stdout",
+      "output_json_pointer": "/manual_review",
+      "requirement": "REQ-02"
+    },
+    "neg-inside": {
+      "basis": "experiment/requirements.md#L8",
+      "expected": false,
+      "inputs": [
+        "0.30",
+        "0.39"
+      ],
+      "output": "/stdout",
+      "output_json_pointer": "/manual_review",
+      "requirement": "REQ-02"
+    },
+    "neg-outside": {
+      "basis": "experiment/requirements.md#L8",
+      "expected": true,
+      "inputs": [
+        "0.30",
+        "0.41"
+      ],
+      "output": "/stdout",
+      "output_json_pointer": "/manual_review",
+      "requirement": "REQ-02"
+    },
+    "pos-equal": {
+      "basis": "experiment/requirements.md#L8",
+      "expected": false,
+      "inputs": [
+        "0.40",
+        "0.30"
+      ],
+      "output": "/stdout",
+      "output_json_pointer": "/manual_review",
+      "requirement": "REQ-02"
+    },
+    "pos-inside": {
+      "basis": "experiment/requirements.md#L8",
+      "expected": false,
+      "inputs": [
+        "0.39",
+        "0.30"
+      ],
+      "output": "/stdout",
+      "output_json_pointer": "/manual_review",
+      "requirement": "REQ-02"
+    },
+    "pos-outside": {
+      "basis": "experiment/requirements.md#L8",
+      "expected": true,
+      "inputs": [
+        "0.41",
+        "0.30"
+      ],
+      "output": "/stdout",
+      "output_json_pointer": "/manual_review",
+      "requirement": "REQ-02"
+    }
+  },
+  "assertions": {
+    "A": {
+      "neg-equal": {
+        "basis": "experiment/requirements.md#L8",
+        "expected": true,
+        "inputs": [
+          "0.30",
+          "0.40"
+        ],
+        "output": "/stdout",
+        "output_json_pointer": "/manual_review",
+        "requirement": "REQ-02"
+      },
+      "pos-equal": {
+        "basis": "experiment/requirements.md#L8",
+        "expected": false,
+        "inputs": [
+          "0.40",
+          "0.30"
+        ],
+        "output": "/stdout",
+        "output_json_pointer": "/manual_review",
+        "requirement": "REQ-02"
+      }
+    },
+    "B": {
+      "neg-equal": {
+        "basis": "experiment/requirements.md#L8",
+        "expected": false,
+        "inputs": [
+          "0.30",
+          "0.40"
+        ],
+        "output": "/stdout",
+        "output_json_pointer": "/manual_review",
+        "requirement": "REQ-02"
+      },
+      "pos-equal": {
+        "basis": "experiment/requirements.md#L8",
+        "expected": false,
+        "inputs": [
+          "0.40",
+          "0.30"
+        ],
+        "output": "/stdout",
+        "output_json_pointer": "/manual_review",
+        "requirement": "REQ-02"
+      }
+    },
+    "C": {
+      "neg-equal": {
+        "basis": "experiment/requirements.md#L8",
+        "expected": true,
+        "inputs": [
+          "0.30",
+          "0.40"
+        ],
+        "output": "/stdout",
+        "output_json_pointer": "/manual_review",
+        "requirement": "REQ-02"
+      },
+      "pos-equal": {
+        "basis": "experiment/requirements.md#L8",
+        "expected": false,
+        "inputs": [
+          "0.40",
+          "0.30"
+        ],
+        "output": "/stdout",
+        "output_json_pointer": "/manual_review",
+        "requirement": "REQ-02"
+      }
+    },
+    "D": {
+      "neg-equal": {
+        "basis": "experiment/requirements.md#L8",
+        "expected": false,
+        "inputs": [
+          "0.30",
+          "0.40"
+        ],
+        "output": "/stdout",
+        "output_json_pointer": "/manual_review",
+        "requirement": "REQ-02"
+      },
+      "pos-equal": {
+        "basis": "experiment/requirements.md#L8",
+        "expected": false,
+        "inputs": [
+          "0.40",
+          "0.30"
+        ],
+        "output": "/stdout",
+        "output_json_pointer": "/manual_review",
+        "requirement": "REQ-02"
+      }
+    }
+  },
+  "diagnostics": {
+    "bound-recheck": {
+      "candidate": "f6c8707ca5a36fe53a3b6ae5eec322390c41d63acc45ecd7d52967b35081e9a9",
+      "code": "experiment/candidates/float_compare.py#L13-L17",
+      "comparison_limit": "0.1",
+      "evidence": [
+        "experiment/candidates/float_compare.py#L13-L17",
+        "finance-failure-attribution/v2/generated/receipts.json#/fixed"
+      ],
+      "exact_cents": -10,
+      "float_difference": "-0.10000000000000003",
+      "inputs": [
+        "0.30",
+        "0.40"
+      ],
+      "requirement": "REQ-02",
+      "run_id": "bound-recheck",
+      "source": "experiment/candidates/float_compare.py#L13-L17"
+    },
+    "false-fixed": {
+      "candidate": "a6313a7ec462018eeb8bda1797cf5369aa60da32c1224458ffb13f38630fa149",
+      "code": "experiment/candidates/decimal_compare.py#L14-L18",
+      "evidence": [
+        "finance-failure-attribution/cases.json#/cases/A/assertions/neg-equal"
+      ],
+      "fixture": "Deliberately misleading index for the negative control.",
+      "inputs": [
+        "0.30",
+        "0.40"
+      ],
+      "requirement": "REQ-02",
+      "run_id": "fixed"
+    },
+    "prior": {
+      "candidate": "f6c8707ca5a36fe53a3b6ae5eec322390c41d63acc45ecd7d52967b35081e9a9",
+      "code": "experiment/candidates/float_compare.py#L13-L17",
+      "comparison_limit": "0.1",
+      "evidence": [
+        "experiment/candidates/float_compare.py#L13-L17",
+        "finance-failure-attribution/v2/generated/receipts.json#/fixed"
+      ],
+      "exact_cents": -10,
+      "float_difference": "-0.10000000000000003",
+      "inputs": [
+        "0.30",
+        "0.40"
+      ],
+      "requirement": "REQ-02",
+      "run_id": "prior",
+      "source": "experiment/candidates/float_compare.py#L13-L17"
+    }
+  }
+}

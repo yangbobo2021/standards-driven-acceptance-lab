@@ -1,0 +1,467 @@
+{
+  "baseline_commit": "4fcd41f48664f534665d146ae999f920645614b3",
+  "initial": {
+    "A": {
+      "affected": {
+        "test_expectation": [
+          "neg-equal"
+        ]
+      },
+      "decision": "fail",
+      "failure_count": 1,
+      "findings": [
+        "test_expectation"
+      ],
+      "vectors": {
+        "neg-equal": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": true,
+          "test_passed": false
+        },
+        "pos-equal": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": false,
+          "test_passed": true
+        }
+      },
+      "verified_candidate": true
+    },
+    "B": {
+      "affected": {
+        "code_defect": [
+          "neg-equal",
+          "pos-equal"
+        ]
+      },
+      "decision": "fail",
+      "failure_count": 2,
+      "findings": [
+        "code_defect"
+      ],
+      "vectors": {
+        "neg-equal": {
+          "actual": true,
+          "approved_expected": false,
+          "code_witness": {
+            "comparison_limit": "0.1",
+            "exact_cents": -10,
+            "float_difference": "-0.10000000000000003",
+            "source": "experiment/candidates/float_compare.py#L13-L17"
+          },
+          "rule_match": false,
+          "test_expected": false,
+          "test_passed": false
+        },
+        "pos-equal": {
+          "actual": true,
+          "approved_expected": false,
+          "code_witness": {
+            "comparison_limit": "0.1",
+            "exact_cents": 10,
+            "float_difference": "0.10000000000000003",
+            "source": "experiment/candidates/float_compare.py#L13-L17"
+          },
+          "rule_match": false,
+          "test_expected": false,
+          "test_passed": false
+        }
+      },
+      "verified_candidate": true
+    },
+    "C": {
+      "affected": {
+        "code_defect": [
+          "neg-equal",
+          "pos-equal"
+        ],
+        "test_expectation": [
+          "neg-equal"
+        ]
+      },
+      "decision": "fail",
+      "failure_count": 1,
+      "findings": [
+        "test_expectation",
+        "code_defect"
+      ],
+      "vectors": {
+        "neg-equal": {
+          "actual": true,
+          "approved_expected": false,
+          "code_witness": {
+            "comparison_limit": "0.1",
+            "exact_cents": -10,
+            "float_difference": "-0.10000000000000003",
+            "source": "experiment/candidates/float_compare.py#L13-L17"
+          },
+          "rule_match": false,
+          "test_expected": true,
+          "test_passed": true
+        },
+        "pos-equal": {
+          "actual": true,
+          "approved_expected": false,
+          "code_witness": {
+            "comparison_limit": "0.1",
+            "exact_cents": 10,
+            "float_difference": "0.10000000000000003",
+            "source": "experiment/candidates/float_compare.py#L13-L17"
+          },
+          "rule_match": false,
+          "test_expected": false,
+          "test_passed": false
+        }
+      },
+      "verified_candidate": true
+    },
+    "D": {
+      "affected": {
+        "attribution_evidence_missing": [
+          "neg-equal",
+          "pos-equal"
+        ]
+      },
+      "decision": "insufficient_evidence",
+      "failure_count": 2,
+      "findings": [
+        "attribution_evidence_missing"
+      ],
+      "vectors": {
+        "neg-equal": {
+          "actual": true,
+          "approved_expected": false,
+          "rule_match": null,
+          "test_expected": false,
+          "test_passed": false
+        },
+        "pos-equal": {
+          "actual": true,
+          "approved_expected": false,
+          "rule_match": null,
+          "test_expected": false,
+          "test_passed": false
+        }
+      },
+      "verified_candidate": false
+    }
+  },
+  "retest": {
+    "A-assertion-fixed": {
+      "affected": {},
+      "decision": "pass",
+      "failure_count": 0,
+      "findings": [],
+      "vectors": {
+        "neg-equal": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": false,
+          "test_passed": true
+        },
+        "pos-equal": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": false,
+          "test_passed": true
+        }
+      },
+      "verified_candidate": true
+    },
+    "B-code-fixed": {
+      "affected": {},
+      "decision": "pass",
+      "failure_count": 0,
+      "findings": [],
+      "vectors": {
+        "neg-equal": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": false,
+          "test_passed": true
+        },
+        "neg-inside": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": false,
+          "test_passed": true
+        },
+        "neg-outside": {
+          "actual": true,
+          "approved_expected": true,
+          "rule_match": true,
+          "test_expected": true,
+          "test_passed": true
+        },
+        "pos-equal": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": false,
+          "test_passed": true
+        },
+        "pos-inside": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": false,
+          "test_passed": true
+        },
+        "pos-outside": {
+          "actual": true,
+          "approved_expected": true,
+          "rule_match": true,
+          "test_expected": true,
+          "test_passed": true
+        }
+      },
+      "verified_candidate": true
+    },
+    "C-both-fixed": {
+      "affected": {},
+      "decision": "pass",
+      "failure_count": 0,
+      "findings": [],
+      "vectors": {
+        "neg-equal": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": false,
+          "test_passed": true
+        },
+        "neg-inside": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": false,
+          "test_passed": true
+        },
+        "neg-outside": {
+          "actual": true,
+          "approved_expected": true,
+          "rule_match": true,
+          "test_expected": true,
+          "test_passed": true
+        },
+        "pos-equal": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": false,
+          "test_passed": true
+        },
+        "pos-inside": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": false,
+          "test_passed": true
+        },
+        "pos-outside": {
+          "actual": true,
+          "approved_expected": true,
+          "rule_match": true,
+          "test_expected": true,
+          "test_passed": true
+        }
+      },
+      "verified_candidate": true
+    },
+    "C-only-assertion-fixed": {
+      "affected": {
+        "code_defect": [
+          "neg-equal",
+          "pos-equal"
+        ]
+      },
+      "decision": "fail",
+      "failure_count": 2,
+      "findings": [
+        "code_defect"
+      ],
+      "vectors": {
+        "neg-equal": {
+          "actual": true,
+          "approved_expected": false,
+          "code_witness": {
+            "comparison_limit": "0.1",
+            "exact_cents": -10,
+            "float_difference": "-0.10000000000000003",
+            "source": "experiment/candidates/float_compare.py#L13-L17"
+          },
+          "rule_match": false,
+          "test_expected": false,
+          "test_passed": false
+        },
+        "pos-equal": {
+          "actual": true,
+          "approved_expected": false,
+          "code_witness": {
+            "comparison_limit": "0.1",
+            "exact_cents": 10,
+            "float_difference": "0.10000000000000003",
+            "source": "experiment/candidates/float_compare.py#L13-L17"
+          },
+          "rule_match": false,
+          "test_expected": false,
+          "test_passed": false
+        }
+      },
+      "verified_candidate": true
+    },
+    "C-only-code-fixed": {
+      "affected": {
+        "test_expectation": [
+          "neg-equal"
+        ]
+      },
+      "decision": "fail",
+      "failure_count": 1,
+      "findings": [
+        "test_expectation"
+      ],
+      "vectors": {
+        "neg-equal": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": true,
+          "test_passed": false
+        },
+        "pos-equal": {
+          "actual": false,
+          "approved_expected": false,
+          "rule_match": true,
+          "test_expected": false,
+          "test_passed": true
+        }
+      },
+      "verified_candidate": true
+    },
+    "D-new-bound-run": {
+      "affected": {
+        "code_defect": [
+          "neg-equal",
+          "pos-equal"
+        ]
+      },
+      "decision": "fail",
+      "failure_count": 2,
+      "findings": [
+        "code_defect"
+      ],
+      "vectors": {
+        "neg-equal": {
+          "actual": true,
+          "approved_expected": false,
+          "code_witness": {
+            "comparison_limit": "0.1",
+            "exact_cents": -10,
+            "float_difference": "-0.10000000000000003",
+            "source": "experiment/candidates/float_compare.py#L13-L17"
+          },
+          "rule_match": false,
+          "test_expected": false,
+          "test_passed": false
+        },
+        "pos-equal": {
+          "actual": true,
+          "approved_expected": false,
+          "code_witness": {
+            "comparison_limit": "0.1",
+            "exact_cents": 10,
+            "float_difference": "0.10000000000000003",
+            "source": "experiment/candidates/float_compare.py#L13-L17"
+          },
+          "rule_match": false,
+          "test_expected": false,
+          "test_passed": false
+        }
+      },
+      "verified_candidate": true
+    }
+  },
+  "skill_commit": "905ece9a967809f5be93aac69601c63d43a18eda",
+  "validation": {
+    "A": {
+      "accepted": true,
+      "diagnostic": "finance-failure-attribution/v2/generated/assessments/A.json: valid record (fail)"
+    },
+    "A-correct-assertion": {
+      "accepted": false,
+      "diagnostic": "/findings/0/attribution/assertion: the frozen assertion agrees with the approved expectation; supply the incorrect assertion"
+    },
+    "A-false-v2": {
+      "accepted": false,
+      "diagnostic": "/findings/0/attribution/execution/output: raw output matches the approved expectation; check the test assertion or provide a bound output that violates it"
+    },
+    "A-original": {
+      "accepted": false,
+      "diagnostic": "/schema_version: expected integer 2; use the current schema for an attributable acceptance decision\n/findings/0/category: classify this finding as one of test_process, test_expectation, behavior_violation, code_defect, other_violation; a failed test alone does not establish a code defect"
+    },
+    "A-original-archive": {
+      "accepted": true,
+      "diagnostic": "finance-failure-attribution/generated/assessments/A-false-code-defect.json: valid v1 archive; attribution unchecked (fail)"
+    },
+    "B": {
+      "accepted": true,
+      "diagnostic": "finance-failure-attribution/v2/generated/assessments/B.json: valid record (fail)"
+    },
+    "B-behavior-only": {
+      "accepted": true,
+      "diagnostic": "finance-failure-attribution/v2/generated/assessments/B-behavior-only.json: valid record (fail)"
+    },
+    "B-missing-witness": {
+      "accepted": false,
+      "diagnostic": "/findings/0/attribution/cause/witness: supply a local JSON file path with an exact field pointer; provide a linked diagnostic, isolation check or proof"
+    },
+    "B-unapproved": {
+      "accepted": false,
+      "diagnostic": "/findings/0/attribution/approved: link this frozen expectation in scope_review.sources and match its required obligation and basis"
+    },
+    "B-unbound": {
+      "accepted": false,
+      "diagnostic": "/findings/0/attribution/execution: bind the raw observation to an identified execution; supply the receipt and exact run, candidate, input and raw output fields\n/findings/0/attribution/cause/witness: bind the diagnostic to this candidate, run, requirement, trigger and code location; provide a linked diagnostic, isolation check or proof"
+    },
+    "B-wrong-artifact": {
+      "accepted": false,
+      "diagnostic": "/findings/0/attribution/execution: the executed artifact does not match the candidate SHA-256; supply the receipt and exact run, candidate, input and raw output fields\n/findings/0/attribution/cause/witness: bind the diagnostic to this candidate, run, requirement, trigger and code location; provide a linked diagnostic, isolation check or proof"
+    },
+    "B-wrong-candidate": {
+      "accepted": false,
+      "diagnostic": "/findings/0/attribution/execution: provide the actual execution receipt for scope.candidate; supply the receipt and exact run, candidate, input and raw output fields\n/findings/0/attribution/cause/witness: bind the diagnostic to this candidate, run, requirement, trigger and code location; provide a linked diagnostic, isolation check or proof"
+    },
+    "B-wrong-output": {
+      "accepted": false,
+      "diagnostic": "/findings/0/attribution/execution: read the same raw output field as the approved expectation; supply the receipt and exact run, candidate, input and raw output fields\n/findings/0/attribution/cause/witness: bind the diagnostic to this candidate, run, requirement, trigger and code location; provide a linked diagnostic, isolation check or proof"
+    },
+    "B-wrong-run": {
+      "accepted": false,
+      "diagnostic": "/findings/0/attribution/cause/witness: bind the diagnostic to this candidate, run, requirement, trigger and code location; provide a linked diagnostic, isolation check or proof"
+    },
+    "B-wrong-trigger": {
+      "accepted": false,
+      "diagnostic": "/findings/0/attribution/execution: bind the raw observation to the approved trigger inputs; supply the receipt and exact run, candidate, input and raw output fields\n/findings/0/attribution/cause/witness: bind the diagnostic to this candidate, run, requirement, trigger and code location; provide a linked diagnostic, isolation check or proof"
+    },
+    "C": {
+      "accepted": true,
+      "diagnostic": "finance-failure-attribution/v2/generated/assessments/C.json: valid record (fail)"
+    },
+    "C-missing-test-finding": {
+      "accepted": false,
+      "diagnostic": "/findings: missing fail finding for 'REQ-02-assertion'"
+    },
+    "D": {
+      "accepted": true,
+      "diagnostic": "finance-failure-attribution/v2/generated/assessments/D.json: valid record (insufficient_evidence)"
+    }
+  }
+}
