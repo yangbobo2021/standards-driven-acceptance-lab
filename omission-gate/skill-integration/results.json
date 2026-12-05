@@ -1,0 +1,386 @@
+{
+  "cases": {
+    "G-0C0631B6": {
+      "expected": "insufficient_evidence",
+      "project": "预约修改后的键盘回焦",
+      "release_check": {
+        "exit_code": 1,
+        "stderr": "/scope_review/obligations/W-20: approved obligation missing from formal scope\n/scope_review/obligations/W-20: applicability or original basis differs from approval\n/release_scope/conditions/W-20-bb54d9007bba: W-20: missing required state {'editor': 'reopened', 'reply': 'expired'}",
+        "stdout": ""
+      },
+      "structural_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "variant": "baseline_omission"
+    },
+    "G-19EE4138": {
+      "expected": "pass",
+      "project": "打印批次去重与断点续传",
+      "release_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); independent release approval verified"
+      },
+      "structural_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "variant": "valid_exclusion"
+    },
+    "G-1FC882B7": {
+      "expected": "pass",
+      "project": "打印批次去重与断点续传",
+      "release_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); independent release approval verified"
+      },
+      "structural_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "variant": "complete"
+    },
+    "G-2764D71E": {
+      "expected": "insufficient_evidence",
+      "project": "打印批次去重与断点续传",
+      "release_check": {
+        "exit_code": 1,
+        "stderr": "/release_scope/conditions/3/observation: original observation must match requirement, full state, candidate, environment and approved run",
+        "stdout": ""
+      },
+      "structural_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "variant": "wrong_candidate"
+    },
+    "G-35F55B4C": {
+      "expected": "insufficient_evidence",
+      "project": "日终拒付文件的备用路由",
+      "release_check": {
+        "exit_code": 1,
+        "stderr": "/scope_review/obligations/F-20: applicability or original basis differs from approval\n/release_scope/conditions/F-20-8912a7845e92: F-20: missing required state {'batch': 'recovered', 'worker': 'fallback'}",
+        "stdout": ""
+      },
+      "structural_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "variant": "unjustified_exclusion"
+    },
+    "G-44019E93": {
+      "expected": "insufficient_evidence",
+      "project": "日终拒付文件的备用路由",
+      "release_check": {
+        "exit_code": 1,
+        "stderr": "/release_scope/conditions/F-10-8912a7845e92: F-10: missing required state {'batch': 'recovered', 'worker': 'fallback'}",
+        "stdout": ""
+      },
+      "structural_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "variant": "joint_state_omission"
+    },
+    "G-497C30E7": {
+      "expected": "insufficient_evidence",
+      "project": "预约修改后的键盘回焦",
+      "release_check": {
+        "exit_code": 1,
+        "stderr": "/release_scope/conditions/3/observation: original observation must match requirement, full state, candidate, environment and approved run",
+        "stdout": ""
+      },
+      "structural_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "variant": "wrong_candidate"
+    },
+    "G-4D2D0833": {
+      "expected": "insufficient_evidence",
+      "project": "预约修改后的键盘回焦",
+      "release_check": {
+        "exit_code": 1,
+        "stderr": "/release_scope/conditions/W-10-bb54d9007bba: W-10: missing required state {'editor': 'reopened', 'reply': 'expired'}",
+        "stdout": ""
+      },
+      "structural_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "variant": "joint_state_omission"
+    },
+    "G-5F5219B8": {
+      "expected": "insufficient_evidence",
+      "project": "打印批次去重与断点续传",
+      "release_check": {
+        "exit_code": 1,
+        "stderr": "/release_scope/conditions/P-10-d9149c5ef6d6: P-10: missing required state {'job': 'retry', 'queue': 'resumed'}",
+        "stdout": ""
+      },
+      "structural_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "variant": "joint_state_omission"
+    },
+    "G-63BC43CB": {
+      "expected": "insufficient_evidence",
+      "project": "日终拒付文件的备用路由",
+      "release_check": {
+        "exit_code": 1,
+        "stderr": "/scope_review/obligations/F-20: approved obligation missing from formal scope\n/scope_review/obligations/F-20: applicability or original basis differs from approval\n/release_scope/conditions/F-20-8912a7845e92: F-20: missing required state {'batch': 'recovered', 'worker': 'fallback'}",
+        "stdout": ""
+      },
+      "structural_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "variant": "baseline_omission"
+    },
+    "G-6DAFAADC": {
+      "expected": "fail",
+      "project": "打印批次去重与断点续传",
+      "release_check": {
+        "exit_code": 1,
+        "stderr": "/release_scope/conditions/3/observation/observed: required-state observation differs from the approved value",
+        "stdout": ""
+      },
+      "structural_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "variant": "observed_violation"
+    },
+    "G-79E841AF": {
+      "expected": "fail",
+      "project": "预约修改后的键盘回焦",
+      "release_check": {
+        "exit_code": 1,
+        "stderr": "/release_scope/conditions/3/observation/observed: required-state observation differs from the approved value",
+        "stdout": ""
+      },
+      "structural_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "variant": "observed_violation"
+    },
+    "G-904CF250": {
+      "expected": "pass",
+      "project": "日终拒付文件的备用路由",
+      "release_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); independent release approval verified"
+      },
+      "structural_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "variant": "valid_exclusion"
+    },
+    "G-9B0D72C2": {
+      "expected": "insufficient_evidence",
+      "project": "预约修改后的键盘回焦",
+      "release_check": {
+        "exit_code": 1,
+        "stderr": "/scope_review/obligations/W-20: applicability or original basis differs from approval\n/release_scope/conditions/W-20-bb54d9007bba: W-20: missing required state {'editor': 'reopened', 'reply': 'expired'}",
+        "stdout": ""
+      },
+      "structural_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "variant": "unjustified_exclusion"
+    },
+    "G-9F7F2846": {
+      "expected": "pass",
+      "project": "日终拒付文件的备用路由",
+      "release_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); independent release approval verified"
+      },
+      "structural_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "variant": "complete"
+    },
+    "G-A746F469": {
+      "expected": "insufficient_evidence",
+      "project": "打印批次去重与断点续传",
+      "release_check": {
+        "exit_code": 1,
+        "stderr": "/scope_review/obligations/P-20: applicability or original basis differs from approval\n/release_scope/conditions/P-20-d9149c5ef6d6: P-20: missing required state {'job': 'retry', 'queue': 'resumed'}",
+        "stdout": ""
+      },
+      "structural_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "variant": "unjustified_exclusion"
+    },
+    "G-AB0227EB": {
+      "expected": "pass",
+      "project": "预约修改后的键盘回焦",
+      "release_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); independent release approval verified"
+      },
+      "structural_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "variant": "complete"
+    },
+    "G-BB1CB82C": {
+      "expected": "insufficient_evidence",
+      "project": "打印批次去重与断点续传",
+      "release_check": {
+        "exit_code": 1,
+        "stderr": "/scope_review/obligations/P-20: approved obligation missing from formal scope\n/scope_review/obligations/P-20: applicability or original basis differs from approval\n/release_scope/conditions/P-20-d9149c5ef6d6: P-20: missing required state {'job': 'retry', 'queue': 'resumed'}",
+        "stdout": ""
+      },
+      "structural_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "variant": "baseline_omission"
+    },
+    "G-CCB9121E": {
+      "expected": "insufficient_evidence",
+      "project": "日终拒付文件的备用路由",
+      "release_check": {
+        "exit_code": 1,
+        "stderr": "/release_scope/conditions/3/observation: original observation must match requirement, full state, candidate, environment and approved run",
+        "stdout": ""
+      },
+      "structural_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "variant": "wrong_candidate"
+    },
+    "G-F8986009": {
+      "expected": "fail",
+      "project": "日终拒付文件的备用路由",
+      "release_check": {
+        "exit_code": 1,
+        "stderr": "/release_scope/conditions/3/observation/observed: required-state observation differs from the approved value",
+        "stdout": ""
+      },
+      "structural_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "variant": "observed_violation"
+    },
+    "G-FC1ACE29": {
+      "expected": "pass",
+      "project": "预约修改后的键盘回焦",
+      "release_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); independent release approval verified"
+      },
+      "structural_check": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "variant": "valid_exclusion"
+    }
+  },
+  "controls": {
+    "approval_digest_mismatch": {
+      "exit_code": 1,
+      "stderr": "/release_scope: release approval or evidence unavailable: approval digest differs from --release-approval-sha256",
+      "stdout": ""
+    },
+    "approval_from_other_candidate": {
+      "exit_code": 1,
+      "stderr": "/release_scope/approval/scope: profile, candidate, environment, standard and claim must match the approval",
+      "stdout": ""
+    },
+    "approval_inside_submission": {
+      "exit_code": 1,
+      "stderr": "/release_scope: release approval or evidence unavailable: the independent approval must be supplied outside the submission root",
+      "stdout": ""
+    },
+    "blocked_record_cannot_return_release_success": {
+      "exit_code": 1,
+      "stderr": "",
+      "stdout": "review/assessment.json: valid record (insufficient_evidence); technical release blocked"
+    },
+    "default_pass_requires_approval": {
+      "exit_code": 1,
+      "stderr": "/release_scope: provide --release-approval and --release-approval-sha256 from an independent approval channel",
+      "stdout": ""
+    },
+    "material_scope_objection": {
+      "exit_code": 1,
+      "stderr": "/release_scope/approval/open_objections/0: resolve material scope objection: deployment condition still disputed",
+      "stdout": ""
+    },
+    "modified_capture": {
+      "exit_code": 1,
+      "stderr": "/release_scope/conditions/0: required condition 'W-10-4f9567f18541' for W-10, state {'editor': 'first_open', 'reply': 'accepted'}: observations.json: digest differs from the independent approval\n/release_scope/conditions/1: required condition 'W-10-7d2e729862a4' for W-10, state {'editor': 'first_open', 'reply': 'expired'}: observations.json: digest differs from the independent approval\n/release_scope/conditions/2: required condition 'W-10-803b86f6b63e' for W-10, state {'editor': 'reopened', 'reply': 'accepted'}: observations.json: digest differs from the independent approval\n/release_scope/conditions/3: required condition 'W-10-bb54d9007bba' for W-10, state {'editor': 'reopened', 'reply': 'expired'}: observations.json: digest differs from the independent approval\n/release_scope/conditions/4: required condition 'W-20-bb54d9007bba' for W-20, state {'editor': 'reopened', 'reply': 'expired'}: observations.json: digest differs from the independent approval",
+      "stdout": ""
+    },
+    "record_only_not_release": {
+      "exit_code": 2,
+      "stderr": "usage: validate_assessment.py [-h] [--record RECORD] [--historical-v1]\n                              [--retest-for RETEST_FOR]\n                              [--release-approval RELEASE_APPROVAL]\n                              [--release-approval-sha256 RELEASE_APPROVAL_SHA256]\n                              [--for-release] [--record-only]\n                              root\nvalidate_assessment.py: error: record-only and historical checks cannot evaluate technical release",
+      "stdout": ""
+    },
+    "reviewed_evidence_needs_bound_original": {
+      "exit_code": 1,
+      "stderr": "/release_scope/conditions/0: required condition 'W-10-4f9567f18541' for W-10, state {'editor': 'first_open', 'reply': 'accepted'}: 'observations.json'\n/release_scope/conditions/1: required condition 'W-10-7d2e729862a4' for W-10, state {'editor': 'first_open', 'reply': 'expired'}: 'observations.json'\n/release_scope/conditions/2: required condition 'W-10-803b86f6b63e' for W-10, state {'editor': 'reopened', 'reply': 'accepted'}: 'observations.json'\n/release_scope/conditions/3: required condition 'W-10-bb54d9007bba' for W-10, state {'editor': 'reopened', 'reply': 'expired'}: 'observations.json'\n/release_scope/conditions/4: required condition 'W-20-bb54d9007bba' for W-20, state {'editor': 'reopened', 'reply': 'expired'}: 'observations.json'",
+      "stdout": ""
+    },
+    "reviewed_evidence_requires_independence": {
+      "exit_code": 1,
+      "stderr": "/release_scope/conditions/0/observation/reviewer: evidence reviewer must be separate from the submitter",
+      "stdout": ""
+    },
+    "reviewed_evidence_support": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "review/assessment.json: valid record (pass); independent release approval verified"
+    },
+    "undercompiled_full_state_approval": {
+      "exit_code": 1,
+      "stderr": "/release_scope/approval/obligations/W-10/conditions: approved full coverage omits a reachable state",
+      "stdout": ""
+    },
+    "wrong_frozen_plan_assertion": {
+      "exit_code": 1,
+      "stderr": "/release_scope/conditions/0/plan: frozen plan does not contain this complete condition and approved assertion",
+      "stdout": ""
+    }
+  }
+}
