@@ -1,0 +1,122 @@
+{
+  "other-repair": {
+    "artifact": "high-assurance-stage-regression/native/nasa/build/current/signal_notice",
+    "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+    "complete_for_submitted_campaign": true,
+    "component": "signal_notice",
+    "profile_sha256": "33bc8d0ca908edbc45c3fb55c1eddb17072424d9663b4f08f67cdc5d0cc14342",
+    "raw_profiles": {
+      "00.profraw": "1b7ee99f7755a885ed88606691093deba4fc5ea06e9aefca756389c30c0fa14c",
+      "01.profraw": "e2f68c0b02a7e1551248fd8322de97965e22b9a01628f7ebc5680d497645cc2c",
+      "10.profraw": "ca663e1eb1095251a448ecc6f97476274b3ce315338f4c9dca5c36f75c10c9e6",
+      "11.profraw": "46ea21acd42f5a8349bcf8f6b9d498e9a22ca998093f54b06a6c2796bb7f3acf"
+    },
+    "report_sha256": "fcbe91afcdf90e074e662a165c573cc991fd5b987177cc63f5d1843cb22c61a8",
+    "run_id": "signal-candidate-transition-other-repair",
+    "runs": [
+      {
+        "inputs": [
+          "0",
+          "0"
+        ],
+        "profraw": "00.profraw",
+        "returncode": 0,
+        "stdout": "0\n",
+        "value": 0
+      },
+      {
+        "inputs": [
+          "0",
+          "1"
+        ],
+        "profraw": "01.profraw",
+        "returncode": 0,
+        "stdout": "1\n",
+        "value": 1
+      },
+      {
+        "inputs": [
+          "1",
+          "0"
+        ],
+        "profraw": "10.profraw",
+        "returncode": 0,
+        "stdout": "0\n",
+        "value": 0
+      },
+      {
+        "inputs": [
+          "1",
+          "1"
+        ],
+        "profraw": "11.profraw",
+        "returncode": 0,
+        "stdout": "0\n",
+        "value": 0
+      }
+    ],
+    "started_at": "2026-12-05T11:22:00.668656+00:00",
+    "target": "PAYLOAD-SIM-2",
+    "verifier": "payload-verifier"
+  },
+  "repair": {
+    "artifact": "high-assurance-stage-regression/native/nasa/build/current/signal_notice",
+    "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+    "complete_for_submitted_campaign": true,
+    "component": "signal_notice",
+    "profile_sha256": "33bc8d0ca908edbc45c3fb55c1eddb17072424d9663b4f08f67cdc5d0cc14342",
+    "raw_profiles": {
+      "00.profraw": "de4d2de940ad00d77e2f77e787509b6d65fb844e7614ad5b7bde88274c3bd16d",
+      "01.profraw": "cfa7ddcd18f7e3d0c64967ba6bccd6c84893e833be671955c30e8bb43fb392ca",
+      "10.profraw": "1031fb22837deaaa87e78a5032e77cc3da4c91eb153c8b35c3c1fa4b96d3048e",
+      "11.profraw": "ac91ebc86f627ce18bdf8aa9107691b11982428497c80c404c6b7572e04c563e"
+    },
+    "report_sha256": "fcbe91afcdf90e074e662a165c573cc991fd5b987177cc63f5d1843cb22c61a8",
+    "run_id": "signal-candidate-transition-repair",
+    "runs": [
+      {
+        "inputs": [
+          "0",
+          "0"
+        ],
+        "profraw": "00.profraw",
+        "returncode": 0,
+        "stdout": "0\n",
+        "value": 0
+      },
+      {
+        "inputs": [
+          "0",
+          "1"
+        ],
+        "profraw": "01.profraw",
+        "returncode": 0,
+        "stdout": "1\n",
+        "value": 1
+      },
+      {
+        "inputs": [
+          "1",
+          "0"
+        ],
+        "profraw": "10.profraw",
+        "returncode": 0,
+        "stdout": "0\n",
+        "value": 0
+      },
+      {
+        "inputs": [
+          "1",
+          "1"
+        ],
+        "profraw": "11.profraw",
+        "returncode": 0,
+        "stdout": "0\n",
+        "value": 0
+      }
+    ],
+    "started_at": "2026-12-05T11:22:00.629482+00:00",
+    "target": "PAYLOAD-SIM-2",
+    "verifier": "payload-verifier"
+  }
+}

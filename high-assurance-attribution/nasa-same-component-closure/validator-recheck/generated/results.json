@@ -1,0 +1,81 @@
+{
+  "archive_commit": "7b5147800a80829f11af446e2ecc374d0a9ae391",
+  "design_commit": "fa424cc11fd18238c214a0624ff3f28c76bd1e1f",
+  "initial": "high-assurance-attribution/nasa-same-component-closure/generated/mixed-initial.json",
+  "initial_sha256": "cf81dac992995de3efe0cfa6708cb47fa9a4157a77c1d522eec171ac09516ab2",
+  "skill_commit": "ca0091ac6057e6f4fdedd2f7f8dd613e47744d32",
+  "validator": {
+    "both-with-fixed-evidence": {
+      "accepted": true,
+      "decision": "pass",
+      "diagnostic": "high-assurance-attribution/nasa-same-component-closure/generated/assessments/both-with-fixed-evidence.json: valid record (pass)",
+      "effective_eligibility": "eligible"
+    },
+    "fixed-code-only": {
+      "accepted": true,
+      "decision": "insufficient_evidence",
+      "diagnostic": "high-assurance-attribution/nasa-same-component-closure/generated/assessments/fixed-code-only.json: valid record (insufficient_evidence)",
+      "effective_eligibility": "blocked"
+    },
+    "fixed-coverage-independent": {
+      "accepted": true,
+      "decision": "pass",
+      "diagnostic": "high-assurance-attribution/nasa-same-component-closure/generated/assessments/fixed-coverage-independent.json: valid record (pass)",
+      "effective_eligibility": "eligible"
+    },
+    "fresh-both": {
+      "accepted": true,
+      "decision": "pass",
+      "diagnostic": "high-assurance-attribution/nasa-same-component-closure/validator-recheck/generated/assessments/fresh-both.json: valid record (pass)",
+      "effective_eligibility": "eligible"
+    },
+    "fresh-cross-run-mapping": {
+      "accepted": false,
+      "decision": "pass",
+      "diagnostic": "/retest/findings/0/coverage/mapping: vector mapping must reference the same complete run and original report bytes",
+      "effective_eligibility": "blocked"
+    },
+    "fresh-no-trigger": {
+      "accepted": false,
+      "decision": "pass",
+      "diagnostic": "/retest/findings/1/runs/original: replay the original trigger on the repaired version\n/retest/findings/1/runs: missing approved retest scenarios: original",
+      "effective_eligibility": "blocked"
+    },
+    "fresh-old-mapping": {
+      "accepted": false,
+      "decision": "pass",
+      "diagnostic": "/retest/findings/0/coverage/mapping: vector mapping must reference the same complete run and original report bytes",
+      "effective_eligibility": "blocked"
+    },
+    "fresh-old-table": {
+      "accepted": false,
+      "decision": "pass",
+      "diagnostic": "/retest/findings/0/coverage/table: original vector table bytes must match the complete run's LLVM report digest",
+      "effective_eligibility": "blocked"
+    },
+    "missing-original": {
+      "accepted": false,
+      "decision": "pass",
+      "diagnostic": "/retest/findings/1/runs/original: replay the original trigger on the repaired version\n/retest/findings/1/runs: missing approved retest scenarios: original",
+      "effective_eligibility": "blocked"
+    },
+    "old-coverage-only": {
+      "accepted": true,
+      "decision": "fail",
+      "diagnostic": "high-assurance-attribution/nasa-same-component-closure/generated/assessments/old-coverage-only.json: valid record (fail)",
+      "effective_eligibility": "blocked"
+    },
+    "old-evidence-on-fixed": {
+      "accepted": false,
+      "decision": "pass",
+      "diagnostic": "/retest/findings/0/coverage/receipt: coverage receipt must bind to the current reviewed candidate",
+      "effective_eligibility": "blocked"
+    },
+    "old-plan-on-fixed": {
+      "accepted": false,
+      "decision": "pass",
+      "diagnostic": "/retest/findings/0/plan: use the approved plan for the initial finding, candidate and target in scope_review.sources",
+      "effective_eligibility": "blocked"
+    }
+  }
+}

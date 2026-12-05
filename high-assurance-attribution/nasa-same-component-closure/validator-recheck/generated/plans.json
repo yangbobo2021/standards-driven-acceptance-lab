@@ -1,0 +1,22 @@
+{
+  "coverage": {
+    "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+    "component": "signal_notice",
+    "condition_source": "high-assurance-stage-regression/source/signal_notice.c#L6",
+    "conditions": {
+      "C1": {
+        "input": 0,
+        "inverted": true
+      },
+      "C2": {
+        "input": 1,
+        "inverted": false
+      }
+    },
+    "finding_id": "signal-coverage",
+    "initial_summary": "high-assurance-attribution/nasa-same-component-closure/generated/summaries.json#/old",
+    "receipt": "high-assurance-attribution/nasa-same-component-closure/validator-recheck/generated/runs.json#/repair",
+    "receipt_sha256": "0c7cfadc20901b826b2f6bacb5150285d28c6f5fdf7c97e595f341c208982156",
+    "target": "PAYLOAD-SIM-2"
+  }
+}
