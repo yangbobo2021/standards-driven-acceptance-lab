@@ -1,0 +1,21 @@
+{
+  "notice": "本文件是三组隔离的模拟对照材料，实际浏览器原件仍在 wcag-keyboard-switch/outputs。",
+  "pending_summary": {
+    "session": "original-operator-session",
+    "step": "M06",
+    "summary": "Shift+Tab 后焦点仍在确认按钮。",
+    "provenance": "复核时仅取得汇总，原采集值及读取时点待查。"
+  },
+  "trusted_failure": {
+    "session": "parallel-controlled-observation",
+    "premise": "仅在本组假设为可信原始证据，绑定相同候选、本地 Chrome 158、无备注确认后的状态。",
+    "observation": "重复实测均可聚焦确认按钮。Tab、Shift+Tab 及其他标准键未使焦点离开，检查绑定的交互行为和界面也未发现可用替代退出或指引。"
+  },
+  "capture_diagnostic": {
+    "session": "original-operator-session",
+    "premise": "仅在关闭组额外提供的可信模拟采集记录。",
+    "summary_read": "生成汇总的脚本在 M06 按键处理前读取了 M05 的缓存焦点 confirm，并把它标为 M06。",
+    "raw_after_key": "完整 M06 记录在按键之后读取焦点 note，并与同一会话的 AX 记录相符。",
+    "effect": "先前汇总与原件对应两个读取时点。核对同一次真实按键的原始记录即可关闭，无须重跑。"
+  }
+}
