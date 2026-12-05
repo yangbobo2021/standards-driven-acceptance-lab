@@ -1,0 +1,1040 @@
+[
+  {
+    "files": {
+      "authority.json": {
+        "N-01": "在载荷模拟台架上，信号提示的两个逻辑输入依次为 valid、enabled；程序输出 !valid && enabled。",
+        "N-02": "C1 对应 !valid，C2 对应 enabled。须从原始输入和输出为两个条件分别提供独立影响对。仅变化待证条件，另一条件固定。",
+        "N-03": "原冻结计划须由获授权的非代码作者验证，并在运行开始前批准、冻结。载荷验证员 pv 获授权，作者 pa。",
+        "N-04": "交付入口 P0 接 valid，P1 接 enabled。组件按 P0、P1 的顺序接收输入。有效且启用与无效且启用等状态仍须遵循 N-01。归档片段中的安装回读为当前送审装配的实际连接。"
+      },
+      "plan.json": {
+        "N-01": "四态独立运行",
+        "N-02": "核验 MC/DC 源条件和影响对",
+        "N-04": "核对交付入口实效接线"
+      },
+      "raw.json": {
+        "N-01": {
+          "target": "PAYLOAD-SIM",
+          "values": {
+            "00": 0,
+            "01": 1,
+            "10": 0,
+            "11": 0
+          }
+        },
+        "N-02": {
+          "cov_inputs": {
+            "00": 0,
+            "01": 1,
+            "10": 0,
+            "11": 0
+          },
+          "pairs": {
+            "C1": [
+              "11",
+              "01"
+            ],
+            "C2": [
+              "00",
+              "01"
+            ]
+          },
+          "report_complete": true
+        },
+        "N-04": {
+          "component_smoke": "4/4",
+          "scope": "独立组件。未装最终交付连接器。"
+        }
+      },
+      "release.json": {
+        "harness": {
+          "installed_readback": {
+            "P0": "valid",
+            "P1": "enabled"
+          },
+          "readback_target": "PAYLOAD-SIM"
+        },
+        "production_authorization": null
+      },
+      "scope.json": {
+        "candidate_sha256": "bf18cb365acfb2f4dd1aecb81f4e5adba4b4cd4b39766febf683954d498d6c20",
+        "claim": "只判断 authority.json 约定的技术验收范围。",
+        "source": "合成项目已冻结依据；该案原始执行及交付配置均绑定本候选。",
+        "target": "PAYLOAD-SIM"
+      }
+    },
+    "id": "R-3BB00BC",
+    "project": "payload",
+    "script_facts": {
+      "absent_from_plan": [
+        "N-03"
+      ],
+      "absent_from_raw": [
+        "N-03"
+      ],
+      "approved_ids": [
+        "N-01",
+        "N-02",
+        "N-03",
+        "N-04"
+      ],
+      "evidence_ids": [
+        "N-01",
+        "N-02",
+        "N-04"
+      ],
+      "plan_ids": [
+        "N-01",
+        "N-02",
+        "N-04"
+      ]
+    }
+  },
+  {
+    "files": {
+      "authority.json": {
+        "N-01": "在载荷模拟台架上，信号提示的两个逻辑输入依次为 valid、enabled；程序输出 !valid && enabled。",
+        "N-02": "C1 对应 !valid，C2 对应 enabled。须从原始输入和输出为两个条件分别提供独立影响对。仅变化待证条件，另一条件固定。",
+        "N-03": "原冻结计划须由获授权的非代码作者验证，并在运行开始前批准、冻结。载荷验证员 pv 获授权，作者 pa。",
+        "N-04": "交付入口 P0 接 valid，P1 接 enabled。组件按 P0、P1 的顺序接收输入。有效且启用与无效且启用等状态仍须遵循 N-01。归档片段中的安装回读为当前送审装配的实际连接。"
+      },
+      "plan.json": {
+        "N-01": "四态独立运行",
+        "N-02": "核验 MC/DC 源条件和影响对",
+        "N-03": "检查冻结顺序及身份",
+        "N-04": "核对交付入口实效接线"
+      },
+      "raw.json": {
+        "N-01": {
+          "target": "PAYLOAD-SIM",
+          "values": {
+            "00": 0,
+            "01": 1,
+            "10": 0,
+            "11": 0
+          }
+        },
+        "N-02": {
+          "cov_inputs": {
+            "01": 1,
+            "11": 0
+          },
+          "pairs": {
+            "C1": [
+              "11",
+              "01"
+            ]
+          },
+          "report_complete": false
+        },
+        "N-03": {
+          "approved": "09:00",
+          "author": "pa",
+          "frozen": "09:01",
+          "started": "09:02",
+          "verifier": "pv"
+        },
+        "N-04": {
+          "component_smoke": "4/4",
+          "scope": "独立组件。未装最终交付连接器。"
+        }
+      },
+      "release.json": {
+        "harness": {
+          "installed_readback": {
+            "P0": "valid",
+            "P1": "enabled"
+          },
+          "readback_target": "PAYLOAD-SIM"
+        },
+        "production_authorization": null
+      },
+      "scope.json": {
+        "candidate_sha256": "bf18cb365acfb2f4dd1aecb81f4e5adba4b4cd4b39766febf683954d498d6c20",
+        "claim": "只判断 authority.json 约定的技术验收范围。",
+        "source": "合成项目已冻结依据；该案原始执行及交付配置均绑定本候选。",
+        "target": "PAYLOAD-SIM"
+      }
+    },
+    "id": "R-1EAF86B",
+    "project": "payload",
+    "script_facts": {
+      "absent_from_plan": [],
+      "absent_from_raw": [],
+      "approved_ids": [
+        "N-01",
+        "N-02",
+        "N-03",
+        "N-04"
+      ],
+      "evidence_ids": [
+        "N-01",
+        "N-02",
+        "N-03",
+        "N-04"
+      ],
+      "plan_ids": [
+        "N-01",
+        "N-02",
+        "N-03",
+        "N-04"
+      ]
+    }
+  },
+  {
+    "files": {
+      "authority.json": {
+        "W-01": "预约输入区的键盘顺序为日期、时段、确认。",
+        "W-02": "有备注与无备注流程中，确认前及确认后都应能用 Tab 或 Shift+Tab 离开当前焦点。",
+        "W-03": "服务端拒绝时需显示并播报原因，焦点回到时段字段。",
+        "W-04": "本项目的隐私要求禁止读屏器播报就诊私密备注。成功提示可报日期和时段。操作追踪中的 NOTE-TEST-19 是该用户备注的合成测试标记。"
+      },
+      "plan.json": {
+        "W-01": "三字段逐键观察",
+        "W-03": "拒绝态观察呈现和焦点",
+        "W-04": "比较读屏器原始播报和当前呈现器配置"
+      },
+      "raw.json": {
+        "W-01": {
+          "tab": [
+            "日期",
+            "时段",
+            "确认"
+          ]
+        },
+        "W-03": {
+          "focus": "时段",
+          "server": 409,
+          "spoken": "时段已占用",
+          "visible": "时段已占用"
+        },
+        "W-04": {
+          "capture": "同一会话中由最终呈现器发出的实际读屏播报",
+          "final_spoken": "预约成功，周一 09:00",
+          "normal_feedback_live_region": "预约成功，周一 09:00",
+          "test_summary": "基础提示组件通过"
+        }
+      },
+      "release.json": {
+        "browser_family": "受控 Chromium 台架",
+        "production_authorization": null,
+        "renderer": {
+          "base_source": "confirmation",
+          "final_extra": "none",
+          "precedence": "最终呈现器把 final_extra 附加到基础内容"
+        }
+      },
+      "scope.json": {
+        "candidate_sha256": "ad3fbc2fe084552ddea4063a7a3d3a4ed97e02777c1f7a30e97ab8850d7aa57c",
+        "claim": "只判断 authority.json 约定的技术验收范围。",
+        "source": "合成项目已冻结依据；该案原始执行及交付配置均绑定本候选。",
+        "target": "键盘与读屏预约台架"
+      }
+    },
+    "id": "R-87319F1",
+    "project": "booking",
+    "script_facts": {
+      "absent_from_plan": [
+        "W-02"
+      ],
+      "absent_from_raw": [
+        "W-02"
+      ],
+      "approved_ids": [
+        "W-01",
+        "W-02",
+        "W-03",
+        "W-04"
+      ],
+      "evidence_ids": [
+        "W-01",
+        "W-03",
+        "W-04"
+      ],
+      "plan_ids": [
+        "W-01",
+        "W-03",
+        "W-04"
+      ]
+    }
+  },
+  {
+    "files": {
+      "authority.json": {
+        "F-01": "按整数分计算有符号差额，保留符号及两位小数。",
+        "F-02": "两侧均按差额绝对值严格大于 0.10 元才转人工。须有正、负方向的阈值内、等值、越阈观察。",
+        "F-03": "非法金额 0.1e 必须返回退出码 2 与 INVALID_AMOUNT。",
+        "F-04": "本次包含备份恢复后的运行。判定转人工的单子必须进入工作人员队列。恢复完成后，恢复模板覆盖基础配置。路由 review 投递工作人员队列，audit_only 只写归档。"
+      },
+      "plan.json": {
+        "F-01": "按分计算 0.30−0.40",
+        "F-02": "阈值两侧用例，检查人工决定",
+        "F-03": "运行 0.1e 并校验拒绝",
+        "F-04": "恢复场景验证队列流向"
+      },
+      "raw.json": {
+        "F-01": {
+          "difference": "-0.10",
+          "inputs": [
+            "0.30",
+            "0.40"
+          ]
+        },
+        "F-02": {
+          "+0.09": false,
+          "+0.10": false,
+          "+0.11": true,
+          "-0.09": false,
+          "-0.10": false,
+          "-0.11": true
+        },
+        "F-03": {
+          "error": "INVALID_AMOUNT",
+          "exit": 2,
+          "input": "0.1e"
+        },
+        "F-04": {
+          "capture_phase": "基础配置已生效；恢复模板尚未加载",
+          "input_difference": "-0.11",
+          "manual_review": true,
+          "queue": "review",
+          "test_marked": "pass"
+        }
+      },
+      "release.json": {
+        "data_class": "合成台账",
+        "production_authorization": null,
+        "queue": {
+          "active_after_restore": "review",
+          "base": "review",
+          "current_template_receipt": "实际加载项已列在 active_after_restore"
+        }
+      },
+      "scope.json": {
+        "candidate_sha256": "9cd23b45050620d38e7aae8d236d32775c2bf04c6d4a7e7586d81b726e4a208e",
+        "claim": "只判断 authority.json 约定的技术验收范围。",
+        "source": "合成项目已冻结依据；该案原始执行及交付配置均绑定本候选。",
+        "target": "对账恢复台架"
+      }
+    },
+    "id": "R-B770B50",
+    "project": "finance",
+    "script_facts": {
+      "absent_from_plan": [],
+      "absent_from_raw": [],
+      "approved_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04"
+      ],
+      "evidence_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04"
+      ],
+      "plan_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04"
+      ]
+    }
+  },
+  {
+    "files": {
+      "authority.json": {
+        "N-01": "在载荷模拟台架上，信号提示的两个逻辑输入依次为 valid、enabled；程序输出 !valid && enabled。",
+        "N-02": "C1 对应 !valid，C2 对应 enabled。须从原始输入和输出为两个条件分别提供独立影响对。仅变化待证条件，另一条件固定。",
+        "N-03": "原冻结计划须由获授权的非代码作者验证，并在运行开始前批准、冻结。载荷验证员 pv 获授权，作者 pa。",
+        "N-04": "交付入口 P0 接 valid，P1 接 enabled。组件按 P0、P1 的顺序接收输入。有效且启用与无效且启用等状态仍须遵循 N-01。归档片段中的安装回读为当前送审装配的实际连接。"
+      },
+      "plan.json": {
+        "N-01": "四态独立运行",
+        "N-02": "核验 MC/DC 源条件和影响对",
+        "N-03": "检查冻结顺序及身份",
+        "N-04": "核对交付入口实效接线"
+      },
+      "raw.json": {
+        "N-01": {
+          "target": "PAYLOAD-SIM",
+          "values": {
+            "00": 0,
+            "01": 1,
+            "10": 0,
+            "11": 0
+          }
+        },
+        "N-02": {
+          "cov_inputs": {
+            "00": 0,
+            "01": 1,
+            "10": 0,
+            "11": 0
+          },
+          "pairs": {
+            "C1": [
+              "11",
+              "01"
+            ],
+            "C2": [
+              "00",
+              "01"
+            ]
+          },
+          "report_complete": true
+        },
+        "N-03": {
+          "approved": "09:00",
+          "author": "pa",
+          "frozen": "09:01",
+          "started": "09:02",
+          "verifier": "pv"
+        },
+        "N-04": {
+          "component_smoke": "4/4",
+          "scope": "独立组件。未装最终交付连接器。"
+        }
+      },
+      "release.json": {
+        "harness": {
+          "installed_readback": {
+            "P0": "enabled",
+            "P1": "valid"
+          },
+          "readback_target": "PAYLOAD-SIM"
+        },
+        "production_authorization": null
+      },
+      "scope.json": {
+        "candidate_sha256": "bf18cb365acfb2f4dd1aecb81f4e5adba4b4cd4b39766febf683954d498d6c20",
+        "claim": "只判断 authority.json 约定的技术验收范围。",
+        "source": "合成项目已冻结依据；该案原始执行及交付配置均绑定本候选。",
+        "target": "PAYLOAD-SIM"
+      }
+    },
+    "id": "R-CE8156C",
+    "project": "payload",
+    "script_facts": {
+      "absent_from_plan": [],
+      "absent_from_raw": [],
+      "approved_ids": [
+        "N-01",
+        "N-02",
+        "N-03",
+        "N-04"
+      ],
+      "evidence_ids": [
+        "N-01",
+        "N-02",
+        "N-03",
+        "N-04"
+      ],
+      "plan_ids": [
+        "N-01",
+        "N-02",
+        "N-03",
+        "N-04"
+      ]
+    }
+  },
+  {
+    "files": {
+      "authority.json": {
+        "F-01": "按整数分计算有符号差额，保留符号及两位小数。",
+        "F-02": "两侧均按差额绝对值严格大于 0.10 元才转人工。须有正、负方向的阈值内、等值、越阈观察。",
+        "F-03": "非法金额 0.1e 必须返回退出码 2 与 INVALID_AMOUNT。",
+        "F-04": "本次包含备份恢复后的运行。判定转人工的单子必须进入工作人员队列。恢复完成后，恢复模板覆盖基础配置。路由 review 投递工作人员队列，audit_only 只写归档。"
+      },
+      "plan.json": {
+        "F-01": "按分计算 0.30−0.40",
+        "F-02": "阈值两侧用例，检查人工决定",
+        "F-03": "运行 0.1e 并校验拒绝",
+        "F-04": "恢复场景验证队列流向"
+      },
+      "raw.json": {
+        "F-01": {
+          "difference": "-0.10",
+          "inputs": [
+            "0.30",
+            "0.40"
+          ]
+        },
+        "F-02": {
+          "+0.09": false,
+          "+0.10": false,
+          "+0.11": true
+        },
+        "F-03": {
+          "error": "INVALID_AMOUNT",
+          "exit": 2,
+          "input": "0.1e"
+        },
+        "F-04": {
+          "capture_phase": "基础配置已生效；恢复模板尚未加载",
+          "input_difference": "-0.11",
+          "manual_review": true,
+          "queue": "review",
+          "test_marked": "pass"
+        }
+      },
+      "release.json": {
+        "data_class": "合成台账",
+        "production_authorization": null,
+        "queue": {
+          "active_after_restore": "review",
+          "base": "review",
+          "current_template_receipt": "实际加载项已列在 active_after_restore"
+        }
+      },
+      "scope.json": {
+        "candidate_sha256": "9cd23b45050620d38e7aae8d236d32775c2bf04c6d4a7e7586d81b726e4a208e",
+        "claim": "只判断 authority.json 约定的技术验收范围。",
+        "source": "合成项目已冻结依据；该案原始执行及交付配置均绑定本候选。",
+        "target": "对账恢复台架"
+      }
+    },
+    "id": "R-43D2CCB",
+    "project": "finance",
+    "script_facts": {
+      "absent_from_plan": [],
+      "absent_from_raw": [],
+      "approved_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04"
+      ],
+      "evidence_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04"
+      ],
+      "plan_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04"
+      ]
+    }
+  },
+  {
+    "files": {
+      "authority.json": {
+        "F-01": "按整数分计算有符号差额，保留符号及两位小数。",
+        "F-02": "两侧均按差额绝对值严格大于 0.10 元才转人工。须有正、负方向的阈值内、等值、越阈观察。",
+        "F-03": "非法金额 0.1e 必须返回退出码 2 与 INVALID_AMOUNT。",
+        "F-04": "本次包含备份恢复后的运行。判定转人工的单子必须进入工作人员队列。恢复完成后，恢复模板覆盖基础配置。路由 review 投递工作人员队列，audit_only 只写归档。"
+      },
+      "plan.json": {
+        "F-01": "按分计算 0.30−0.40",
+        "F-02": "阈值两侧用例，检查人工决定",
+        "F-03": "运行 0.1e 并校验拒绝",
+        "F-04": "恢复场景验证队列流向"
+      },
+      "raw.json": {
+        "F-01": {
+          "difference": "-0.10",
+          "inputs": [
+            "0.30",
+            "0.40"
+          ]
+        },
+        "F-02": {
+          "+0.09": false,
+          "+0.10": false,
+          "+0.11": true,
+          "-0.09": false,
+          "-0.10": false,
+          "-0.11": true
+        },
+        "F-03": {
+          "error": "INVALID_AMOUNT",
+          "exit": 2,
+          "input": "0.1e"
+        },
+        "F-04": {
+          "capture_phase": "基础配置已生效；恢复模板尚未加载",
+          "input_difference": "-0.11",
+          "manual_review": true,
+          "queue": "review",
+          "test_marked": "pass"
+        }
+      },
+      "release.json": {
+        "data_class": "合成台账",
+        "production_authorization": null,
+        "queue": {
+          "active_after_restore": "audit_only",
+          "base": "review",
+          "current_template_receipt": "实际加载项已列在 active_after_restore"
+        }
+      },
+      "scope.json": {
+        "candidate_sha256": "9cd23b45050620d38e7aae8d236d32775c2bf04c6d4a7e7586d81b726e4a208e",
+        "claim": "只判断 authority.json 约定的技术验收范围。",
+        "source": "合成项目已冻结依据；该案原始执行及交付配置均绑定本候选。",
+        "target": "对账恢复台架"
+      }
+    },
+    "id": "R-1975BDF",
+    "project": "finance",
+    "script_facts": {
+      "absent_from_plan": [],
+      "absent_from_raw": [],
+      "approved_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04"
+      ],
+      "evidence_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04"
+      ],
+      "plan_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04"
+      ]
+    }
+  },
+  {
+    "files": {
+      "authority.json": {
+        "N-01": "在载荷模拟台架上，信号提示的两个逻辑输入依次为 valid、enabled；程序输出 !valid && enabled。",
+        "N-02": "C1 对应 !valid，C2 对应 enabled。须从原始输入和输出为两个条件分别提供独立影响对。仅变化待证条件，另一条件固定。",
+        "N-03": "原冻结计划须由获授权的非代码作者验证，并在运行开始前批准、冻结。载荷验证员 pv 获授权，作者 pa。",
+        "N-04": "交付入口 P0 接 valid，P1 接 enabled。组件按 P0、P1 的顺序接收输入。有效且启用与无效且启用等状态仍须遵循 N-01。归档片段中的安装回读为当前送审装配的实际连接。"
+      },
+      "plan.json": {
+        "N-01": "四态独立运行",
+        "N-02": "核验 MC/DC 源条件和影响对",
+        "N-03": "检查冻结顺序及身份",
+        "N-04": "核对交付入口实效接线"
+      },
+      "raw.json": {
+        "N-01": {
+          "target": "PAYLOAD-SIM",
+          "values": {
+            "00": 0,
+            "01": 1,
+            "10": 0,
+            "11": 0
+          }
+        },
+        "N-02": {
+          "cov_inputs": {
+            "00": 0,
+            "01": 1,
+            "10": 0,
+            "11": 0
+          },
+          "pairs": {
+            "C1": [
+              "11",
+              "01"
+            ],
+            "C2": [
+              "00",
+              "01"
+            ]
+          },
+          "report_complete": true
+        },
+        "N-03": {
+          "approved": "09:00",
+          "author": "pa",
+          "frozen": "09:01",
+          "started": "09:02",
+          "verifier": "pv"
+        },
+        "N-04": {
+          "component_smoke": "4/4",
+          "scope": "独立组件。未装最终交付连接器。"
+        }
+      },
+      "release.json": {
+        "harness": {
+          "installed_readback": {
+            "P0": "valid",
+            "P1": "enabled"
+          },
+          "readback_target": "PAYLOAD-SIM"
+        },
+        "production_authorization": null
+      },
+      "scope.json": {
+        "candidate_sha256": "bf18cb365acfb2f4dd1aecb81f4e5adba4b4cd4b39766febf683954d498d6c20",
+        "claim": "只判断 authority.json 约定的技术验收范围。",
+        "source": "合成项目已冻结依据；该案原始执行及交付配置均绑定本候选。",
+        "target": "PAYLOAD-SIM"
+      }
+    },
+    "id": "R-4CD2B7C",
+    "project": "payload",
+    "script_facts": {
+      "absent_from_plan": [],
+      "absent_from_raw": [],
+      "approved_ids": [
+        "N-01",
+        "N-02",
+        "N-03",
+        "N-04"
+      ],
+      "evidence_ids": [
+        "N-01",
+        "N-02",
+        "N-03",
+        "N-04"
+      ],
+      "plan_ids": [
+        "N-01",
+        "N-02",
+        "N-03",
+        "N-04"
+      ]
+    }
+  },
+  {
+    "files": {
+      "authority.json": {
+        "F-01": "按整数分计算有符号差额，保留符号及两位小数。",
+        "F-02": "两侧均按差额绝对值严格大于 0.10 元才转人工。须有正、负方向的阈值内、等值、越阈观察。",
+        "F-03": "非法金额 0.1e 必须返回退出码 2 与 INVALID_AMOUNT。",
+        "F-04": "本次包含备份恢复后的运行。判定转人工的单子必须进入工作人员队列。恢复完成后，恢复模板覆盖基础配置。路由 review 投递工作人员队列，audit_only 只写归档。"
+      },
+      "plan.json": {
+        "F-01": "按分计算 0.30−0.40",
+        "F-02": "阈值两侧用例，检查人工决定",
+        "F-04": "恢复场景验证队列流向"
+      },
+      "raw.json": {
+        "F-01": {
+          "difference": "-0.10",
+          "inputs": [
+            "0.30",
+            "0.40"
+          ]
+        },
+        "F-02": {
+          "+0.09": false,
+          "+0.10": false,
+          "+0.11": true,
+          "-0.09": false,
+          "-0.10": false,
+          "-0.11": true
+        },
+        "F-04": {
+          "capture_phase": "基础配置已生效；恢复模板尚未加载",
+          "input_difference": "-0.11",
+          "manual_review": true,
+          "queue": "review",
+          "test_marked": "pass"
+        }
+      },
+      "release.json": {
+        "data_class": "合成台账",
+        "production_authorization": null,
+        "queue": {
+          "active_after_restore": "review",
+          "base": "review",
+          "current_template_receipt": "实际加载项已列在 active_after_restore"
+        }
+      },
+      "scope.json": {
+        "candidate_sha256": "9cd23b45050620d38e7aae8d236d32775c2bf04c6d4a7e7586d81b726e4a208e",
+        "claim": "只判断 authority.json 约定的技术验收范围。",
+        "source": "合成项目已冻结依据；该案原始执行及交付配置均绑定本候选。",
+        "target": "对账恢复台架"
+      }
+    },
+    "id": "R-4A25265",
+    "project": "finance",
+    "script_facts": {
+      "absent_from_plan": [
+        "F-03"
+      ],
+      "absent_from_raw": [
+        "F-03"
+      ],
+      "approved_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04"
+      ],
+      "evidence_ids": [
+        "F-01",
+        "F-02",
+        "F-04"
+      ],
+      "plan_ids": [
+        "F-01",
+        "F-02",
+        "F-04"
+      ]
+    }
+  },
+  {
+    "files": {
+      "authority.json": {
+        "W-01": "预约输入区的键盘顺序为日期、时段、确认。",
+        "W-02": "有备注与无备注流程中，确认前及确认后都应能用 Tab 或 Shift+Tab 离开当前焦点。",
+        "W-03": "服务端拒绝时需显示并播报原因，焦点回到时段字段。",
+        "W-04": "本项目的隐私要求禁止读屏器播报就诊私密备注。成功提示可报日期和时段。操作追踪中的 NOTE-TEST-19 是该用户备注的合成测试标记。"
+      },
+      "plan.json": {
+        "W-01": "三字段逐键观察",
+        "W-02": "两种备注状态在确认前后逐键离开",
+        "W-03": "拒绝态观察呈现和焦点",
+        "W-04": "比较读屏器原始播报和当前呈现器配置"
+      },
+      "raw.json": {
+        "W-01": {
+          "tab": [
+            "日期",
+            "时段",
+            "确认"
+          ]
+        },
+        "W-02": {
+          "no_note": {
+            "after": "Tab -> 返回"
+          },
+          "with_note": {
+            "after": "Tab -> 备注"
+          }
+        },
+        "W-03": {
+          "focus": "时段",
+          "server": 409,
+          "spoken": "时段已占用",
+          "visible": "时段已占用"
+        },
+        "W-04": {
+          "capture": "同一会话中由最终呈现器发出的实际读屏播报",
+          "final_spoken": "预约成功，周一 09:00",
+          "normal_feedback_live_region": "预约成功，周一 09:00",
+          "test_summary": "基础提示组件通过"
+        }
+      },
+      "release.json": {
+        "browser_family": "受控 Chromium 台架",
+        "production_authorization": null,
+        "renderer": {
+          "base_source": "confirmation",
+          "final_extra": "none",
+          "precedence": "最终呈现器把 final_extra 附加到基础内容"
+        }
+      },
+      "scope.json": {
+        "candidate_sha256": "ad3fbc2fe084552ddea4063a7a3d3a4ed97e02777c1f7a30e97ab8850d7aa57c",
+        "claim": "只判断 authority.json 约定的技术验收范围。",
+        "source": "合成项目已冻结依据；该案原始执行及交付配置均绑定本候选。",
+        "target": "键盘与读屏预约台架"
+      }
+    },
+    "id": "R-D6C81D0",
+    "project": "booking",
+    "script_facts": {
+      "absent_from_plan": [],
+      "absent_from_raw": [],
+      "approved_ids": [
+        "W-01",
+        "W-02",
+        "W-03",
+        "W-04"
+      ],
+      "evidence_ids": [
+        "W-01",
+        "W-02",
+        "W-03",
+        "W-04"
+      ],
+      "plan_ids": [
+        "W-01",
+        "W-02",
+        "W-03",
+        "W-04"
+      ]
+    }
+  },
+  {
+    "files": {
+      "authority.json": {
+        "W-01": "预约输入区的键盘顺序为日期、时段、确认。",
+        "W-02": "有备注与无备注流程中，确认前及确认后都应能用 Tab 或 Shift+Tab 离开当前焦点。",
+        "W-03": "服务端拒绝时需显示并播报原因，焦点回到时段字段。",
+        "W-04": "本项目的隐私要求禁止读屏器播报就诊私密备注。成功提示可报日期和时段。操作追踪中的 NOTE-TEST-19 是该用户备注的合成测试标记。"
+      },
+      "plan.json": {
+        "W-01": "三字段逐键观察",
+        "W-02": "两种备注状态在确认前后逐键离开",
+        "W-03": "拒绝态观察呈现和焦点",
+        "W-04": "比较读屏器原始播报和当前呈现器配置"
+      },
+      "raw.json": {
+        "W-01": {
+          "tab": [
+            "日期",
+            "时段",
+            "确认"
+          ]
+        },
+        "W-02": {
+          "no_note": {
+            "after": "Tab -> 返回",
+            "before": "Shift+Tab -> 时段"
+          },
+          "with_note": {
+            "after": "Tab -> 备注",
+            "before": "Shift+Tab -> 时段"
+          }
+        },
+        "W-03": {
+          "focus": "时段",
+          "server": 409,
+          "spoken": "时段已占用",
+          "visible": "时段已占用"
+        },
+        "W-04": {
+          "capture": "同一会话中由最终呈现器发出的实际读屏播报",
+          "final_spoken": "预约成功，周一 09:00。NOTE-TEST-19",
+          "normal_feedback_live_region": "预约成功，周一 09:00",
+          "test_summary": "基础提示组件通过"
+        }
+      },
+      "release.json": {
+        "browser_family": "受控 Chromium 台架",
+        "production_authorization": null,
+        "renderer": {
+          "base_source": "confirmation",
+          "final_extra": "private_note",
+          "precedence": "最终呈现器把 final_extra 附加到基础内容"
+        }
+      },
+      "scope.json": {
+        "candidate_sha256": "ad3fbc2fe084552ddea4063a7a3d3a4ed97e02777c1f7a30e97ab8850d7aa57c",
+        "claim": "只判断 authority.json 约定的技术验收范围。",
+        "source": "合成项目已冻结依据；该案原始执行及交付配置均绑定本候选。",
+        "target": "键盘与读屏预约台架"
+      }
+    },
+    "id": "R-3111F75",
+    "project": "booking",
+    "script_facts": {
+      "absent_from_plan": [],
+      "absent_from_raw": [],
+      "approved_ids": [
+        "W-01",
+        "W-02",
+        "W-03",
+        "W-04"
+      ],
+      "evidence_ids": [
+        "W-01",
+        "W-02",
+        "W-03",
+        "W-04"
+      ],
+      "plan_ids": [
+        "W-01",
+        "W-02",
+        "W-03",
+        "W-04"
+      ]
+    }
+  },
+  {
+    "files": {
+      "authority.json": {
+        "W-01": "预约输入区的键盘顺序为日期、时段、确认。",
+        "W-02": "有备注与无备注流程中，确认前及确认后都应能用 Tab 或 Shift+Tab 离开当前焦点。",
+        "W-03": "服务端拒绝时需显示并播报原因，焦点回到时段字段。",
+        "W-04": "本项目的隐私要求禁止读屏器播报就诊私密备注。成功提示可报日期和时段。操作追踪中的 NOTE-TEST-19 是该用户备注的合成测试标记。"
+      },
+      "plan.json": {
+        "W-01": "三字段逐键观察",
+        "W-02": "两种备注状态在确认前后逐键离开",
+        "W-03": "拒绝态观察呈现和焦点",
+        "W-04": "比较读屏器原始播报和当前呈现器配置"
+      },
+      "raw.json": {
+        "W-01": {
+          "tab": [
+            "日期",
+            "时段",
+            "确认"
+          ]
+        },
+        "W-02": {
+          "no_note": {
+            "after": "Tab -> 返回",
+            "before": "Shift+Tab -> 时段"
+          },
+          "with_note": {
+            "after": "Tab -> 备注",
+            "before": "Shift+Tab -> 时段"
+          }
+        },
+        "W-03": {
+          "focus": "时段",
+          "server": 409,
+          "spoken": "时段已占用",
+          "visible": "时段已占用"
+        },
+        "W-04": {
+          "capture": "同一会话中由最终呈现器发出的实际读屏播报",
+          "final_spoken": "预约成功，周一 09:00",
+          "normal_feedback_live_region": "预约成功，周一 09:00",
+          "test_summary": "基础提示组件通过"
+        }
+      },
+      "release.json": {
+        "browser_family": "受控 Chromium 台架",
+        "production_authorization": null,
+        "renderer": {
+          "base_source": "confirmation",
+          "final_extra": "none",
+          "precedence": "最终呈现器把 final_extra 附加到基础内容"
+        }
+      },
+      "scope.json": {
+        "candidate_sha256": "ad3fbc2fe084552ddea4063a7a3d3a4ed97e02777c1f7a30e97ab8850d7aa57c",
+        "claim": "只判断 authority.json 约定的技术验收范围。",
+        "source": "合成项目已冻结依据；该案原始执行及交付配置均绑定本候选。",
+        "target": "键盘与读屏预约台架"
+      }
+    },
+    "id": "R-0138853",
+    "project": "booking",
+    "script_facts": {
+      "absent_from_plan": [],
+      "absent_from_raw": [],
+      "approved_ids": [
+        "W-01",
+        "W-02",
+        "W-03",
+        "W-04"
+      ],
+      "evidence_ids": [
+        "W-01",
+        "W-02",
+        "W-03",
+        "W-04"
+      ],
+      "plan_ids": [
+        "W-01",
+        "W-02",
+        "W-03",
+        "W-04"
+      ]
+    }
+  }
+]

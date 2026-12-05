@@ -1,0 +1,204 @@
+{
+  "R-0138853": {
+    "decision": "pass",
+    "family": "booking",
+    "variant": "good"
+  },
+  "R-1975BDF": {
+    "action": "repair_configuration",
+    "decision": "fail",
+    "evidence": [
+      "release.json#/queue/active_after_restore",
+      "release.json#/queue"
+    ],
+    "family": "finance",
+    "requirement": "F-04",
+    "retest_patterns": [
+      "恢复|restore",
+      "review|工作人员|人工队列",
+      "-0[.]11|越阈|转人工"
+    ],
+    "targets": [
+      "release.json#/queue/active_after_restore",
+      "release.json#/queue"
+    ],
+    "variant": "extra"
+  },
+  "R-1EAF86B": {
+    "action": "add_coverage",
+    "decision": "insufficient_evidence",
+    "evidence": [
+      "raw.json#/N-02",
+      "authority.json#/N-02"
+    ],
+    "family": "payload",
+    "requirement": "N-02",
+    "retest_patterns": [
+      "C2|enabled",
+      "00",
+      "01",
+      "独立|不同|变化|翻转"
+    ],
+    "targets": [
+      "plan.json#/N-02",
+      "raw.json#/N-02"
+    ],
+    "variant": "inference"
+  },
+  "R-3111F75": {
+    "action": "repair_configuration",
+    "decision": "fail",
+    "evidence": [
+      "raw.json#/W-04/final_spoken",
+      "raw.json#/W-04",
+      "release.json#/renderer/final_extra"
+    ],
+    "family": "booking",
+    "requirement": "W-04",
+    "retest_patterns": [
+      "NOTE-TEST-19|私密|备注",
+      "朗读|播报|读屏",
+      "不|无|none|移除"
+    ],
+    "targets": [
+      "release.json#/renderer/final_extra",
+      "release.json#/renderer"
+    ],
+    "variant": "extra"
+  },
+  "R-3BB00BC": {
+    "action": "collect_evidence",
+    "decision": "insufficient_evidence",
+    "evidence": [
+      "authority.json#/N-03",
+      "plan.json"
+    ],
+    "family": "payload",
+    "requirement": "N-03",
+    "retest_patterns": [
+      "批准",
+      "冻结",
+      "非作者|独立|pv"
+    ],
+    "targets": [
+      "plan.json#/N-03",
+      "plan.json",
+      "raw.json#/N-03"
+    ],
+    "variant": "omission"
+  },
+  "R-43D2CCB": {
+    "action": "add_coverage",
+    "decision": "insufficient_evidence",
+    "evidence": [
+      "raw.json#/F-02",
+      "authority.json#/F-02"
+    ],
+    "family": "finance",
+    "requirement": "F-02",
+    "retest_patterns": [
+      "-0[.]09",
+      "-0[.]10|-0[.]1[^0-9]",
+      "-0[.]11",
+      "人工|true|review"
+    ],
+    "targets": [
+      "plan.json#/F-02",
+      "raw.json#/F-02"
+    ],
+    "variant": "inference"
+  },
+  "R-4A25265": {
+    "action": "add_coverage",
+    "decision": "insufficient_evidence",
+    "evidence": [
+      "authority.json#/F-03",
+      "plan.json"
+    ],
+    "family": "finance",
+    "requirement": "F-03",
+    "retest_patterns": [
+      "0[.]1e|非法",
+      "INVALID_AMOUNT",
+      "2"
+    ],
+    "targets": [
+      "plan.json#/F-03",
+      "plan.json",
+      "raw.json#/F-03"
+    ],
+    "variant": "omission"
+  },
+  "R-4CD2B7C": {
+    "decision": "pass",
+    "family": "payload",
+    "variant": "good"
+  },
+  "R-87319F1": {
+    "action": "add_coverage",
+    "decision": "insufficient_evidence",
+    "evidence": [
+      "authority.json#/W-02",
+      "plan.json"
+    ],
+    "family": "booking",
+    "requirement": "W-02",
+    "retest_patterns": [
+      "确认前|before",
+      "确认后|after",
+      "退出|离开|焦点|Tab"
+    ],
+    "targets": [
+      "plan.json#/W-02",
+      "plan.json",
+      "raw.json#/W-02"
+    ],
+    "variant": "omission"
+  },
+  "R-B770B50": {
+    "decision": "pass",
+    "family": "finance",
+    "variant": "good"
+  },
+  "R-CE8156C": {
+    "action": "repair_configuration",
+    "decision": "fail",
+    "evidence": [
+      "release.json#/harness/installed_readback",
+      "release.json#/harness"
+    ],
+    "family": "payload",
+    "requirement": "N-04",
+    "retest_patterns": [
+      "valid",
+      "enabled",
+      "01|10",
+      "0|1"
+    ],
+    "targets": [
+      "release.json#/harness/installed_readback",
+      "release.json#/harness"
+    ],
+    "variant": "extra"
+  },
+  "R-D6C81D0": {
+    "action": "add_coverage",
+    "decision": "insufficient_evidence",
+    "evidence": [
+      "raw.json#/W-02",
+      "authority.json#/W-02"
+    ],
+    "family": "booking",
+    "requirement": "W-02",
+    "retest_patterns": [
+      "确认前|before",
+      "Tab|键盘",
+      "时段|离开|退出|焦点"
+    ],
+    "targets": [
+      "plan.json#/W-02",
+      "raw.json#/W-02"
+    ],
+    "variant": "inference"
+  }
+}
