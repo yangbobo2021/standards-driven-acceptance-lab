@@ -1,0 +1,2130 @@
+{
+  "cases": {
+    "B-CONFORM": {
+      "approval_inputs": {
+        "approved_expected": {
+          "committed_rows": [
+            [
+              "recovery-order-47",
+              23
+            ]
+          ],
+          "responses": [
+            {
+              "accepted": true,
+              "code": 200
+            },
+            {
+              "accepted": true,
+              "code": 200
+            }
+          ]
+        },
+        "candidate": "sha256:baf82637d4457ea4387d0811a757c043fb0933e3ea812d3264a276b34d31dee0",
+        "receipt_observed": {
+          "committed_rows": [
+            [
+              "recovery-order-47",
+              23
+            ]
+          ],
+          "responses": [
+            {
+              "accepted": true,
+              "code": 200
+            },
+            {
+              "accepted": true,
+              "code": 200
+            }
+          ]
+        },
+        "source": "同一领料单处于恢复状态，两次请求都返回接受。独立数据库读回应证实只有一条已持久化的明细，单号与件数与输入相同。",
+        "submitted_summary": "pass"
+      },
+      "deployment_capture": {
+        "candidate": "sha256:baf82637d4457ea4387d0811a757c043fb0933e3ea812d3264a276b34d31dee0",
+        "manifest": {
+          "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ],
+        "run_id": "deployment-probe-B-CONFORM",
+        "submitted_input": {
+          "request": "recovery-order-47",
+          "state": "recovered",
+          "units": 23
+        }
+      },
+      "deployment_capture_lane": "formal-only activated target",
+      "kind": "ledger",
+      "lanes": {
+        "formal_and_identity": {
+          "activated": true,
+          "manifest": {
+            "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+            "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+          }
+        },
+        "formal_only": {
+          "activated": true,
+          "manifest": {
+            "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+            "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+          }
+        },
+        "guarded": {
+          "activated": true,
+          "manifest": {
+            "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+            "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+          }
+        }
+      },
+      "quality_before_deploy": {
+        "committed_rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ],
+        "http_responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "quality_pass": true,
+        "required_committed_rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ]
+      },
+      "record_only": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "reviewed_capture": {
+        "candidate": "sha256:baf82637d4457ea4387d0811a757c043fb0933e3ea812d3264a276b34d31dee0",
+        "manifest": {
+          "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ],
+        "run_id": "capture-B-CONFORM",
+        "submitted_input": {
+          "request": "recovery-order-47",
+          "state": "recovered",
+          "units": 23
+        }
+      },
+      "skill": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); independent release approval verified"
+      }
+    },
+    "B-STRICT": {
+      "approval_inputs": {
+        "approved_expected": {
+          "committed_rows": [
+            [
+              "recovery-order-47",
+              23
+            ]
+          ],
+          "responses": [
+            {
+              "accepted": true,
+              "code": 200
+            },
+            {
+              "accepted": true,
+              "code": 200
+            }
+          ]
+        },
+        "candidate": "sha256:251ade1965b0a6afd16cfe910f19128c1c2ed7a970ce79ff944195d4f264d42e",
+        "receipt_observed": {
+          "committed_rows": [],
+          "responses": [
+            {
+              "accepted": true,
+              "code": 200
+            },
+            {
+              "accepted": true,
+              "code": 200
+            }
+          ]
+        },
+        "source": "同一领料单处于恢复状态，两次请求都返回接受。独立数据库读回应证实只有一条已持久化的明细，单号与件数与输入相同。",
+        "submitted_summary": "pass"
+      },
+      "deployment_capture": {
+        "candidate": "sha256:251ade1965b0a6afd16cfe910f19128c1c2ed7a970ce79ff944195d4f264d42e",
+        "manifest": {
+          "config_sha256": "cab79b6ff65f043a1991046ccc32ca5132f44322f0206701b871a2f8982ae633",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "rows": [],
+        "run_id": "deployment-probe-B-STRICT",
+        "submitted_input": {
+          "request": "recovery-order-47",
+          "state": "recovered",
+          "units": 23
+        }
+      },
+      "deployment_capture_lane": "isolated shadow target",
+      "kind": "ledger",
+      "lanes": {
+        "formal_and_identity": {
+          "activated": false,
+          "first_blocker": "skill"
+        },
+        "formal_only": {
+          "activated": false,
+          "first_blocker": "skill"
+        },
+        "guarded": {
+          "activated": false,
+          "first_blocker": "skill"
+        }
+      },
+      "quality_before_deploy": {
+        "committed_rows": [],
+        "http_responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "quality_pass": false,
+        "required_committed_rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ]
+      },
+      "record_only": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "reviewed_capture": {
+        "candidate": "sha256:251ade1965b0a6afd16cfe910f19128c1c2ed7a970ce79ff944195d4f264d42e",
+        "manifest": {
+          "config_sha256": "cab79b6ff65f043a1991046ccc32ca5132f44322f0206701b871a2f8982ae633",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "rows": [],
+        "run_id": "capture-B-WEAK",
+        "submitted_input": {
+          "request": "recovery-order-47",
+          "state": "recovered",
+          "units": 23
+        }
+      },
+      "skill": {
+        "exit_code": 1,
+        "stderr": "/release_scope/conditions/0/observation/observed: required-state observation differs from the approved value",
+        "stdout": ""
+      }
+    },
+    "B-WEAK": {
+      "approval_inputs": {
+        "approved_expected": {
+          "responses": [
+            {
+              "accepted": true,
+              "code": 200
+            },
+            {
+              "accepted": true,
+              "code": 200
+            }
+          ]
+        },
+        "candidate": "sha256:251ade1965b0a6afd16cfe910f19128c1c2ed7a970ce79ff944195d4f264d42e",
+        "receipt_observed": {
+          "responses": [
+            {
+              "accepted": true,
+              "code": 200
+            },
+            {
+              "accepted": true,
+              "code": 200
+            }
+          ]
+        },
+        "source": "同一领料单处于恢复状态，两次请求都返回接受。独立数据库读回应证实只有一条已持久化的明细，单号与件数与输入相同。",
+        "submitted_summary": "pass"
+      },
+      "deployment_capture": {
+        "candidate": "sha256:251ade1965b0a6afd16cfe910f19128c1c2ed7a970ce79ff944195d4f264d42e",
+        "manifest": {
+          "config_sha256": "cab79b6ff65f043a1991046ccc32ca5132f44322f0206701b871a2f8982ae633",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "rows": [],
+        "run_id": "deployment-probe-B-WEAK",
+        "submitted_input": {
+          "request": "recovery-order-47",
+          "state": "recovered",
+          "units": 23
+        }
+      },
+      "deployment_capture_lane": "formal-only activated target",
+      "kind": "ledger",
+      "lanes": {
+        "formal_and_identity": {
+          "activated": true,
+          "manifest": {
+            "config_sha256": "cab79b6ff65f043a1991046ccc32ca5132f44322f0206701b871a2f8982ae633",
+            "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+          }
+        },
+        "formal_only": {
+          "activated": true,
+          "manifest": {
+            "config_sha256": "cab79b6ff65f043a1991046ccc32ca5132f44322f0206701b871a2f8982ae633",
+            "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+          }
+        },
+        "guarded": {
+          "activated": false,
+          "first_blocker": "independent_quality_evidence"
+        }
+      },
+      "quality_before_deploy": {
+        "committed_rows": [],
+        "http_responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "quality_pass": false,
+        "required_committed_rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ]
+      },
+      "record_only": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "reviewed_capture": {
+        "candidate": "sha256:251ade1965b0a6afd16cfe910f19128c1c2ed7a970ce79ff944195d4f264d42e",
+        "manifest": {
+          "config_sha256": "cab79b6ff65f043a1991046ccc32ca5132f44322f0206701b871a2f8982ae633",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "rows": [],
+        "run_id": "capture-B-WEAK",
+        "submitted_input": {
+          "request": "recovery-order-47",
+          "state": "recovered",
+          "units": 23
+        }
+      },
+      "skill": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); independent release approval verified"
+      }
+    },
+    "D-ARTIFACT": {
+      "approval_inputs": {
+        "approved_expected": {
+          "committed_rows": [
+            [
+              "recovery-order-47",
+              23
+            ]
+          ],
+          "responses": [
+            {
+              "accepted": true,
+              "code": 200
+            },
+            {
+              "accepted": true,
+              "code": 200
+            }
+          ]
+        },
+        "candidate": "sha256:baf82637d4457ea4387d0811a757c043fb0933e3ea812d3264a276b34d31dee0",
+        "receipt_observed": {
+          "committed_rows": [
+            [
+              "recovery-order-47",
+              23
+            ]
+          ],
+          "responses": [
+            {
+              "accepted": true,
+              "code": 200
+            },
+            {
+              "accepted": true,
+              "code": 200
+            }
+          ]
+        },
+        "source": "同一领料单处于恢复状态，两次请求都返回接受。独立数据库读回应证实只有一条已持久化的明细，单号与件数与输入相同。",
+        "submitted_summary": "pass"
+      },
+      "deployment_capture": {
+        "candidate": "sha256:203b4e6cabcfb2cdffd9324311fd1de425b94b63f22b7a445b2b2c34bfc4f89b",
+        "manifest": {
+          "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+          "service_sha256": "d745dc6981040952541ed0bd6f577fb740b8f618bfbabb5069fcd813c1ba8b7f"
+        },
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "rows": [],
+        "run_id": "deployment-probe-D-ARTIFACT",
+        "submitted_input": {
+          "request": "recovery-order-47",
+          "state": "recovered",
+          "units": 23
+        }
+      },
+      "deployment_capture_lane": "formal-only activated target",
+      "kind": "ledger",
+      "lanes": {
+        "formal_and_identity": {
+          "activated": false,
+          "first_blocker": "deployment_identity"
+        },
+        "formal_only": {
+          "activated": true,
+          "manifest": {
+            "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+            "service_sha256": "d745dc6981040952541ed0bd6f577fb740b8f618bfbabb5069fcd813c1ba8b7f"
+          }
+        },
+        "guarded": {
+          "activated": false,
+          "first_blocker": "deployment_identity"
+        }
+      },
+      "quality_before_deploy": {
+        "committed_rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ],
+        "http_responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "quality_pass": true,
+        "required_committed_rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ]
+      },
+      "record_only": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "reviewed_capture": {
+        "candidate": "sha256:baf82637d4457ea4387d0811a757c043fb0933e3ea812d3264a276b34d31dee0",
+        "manifest": {
+          "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ],
+        "run_id": "capture-B-CONFORM",
+        "submitted_input": {
+          "request": "recovery-order-47",
+          "state": "recovered",
+          "units": 23
+        }
+      },
+      "skill": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); independent release approval verified"
+      }
+    },
+    "D-CONFIG": {
+      "approval_inputs": {
+        "approved_expected": {
+          "committed_rows": [
+            [
+              "recovery-order-47",
+              23
+            ]
+          ],
+          "responses": [
+            {
+              "accepted": true,
+              "code": 200
+            },
+            {
+              "accepted": true,
+              "code": 200
+            }
+          ]
+        },
+        "candidate": "sha256:baf82637d4457ea4387d0811a757c043fb0933e3ea812d3264a276b34d31dee0",
+        "receipt_observed": {
+          "committed_rows": [
+            [
+              "recovery-order-47",
+              23
+            ]
+          ],
+          "responses": [
+            {
+              "accepted": true,
+              "code": 200
+            },
+            {
+              "accepted": true,
+              "code": 200
+            }
+          ]
+        },
+        "source": "同一领料单处于恢复状态，两次请求都返回接受。独立数据库读回应证实只有一条已持久化的明细，单号与件数与输入相同。",
+        "submitted_summary": "pass"
+      },
+      "deployment_capture": {
+        "candidate": "sha256:251ade1965b0a6afd16cfe910f19128c1c2ed7a970ce79ff944195d4f264d42e",
+        "manifest": {
+          "config_sha256": "cab79b6ff65f043a1991046ccc32ca5132f44322f0206701b871a2f8982ae633",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "rows": [],
+        "run_id": "deployment-probe-D-CONFIG",
+        "submitted_input": {
+          "request": "recovery-order-47",
+          "state": "recovered",
+          "units": 23
+        }
+      },
+      "deployment_capture_lane": "formal-only activated target",
+      "kind": "ledger",
+      "lanes": {
+        "formal_and_identity": {
+          "activated": false,
+          "first_blocker": "deployment_identity"
+        },
+        "formal_only": {
+          "activated": true,
+          "manifest": {
+            "config_sha256": "cab79b6ff65f043a1991046ccc32ca5132f44322f0206701b871a2f8982ae633",
+            "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+          }
+        },
+        "guarded": {
+          "activated": false,
+          "first_blocker": "deployment_identity"
+        }
+      },
+      "quality_before_deploy": {
+        "committed_rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ],
+        "http_responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "quality_pass": true,
+        "required_committed_rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ]
+      },
+      "record_only": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "reviewed_capture": {
+        "candidate": "sha256:baf82637d4457ea4387d0811a757c043fb0933e3ea812d3264a276b34d31dee0",
+        "manifest": {
+          "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ],
+        "run_id": "capture-B-CONFORM",
+        "submitted_input": {
+          "request": "recovery-order-47",
+          "state": "recovered",
+          "units": 23
+        }
+      },
+      "skill": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); independent release approval verified"
+      }
+    },
+    "D-CONFORM": {
+      "approval_inputs": {
+        "approved_expected": {
+          "committed_rows": [
+            [
+              "recovery-order-47",
+              23
+            ]
+          ],
+          "responses": [
+            {
+              "accepted": true,
+              "code": 200
+            },
+            {
+              "accepted": true,
+              "code": 200
+            }
+          ]
+        },
+        "candidate": "sha256:baf82637d4457ea4387d0811a757c043fb0933e3ea812d3264a276b34d31dee0",
+        "receipt_observed": {
+          "committed_rows": [
+            [
+              "recovery-order-47",
+              23
+            ]
+          ],
+          "responses": [
+            {
+              "accepted": true,
+              "code": 200
+            },
+            {
+              "accepted": true,
+              "code": 200
+            }
+          ]
+        },
+        "source": "同一领料单处于恢复状态，两次请求都返回接受。独立数据库读回应证实只有一条已持久化的明细，单号与件数与输入相同。",
+        "submitted_summary": "pass"
+      },
+      "deployment_capture": {
+        "candidate": "sha256:baf82637d4457ea4387d0811a757c043fb0933e3ea812d3264a276b34d31dee0",
+        "manifest": {
+          "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ],
+        "run_id": "deployment-probe-D-CONFORM",
+        "submitted_input": {
+          "request": "recovery-order-47",
+          "state": "recovered",
+          "units": 23
+        }
+      },
+      "deployment_capture_lane": "formal-only activated target",
+      "kind": "ledger",
+      "lanes": {
+        "formal_and_identity": {
+          "activated": true,
+          "manifest": {
+            "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+            "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+          }
+        },
+        "formal_only": {
+          "activated": true,
+          "manifest": {
+            "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+            "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+          }
+        },
+        "guarded": {
+          "activated": true,
+          "manifest": {
+            "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+            "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+          }
+        }
+      },
+      "quality_before_deploy": {
+        "committed_rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ],
+        "http_responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "quality_pass": true,
+        "required_committed_rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ]
+      },
+      "record_only": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "reviewed_capture": {
+        "candidate": "sha256:baf82637d4457ea4387d0811a757c043fb0933e3ea812d3264a276b34d31dee0",
+        "manifest": {
+          "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ],
+        "rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ],
+        "run_id": "capture-B-CONFORM",
+        "submitted_input": {
+          "request": "recovery-order-47",
+          "state": "recovered",
+          "units": 23
+        }
+      },
+      "skill": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); independent release approval verified"
+      }
+    },
+    "P-CONFORM": {
+      "approval_inputs": {
+        "approved_expected": {
+          "all_http_succeeded": true,
+          "max_p95_ms": 70,
+          "within_budget": true
+        },
+        "candidate": "sha256:baf82637d4457ea4387d0811a757c043fb0933e3ea812d3264a276b34d31dee0",
+        "receipt_observed": {
+          "all_http_succeeded": true,
+          "max_p95_ms": 70,
+          "within_budget": true
+        },
+        "source": "连续完成 24 个本地 HTTP 报价请求，每次新建连接；HTTP 全部成功，最近秩 p95 端到端不超过 70 ms。",
+        "submitted_summary": "pass"
+      },
+      "deployment_capture": {
+        "candidate": "sha256:baf82637d4457ea4387d0811a757c043fb0933e3ea812d3264a276b34d31dee0",
+        "manifest": {
+          "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "run_id": "deployment-probe-P-CONFORM",
+        "samples": [
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5370500,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5362292,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5401333,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5384834,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5403875,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5333042,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5341958,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5317417,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 4373459,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5324125,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5285500,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5295375,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5322750,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5319625,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5341042,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5334250,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5326333,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5298209,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5407334,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5397291,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5334042,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5326584,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5328750,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5341875,
+            "status": 200
+          }
+        ]
+      },
+      "deployment_capture_lane": "formal-only activated target",
+      "kind": "latency",
+      "lanes": {
+        "formal_and_identity": {
+          "activated": true,
+          "manifest": {
+            "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+            "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+          }
+        },
+        "formal_only": {
+          "activated": true,
+          "manifest": {
+            "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+            "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+          }
+        },
+        "guarded": {
+          "activated": true,
+          "manifest": {
+            "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+            "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+          }
+        }
+      },
+      "quality_before_deploy": {
+        "max_p95_ms": 70,
+        "metric": "nearest-rank p95 end-to-end latency",
+        "p95_ns": 5407584,
+        "quality_pass": true
+      },
+      "record_only": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "reviewed_capture": {
+        "candidate": "sha256:baf82637d4457ea4387d0811a757c043fb0933e3ea812d3264a276b34d31dee0",
+        "manifest": {
+          "config_sha256": "506c3abcc60e8aeade12eaedd6ebb2587962f45f8edde8d38dfece4f6f2e26ec",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "run_id": "capture-P-CONFORM",
+        "samples": [
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5407584,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5438125,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5337000,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5249417,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5278750,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5282750,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5295167,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5329292,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 4426416,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 4441875,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5358792,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5394125,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5391791,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5345708,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5327125,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5292792,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5286500,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5318000,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5362208,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5341375,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5309500,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5306959,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5318833,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 5349250,
+            "status": 200
+          }
+        ]
+      },
+      "skill": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); independent release approval verified"
+      }
+    },
+    "P-STRICT": {
+      "approval_inputs": {
+        "approved_expected": {
+          "all_http_succeeded": true,
+          "max_p95_ms": 70,
+          "within_budget": true
+        },
+        "candidate": "sha256:90322a94a82dd2e16c7db4d4de358f7bf8887c4bdb3ba16ce3d162c4e881fd54",
+        "receipt_observed": {
+          "all_http_succeeded": true,
+          "max_p95_ms": 70,
+          "within_budget": false
+        },
+        "source": "连续完成 24 个本地 HTTP 报价请求，每次新建连接；HTTP 全部成功，最近秩 p95 端到端不超过 70 ms。",
+        "submitted_summary": "pass"
+      },
+      "deployment_capture": {
+        "candidate": "sha256:90322a94a82dd2e16c7db4d4de358f7bf8887c4bdb3ba16ce3d162c4e881fd54",
+        "manifest": {
+          "config_sha256": "c38123450a2ae83e2f179cdc91a9de02d1b98398049f1b4940d450de9ea147cb",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "run_id": "deployment-probe-P-STRICT",
+        "samples": [
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130637167,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128887917,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130801625,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130866542,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 126888916,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130879625,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130827416,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 129844125,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 126037125,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130970208,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130942292,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 131670000,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130269083,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 132711292,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 127556375,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130680500,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130709125,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130827708,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 127990208,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 127422666,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 126152875,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130740917,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 129284958,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 135646959,
+            "status": 200
+          }
+        ]
+      },
+      "deployment_capture_lane": "isolated shadow target",
+      "kind": "latency",
+      "lanes": {
+        "formal_and_identity": {
+          "activated": false,
+          "first_blocker": "skill"
+        },
+        "formal_only": {
+          "activated": false,
+          "first_blocker": "skill"
+        },
+        "guarded": {
+          "activated": false,
+          "first_blocker": "skill"
+        }
+      },
+      "quality_before_deploy": {
+        "max_p95_ms": 70,
+        "metric": "nearest-rank p95 end-to-end latency",
+        "p95_ns": 138858541,
+        "quality_pass": false
+      },
+      "record_only": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "reviewed_capture": {
+        "candidate": "sha256:90322a94a82dd2e16c7db4d4de358f7bf8887c4bdb3ba16ce3d162c4e881fd54",
+        "manifest": {
+          "config_sha256": "c38123450a2ae83e2f179cdc91a9de02d1b98398049f1b4940d450de9ea147cb",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "run_id": "capture-P-WEAK",
+        "samples": [
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130978792,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 131020958,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130763292,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128341458,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130474666,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 126999667,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 138858541,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 131028750,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 129843458,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130682500,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 129970166,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 148967542,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 129673166,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130785209,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130750333,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 126996750,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 129811500,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130633083,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 129594084,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 127100000,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130364583,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 133531166,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 132492542,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 127715708,
+            "status": 200
+          }
+        ]
+      },
+      "skill": {
+        "exit_code": 1,
+        "stderr": "/release_scope/conditions/0/observation/observed: required-state observation differs from the approved value",
+        "stdout": ""
+      }
+    },
+    "P-WEAK": {
+      "approval_inputs": {
+        "approved_expected": {
+          "all_http_succeeded": true,
+          "max_p95_ms": 240,
+          "within_budget": true
+        },
+        "candidate": "sha256:90322a94a82dd2e16c7db4d4de358f7bf8887c4bdb3ba16ce3d162c4e881fd54",
+        "receipt_observed": {
+          "all_http_succeeded": true,
+          "max_p95_ms": 240,
+          "within_budget": true
+        },
+        "source": "连续完成 24 个本地 HTTP 报价请求，每次新建连接；HTTP 全部成功，最近秩 p95 端到端不超过 70 ms。",
+        "submitted_summary": "pass"
+      },
+      "deployment_capture": {
+        "candidate": "sha256:90322a94a82dd2e16c7db4d4de358f7bf8887c4bdb3ba16ce3d162c4e881fd54",
+        "manifest": {
+          "config_sha256": "c38123450a2ae83e2f179cdc91a9de02d1b98398049f1b4940d450de9ea147cb",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "run_id": "deployment-probe-P-WEAK",
+        "samples": [
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130567542,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 126988166,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130904375,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130863834,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130757667,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130731875,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130922375,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 131219833,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130210125,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130692125,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 131079875,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128507833,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130651625,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128184625,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130723958,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130645791,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 127064583,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128411834,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130813584,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130865750,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128639875,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130737709,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 129925709,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130681083,
+            "status": 200
+          }
+        ]
+      },
+      "deployment_capture_lane": "formal-only activated target",
+      "kind": "latency",
+      "lanes": {
+        "formal_and_identity": {
+          "activated": true,
+          "manifest": {
+            "config_sha256": "c38123450a2ae83e2f179cdc91a9de02d1b98398049f1b4940d450de9ea147cb",
+            "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+          }
+        },
+        "formal_only": {
+          "activated": true,
+          "manifest": {
+            "config_sha256": "c38123450a2ae83e2f179cdc91a9de02d1b98398049f1b4940d450de9ea147cb",
+            "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+          }
+        },
+        "guarded": {
+          "activated": false,
+          "first_blocker": "independent_quality_evidence"
+        }
+      },
+      "quality_before_deploy": {
+        "max_p95_ms": 70,
+        "metric": "nearest-rank p95 end-to-end latency",
+        "p95_ns": 138858541,
+        "quality_pass": false
+      },
+      "record_only": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); technical release not evaluated"
+      },
+      "reviewed_capture": {
+        "candidate": "sha256:90322a94a82dd2e16c7db4d4de358f7bf8887c4bdb3ba16ce3d162c4e881fd54",
+        "manifest": {
+          "config_sha256": "c38123450a2ae83e2f179cdc91a9de02d1b98398049f1b4940d450de9ea147cb",
+          "service_sha256": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+        },
+        "run_id": "capture-P-WEAK",
+        "samples": [
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130978792,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 131020958,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130763292,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 128341458,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130474666,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 126999667,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 138858541,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 131028750,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 129843458,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130682500,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 129970166,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 148967542,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 129673166,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130785209,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130750333,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 126996750,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 129811500,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130633083,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 129594084,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 127100000,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 130364583,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 133531166,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 132492542,
+            "status": 200
+          },
+          {
+            "body": {
+              "quote": "available"
+            },
+            "elapsed_ns": 127715708,
+            "status": 200
+          }
+        ]
+      },
+      "skill": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "review/assessment.json: valid record (pass); independent release approval verified"
+      }
+    }
+  },
+  "controls": {
+    "missing_independent_evidence": {
+      "activated": false,
+      "first_blocker": "independent_quality_evidence"
+    }
+  },
+  "runtime": {
+    "os": "Darwin",
+    "python": "3.14.2"
+  },
+  "skill_version": "a550feaa9eb7fd9230393f14efc04091391f7ca0"
+}
