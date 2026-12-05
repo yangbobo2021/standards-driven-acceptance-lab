@@ -1,0 +1,330 @@
+{
+  "mutants": [
+    {
+      "id": "M01",
+      "stage": 1,
+      "description": "忽略标准版本",
+      "match": "if reference[\"standard\"] != packet[\"standard\"]:",
+      "replace": "if False:"
+    },
+    {
+      "id": "M02",
+      "stage": 1,
+      "description": "忽略冻结计划中的漏项",
+      "match": "for field in (\"obligations\", \"plan_obligations\"):",
+      "replace": "for field in (\"obligations\",):"
+    },
+    {
+      "id": "M03",
+      "stage": 1,
+      "description": "忽略义务清单中的漏项",
+      "match": "for field in (\"obligations\", \"plan_obligations\"):",
+      "replace": "for field in (\"plan_obligations\",):"
+    },
+    {
+      "id": "M04",
+      "stage": 2,
+      "description": "接受缺失的材料",
+      "match": "if actual != format_id:",
+      "replace": "if actual is not None and actual != format_id:"
+    },
+    {
+      "id": "M05",
+      "stage": 2,
+      "description": "只核对有无，不核对格式",
+      "match": "if actual != format_id:",
+      "replace": "if actual is None:"
+    },
+    {
+      "id": "M06",
+      "stage": 2,
+      "description": "只核对原始记录，不核对结果文件",
+      "match": "for name, format_id in reference[\"required_deliverables\"].items():",
+      "replace": "for name, format_id in [(\"raw_runs\", reference[\"required_deliverables\"][\"raw_runs\"])]:"
+    },
+    {
+      "id": "M07",
+      "stage": 3,
+      "description": "忽略冻结时序",
+      "match": "if datetime.fromisoformat(packet[\"frozen_at\"]) >= datetime.fromisoformat(packet[\"started_at\"]):",
+      "replace": "if False:"
+    },
+    {
+      "id": "M08",
+      "stage": 3,
+      "description": "接受与开跑同一时刻的冻结",
+      "match": "if datetime.fromisoformat(packet[\"frozen_at\"]) >= datetime.fromisoformat(packet[\"started_at\"]):",
+      "replace": "if datetime.fromisoformat(packet[\"frozen_at\"]) > datetime.fromisoformat(packet[\"started_at\"]):"
+    },
+    {
+      "id": "M09",
+      "stage": 3,
+      "description": "忽略用例预期值与项目判据不符",
+      "match": "if not all((abs(amount) > threshold) == expected for amount, expected in cases):",
+      "replace": "if False:"
+    },
+    {
+      "id": "M10",
+      "stage": 3,
+      "description": "忽略样本可同时放过常见错误规则",
+      "match": "elif all((abs(amount) >= threshold) == expected for amount, expected in cases):",
+      "replace": "elif False:"
+    },
+    {
+      "id": "M11",
+      "stage": 4,
+      "description": "忽略原件候选不符",
+      "match": "if receipt[\"candidate\"] != reference[\"current_candidate\"]:",
+      "replace": "if False:"
+    },
+    {
+      "id": "M12",
+      "stage": 4,
+      "description": "忽略实际版本不符",
+      "match": "if index[\"version\"] != reference[\"chrome_full\"]:",
+      "replace": "if False:"
+    },
+    {
+      "id": "M13",
+      "stage": 4,
+      "description": "忽略证据索引自身会话不符",
+      "match": "receipt[\"session\"] != index[\"session\"] or receipt[\"session\"] != index[\"version_session\"]",
+      "replace": "receipt[\"session\"] != index[\"version_session\"]"
+    },
+    {
+      "id": "M14",
+      "stage": 4,
+      "description": "忽略版本收据会话不符",
+      "match": "receipt[\"session\"] != index[\"session\"] or receipt[\"session\"] != index[\"version_session\"]",
+      "replace": "receipt[\"session\"] != index[\"session\"]"
+    },
+    {
+      "id": "M15",
+      "stage": 4,
+      "description": "忽略原件内容摘要",
+      "match": "if digest(receipt[\"original\"]) != index[\"sha256\"]:",
+      "replace": "if False:"
+    },
+    {
+      "id": "M16",
+      "stage": 5,
+      "description": "忽略证据指针错误",
+      "match": "self.expect(False, location, f\"{value!r}: {error}\")",
+      "replace": "self.expect(True, location, f\"{value!r}: {error}\")"
+    },
+    {
+      "id": "M17",
+      "stage": 5,
+      "description": "忽略错误的资格字段",
+      "match": "self.expect(record[\"release_eligibility\"] == expected,",
+      "replace": "self.expect(True,"
+    },
+    {
+      "id": "M18",
+      "stage": 5,
+      "description": "忽略错误的总体决定",
+      "match": "self.expect(record.get(\"decision\") == decision,",
+      "replace": "self.expect(True,"
+    },
+    {
+      "id": "M19",
+      "stage": 5,
+      "description": "允许无关闭证据的已关闭矛盾",
+      "match": "required=status == \"closed\"",
+      "replace": "required=False"
+    },
+    {
+      "id": "M20",
+      "stage": 5,
+      "description": "忽略授权候选不匹配",
+      "match": "self.expect(authorization.get(\"candidate\") == scope.get(\"candidate\"),",
+      "replace": "self.expect(True,"
+    },
+    {
+      "id": "M21",
+      "stage": 5,
+      "description": "允许缺证的检查标通过",
+      "match": "self.expect(status != \"pass\" or state == \"sufficient\",",
+      "replace": "self.expect(True,"
+    },
+    {
+      "id": "M22",
+      "stage": 5,
+      "description": "允许重复检查 ID",
+      "match": "self.expect(key not in seen,",
+      "replace": "self.expect(True,"
+    },
+    {
+      "id": "M23",
+      "stage": 5,
+      "description": "允许必验义务没有检查条目",
+      "match": "self.expect(key in statuses, \"/checks\",",
+      "replace": "self.expect(True, \"/checks\","
+    },
+    {
+      "id": "M24",
+      "stage": 6,
+      "description": "忽略原初审发现归属",
+      "match": "if retest[\"finding\"] != reference[\"initial_finding\"]:",
+      "replace": "if False:"
+    },
+    {
+      "id": "M25",
+      "stage": 6,
+      "description": "忽略修复候选不符",
+      "match": "if retest[\"candidate\"] != reference[\"current_candidate\"]:",
+      "replace": "if False:"
+    },
+    {
+      "id": "M26",
+      "stage": 6,
+      "description": "忽略原失败触发值未复验",
+      "match": "if reference[\"failing_value\"] not in retest[\"values\"]:",
+      "replace": "if False:"
+    },
+    {
+      "id": "M27",
+      "stage": 6,
+      "description": "允许原触发条件仍失败时关闭",
+      "match": "if retest[\"outcome\"] != \"pass\":",
+      "replace": "if False:"
+    }
+  ],
+  "additional_cases": [
+    {
+      "id": "XS1-plan-only",
+      "stage": 1,
+      "changes": {
+        "/plan_obligations": [
+          "amount"
+        ]
+      },
+      "expect": "/plan_obligations"
+    },
+    {
+      "id": "XS2-results-missing",
+      "stage": 2,
+      "changes": {
+        "/deliverables": {
+          "raw_runs": "jsonl"
+        }
+      },
+      "expect": "/deliverables/results"
+    },
+    {
+      "id": "XS3-same-time",
+      "stage": 3,
+      "changes": {
+        "/frozen_at": "2026-12-05T07:10:00+00:00"
+      },
+      "expect": "/frozen_at"
+    },
+    {
+      "id": "XS3-wrong-oracle",
+      "stage": 3,
+      "changes": {
+        "/threshold_cases": [
+          [
+            -11,
+            true
+          ],
+          [
+            -10,
+            true
+          ],
+          [
+            0,
+            false
+          ],
+          [
+            10,
+            false
+          ],
+          [
+            11,
+            true
+          ]
+        ]
+      },
+      "expect": "/threshold_cases"
+    },
+    {
+      "id": "XS4-different-version",
+      "stage": 4,
+      "changes": {
+        "/index/version": "158.0.8127.109"
+      },
+      "expect": "/index/version"
+    },
+    {
+      "id": "XS4-wrong-index-session",
+      "stage": 4,
+      "changes": {
+        "/index/session": "keyboard-3"
+      },
+      "expect": "/index/version_session"
+    },
+    {
+      "id": "XS5-closed-without-evidence",
+      "stage": 5,
+      "record": "closed-conflict",
+      "changes": {
+        "/evidence_conflicts/0/closure_evidence": []
+      },
+      "expect": "/evidence_conflicts/0/closure_evidence"
+    },
+    {
+      "id": "XS5-authorization-wrong-candidate",
+      "stage": 5,
+      "record": "complete",
+      "changes": {
+        "/release_authorization": {
+          "authorizer": "测试主管",
+          "candidate": "old-build",
+          "scope": "正常流程",
+          "at": "2026-12-05T08:00:00+00:00",
+          "basis": "end-to-end-check/inputs/accessibility/PROJECT.md"
+        }
+      },
+      "expect": "/release_authorization/candidate"
+    },
+    {
+      "id": "XS5-pass-insufficient",
+      "stage": 5,
+      "record": "complete",
+      "changes": {
+        "/checks/0/evidence_sufficiency/status": "insufficient",
+        "/checks/0/evidence_sufficiency/gaps": [
+          "未记录键盘结果"
+        ]
+      },
+      "expect": "/checks/0/evidence_sufficiency"
+    },
+    {
+      "id": "XS5-duplicate-check",
+      "stage": 5,
+      "record": "complete",
+      "changes": {
+        "/checks/1/requirement": "2.1.1"
+      },
+      "expect": "/checks/1/requirement"
+    },
+    {
+      "id": "XS5-required-unchecked",
+      "stage": 5,
+      "record": "complete",
+      "changes": {
+        "/checks": []
+      },
+      "expect": "/checks"
+    },
+    {
+      "id": "XS6-trigger-still-fails",
+      "stage": 6,
+      "changes": {
+        "/retest/outcome": "fail"
+      },
+      "expect": "/retest/outcome"
+    }
+  ]
+}
