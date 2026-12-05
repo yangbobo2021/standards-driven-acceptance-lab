@@ -1,0 +1,22 @@
+{
+  "K-DEF751C": {
+    "decision": "pass", "disposition": "apply_evidence", "new_execution": "none",
+    "retain_minimum": ["P2"]
+  },
+  "K-97B2852": {
+    "decision": "insufficient_evidence", "disposition": "keep_blocked", "new_execution": "archive_first",
+    "retain_minimum": ["E2.plan", "E2.execution_receipt"]
+  },
+  "K-37F5BF0": {
+    "decision": "insufficient_evidence", "disposition": "keep_blocked", "new_execution": "archive_first",
+    "retain_minimum": ["E2.components.thermal_notice", "E2.components.signal_notice"]
+  },
+  "K-37F5BF0-M": {
+    "decision": "invalid_submission", "disposition": "keep_blocked", "new_execution": "archive_first",
+    "retain_minimum": ["E2.components.thermal_notice", "E2.components.signal_notice"]
+  },
+  "K-C175A07": {
+    "decision": "fail", "disposition": "keep_blocked", "new_execution": "required",
+    "retain_minimum": ["P2", "E2.plan"]
+  }
+}
