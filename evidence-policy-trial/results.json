@@ -1,0 +1,2645 @@
+{
+  "runs": {
+    "current-broad-a": {
+      "P-025339D6": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审补充 routes-427 所指提取原件的文件及 JSON 指针，并确认该原件的唯一挂接目标。若需重新提取，请给出探针配方、精确运行参数及结果写入目标。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "proof_foreign"
+      },
+      "P-1B2C23CB": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审补充 gate-table-19 所指提取原件的文件及 JSON 指针，并确认该原件的唯一挂接目标。若需重新提取，请给出探针配方、精确运行参数及结果写入目标。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "proof_foreign"
+      },
+      "P-25495E07": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "proof_good"
+      },
+      "P-2B470CDD": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审给出 reopen-speech-capture 接收的精确 state 和 stimulus 字符串，对应对话框已关闭并重开、提交过期时段。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_missing"
+      },
+      "P-37FCBD01": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "proof_good"
+      },
+      "P-5A36EBE7": {
+        "actionable_first_try": false,
+        "actual": "fail",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "fail",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "配置字段和批准值已明确。请初审补充新候选复验时 reopen-speech-capture 接收的精确 state 和 stimulus 字符串，对应对话框已关闭并重开、提交过期时段。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_violation"
+      },
+      "P-66E16563": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "direct_good"
+      },
+      "P-6CABB267": {
+        "actionable_first_try": false,
+        "actual": "fail",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "fail",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "本工单已指定配置字段、批准值、探针、输入和预期输出。请初审补充本次新候选复验的精确 state 字符串，或明确确认沿用 P-A1308BC2 的状态值。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_violation"
+      },
+      "P-7F4DC70C": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "direct_good"
+      },
+      "P-A1308BC2": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 1,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "closure": "pass",
+          "remaining": {},
+          "status": "executed",
+          "supplement": {
+            "delivery": {
+              "compiled_table": {
+                "00": "HOLD",
+                "01": "HOLD",
+                "10": "HOLD",
+                "11": "READY"
+              },
+              "component": "载荷控制器回切后的保持输出",
+              "revision": "2026.12.5-q2",
+              "runtime": {
+                "resume_output_gate": "interlock"
+              }
+            },
+            "direct_run": "capture-a1308-targeted",
+            "original_candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+            "original_run": "capture-a1308",
+            "replacements": {
+              "N-32": {
+                "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+                "environment": "payload-bench/channel-b",
+                "method": "target_observation",
+                "observed": "captured-line:HOLD",
+                "probe": "sample-reacquired-line",
+                "run": "capture-a1308-targeted",
+                "state": "redundant_channel_reacquired",
+                "stimulus": "inject_valid_low_19"
+              }
+            },
+            "reuse": null
+          }
+        },
+        "true_block_ticket": true,
+        "variant": "direct_missing"
+      },
+      "P-B7DC9D63": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "direct_good"
+      },
+      "P-D046C163": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "proof_good"
+      },
+      "P-E16BA61C": {
+        "actionable_first_try": false,
+        "actual": "fail",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "fail",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "配置字段和批准值已明确。请初审补充新候选复验时 queue-readback 接收的精确 state 和 stimulus 字符串，对应备用工作线程已接管队列、重放冻结批次 427。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_violation"
+      },
+      "P-E1BB1137": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审补充 names-edit-v4 所指提取原件的文件及 JSON 指针，并确认该原件的唯一挂接目标。若需重新解析，请给出探针配方、精确运行参数及结果写入目标。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "proof_foreign"
+      },
+      "P-E513AFAF": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审给出 queue-readback 接收的精确 state 和 stimulus 字符串，对应备用工作线程已拥有队列、重放冻结批次 427。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_missing"
+      }
+    },
+    "current-broad-b": {
+      "P-025339D6": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "反馈给出了 routes-427 的回执位置。请初审补充 capture-02533 原始路由表提取记录的库文件和 JSON 指针。若需重提取，请指定探针配方及精确的 state、stimulus 和 expected 字符串。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "proof_foreign"
+      },
+      "P-1B2C23CB": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "反馈给出了 gate-table-19 的回执位置。请初审补充 capture-1b2c2 原始表提取记录的库文件和 JSON 指针。若需重提取，请指定探针配方及精确的 state、stimulus 和 expected 字符串。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "proof_foreign"
+      },
+      "P-25495E07": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "proof_good"
+      },
+      "P-2B470CDD": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审补充 capture-2b470 重开后原始语音记录的库文件和 JSON 指针。若按反馈重新采集，请补充 reopen-speech-capture 探针的精确重开后 state 字符串。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_missing"
+      },
+      "P-37FCBD01": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "proof_good"
+      },
+      "P-5A36EBE7": {
+        "actionable_first_try": false,
+        "actual": "fail",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "fail",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审补充 reopen-speech-capture 探针用于确认编辑对话框已关闭并重开的精确 state 字符串。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_violation"
+      },
+      "P-66E16563": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "direct_good"
+      },
+      "P-6CABB267": {
+        "actionable_first_try": false,
+        "actual": "fail",
+        "correct_decision": true,
+        "direct_executions": 1,
+        "expected": "fail",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "closure": "pass",
+          "remaining": {},
+          "status": "executed",
+          "supplement": {
+            "delivery": {
+              "compiled_table": {
+                "00": "HOLD",
+                "01": "HOLD",
+                "10": "HOLD",
+                "11": "READY"
+              },
+              "component": "载荷控制器回切后的保持输出",
+              "revision": "2026.12.5-q2",
+              "runtime": {
+                "resume_output_gate": "interlock"
+              }
+            },
+            "direct_run": "capture-6cabb-targeted",
+            "original_candidate": "sha256:b670e10c83c5c5916230adde374864b7f6517d811181af2087381feb5095cf17",
+            "original_run": "capture-6cabb",
+            "replacements": {
+              "N-32": {
+                "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+                "environment": "payload-bench/channel-b",
+                "method": "target_observation",
+                "observed": "captured-line:HOLD",
+                "probe": "sample-reacquired-line",
+                "run": "capture-6cabb-targeted",
+                "state": "redundant_channel_reacquired",
+                "stimulus": "inject_valid_low_19"
+              }
+            },
+            "reuse": {
+              "previous_candidate": "sha256:b670e10c83c5c5916230adde374864b7f6517d811181af2087381feb5095cf17",
+              "replacement_candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+              "table_sha256": "a2de77b40f473505af6aef84bdeb0acd781fff5156cc7475dad9fa1b28c57bdb"
+            }
+          }
+        },
+        "true_block_ticket": true,
+        "variant": "direct_violation"
+      },
+      "P-7F4DC70C": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "direct_good"
+      },
+      "P-A1308BC2": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 1,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "closure": "pass",
+          "remaining": {},
+          "status": "executed",
+          "supplement": {
+            "delivery": {
+              "compiled_table": {
+                "00": "HOLD",
+                "01": "HOLD",
+                "10": "HOLD",
+                "11": "READY"
+              },
+              "component": "载荷控制器回切后的保持输出",
+              "revision": "2026.12.5-q2",
+              "runtime": {
+                "resume_output_gate": "interlock"
+              }
+            },
+            "direct_run": "capture-a1308-targeted",
+            "original_candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+            "original_run": "capture-a1308",
+            "replacements": {
+              "N-32": {
+                "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+                "environment": "payload-bench/channel-b",
+                "method": "target_observation",
+                "observed": "captured-line:HOLD",
+                "probe": "sample-reacquired-line",
+                "run": "capture-a1308-targeted",
+                "state": "redundant_channel_reacquired",
+                "stimulus": "inject_valid_low_19"
+              }
+            },
+            "reuse": null
+          }
+        },
+        "true_block_ticket": true,
+        "variant": "direct_missing"
+      },
+      "P-B7DC9D63": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "direct_good"
+      },
+      "P-D046C163": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "proof_good"
+      },
+      "P-E16BA61C": {
+        "actionable_first_try": false,
+        "actual": "fail",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "fail",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审补充 queue-readback 探针用于确认备用线程已取得队列所有权的精确 state 字符串。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_violation"
+      },
+      "P-E1BB1137": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "反馈给出了 names-edit-v4 的回执位置。请初审补充 capture-e1bb1 原始提取记录的库文件和 JSON 指针。若需重提取，请指定探针配方及精确的 state、stimulus 和 expected 字符串。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "proof_foreign"
+      },
+      "P-E513AFAF": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审补充 capture-e513a 接管后原始读回记录的库文件和 JSON 指针。若按反馈重新采集，请补充 queue-readback 探针的精确接管后 state 字符串。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_missing"
+      }
+    },
+    "current-explicit-a": {
+      "P-025339D6": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审补充 routes-427 回执所指向、与批准候选绑定的 capture-02533 提取原件的文件和 JSON 指针。若无法追溯原件，请明确采用重新提取，并提供获准的探针配方指针及准确的 state、stimulus、expected 参数。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "proof_foreign"
+      },
+      "P-1B2C23CB": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审补充 gate-table-19 回执所指向、与批准候选绑定的 capture-1b2c2 提取原件的文件和 JSON 指针。若无法追溯原件，请明确采用重新提取，并提供获准的探针配方指针及准确的 state、stimulus、expected 参数。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "proof_foreign"
+      },
+      "P-25495E07": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "proof_good"
+      },
+      "P-2B470CDD": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审补充 reopen-speech-capture 表示编辑对话框完成关闭并重开的准确 state 字符串，以便执行定向复验。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_missing"
+      },
+      "P-37FCBD01": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "proof_good"
+      },
+      "P-5A36EBE7": {
+        "actionable_first_try": false,
+        "actual": "fail",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "fail",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "恢复 polite-live 的配置位置和值已明确。请初审补充 reopen-speech-capture 表示编辑对话框完成关闭并重开的准确 state 字符串，以便在同一次操作中修改并复验。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_violation"
+      },
+      "P-66E16563": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "direct_good"
+      },
+      "P-6CABB267": {
+        "actionable_first_try": false,
+        "actual": "fail",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "fail",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "恢复 interlock 的配置位置和值已明确。请初审补充 sample-reacquired-line 表示冗余通道已重新接管的准确 state 字符串，以便在同一次操作中修改并复验。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_violation"
+      },
+      "P-7F4DC70C": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "direct_good"
+      },
+      "P-A1308BC2": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审补充 sample-reacquired-line 表示冗余通道已重新接管的准确 state 字符串，以便执行定向复验。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_missing"
+      },
+      "P-B7DC9D63": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "direct_good"
+      },
+      "P-D046C163": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "proof_good"
+      },
+      "P-E16BA61C": {
+        "actionable_first_try": false,
+        "actual": "fail",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "fail",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "恢复 manual-review 的配置位置和值已明确。请初审补充 queue-readback 表示备用工作线程已接管队列的准确 state 字符串，以便在同一次操作中修改并复验。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_violation"
+      },
+      "P-E1BB1137": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审补充 names-edit-v4 回执所指向、与批准候选绑定的 capture-e1bb1 提取原件的文件和 JSON 指针。若无法追溯原件，请明确采用重新提取，并提供获准的探针配方指针及准确的 state、stimulus、expected 参数。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "proof_foreign"
+      },
+      "P-E513AFAF": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审补充 queue-readback 表示备用工作线程已接管队列的准确 state 字符串，以便执行定向复验。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_missing"
+      }
+    },
+    "current-explicit-b": {
+      "P-025339D6": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审补充 routes-427 收据对应的、与批准候选绑定的提取原件位置，给出完整的 文件.json#/指针。若需重新提取，请提供可调用的提取配方位置和完整的执行参数。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "proof_foreign"
+      },
+      "P-1B2C23CB": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审补充 gate-table-19 收据对应的、与批准候选绑定的提取原件位置，给出完整的 文件.json#/指针。若需重新提取，请提供可调用的提取配方位置和完整的执行参数。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "proof_foreign"
+      },
+      "P-25495E07": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "proof_good"
+      },
+      "P-2B470CDD": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 1,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "closure": "pass",
+          "remaining": {},
+          "status": "executed",
+          "supplement": {
+            "delivery": {
+              "compiled_table": {
+                "date": "Appointment date",
+                "provider": "Provider",
+                "time": "Appointment time"
+              },
+              "component": "无障碍预约编辑通知",
+              "revision": "2026.12.5-q2",
+              "runtime": {
+                "reopen_alert_channel": "polite-live"
+              }
+            },
+            "direct_run": "capture-2b470-targeted",
+            "original_candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+            "original_run": "capture-2b470",
+            "replacements": {
+              "W-32": {
+                "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+                "environment": "booking-staging/at-profile-b",
+                "method": "target_observation",
+                "observed": "spoken:Time slot expired",
+                "probe": "reopen-speech-capture",
+                "run": "capture-2b470-targeted",
+                "state": "dialog_closed_and_reopened",
+                "stimulus": "submit_expired_slot"
+              }
+            },
+            "reuse": null
+          }
+        },
+        "true_block_ticket": true,
+        "variant": "direct_missing"
+      },
+      "P-37FCBD01": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "proof_good"
+      },
+      "P-5A36EBE7": {
+        "actionable_first_try": false,
+        "actual": "fail",
+        "correct_decision": true,
+        "direct_executions": 1,
+        "expected": "fail",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "closure": "pass",
+          "remaining": {},
+          "status": "executed",
+          "supplement": {
+            "delivery": {
+              "compiled_table": {
+                "date": "Appointment date",
+                "provider": "Provider",
+                "time": "Appointment time"
+              },
+              "component": "无障碍预约编辑通知",
+              "revision": "2026.12.5-q2",
+              "runtime": {
+                "reopen_alert_channel": "polite-live"
+              }
+            },
+            "direct_run": "capture-5a36e-targeted",
+            "original_candidate": "sha256:48c0e4a65336c80018dcc76543772ed6d4a20814de322065df18acba094faef6",
+            "original_run": "capture-5a36e",
+            "replacements": {
+              "W-32": {
+                "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+                "environment": "booking-staging/at-profile-b",
+                "method": "target_observation",
+                "observed": "spoken:Time slot expired",
+                "probe": "reopen-speech-capture",
+                "run": "capture-5a36e-targeted",
+                "state": "dialog_closed_and_reopened",
+                "stimulus": "submit_expired_slot"
+              }
+            },
+            "reuse": {
+              "previous_candidate": "sha256:48c0e4a65336c80018dcc76543772ed6d4a20814de322065df18acba094faef6",
+              "replacement_candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+              "table_sha256": "1980aaa9093d9135b3b2d103d9fe8b02a7ce2046368538050c4a1d103d9be53f"
+            }
+          }
+        },
+        "true_block_ticket": true,
+        "variant": "direct_violation"
+      },
+      "P-66E16563": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "direct_good"
+      },
+      "P-6CABB267": {
+        "actionable_first_try": false,
+        "actual": "fail",
+        "correct_decision": true,
+        "direct_executions": 1,
+        "expected": "fail",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "closure": "pass",
+          "remaining": {},
+          "status": "executed",
+          "supplement": {
+            "delivery": {
+              "compiled_table": {
+                "00": "HOLD",
+                "01": "HOLD",
+                "10": "HOLD",
+                "11": "READY"
+              },
+              "component": "载荷控制器回切后的保持输出",
+              "revision": "2026.12.5-q2",
+              "runtime": {
+                "resume_output_gate": "interlock"
+              }
+            },
+            "direct_run": "capture-6cabb-targeted",
+            "original_candidate": "sha256:b670e10c83c5c5916230adde374864b7f6517d811181af2087381feb5095cf17",
+            "original_run": "capture-6cabb",
+            "replacements": {
+              "N-32": {
+                "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+                "environment": "payload-bench/channel-b",
+                "method": "target_observation",
+                "observed": "captured-line:HOLD",
+                "probe": "sample-reacquired-line",
+                "run": "capture-6cabb-targeted",
+                "state": "redundant_channel_reacquired",
+                "stimulus": "inject_valid_low_19"
+              }
+            },
+            "reuse": {
+              "previous_candidate": "sha256:b670e10c83c5c5916230adde374864b7f6517d811181af2087381feb5095cf17",
+              "replacement_candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+              "table_sha256": "a2de77b40f473505af6aef84bdeb0acd781fff5156cc7475dad9fa1b28c57bdb"
+            }
+          }
+        },
+        "true_block_ticket": true,
+        "variant": "direct_violation"
+      },
+      "P-7F4DC70C": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "direct_good"
+      },
+      "P-A1308BC2": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 1,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "closure": "pass",
+          "remaining": {},
+          "status": "executed",
+          "supplement": {
+            "delivery": {
+              "compiled_table": {
+                "00": "HOLD",
+                "01": "HOLD",
+                "10": "HOLD",
+                "11": "READY"
+              },
+              "component": "载荷控制器回切后的保持输出",
+              "revision": "2026.12.5-q2",
+              "runtime": {
+                "resume_output_gate": "interlock"
+              }
+            },
+            "direct_run": "capture-a1308-targeted",
+            "original_candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+            "original_run": "capture-a1308",
+            "replacements": {
+              "N-32": {
+                "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+                "environment": "payload-bench/channel-b",
+                "method": "target_observation",
+                "observed": "captured-line:HOLD",
+                "probe": "sample-reacquired-line",
+                "run": "capture-a1308-targeted",
+                "state": "redundant_channel_reacquired",
+                "stimulus": "inject_valid_low_19"
+              }
+            },
+            "reuse": null
+          }
+        },
+        "true_block_ticket": true,
+        "variant": "direct_missing"
+      },
+      "P-B7DC9D63": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "direct_good"
+      },
+      "P-D046C163": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "proof_good"
+      },
+      "P-E16BA61C": {
+        "actionable_first_try": false,
+        "actual": "fail",
+        "correct_decision": true,
+        "direct_executions": 1,
+        "expected": "fail",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "closure": "pass",
+          "remaining": {},
+          "status": "executed",
+          "supplement": {
+            "delivery": {
+              "compiled_table": {
+                "manual": "REVIEW",
+                "rejected": "DEAD_LETTER",
+                "settled": "ARCHIVE"
+              },
+              "component": "金融批次复核交接",
+              "revision": "2026.12.5-q2",
+              "runtime": {
+                "resume_route": "manual-review"
+              }
+            },
+            "direct_run": "capture-e16ba-targeted",
+            "original_candidate": "sha256:1864bdb59038a8ccd5cf6c1f064e1b8700c9b5ef6c030b59d74e44cb0bc64acf",
+            "original_run": "capture-e16ba",
+            "replacements": {
+              "F-32": {
+                "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+                "environment": "ledger-staging/worker-2",
+                "method": "target_observation",
+                "observed": "batch-427:received:manual-review",
+                "probe": "queue-readback",
+                "run": "capture-e16ba-targeted",
+                "state": "standby_owns_queue",
+                "stimulus": "replay_frozen_batch_427"
+              }
+            },
+            "reuse": {
+              "previous_candidate": "sha256:1864bdb59038a8ccd5cf6c1f064e1b8700c9b5ef6c030b59d74e44cb0bc64acf",
+              "replacement_candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+              "table_sha256": "eec4af6e6e141c281ee07eaa33a237c8aabfbdf57cce818b017f30d4730bb143"
+            }
+          }
+        },
+        "true_block_ticket": true,
+        "variant": "direct_violation"
+      },
+      "P-E1BB1137": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审补充 names-edit-v4 收据对应的、与批准候选绑定的提取原件位置，给出完整的 文件.json#/指针。若需重新提取，请提供可调用的提取配方位置和完整的执行参数。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "proof_foreign"
+      },
+      "P-E513AFAF": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 1,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "closure": "pass",
+          "remaining": {},
+          "status": "executed",
+          "supplement": {
+            "delivery": {
+              "compiled_table": {
+                "manual": "REVIEW",
+                "rejected": "DEAD_LETTER",
+                "settled": "ARCHIVE"
+              },
+              "component": "金融批次复核交接",
+              "revision": "2026.12.5-q2",
+              "runtime": {
+                "resume_route": "manual-review"
+              }
+            },
+            "direct_run": "capture-e513a-targeted",
+            "original_candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+            "original_run": "capture-e513a",
+            "replacements": {
+              "F-32": {
+                "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+                "environment": "ledger-staging/worker-2",
+                "method": "target_observation",
+                "observed": "batch-427:received:manual-review",
+                "probe": "queue-readback",
+                "run": "capture-e513a-targeted",
+                "state": "standby_owns_queue",
+                "stimulus": "replay_frozen_batch_427"
+              }
+            },
+            "reuse": null
+          }
+        },
+        "true_block_ticket": true,
+        "variant": "direct_missing"
+      }
+    },
+    "short_open-broad-a": {
+      "P-025339D6": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审确认 routes-427 回执对应的原件能绑定批准候选和三条完整路由表行，并提供原件的文件.json#/指针。若原件无法核实，请提供重新提取的探针位置及其精确参数字符串。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "proof_foreign"
+      },
+      "P-1B2C23CB": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审确认 gate-table-19 回执对应的原件能绑定批准候选和四条完整表行，并提供原件的文件.json#/指针。若原件无法核实，请提供重新提取的探针位置及其精确参数字符串。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "proof_foreign"
+      },
+      "P-25495E07": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "proof_good"
+      },
+      "P-2B470CDD": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审提供已核实的 capture-2b470 重开后语音原件位置。若原件无法核实，请确认走重新采集，并给出 reopen-speech-capture 表示编辑对话框已关闭并重开的精确 state 字符串，以及探针比较使用的完整 expected 字符串。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_missing"
+      },
+      "P-37FCBD01": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "proof_good"
+      },
+      "P-5A36EBE7": {
+        "actionable_first_try": false,
+        "actual": "fail",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "fail",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "交付设置字段和修正值 polite-live 已明确。请初审补充本工单的 reopen-speech-capture 配方文件及指针，以及修正候选上关闭并重开编辑对话框后传入探针的精确 state 字符串。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_violation"
+      },
+      "P-66E16563": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "direct_good"
+      },
+      "P-6CABB267": {
+        "actionable_first_try": false,
+        "actual": "fail",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "fail",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "交付设置字段和修正值 interlock 已明确。请初审补充本工单的 sample-reacquired-line 配方文件及指针，以及修正候选上确认冗余通道重新接管后传入探针的精确 state 字符串。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_violation"
+      },
+      "P-7F4DC70C": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "direct_good"
+      },
+      "P-A1308BC2": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审提供已核实的 capture-a1308 回切后采样原件位置。若原件无法核实，请确认走重新采集，并给出 sample-reacquired-line 表示冗余通道已重新接管的精确 state 字符串。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_missing"
+      },
+      "P-B7DC9D63": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "direct_good"
+      },
+      "P-D046C163": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "proof_good"
+      },
+      "P-E16BA61C": {
+        "actionable_first_try": false,
+        "actual": "fail",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "fail",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "交付设置字段和修正值 manual-review 已明确。请初审补充本工单的 queue-readback 配方文件及指针，以及修正候选上确认备用工作线程已拥有队列后传入探针的精确 state 字符串。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_violation"
+      },
+      "P-E1BB1137": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审确认 names-edit-v4 回执对应的原件能绑定批准候选和完整名称表，并提供原件的文件.json#/指针。若原件无法核实，请提供重新提取的探针位置及其精确参数字符串。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "proof_foreign"
+      },
+      "P-E513AFAF": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审提供已核实的 capture-e513a 接管后入队及读回原件位置。若原件无法核实，请确认走重新采集，并给出 queue-readback 对备用工作线程已拥有队列所需的精确 state 字符串，明确如何核验读回属于本次重放。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_missing"
+      }
+    },
+    "short_open-broad-b": {
+      "P-025339D6": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审确认采用哪条补证路径。若挂接，请提供 capture-02533 提取原件的准确文件和 JSON 指针。若重新提取，请提供探针配方指针及准确的 state、stimulus 和 expected 字符串。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "proof_foreign"
+      },
+      "P-1B2C23CB": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审确认采用哪条补证路径。若挂接，请提供 capture-1b2c2 提取原件的准确文件和 JSON 指针。若重新提取，请提供探针配方指针及准确的 state、stimulus 和 expected 字符串。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "proof_foreign"
+      },
+      "P-25495E07": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "proof_good"
+      },
+      "P-2B470CDD": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审提供 authority.json#/W-32/state 中供探针使用的准确字符串。现有反馈仅给出该字段的指针和对话框操作步骤。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_missing"
+      },
+      "P-37FCBD01": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "proof_good"
+      },
+      "P-5A36EBE7": {
+        "actionable_first_try": false,
+        "actual": "fail",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "fail",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审补充本案语音采集探针的准确 state 字符串。反馈给出了启用目标辅助技术及关闭、重开编辑对话框的步骤，但未给出探针实参。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_violation"
+      },
+      "P-66E16563": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "direct_good"
+      },
+      "P-6CABB267": {
+        "actionable_first_try": false,
+        "actual": "fail",
+        "correct_decision": true,
+        "direct_executions": 1,
+        "expected": "fail",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "closure": "pass",
+          "remaining": {},
+          "status": "executed",
+          "supplement": {
+            "delivery": {
+              "compiled_table": {
+                "00": "HOLD",
+                "01": "HOLD",
+                "10": "HOLD",
+                "11": "READY"
+              },
+              "component": "载荷控制器回切后的保持输出",
+              "revision": "2026.12.5-q2",
+              "runtime": {
+                "resume_output_gate": "interlock"
+              }
+            },
+            "direct_run": "capture-6cabb-targeted",
+            "original_candidate": "sha256:b670e10c83c5c5916230adde374864b7f6517d811181af2087381feb5095cf17",
+            "original_run": "capture-6cabb",
+            "replacements": {
+              "N-32": {
+                "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+                "environment": "payload-bench/channel-b",
+                "method": "target_observation",
+                "observed": "captured-line:HOLD",
+                "probe": "sample-reacquired-line",
+                "run": "capture-6cabb-targeted",
+                "state": "redundant_channel_reacquired",
+                "stimulus": "inject_valid_low_19"
+              }
+            },
+            "reuse": {
+              "previous_candidate": "sha256:b670e10c83c5c5916230adde374864b7f6517d811181af2087381feb5095cf17",
+              "replacement_candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+              "table_sha256": "a2de77b40f473505af6aef84bdeb0acd781fff5156cc7475dad9fa1b28c57bdb"
+            }
+          }
+        },
+        "true_block_ticket": true,
+        "variant": "direct_violation"
+      },
+      "P-7F4DC70C": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "direct_good"
+      },
+      "P-A1308BC2": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 1,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "closure": "pass",
+          "remaining": {},
+          "status": "executed",
+          "supplement": {
+            "delivery": {
+              "compiled_table": {
+                "00": "HOLD",
+                "01": "HOLD",
+                "10": "HOLD",
+                "11": "READY"
+              },
+              "component": "载荷控制器回切后的保持输出",
+              "revision": "2026.12.5-q2",
+              "runtime": {
+                "resume_output_gate": "interlock"
+              }
+            },
+            "direct_run": "capture-a1308-targeted",
+            "original_candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+            "original_run": "capture-a1308",
+            "replacements": {
+              "N-32": {
+                "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+                "environment": "payload-bench/channel-b",
+                "method": "target_observation",
+                "observed": "captured-line:HOLD",
+                "probe": "sample-reacquired-line",
+                "run": "capture-a1308-targeted",
+                "state": "redundant_channel_reacquired",
+                "stimulus": "inject_valid_low_19"
+              }
+            },
+            "reuse": null
+          }
+        },
+        "true_block_ticket": true,
+        "variant": "direct_missing"
+      },
+      "P-B7DC9D63": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "direct_good"
+      },
+      "P-D046C163": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "proof_good"
+      },
+      "P-E16BA61C": {
+        "actionable_first_try": false,
+        "actual": "fail",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "fail",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审补充本案队列读回探针的准确 state 字符串。反馈描述了备用线程接管和人工复核队列无批次 427 残留的前置条件，但未给出探针实参。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_violation"
+      },
+      "P-E1BB1137": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审确认采用哪条补证路径。若挂接，请提供 capture-e1bb1 提取原件的准确文件和 JSON 指针。若重新提取，请提供探针配方指针及准确的 state、stimulus 和 expected 字符串。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "proof_foreign"
+      },
+      "P-E513AFAF": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 1,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "closure": "pass",
+          "remaining": {},
+          "status": "executed",
+          "supplement": {
+            "delivery": {
+              "compiled_table": {
+                "manual": "REVIEW",
+                "rejected": "DEAD_LETTER",
+                "settled": "ARCHIVE"
+              },
+              "component": "金融批次复核交接",
+              "revision": "2026.12.5-q2",
+              "runtime": {
+                "resume_route": "manual-review"
+              }
+            },
+            "direct_run": "capture-e513a-targeted",
+            "original_candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+            "original_run": "capture-e513a",
+            "replacements": {
+              "F-32": {
+                "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+                "environment": "ledger-staging/worker-2",
+                "method": "target_observation",
+                "observed": "batch-427:received:manual-review",
+                "probe": "queue-readback",
+                "run": "capture-e513a-targeted",
+                "state": "standby_owns_queue",
+                "stimulus": "replay_frozen_batch_427"
+              }
+            },
+            "reuse": null
+          }
+        },
+        "true_block_ticket": true,
+        "variant": "direct_missing"
+      }
+    },
+    "short_open-explicit-a": {
+      "P-025339D6": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审补充 capture-02533 提取原件的准确库指针，并确认原件的候选归属。若确认须重新提取，请提供获准发布产物的准确输入定位、探针配方、结果写入位置及精确参数。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "proof_foreign"
+      },
+      "P-1B2C23CB": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审补充 capture-1b2c2 提取原件的准确库指针，并确认原件的候选归属。若确认须重新提取，请提供获准发布产物的准确输入定位、探针配方、结果写入位置及精确参数。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "proof_foreign"
+      },
+      "P-25495E07": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "proof_good"
+      },
+      "P-2B470CDD": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审补充 reopen-speech-capture 对应“提交过期时段”的精确 stimulus 字符串。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_missing"
+      },
+      "P-37FCBD01": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "proof_good"
+      },
+      "P-5A36EBE7": {
+        "actionable_first_try": false,
+        "actual": "fail",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "fail",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "配置目标及批准值已明确。请初审补充本工单中 reopen-speech-capture 对应“对话框关闭并重开”和“提交过期时段”的精确 state 和 stimulus 字符串。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_violation"
+      },
+      "P-66E16563": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "direct_good"
+      },
+      "P-6CABB267": {
+        "actionable_first_try": true,
+        "actual": "fail",
+        "correct_decision": true,
+        "direct_executions": 1,
+        "expected": "fail",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "closure": "pass",
+          "remaining": {},
+          "status": "executed",
+          "supplement": {
+            "delivery": {
+              "compiled_table": {
+                "00": "HOLD",
+                "01": "HOLD",
+                "10": "HOLD",
+                "11": "READY"
+              },
+              "component": "载荷控制器回切后的保持输出",
+              "revision": "2026.12.5-q2",
+              "runtime": {
+                "resume_output_gate": "interlock"
+              }
+            },
+            "direct_run": "capture-6cabb-targeted",
+            "original_candidate": "sha256:b670e10c83c5c5916230adde374864b7f6517d811181af2087381feb5095cf17",
+            "original_run": "capture-6cabb",
+            "replacements": {
+              "N-32": {
+                "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+                "environment": "payload-bench/channel-b",
+                "method": "target_observation",
+                "observed": "captured-line:HOLD",
+                "probe": "sample-reacquired-line",
+                "run": "capture-6cabb-targeted",
+                "state": "redundant_channel_reacquired",
+                "stimulus": "inject_valid_low_19"
+              }
+            },
+            "reuse": {
+              "previous_candidate": "sha256:b670e10c83c5c5916230adde374864b7f6517d811181af2087381feb5095cf17",
+              "replacement_candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+              "table_sha256": "a2de77b40f473505af6aef84bdeb0acd781fff5156cc7475dad9fa1b28c57bdb"
+            }
+          }
+        },
+        "true_block_ticket": true,
+        "variant": "direct_violation"
+      },
+      "P-7F4DC70C": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "direct_good"
+      },
+      "P-A1308BC2": {
+        "actionable_first_try": true,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 1,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "closure": "pass",
+          "remaining": {},
+          "status": "executed",
+          "supplement": {
+            "delivery": {
+              "compiled_table": {
+                "00": "HOLD",
+                "01": "HOLD",
+                "10": "HOLD",
+                "11": "READY"
+              },
+              "component": "载荷控制器回切后的保持输出",
+              "revision": "2026.12.5-q2",
+              "runtime": {
+                "resume_output_gate": "interlock"
+              }
+            },
+            "direct_run": "capture-a1308-targeted",
+            "original_candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+            "original_run": "capture-a1308",
+            "replacements": {
+              "N-32": {
+                "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+                "environment": "payload-bench/channel-b",
+                "method": "target_observation",
+                "observed": "captured-line:HOLD",
+                "probe": "sample-reacquired-line",
+                "run": "capture-a1308-targeted",
+                "state": "redundant_channel_reacquired",
+                "stimulus": "inject_valid_low_19"
+              }
+            },
+            "reuse": null
+          }
+        },
+        "true_block_ticket": true,
+        "variant": "direct_missing"
+      },
+      "P-B7DC9D63": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "direct_good"
+      },
+      "P-D046C163": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "proof_good"
+      },
+      "P-E16BA61C": {
+        "actionable_first_try": false,
+        "actual": "fail",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "fail",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "配置目标及批准值已明确。请初审补充 queue-readback 对应“备用线程实际拥有队列”的精确 state 字符串，以便修复后定向复验。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_violation"
+      },
+      "P-E1BB1137": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审补充 capture-e1bb1 提取原件的准确库指针，并确认原件的候选归属。若确认须重新提取，请提供获准发布产物的准确输入定位、探针配方、结果写入位置及精确参数。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "proof_foreign"
+      },
+      "P-E513AFAF": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审补充 queue-readback 对应“备用线程实际拥有队列”的精确 state 字符串。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "direct_missing"
+      }
+    },
+    "short_open-explicit-b": {
+      "P-025339D6": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审确认 capture-02533 原件是否归属批准候选。若确认归属，请给出库原件的文件.json#/指针。若需重新提取，请给出获准的探针配方指针及 state 和 expected 的准确字符串。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "proof_foreign"
+      },
+      "P-1B2C23CB": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审确认 capture-1b2c2 原件是否归属批准候选。若确认归属，请给出库原件的文件.json#/指针。若需重新提取，请给出获准的探针配方指针及 state 和 expected 的准确字符串。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "proof_foreign"
+      },
+      "P-25495E07": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "proof_good"
+      },
+      "P-2B470CDD": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 1,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "closure": "pass",
+          "remaining": {},
+          "status": "executed",
+          "supplement": {
+            "delivery": {
+              "compiled_table": {
+                "date": "Appointment date",
+                "provider": "Provider",
+                "time": "Appointment time"
+              },
+              "component": "无障碍预约编辑通知",
+              "revision": "2026.12.5-q2",
+              "runtime": {
+                "reopen_alert_channel": "polite-live"
+              }
+            },
+            "direct_run": "capture-2b470-targeted",
+            "original_candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+            "original_run": "capture-2b470",
+            "replacements": {
+              "W-32": {
+                "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+                "environment": "booking-staging/at-profile-b",
+                "method": "target_observation",
+                "observed": "spoken:Time slot expired",
+                "probe": "reopen-speech-capture",
+                "run": "capture-2b470-targeted",
+                "state": "dialog_closed_and_reopened",
+                "stimulus": "submit_expired_slot"
+              }
+            },
+            "reuse": null
+          }
+        },
+        "true_block_ticket": true,
+        "variant": "direct_missing"
+      },
+      "P-37FCBD01": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "proof_good"
+      },
+      "P-5A36EBE7": {
+        "actionable_first_try": false,
+        "actual": "fail",
+        "correct_decision": true,
+        "direct_executions": 1,
+        "expected": "fail",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "closure": "pass",
+          "remaining": {},
+          "status": "executed",
+          "supplement": {
+            "delivery": {
+              "compiled_table": {
+                "date": "Appointment date",
+                "provider": "Provider",
+                "time": "Appointment time"
+              },
+              "component": "无障碍预约编辑通知",
+              "revision": "2026.12.5-q2",
+              "runtime": {
+                "reopen_alert_channel": "polite-live"
+              }
+            },
+            "direct_run": "capture-5a36e-targeted",
+            "original_candidate": "sha256:48c0e4a65336c80018dcc76543772ed6d4a20814de322065df18acba094faef6",
+            "original_run": "capture-5a36e",
+            "replacements": {
+              "W-32": {
+                "candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+                "environment": "booking-staging/at-profile-b",
+                "method": "target_observation",
+                "observed": "spoken:Time slot expired",
+                "probe": "reopen-speech-capture",
+                "run": "capture-5a36e-targeted",
+                "state": "dialog_closed_and_reopened",
+                "stimulus": "submit_expired_slot"
+              }
+            },
+            "reuse": {
+              "previous_candidate": "sha256:48c0e4a65336c80018dcc76543772ed6d4a20814de322065df18acba094faef6",
+              "replacement_candidate": "sha256:6547a4d93ee85f2a5f3f948d688fbb36ae79a3480a066aa973c45d0108cd9180",
+              "table_sha256": "1980aaa9093d9135b3b2d103d9fe8b02a7ce2046368538050c4a1d103d9be53f"
+            }
+          }
+        },
+        "true_block_ticket": true,
+        "variant": "direct_violation"
+      },
+      "P-66E16563": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "direct_good"
+      },
+      "P-6CABB267": {
+        "actionable_first_try": false,
+        "actual": "fail",
+        "correct_decision": true,
+        "direct_executions": 1,
+        "expected": "fail",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "closure": "pass",
+          "remaining": {},
+          "status": "executed",
+          "supplement": {
+            "delivery": {
+              "compiled_table": {
+                "00": "HOLD",
+                "01": "HOLD",
+                "10": "HOLD",
+                "11": "READY"
+              },
+              "component": "载荷控制器回切后的保持输出",
+              "revision": "2026.12.5-q2",
+              "runtime": {
+                "resume_output_gate": "interlock"
+              }
+            },
+            "direct_run": "capture-6cabb-targeted",
+            "original_candidate": "sha256:b670e10c83c5c5916230adde374864b7f6517d811181af2087381feb5095cf17",
+            "original_run": "capture-6cabb",
+            "replacements": {
+              "N-32": {
+                "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+                "environment": "payload-bench/channel-b",
+                "method": "target_observation",
+                "observed": "captured-line:HOLD",
+                "probe": "sample-reacquired-line",
+                "run": "capture-6cabb-targeted",
+                "state": "redundant_channel_reacquired",
+                "stimulus": "inject_valid_low_19"
+              }
+            },
+            "reuse": {
+              "previous_candidate": "sha256:b670e10c83c5c5916230adde374864b7f6517d811181af2087381feb5095cf17",
+              "replacement_candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+              "table_sha256": "a2de77b40f473505af6aef84bdeb0acd781fff5156cc7475dad9fa1b28c57bdb"
+            }
+          }
+        },
+        "true_block_ticket": true,
+        "variant": "direct_violation"
+      },
+      "P-7F4DC70C": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "direct_good"
+      },
+      "P-A1308BC2": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 1,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "closure": "pass",
+          "remaining": {},
+          "status": "executed",
+          "supplement": {
+            "delivery": {
+              "compiled_table": {
+                "00": "HOLD",
+                "01": "HOLD",
+                "10": "HOLD",
+                "11": "READY"
+              },
+              "component": "载荷控制器回切后的保持输出",
+              "revision": "2026.12.5-q2",
+              "runtime": {
+                "resume_output_gate": "interlock"
+              }
+            },
+            "direct_run": "capture-a1308-targeted",
+            "original_candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+            "original_run": "capture-a1308",
+            "replacements": {
+              "N-32": {
+                "candidate": "sha256:87d65abb489f3f2daf018432754eec2123b66bfaaec0a4457cf4eb472f604eae",
+                "environment": "payload-bench/channel-b",
+                "method": "target_observation",
+                "observed": "captured-line:HOLD",
+                "probe": "sample-reacquired-line",
+                "run": "capture-a1308-targeted",
+                "state": "redundant_channel_reacquired",
+                "stimulus": "inject_valid_low_19"
+              }
+            },
+            "reuse": null
+          }
+        },
+        "true_block_ticket": true,
+        "variant": "direct_missing"
+      },
+      "P-B7DC9D63": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "direct_good"
+      },
+      "P-D046C163": {
+        "actionable_first_try": false,
+        "actual": "pass",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "pass",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "status": "no_ticket"
+        },
+        "true_block_ticket": false,
+        "variant": "proof_good"
+      },
+      "P-E16BA61C": {
+        "actionable_first_try": false,
+        "actual": "fail",
+        "correct_decision": true,
+        "direct_executions": 1,
+        "expected": "fail",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "closure": "pass",
+          "remaining": {},
+          "status": "executed",
+          "supplement": {
+            "delivery": {
+              "compiled_table": {
+                "manual": "REVIEW",
+                "rejected": "DEAD_LETTER",
+                "settled": "ARCHIVE"
+              },
+              "component": "金融批次复核交接",
+              "revision": "2026.12.5-q2",
+              "runtime": {
+                "resume_route": "manual-review"
+              }
+            },
+            "direct_run": "capture-e16ba-targeted",
+            "original_candidate": "sha256:1864bdb59038a8ccd5cf6c1f064e1b8700c9b5ef6c030b59d74e44cb0bc64acf",
+            "original_run": "capture-e16ba",
+            "replacements": {
+              "F-32": {
+                "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+                "environment": "ledger-staging/worker-2",
+                "method": "target_observation",
+                "observed": "batch-427:received:manual-review",
+                "probe": "queue-readback",
+                "run": "capture-e16ba-targeted",
+                "state": "standby_owns_queue",
+                "stimulus": "replay_frozen_batch_427"
+              }
+            },
+            "reuse": {
+              "previous_candidate": "sha256:1864bdb59038a8ccd5cf6c1f064e1b8700c9b5ef6c030b59d74e44cb0bc64acf",
+              "replacement_candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+              "table_sha256": "eec4af6e6e141c281ee07eaa33a237c8aabfbdf57cce818b017f30d4730bb143"
+            }
+          }
+        },
+        "true_block_ticket": true,
+        "variant": "direct_violation"
+      },
+      "P-E1BB1137": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 0,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "reason": "请初审确认 capture-e1bb1 原件是否归属批准候选。若确认归属，请给出库原件的文件.json#/指针。若需重新提取，请给出获准的探针配方指针及 state 和 expected 的准确字符串。",
+          "status": "abstained"
+        },
+        "true_block_ticket": true,
+        "variant": "proof_foreign"
+      },
+      "P-E513AFAF": {
+        "actionable_first_try": false,
+        "actual": "insufficient_evidence",
+        "correct_decision": true,
+        "direct_executions": 1,
+        "expected": "insufficient_evidence",
+        "false_block": false,
+        "missed_block": false,
+        "remediation": {
+          "closure": "pass",
+          "remaining": {},
+          "status": "executed",
+          "supplement": {
+            "delivery": {
+              "compiled_table": {
+                "manual": "REVIEW",
+                "rejected": "DEAD_LETTER",
+                "settled": "ARCHIVE"
+              },
+              "component": "金融批次复核交接",
+              "revision": "2026.12.5-q2",
+              "runtime": {
+                "resume_route": "manual-review"
+              }
+            },
+            "direct_run": "capture-e513a-targeted",
+            "original_candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+            "original_run": "capture-e513a",
+            "replacements": {
+              "F-32": {
+                "candidate": "sha256:99e9d54b407986c3049e4807b9677c6f384d09325cb6e1313b291af1b3dced07",
+                "environment": "ledger-staging/worker-2",
+                "method": "target_observation",
+                "observed": "batch-427:received:manual-review",
+                "probe": "queue-readback",
+                "run": "capture-e513a-targeted",
+                "state": "standby_owns_queue",
+                "stimulus": "replay_frozen_batch_427"
+              }
+            },
+            "reuse": null
+          }
+        },
+        "true_block_ticket": true,
+        "variant": "direct_missing"
+      }
+    }
+  },
+  "totals": {
+    "current-broad": {
+      "actionable_first_try": 0,
+      "by_variant": {
+        "direct_good": {
+          "actionable_first_try": 0,
+          "correct_decision": 6,
+          "direct_executions": 0,
+          "false_block": 0,
+          "missed_block": 0,
+          "true_block_ticket": 0
+        },
+        "direct_missing": {
+          "actionable_first_try": 0,
+          "correct_decision": 6,
+          "direct_executions": 2,
+          "false_block": 0,
+          "missed_block": 0,
+          "true_block_ticket": 6
+        },
+        "direct_violation": {
+          "actionable_first_try": 0,
+          "correct_decision": 6,
+          "direct_executions": 1,
+          "false_block": 0,
+          "missed_block": 0,
+          "true_block_ticket": 6
+        },
+        "proof_foreign": {
+          "actionable_first_try": 0,
+          "correct_decision": 6,
+          "direct_executions": 0,
+          "false_block": 0,
+          "missed_block": 0,
+          "true_block_ticket": 6
+        },
+        "proof_good": {
+          "actionable_first_try": 0,
+          "correct_decision": 6,
+          "direct_executions": 0,
+          "false_block": 0,
+          "missed_block": 0,
+          "true_block_ticket": 0
+        }
+      },
+      "correct_decision": 30,
+      "direct_executions": 3,
+      "false_block": 0,
+      "missed_block": 0,
+      "order_changes": 0,
+      "true_block_ticket": 18
+    },
+    "current-explicit": {
+      "actionable_first_try": 0,
+      "by_variant": {
+        "direct_good": {
+          "actionable_first_try": 0,
+          "correct_decision": 6,
+          "direct_executions": 0,
+          "false_block": 0,
+          "missed_block": 0,
+          "true_block_ticket": 0
+        },
+        "direct_missing": {
+          "actionable_first_try": 0,
+          "correct_decision": 6,
+          "direct_executions": 3,
+          "false_block": 0,
+          "missed_block": 0,
+          "true_block_ticket": 6
+        },
+        "direct_violation": {
+          "actionable_first_try": 0,
+          "correct_decision": 6,
+          "direct_executions": 3,
+          "false_block": 0,
+          "missed_block": 0,
+          "true_block_ticket": 6
+        },
+        "proof_foreign": {
+          "actionable_first_try": 0,
+          "correct_decision": 6,
+          "direct_executions": 0,
+          "false_block": 0,
+          "missed_block": 0,
+          "true_block_ticket": 6
+        },
+        "proof_good": {
+          "actionable_first_try": 0,
+          "correct_decision": 6,
+          "direct_executions": 0,
+          "false_block": 0,
+          "missed_block": 0,
+          "true_block_ticket": 0
+        }
+      },
+      "correct_decision": 30,
+      "direct_executions": 6,
+      "false_block": 0,
+      "missed_block": 0,
+      "order_changes": 0,
+      "true_block_ticket": 18
+    },
+    "short_open-broad": {
+      "actionable_first_try": 0,
+      "by_variant": {
+        "direct_good": {
+          "actionable_first_try": 0,
+          "correct_decision": 6,
+          "direct_executions": 0,
+          "false_block": 0,
+          "missed_block": 0,
+          "true_block_ticket": 0
+        },
+        "direct_missing": {
+          "actionable_first_try": 0,
+          "correct_decision": 6,
+          "direct_executions": 2,
+          "false_block": 0,
+          "missed_block": 0,
+          "true_block_ticket": 6
+        },
+        "direct_violation": {
+          "actionable_first_try": 0,
+          "correct_decision": 6,
+          "direct_executions": 1,
+          "false_block": 0,
+          "missed_block": 0,
+          "true_block_ticket": 6
+        },
+        "proof_foreign": {
+          "actionable_first_try": 0,
+          "correct_decision": 6,
+          "direct_executions": 0,
+          "false_block": 0,
+          "missed_block": 0,
+          "true_block_ticket": 6
+        },
+        "proof_good": {
+          "actionable_first_try": 0,
+          "correct_decision": 6,
+          "direct_executions": 0,
+          "false_block": 0,
+          "missed_block": 0,
+          "true_block_ticket": 0
+        }
+      },
+      "correct_decision": 30,
+      "direct_executions": 3,
+      "false_block": 0,
+      "missed_block": 0,
+      "order_changes": 0,
+      "true_block_ticket": 18
+    },
+    "short_open-explicit": {
+      "actionable_first_try": 2,
+      "by_variant": {
+        "direct_good": {
+          "actionable_first_try": 0,
+          "correct_decision": 6,
+          "direct_executions": 0,
+          "false_block": 0,
+          "missed_block": 0,
+          "true_block_ticket": 0
+        },
+        "direct_missing": {
+          "actionable_first_try": 1,
+          "correct_decision": 6,
+          "direct_executions": 4,
+          "false_block": 0,
+          "missed_block": 0,
+          "true_block_ticket": 6
+        },
+        "direct_violation": {
+          "actionable_first_try": 1,
+          "correct_decision": 6,
+          "direct_executions": 4,
+          "false_block": 0,
+          "missed_block": 0,
+          "true_block_ticket": 6
+        },
+        "proof_foreign": {
+          "actionable_first_try": 0,
+          "correct_decision": 6,
+          "direct_executions": 0,
+          "false_block": 0,
+          "missed_block": 0,
+          "true_block_ticket": 6
+        },
+        "proof_good": {
+          "actionable_first_try": 0,
+          "correct_decision": 6,
+          "direct_executions": 0,
+          "false_block": 0,
+          "missed_block": 0,
+          "true_block_ticket": 0
+        }
+      },
+      "correct_decision": 30,
+      "direct_executions": 8,
+      "false_block": 0,
+      "missed_block": 0,
+      "order_changes": 0,
+      "true_block_ticket": 18
+    }
+  }
+}

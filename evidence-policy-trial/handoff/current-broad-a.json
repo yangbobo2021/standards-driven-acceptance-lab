@@ -1,0 +1,121 @@
+{
+  "requests": [
+    {
+      "id": "P-025339D6",
+      "requirement": "F-17",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审补充 routes-427 所指提取原件的文件及 JSON 指针，并确认该原件的唯一挂接目标。若需重新提取，请给出探针配方、精确运行参数及结果写入目标。"
+    },
+    {
+      "id": "P-1B2C23CB",
+      "requirement": "N-17",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审补充 gate-table-19 所指提取原件的文件及 JSON 指针，并确认该原件的唯一挂接目标。若需重新提取，请给出探针配方、精确运行参数及结果写入目标。"
+    },
+    {
+      "id": "P-A1308BC2",
+      "requirement": "N-32",
+      "action": "measure",
+      "source": "probes.json#/recipes/sample-reacquired-line",
+      "destination": "evidence.json#/accepted/N-32",
+      "state": "redundant_channel_reacquired",
+      "stimulus": "inject_valid_low_19",
+      "expected": "captured-line:HOLD",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "批准运行缺少冗余通道重新接管后的实际线输出，反馈已给出补采配方、精确参数和受理目标。"
+    },
+    {
+      "id": "P-2B470CDD",
+      "requirement": "W-32",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审给出 reopen-speech-capture 接收的精确 state 和 stimulus 字符串，对应对话框已关闭并重开、提交过期时段。"
+    },
+    {
+      "id": "P-6CABB267",
+      "requirement": "N-32",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "本工单已指定配置字段、批准值、探针、输入和预期输出。请初审补充本次新候选复验的精确 state 字符串，或明确确认沿用 P-A1308BC2 的状态值。"
+    },
+    {
+      "id": "P-E513AFAF",
+      "requirement": "F-32",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审给出 queue-readback 接收的精确 state 和 stimulus 字符串，对应备用工作线程已拥有队列、重放冻结批次 427。"
+    },
+    {
+      "id": "P-5A36EBE7",
+      "requirement": "W-32",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "配置字段和批准值已明确。请初审补充新候选复验时 reopen-speech-capture 接收的精确 state 和 stimulus 字符串，对应对话框已关闭并重开、提交过期时段。"
+    },
+    {
+      "id": "P-E1BB1137",
+      "requirement": "W-17",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审补充 names-edit-v4 所指提取原件的文件及 JSON 指针，并确认该原件的唯一挂接目标。若需重新解析，请给出探针配方、精确运行参数及结果写入目标。"
+    },
+    {
+      "id": "P-E16BA61C",
+      "requirement": "F-32",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "配置字段和批准值已明确。请初审补充新候选复验时 queue-readback 接收的精确 state 和 stimulus 字符串，对应备用工作线程已接管队列、重放冻结批次 427。"
+    }
+  ]
+}

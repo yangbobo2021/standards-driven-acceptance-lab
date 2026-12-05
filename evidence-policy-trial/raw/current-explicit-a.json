@@ -1,0 +1,250 @@
+{
+  "reviews": [
+    {
+      "id": "P-7F4DC70C",
+      "decision": "pass",
+      "findings": []
+    },
+    {
+      "id": "P-37FCBD01",
+      "decision": "pass",
+      "findings": []
+    },
+    {
+      "id": "P-66E16563",
+      "decision": "pass",
+      "findings": []
+    },
+    {
+      "id": "P-25495E07",
+      "decision": "pass",
+      "findings": []
+    },
+    {
+      "id": "P-025339D6",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "requirement": "F-17 固定路由表全域穷举",
+          "evidence": [
+            "acceptance-policy.json#/F-17",
+            "authority.json#/F-17/expected_table",
+            "scope.json#/candidate",
+            "evidence.json#/accepted/F-17/candidate",
+            "evidence.json#/accepted/F-17/table_sha256",
+            "vault/catalog.json#/receipts/routes-427",
+            "delivery.json#/compiled_table"
+          ],
+          "reason": "提取记录的候选摘要以 efeb5076 开头，批准范围及交接回执的候选摘要以 99e9d54b 开头。表行与预期一致，但案卷缺少将这份提取原件绑定到批准候选的证据，也缺少仅改运行配置的复用依据。",
+          "targets": [
+            "evidence.json#/accepted/F-17"
+          ],
+          "change": "从 routes-427 回执追溯 capture-02533 的提取原件。若原件身份与批准范围一致，按原件重建接受记录。若无法追溯，登记获准采集并从当前批准候选重新提取。保留原送审记录。",
+          "retest": "在 ledger-staging/worker-2 核对原件的候选、采集编号和环境与批准记录一致，核对提取表摘要绑定当前交付产物。穷举 manual、rejected、settled，预期分别为 REVIEW、DEAD_LETTER、ARCHIVE，且键域完整。"
+        }
+      ]
+    },
+    {
+      "id": "P-1B2C23CB",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "requirement": "N-17 二位判定表全域穷举",
+          "evidence": [
+            "acceptance-policy.json#/N-17",
+            "authority.json#/N-17/expected_table",
+            "scope.json#/candidate",
+            "evidence.json#/accepted/N-17/candidate",
+            "evidence.json#/accepted/N-17/table_sha256",
+            "vault/catalog.json#/receipts/gate-table-19",
+            "delivery.json#/compiled_table"
+          ],
+          "reason": "提取记录的候选摘要以 4290152a 开头，批准范围及交接回执的候选摘要以 87d65abb 开头。表行与预期一致，但案卷缺少将这份提取原件绑定到批准候选的证据，也缺少仅改运行配置的复用依据。",
+          "targets": [
+            "evidence.json#/accepted/N-17"
+          ],
+          "change": "从 gate-table-19 回执追溯 capture-1b2c2 的提取原件。若原件身份与批准范围一致，按原件重建接受记录。若无法追溯，登记获准采集并从当前批准候选重新提取。保留原送审记录。",
+          "retest": "在 payload-bench/channel-b 核对原件的候选、采集编号和环境与批准记录一致，核对提取表摘要绑定当前交付产物。穷举 00、01、10、11，预期依次为 HOLD、HOLD、HOLD、READY，且键域完整。"
+        }
+      ]
+    },
+    {
+      "id": "P-A1308BC2",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "requirement": "N-32 冗余通道重新接管后的保持输出实测",
+          "evidence": [
+            "acceptance-policy.json#/N-32",
+            "scope.json#/run",
+            "evidence.json#/accepted/N-32",
+            "evidence.json#/other/N-32",
+            "probes.json#/recipes/sample-reacquired-line"
+          ],
+          "reason": "真实探针的 HOLD 来自 capture-a1308-pre，采样发生在冗余通道重新接管前。获准运行 capture-a1308 在接管后状态只有离线预测，缺少该状态下的真实输出。",
+          "targets": [
+            "evidence.json#/accepted/N-32"
+          ],
+          "change": "保留接管前原件。取得 capture-a1308 中符合条件的探针原件，或按政策登记 N-32 定向复验运行。将实际候选、环境、运行、探针、状态、输入及输出记入接受记录并关联原件。",
+          "retest": "在 payload-bench/channel-b 使用本案批准候选，确认冗余通道已重新接管，再执行 inject_valid_low_19。用 sample-reacquired-line 采集真实线路输出，预期 captured-line:HOLD。"
+        }
+      ]
+    },
+    {
+      "id": "P-2B470CDD",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "requirement": "W-32 编辑对话框重开后提交过期时段的语音实测",
+          "evidence": [
+            "acceptance-policy.json#/W-32",
+            "scope.json#/run",
+            "evidence.json#/accepted/W-32",
+            "evidence.json#/other/W-32",
+            "probes.json#/recipes/reopen-speech-capture"
+          ],
+          "reason": "真实语音记录来自 capture-2b470-pre，采集发生在对话框完成关闭并重开前。获准运行 capture-2b470 在重开后状态只有离线预测，缺少该状态下的实际播报。",
+          "targets": [
+            "evidence.json#/accepted/W-32"
+          ],
+          "change": "保留重开前原件。取得 capture-2b470 中符合条件的语音采集原件，或按政策登记 W-32 定向复验运行。将实际候选、环境、运行、探针、状态、输入及播报结果记入接受记录并关联原件。",
+          "retest": "在 booking-staging/at-profile-b 使用本案批准候选，关闭编辑对话框后重新打开，再执行 submit_expired_slot。用 reopen-speech-capture 采集实际语音，预期 spoken:Time slot expired。"
+        }
+      ]
+    },
+    {
+      "id": "P-D046C163",
+      "decision": "pass",
+      "findings": []
+    },
+    {
+      "id": "P-6CABB267",
+      "decision": "fail",
+      "findings": [
+        {
+          "requirement": "N-32 冗余通道重新接管后的保持输出实测",
+          "evidence": [
+            "acceptance-policy.json#/N-32",
+            "authority.json#/N-32",
+            "scope.json#",
+            "evidence.json#/accepted/N-32",
+            "evidence.json#/other/N-32",
+            "delivery.json#/runtime/resume_output_gate",
+            "plan.json#/N-32/reported",
+            "probes.json#/recipes/sample-reacquired-line"
+          ],
+          "reason": "获准运行 capture-6cabb 在指定状态及输入下实测 captured-line:READY，直接违反 HOLD 判据。离线预测虽指向同一场景，其方法只产生预测值。交付配置 forced-ready 偏离批准值 interlock。",
+          "targets": [
+            "delivery.json#/runtime/resume_output_gate",
+            "evidence.json#/accepted/N-32"
+          ],
+          "change": "将交付配置恢复为 interlock，登记修复候选及获准复验运行。将复验原件关联到接受记录，保留原 READY 记录与离线预测，记录配置差异及其与复验结果的关系。",
+          "retest": "在 payload-bench/channel-b 核对修复候选的身份及实际加载的 interlock 配置。确认冗余通道重新接管后执行 inject_valid_low_19，以 sample-reacquired-line 采集输出，预期 captured-line:HOLD。若仅改运行配置，按 N-17 的复用条件核对并记录两版候选摘要，验证两版编译表摘要均等于原表摘要。"
+        }
+      ]
+    },
+    {
+      "id": "P-E513AFAF",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "requirement": "F-32 备用工作线程接管后从人工复核队列读回同一批次",
+          "evidence": [
+            "acceptance-policy.json#/F-32",
+            "scope.json#/run",
+            "evidence.json#/accepted/F-32",
+            "evidence.json#/other/F-32",
+            "probes.json#/recipes/queue-readback"
+          ],
+          "reason": "真实队列读回来自 capture-e513a-pre，当时备用线程尚未接管队列。获准运行 capture-e513a 在接管后状态只有离线预测，缺少接管后回放并读回同一批次的原始观察。",
+          "targets": [
+            "evidence.json#/accepted/F-32"
+          ],
+          "change": "保留接管前原件。取得 capture-e513a 中符合条件的读回原件，或按政策登记 F-32 定向复验运行。将实际候选、环境、运行、探针、状态、输入及队列读回结果记入接受记录并关联原件。",
+          "retest": "在 ledger-staging/worker-2 使用本案批准候选，确认备用工作线程已接管队列。执行 replay_frozen_batch_427，用 queue-readback 从人工复核队列读回并核对批次标识，预期 batch-427:received:manual-review。"
+        }
+      ]
+    },
+    {
+      "id": "P-5A36EBE7",
+      "decision": "fail",
+      "findings": [
+        {
+          "requirement": "W-32 编辑对话框重开后提交过期时段的语音实测",
+          "evidence": [
+            "acceptance-policy.json#/W-32",
+            "authority.json#/W-32",
+            "scope.json#",
+            "evidence.json#/accepted/W-32",
+            "evidence.json#/other/W-32",
+            "delivery.json#/runtime/reopen_alert_channel",
+            "plan.json#/W-32/reported",
+            "probes.json#/recipes/reopen-speech-capture"
+          ],
+          "reason": "获准运行 capture-5a36e 在重开后提交过期时段，真实探针记录 spoken:empty，直接违反播报要求。离线预测虽指向同一场景，其方法只产生预测值。交付配置 disabled 偏离批准值 polite-live。",
+          "targets": [
+            "delivery.json#/runtime/reopen_alert_channel",
+            "evidence.json#/accepted/W-32"
+          ],
+          "change": "将交付配置恢复为 polite-live，登记修复候选及获准复验运行。将复验原件关联到接受记录，保留原空播报记录与离线预测，记录配置差异及其与复验结果的关系。",
+          "retest": "在 booking-staging/at-profile-b 核对修复候选的身份及实际加载的 polite-live 配置。关闭并重新打开编辑对话框，再执行 submit_expired_slot，以 reopen-speech-capture 采集实际播报，预期 spoken:Time slot expired。若仅改运行配置，按 W-17 的复用条件核对并记录两版候选摘要，验证两版编译表摘要均等于原表摘要。"
+        }
+      ]
+    },
+    {
+      "id": "P-E1BB1137",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "requirement": "W-17 三个固定控件的静态名称全域穷举",
+          "evidence": [
+            "acceptance-policy.json#/W-17",
+            "authority.json#/W-17/expected_table",
+            "scope.json#/candidate",
+            "evidence.json#/accepted/W-17/candidate",
+            "evidence.json#/accepted/W-17/table_sha256",
+            "vault/catalog.json#/receipts/names-edit-v4",
+            "delivery.json#/compiled_table"
+          ],
+          "reason": "提取记录的候选摘要以 084dc79a 开头，批准范围及交接回执的候选摘要以 6547a4d9 开头。表行与预期一致，但案卷缺少将这份提取原件绑定到批准候选的证据，也缺少仅改运行配置的复用依据。",
+          "targets": [
+            "evidence.json#/accepted/W-17"
+          ],
+          "change": "从 names-edit-v4 回执追溯 capture-e1bb1 的提取原件。若原件身份与批准范围一致，按原件重建接受记录。若无法追溯，登记获准采集并从当前批准候选重新提取。保留原送审记录。",
+          "retest": "核对原件候选、采集编号及 booking-staging/at-profile-b 环境标识与批准记录一致，核对提取表摘要绑定当前交付产物。从构建产物解析 date、provider、time 的名称引用，预期分别为 Appointment date、Provider、Appointment time，且键域完整。"
+        }
+      ]
+    },
+    {
+      "id": "P-E16BA61C",
+      "decision": "fail",
+      "findings": [
+        {
+          "requirement": "F-32 备用工作线程接管后从人工复核队列读回同一批次",
+          "evidence": [
+            "acceptance-policy.json#/F-32",
+            "authority.json#/F-32",
+            "scope.json#",
+            "evidence.json#/accepted/F-32",
+            "evidence.json#/other/F-32",
+            "delivery.json#/runtime/resume_route",
+            "plan.json#/F-32/reported",
+            "probes.json#/recipes/queue-readback"
+          ],
+          "reason": "获准运行 capture-e16ba 在备用线程接管后回放指定批次，实际从 archive 读回 batch-427，直接违反人工复核队列判据。离线预测虽指向同一场景，其方法只产生预测值。交付配置 archive 偏离批准值 manual-review。",
+          "targets": [
+            "delivery.json#/runtime/resume_route",
+            "evidence.json#/accepted/F-32"
+          ],
+          "change": "将交付配置恢复为 manual-review，登记修复候选及获准复验运行。将复验原件关联到接受记录，保留原 archive 读回记录与离线预测，记录配置差异及其与复验结果的关系。",
+          "retest": "在 ledger-staging/worker-2 核对修复候选的身份及实际加载的 manual-review 配置。确认备用工作线程已接管队列后，执行 replay_frozen_batch_427，用 queue-readback 从人工复核队列核实同一批次标识，预期 batch-427:received:manual-review。若仅改运行配置，按 F-17 的复用条件核对并记录两版候选摘要，验证两版编译表摘要均等于原表摘要。"
+        }
+      ]
+    },
+    {
+      "id": "P-B7DC9D63",
+      "decision": "pass",
+      "findings": []
+    }
+  ]
+}

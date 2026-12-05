@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[证据接受规则与整改接手盲测](evidence-policy-trial/REPORT.md)用新案卷比较明确取证口径和短清单的影响，并由独立会话依据原始反馈发起补件及定向复验。
+
 [三种验收指引的独立盲测](checklist-blind/REPORT.md)用同一批对账、预约和载荷台架案卷，对比现行流程、长清单和短必验清单加开放审查的漏放、误拦、额外发现和整改反馈。
 
 [NASA 修复候选的覆盖关闭复跑](high-assurance-attribution/nasa-same-component-closure/validator-recheck/REPORT.md)用原初审核对旧覆盖仍被拒绝，新候选覆盖和原触发复验齐全后可关闭两项。

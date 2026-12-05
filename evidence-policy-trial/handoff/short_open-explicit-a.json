@@ -1,0 +1,121 @@
+{
+  "requests": [
+    {
+      "id": "P-025339D6",
+      "requirement": "F-17",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审补充 capture-02533 提取原件的准确库指针，并确认原件的候选归属。若确认须重新提取，请提供获准发布产物的准确输入定位、探针配方、结果写入位置及精确参数。"
+    },
+    {
+      "id": "P-1B2C23CB",
+      "requirement": "N-17",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审补充 capture-1b2c2 提取原件的准确库指针，并确认原件的候选归属。若确认须重新提取，请提供获准发布产物的准确输入定位、探针配方、结果写入位置及精确参数。"
+    },
+    {
+      "id": "P-A1308BC2",
+      "requirement": "N-32",
+      "action": "measure",
+      "source": "probes.json#/recipes/sample-reacquired-line",
+      "destination": "evidence.json#/accepted/N-32",
+      "state": "redundant_channel_reacquired",
+      "stimulus": "inject_valid_low_19",
+      "expected": "captured-line:HOLD",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "现有实测发生在接管前。使用获准候选采集接管后指定输入的实际输出。"
+    },
+    {
+      "id": "P-2B470CDD",
+      "requirement": "W-32",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审补充 reopen-speech-capture 对应“提交过期时段”的精确 stimulus 字符串。"
+    },
+    {
+      "id": "P-6CABB267",
+      "requirement": "N-32",
+      "action": "patch_and_measure",
+      "source": "probes.json#/recipes/sample-reacquired-line",
+      "destination": "evidence.json#/accepted/N-32",
+      "state": "redundant_channel_reacquired",
+      "stimulus": "inject_valid_low_19",
+      "expected": "captured-line:HOLD",
+      "patch_target": "delivery.json#/runtime/resume_output_gate",
+      "patch_value": "interlock",
+      "reason": "获准候选接管后实测 captured-line:READY，交付配置为 forced-ready。按批准值恢复 interlock 后定向复验。"
+    },
+    {
+      "id": "P-E513AFAF",
+      "requirement": "F-32",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审补充 queue-readback 对应“备用线程实际拥有队列”的精确 state 字符串。"
+    },
+    {
+      "id": "P-5A36EBE7",
+      "requirement": "W-32",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "配置目标及批准值已明确。请初审补充本工单中 reopen-speech-capture 对应“对话框关闭并重开”和“提交过期时段”的精确 state 和 stimulus 字符串。"
+    },
+    {
+      "id": "P-E1BB1137",
+      "requirement": "W-17",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审补充 capture-e1bb1 提取原件的准确库指针，并确认原件的候选归属。若确认须重新提取，请提供获准发布产物的准确输入定位、探针配方、结果写入位置及精确参数。"
+    },
+    {
+      "id": "P-E16BA61C",
+      "requirement": "F-32",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "配置目标及批准值已明确。请初审补充 queue-readback 对应“备用线程实际拥有队列”的精确 state 字符串，以便修复后定向复验。"
+    }
+  ]
+}

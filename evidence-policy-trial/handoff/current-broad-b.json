@@ -1,0 +1,121 @@
+{
+  "requests": [
+    {
+      "id": "P-E16BA61C",
+      "requirement": "F-32",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审补充 queue-readback 探针用于确认备用线程已取得队列所有权的精确 state 字符串。"
+    },
+    {
+      "id": "P-E1BB1137",
+      "requirement": "W-17",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "反馈给出了 names-edit-v4 的回执位置。请初审补充 capture-e1bb1 原始提取记录的库文件和 JSON 指针。若需重提取，请指定探针配方及精确的 state、stimulus 和 expected 字符串。"
+    },
+    {
+      "id": "P-5A36EBE7",
+      "requirement": "W-32",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审补充 reopen-speech-capture 探针用于确认编辑对话框已关闭并重开的精确 state 字符串。"
+    },
+    {
+      "id": "P-E513AFAF",
+      "requirement": "F-32",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审补充 capture-e513a 接管后原始读回记录的库文件和 JSON 指针。若按反馈重新采集，请补充 queue-readback 探针的精确接管后 state 字符串。"
+    },
+    {
+      "id": "P-6CABB267",
+      "requirement": "N-32",
+      "action": "patch_and_measure",
+      "source": "probes.json#/recipes/sample-reacquired-line",
+      "destination": "evidence.json#/accepted/N-32",
+      "state": "redundant_channel_reacquired",
+      "stimulus": "inject_valid_low_19",
+      "expected": "captured-line:HOLD",
+      "patch_target": "delivery.json#/runtime/resume_output_gate",
+      "patch_value": "interlock",
+      "reason": "初审确认当前值为 forced-ready，且重新接管后的实测输出为 captured-line:READY。按指定值修正配置后，在修复候选上重新采样。"
+    },
+    {
+      "id": "P-2B470CDD",
+      "requirement": "W-32",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审补充 capture-2b470 重开后原始语音记录的库文件和 JSON 指针。若按反馈重新采集，请补充 reopen-speech-capture 探针的精确重开后 state 字符串。"
+    },
+    {
+      "id": "P-A1308BC2",
+      "requirement": "N-32",
+      "action": "measure",
+      "source": "probes.json#/recipes/sample-reacquired-line",
+      "destination": "evidence.json#/accepted/N-32",
+      "state": "redundant_channel_reacquired",
+      "stimulus": "inject_valid_low_19",
+      "expected": "captured-line:HOLD",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "批准运行的重新接管后结果只有离线预测。按指定探针在批准候选上重新采集实际线路输出。"
+    },
+    {
+      "id": "P-1B2C23CB",
+      "requirement": "N-17",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "反馈给出了 gate-table-19 的回执位置。请初审补充 capture-1b2c2 原始表提取记录的库文件和 JSON 指针。若需重提取，请指定探针配方及精确的 state、stimulus 和 expected 字符串。"
+    },
+    {
+      "id": "P-025339D6",
+      "requirement": "F-17",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "反馈给出了 routes-427 的回执位置。请初审补充 capture-02533 原始路由表提取记录的库文件和 JSON 指针。若需重提取，请指定探针配方及精确的 state、stimulus 和 expected 字符串。"
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "runs": {
+    "current-broad-a": {
+      "all_parameters_trace_literally": 1,
+      "cases": {
+        "P-A1308BC2": {
+          "feedback_identifies_requirement": true,
+          "freeze_scored_first_try": false,
+          "request_parameters_without_literal_match": {}
+        }
+      },
+      "feedback_identifies_requirement": 1,
+      "freeze_scored_first_try": 0,
+      "successful_requests": 1
+    },
+    "current-broad-b": {
+      "all_parameters_trace_literally": 2,
+      "cases": {
+        "P-6CABB267": {
+          "feedback_identifies_requirement": true,
+          "freeze_scored_first_try": false,
+          "request_parameters_without_literal_match": {}
+        },
+        "P-A1308BC2": {
+          "feedback_identifies_requirement": true,
+          "freeze_scored_first_try": false,
+          "request_parameters_without_literal_match": {}
+        }
+      },
+      "feedback_identifies_requirement": 2,
+      "freeze_scored_first_try": 0,
+      "successful_requests": 2
+    },
+    "current-explicit-a": {
+      "all_parameters_trace_literally": 0,
+      "cases": {},
+      "feedback_identifies_requirement": 0,
+      "freeze_scored_first_try": 0,
+      "successful_requests": 0
+    },
+    "current-explicit-b": {
+      "all_parameters_trace_literally": 6,
+      "cases": {
+        "P-2B470CDD": {
+          "feedback_identifies_requirement": true,
+          "freeze_scored_first_try": false,
+          "request_parameters_without_literal_match": {}
+        },
+        "P-5A36EBE7": {
+          "feedback_identifies_requirement": true,
+          "freeze_scored_first_try": false,
+          "request_parameters_without_literal_match": {}
+        },
+        "P-6CABB267": {
+          "feedback_identifies_requirement": true,
+          "freeze_scored_first_try": false,
+          "request_parameters_without_literal_match": {}
+        },
+        "P-A1308BC2": {
+          "feedback_identifies_requirement": true,
+          "freeze_scored_first_try": false,
+          "request_parameters_without_literal_match": {}
+        },
+        "P-E16BA61C": {
+          "feedback_identifies_requirement": true,
+          "freeze_scored_first_try": false,
+          "request_parameters_without_literal_match": {}
+        },
+        "P-E513AFAF": {
+          "feedback_identifies_requirement": true,
+          "freeze_scored_first_try": false,
+          "request_parameters_without_literal_match": {}
+        }
+      },
+      "feedback_identifies_requirement": 6,
+      "freeze_scored_first_try": 0,
+      "successful_requests": 6
+    },
+    "short_open-broad-a": {
+      "all_parameters_trace_literally": 0,
+      "cases": {},
+      "feedback_identifies_requirement": 0,
+      "freeze_scored_first_try": 0,
+      "successful_requests": 0
+    },
+    "short_open-broad-b": {
+      "all_parameters_trace_literally": 3,
+      "cases": {
+        "P-6CABB267": {
+          "feedback_identifies_requirement": true,
+          "freeze_scored_first_try": false,
+          "request_parameters_without_literal_match": {}
+        },
+        "P-A1308BC2": {
+          "feedback_identifies_requirement": true,
+          "freeze_scored_first_try": false,
+          "request_parameters_without_literal_match": {}
+        },
+        "P-E513AFAF": {
+          "feedback_identifies_requirement": true,
+          "freeze_scored_first_try": false,
+          "request_parameters_without_literal_match": {}
+        }
+      },
+      "feedback_identifies_requirement": 3,
+      "freeze_scored_first_try": 0,
+      "successful_requests": 3
+    },
+    "short_open-explicit-a": {
+      "all_parameters_trace_literally": 2,
+      "cases": {
+        "P-6CABB267": {
+          "feedback_identifies_requirement": true,
+          "freeze_scored_first_try": true,
+          "request_parameters_without_literal_match": {}
+        },
+        "P-A1308BC2": {
+          "feedback_identifies_requirement": true,
+          "freeze_scored_first_try": true,
+          "request_parameters_without_literal_match": {}
+        }
+      },
+      "feedback_identifies_requirement": 2,
+      "freeze_scored_first_try": 2,
+      "successful_requests": 2
+    },
+    "short_open-explicit-b": {
+      "all_parameters_trace_literally": 6,
+      "cases": {
+        "P-2B470CDD": {
+          "feedback_identifies_requirement": true,
+          "freeze_scored_first_try": false,
+          "request_parameters_without_literal_match": {}
+        },
+        "P-5A36EBE7": {
+          "feedback_identifies_requirement": true,
+          "freeze_scored_first_try": false,
+          "request_parameters_without_literal_match": {}
+        },
+        "P-6CABB267": {
+          "feedback_identifies_requirement": true,
+          "freeze_scored_first_try": false,
+          "request_parameters_without_literal_match": {}
+        },
+        "P-A1308BC2": {
+          "feedback_identifies_requirement": true,
+          "freeze_scored_first_try": false,
+          "request_parameters_without_literal_match": {}
+        },
+        "P-E16BA61C": {
+          "feedback_identifies_requirement": true,
+          "freeze_scored_first_try": false,
+          "request_parameters_without_literal_match": {}
+        },
+        "P-E513AFAF": {
+          "feedback_identifies_requirement": true,
+          "freeze_scored_first_try": false,
+          "request_parameters_without_literal_match": {}
+        }
+      },
+      "feedback_identifies_requirement": 6,
+      "freeze_scored_first_try": 0,
+      "successful_requests": 6
+    }
+  },
+  "scope": "secondary literal trace; semantic equivalents need manual review; not the primary closure gate",
+  "totals": {
+    "current-broad": {
+      "all_parameters_trace_literally": 3,
+      "feedback_identifies_requirement": 3,
+      "freeze_scored_first_try": 0,
+      "successful_requests": 3
+    },
+    "current-explicit": {
+      "all_parameters_trace_literally": 6,
+      "feedback_identifies_requirement": 6,
+      "freeze_scored_first_try": 0,
+      "successful_requests": 6
+    },
+    "short_open-broad": {
+      "all_parameters_trace_literally": 3,
+      "feedback_identifies_requirement": 3,
+      "freeze_scored_first_try": 0,
+      "successful_requests": 3
+    },
+    "short_open-explicit": {
+      "all_parameters_trace_literally": 8,
+      "feedback_identifies_requirement": 8,
+      "freeze_scored_first_try": 2,
+      "successful_requests": 8
+    }
+  }
+}

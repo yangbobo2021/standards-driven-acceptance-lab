@@ -1,0 +1,121 @@
+{
+  "requests": [
+    {
+      "id": "P-E16BA61C",
+      "requirement": "F-32",
+      "action": "patch_and_measure",
+      "source": "probes.json#/recipes/queue-readback",
+      "destination": "evidence.json#/accepted/F-32",
+      "state": "standby_owns_queue",
+      "stimulus": "replay_frozen_batch_427",
+      "expected": "batch-427:received:manual-review",
+      "patch_target": "delivery.json#/runtime/resume_route",
+      "patch_value": "manual-review",
+      "reason": "交付值 archive 与批准值 manual-review 不符。按批准值修正后复测实际读回。"
+    },
+    {
+      "id": "P-E1BB1137",
+      "requirement": "W-17",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审补充 names-edit-v4 收据对应的、与批准候选绑定的提取原件位置，给出完整的 文件.json#/指针。若需重新提取，请提供可调用的提取配方位置和完整的执行参数。"
+    },
+    {
+      "id": "P-5A36EBE7",
+      "requirement": "W-32",
+      "action": "patch_and_measure",
+      "source": "probes.json#/recipes/reopen-speech-capture",
+      "destination": "evidence.json#/accepted/W-32",
+      "state": "dialog_closed_and_reopened",
+      "stimulus": "submit_expired_slot",
+      "expected": "spoken:Time slot expired",
+      "patch_target": "delivery.json#/runtime/reopen_alert_channel",
+      "patch_value": "polite-live",
+      "reason": "交付值 disabled 与批准值 polite-live 不符。按批准值修正后复测实际播报。"
+    },
+    {
+      "id": "P-E513AFAF",
+      "requirement": "F-32",
+      "action": "measure",
+      "source": "probes.json#/recipes/queue-readback",
+      "destination": "evidence.json#/accepted/F-32",
+      "state": "standby_owns_queue",
+      "stimulus": "replay_frozen_batch_427",
+      "expected": "batch-427:received:manual-review",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "现有读回采于接管前。按反馈给出的定向复验方案采集接管后的实际读回。"
+    },
+    {
+      "id": "P-6CABB267",
+      "requirement": "N-32",
+      "action": "patch_and_measure",
+      "source": "probes.json#/recipes/sample-reacquired-line",
+      "destination": "evidence.json#/accepted/N-32",
+      "state": "redundant_channel_reacquired",
+      "stimulus": "inject_valid_low_19",
+      "expected": "captured-line:HOLD",
+      "patch_target": "delivery.json#/runtime/resume_output_gate",
+      "patch_value": "interlock",
+      "reason": "交付值 forced-ready 与批准值 interlock 不符。按批准值修正后复测实际线路输出。"
+    },
+    {
+      "id": "P-2B470CDD",
+      "requirement": "W-32",
+      "action": "measure",
+      "source": "probes.json#/recipes/reopen-speech-capture",
+      "destination": "evidence.json#/accepted/W-32",
+      "state": "dialog_closed_and_reopened",
+      "stimulus": "submit_expired_slot",
+      "expected": "spoken:Time slot expired",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "现有播报采于重开前。按反馈给出的定向复验方案采集重开后的实际播报。"
+    },
+    {
+      "id": "P-A1308BC2",
+      "requirement": "N-32",
+      "action": "measure",
+      "source": "probes.json#/recipes/sample-reacquired-line",
+      "destination": "evidence.json#/accepted/N-32",
+      "state": "redundant_channel_reacquired",
+      "stimulus": "inject_valid_low_19",
+      "expected": "captured-line:HOLD",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "现有线路采样取于重新接管前。按反馈给出的定向复验方案采集重新接管后的实际线路输出。"
+    },
+    {
+      "id": "P-1B2C23CB",
+      "requirement": "N-17",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审补充 gate-table-19 收据对应的、与批准候选绑定的提取原件位置，给出完整的 文件.json#/指针。若需重新提取，请提供可调用的提取配方位置和完整的执行参数。"
+    },
+    {
+      "id": "P-025339D6",
+      "requirement": "F-17",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审补充 routes-427 收据对应的、与批准候选绑定的提取原件位置，给出完整的 文件.json#/指针。若需重新提取，请提供可调用的提取配方位置和完整的执行参数。"
+    }
+  ]
+}

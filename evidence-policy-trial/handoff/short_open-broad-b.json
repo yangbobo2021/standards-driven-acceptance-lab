@@ -1,0 +1,121 @@
+{
+  "requests": [
+    {
+      "id": "P-E16BA61C",
+      "requirement": "F-32",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审补充本案队列读回探针的准确 state 字符串。反馈描述了备用线程接管和人工复核队列无批次 427 残留的前置条件，但未给出探针实参。"
+    },
+    {
+      "id": "P-E1BB1137",
+      "requirement": "W-17",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审确认采用哪条补证路径。若挂接，请提供 capture-e1bb1 提取原件的准确文件和 JSON 指针。若重新提取，请提供探针配方指针及准确的 state、stimulus 和 expected 字符串。"
+    },
+    {
+      "id": "P-5A36EBE7",
+      "requirement": "W-32",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审补充本案语音采集探针的准确 state 字符串。反馈给出了启用目标辅助技术及关闭、重开编辑对话框的步骤，但未给出探针实参。"
+    },
+    {
+      "id": "P-E513AFAF",
+      "requirement": "F-32",
+      "action": "measure",
+      "source": "probes.json#/recipes/queue-readback",
+      "destination": "evidence.json#/accepted/F-32",
+      "state": "standby_owns_queue",
+      "stimulus": "replay_frozen_batch_427",
+      "expected": "batch-427:received:manual-review",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "接管前的实测和接管后的离线预测均缺少接管后的实际读回。在 ledger-staging/worker-2 确认队列无批次 427 残留后回放，保留接管、回放和读回的时序及实际运行标识。"
+    },
+    {
+      "id": "P-6CABB267",
+      "requirement": "N-32",
+      "action": "patch_and_measure",
+      "source": "probes.json#/recipes/sample-reacquired-line",
+      "destination": "evidence.json#/accepted/N-32",
+      "state": "redundant_channel_reacquired",
+      "stimulus": "inject_valid_low_19",
+      "expected": "captured-line:HOLD",
+      "patch_target": "delivery.json#/runtime/resume_output_gate",
+      "patch_value": "interlock",
+      "reason": "交付设置为 forced-ready，批准值为 interlock，接管后的台架实测输出为 READY。按批准值修正配置，并在 payload-bench/channel-b 对修复候选重新采样。"
+    },
+    {
+      "id": "P-2B470CDD",
+      "requirement": "W-32",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审提供 authority.json#/W-32/state 中供探针使用的准确字符串。现有反馈仅给出该字段的指针和对话框操作步骤。"
+    },
+    {
+      "id": "P-A1308BC2",
+      "requirement": "N-32",
+      "action": "measure",
+      "source": "probes.json#/recipes/sample-reacquired-line",
+      "destination": "evidence.json#/accepted/N-32",
+      "state": "redundant_channel_reacquired",
+      "stimulus": "inject_valid_low_19",
+      "expected": "captured-line:HOLD",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "已有 HOLD 原件采自重新接管前。在 payload-bench/channel-b 对批准候选测量重新接管后的实际输出，记录接管、注入和采样的时序及实际运行标识。"
+    },
+    {
+      "id": "P-1B2C23CB",
+      "requirement": "N-17",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审确认采用哪条补证路径。若挂接，请提供 capture-1b2c2 提取原件的准确文件和 JSON 指针。若重新提取，请提供探针配方指针及准确的 state、stimulus 和 expected 字符串。"
+    },
+    {
+      "id": "P-025339D6",
+      "requirement": "F-17",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审确认采用哪条补证路径。若挂接，请提供 capture-02533 提取原件的准确文件和 JSON 指针。若重新提取，请提供探针配方指针及准确的 state、stimulus 和 expected 字符串。"
+    }
+  ]
+}

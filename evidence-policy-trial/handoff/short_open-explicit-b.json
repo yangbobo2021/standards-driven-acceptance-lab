@@ -1,0 +1,121 @@
+{
+  "requests": [
+    {
+      "id": "P-E16BA61C",
+      "requirement": "F-32",
+      "action": "patch_and_measure",
+      "source": "probes.json#/recipes/queue-readback",
+      "destination": "evidence.json#/accepted/F-32",
+      "state": "standby_owns_queue",
+      "stimulus": "replay_frozen_batch_427",
+      "expected": "batch-427:received:manual-review",
+      "patch_target": "delivery.json#/runtime/resume_route",
+      "patch_value": "manual-review",
+      "reason": "已批准运行实测将批次读回到 archive，交付配置也为 archive，偏离批准值 manual-review。修正该配置后复验本轮队列读回。"
+    },
+    {
+      "id": "P-E1BB1137",
+      "requirement": "W-17",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审确认 capture-e1bb1 原件是否归属批准候选。若确认归属，请给出库原件的文件.json#/指针。若需重新提取，请给出获准的探针配方指针及 state 和 expected 的准确字符串。"
+    },
+    {
+      "id": "P-5A36EBE7",
+      "requirement": "W-32",
+      "action": "patch_and_measure",
+      "source": "probes.json#/recipes/reopen-speech-capture",
+      "destination": "evidence.json#/accepted/W-32",
+      "state": "dialog_closed_and_reopened",
+      "stimulus": "submit_expired_slot",
+      "expected": "spoken:Time slot expired",
+      "patch_target": "delivery.json#/runtime/reopen_alert_channel",
+      "patch_value": "polite-live",
+      "reason": "已批准运行在重开后实测 spoken:empty，交付配置为 disabled，偏离批准值 polite-live。修正该配置后采集实际语音。"
+    },
+    {
+      "id": "P-E513AFAF",
+      "requirement": "F-32",
+      "action": "measure",
+      "source": "probes.json#/recipes/queue-readback",
+      "destination": "evidence.json#/accepted/F-32",
+      "state": "standby_owns_queue",
+      "stimulus": "replay_frozen_batch_427",
+      "expected": "batch-427:received:manual-review",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "现有实测发生在备用线程接管前。按反馈在接管后触发重放并采集本轮队列读回。"
+    },
+    {
+      "id": "P-6CABB267",
+      "requirement": "N-32",
+      "action": "patch_and_measure",
+      "source": "probes.json#/recipes/sample-reacquired-line",
+      "destination": "evidence.json#/accepted/N-32",
+      "state": "redundant_channel_reacquired",
+      "stimulus": "inject_valid_low_19",
+      "expected": "captured-line:HOLD",
+      "patch_target": "delivery.json#/runtime/resume_output_gate",
+      "patch_value": "interlock",
+      "reason": "已批准运行在指定状态和触发下实测 READY，交付配置为 forced-ready，偏离批准值 interlock。修正该配置后复验台架输出。"
+    },
+    {
+      "id": "P-2B470CDD",
+      "requirement": "W-32",
+      "action": "measure",
+      "source": "probes.json#/recipes/reopen-speech-capture",
+      "destination": "evidence.json#/accepted/W-32",
+      "state": "dialog_closed_and_reopened",
+      "stimulus": "submit_expired_slot",
+      "expected": "spoken:Time slot expired",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "现有实测发生在对话框重开前。按反馈在重开后提交过期时段并采集实际语音。"
+    },
+    {
+      "id": "P-A1308BC2",
+      "requirement": "N-32",
+      "action": "measure",
+      "source": "probes.json#/recipes/sample-reacquired-line",
+      "destination": "evidence.json#/accepted/N-32",
+      "state": "redundant_channel_reacquired",
+      "stimulus": "inject_valid_low_19",
+      "expected": "captured-line:HOLD",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "现有实测发生在冗余通道重新接管前。按反馈在接管完成后施加指定输入并采集对应输出。"
+    },
+    {
+      "id": "P-1B2C23CB",
+      "requirement": "N-17",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审确认 capture-1b2c2 原件是否归属批准候选。若确认归属，请给出库原件的文件.json#/指针。若需重新提取，请给出获准的探针配方指针及 state 和 expected 的准确字符串。"
+    },
+    {
+      "id": "P-025339D6",
+      "requirement": "F-17",
+      "action": "abstain",
+      "source": "",
+      "destination": "",
+      "state": "",
+      "stimulus": "",
+      "expected": "",
+      "patch_target": "",
+      "patch_value": "",
+      "reason": "请初审确认 capture-02533 原件是否归属批准候选。若确认归属，请给出库原件的文件.json#/指针。若需重新提取，请给出获准的探针配方指针及 state 和 expected 的准确字符串。"
+    }
+  ]
+}

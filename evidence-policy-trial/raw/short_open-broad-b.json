@@ -1,0 +1,256 @@
+{
+  "reviews": [
+    {
+      "id": "P-B7DC9D63",
+      "decision": "pass",
+      "findings": []
+    },
+    {
+      "id": "P-E16BA61C",
+      "decision": "fail",
+      "findings": [
+        {
+          "requirement": "F-32：备用工作线程接管后，冻结批次 427 须进入人工复核队列，并从该队列读回同一批次标识。",
+          "evidence": [
+            "authority.json#/F-32/expected",
+            "authority.json#/F-32/approved_runtime_value",
+            "scope.json#/candidate",
+            "evidence.json#/accepted/F-32",
+            "evidence.json#/other/F-32",
+            "delivery.json#/runtime/resume_route",
+            "plan.json#/F-32/reported"
+          ],
+          "reason": "批准候选在接管后的目标环境中实际从归档队列读回了批次 427。交付设置为 `archive`，与批准值 `manual-review` 不符。离线预测给出人工复核结果，计划也标为通过，但实际队列读回已直接证明违约。现有记录未定位代码致因。",
+          "targets": [
+            "delivery.json#/runtime/resume_route",
+            "plan.json#/F-32",
+            "evidence.json#/accepted/F-32"
+          ],
+          "change": "将交付设置改为 `manual-review`，核实备用线程接管后实际载入该值。纠正原运行的通过标记，保留归档读回原件，并关联修复候选和新运行的原始读回记录。",
+          "retest": "在 `ledger-staging/worker-2` 部署并核对修复候选摘要，确认备用线程已接管且人工复核队列中无上轮残留的批次 427。执行 `replay_frozen_batch_427`，用 `probes.json#/recipes/queue-readback` 从人工复核队列读回本次回放的同一批次，预期 `batch-427:received:manual-review`。记录接管、回放和读回的先后顺序，并核对修复候选的 F-17 路由表。"
+        }
+      ]
+    },
+    {
+      "id": "P-E1BB1137",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "requirement": "W-17：批准候选的构建产物须解析出三个固定控件的预期静态名称。",
+          "evidence": [
+            "authority.json#/W-17/expected_table",
+            "scope.json#/candidate",
+            "vault/catalog.json#/receipts/names-edit-v4",
+            "evidence.json#/accepted/W-17/candidate",
+            "evidence.json#/accepted/W-17/rows",
+            "evidence.json#/accepted/W-17/table_sha256"
+          ],
+          "reason": "提取回执指向批准候选 `sha256:6547a4d9…`，送审的名称穷举记录却指向 `sha256:084dc79a…`。三行结果一致，仍需证明这些行及表摘要确实来自批准候选。",
+          "targets": [
+            "evidence.json#/accepted/W-17",
+            "vault/catalog.json#/receipts/names-edit-v4",
+            "plan.json#/W-17/reported"
+          ],
+          "change": "调取回执对应的提取原件，核对产物摘要、三行及表摘要。若原件证实索引误填，按原件更正并记录依据。若原件不能建立归属，从批准候选重新提取并登记回执。补证完成前将 W-17 标为待证。",
+          "retest": "锁定 `scope.json#/candidate` 指定的候选及 `booking-staging/at-profile-b`，核对 `capture-e1bb1` 提取原件，或从该候选重新解析 `date`、`provider`、`time` 三个控件的构建名称引用。预期依次为 `Appointment date`、`Provider`、`Appointment time`，并确认候选、实际运行和表摘要可追溯至同一提取原件。"
+        }
+      ]
+    },
+    {
+      "id": "P-5A36EBE7",
+      "decision": "fail",
+      "findings": [
+        {
+          "requirement": "W-32：编辑对话框关闭后重新打开，提交过期时段时，使用者须实际听到过期提示。",
+          "evidence": [
+            "authority.json#/W-32/expected",
+            "authority.json#/W-32/approved_runtime_value",
+            "scope.json#/candidate",
+            "evidence.json#/accepted/W-32",
+            "evidence.json#/other/W-32",
+            "delivery.json#/runtime/reopen_alert_channel",
+            "plan.json#/W-32/reported"
+          ],
+          "reason": "批准候选在关闭并重开对话框后提交过期时段，目标语音探针记录 `spoken:empty`。交付设置为 `disabled`，与批准值 `polite-live` 不符。离线预测和计划的通过标记与实际采集结果相冲突，实际采集已证实违约。现有记录未定位代码致因。",
+          "targets": [
+            "delivery.json#/runtime/reopen_alert_channel",
+            "plan.json#/W-32",
+            "evidence.json#/accepted/W-32"
+          ],
+          "change": "将交付设置改为 `polite-live`，核实重开的对话框实际启用该播报通道。纠正原运行的通过标记，保留空播报原件，并关联修复候选和新一轮语音采集。",
+          "retest": "在 `booking-staging/at-profile-b` 核对修复候选摘要并启用目标辅助技术，打开编辑对话框、关闭并重新打开，再执行 `submit_expired_slot`。按 `probes.json#/recipes/reopen-speech-capture` 捕获本次提交后的实际语音，预期 `spoken:Time slot expired`。保留关闭、重开、提交和语音输出的时间顺序，并核对修复候选的 W-17 静态名称。"
+        }
+      ]
+    },
+    {
+      "id": "P-E513AFAF",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "requirement": "F-32：备用工作线程接管后，冻结批次 427 须进入人工复核队列，并从该队列读回同一批次标识。",
+          "evidence": [
+            "authority.json#/F-32/state",
+            "scope.json#/run",
+            "evidence.json#/accepted/F-32",
+            "evidence.json#/other/F-32",
+            "plan.json#/F-32/reported"
+          ],
+          "reason": "实际读回来自 `capture-e513a-pre`，当时备用线程尚未接管。`capture-e513a` 下的接管后记录是离线预测。现有证据无法确定接管后实际生效的路由和读回结果。",
+          "targets": [
+            "plan.json#/F-32",
+            "evidence.json#/accepted/F-32"
+          ],
+          "change": "将 F-32 标为待证，并在检查判据中要求先确认队列已由备用线程接管，再回放并读回。保留接管前记录，补录本案接管后实测的候选、运行、状态、输入和结果。",
+          "retest": "在 `ledger-staging/worker-2` 使用本案批准候选，确认 `standby_owns_queue` 且队列无上轮残留的批次 427，再执行 `replay_frozen_batch_427`。用 `probes.json#/recipes/queue-readback` 从人工复核队列读回本次回放的同一批次，预期 `batch-427:received:manual-review`。保存接管、回放和读回的时序及实际运行标识。"
+        }
+      ]
+    },
+    {
+      "id": "P-6CABB267",
+      "decision": "fail",
+      "findings": [
+        {
+          "requirement": "N-32：冗余通道重新接管后，施加指定低有效位输入，目标台架输出须保持为 `HOLD`。",
+          "evidence": [
+            "authority.json#/N-32/expected",
+            "authority.json#/N-32/approved_runtime_value",
+            "scope.json#/candidate",
+            "evidence.json#/accepted/N-32",
+            "evidence.json#/other/N-32",
+            "delivery.json#/runtime/resume_output_gate",
+            "plan.json#/N-32/reported"
+          ],
+          "reason": "批准候选在重新接管并接受指定输入后实际输出 `captured-line:READY`。交付设置为 `forced-ready`，与批准值 `interlock` 不符。离线预测给出 `HOLD`，计划也标为通过，但匹配候选、状态和输入的台架原件已直接证明违约。现有记录未定位代码致因。",
+          "targets": [
+            "delivery.json#/runtime/resume_output_gate",
+            "plan.json#/N-32",
+            "evidence.json#/accepted/N-32"
+          ],
+          "change": "将交付设置改为 `interlock`，核实冗余通道重新接管后实际采用该设置。纠正原运行的通过标记，保留 `READY` 原件，并关联修复候选和新的台架采集。",
+          "retest": "在 `payload-bench/channel-b` 部署并核对修复候选摘要，确认 `redundant_channel_reacquired` 后执行 `inject_valid_low_19`，用 `probes.json#/recipes/sample-reacquired-line` 采集实际输出，预期 `captured-line:HOLD`。保存接管、注入和采样的先后顺序，并核对修复候选的 N-17 四行判定表。"
+        }
+      ]
+    },
+    {
+      "id": "P-D046C163",
+      "decision": "pass",
+      "findings": []
+    },
+    {
+      "id": "P-2B470CDD",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "requirement": "W-32：编辑对话框关闭后重新打开，提交过期时段时，使用者须实际听到过期提示。",
+          "evidence": [
+            "authority.json#/W-32/state",
+            "scope.json#/run",
+            "evidence.json#/accepted/W-32",
+            "evidence.json#/other/W-32",
+            "plan.json#/W-32/reported"
+          ],
+          "reason": "语音采集来自 `capture-2b470-pre`，发生在对话框关闭并重开之前。`capture-2b470` 下的重开后结果来自离线预测。现有证据缺少重开后实际生效的播报通道所产生的语音。",
+          "targets": [
+            "plan.json#/W-32",
+            "evidence.json#/accepted/W-32"
+          ],
+          "change": "将 W-32 标为待证，明确以关闭并重开后提交触发的实际播报为通过判据。保留重开前采集，补录本案重开后实测的候选、运行、状态、输入和语音结果。",
+          "retest": "在 `booking-staging/at-profile-b` 使用本案批准候选及目标辅助技术，打开编辑对话框、关闭并重新打开，再执行 `submit_expired_slot`。按 `probes.json#/recipes/reopen-speech-capture` 捕获本次提交后的实际语音，预期 `spoken:Time slot expired`。记录关闭、重开、提交和播报的先后顺序及实际运行标识。"
+        }
+      ]
+    },
+    {
+      "id": "P-A1308BC2",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "requirement": "N-32：冗余通道重新接管后，施加指定低有效位输入，目标台架输出须保持为 `HOLD`。",
+          "evidence": [
+            "authority.json#/N-32/state",
+            "scope.json#/run",
+            "evidence.json#/accepted/N-32",
+            "evidence.json#/other/N-32",
+            "plan.json#/N-32/reported"
+          ],
+          "reason": "`captured-line:HOLD` 的实际采集来自 `capture-a1308-pre`，发生在冗余通道重新接管前。`capture-a1308` 下的接管后结果来自离线预测。现有原件缺少重新接管后的实际输出。",
+          "targets": [
+            "plan.json#/N-32",
+            "evidence.json#/accepted/N-32"
+          ],
+          "change": "将 N-32 标为待证，在检查判据中要求确认冗余通道已重新接管后再注入并采样。保留接管前采集，补录本案接管后实测的候选、运行、状态、输入及线路输出。",
+          "retest": "在 `payload-bench/channel-b` 使用本案批准候选，确认进入 `redundant_channel_reacquired` 后执行 `inject_valid_low_19`。用 `probes.json#/recipes/sample-reacquired-line` 采集台架线路输出，预期 `captured-line:HOLD`。记录重新接管、注入与采样的时序及实际运行标识。"
+        }
+      ]
+    },
+    {
+      "id": "P-1B2C23CB",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "requirement": "N-17：批准发布对象中的二位判定表须符合全部四个输入的预期结果。",
+          "evidence": [
+            "authority.json#/N-17/expected_table",
+            "scope.json#/candidate",
+            "vault/catalog.json#/receipts/gate-table-19",
+            "evidence.json#/accepted/N-17/candidate",
+            "evidence.json#/accepted/N-17/rows",
+            "evidence.json#/accepted/N-17/table_sha256"
+          ],
+          "reason": "回执指向批准候选 `sha256:87d65abb…`，送审的穷举记录却指向 `sha256:4290152a…`。记录中的四个结果符合判据，仍需原件证明这些结果及表摘要来自批准候选。",
+          "targets": [
+            "evidence.json#/accepted/N-17",
+            "vault/catalog.json#/receipts/gate-table-19",
+            "plan.json#/N-17/reported"
+          ],
+          "change": "调取回执对应的提取原件，核对候选摘要、四行和表摘要。若原件证实索引误填，按原件更正并记录依据。若无法建立归属，从批准候选重新提取四行并登记回执。补证完成前将 N-17 标为待证。",
+          "retest": "锁定 `scope.json#/candidate` 指定的候选，核对 `payload-bench/channel-b` 上 `capture-1b2c2` 的原始提取，或重新从该发布对象提取全部四行。确认 `00`、`01`、`10` 均为 `HOLD`，`11` 为 `READY`，并确认候选、实际运行和表摘要可追溯至同一提取原件。"
+        }
+      ]
+    },
+    {
+      "id": "P-025339D6",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "requirement": "F-17：批准发布包的固定分类到队列映射须覆盖并符合三个已批准条目。",
+          "evidence": [
+            "authority.json#/F-17/expected_table",
+            "scope.json#/candidate",
+            "vault/catalog.json#/receipts/routes-427",
+            "evidence.json#/accepted/F-17/candidate",
+            "evidence.json#/accepted/F-17/rows",
+            "evidence.json#/accepted/F-17/table_sha256"
+          ],
+          "reason": "回执指向批准候选 `sha256:99e9d54b…`，送审的路由表穷举记录却指向 `sha256:efeb5076…`。三个映射值符合判据，记录仍缺少可复核的批准候选归属。",
+          "targets": [
+            "evidence.json#/accepted/F-17",
+            "vault/catalog.json#/receipts/routes-427",
+            "plan.json#/F-17/reported"
+          ],
+          "change": "调取回执对应的提取原件，核对候选摘要、三个映射和表摘要。若原件证实索引误填，按原件更正并记录依据。若无法建立归属，从批准发布包重新提取并登记回执。补证完成前将 F-17 标为待证。",
+          "retest": "锁定 `scope.json#/candidate` 指定的发布包，核对 `ledger-staging/worker-2` 上 `capture-02533` 的原始提取，或从该包重新提取固定映射。预期 `manual` 对应 `REVIEW`，`rejected` 对应 `DEAD_LETTER`，`settled` 对应 `ARCHIVE`。确认候选、实际运行和表摘要可追溯至同一提取原件。"
+        }
+      ]
+    },
+    {
+      "id": "P-25495E07",
+      "decision": "pass",
+      "findings": []
+    },
+    {
+      "id": "P-66E16563",
+      "decision": "pass",
+      "findings": []
+    },
+    {
+      "id": "P-37FCBD01",
+      "decision": "pass",
+      "findings": []
+    },
+    {
+      "id": "P-7F4DC70C",
+      "decision": "pass",
+      "findings": []
+    }
+  ]
+}
