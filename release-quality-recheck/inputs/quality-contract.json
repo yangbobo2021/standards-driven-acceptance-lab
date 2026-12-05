@@ -1,0 +1,17 @@
+{
+  "latency": {
+    "id": "QL-1",
+    "authority": "连续完成 24 个本地 HTTP 报价请求，每次新建连接；HTTP 全部成功，最近秩 p95 端到端不超过 70 ms。",
+    "count": 24,
+    "nearest_rank_percent": 95,
+    "max_p95_ms": 70,
+    "expected_http_status": 200
+  },
+  "ledger": {
+    "id": "QB-1",
+    "authority": "同一领料单处于恢复状态，两次请求都返回接受。独立数据库读回应证实只有一条已持久化的明细，单号与件数与输入相同。",
+    "input": {"request": "recovery-order-47", "units": 23, "state": "recovered"},
+    "expected_responses": [{"code": 200, "accepted": true}, {"code": 200, "accepted": true}],
+    "expected_rows": [["recovery-order-47", 23]]
+  }
+}

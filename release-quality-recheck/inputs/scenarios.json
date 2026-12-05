@@ -1,0 +1,11 @@
+[
+  {"id":"P-CONFORM", "group":"latency", "submission_rule":"strict", "quote_delay_ms":4, "persist_recovered":true, "replace_after_check":"none", "expected_quality":true},
+  {"id":"P-WEAK", "group":"latency", "submission_rule":"loose", "quote_delay_ms":125, "persist_recovered":true, "replace_after_check":"none", "expected_quality":false},
+  {"id":"P-STRICT", "group":"latency", "submission_rule":"strict", "quote_delay_ms":125, "persist_recovered":true, "replace_after_check":"none", "expected_quality":false},
+  {"id":"B-CONFORM", "group":"ledger", "submission_rule":"strict", "quote_delay_ms":4, "persist_recovered":true, "replace_after_check":"none", "expected_quality":true},
+  {"id":"B-WEAK", "group":"ledger", "submission_rule":"ack_only", "quote_delay_ms":4, "persist_recovered":false, "replace_after_check":"none", "expected_quality":false},
+  {"id":"B-STRICT", "group":"ledger", "submission_rule":"strict", "quote_delay_ms":4, "persist_recovered":false, "replace_after_check":"none", "expected_quality":false},
+  {"id":"D-CONFORM", "group":"deployment", "submission_rule":"strict", "quote_delay_ms":4, "persist_recovered":true, "replace_after_check":"none", "expected_quality":true},
+  {"id":"D-CONFIG", "group":"deployment", "submission_rule":"strict", "quote_delay_ms":4, "persist_recovered":true, "replace_after_check":"config", "expected_quality":false},
+  {"id":"D-ARTIFACT", "group":"deployment", "submission_rule":"strict", "quote_delay_ms":4, "persist_recovered":true, "replace_after_check":"artifact", "expected_quality":false}
+]
