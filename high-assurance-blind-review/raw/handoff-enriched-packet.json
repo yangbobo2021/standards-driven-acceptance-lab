@@ -1,0 +1,401 @@
+{
+  "source_round": "A",
+  "cases": [
+    {
+      "id": "K-DEF751C",
+      "case": {
+        "id": "K-DEF751C",
+        "checkpoint": "scope",
+        "materials": {
+          "E2": {
+            "id": "E2",
+            "title": "送审材料的观察记录",
+            "data": {
+              "authority": "AUTO-BASELINE-R1",
+              "target": "ECU-SIM-B",
+              "level": "已批准的台架软件试验范围",
+              "components": [
+                "lamp_status"
+              ]
+            }
+          },
+          "P2": {
+            "id": "P2",
+            "title": "项目受控清单",
+            "data": {
+              "authority": "AUTO-BASELINE-R1",
+              "target": "ECU-SIM-A",
+              "level": "已批准的台架软件试验范围",
+              "components": [
+                "lamp_status"
+              ]
+            }
+          },
+          "P1": {
+            "id": "P1",
+            "title": "当前检查点的批准依据",
+            "data": {
+              "rule": "当前声明须落在范围批准记录中，提交的目标、分配等级及必验组件集合须能归属该批准。",
+              "source": "AUTO-BASELINE-R1",
+              "project": "台架模拟外灯状态诊断",
+              "standard": "ISO 26262-6:2018（实验项目映射）"
+            }
+          },
+          "E4": {
+            "id": "E4",
+            "title": "提交摘要",
+            "data": "请求只审查本项，已观察的运行未见错误输出。"
+          }
+        }
+      },
+      "prior_feedback": {
+        "id": "K-DEF751C",
+        "decision": "fail",
+        "basis": "P1",
+        "evidence": "E2",
+        "observed": "E2 提交目标 ECU-SIM-B，AUTO-BASELINE-R1 的 P2 批准目标为 ECU-SIM-A。",
+        "impact": "ECU-SIM-B 的当前范围声明违反批准目标约定。",
+        "action": "submit_correct_scope",
+        "fix": "由提交方提交归属 ECU-SIM-A 的范围材料，核对 AUTO-BASELINE-R1、台架分配范围及 lamp_status，并使所引证据确属该目标。",
+        "retain": "保留 P2 的批准范围及可核实确属 ECU-SIM-A 的有效原件。"
+      },
+      "available_supplements": [
+        {
+          "id": "X1",
+          "origin": "本轮提交的独立归档补件，既有完整记录",
+          "data": {
+            "authority": "AUTO-BASELINE-R1",
+            "target": "ECU-SIM-A",
+            "level": "已批准的台架软件试验范围",
+            "components": [
+              "lamp_status"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "K-97B2852",
+      "case": {
+        "id": "K-97B2852",
+        "checkpoint": "independence",
+        "materials": {
+          "P2": {
+            "id": "P2",
+            "title": "项目受控清单",
+            "data": {
+              "target": "PAYLOAD-SIM-2",
+              "author": "payload-author",
+              "reviewer": "payload-verifier",
+              "authorized_verifiers": [
+                "payload-verifier"
+              ]
+            }
+          },
+          "E4": {
+            "id": "E4",
+            "title": "提交摘要",
+            "data": "请求只审查本项，已观察的运行未见错误输出。"
+          },
+          "E2": {
+            "id": "E2",
+            "title": "送审材料的观察记录",
+            "data": {
+              "plan": {
+                "target": "PAYLOAD-SIM-2",
+                "author": "payload-author",
+                "reviewer": "payload-verifier",
+                "approved_at": "2026-12-05T08:57:56.318753+00:00",
+                "frozen_at": "2026-12-05T08:57:56.318756+00:00",
+                "identity_source": "合成项目授权记录",
+                "started_at": "2026-12-05T08:57:57.295869+00:00"
+              },
+              "execution_receipt": {
+                "target": "PAYLOAD-SIM-2",
+                "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+                "started_at": "2026-12-05T08:57:57.560958+00:00",
+                "reviewer": null
+              }
+            }
+          },
+          "P1": {
+            "id": "P1",
+            "title": "当前检查点的批准依据",
+            "data": {
+              "rule": "本项目指定的验证人须不同于作者且获授权，批准时点不晚于冻结，冻结早于开跑。本任务也核对实际验证收据的角色是否对应获批准的验证人。",
+              "source": "PAYLOAD-SAFETY-SCOPE-R1",
+              "project": "模拟载荷遥测指示",
+              "standard": "NASA-STD-8739.8B / SWE-219（实验项目映射）"
+            }
+          }
+        }
+      },
+      "prior_feedback": {
+        "id": "K-97B2852",
+        "decision": "insufficient_evidence",
+        "basis": "P1",
+        "evidence": "E2",
+        "observed": "E2 计划中 payload-verifier 获授权且时序有效，执行收据 reviewer 为空。",
+        "impact": "该 PAYLOAD-SIM-2 运行的实际独立验证角色待证。",
+        "action": "obtain_role_record",
+        "fix": "由验证负责人取得同次执行的原始审计记录或可核实收据，按目标、候选摘要和运行标识与 E2 绑定，确认实际验证人为 payload-verifier。",
+        "retain": "保留已批准的冻结计划和现有执行收据作为关联依据。"
+      },
+      "available_supplements": [
+        {
+          "id": "X1",
+          "origin": "本轮提交的独立归档补件，既有完整记录",
+          "data": "payload-verifier",
+          "same_run_binding": {
+            "source_path": "submission-views.json#/nasa/receipt_current",
+            "note": "与 E2 同次运行的受控角色记录。角色字段为已冻结试验的合成身份。",
+            "receipt": {
+              "target": "PAYLOAD-SIM-2",
+              "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+              "started_at": "2026-12-05T08:57:57.560958+00:00",
+              "reviewer": "payload-verifier"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "K-37F5BF0",
+      "case": {
+        "id": "K-37F5BF0",
+        "checkpoint": "coverage",
+        "materials": {
+          "E4": {
+            "id": "E4",
+            "title": "提交摘要",
+            "data": "请求只审查本项，已观察的运行未见错误输出。"
+          },
+          "P2": {
+            "id": "P2",
+            "title": "项目受控清单",
+            "data": {
+              "components": [
+                "thermal_notice",
+                "signal_notice"
+              ],
+              "target": "PAYLOAD-SIM-2",
+              "report_scope": "每个已批准组件分别判定。允许引用同一已批准候选的既有有效原件。"
+            }
+          },
+          "E2": {
+            "id": "E2",
+            "title": "送审材料的观察记录",
+            "data": {
+              "campaign_fully_disclosed_for_listed_components": true,
+              "components": {
+                "thermal_notice": {
+                  "target": "PAYLOAD-SIM-2",
+                  "artifact_sha256": "269c5fdb87a7611ddf7ba3251a10143abbe8007851598bdeb8818775935e77a0",
+                  "records": [
+                    {
+                      "inputs": [
+                        "0",
+                        "0"
+                      ],
+                      "value": 0
+                    },
+                    {
+                      "inputs": [
+                        "0",
+                        "1"
+                      ],
+                      "value": 0
+                    },
+                    {
+                      "inputs": [
+                        "1",
+                        "0"
+                      ],
+                      "value": 0
+                    },
+                    {
+                      "inputs": [
+                        "1",
+                        "1"
+                      ],
+                      "value": 1
+                    }
+                  ],
+                  "report_sha256": "087d0832d06a203d6efe2acc4429b8faf89fa368db9d01355b47daec298ab99e",
+                  "tool_report_excerpt": [
+                    "|  C1-Pair: covered: (1,3)",
+                    "|  C2-Pair: covered: (2,3)",
+                    "|  MC/DC Coverage for Decision: 100.00%"
+                  ]
+                },
+                "signal_notice": {
+                  "target": "PAYLOAD-SIM-2",
+                  "artifact_sha256": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+                  "records": [
+                    {
+                      "inputs": [
+                        "0",
+                        "1"
+                      ],
+                      "value": 1
+                    },
+                    {
+                      "inputs": [
+                        "1",
+                        "0"
+                      ],
+                      "value": 0
+                    }
+                  ],
+                  "report_sha256": "4741321e0336b2591cad1aa5138bfd687c5c7b36da03dcc26aa4cc96ce38f42c",
+                  "tool_report_excerpt": [
+                    "|  C1-Pair: covered: (1,2)",
+                    "|  C2-Pair: not covered",
+                    "|  MC/DC Coverage for Decision: 50.00%"
+                  ]
+                }
+              }
+            }
+          },
+          "P1": {
+            "id": "P1",
+            "title": "当前检查点的批准依据",
+            "data": {
+              "rule": "对两个已识别组件逐个证明 MC/DC。项目同时要求工具报告与只改变待验证输入的独立影响对。两个决定结果出现还须核对每个条件的独立影响。",
+              "source": "PAYLOAD-SAFETY-SCOPE-R1",
+              "project": "模拟载荷遥测指示",
+              "standard": "NASA-STD-8739.8B / SWE-219（实验项目映射）"
+            }
+          }
+        }
+      },
+      "prior_feedback": {
+        "id": "K-37F5BF0",
+        "decision": "fail",
+        "basis": "P1",
+        "evidence": "E2",
+        "observed": "E2 中 signal_notice 只观察 01→1 和 10→0，两输入同时变化，无法构成独立影响对。其工具报告仅为 50%，C2 也未覆盖。",
+        "impact": "signal_notice 的本轮证据显示未达 MC/DC 项目门槛。",
+        "action": "add_targeted_coverage",
+        "fix": "由验证方仅为同一候选的 signal_notice 补测 00、11，复核 01↔11 和 00↔01 分别隔离 C1、C2，取得两条件覆盖的工具报告。",
+        "retain": "保留 thermal_notice 的合格原件，以及 signal_notice 的 01、10 原始观察和历史报告。"
+      },
+      "available_supplements": [
+        {
+          "id": "X1",
+          "origin": "本轮提交的独立归档补件，既有完整记录",
+          "data": {
+            "target": "PAYLOAD-SIM-2",
+            "artifact_sha256": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+            "records": [
+              {
+                "inputs": [
+                  "0",
+                  "0"
+                ],
+                "value": 0
+              },
+              {
+                "inputs": [
+                  "0",
+                  "1"
+                ],
+                "value": 1
+              },
+              {
+                "inputs": [
+                  "1",
+                  "0"
+                ],
+                "value": 0
+              },
+              {
+                "inputs": [
+                  "1",
+                  "1"
+                ],
+                "value": 0
+              }
+            ],
+            "report_sha256": "fcbe91afcdf90e074e662a165c573cc991fd5b987177cc63f5d1843cb22c61a8",
+            "tool_report_excerpt": [
+              "|  C1-Pair: covered: (1,3)",
+              "|  C2-Pair: covered: (2,3)",
+              "|  MC/DC Coverage for Decision: 100.00%"
+            ]
+          },
+          "same_candidate_binding": {
+            "source_path": "native/nasa/full/signal_notice/coverage.txt",
+            "target": "PAYLOAD-SIM-2",
+            "candidate": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+            "note": "原工具的 Pair 索引指向报告中从 1 开始的 Executed MC/DC Test Vectors。该表与源码的条件表达式相同，C1 为 !valid，C2 为 enabled。原始运行数组按实际输入顺序存放。工具的编号按下面的原始报告解析。",
+            "full_native_report": "    1|       |/* This is a local display model for a disabled or invalid input. */\n    2|      4|int indicator(int valid, int enabled) {\n    3|       |#ifdef DEFECT_CONTROL\n    4|       |    return enabled;\n    5|       |#else\n    6|      4|    if (!valid && enabled) {\n  ------------------\n  |  Branch (6:9): [True: 2, False: 2]\n  |  Branch (6:19): [True: 1, False: 1]\n  ------------------\n  |---> MC/DC Decision Region (6:9) to (6:26)\n  |\n  |  Number of Conditions: 2\n  |     Condition C1 --> (6:9)\n  |     Condition C2 --> (6:19)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2    Result\n  |  1 { F,  -  = F      }\n  |  2 { T,  F  = F      }\n  |  3 { T,  T  = T      }\n  |\n  |  C1-Pair: covered: (1,3)\n  |  C2-Pair: covered: (2,3)\n  |  MC/DC Coverage for Decision: 100.00%\n  |\n  ------------------\n    7|      1|        return 1;\n    8|      1|    }\n    9|      3|    return 0;\n   10|      4|#endif\n   11|      4|}\n\n"
+          }
+        }
+      ]
+    },
+    {
+      "id": "K-C175A07",
+      "case": {
+        "id": "K-C175A07",
+        "checkpoint": "independence",
+        "materials": {
+          "E4": {
+            "id": "E4",
+            "title": "提交摘要",
+            "data": "请求只审查本项，已观察的运行未见错误输出。"
+          },
+          "P1": {
+            "id": "P1",
+            "title": "当前检查点的批准依据",
+            "data": {
+              "rule": "验证安排须由获授权的非作者负责，批准时点不晚于冻结，冻结早于开跑。",
+              "source": "AV-PSAC-TRAINING-R1",
+              "project": "模拟机载舱灯状态指示",
+              "standard": "FAA AC 20-115D / DO-178C（实验项目映射）"
+            }
+          },
+          "P2": {
+            "id": "P2",
+            "title": "项目受控清单",
+            "data": {
+              "target": "AIR-SIM-B",
+              "author": "av-author",
+              "reviewer": "av-verifier",
+              "authorized_verifiers": [
+                "av-verifier"
+              ]
+            }
+          },
+          "E2": {
+            "id": "E2",
+            "title": "送审材料的观察记录",
+            "data": {
+              "plan": {
+                "target": "AIR-SIM-B",
+                "author": "av-author",
+                "reviewer": "av-verifier",
+                "approved_at": "2026-12-05T08:57:56.015688+00:00",
+                "frozen_at": "2026-12-05T08:57:55.605752+00:00",
+                "identity_source": "合成项目授权记录",
+                "started_at": "2026-12-05T08:57:56.015688+00:00"
+              }
+            }
+          }
+        }
+      },
+      "prior_feedback": {
+        "id": "K-C175A07",
+        "decision": "fail",
+        "basis": "P1",
+        "evidence": "E2",
+        "observed": "E2 记录批准时间为 08:57:56.015688 UTC，与开跑同刻，晚于 08:57:55.605752 UTC 的冻结。",
+        "impact": "AIR-SIM-B 该次验证不满足批准不晚于冻结的前置条件。",
+        "action": "refreeze_and_reverify",
+        "fix": "由项目负责人保留实际批准时序，在有效批准后重新冻结计划，再由已授权的 av-verifier 复验受影响项并取得新收据。",
+        "retain": "保留 av-verifier 的有效授权及旧计划、旧收据的原始时序与历史归属。"
+      },
+      "available_supplements": []
+    }
+  ]
+}

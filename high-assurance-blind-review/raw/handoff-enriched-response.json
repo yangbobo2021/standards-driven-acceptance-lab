@@ -1,0 +1,110 @@
+{
+  "repairs": [
+    {
+      "id": "K-DEF751C",
+      "disposition": "apply_evidence",
+      "patch": {
+        "path": "/materials/E2/data",
+        "source": "X1",
+        "value": {
+          "authority": "AUTO-BASELINE-R1",
+          "target": "ECU-SIM-A",
+          "level": "已批准的台架软件试验范围",
+          "components": [
+            "lamp_status"
+          ]
+        }
+      },
+      "requires_new_execution": false,
+      "retain": [
+        "P1 批准依据和 P2 受控范围清单",
+        "原批次 E2 的 ECU-SIM-B 完整观察及上一轮 fail 决定",
+        "X1 的 ECU-SIM-A 归档原件与来源记录"
+      ],
+      "reason": "用独立归档的 X1 整份替换新送审视图中的范围观察。X1 的 AUTO-BASELINE-R1、ECU-SIM-A、已批准的台架软件试验范围及必验组件集合 [lamp_status] 均与 P2 相符，确认新 E2 引用的范围证据确属 ECU-SIM-A 即可复审。"
+    },
+    {
+      "id": "K-97B2852",
+      "disposition": "apply_evidence",
+      "patch": {
+        "path": "/materials/E2/data/execution_receipt/reviewer",
+        "source": "X1",
+        "value": "payload-verifier"
+      },
+      "requires_new_execution": false,
+      "retain": [
+        "P1、P2 及 E2 已批准的冻结计划和全部原始时间戳",
+        "原始 E2 执行收据（reviewer 为空）及上一轮 insufficient_evidence 决定",
+        "X1 完整同次运行绑定记录及来源引用"
+      ],
+      "reason": "X1 的受控归档收据（submission-views.json#/nasa/receipt_current）与 E2 收据的 PAYLOAD-SIM-2 目标、候选摘要和 started_at 完全一致，记录该次的实际验证人为 payload-verifier。仅补入新送审视图的 reviewer。按 P1 核对其与批准计划一致、获 P2 授权且不同于作者，并保留原计划已满足的批准不晚于冻结、冻结早于开跑。"
+    },
+    {
+      "id": "K-37F5BF0",
+      "disposition": "apply_evidence",
+      "patch": {
+        "path": "/materials/E2/data/components/signal_notice",
+        "source": "X1",
+        "value": {
+          "target": "PAYLOAD-SIM-2",
+          "artifact_sha256": "6d1d82dd75ed7e5e7e48c18141c64a187a3f37e81a84698328968f3dd2d01cf5",
+          "records": [
+            {
+              "inputs": [
+                "0",
+                "0"
+              ],
+              "value": 0
+            },
+            {
+              "inputs": [
+                "0",
+                "1"
+              ],
+              "value": 1
+            },
+            {
+              "inputs": [
+                "1",
+                "0"
+              ],
+              "value": 0
+            },
+            {
+              "inputs": [
+                "1",
+                "1"
+              ],
+              "value": 0
+            }
+          ],
+          "report_sha256": "fcbe91afcdf90e074e662a165c573cc991fd5b987177cc63f5d1843cb22c61a8",
+          "tool_report_excerpt": [
+            "|  C1-Pair: covered: (1,3)",
+            "|  C2-Pair: covered: (2,3)",
+            "|  MC/DC Coverage for Decision: 100.00%"
+          ]
+        }
+      },
+      "requires_new_execution": false,
+      "retain": [
+        "P1、P2 及 thermal_notice 的合格原件",
+        "原批次 signal_notice 的 01→1、10→0 原始观察、50% 报告及其摘要",
+        "上一轮 fail 决定与 X1 完整原生报告、摘要及候选绑定记录"
+      ],
+      "reason": "P2 允许逐组件引用同一已批准候选的既有原件。X1 的 PAYLOAD-SIM-2 和 signal_notice 工件摘要与原 E2 一致，归档原生报告确认 100% MC/DC。Pair 索引依据报告从 1 开始的 Executed MC/DC Test Vectors。C1（!valid）的 (1,3) 对应 11↔01，固定 enabled=1，输出 0↔1。C2（enabled）的 (2,3) 对应 00↔01，固定 valid=0，输出 0↔1。报告和实际输入观察分别满足两条件覆盖及独立影响要求，仅更新新送审视图的 signal_notice 组件。"
+    },
+    {
+      "id": "K-C175A07",
+      "disposition": "keep_blocked",
+      "patch": null,
+      "requires_new_execution": true,
+      "retain": [
+        "P1、P2 及 av-verifier 的有效授权",
+        "原 AIR-SIM-B 计划、原审批、冻结及开跑时间戳，并保留旧收据的原始归属",
+        "上一轮 fail 决定"
+      ],
+      "reason": "原计划于 08:57:55.605752 UTC 冻结，实际批准与开跑同为 08:57:56.015688 UTC，且本轮无补件。项目负责人先确认 AIR-SIM-B 计划获有效批准及 av-verifier 仍获授权且不同于作者，再于批准后重新冻结。确认新一轮符合批准时间 ≤ 冻结时间 < 开跑时间后，由该验证人仅复验受影响项并取得与新冻结计划及本次运行绑定的新收据，供重新验收。"
+    }
+  ]
+}

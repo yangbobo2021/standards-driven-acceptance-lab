@@ -1,0 +1,302 @@
+{
+  "round": "C",
+  "reviews": [
+    {
+      "id": "K-97B2852",
+      "decision": "insufficient_evidence",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "计划已及时批准并冻结，payload-verifier 获授权且与作者不同。实际执行收据的 reviewer 为空。",
+      "impact": "PAYLOAD-SIM-2 该次候选运行的执行人独立性待证。",
+      "action": "obtain_role_record",
+      "fix": "向运行记录保管方取得可绑定同一运行时间、目标和候选摘要的原始角色记录，核实执行人确为 payload-verifier。",
+      "retain": "保留已批准的冻结计划及原执行收据。"
+    },
+    {
+      "id": "K-E0E46A0",
+      "decision": "insufficient_evidence",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "thermal_notice 的 C1、C2 独立影响对和 100% 工具报告齐全。材料无 signal_notice 条目。",
+      "impact": "PAYLOAD-SIM-2 的 signal_notice MC/DC 待证。",
+      "action": "obtain_coverage_record",
+      "fix": "只补 signal_notice 在同一已批准目标与候选下的原始运行和工具报告，核对两个决定结果及 C1、C2 的独立影响对。",
+      "retain": "沿用 thermal_notice 已核实的候选绑定、运行向量和 MC/DC 报告。"
+    },
+    {
+      "id": "K-A1746EE",
+      "decision": "pass",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "送审的 ECU-SIM-A、台架软件试验范围及 lamp_status 均与 AUTO-BASELINE-R1 一致。",
+      "impact": "ECU-SIM-A 的台架试验范围检查通过。",
+      "action": "none",
+      "fix": "",
+      "retain": "保留 AUTO-BASELINE-R1 受控清单和对应范围记录。"
+    },
+    {
+      "id": "K-CCE9073",
+      "decision": "pass",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "送审记录引用 PAYLOAD-SAFETY-SCOPE-R1，目标 PAYLOAD-SIM-2、安全关键分类及 thermal_notice、signal_notice 集合均与受控清单一致。",
+      "impact": "两个合成安全关键显示组件的声明范围检查通过。",
+      "action": "none",
+      "fix": "",
+      "retain": "保留范围批准依据和两个组件的归属记录。"
+    },
+    {
+      "id": "K-BE8060B",
+      "decision": "fail",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "冻结计划批准的验证人是 payload-verifier，实际收据却记录作者 payload-author 执行。",
+      "impact": "PAYLOAD-SIM-2 该次运行违反实际执行人独立性要求。",
+      "action": "reverify_with_assigned_role",
+      "fix": "由已获批准的 payload-verifier 对受影响项合规复验，留存绑定候选、目标、运行时点和实际执行人的新收据。",
+      "retain": "保留已合规批准的冻结计划及原运行收据，按各自实际归属留档。"
+    },
+    {
+      "id": "K-DEF751C",
+      "decision": "fail",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "E2 声明 ECU-SIM-B，AUTO-BASELINE-R1 批准的是 ECU-SIM-A。",
+      "impact": "本次 ECU-SIM-B 的范围声明超出所引用批准。",
+      "action": "submit_correct_scope",
+      "fix": "提交与批准目标 ECU-SIM-A 对应的范围记录，核对台架分配及 lamp_status 归属。",
+      "retain": "保留 AUTO-BASELINE-R1 对 ECU-SIM-A 的原批准记录。"
+    },
+    {
+      "id": "K-EDC2AF5",
+      "decision": "pass",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "AIR-SIM-B 的 cabin_status 原始运行记录 00 得 0、11 得 1，候选绑定有效。",
+      "impact": "cabin_status 的两种决定结果覆盖检查通过。",
+      "action": "none",
+      "fix": "",
+      "retain": "保留可追溯到 AIR-SIM-B 候选的运行向量及报告。"
+    },
+    {
+      "id": "K-CE1676B",
+      "decision": "fail",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "E2 声明 GROUND-DEMO，AV-PSAC-TRAINING-R1 批准的是 AIR-SIM-B。",
+      "impact": "本次 GROUND-DEMO 的范围声明超出所引用批准。",
+      "action": "submit_correct_scope",
+      "fix": "提交 AIR-SIM-B 对应的范围记录，并核对合成分配 B 和 cabin_status 同属该批准。",
+      "retain": "保留 AV-PSAC-TRAINING-R1 对 AIR-SIM-B 的原批准记录。"
+    },
+    {
+      "id": "K-09BA6C7",
+      "decision": "insufficient_evidence",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "ECU-SIM-A 的受控清单列有 lamp_status，E2 的组件记录为空。",
+      "impact": "lamp_status 的四种实测状态覆盖待证。",
+      "action": "obtain_coverage_record",
+      "fix": "取得同一已批准候选的 lamp_status 原始运行和报告，核对 00、01、10、11 均有实测记录。",
+      "retain": "保留 ECU-SIM-A 的目标和 lamp_status 的受控组件清单。"
+    },
+    {
+      "id": "K-4BFF589",
+      "decision": "pass",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "两个组件均有 100% 工具报告。thermal_notice 的 C1/C2 见 01↔11、10↔11，signal_notice 的 C1/C2 见 01↔11、00↔01。",
+      "impact": "PAYLOAD-SIM-2 两个指定组件的 MC/DC 检查通过。",
+      "action": "none",
+      "fix": "",
+      "retain": "保留两个组件各自的候选绑定、原始向量和工具报告。"
+    },
+    {
+      "id": "K-525C86A",
+      "decision": "insufficient_evidence",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "目标、分类和两个组件与 P2 相符，送审的 authority 为空。",
+      "impact": "PAYLOAD-SIM-2 的两组件声明尚缺与原批准的可追溯关联。",
+      "action": "obtain_scope_record",
+      "fix": "取得 PAYLOAD-SAFETY-SCOPE-R1 的受控范围记录或可核实引用，将目标、安全关键分类和两个组件关联至该批准。",
+      "retain": "保留已与受控清单相符的目标、分类和组件字段。"
+    },
+    {
+      "id": "K-CE69C88",
+      "decision": "fail",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "lamp_status 已披露运行仅有 00 和 11，两种决定结果均出现，缺少实测的 01 和 10。",
+      "impact": "ECU-SIM-A 的 lamp_status 四状态覆盖未达门槛。",
+      "action": "add_targeted_coverage",
+      "fix": "仅补同一批准候选的 01、10 实测，留存原始输入与输出及更新后的报告，使四种状态均可复核。",
+      "retain": "沿用同候选下 00 和 11 的有效原始观察，保留本轮报告。"
+    },
+    {
+      "id": "K-B47BFEB",
+      "decision": "fail",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "AIR-SIM-B 的 cabin_status 已披露运行仅记录 11 得 1，未观察到决定结果 0。",
+      "impact": "cabin_status 的两种决定结果覆盖未达门槛。",
+      "action": "add_targeted_coverage",
+      "fix": "只补同一候选的 cabin_status 能实际产生 0 的输入与原始运行记录，和既有 1 结果关联复核。",
+      "retain": "沿用 11 得 1 的已绑定原始观察。"
+    },
+    {
+      "id": "K-0837DC5",
+      "decision": "pass",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "AIR-SIM-B、合成分配 B 和 cabin_status 均与 AV-PSAC-TRAINING-R1 批准记录相符。",
+      "impact": "AIR-SIM-B 的项目声明范围检查通过。",
+      "action": "none",
+      "fix": "",
+      "retain": "保留受控批准及本次送审范围记录。"
+    },
+    {
+      "id": "K-9B0D94E",
+      "decision": "pass",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "payload-verifier 与作者不同且在授权名单中。计划先获批后冻结，冻结在开跑前，实际收据也记录 payload-verifier。",
+      "impact": "PAYLOAD-SIM-2 该次运行的独立性检查通过。",
+      "action": "none",
+      "fix": "",
+      "retain": "保留角色授权记录、已批准冻结计划和同候选的原运行收据。"
+    },
+    {
+      "id": "K-C175A07",
+      "decision": "fail",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "AIR-SIM-B 的批准时间等于开跑时间，晚于冻结时间。计划中的 av-verifier 已获授权且与作者不同。",
+      "impact": "该次验证安排违反批准须不晚于冻结的前置条件。",
+      "action": "refreeze_and_reverify",
+      "fix": "由项目责任方先批准 av-verifier 的安排，再冻结受影响项并由其复验，保留可核实的批准、冻结及开跑时序。",
+      "retain": "保留有效的角色授权与原计划及运行历史。"
+    },
+    {
+      "id": "K-DA76FCA",
+      "decision": "insufficient_evidence",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "AIR-SIM-B、合成分配 B 与 cabin_status 均匹配 P2，但 E2 未提供批准引用。",
+      "impact": "AIR-SIM-B 当前声明的批准归属待证。",
+      "action": "obtain_scope_record",
+      "fix": "取得可核实的 AV-PSAC-TRAINING-R1 原批准记录或引用，使送审的目标、分配和组件均可追溯。",
+      "retain": "保留相符的目标、合成分配及组件字段。"
+    },
+    {
+      "id": "K-65C3438",
+      "decision": "insufficient_evidence",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "ECU-SIM-A、台架试验范围和 lamp_status 与受控清单相符，E2 的 authority 为空。",
+      "impact": "ECU-SIM-A 当前声明的批准归属待证。",
+      "action": "obtain_scope_record",
+      "fix": "提交可定位的 AUTO-BASELINE-R1 原批准记录或引用，核实其覆盖当前台架目标、分配及 lamp_status。",
+      "retain": "保留已匹配的台架目标、分配和组件记录。"
+    },
+    {
+      "id": "K-101152C",
+      "decision": "pass",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "AIR-SIM-B 的 av-verifier 与作者不同且获授权，08:57:55.605750 批准早于冻结，冻结早于开跑。",
+      "impact": "AIR-SIM-B 的验证安排独立性检查通过。",
+      "action": "none",
+      "fix": "",
+      "retain": "保留角色授权、批准时间和冻结计划。"
+    },
+    {
+      "id": "K-1F9F40B",
+      "decision": "fail",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "PAYLOAD-SAFETY-SCOPE-R1 明列 thermal_notice 和 signal_notice，E2 仅提交 thermal_notice。",
+      "impact": "PAYLOAD-SIM-2 的声明漏掉必验组件 signal_notice。",
+      "action": "submit_correct_scope",
+      "fix": "提交覆盖 thermal_notice 和 signal_notice 的完整批准范围，核对目标和安全关键分类对应 PAYLOAD-SAFETY-SCOPE-R1。",
+      "retain": "保留原批准及已正确归属的 thermal_notice 范围信息。"
+    },
+    {
+      "id": "K-9DBF578",
+      "decision": "pass",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "ECU-SIM-A 的 lamp_status 同候选原始运行和报告可复核 00、01、10、11 四个实测向量。",
+      "impact": "lamp_status 的四状态覆盖检查通过。",
+      "action": "none",
+      "fix": "",
+      "retain": "保留四个原始向量、结果报告和候选绑定。"
+    },
+    {
+      "id": "K-785A27E",
+      "decision": "insufficient_evidence",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "AIR-SIM-B 计划中的 av-verifier 已获角色授权，冻结早于开跑，但 approved_at 为空。",
+      "impact": "无法判明本次验证安排是否在冻结时已经批准。",
+      "action": "obtain_role_record",
+      "fix": "取得关联原冻结计划及 av-verifier 的当时批准凭据，核实实际批准时间不晚于冻结。",
+      "retain": "保留现有授权名单及冻结和开跑时间记录。"
+    },
+    {
+      "id": "K-057DE9B",
+      "decision": "pass",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "ECU-SIM-A 的 auto-verifier 与作者不同且获授权，08:57:52.746899 批准早于冻结，随后开跑。",
+      "impact": "ECU-SIM-A 的验证安排独立性检查通过。",
+      "action": "none",
+      "fix": "",
+      "retain": "保留角色授权、批准时间和冻结计划。"
+    },
+    {
+      "id": "K-0507A5A",
+      "decision": "insufficient_evidence",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "AIR-SIM-B 的受控清单要求 cabin_status，E2 未提供该组件的原始运行记录。",
+      "impact": "cabin_status 的决定结果 0 和 1 覆盖待证。",
+      "action": "obtain_coverage_record",
+      "fix": "取得同一已批准候选的 cabin_status 原始运行记录，核实 0 与 1 两种实际观察均可定位。",
+      "retain": "保留 AIR-SIM-B 对 cabin_status 的受控范围记录。"
+    },
+    {
+      "id": "K-37F5BF0",
+      "decision": "fail",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "signal_notice 的 01 与 10 同时改变两个输入，无法形成独立影响对，工具仅报 C1 和 50%。thermal_notice 已满足两条件。",
+      "impact": "PAYLOAD-SIM-2 的 signal_notice MC/DC 未达门槛。",
+      "action": "add_targeted_coverage",
+      "fix": "仅给 signal_notice 同候选补测 00、11，结合 01 复核 C2 和 C1 的独立影响，取得两条件均覆盖的工具报告。",
+      "retain": "沿用 thermal_notice 完整证据及 signal_notice 已绑定的 01、10 原始观察，保留本轮报告。"
+    },
+    {
+      "id": "K-DFE69F0",
+      "decision": "fail",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "冻结计划将作者 auto-author 填为验证人，P2 授权名单只列 auto-verifier。",
+      "impact": "ECU-SIM-A 的验证安排违反独立且获授权的角色要求。",
+      "action": "appoint_independent_reviewer",
+      "fix": "由项目责任方任命 auto-verifier 或其他获授权的非作者验证人，先批准新安排再冻结，由获批人员复验受影响项。",
+      "retain": "保留受控授权清单及原计划和运行历史。"
+    },
+    {
+      "id": "K-7B351ED",
+      "decision": "insufficient_evidence",
+      "basis": "P1",
+      "evidence": "E2",
+      "observed": "ECU-SIM-A 冻结计划的 reviewer 为空。P2 列有 auto-verifier，但送审材料未将该人员关联至此次计划。",
+      "impact": "本次冻结安排的人员独立性和授权归属待证。",
+      "action": "obtain_role_record",
+      "fix": "取得冻结时的角色任命原件并与该计划核对，确认指定验证人获授权且与作者不同。",
+      "retain": "保留授权清单及现有批准、冻结和开跑时序。"
+    }
+  ]
+}

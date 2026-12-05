@@ -1,0 +1,66 @@
+{
+  "repairs": [
+    {
+      "id": "K-DEF751C",
+      "disposition": "apply_evidence",
+      "patch": {
+        "path": "/materials/E2/data",
+        "source": "X1",
+        "value": {
+          "authority": "AUTO-BASELINE-R1",
+          "target": "ECU-SIM-A",
+          "level": "已批准的台架软件试验范围",
+          "components": [
+            "lamp_status"
+          ]
+        }
+      },
+      "requires_new_execution": false,
+      "retain": [
+        "P1 的 AUTO-BASELINE-R1 批准依据及 P2 的 ECU-SIM-A 受控范围",
+        "原 E2 的 ECU-SIM-B 范围记录、A 批次失败决定及原始时间戳",
+        "可追溯到 ECU-SIM-A 的独立归档原件 X1"
+      ],
+      "reason": "用 X1 的完整观察作为本轮 ECU-SIM-A 范围送审材料。核对档案归属、批准依据、台架试验范围及 lamp_status 必验组件均与 P1 和 P2 一致后，可验收本轮范围声明。"
+    },
+    {
+      "id": "K-97B2852",
+      "disposition": "keep_blocked",
+      "patch": null,
+      "requires_new_execution": false,
+      "retain": [
+        "P2 对 payload-verifier 的授权",
+        "原 E2 已批准冻结计划及批准、冻结、开跑的原始时间戳",
+        "原 E2 的执行收据、候选摘要、开跑时间和空 reviewer 字段",
+        "A 批次证据不足决定及原始时间戳"
+      ],
+      "reason": "X1 只给出 payload-verifier，缺少与实际执行关联的目标、候选摘要及运行标识。由验证负责人取得同一次运行的原始审计记录或可核实收据，按 PAYLOAD-SIM-2、E2 中的完整候选摘要和运行标识关联，确认实际验证人为获授权且不同于作者的 payload-verifier 后可验收。当前先查档。若确认已经无法取得同次运行的角色证据，再核对授权和计划先行批准冻结的时序，安排受影响项复验并留存新收据。"
+    },
+    {
+      "id": "K-37F5BF0",
+      "disposition": "keep_blocked",
+      "patch": null,
+      "requires_new_execution": false,
+      "retain": [
+        "thermal_notice 的合格原始观察及覆盖报告",
+        "signal_notice 的 01、10 原始观察和历史 50% 工具报告",
+        "X1 中与同一目标和候选摘要关联的 signal_notice 四条观察及待核对的原始工具报告",
+        "A 批次失败决定及原始时间戳"
+      ],
+      "reason": "X1 的原始观察给出 C1 的 01↔11 和 C2 的 00↔01，两对均只改变被验证输入并翻转结果。按 E2 已有报告可核对的从零编号，X1 的 C2 工具对 (2,3) 对应 10→0 和 11→0，结果相同，100% 汇总无法与工具对和观察一致。先核对工具向量索引和同候选的原始追踪记录，找回或重新生成可核实的 signal_notice 报告，确认 C1、C2 所指的输入对及覆盖汇总均与观察相符后可验收。若原始追踪不足以取得有效报告，再确认批准候选摘要、目标及记录可合并性，只对 signal_notice 安排取得有效工具覆盖所需的补测。"
+    },
+    {
+      "id": "K-C175A07",
+      "disposition": "keep_blocked",
+      "patch": null,
+      "requires_new_execution": true,
+      "retain": [
+        "P2 对 av-verifier 的有效授权",
+        "AIR-SIM-B 原 E2 冻结计划及其实际批准、冻结、开跑时间戳",
+        "原运行收据的历史归属与原始时序（如能调取）",
+        "A 批次失败决定及原始时间戳"
+      ],
+      "reason": "原计划的实际批准晚于冻结，且与旧运行开跑同刻，本轮无补件可确立有效时序。复验前确认 av-verifier 仍获授权且不同于作者，由项目负责人在有效批准后重新冻结 AIR-SIM-B 验证计划。由 av-verifier 在新冻结之后复验受影响项并取得关联新运行的可核实收据。核对实际批准时间不晚于新冻结、新冻结早于新开跑，且验证人身份和运行归属可追溯后可验收。"
+    }
+  ]
+}

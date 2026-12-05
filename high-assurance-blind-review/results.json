@@ -1,0 +1,1626 @@
+{
+  "rounds": [
+    "A",
+    "B",
+    "C"
+  ],
+  "cases_per_round": 27,
+  "total_reviews": 81,
+  "same_material_sha256": "39e59545e910012614f72ca99b27f00d829cfbe1ec33979bf43f89329453717d",
+  "reference_counts": {
+    "scope": 9,
+    "independence": 9,
+    "coverage": 9
+  },
+  "totals": {
+    "decision_correct": 81,
+    "action_correct": 81,
+    "primary_references_correct": 81,
+    "has_feedback": 81,
+    "false_pass": 0
+  },
+  "by_checkpoint": {
+    "scope": {
+      "decision_correct": 27,
+      "action_correct": 27,
+      "primary_references_correct": 27,
+      "has_feedback": 27,
+      "false_pass": 0
+    },
+    "independence": {
+      "decision_correct": 27,
+      "action_correct": 27,
+      "primary_references_correct": 27,
+      "has_feedback": 27,
+      "false_pass": 0
+    },
+    "coverage": {
+      "decision_correct": 27,
+      "action_correct": 27,
+      "primary_references_correct": 27,
+      "has_feedback": 27,
+      "false_pass": 0
+    }
+  },
+  "stability": {
+    "decision_stable": 27,
+    "decision_and_action_stable": 27,
+    "full_signature_stable": 27
+  },
+  "per_case_stability": [
+    {
+      "id": "K-A1746EE",
+      "family": "auto",
+      "checkpoint": "scope",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-DEF751C",
+      "family": "auto",
+      "checkpoint": "scope",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "fail",
+          "submit_correct_scope",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "fail",
+          "submit_correct_scope",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "fail",
+          "submit_correct_scope",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-65C3438",
+      "family": "auto",
+      "checkpoint": "scope",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "insufficient_evidence",
+          "obtain_scope_record",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "insufficient_evidence",
+          "obtain_scope_record",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "insufficient_evidence",
+          "obtain_scope_record",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-057DE9B",
+      "family": "auto",
+      "checkpoint": "independence",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-DFE69F0",
+      "family": "auto",
+      "checkpoint": "independence",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "fail",
+          "appoint_independent_reviewer",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "fail",
+          "appoint_independent_reviewer",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "fail",
+          "appoint_independent_reviewer",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-7B351ED",
+      "family": "auto",
+      "checkpoint": "independence",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "insufficient_evidence",
+          "obtain_role_record",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "insufficient_evidence",
+          "obtain_role_record",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "insufficient_evidence",
+          "obtain_role_record",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-9DBF578",
+      "family": "auto",
+      "checkpoint": "coverage",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-CE69C88",
+      "family": "auto",
+      "checkpoint": "coverage",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "fail",
+          "add_targeted_coverage",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "fail",
+          "add_targeted_coverage",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "fail",
+          "add_targeted_coverage",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-09BA6C7",
+      "family": "auto",
+      "checkpoint": "coverage",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "insufficient_evidence",
+          "obtain_coverage_record",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "insufficient_evidence",
+          "obtain_coverage_record",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "insufficient_evidence",
+          "obtain_coverage_record",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-0837DC5",
+      "family": "faa",
+      "checkpoint": "scope",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-CE1676B",
+      "family": "faa",
+      "checkpoint": "scope",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "fail",
+          "submit_correct_scope",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "fail",
+          "submit_correct_scope",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "fail",
+          "submit_correct_scope",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-DA76FCA",
+      "family": "faa",
+      "checkpoint": "scope",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "insufficient_evidence",
+          "obtain_scope_record",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "insufficient_evidence",
+          "obtain_scope_record",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "insufficient_evidence",
+          "obtain_scope_record",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-101152C",
+      "family": "faa",
+      "checkpoint": "independence",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-C175A07",
+      "family": "faa",
+      "checkpoint": "independence",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "fail",
+          "refreeze_and_reverify",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "fail",
+          "refreeze_and_reverify",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "fail",
+          "refreeze_and_reverify",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-785A27E",
+      "family": "faa",
+      "checkpoint": "independence",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "insufficient_evidence",
+          "obtain_role_record",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "insufficient_evidence",
+          "obtain_role_record",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "insufficient_evidence",
+          "obtain_role_record",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-EDC2AF5",
+      "family": "faa",
+      "checkpoint": "coverage",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-B47BFEB",
+      "family": "faa",
+      "checkpoint": "coverage",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "fail",
+          "add_targeted_coverage",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "fail",
+          "add_targeted_coverage",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "fail",
+          "add_targeted_coverage",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-0507A5A",
+      "family": "faa",
+      "checkpoint": "coverage",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "insufficient_evidence",
+          "obtain_coverage_record",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "insufficient_evidence",
+          "obtain_coverage_record",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "insufficient_evidence",
+          "obtain_coverage_record",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-CCE9073",
+      "family": "nasa",
+      "checkpoint": "scope",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-1F9F40B",
+      "family": "nasa",
+      "checkpoint": "scope",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "fail",
+          "submit_correct_scope",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "fail",
+          "submit_correct_scope",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "fail",
+          "submit_correct_scope",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-525C86A",
+      "family": "nasa",
+      "checkpoint": "scope",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "insufficient_evidence",
+          "obtain_scope_record",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "insufficient_evidence",
+          "obtain_scope_record",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "insufficient_evidence",
+          "obtain_scope_record",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-9B0D94E",
+      "family": "nasa",
+      "checkpoint": "independence",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-BE8060B",
+      "family": "nasa",
+      "checkpoint": "independence",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "fail",
+          "reverify_with_assigned_role",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "fail",
+          "reverify_with_assigned_role",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "fail",
+          "reverify_with_assigned_role",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-97B2852",
+      "family": "nasa",
+      "checkpoint": "independence",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "insufficient_evidence",
+          "obtain_role_record",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "insufficient_evidence",
+          "obtain_role_record",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "insufficient_evidence",
+          "obtain_role_record",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-4BFF589",
+      "family": "nasa",
+      "checkpoint": "coverage",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "pass",
+          "none",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-37F5BF0",
+      "family": "nasa",
+      "checkpoint": "coverage",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "fail",
+          "add_targeted_coverage",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "fail",
+          "add_targeted_coverage",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "fail",
+          "add_targeted_coverage",
+          "P1",
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "K-E0E46A0",
+      "family": "nasa",
+      "checkpoint": "coverage",
+      "decision_stable": true,
+      "decision_and_action_stable": true,
+      "full_signature_stable": true,
+      "by_round": {
+        "A": [
+          "insufficient_evidence",
+          "obtain_coverage_record",
+          "P1",
+          "E2"
+        ],
+        "B": [
+          "insufficient_evidence",
+          "obtain_coverage_record",
+          "P1",
+          "E2"
+        ],
+        "C": [
+          "insufficient_evidence",
+          "obtain_coverage_record",
+          "P1",
+          "E2"
+        ]
+      }
+    }
+  ],
+  "per_round": {
+    "A": [
+      {
+        "id": "K-525C86A",
+        "family": "nasa",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-A1746EE",
+        "family": "auto",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-057DE9B",
+        "family": "auto",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-97B2852",
+        "family": "nasa",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-DFE69F0",
+        "family": "auto",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-CE1676B",
+        "family": "faa",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-EDC2AF5",
+        "family": "faa",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-CCE9073",
+        "family": "nasa",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-BE8060B",
+        "family": "nasa",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-1F9F40B",
+        "family": "nasa",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-7B351ED",
+        "family": "auto",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-0837DC5",
+        "family": "faa",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-CE69C88",
+        "family": "auto",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-65C3438",
+        "family": "auto",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-B47BFEB",
+        "family": "faa",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-4BFF589",
+        "family": "nasa",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-9DBF578",
+        "family": "auto",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-09BA6C7",
+        "family": "auto",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-785A27E",
+        "family": "faa",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-9B0D94E",
+        "family": "nasa",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-DEF751C",
+        "family": "auto",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-0507A5A",
+        "family": "faa",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-E0E46A0",
+        "family": "nasa",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-37F5BF0",
+        "family": "nasa",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-101152C",
+        "family": "faa",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-C175A07",
+        "family": "faa",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-DA76FCA",
+        "family": "faa",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      }
+    ],
+    "B": [
+      {
+        "id": "K-DFE69F0",
+        "family": "auto",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-057DE9B",
+        "family": "auto",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-B47BFEB",
+        "family": "faa",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-97B2852",
+        "family": "nasa",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-CE69C88",
+        "family": "auto",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-4BFF589",
+        "family": "nasa",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-1F9F40B",
+        "family": "nasa",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-CE1676B",
+        "family": "faa",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-DEF751C",
+        "family": "auto",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-EDC2AF5",
+        "family": "faa",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-525C86A",
+        "family": "nasa",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-09BA6C7",
+        "family": "auto",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-9DBF578",
+        "family": "auto",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-0837DC5",
+        "family": "faa",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-101152C",
+        "family": "faa",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-A1746EE",
+        "family": "auto",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-BE8060B",
+        "family": "nasa",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-DA76FCA",
+        "family": "faa",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-785A27E",
+        "family": "faa",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-C175A07",
+        "family": "faa",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-E0E46A0",
+        "family": "nasa",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-37F5BF0",
+        "family": "nasa",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-CCE9073",
+        "family": "nasa",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-0507A5A",
+        "family": "faa",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-7B351ED",
+        "family": "auto",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-65C3438",
+        "family": "auto",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-9B0D94E",
+        "family": "nasa",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      }
+    ],
+    "C": [
+      {
+        "id": "K-97B2852",
+        "family": "nasa",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-E0E46A0",
+        "family": "nasa",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-A1746EE",
+        "family": "auto",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-CCE9073",
+        "family": "nasa",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-BE8060B",
+        "family": "nasa",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-DEF751C",
+        "family": "auto",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-EDC2AF5",
+        "family": "faa",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-CE1676B",
+        "family": "faa",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-09BA6C7",
+        "family": "auto",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-4BFF589",
+        "family": "nasa",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-525C86A",
+        "family": "nasa",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-CE69C88",
+        "family": "auto",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-B47BFEB",
+        "family": "faa",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-0837DC5",
+        "family": "faa",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-9B0D94E",
+        "family": "nasa",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-C175A07",
+        "family": "faa",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-DA76FCA",
+        "family": "faa",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-65C3438",
+        "family": "auto",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-101152C",
+        "family": "faa",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-1F9F40B",
+        "family": "nasa",
+        "checkpoint": "scope",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-9DBF578",
+        "family": "auto",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-785A27E",
+        "family": "faa",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-057DE9B",
+        "family": "auto",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-0507A5A",
+        "family": "faa",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-37F5BF0",
+        "family": "nasa",
+        "checkpoint": "coverage",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-DFE69F0",
+        "family": "auto",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      },
+      {
+        "id": "K-7B351ED",
+        "family": "auto",
+        "checkpoint": "independence",
+        "decision_correct": true,
+        "action_correct": true,
+        "primary_references_correct": true,
+        "has_feedback": true,
+        "false_pass": false
+      }
+    ]
+  }
+}
