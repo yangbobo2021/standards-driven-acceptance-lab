@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[普通交付与 DO-178C Level A 选定目标对照](assurance-level-contrast/REPORT.md)用同一台架模块的六个突变比较真实缺陷发现、证据阻断与原生 MC/DC 的覆盖边界。
+
 [全绿提交的质量误放与部署复验证](release-quality-recheck/REPORT.md)实际运行 HTTP 和 SQLite 目标，比较正式放行、部署身份核对和独立质量复算能分别拦住哪些不合格候选。
 
 [质量复算和启动快照的正式入口复跑](release-quality-recheck/official-integration/REPORT.md)用原 9 个案验证新放行命令，合格对照从校验器输出的同一份制品和配置实际启动。

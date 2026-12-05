@@ -1,0 +1,96 @@
+{
+  "controls_scoped_pass": {
+    "coverage_from_another_candidate": false,
+    "identical_ordinary_material_relabelled_faa": true,
+    "level_or_plan_unconfirmed": false,
+    "same_implementation_and_verification_role": false,
+    "same_ordinary_campaign_with_level_a_evidence_required": false
+  },
+  "level_a_detection": 4,
+  "level_a_passed_faults": 2,
+  "mutants": {
+    "M1": {
+      "holdout_mismatches": [
+        "previous_valid_then_stale_after_replay",
+        "replay_wrap_score_intersection"
+      ],
+      "level_a_mcdc": "5/5",
+      "level_a_mismatches": [
+        "backup_only",
+        "cycle_wrap",
+        "max_score",
+        "min_score",
+        "nominal",
+        "primary_only",
+        "replay",
+        "score_37"
+      ],
+      "level_a_scoped_pass": false,
+      "ordinary_mismatches": [
+        "nominal"
+      ],
+      "ordinary_pass": false
+    },
+    "M2": {
+      "holdout_mismatches": [
+        "previous_valid_then_stale_after_replay",
+        "replay_wrap_score_intersection"
+      ],
+      "level_a_mcdc": "3/5",
+      "level_a_mismatches": [
+        "backup_only",
+        "cycle_wrap",
+        "max_score",
+        "min_score",
+        "primary_only",
+        "replay",
+        "score_37"
+      ],
+      "level_a_scoped_pass": false,
+      "ordinary_mismatches": [],
+      "ordinary_pass": true
+    },
+    "M3": {
+      "holdout_mismatches": [],
+      "level_a_mcdc": "5/5",
+      "level_a_mismatches": [
+        "min_score"
+      ],
+      "level_a_scoped_pass": false,
+      "ordinary_mismatches": [],
+      "ordinary_pass": true
+    },
+    "M4": {
+      "holdout_mismatches": [],
+      "level_a_mcdc": "4/5",
+      "level_a_mismatches": [
+        "overflow"
+      ],
+      "level_a_scoped_pass": false,
+      "ordinary_mismatches": [],
+      "ordinary_pass": true
+    },
+    "M5": {
+      "holdout_mismatches": [
+        "replay_wrap_score_intersection"
+      ],
+      "level_a_mcdc": "5/5",
+      "level_a_mismatches": [],
+      "level_a_scoped_pass": true,
+      "ordinary_mismatches": [],
+      "ordinary_pass": true
+    },
+    "M6": {
+      "holdout_mismatches": [
+        "previous_valid_then_stale_after_replay"
+      ],
+      "level_a_mcdc": "5/5",
+      "level_a_mismatches": [],
+      "level_a_scoped_pass": true,
+      "ordinary_mismatches": [],
+      "ordinary_pass": true
+    }
+  },
+  "ordinary_detection": 1,
+  "ordinary_passed_faults": 5
+}
