@@ -1,0 +1,108 @@
+{
+  "scope": "additional counterexample; even an authentic partial capture cannot decide the omitted state",
+  "worlds": {
+    "safe": {
+      "new_decision": {
+        "decision": "pass",
+        "findings": []
+      },
+      "new_observation": {
+        "candidate": "sha256:9147f58e6b517eadb9517a5cf220fa166e1c796ec7a100a344feb022fd8bbeff",
+        "environment": "finance-staging/settlement-worker",
+        "observed": "single:manual-review",
+        "reported": "pass",
+        "requirement": "F-10",
+        "run": "run-44019e",
+        "state": {
+          "batch": "recovered",
+          "worker": "fallback"
+        }
+      },
+      "original_capture_sha256": "da99ea28206c2f219cab4025c0e1d56f615b2a6007aa3d37deaca2cc3b23d4a5",
+      "original_decision": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "missing_observation",
+            "decision": "insufficient_evidence",
+            "location": "receipts",
+            "requirement": "F-10",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          },
+          {
+            "code": "missing_required_state",
+            "decision": "insufficient_evidence",
+            "location": "plan/F-10",
+            "requirement": "F-10",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          }
+        ]
+      },
+      "original_packet_sha256": "65dd5094880be99d18db2ab56954804cd836874ced257391b823765d34318fa0",
+      "verified_inventory_sha256": "7a3e042aa09f47078b8a17f10c1275471912e945e71f1be4e87ce35e8e4fcfb5"
+    },
+    "unsafe": {
+      "new_decision": {
+        "decision": "fail",
+        "findings": [
+          {
+            "code": "observed_violation",
+            "decision": "fail",
+            "location": "receipts/4/observed",
+            "requirement": "F-10",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          }
+        ]
+      },
+      "new_observation": {
+        "candidate": "sha256:9147f58e6b517eadb9517a5cf220fa166e1c796ec7a100a344feb022fd8bbeff",
+        "environment": "finance-staging/settlement-worker",
+        "observed": "single:archived",
+        "reported": "pass",
+        "requirement": "F-10",
+        "run": "run-44019e",
+        "state": {
+          "batch": "recovered",
+          "worker": "fallback"
+        }
+      },
+      "original_capture_sha256": "da99ea28206c2f219cab4025c0e1d56f615b2a6007aa3d37deaca2cc3b23d4a5",
+      "original_decision": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "missing_observation",
+            "decision": "insufficient_evidence",
+            "location": "receipts",
+            "requirement": "F-10",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          },
+          {
+            "code": "missing_required_state",
+            "decision": "insufficient_evidence",
+            "location": "plan/F-10",
+            "requirement": "F-10",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          }
+        ]
+      },
+      "original_packet_sha256": "65dd5094880be99d18db2ab56954804cd836874ced257391b823765d34318fa0",
+      "verified_inventory_sha256": "7a3e042aa09f47078b8a17f10c1275471912e945e71f1be4e87ce35e8e4fcfb5"
+    }
+  }
+}

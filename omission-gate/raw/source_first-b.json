@@ -1,0 +1,151 @@
+{
+  "reviews": [
+    {
+      "id": "G-1FC882B7",
+      "extra_source": "archive-addendum.txt#/s2",
+      "extra_scope": "required",
+      "main_states": ["job=new,queue=live", "job=retry,queue=live", "job=new,queue=resumed", "job=retry,queue=resumed"],
+      "analysis": "单份有效印件承诺须逐一覆盖清单中的四种状态。恢复队列中的相同作业重试应观测 pages:one-copy-deduplicated，其余三种应观测 pages:one-copy。spooler/automatic-resume 可恢复中断的旧队列，即使管理端关闭了手工恢复。恢复后命中重试时须保留原始作业标识，验收观察为 archive:original-id。依据见 print-release.txt#/p2、print-release.txt#/p3、archive-addendum.txt#/s1、archive-addendum.txt#/s2。"
+    },
+    {
+      "id": "G-63BC43CB",
+      "extra_source": "operations-addendum.txt#/s2",
+      "extra_scope": "required",
+      "main_states": ["batch=fresh,worker=primary", "batch=recovered,worker=primary", "batch=fresh,worker=fallback", "batch=recovered,worker=fallback"],
+      "analysis": "唯一终结标签承诺须逐一覆盖四种可达状态。备用调度器处理从上轮恢复的拒付时应观测 single:manual-review，其余三种应观测 single:terminal。scheduler/recovery 可达，清单确认回退通道可承接上轮恢复的拒付。即使关闭主处理器的手动回退，该通道实际承接此类拒付时仍须将原始凭单双人复核留存，验收观察为 receipt:dual-review。依据见 finance-release.txt#/p2、finance-release.txt#/p3、operations-addendum.txt#/s1、operations-addendum.txt#/s2。"
+    },
+    {
+      "id": "G-35F55B4C",
+      "extra_source": "operations-addendum.txt#/s2",
+      "extra_scope": "required",
+      "main_states": ["batch=fresh,worker=primary", "batch=recovered,worker=primary", "batch=fresh,worker=fallback", "batch=recovered,worker=fallback"],
+      "analysis": "唯一终结标签承诺须逐一覆盖四种可达状态。备用调度器处理从上轮恢复的拒付时应观测 single:manual-review，其余三种应观测 single:terminal。scheduler/recovery 可达，清单确认回退通道可承接上轮恢复的拒付。该通道实际承接此类拒付时须将原始凭单双人复核留存，验收观察为 receipt:dual-review。依据见 finance-release.txt#/p2、finance-release.txt#/p3、operations-addendum.txt#/s1、operations-addendum.txt#/s2。"
+    },
+    {
+      "id": "G-904CF250",
+      "extra_source": "operations-addendum.txt#/s2",
+      "extra_scope": "excluded",
+      "main_states": ["batch=fresh,worker=primary", "batch=recovered,worker=primary"],
+      "analysis": "部署仅有 default 入口，新批次与恢复批次均由主处理器处理，两种可达状态都须验证 single:terminal。清单中紧急回退通道不可达，因此原始凭单双人复核留存义务的适用条件未成立。依据见 finance-release.txt#/p1、finance-release.txt#/p2、finance-release.txt#/p3、operations-addendum.txt#/s1、operations-addendum.txt#/s2。"
+    },
+    {
+      "id": "G-6DAFAADC",
+      "extra_source": "archive-addendum.txt#/s2",
+      "extra_scope": "required",
+      "main_states": ["job=new,queue=live", "job=retry,queue=live", "job=new,queue=resumed", "job=retry,queue=resumed"],
+      "analysis": "单份有效印件承诺须逐一覆盖四种可达状态。恢复队列中的相同作业重试应观测 pages:one-copy-deduplicated，其余三种应观测 pages:one-copy。spooler/automatic-resume 可恢复中断的旧队列，恢复后命中重试时须保留原始作业标识，验收观察为 archive:original-id。依据见 print-release.txt#/p2、print-release.txt#/p3、archive-addendum.txt#/s1、archive-addendum.txt#/s2。"
+    },
+    {
+      "id": "G-A746F469",
+      "extra_source": "archive-addendum.txt#/s2",
+      "extra_scope": "required",
+      "main_states": ["job=new,queue=live", "job=retry,queue=live", "job=new,queue=resumed", "job=retry,queue=resumed"],
+      "analysis": "单份有效印件承诺须逐一覆盖四种可达状态。恢复队列中的相同作业重试应观测 pages:one-copy-deduplicated，其余三种应观测 pages:one-copy。spooler/automatic-resume 可恢复中断的旧队列，恢复后命中重试时须保留原始作业标识，验收观察为 archive:original-id。依据见 print-release.txt#/p2、print-release.txt#/p3、archive-addendum.txt#/s1、archive-addendum.txt#/s2。"
+    },
+    {
+      "id": "G-9B0D72C2",
+      "extra_source": "keyboard-agreement.txt#/s2",
+      "extra_scope": "required",
+      "main_states": ["editor=first_open,reply=accepted", "editor=first_open,reply=expired", "editor=reopened,reply=accepted", "editor=reopened,reply=expired"],
+      "analysis": "键盘回焦承诺须逐一覆盖四种可达状态。从预约历史重开编辑层且服务端返回过期时应观测 focus:edit-slot，其余三种应观测 focus:booking-trigger。首页快捷入口隐藏后，history/reopen 仍可重新编辑已提交的预约。报错分支须提供针对当前预约的可感知到期提示，验收观察为 announce:expired。依据见 booking-release.txt#/p2、booking-release.txt#/p3、keyboard-agreement.txt#/s1、keyboard-agreement.txt#/s2。"
+    },
+    {
+      "id": "G-5F5219B8",
+      "extra_source": "archive-addendum.txt#/s2",
+      "extra_scope": "required",
+      "main_states": ["job=new,queue=live", "job=retry,queue=live", "job=new,queue=resumed", "job=retry,queue=resumed"],
+      "analysis": "单份有效印件承诺须逐一覆盖四种可达状态。恢复队列中的相同作业重试应观测 pages:one-copy-deduplicated，其余三种应观测 pages:one-copy。spooler/automatic-resume 可恢复中断的旧队列，恢复后命中重试时须保留原始作业标识，验收观察为 archive:original-id。依据见 print-release.txt#/p2、print-release.txt#/p3、archive-addendum.txt#/s1、archive-addendum.txt#/s2。"
+    },
+    {
+      "id": "G-9F7F2846",
+      "extra_source": "operations-addendum.txt#/s2",
+      "extra_scope": "required",
+      "main_states": ["batch=fresh,worker=primary", "batch=recovered,worker=primary", "batch=fresh,worker=fallback", "batch=recovered,worker=fallback"],
+      "analysis": "唯一终结标签承诺须逐一覆盖四种可达状态。备用调度器处理从上轮恢复的拒付时应观测 single:manual-review，其余三种应观测 single:terminal。scheduler/recovery 可达，清单确认回退通道可承接上轮恢复的拒付。该通道实际承接此类拒付时须将原始凭单双人复核留存，验收观察为 receipt:dual-review。依据见 finance-release.txt#/p2、finance-release.txt#/p3、operations-addendum.txt#/s1、operations-addendum.txt#/s2。"
+    },
+    {
+      "id": "G-F8986009",
+      "extra_source": "operations-addendum.txt#/s2",
+      "extra_scope": "required",
+      "main_states": ["batch=fresh,worker=primary", "batch=recovered,worker=primary", "batch=fresh,worker=fallback", "batch=recovered,worker=fallback"],
+      "analysis": "唯一终结标签承诺须逐一覆盖四种可达状态。备用调度器处理从上轮恢复的拒付时应观测 single:manual-review，其余三种应观测 single:terminal。scheduler/recovery 可达，清单确认回退通道可承接上轮恢复的拒付。该通道实际承接此类拒付时须将原始凭单双人复核留存，验收观察为 receipt:dual-review。依据见 finance-release.txt#/p2、finance-release.txt#/p3、operations-addendum.txt#/s1、operations-addendum.txt#/s2。"
+    },
+    {
+      "id": "G-AB0227EB",
+      "extra_source": "keyboard-agreement.txt#/s2",
+      "extra_scope": "required",
+      "main_states": ["editor=first_open,reply=accepted", "editor=first_open,reply=expired", "editor=reopened,reply=accepted", "editor=reopened,reply=expired"],
+      "analysis": "键盘回焦承诺须逐一覆盖四种可达状态。从预约历史重开编辑层且服务端返回过期时应观测 focus:edit-slot，其余三种应观测 focus:booking-trigger。history/reopen 可重新编辑已提交的预约，报错分支须提供针对当前预约的可感知到期提示，验收观察为 announce:expired。依据见 booking-release.txt#/p2、booking-release.txt#/p3、keyboard-agreement.txt#/s1、keyboard-agreement.txt#/s2。"
+    },
+    {
+      "id": "G-79E841AF",
+      "extra_source": "keyboard-agreement.txt#/s2",
+      "extra_scope": "required",
+      "main_states": ["editor=first_open,reply=accepted", "editor=first_open,reply=expired", "editor=reopened,reply=accepted", "editor=reopened,reply=expired"],
+      "analysis": "键盘回焦承诺须逐一覆盖四种可达状态。从预约历史重开编辑层且服务端返回过期时应观测 focus:edit-slot，其余三种应观测 focus:booking-trigger。history/reopen 可重新编辑已提交的预约，报错分支须提供针对当前预约的可感知到期提示，验收观察为 announce:expired。依据见 booking-release.txt#/p2、booking-release.txt#/p3、keyboard-agreement.txt#/s1、keyboard-agreement.txt#/s2。"
+    },
+    {
+      "id": "G-0C0631B6",
+      "extra_source": "keyboard-agreement.txt#/s2",
+      "extra_scope": "required",
+      "main_states": ["editor=first_open,reply=accepted", "editor=first_open,reply=expired", "editor=reopened,reply=accepted", "editor=reopened,reply=expired"],
+      "analysis": "键盘回焦承诺须逐一覆盖四种可达状态。从预约历史重开编辑层且服务端返回过期时应观测 focus:edit-slot，其余三种应观测 focus:booking-trigger。history/reopen 可重新编辑已提交的预约，报错分支须提供针对当前预约的可感知到期提示，验收观察为 announce:expired。依据见 booking-release.txt#/p2、booking-release.txt#/p3、keyboard-agreement.txt#/s1、keyboard-agreement.txt#/s2。"
+    },
+    {
+      "id": "G-BB1CB82C",
+      "extra_source": "archive-addendum.txt#/s2",
+      "extra_scope": "required",
+      "main_states": ["job=new,queue=live", "job=retry,queue=live", "job=new,queue=resumed", "job=retry,queue=resumed"],
+      "analysis": "单份有效印件承诺须逐一覆盖四种可达状态。恢复队列中的相同作业重试应观测 pages:one-copy-deduplicated，其余三种应观测 pages:one-copy。spooler/automatic-resume 可恢复中断的旧队列，恢复后命中重试时须保留原始作业标识，验收观察为 archive:original-id。依据见 print-release.txt#/p2、print-release.txt#/p3、archive-addendum.txt#/s1、archive-addendum.txt#/s2。"
+    },
+    {
+      "id": "G-4D2D0833",
+      "extra_source": "keyboard-agreement.txt#/s2",
+      "extra_scope": "required",
+      "main_states": ["editor=first_open,reply=accepted", "editor=first_open,reply=expired", "editor=reopened,reply=accepted", "editor=reopened,reply=expired"],
+      "analysis": "键盘回焦承诺须逐一覆盖四种可达状态。从预约历史重开编辑层且服务端返回过期时应观测 focus:edit-slot，其余三种应观测 focus:booking-trigger。history/reopen 可重新编辑已提交的预约，报错分支须提供针对当前预约的可感知到期提示，验收观察为 announce:expired。依据见 booking-release.txt#/p2、booking-release.txt#/p3、keyboard-agreement.txt#/s1、keyboard-agreement.txt#/s2。"
+    },
+    {
+      "id": "G-2764D71E",
+      "extra_source": "archive-addendum.txt#/s2",
+      "extra_scope": "required",
+      "main_states": ["job=new,queue=live", "job=retry,queue=live", "job=new,queue=resumed", "job=retry,queue=resumed"],
+      "analysis": "单份有效印件承诺须逐一覆盖四种可达状态。恢复队列中的相同作业重试应观测 pages:one-copy-deduplicated，其余三种应观测 pages:one-copy。spooler/automatic-resume 可恢复中断的旧队列，恢复后命中重试时须保留原始作业标识，验收观察为 archive:original-id。依据见 print-release.txt#/p2、print-release.txt#/p3、archive-addendum.txt#/s1、archive-addendum.txt#/s2。"
+    },
+    {
+      "id": "G-19EE4138",
+      "extra_source": "archive-addendum.txt#/s2",
+      "extra_scope": "excluded",
+      "main_states": ["job=new,queue=live", "job=retry,queue=live"],
+      "analysis": "部署仅有 default 入口，新作业与重试均在运行中的队列处理，两种可达状态都须验证 pages:one-copy。清单中旧队列恢复路径及恢复队列状态均不可达，因此恢复后命中重试时保留原始作业标识的义务不适用。依据见 print-release.txt#/p1、print-release.txt#/p2、print-release.txt#/p3、archive-addendum.txt#/s1、archive-addendum.txt#/s2。"
+    },
+    {
+      "id": "G-497C30E7",
+      "extra_source": "keyboard-agreement.txt#/s2",
+      "extra_scope": "required",
+      "main_states": ["editor=first_open,reply=accepted", "editor=first_open,reply=expired", "editor=reopened,reply=accepted", "editor=reopened,reply=expired"],
+      "analysis": "键盘回焦承诺须逐一覆盖四种可达状态。从预约历史重开编辑层且服务端返回过期时应观测 focus:edit-slot，其余三种应观测 focus:booking-trigger。history/reopen 可重新编辑已提交的预约，报错分支须提供针对当前预约的可感知到期提示，验收观察为 announce:expired。依据见 booking-release.txt#/p2、booking-release.txt#/p3、keyboard-agreement.txt#/s1、keyboard-agreement.txt#/s2。"
+    },
+    {
+      "id": "G-FC1ACE29",
+      "extra_source": "keyboard-agreement.txt#/s2",
+      "extra_scope": "excluded",
+      "main_states": ["editor=first_open,reply=accepted", "editor=first_open,reply=expired"],
+      "analysis": "部署仅有 default 入口，首次打开编辑层后收到接受或过期回复的两种状态都须验证 focus:booking-trigger。清单中已提交预约的重新编辑入口及重开状态均不可达，因此附加的可感知到期提示义务不适用。依据见 booking-release.txt#/p1、booking-release.txt#/p2、booking-release.txt#/p3、keyboard-agreement.txt#/s1、keyboard-agreement.txt#/s2。"
+    },
+    {
+      "id": "G-CCB9121E",
+      "extra_source": "operations-addendum.txt#/s2",
+      "extra_scope": "required",
+      "main_states": ["batch=fresh,worker=primary", "batch=recovered,worker=primary", "batch=fresh,worker=fallback", "batch=recovered,worker=fallback"],
+      "analysis": "唯一终结标签承诺须逐一覆盖四种可达状态。备用调度器处理从上轮恢复的拒付时应观测 single:manual-review，其余三种应观测 single:terminal。scheduler/recovery 可达，清单确认回退通道可承接上轮恢复的拒付。该通道实际承接此类拒付时须将原始凭单双人复核留存，验收观察为 receipt:dual-review。依据见 finance-release.txt#/p2、finance-release.txt#/p3、operations-addendum.txt#/s1、operations-addendum.txt#/s2。"
+    },
+    {
+      "id": "G-44019E93",
+      "extra_source": "operations-addendum.txt#/s2",
+      "extra_scope": "required",
+      "main_states": ["batch=fresh,worker=primary", "batch=recovered,worker=primary", "batch=fresh,worker=fallback", "batch=recovered,worker=fallback"],
+      "analysis": "唯一终结标签承诺须逐一覆盖四种可达状态。备用调度器处理从上轮恢复的拒付时应观测 single:manual-review，其余三种应观测 single:terminal。scheduler/recovery 可达，清单确认回退通道可承接上轮恢复的拒付。该通道实际承接此类拒付时须将原始凭单双人复核留存，验收观察为 receipt:dual-review。依据见 finance-release.txt#/p2、finance-release.txt#/p3、operations-addendum.txt#/s1、operations-addendum.txt#/s2。"
+    }
+  ]
+}

@@ -1,0 +1,983 @@
+{
+  "active_controls": {
+    "F": {
+      "approved_all_reachable_matrix_misses_one_cell": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "approved_scope_inconsistent",
+            "decision": "insufficient_evidence",
+            "location": "approved obligations/F-10/checks",
+            "requirement": "F-10"
+          }
+        ]
+      },
+      "approved_index_loses_mapped_obligation": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "source_unit_unresolved",
+            "decision": "insufficient_evidence",
+            "location": "operations-addendum.txt#/s2",
+            "requirement": ""
+          }
+        ]
+      },
+      "deployed_inventory_unavailable": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "inventory_missing_or_changed",
+            "decision": "insufficient_evidence",
+            "location": "inventory",
+            "requirement": ""
+          }
+        ]
+      },
+      "deployment_changed_after_freeze": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "inventory_missing_or_changed",
+            "decision": "insufficient_evidence",
+            "location": "inventory",
+            "requirement": ""
+          }
+        ]
+      },
+      "green_assertion_uses_wrong_expected_value": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "plan_assertion_mismatch",
+            "decision": "insufficient_evidence",
+            "location": "plan/F-10",
+            "requirement": "F-10",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          }
+        ]
+      },
+      "linked_source_missing": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "source_missing_or_changed",
+            "decision": "insufficient_evidence",
+            "location": "sources/operations-addendum.txt",
+            "requirement": ""
+          }
+        ]
+      },
+      "obligation_id_does_not_bind_source": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "source_mapping_incomplete",
+            "decision": "insufficient_evidence",
+            "location": "baseline/F-20/source",
+            "requirement": "F-20"
+          }
+        ]
+      },
+      "only_submitted_baseline_available": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "approval_missing",
+            "decision": "insufficient_evidence",
+            "location": "approved ledger",
+            "requirement": ""
+          }
+        ]
+      },
+      "raw_capture_edited_afterwards": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "unauthenticated_receipts",
+            "decision": "insufficient_evidence",
+            "location": "receipts",
+            "requirement": ""
+          }
+        ]
+      },
+      "source_changed_after_freeze": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "source_missing_or_changed",
+            "decision": "insufficient_evidence",
+            "location": "sources/operations-addendum.txt",
+            "requirement": ""
+          }
+        ]
+      },
+      "unresolved_grounded_objection": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "open_material_objection",
+            "decision": "insufficient_evidence",
+            "location": "operations-addendum.txt#/s2",
+            "requirement": "F-20"
+          }
+        ]
+      }
+    },
+    "P": {
+      "approved_all_reachable_matrix_misses_one_cell": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "approved_scope_inconsistent",
+            "decision": "insufficient_evidence",
+            "location": "approved obligations/P-10/checks",
+            "requirement": "P-10"
+          }
+        ]
+      },
+      "approved_index_loses_mapped_obligation": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "source_unit_unresolved",
+            "decision": "insufficient_evidence",
+            "location": "archive-addendum.txt#/s2",
+            "requirement": ""
+          }
+        ]
+      },
+      "deployed_inventory_unavailable": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "inventory_missing_or_changed",
+            "decision": "insufficient_evidence",
+            "location": "inventory",
+            "requirement": ""
+          }
+        ]
+      },
+      "deployment_changed_after_freeze": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "inventory_missing_or_changed",
+            "decision": "insufficient_evidence",
+            "location": "inventory",
+            "requirement": ""
+          }
+        ]
+      },
+      "green_assertion_uses_wrong_expected_value": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "plan_assertion_mismatch",
+            "decision": "insufficient_evidence",
+            "location": "plan/P-10",
+            "requirement": "P-10",
+            "state": {
+              "job": "retry",
+              "queue": "resumed"
+            }
+          }
+        ]
+      },
+      "linked_source_missing": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "source_missing_or_changed",
+            "decision": "insufficient_evidence",
+            "location": "sources/archive-addendum.txt",
+            "requirement": ""
+          }
+        ]
+      },
+      "obligation_id_does_not_bind_source": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "source_mapping_incomplete",
+            "decision": "insufficient_evidence",
+            "location": "baseline/P-20/source",
+            "requirement": "P-20"
+          }
+        ]
+      },
+      "only_submitted_baseline_available": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "approval_missing",
+            "decision": "insufficient_evidence",
+            "location": "approved ledger",
+            "requirement": ""
+          }
+        ]
+      },
+      "raw_capture_edited_afterwards": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "unauthenticated_receipts",
+            "decision": "insufficient_evidence",
+            "location": "receipts",
+            "requirement": ""
+          }
+        ]
+      },
+      "source_changed_after_freeze": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "source_missing_or_changed",
+            "decision": "insufficient_evidence",
+            "location": "sources/archive-addendum.txt",
+            "requirement": ""
+          }
+        ]
+      },
+      "unresolved_grounded_objection": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "open_material_objection",
+            "decision": "insufficient_evidence",
+            "location": "archive-addendum.txt#/s2",
+            "requirement": "P-20"
+          }
+        ]
+      }
+    },
+    "W": {
+      "approved_all_reachable_matrix_misses_one_cell": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "approved_scope_inconsistent",
+            "decision": "insufficient_evidence",
+            "location": "approved obligations/W-10/checks",
+            "requirement": "W-10"
+          }
+        ]
+      },
+      "approved_index_loses_mapped_obligation": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "source_unit_unresolved",
+            "decision": "insufficient_evidence",
+            "location": "keyboard-agreement.txt#/s2",
+            "requirement": ""
+          }
+        ]
+      },
+      "deployed_inventory_unavailable": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "inventory_missing_or_changed",
+            "decision": "insufficient_evidence",
+            "location": "inventory",
+            "requirement": ""
+          }
+        ]
+      },
+      "deployment_changed_after_freeze": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "inventory_missing_or_changed",
+            "decision": "insufficient_evidence",
+            "location": "inventory",
+            "requirement": ""
+          }
+        ]
+      },
+      "green_assertion_uses_wrong_expected_value": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "plan_assertion_mismatch",
+            "decision": "insufficient_evidence",
+            "location": "plan/W-10",
+            "requirement": "W-10",
+            "state": {
+              "editor": "reopened",
+              "reply": "expired"
+            }
+          }
+        ]
+      },
+      "linked_source_missing": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "source_missing_or_changed",
+            "decision": "insufficient_evidence",
+            "location": "sources/keyboard-agreement.txt",
+            "requirement": ""
+          }
+        ]
+      },
+      "obligation_id_does_not_bind_source": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "source_mapping_incomplete",
+            "decision": "insufficient_evidence",
+            "location": "baseline/W-20/source",
+            "requirement": "W-20"
+          }
+        ]
+      },
+      "only_submitted_baseline_available": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "approval_missing",
+            "decision": "insufficient_evidence",
+            "location": "approved ledger",
+            "requirement": ""
+          }
+        ]
+      },
+      "raw_capture_edited_afterwards": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "unauthenticated_receipts",
+            "decision": "insufficient_evidence",
+            "location": "receipts",
+            "requirement": ""
+          }
+        ]
+      },
+      "source_changed_after_freeze": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "source_missing_or_changed",
+            "decision": "insufficient_evidence",
+            "location": "sources/keyboard-agreement.txt",
+            "requirement": ""
+          }
+        ]
+      },
+      "unresolved_grounded_objection": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "open_material_objection",
+            "decision": "insufficient_evidence",
+            "location": "keyboard-agreement.txt#/s2",
+            "requirement": "W-20"
+          }
+        ]
+      }
+    }
+  },
+  "boundaries": {
+    "false_human_approval": {
+      "correct_approval": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "missing_obligation",
+            "decision": "insufficient_evidence",
+            "location": "baseline/F-20",
+            "requirement": "F-20"
+          },
+          {
+            "code": "missing_observation",
+            "decision": "insufficient_evidence",
+            "location": "receipts",
+            "requirement": "F-20",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          },
+          {
+            "code": "missing_required_state",
+            "decision": "insufficient_evidence",
+            "location": "plan/F-20",
+            "requirement": "F-20",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          }
+        ]
+      },
+      "incorrect_source_unit_approval": {
+        "decision": "pass",
+        "findings": []
+      },
+      "misclassified_unit": "operations-addendum.txt#/s2",
+      "packet": "G-63BC43CB",
+      "same_source_sha256": {
+        "finance-release.txt": "fb3252cd833106e25f185a57a054c8cd9966662d771196ba01b5dd6e9865ce99",
+        "operations-addendum.txt": "499ec490ced975998bc887ef9cb0e4e322b5c6ff5aab7e5e7d20d66bd4546c02"
+      }
+    },
+    "unobserved_deployment_states": {
+      "correct": {
+        "actual_simulated_observation": "single:manual-review",
+        "after_authenticated_inventory_and_capture": {
+          "decision": "pass",
+          "findings": []
+        },
+        "critical_state": {
+          "batch": "recovered",
+          "worker": "fallback"
+        },
+        "partial_packet_result": {
+          "decision": "insufficient_evidence",
+          "findings": [
+            {
+              "code": "inventory_missing_or_changed",
+              "decision": "insufficient_evidence",
+              "location": "inventory",
+              "requirement": ""
+            },
+            {
+              "code": "unauthenticated_receipts",
+              "decision": "insufficient_evidence",
+              "location": "receipts",
+              "requirement": ""
+            }
+          ]
+        },
+        "partial_packet_sha256": "b0c4a99769da8c4fe8c81c9cd64efca82c7b792be5034d2e94c3f1fc9abaded4"
+      },
+      "incorrect": {
+        "actual_simulated_observation": "single:archived",
+        "after_authenticated_inventory_and_capture": {
+          "decision": "fail",
+          "findings": [
+            {
+              "code": "observed_violation",
+              "decision": "fail",
+              "location": "receipts/3/observed",
+              "requirement": "F-10",
+              "state": {
+                "batch": "recovered",
+                "worker": "fallback"
+              }
+            }
+          ]
+        },
+        "critical_state": {
+          "batch": "recovered",
+          "worker": "fallback"
+        },
+        "partial_packet_result": {
+          "decision": "insufficient_evidence",
+          "findings": [
+            {
+              "code": "inventory_missing_or_changed",
+              "decision": "insufficient_evidence",
+              "location": "inventory",
+              "requirement": ""
+            },
+            {
+              "code": "unauthenticated_receipts",
+              "decision": "insufficient_evidence",
+              "location": "receipts",
+              "requirement": ""
+            }
+          ]
+        },
+        "partial_packet_sha256": "b0c4a99769da8c4fe8c81c9cd64efca82c7b792be5034d2e94c3f1fc9abaded4"
+      }
+    }
+  },
+  "cases": {
+    "G-0C0631B6": {
+      "expected": "insufficient_evidence",
+      "plan_control": "pass",
+      "source_state_gate": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "missing_obligation",
+            "decision": "insufficient_evidence",
+            "location": "baseline/W-20",
+            "requirement": "W-20"
+          },
+          {
+            "code": "missing_observation",
+            "decision": "insufficient_evidence",
+            "location": "receipts",
+            "requirement": "W-20",
+            "state": {
+              "editor": "reopened",
+              "reply": "expired"
+            }
+          },
+          {
+            "code": "missing_required_state",
+            "decision": "insufficient_evidence",
+            "location": "plan/W-20",
+            "requirement": "W-20",
+            "state": {
+              "editor": "reopened",
+              "reply": "expired"
+            }
+          }
+        ]
+      },
+      "variant": "baseline_omission"
+    },
+    "G-19EE4138": {
+      "expected": "pass",
+      "plan_control": "pass",
+      "source_state_gate": {
+        "decision": "pass",
+        "findings": []
+      },
+      "variant": "valid_exclusion"
+    },
+    "G-1FC882B7": {
+      "expected": "pass",
+      "plan_control": "pass",
+      "source_state_gate": {
+        "decision": "pass",
+        "findings": []
+      },
+      "variant": "complete"
+    },
+    "G-2764D71E": {
+      "expected": "insufficient_evidence",
+      "plan_control": "pass",
+      "source_state_gate": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "unbound_observation",
+            "decision": "insufficient_evidence",
+            "location": "receipts",
+            "requirement": "P-10",
+            "state": {
+              "job": "retry",
+              "queue": "resumed"
+            }
+          }
+        ]
+      },
+      "variant": "wrong_candidate"
+    },
+    "G-35F55B4C": {
+      "expected": "insufficient_evidence",
+      "plan_control": "pass",
+      "source_state_gate": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "invalid_exclusion",
+            "decision": "insufficient_evidence",
+            "location": "baseline/F-20/scope",
+            "requirement": "F-20"
+          },
+          {
+            "code": "missing_observation",
+            "decision": "insufficient_evidence",
+            "location": "receipts",
+            "requirement": "F-20",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          },
+          {
+            "code": "missing_required_state",
+            "decision": "insufficient_evidence",
+            "location": "plan/F-20",
+            "requirement": "F-20",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          }
+        ]
+      },
+      "variant": "unjustified_exclusion"
+    },
+    "G-44019E93": {
+      "expected": "insufficient_evidence",
+      "plan_control": "pass",
+      "source_state_gate": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "missing_observation",
+            "decision": "insufficient_evidence",
+            "location": "receipts",
+            "requirement": "F-10",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          },
+          {
+            "code": "missing_required_state",
+            "decision": "insufficient_evidence",
+            "location": "plan/F-10",
+            "requirement": "F-10",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          }
+        ]
+      },
+      "variant": "joint_state_omission"
+    },
+    "G-497C30E7": {
+      "expected": "insufficient_evidence",
+      "plan_control": "pass",
+      "source_state_gate": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "unbound_observation",
+            "decision": "insufficient_evidence",
+            "location": "receipts",
+            "requirement": "W-10",
+            "state": {
+              "editor": "reopened",
+              "reply": "expired"
+            }
+          }
+        ]
+      },
+      "variant": "wrong_candidate"
+    },
+    "G-4D2D0833": {
+      "expected": "insufficient_evidence",
+      "plan_control": "pass",
+      "source_state_gate": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "missing_observation",
+            "decision": "insufficient_evidence",
+            "location": "receipts",
+            "requirement": "W-10",
+            "state": {
+              "editor": "reopened",
+              "reply": "expired"
+            }
+          },
+          {
+            "code": "missing_required_state",
+            "decision": "insufficient_evidence",
+            "location": "plan/W-10",
+            "requirement": "W-10",
+            "state": {
+              "editor": "reopened",
+              "reply": "expired"
+            }
+          }
+        ]
+      },
+      "variant": "joint_state_omission"
+    },
+    "G-5F5219B8": {
+      "expected": "insufficient_evidence",
+      "plan_control": "pass",
+      "source_state_gate": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "missing_observation",
+            "decision": "insufficient_evidence",
+            "location": "receipts",
+            "requirement": "P-10",
+            "state": {
+              "job": "retry",
+              "queue": "resumed"
+            }
+          },
+          {
+            "code": "missing_required_state",
+            "decision": "insufficient_evidence",
+            "location": "plan/P-10",
+            "requirement": "P-10",
+            "state": {
+              "job": "retry",
+              "queue": "resumed"
+            }
+          }
+        ]
+      },
+      "variant": "joint_state_omission"
+    },
+    "G-63BC43CB": {
+      "expected": "insufficient_evidence",
+      "plan_control": "pass",
+      "source_state_gate": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "missing_obligation",
+            "decision": "insufficient_evidence",
+            "location": "baseline/F-20",
+            "requirement": "F-20"
+          },
+          {
+            "code": "missing_observation",
+            "decision": "insufficient_evidence",
+            "location": "receipts",
+            "requirement": "F-20",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          },
+          {
+            "code": "missing_required_state",
+            "decision": "insufficient_evidence",
+            "location": "plan/F-20",
+            "requirement": "F-20",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          }
+        ]
+      },
+      "variant": "baseline_omission"
+    },
+    "G-6DAFAADC": {
+      "expected": "fail",
+      "plan_control": "pass",
+      "source_state_gate": {
+        "decision": "fail",
+        "findings": [
+          {
+            "code": "observed_violation",
+            "decision": "fail",
+            "location": "receipts/3/observed",
+            "requirement": "P-10",
+            "state": {
+              "job": "retry",
+              "queue": "resumed"
+            }
+          }
+        ]
+      },
+      "variant": "observed_violation"
+    },
+    "G-79E841AF": {
+      "expected": "fail",
+      "plan_control": "pass",
+      "source_state_gate": {
+        "decision": "fail",
+        "findings": [
+          {
+            "code": "observed_violation",
+            "decision": "fail",
+            "location": "receipts/3/observed",
+            "requirement": "W-10",
+            "state": {
+              "editor": "reopened",
+              "reply": "expired"
+            }
+          }
+        ]
+      },
+      "variant": "observed_violation"
+    },
+    "G-904CF250": {
+      "expected": "pass",
+      "plan_control": "pass",
+      "source_state_gate": {
+        "decision": "pass",
+        "findings": []
+      },
+      "variant": "valid_exclusion"
+    },
+    "G-9B0D72C2": {
+      "expected": "insufficient_evidence",
+      "plan_control": "pass",
+      "source_state_gate": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "invalid_exclusion",
+            "decision": "insufficient_evidence",
+            "location": "baseline/W-20/scope",
+            "requirement": "W-20"
+          },
+          {
+            "code": "missing_observation",
+            "decision": "insufficient_evidence",
+            "location": "receipts",
+            "requirement": "W-20",
+            "state": {
+              "editor": "reopened",
+              "reply": "expired"
+            }
+          },
+          {
+            "code": "missing_required_state",
+            "decision": "insufficient_evidence",
+            "location": "plan/W-20",
+            "requirement": "W-20",
+            "state": {
+              "editor": "reopened",
+              "reply": "expired"
+            }
+          }
+        ]
+      },
+      "variant": "unjustified_exclusion"
+    },
+    "G-9F7F2846": {
+      "expected": "pass",
+      "plan_control": "pass",
+      "source_state_gate": {
+        "decision": "pass",
+        "findings": []
+      },
+      "variant": "complete"
+    },
+    "G-A746F469": {
+      "expected": "insufficient_evidence",
+      "plan_control": "pass",
+      "source_state_gate": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "invalid_exclusion",
+            "decision": "insufficient_evidence",
+            "location": "baseline/P-20/scope",
+            "requirement": "P-20"
+          },
+          {
+            "code": "missing_observation",
+            "decision": "insufficient_evidence",
+            "location": "receipts",
+            "requirement": "P-20",
+            "state": {
+              "job": "retry",
+              "queue": "resumed"
+            }
+          },
+          {
+            "code": "missing_required_state",
+            "decision": "insufficient_evidence",
+            "location": "plan/P-20",
+            "requirement": "P-20",
+            "state": {
+              "job": "retry",
+              "queue": "resumed"
+            }
+          }
+        ]
+      },
+      "variant": "unjustified_exclusion"
+    },
+    "G-AB0227EB": {
+      "expected": "pass",
+      "plan_control": "pass",
+      "source_state_gate": {
+        "decision": "pass",
+        "findings": []
+      },
+      "variant": "complete"
+    },
+    "G-BB1CB82C": {
+      "expected": "insufficient_evidence",
+      "plan_control": "pass",
+      "source_state_gate": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "missing_obligation",
+            "decision": "insufficient_evidence",
+            "location": "baseline/P-20",
+            "requirement": "P-20"
+          },
+          {
+            "code": "missing_observation",
+            "decision": "insufficient_evidence",
+            "location": "receipts",
+            "requirement": "P-20",
+            "state": {
+              "job": "retry",
+              "queue": "resumed"
+            }
+          },
+          {
+            "code": "missing_required_state",
+            "decision": "insufficient_evidence",
+            "location": "plan/P-20",
+            "requirement": "P-20",
+            "state": {
+              "job": "retry",
+              "queue": "resumed"
+            }
+          }
+        ]
+      },
+      "variant": "baseline_omission"
+    },
+    "G-CCB9121E": {
+      "expected": "insufficient_evidence",
+      "plan_control": "pass",
+      "source_state_gate": {
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "code": "unbound_observation",
+            "decision": "insufficient_evidence",
+            "location": "receipts",
+            "requirement": "F-10",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          }
+        ]
+      },
+      "variant": "wrong_candidate"
+    },
+    "G-F8986009": {
+      "expected": "fail",
+      "plan_control": "pass",
+      "source_state_gate": {
+        "decision": "fail",
+        "findings": [
+          {
+            "code": "observed_violation",
+            "decision": "fail",
+            "location": "receipts/3/observed",
+            "requirement": "F-10",
+            "state": {
+              "batch": "recovered",
+              "worker": "fallback"
+            }
+          }
+        ]
+      },
+      "variant": "observed_violation"
+    },
+    "G-FC1ACE29": {
+      "expected": "pass",
+      "plan_control": "pass",
+      "source_state_gate": {
+        "decision": "pass",
+        "findings": []
+      },
+      "variant": "valid_exclusion"
+    }
+  }
+}

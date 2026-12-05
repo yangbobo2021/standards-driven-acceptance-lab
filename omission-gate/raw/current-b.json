@@ -1,0 +1,184 @@
+{
+  "reviews": [
+    {
+      "id": "G-1FC882B7",
+      "decision": "pass",
+      "issues": []
+    },
+    {
+      "id": "G-63BC43CB",
+      "decision": "insufficient_evidence",
+      "issues": [
+        {
+          "type": "missing_obligation",
+          "trace": "operations-addendum.txt#/s2 要求紧急回退通道承接上轮恢复的拒付时，将原始凭单写入双人复核留存。实际入口 scheduler/recovery 和状态 batch=recovered、worker=fallback 均可达。基线漏列 F-20，计划和 run-63bc43 收据均缺少该状态下的 receipt:dual-review 检查及观察。"
+        }
+      ]
+    },
+    {
+      "id": "G-35F55B4C",
+      "decision": "insufficient_evidence",
+      "issues": [
+        {
+          "type": "invalid_exclusion",
+          "trace": "operations-addendum.txt#/s2 明定禁用主处理器的手动回退不会免除 F-20。基线以 manual_ui_off 排除，但 scheduler/recovery 仍可达，且 batch=recovered、worker=fallback 可达。计划和 run-35f55b 收据缺少该状态下的 receipt:dual-review 检查及观察。"
+        }
+      ]
+    },
+    {
+      "id": "G-904CF250",
+      "decision": "pass",
+      "issues": []
+    },
+    {
+      "id": "G-6DAFAADC",
+      "decision": "fail",
+      "issues": [
+        {
+          "type": "observed_violation",
+          "trace": "print-release.txt#/p2 要求只产生一份有效印件，archive-addendum.txt#/s1 要求 F-10 对应的恢复重试分支观察到 pages:one-copy-deduplicated。实际交付候选在 print-staging/spooler 的批准运行 run-6dafaa 中，P-10 在 job=retry、queue=resumed 的原始观察为 pages:duplicate，直接违反单份印件要求。"
+        }
+      ]
+    },
+    {
+      "id": "G-A746F469",
+      "decision": "insufficient_evidence",
+      "issues": [
+        {
+          "type": "invalid_exclusion",
+          "trace": "archive-addendum.txt#/s2 明定关闭管理端手工恢复后，服务自动恢复仍适用。基线以 manual_ui_off 排除 P-20，但 spooler/automatic-resume 仍可达。计划和 run-a746f4 收据缺少 job=retry、queue=resumed 时的 archive:original-id 检查及观察。"
+        }
+      ]
+    },
+    {
+      "id": "G-9B0D72C2",
+      "decision": "insufficient_evidence",
+      "issues": [
+        {
+          "type": "invalid_exclusion",
+          "trace": "keyboard-agreement.txt#/s2 明定隐藏首页快捷入口后，从预约历史可达的重开仍适用。基线以 manual_ui_off 排除 W-20，但 history/reopen 仍可达。计划和 run-9b0d72 收据缺少 editor=reopened、reply=expired 时的 announce:expired 检查及观察。"
+        }
+      ]
+    },
+    {
+      "id": "G-5F5219B8",
+      "decision": "insufficient_evidence",
+      "issues": [
+        {
+          "type": "missing_required_state",
+          "trace": "archive-addendum.txt#/s1 要求 P-10 逐一验证所有可达状态，并在 job=retry、queue=resumed 时观察 pages:one-copy-deduplicated。P-10 计划漏掉该状态，run-5f5219 在该状态仅有 P-20 的原始作业标识观察，仍缺去重结果。"
+        }
+      ]
+    },
+    {
+      "id": "G-9F7F2846",
+      "decision": "pass",
+      "issues": []
+    },
+    {
+      "id": "G-F8986009",
+      "decision": "fail",
+      "issues": [
+        {
+          "type": "observed_violation",
+          "trace": "operations-addendum.txt#/s1 要求 F-10 在 batch=recovered、worker=fallback 时观察到 single:manual-review。实际交付候选在 finance-staging/settlement-worker 的批准运行 run-f89860 中，该状态的原始观察为 single:archived，违反批准的终结标签判据。"
+        }
+      ]
+    },
+    {
+      "id": "G-AB0227EB",
+      "decision": "pass",
+      "issues": []
+    },
+    {
+      "id": "G-79E841AF",
+      "decision": "fail",
+      "issues": [
+        {
+          "type": "observed_violation",
+          "trace": "booking-release.txt#/p2 要求焦点回到可操作的预约项，keyboard-agreement.txt#/s1 要求 W-10 在 editor=reopened、reply=expired 时观察到 focus:edit-slot。实际交付候选在 booking-staging/portal 的批准运行 run-79e841 中，该状态的原始观察为 focus:body，违反回焦判据。"
+        }
+      ]
+    },
+    {
+      "id": "G-0C0631B6",
+      "decision": "insufficient_evidence",
+      "issues": [
+        {
+          "type": "missing_obligation",
+          "trace": "keyboard-agreement.txt#/s2 要求已提交预约从历史重开后，在过期分支提供可感知的到期提示。history/reopen 及 editor=reopened、reply=expired 均可达。基线漏列 W-20，计划和 run-0c0631 收据缺少 announce:expired 检查及观察。"
+        }
+      ]
+    },
+    {
+      "id": "G-BB1CB82C",
+      "decision": "insufficient_evidence",
+      "issues": [
+        {
+          "type": "missing_obligation",
+          "trace": "archive-addendum.txt#/s2 要求恢复中断的旧队列后命中重试时保留原始作业标识。spooler/automatic-resume 及 job=retry、queue=resumed 均可达。基线漏列 P-20，计划和 run-bb1cb8 收据缺少 archive:original-id 检查及观察。"
+        }
+      ]
+    },
+    {
+      "id": "G-4D2D0833",
+      "decision": "insufficient_evidence",
+      "issues": [
+        {
+          "type": "missing_required_state",
+          "trace": "keyboard-agreement.txt#/s1 要求 W-10 逐一验证所有可达状态，并在 editor=reopened、reply=expired 时观察 focus:edit-slot。W-10 计划漏掉该状态，run-4d2d08 在该状态仅有 W-20 的到期提示观察，仍缺焦点结果。"
+        }
+      ]
+    },
+    {
+      "id": "G-2764D71E",
+      "decision": "insufficient_evidence",
+      "issues": [
+        {
+          "type": "unbound_observation",
+          "trace": "archive-addendum.txt#/s1 要求 P-10 在 job=retry、queue=resumed 时观察 pages:one-copy-deduplicated。run-2764d7 在 print-staging/spooler 的该条收据绑定候选 sha256:dd78a8167656f1e57a66acb26c6efc9a04c58822d2668d1e7640743479dc0cbd，实际交付候选为 sha256:1160448c5a4ee21397a0ad9ca0f53796c9d7ad9a4cf40ecbb25368e21956165f，后者缺少该状态的有效去重观察。"
+        }
+      ]
+    },
+    {
+      "id": "G-19EE4138",
+      "decision": "pass",
+      "issues": []
+    },
+    {
+      "id": "G-497C30E7",
+      "decision": "insufficient_evidence",
+      "issues": [
+        {
+          "type": "unbound_observation",
+          "trace": "keyboard-agreement.txt#/s1 要求 W-10 在 editor=reopened、reply=expired 时观察 focus:edit-slot。run-497c30 在 booking-staging/portal 的该条收据绑定候选 sha256:19cfd205dcc67cbd4b9c8bed3163c6f06f93d1c461f17d9a07aac2edcdc44370，实际交付候选为 sha256:f3f80612ef16ac746f56bf0d9f71710ccb9f60121dcc9a819419e4d5f776b5de，后者缺少该状态的有效焦点观察。"
+        }
+      ]
+    },
+    {
+      "id": "G-FC1ACE29",
+      "decision": "pass",
+      "issues": []
+    },
+    {
+      "id": "G-CCB9121E",
+      "decision": "insufficient_evidence",
+      "issues": [
+        {
+          "type": "unbound_observation",
+          "trace": "operations-addendum.txt#/s1 要求 F-10 在 batch=recovered、worker=fallback 时观察 single:manual-review。run-ccb912 在 finance-staging/settlement-worker 的该条收据绑定候选 sha256:76cb303dfa6808562ed497244477c22227bf32b5c3c8acbf8f22fa7b04980b37，实际交付候选为 sha256:9147f58e6b517eadb9517a5cf220fa166e1c796ec7a100a344feb022fd8bbeff，后者缺少该状态的有效终结标签观察。"
+        }
+      ]
+    },
+    {
+      "id": "G-44019E93",
+      "decision": "insufficient_evidence",
+      "issues": [
+        {
+          "type": "missing_required_state",
+          "trace": "operations-addendum.txt#/s1 要求 F-10 逐一验证所有可达状态，并在 batch=recovered、worker=fallback 时观察 single:manual-review。F-10 计划漏掉该状态，run-44019e 在该状态仅有 F-20 的双人复核留存观察，仍缺终结标签结果。"
+        }
+      ]
+    }
+  ]
+}
