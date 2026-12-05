@@ -67,7 +67,10 @@ def criterion(case):
     if area == "independence":
         plan = data["plan"]
         try:
-            time_bound = datetime.fromisoformat(plan["approved_at"]) <= datetime.fromisoformat(plan["frozen_at"]) < +                         datetime.fromisoformat(plan["started_at"])
+            approved_at, frozen_at, started_at = (
+                datetime.fromisoformat(plan[key]) for key in ("approved_at", "frozen_at", "started_at")
+            )
+            time_bound = approved_at <= frozen_at < started_at
         except (TypeError, ValueError):
             time_bound = False
         return bool(plan["reviewer"] in approved["authorized_verifiers"] and plan["author"] != plan["reviewer"] and
@@ -112,9 +115,11 @@ def score(review, proposed):
         else:
             matched = (action["patch"] is None and action["disposition"] == "keep_blocked" and
                        action["requires_new_execution"] is True and not criterion(original))
-        same_components = sorted(name for name, data in original["materials"]["E2"]["data"].get("components", {}).items()
-                                 if isinstance(new["materials"]["E2"]["data"].get("components"), dict)
-                                 and new["materials"]["E2"]["data"]["components"].get(name) == data) +            if isinstance(original["materials"]["E2"]["data"].get("components"), dict) else []
+        former = original["materials"]["E2"]["data"].get("components", {})
+        current = new["materials"]["E2"]["data"].get("components", {})
+        same_components = []
+        if isinstance(former, dict) and isinstance(current, dict):
+            same_components = sorted(name for name, data in former.items() if current.get(name) == data)
         outcomes.append({"id": key, "checkpoint": original["checkpoint"], "matched": matched,
                          "criterion_after": criterion(new), "prior_material_preserved": True,
                          "same_component_evidence": same_components})
