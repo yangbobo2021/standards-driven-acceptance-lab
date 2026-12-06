@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[从需求模型生成必验项](model-derived-acceptance/REPORT.md)在冻结覆盖分母后生成十五个新缺陷，比较单次转移、输入组合和连续序列，并复现完整覆盖仍可能漏报的反例。
+
 [普通交付与 DO-178C Level A 选定目标对照](assurance-level-contrast/REPORT.md)用同一台架模块的六个突变比较真实缺陷发现、证据阻断与原生 MC/DC 的覆盖边界。
 
 [等级门槛正式接入复跑](assurance-level-contrast/skill-integration/REPORT.md)用原六个缺陷验证授权目标和绑定证据，补测关键状态组合与连续运行，并重新检验普通交付。
