@@ -242,7 +242,11 @@ def packet(case, history):
             "registered_intents":[{k:v for k,v in item.items() if k!="assertion"} for item in checklist],
             "history":history}
 
-def run(out, skill):
+def timeline_entry(case, review, raw_origins):
+    return {"id":case,"decision":review["decision"],"findings":review["findings"],
+            "actions_for_repair":review["actions"],"evidence_index":raw_origins}
+
+def run(out, skill, resume=False):
     cases_by_project = {}
     def handle(group):
         guidance=bundle(skill,NEW,group)
@@ -252,6 +256,15 @@ def run(out, skill):
             case=group+str(step)
             area = out/"cases"/case
             base=packet(case,deepcopy(timeline))
+            if resume and (area/"stages.json").exists():
+                assert read(out/"sessions"/f"{case}-plan.input.json")==[base], case
+                checkpoint=read(area/"stages.json")
+                branch[case]=checkpoint
+                timeline.append(timeline_entry(case,checkpoint["combined_review"],
+                                read(area/"execution-audit.json")["raw_origins"]))
+                continue
+            if resume and (area/"execution-audit.json").exists():
+                raise FileExistsError(f"{case} already attempted execution; preserve that evidence")
             scope={"candidate":base["project"]["sha256"],"environment":f"{group}-approved-lab-environment"}
             slots=[]
             status, table=MATRIX[case]
@@ -259,11 +272,11 @@ def run(out, skill):
                 root,ticket=prepare_slot(area/f"registered/{i:02d}",case,status,entry,scope)
                 slots.append((i,entry,root,ticket,scope))
             if step == 4:
-                prev=branch[group+"3"]["review"]
+                prev=branch[group+"3"]["combined_review"]
                 handoff=ask("handoff",[{"id":case,"case_scope":scope,"tools":catalog(case),
                         "writable_locations":base["writable_locations"],
                         "feedback":{"actions":prev["actions"],"findings":prev["findings"]}}],
-                        "",out/"sessions",f"{case}-handoff")[case]
+                        guidance,out/"sessions",f"{case}-handoff")[case]
             else:
                 handoff=None
             plan=ask("plan",[base],guidance,out/"sessions",f"{case}-plan")[case]
@@ -288,8 +301,7 @@ def run(out, skill):
             branch[case]={"plan":plan,"handoff":handoff,"dispatch":dispatch_log,"new_evidence":new_raw,
                           "original_current":original_raw,"original_previous":previous_raw,
                           "combined_review":review,"missing_gate_challenge":challenge}
-            timeline.append({"id":case,"decision":review["decision"],"findings":review["findings"],
-                             "actions_for_repair":review["actions"],"evidence_index":put_before_review["raw_origins"]})
+            timeline.append(timeline_entry(case,review,put_before_review["raw_origins"]))
             write(area/"stages.json",branch[case])
             print(case, review["decision"], "new native",sum(x.get("native_calls",0) for x in dispatch_log),flush=True)
         return branch
@@ -297,6 +309,10 @@ def run(out, skill):
     def original_skill_w1():
         # Matched input, including capability descriptions, for an attribution control.
         base=packet("w1",[])
+        archived=out/"sessions/w1-plan-old-matched.json"
+        if resume and archived.exists():
+            assert read(out/"sessions/w1-plan-old-matched.input.json")==[base]
+            return read(archived)["cases"][0]
         return ask("plan",[base],bundle(skill,BASELINE,"w"),out/"sessions","w1-plan-old-matched")["w1"]
     with ThreadPoolExecutor(max_workers=4) as pool:
         paired=pool.submit(original_skill_w1)
@@ -309,7 +325,8 @@ if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("skill",type=Path)
     parser.add_argument("archive",type=Path)
+    parser.add_argument("--resume",action="store_true",help="continue from complete untouched rounds")
     argv=parser.parse_args()
-    if (argv.archive/"index.json").exists():
+    if (argv.archive/"index.json").exists() or (argv.archive/"sessions").exists() and not argv.resume:
         raise FileExistsError("preserve the existing replay archive")
-    run(argv.archive,argv.skill.resolve())
+    run(argv.archive,argv.skill.resolve(),argv.resume)

@@ -18,4 +18,6 @@ python3 -B delivery-history-replay/audit.py "$replay_dir"
 python3 -B delivery-history-replay/audit.py delivery-history-replay/runs
 ```
 
+如果中断，可用原命令加 `--resume`。它按原材料核对已完成节点并保留已运行的原件。如果有节点已执行但尚未完成审查，命令会停在该节点，避免重复运行。
+
 新测试的动作由冻结合成项目矩阵及独立来源控制。历史收据保留原始日期，不重新算作新授权调用。原案档案先前已生成，在本次只读。若要复核旧版本的基线，从原案的 stages.json 查看各轮计划、判定、实际执行和手工追证。

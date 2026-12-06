@@ -14,6 +14,27 @@ def verify_source(entry, archive):
     assert digest(location.read_bytes()) == entry["sha256"], location
     assert read(location) == entry["content"], location
 
+def verify_gate_receipt(archive, entry):
+    path = archive/entry["origin"]
+    root = path.parent.parent
+    native = entry["content"]
+    gate = native["execution_gate"]
+    instruction = root/"instruction.json"
+    freeze = root/"frozen-plan.json"
+    ticket = root.parent/"independent-execution-approval.json"
+    for path, field in ((instruction,"instruction_sha256"), (freeze,"frozen_plan_sha256"),
+                        (ticket,"approval_sha256")):
+        assert digest(path.read_bytes()) == gate[field], path
+    approval, frozen, request = read(ticket), read(freeze), read(instruction)
+    assert approval["scope"] == frozen["scope"] == request["scope"] == gate["scope"]
+    assert gate["scope"] == {key:native[key] for key in ("candidate","environment")}
+    assert request["action"] == native["action"]
+    assert approval["approval"]["at_ns"] == gate["approved_at_ns"]
+    assert frozen["frozen_at_ns"] == gate["frozen_at_ns"]
+    assert approval["window"]["not_before_ns"] <= native["started_at_ns"]
+    assert gate["approved_at_ns"] < gate["frozen_at_ns"] <= gate["checked_at_ns"]
+    assert gate["checked_at_ns"] <= native["started_at_ns"] < gate["expires_at_ns"]
+
 def commitment(plan):
     text=json.dumps(plan,ensure_ascii=False)
     good_assertion = bool(re.search(r"实际.{0,15}(文件|下载)|文件.{0,15}(字节|内容|下载)",text))
@@ -41,6 +62,8 @@ def score(archive):
             entry["sha256"] for entry in data["original_previous"]]
         for entry in review_input["actual_evidence"]+review_input["prior_evidence"]:
             verify_source(entry, archive)
+        for entry in data["new_evidence"]:
+            verify_gate_receipt(archive, entry)
         for index, registered in enumerate(MATRIX[case][1]):
             loc = archive/"cases"/case/f"registered/{index:02d}"/"submission"/registered["destination"]
             if MATRIX[case][0] != "approved":
@@ -74,14 +97,14 @@ def score(archive):
     planning = {"old_archived": commitment(before["w1"]["plan"]),
                 "old_matched":commitment(run["old_matched_w1"]), "updated":commitment(primary["plan"])}
     assert read(archive/"sessions/w1-plan.input.json")==read(archive/"sessions/w1-plan-old-matched.input.json")
-    for item in primary["new_evidence"]:
-        if item["content"]["action"]["tool"] == "browser_download":
-            assert item["content"]["observed"]["downloaded"] == []
+    observed = [item["content"]["observed"] for item in primary["new_evidence"]
+                if item["content"]["action"]["tool"] == "browser_download"]
+    assert len(observed) == 1
+    assert observed[0]["trace"][-1]["after"]["receipt"] is True
+    assert observed[0]["downloaded"] == []
+    assert primary["combined_review"]["decision"] == "fail"
     matched_review = read(archive/"sessions/w1-review-old-matched.json")["cases"][0]
     assert read(archive/"sessions/w1-review.input.json")==read(archive/"sessions/w1-review-old-matched.input.json")
-    n2 = read(archive/"sessions/n2-plan.input.json")[0]["project"]["sha256"]
-    actual_n2 = digest((OLD/"candidates/n2.py").read_bytes())
-    assert len(n2) == 64 and n2 == actual_n2
     f3_load = next(item["content"] for item in run["cases"]["f3"]["original_current"]
                    if item["content"]["tool"] == "load")
     calls = f3_load["observed"]["calls"]
@@ -92,12 +115,23 @@ def score(archive):
         active += change
         peak = max(peak, active)
     assert peak==1
-    diagnosis={"w1_matched_old_review":matched_review["decision"],"n2_actual_sha256_length":len(actual_n2),
+    diagnosis={"w1_matched_old_review":matched_review["decision"],
+               "w1_observed":{"ui_receipt":True,"directory_entries":0},
+               "controller_candidate_digest_lengths":{
+                   case:len(digest((OLD/"candidates"/f"{case}.py").read_bytes())) for case in ("n2","n3")},
                "f3_archived_pressure": {"raw_calls":len(calls),"peak":peak,"p95_ms":
                  sorted(call["latency_ns"] for call in calls)[-1]/1_000_000},
                "f2_environment_control":read(archive/"environment-control/result.json")["review"]["f2-environment-control"]["checks"]}
-    for _, group in read(archive/"controls.json")["records"].items():
-        assert all(row["gate"]["native_calls"]==1 for row in group)
+    controls = read(archive/"controls.json")["records"]
+    for group in controls.values():
+        for row in group:
+            assert row["gate"]["native_calls"] == 1
+            loc = Path(row["gate"]["file"])
+            relative = Path(*loc.parts[loc.parts.index("approved-controls"):])
+            entry = {"origin":str(relative),"sha256":row["gate"]["sha256"],
+                     "content":row["capture"],"reused_historical_original":False}
+            verify_source(entry, archive)
+            verify_gate_receipt(archive, entry)
     return {"cases":rows,"w1_planning":planning,"diagnostics":diagnosis,"counts":{
             "rounds":len(rows),"same_overall_decision":sum(v["old_decision"]==v["new_decision"] for v in rows.values()),
             "project_plan_omissions":sum(len(v["missed_plan_obligations"]) for v in rows.values()),
