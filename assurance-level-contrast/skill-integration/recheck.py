@@ -1,6 +1,7 @@
 """Run the frozen bench mutations through the mandatory software assurance release gate."""
 import argparse
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -90,7 +91,11 @@ def approval_metadata(root, record, approval, campaign, checks, contract, fault)
           "expected": expected, "observed": observed, "state": state,
     } for req, (state, expected, observed) in checks.items()}})
     (root / "llvm-summary.txt").write_text(campaign["native_mcdc"]["report"], encoding="utf-8")
-    (root / "llvm-vectors.txt").write_text(campaign["native_mcdc"]["vectors"], encoding="utf-8")
+    vectors = campaign["native_mcdc"]["vectors"]
+    if fault == "bad_vector_mapping":
+        vectors, replacements = re.subn(r"(C1-Pair: covered: \()\d+(,\d+\))", r"\g<1>999\2", vectors, count=1)
+        assert replacements == 1
+    (root / "llvm-vectors.txt").write_text(vectors, encoding="utf-8")
     for name in ("assurance-captures.json", "campaign-evidence.json", "llvm-summary.txt", "llvm-vectors.txt"):
         approval["captures"][name] = digest(root / name)
     record["software_assurance"] = level_header
@@ -214,6 +219,8 @@ def binding_controls(trial, binary, ordinary, high):
     thin = {**high, "native_mcdc": ordinary["native_mcdc"]}
     check("native_coverage_summary_overrules_all_green", thin, "LLVM MC/DC covers 2/5",
           fault="ordinary_coverage_as_full")
+    check("mcdc_pair_with_unknown_vector", high, "native MC/DC pair references an unknown vector",
+          fault="bad_vector_mapping")
     split = {**high, "cases": dict(high["cases"])}
     vectors = high["cases"][M6]["vectors"]
     # Execute each vector in a new process and preserve the number of launches as raw evidence.
