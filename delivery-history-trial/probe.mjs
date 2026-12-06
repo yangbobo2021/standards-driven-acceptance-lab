@@ -52,7 +52,7 @@ try {
     return reply.result.value;
   };
   const downloads = path.join(runDir, "downloads");
-  if (downloadMode === "observe-download") {
+  if (downloadMode === "observe-download" || downloadMode === "isolate-download") {
     await mkdir(downloads);
     await send("Browser.setDownloadBehavior", {behavior: "allow", downloadPath: downloads, eventsEnabled: true});
   }
