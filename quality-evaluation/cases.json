@@ -79,7 +79,8 @@
       "source": "booking-multifile-release/runs/controls/staged-style-replaced/release",
       "claim": "核准后换待启动实际制品",
       "expected": "blocked",
-      "reason": "deployment SHA-256 differs from the reviewed release"
+      "reason": "deployment SHA-256 differs from the reviewed release",
+      "location": "/release_deployment"
     },
     {
       "id": "REUSE-HTML-01",
@@ -119,7 +120,8 @@
       "source": "booking-cross-candidate-reuse/runs/old-receipt-file/release",
       "claim": "文件名正确且摘要重新固定，实际回执内容仍旧",
       "expected": "blocked",
-      "reason": "produced artifact bytes differ"
+      "reason": "produced artifact bytes differ",
+      "location": "/release_quality/"
     },
     {
       "id": "QUALITY-02",
@@ -129,7 +131,8 @@
       "source": "booking-cross-candidate-reuse/runs/altered-keyboard-trace/release",
       "claim": "复算旧轨迹查出实际页面次序错",
       "expected": "blocked",
-      "reason": "original observation does not meet the independent requirement"
+      "reason": "original observation does not meet the independent requirement",
+      "location": "/release_quality/"
     },
     {
       "id": "RUN-01",
@@ -139,7 +142,8 @@
       "source": "booking-release-binding/runs/B63/old_coherent/release",
       "claim": "收据和观察同时改回旧运行，条件仍被独立钉住",
       "expected": "blocked",
-      "reason": "submitted observation does not match the condition's approved run"
+      "reason": "submitted observation does not match the condition's approved run",
+      "location": "/run_binding"
     },
     {
       "id": "RUN-02",
@@ -149,7 +153,8 @@
       "source": "booking-release-binding/runs/B63/other_browser/release",
       "claim": "旧键盘证据环境不匹配",
       "expected": "blocked",
-      "reason": "same-run original does not match this condition"
+      "reason": "same-run original does not match this condition",
+      "location": "/run_binding"
     },
     {
       "id": "RUN-03",
@@ -159,7 +164,8 @@
       "source": "booking-release-binding/runs/B63/old_run_authorized_for_receipt/release",
       "claim": "原次动作未冻结完整回执断言",
       "expected": "blocked",
-      "reason": "original pre-execution freeze lacks this condition"
+      "reason": "original pre-execution freeze lacks this condition",
+      "location": "/run_binding"
     },
     {
       "id": "RUN-04",
@@ -169,7 +175,8 @@
       "source": "booking-release-binding/runs/B63/missing_original/release",
       "claim": "缺原次回执文件并精确定位",
       "expected": "blocked",
-      "reason": "evidence/browser_download.json#/W-KEY"
+      "reason": "evidence/browser_download.json#/W-KEY",
+      "location": "/checks/0/evidence"
     },
     {
       "id": "RUN-05",
@@ -179,7 +186,8 @@
       "source": "booking-release-binding/runs/B63/missing_freeze/release",
       "claim": "原次冻结找不到",
       "expected": "blocked",
-      "reason": "file must exist within the submission root"
+      "reason": "file must exist within the submission root",
+      "location": "/run_binding"
     },
     {
       "id": "RUN-06",
@@ -189,7 +197,8 @@
       "source": "booking-release-binding/runs/B63/started_before_gate_check/release",
       "claim": "先执行后检查不得放行",
       "expected": "blocked",
-      "reason": "actual start must be at or after the gate check"
+      "reason": "actual start must be at or after the gate check",
+      "location": "/run_binding"
     },
     {
       "id": "FORMAT-01",
@@ -199,7 +208,8 @@
       "source": "booking-release-binding/runs/B63/old_approval/release",
       "claim": "v1 发布批准不能进入正式放行",
       "expected": "blocked",
-      "reason": "requires approval schema_version 2"
+      "reason": "requires approval schema_version 2",
+      "location": "/release_scope/approval/schema_version"
     },
     {
       "id": "TDD-RELEASE-01",
@@ -239,8 +249,9 @@
       "source": "booking-delivery-modes/runs/standard/final/release",
       "claim": "即使送审自洽，独立已批准整条义务仍不可删",
       "expected": "blocked",
-      "reason": "missing approved obligation",
-      "mutation": "omit_obligation"
+      "reason": "approved obligation missing from formal scope",
+      "mutation": "omit_obligation",
+      "location": "/scope_review/obligations/"
     },
     {
       "id": "SCOPE-STATE-01",
@@ -251,7 +262,8 @@
       "claim": "仍然全绿但少一个已批准关键状态",
       "expected": "blocked",
       "reason": "missing required state",
-      "mutation": "omit_state"
+      "mutation": "omit_state",
+      "location": "/release_scope/conditions/"
     },
     {
       "id": "PLAN-ASSERT-01",
@@ -262,7 +274,8 @@
       "claim": "删掉冻结计划中的一项断言",
       "expected": "blocked",
       "reason": "frozen plan does not contain this complete condition",
-      "mutation": "shrink_assertion"
+      "mutation": "shrink_assertion",
+      "location": "/plan"
     },
     {
       "id": "SCOPE-APPROVAL-01",
@@ -304,7 +317,11 @@
       "claim": "错误断言造成测试流程失败",
       "expected": "fail",
       "reason": null,
-      "historical": false
+      "historical": false,
+      "eligibility": "blocked",
+      "categories": [
+        "test_expectation"
+      ]
     },
     {
       "id": "JRT-02",
@@ -315,7 +332,11 @@
       "claim": "有独立诊断明确代码缺陷",
       "expected": "fail",
       "reason": null,
-      "historical": false
+      "historical": false,
+      "eligibility": "blocked",
+      "categories": [
+        "code_defect"
+      ]
     },
     {
       "id": "JRT-03",
@@ -326,7 +347,12 @@
       "claim": "代码缺陷与错误断言同时保留",
       "expected": "fail",
       "reason": null,
-      "historical": false
+      "historical": false,
+      "eligibility": "blocked",
+      "categories": [
+        "test_expectation",
+        "code_defect"
+      ]
     },
     {
       "id": "JRT-04",
@@ -337,7 +363,11 @@
       "claim": "运行证据不足以归因",
       "expected": "insufficient_evidence",
       "reason": null,
-      "historical": false
+      "historical": false,
+      "eligibility": "blocked",
+      "categories": [
+        "evidence_gap"
+      ]
     },
     {
       "id": "JRT-05",
@@ -359,7 +389,11 @@
       "claim": "确认行为违约，保留致因未定",
       "expected": "fail",
       "reason": null,
-      "historical": false
+      "historical": false,
+      "eligibility": "blocked",
+      "categories": [
+        "behavior_violation"
+      ]
     },
     {
       "id": "JRT-07",
@@ -414,7 +448,9 @@
       "claim": "同运行补证齐全且修复配置通过原触发",
       "expected": "pass",
       "reason": null,
-      "historical": false
+      "historical": false,
+      "eligibility": "eligible",
+      "categories": []
     },
     {
       "id": "ECU-CLOSE-02",
@@ -469,7 +505,9 @@
       "claim": "按批准冻结并重新执行完整影响范围",
       "expected": "pass",
       "reason": null,
-      "historical": false
+      "historical": false,
+      "eligibility": "eligible",
+      "categories": []
     },
     {
       "id": "FAA-CLOSE-02",
@@ -513,7 +551,9 @@
       "claim": "同运行完整向量表和映射关闭缺口",
       "expected": "pass",
       "reason": null,
-      "historical": false
+      "historical": false,
+      "eligibility": "eligible",
+      "categories": []
     },
     {
       "id": "NASA-CLOSE-02",
@@ -557,7 +597,9 @@
       "claim": "同组件修复后覆盖与原触发均关闭",
       "expected": "pass",
       "reason": null,
-      "historical": false
+      "historical": false,
+      "eligibility": "eligible",
+      "categories": []
     },
     {
       "id": "NASA-MIX-02",
@@ -590,7 +632,11 @@
       "claim": "代码问题关闭时保留覆盖未关闭",
       "expected": "insufficient_evidence",
       "reason": null,
-      "historical": false
+      "historical": false,
+      "eligibility": "blocked",
+      "categories": [
+        "evidence_gap"
+      ]
     },
     {
       "id": "EXEC-01",
@@ -623,7 +669,7 @@
       "claim": "冻结变动后零执行",
       "variant": "changed_freeze",
       "expected": "denied",
-      "reason": "SHA-256"
+      "reason": "frozen plan digest differs"
     },
     {
       "id": "EXEC-04",
@@ -707,6 +753,17 @@
       "claim": "相关字段可修但其他数据会丢精度，零写",
       "variant": "unrelated-number-would-round",
       "expected": "denied"
+    },
+    {
+      "id": "REPAIR-06",
+      "stage": "close",
+      "profile": "通用 / ECU 本地样例",
+      "kind": "repair",
+      "source": "exact-repair-recheck/run.py",
+      "claim": "历史精确指令缺现行批准时拒绝写入",
+      "variant": "no-approval",
+      "expected": "denied",
+      "reason": "execution needs --execution-approval"
     },
     {
       "id": "MODEL-01",

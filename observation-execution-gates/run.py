@@ -209,7 +209,7 @@ def release_controls(work, skill, candidates, native):
         runs[case] = {"result": result, "required_blocker": blocker, "original": capture, "verified": blocker is None}
     return runs
 
-def execution_controls(work, skill, candidates):
+def execution_controls(work, skill, candidates, selected=None):
     retest_results, repair_results = {}, {}
     actual_scope = {"candidate": digest(candidates/"n4.py"), "environment": "local-python-controller"}
     events = ["lock","retry","retry","retry","retry"]
@@ -218,6 +218,8 @@ def execution_controls(work, skill, candidates):
                                               "changed_freeze", "changed_instruction")),
                            ("material_copy", ("authorized", "no_approval", "same_clock", "changed_source"))):
         for variant in variants:
+            if selected is not None and (kind, variant) not in selected:
+                continue
             directory = work/f"{kind}-{variant}"
             root = directory/"submission"
             root.mkdir(parents=True)

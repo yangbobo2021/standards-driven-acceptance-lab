@@ -105,7 +105,7 @@ def positives(skill, fixtures, scratch):
     return result, root
 
 
-def negative_controls(skill, fixtures, scratch):
+def negative_controls(skill, fixtures, scratch, selected=None):
     tests = [
         ("material-only", ("target", "pointer", "E2"), "exact JSON Pointer"),
         ("dotted-field", ("target", "pointer", "E2.data.target"), "exact JSON Pointer"),
@@ -122,6 +122,8 @@ def negative_controls(skill, fixtures, scratch):
     ]
     results = []
     for label, change, diagnostic in tests:
+        if selected is not None and label not in selected:
+            continue
         root = scratch / label
         root.mkdir()
         proposal = deepcopy(fixtures[2])

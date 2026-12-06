@@ -1,0 +1,266 @@
+"""Run the current Skill against the versioned quality evaluation catalog."""
+import argparse
+from collections import Counter
+from dataclasses import dataclass, field
+from hashlib import sha256
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+import adapters
+from adapters import LAB, read, write
+
+
+HERE = Path(__file__).resolve().parent
+CATALOG = HERE / "cases.json"
+APPROVAL = "independent-approval.json"
+QUALITY = "quality.json"
+ARCHIVE_REVISION = "34dacd79bc65a54ed92241ee4da0c2219366b234"
+STAGES = ("scope", "deliverables", "plan", "take_evidence", "audit", "close")
+BATCHES = {"model": adapters.models}
+ISOLATED = {"execution": adapters.executions, "repair": adapters.repairs}
+
+
+def revision(path):
+    return subprocess.check_output(["git", "-C", str(path), "rev-parse", "HEAD"], text=True).strip()
+
+
+def require_clean(path):
+    if subprocess.check_output(["git", "-C", str(path), "status", "--porcelain"]):
+        raise ValueError("the Skill checkout must be clean before and after evaluation")
+
+
+def digest(path):
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def files(root):
+    return {path.relative_to(root).as_posix(): digest(path) for path in root.rglob("*") if path.is_file()}
+
+
+def process(skill, script, args, workspace):
+    command = [sys.executable, "-B", str(skill / "scripts" / script), *map(str, args)]
+    run = subprocess.run(command, capture_output=True, text=True, check=False, timeout=18)
+    return {"exit": run.returncode, "stdout": redact(run.stdout.strip(), skill, workspace),
+            "diagnostic": redact(run.stderr.strip(), skill, workspace)}
+
+
+def redact(text, skill, workspace):
+    for folder, name in ((workspace, "<work>"), (LAB, "<lab>"), (skill, "<skill>")):
+        text = text.replace(str(folder), name)
+    return text
+
+
+def alter_bundle(release, name):
+    if not name or name == "omit_approval":
+        return
+    root = release / "submission"
+    assessment = root / "review/assessment.json"
+    document = read(assessment)
+    if name == "shrink_assertion":
+        plan = root / "plan.json"
+        frozen = read(plan)
+        rule = next(row for row in frozen["conditions"].values() if row["requirement"] == "W-PATH")
+        del rule["expected"]["/focus_before"]
+        write(plan, frozen)
+        approval = read(release / APPROVAL)
+        approval["frozen_plan"]["sha256"] = digest(plan)
+        write(release / APPROVAL, approval)
+        return
+    if name == "omit_obligation":
+        document["scope_review"]["obligations"] = [row for row in document["scope_review"]["obligations"] if row["id"] != "W-KEY"]
+        document["checks"] = [row for row in document["checks"] if row["requirement"] != "W-KEY"]
+        document["release_scope"]["conditions"] = [row for row in document["release_scope"]["conditions"]
+                                                    if not row["id"].startswith("W-KEY-")]
+    elif name == "omit_state":
+        rows = document["release_scope"]["conditions"]
+        document["release_scope"]["conditions"] = [row for row in rows if row["id"] != "W-KEY-10564c426ed0"]
+    else:
+        raise ValueError(f"unknown release fixture mutation {name}")
+    write(assessment, document)
+
+
+def release_case(ctx, case):
+    source = LAB / case["source"]
+    root = ctx.scratch / case["id"]
+    shutil.copytree(source, root, ignore=shutil.ignore_patterns("verified*"))
+    mutation = case.get("mutation")
+    alter_bundle(root, mutation)
+    approved, contract, verified = root / APPROVAL, root / QUALITY, root / "verified"
+    args = [root / "submission", "--for-release", "--quality-contract", contract,
+            "--quality-contract-sha256", digest(contract), "--deployment-input", root / "staged",
+            "--verified-deployment", verified]
+    if mutation != "omit_approval":
+        args.extend(["--release-approval", approved, "--release-approval-sha256", digest(approved)])
+    seen = process(ctx.skill, "validate_assessment.py", args, ctx.scratch)
+    snapshot = verified / "payload"
+    if seen["exit"] == 0 and snapshot.is_dir() and files(snapshot) == files(root / "staged"):
+        outcome = "released"
+    elif seen["exit"] == 1 and not verified.exists() and seen["diagnostic"].startswith("/"):
+        outcome = "blocked"
+    else:
+        outcome = "unexpected"
+    return {**seen, "outcome": outcome, "snapshot": snapshot.is_dir()}
+
+
+def record_case(ctx, case):
+    source = case["source"]
+    record = read(LAB / source)
+    args = [LAB, "--record", source, "--historical-v1" if case["historical"] else "--record-only"]
+    if case["stage"] == "close":
+        args.extend(["--retest-for", record["retest"]["prior"]])
+    seen = process(ctx.skill, "validate_assessment.py", args, ctx.scratch)
+    decision = record["decision"]
+    if seen["exit"] == 0 and f"({decision})" in seen["stdout"]:
+        outcome = decision
+    elif seen["exit"] == 1 and seen["diagnostic"].startswith("/"):
+        outcome = "rejected-record"
+    else:
+        outcome = "unexpected"
+    return {**seen, "outcome": outcome, "eligibility": record.get("release_eligibility"),
+            "categories": [finding["category"] for finding in record.get("findings", []) if "category" in finding]}
+
+
+@dataclass
+class Evaluation:
+    skill: Path
+    scratch: Path
+    catalog: list
+    cache: dict = field(default_factory=dict)
+
+    def observe(self, case):
+        kind = case["kind"]
+        if kind == "release":
+            return release_case(self, case)
+        if kind == "record":
+            return record_case(self, case)
+        if kind == "profiles":
+            return adapters.profiles(self.skill)
+        if kind in ISOLATED:
+            work = self.scratch / case["id"]
+            work.mkdir()
+            return ISOLATED[kind](self.skill, work, [case])[case["variant"]]
+        work = self.scratch / kind
+        if kind in BATCHES:
+            if kind not in self.cache:
+                work.mkdir()
+                self.cache[kind] = BATCHES[kind](self.skill, work, [item for item in self.catalog if item["kind"] == kind])
+            return self.cache[kind][case["variant"]]
+        work.mkdir()
+        if kind == "tdd":
+            return adapters.tdd(work)
+        if kind == "browser":
+            return adapters.browser(self.skill, work)
+        raise ValueError(f"unknown case kind {kind}")
+
+
+def grade(case, seen):
+    checks = {"outcome": seen["outcome"] == case["expected"]}
+    if case.get("reason"):
+        checks["reason"] = case["reason"] in seen.get("diagnostic", "")
+    if case["kind"] == "release" and case.get("location"):
+        checks["location"] = case["location"] in seen["diagnostic"]
+    if case.get("historical"):
+        checks["historical_only"] = "attribution unchecked" in seen["stdout"]
+    elif case["kind"] == "record" and case["expected"] != "rejected-record":
+        checks["record_only"] = "technical release not evaluated" in seen["stdout"]
+        checks["eligibility"] = seen["eligibility"] == case["eligibility"]
+        checks["categories"] = seen["categories"] == case["categories"]
+    elif case["kind"] == "execution":
+        allowed = case["expected"] == "executed"
+        checks["actual_calls"] = seen["calls"] == int(allowed)
+        checks["exit"] = seen["exit"] == (0 if allowed else 2 if case["variant"] == "no_approval" else 1)
+        if allowed:
+            checks["outputs"] = seen["outputs"] == [False] * 5
+    elif case["kind"] == "repair":
+        if case["expected"] == "denied":
+            checks["no_write"] = seen.get("writes") == 0
+        else:
+            checks["one_write"] = len(seen.get("changed_fields", [])) == 1
+            checks["originals_retained"] = seen.get("originals_unchanged") is True
+            checks["retry_rejected"] = seen.get("retry_rejected") is True
+    return checks
+
+
+def load_catalog():
+    specification = read(CATALOG)
+    cases = specification["cases"]
+    ids = {case["id"] for case in cases}
+    if len(ids) != len(cases) or specification["schema"] != 1 or not cases:
+        raise ValueError("invalid catalog version or duplicate case ID")
+    for case in cases:
+        if case["stage"] not in STAGES or not (LAB / case["source"]).exists():
+            raise ValueError(f"case {case['id']} is missing a known stage or checked-in source")
+    return cases
+
+
+def evaluate(skill, cases):
+    require_clean(skill)
+    before = revision(skill)
+    records = {}
+    with TemporaryDirectory(prefix="skill-quality-") as directory:
+        ctx = Evaluation(skill, Path(directory).resolve(), cases)
+        for case in cases:
+            id = case["id"]
+            try:
+                seen = ctx.observe(case)
+                checks = grade(case, seen)
+                verdict = "pass" if all(checks.values()) else "fail"
+                records[id] = {"status": verdict, "checks": checks, "observed": seen}
+            except (OSError, RuntimeError, AssertionError, ImportError, KeyError, ValueError, subprocess.SubprocessError) as error:
+                records[id] = {"status": "error", "message": redact(f"{type(error).__name__}: {error}", skill, ctx.scratch)}
+            if records[id]["status"] != "pass":
+                print(f"{id}: {records[id]['status']}", file=sys.stderr)
+    require_clean(skill)
+    if revision(skill) != before:
+        raise ValueError("Skill revision changed during the evaluation")
+    stages = {stage: count([records[case["id"]] for case in cases if case["stage"] == stage]) for stage in STAGES}
+    kinds = {kind: count([records[case["id"]] for case in cases if case["kind"] == kind])
+             for kind in sorted({case["kind"] for case in cases})}
+    return {"schema": 1, "skill_revision": before, "catalog_sha256": digest(CATALOG),
+            "fixture_archive_revision": ARCHIVE_REVISION,
+            "harness_digests": {name: digest(HERE / name) for name in ("evaluate.py", "adapters.py")},
+            "totals": count(records.values()),
+            "by_stage": stages, "by_kind": kinds, "cases": records}
+
+
+def count(records):
+    totals = Counter(row["status"] for row in records)
+    return {status: totals[status] for status in ("pass", "fail", "error")}
+
+
+def compare(previous, current):
+    contract_fields = ("catalog_sha256", "fixture_archive_revision", "harness_digests")
+    if (any(previous[field] != current[field] for field in contract_fields)
+            or previous["cases"].keys() != current["cases"].keys()):
+        raise ValueError("compare identical case selections, fixtures and scoring rules")
+    comparable = lambda row: (row["status"], row.get("checks"), row.get("observed", {}).get("outcome"))
+    return [case for case, row in current["cases"].items() if comparable(previous["cases"][case]) != comparable(row)]
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("skill", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--compare", type=Path)
+    parser.add_argument("--reverse", action="store_true")
+    parser.add_argument("--kind", choices=("release", "record", "execution", "repair", "model", "tdd", "browser", "profiles"))
+    args = parser.parse_args()
+    if args.output.exists():
+        parser.error("choose a new output file to preserve previous runs")
+    if not __debug__:
+        parser.error("run the evaluation with Python assertions enabled")
+    cases = load_catalog()
+    if args.kind:
+        cases = [case for case in cases if case["kind"] == args.kind]
+    current = evaluate(args.skill.resolve(), list(reversed(cases)) if args.reverse else cases)
+    changes = []
+    if args.compare:
+        changes = compare(read(args.compare), current)
+        current["comparison"] = {"changed_cases": sorted(changes)}
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    write(args.output, current)
+    print(current["totals"])
+    sys.exit(int(bool(changes) or current["totals"]["fail"] > 0 or current["totals"]["error"] > 0))
