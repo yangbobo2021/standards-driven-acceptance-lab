@@ -1,10 +1,10 @@
 import {spawn} from "node:child_process";
-import {mkdir, mkdtemp, readFile, readdir, rm} from "node:fs/promises";
+import {copyFile, mkdir, mkdtemp, readFile, readdir, rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {pathToFileURL} from "node:url";
 import path from "node:path";
 
-const [browser, file, mode, limit, downloadMode] = process.argv.slice(2);
+const [browser, file, mode, limit, downloadMode, archiveDir] = process.argv.slice(2);
 const runDir = await mkdtemp(path.join(tmpdir(), "release-browser-"));
 const browserProc = spawn(browser, ["--headless", "--disable-gpu", "--no-first-run",
   "--remote-debugging-port=0", `--user-data-dir=${runDir}`, "about:blank"], {stdio: "ignore"});
@@ -80,8 +80,17 @@ try {
   if (downloadMode === "observe-download") {
     await sleep(350);
     outcome.downloaded = [];
-    for (const name of await readdir(downloads)) {
-      outcome.downloaded.push({name, contents: await readFile(path.join(downloads, name), "utf8")});
+    const entries = await readdir(downloads);
+    if (archiveDir) {
+      await mkdir(archiveDir, {recursive: false});
+    }
+    for (const name of entries) {
+      const source = path.join(downloads, name);
+      if (archiveDir) {
+        if (name.endsWith(".crdownload")) throw Error("download is incomplete");
+        await copyFile(source, path.join(archiveDir, name));
+      }
+      outcome.downloaded.push({name, contents: await readFile(source, "utf8")});
     }
   }
   console.log(JSON.stringify(outcome));
