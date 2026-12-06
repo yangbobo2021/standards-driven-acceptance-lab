@@ -4,7 +4,7 @@ import {tmpdir} from "node:os";
 import {pathToFileURL} from "node:url";
 import path from "node:path";
 
-const [browser, file, mode, limit, downloadMode, archiveDir] = process.argv.slice(2);
+const [browser, file, mode, limit, downloadMode, archiveDir, bookingId] = process.argv.slice(2);
 const runDir = await mkdtemp(path.join(tmpdir(), "release-browser-"));
 const browserProc = spawn(browser, ["--headless", "--disable-gpu", "--no-first-run",
   "--remote-debugging-port=0", `--user-data-dir=${runDir}`, "about:blank"], {stdio: "ignore"});
@@ -58,6 +58,7 @@ try {
   }
   const url = pathToFileURL(file);
   url.searchParams.set("profile", mode);
+  if (bookingId) url.searchParams.set("booking", bookingId);
   await send("Page.navigate", {url: url.href});
   let current;
   for (let i = 0; i < 80 && !current; i++) {

@@ -1,0 +1,17 @@
+{
+  "W-PATH": {
+    "promise": "四组 Tab、Space 可完成预约流程并激活下载按钮。",
+    "pages": ["slot", "details", "confirm", "done", "done"],
+    "focus_before": ["action", "action", "action", "action"]
+  },
+  "W-KEY": {
+    "promise": "下载的 receipt.txt 包含本次预约编号的确切 UTF-8 字节；未传编号时保留原示例行为。",
+    "filename": "receipt.txt",
+    "samples": [
+      {"case": "default", "booking": null, "text": "BOOKED-001"},
+      {"case": "booking-002", "booking": "BOOKED-002", "text": "BOOKED-002"},
+      {"case": "booking-527", "booking": "BOOKED-527", "text": "BOOKED-527"}
+    ]
+  },
+  "order": "开发循环用于验证实现。正式采信执行时，先独立批准目标、指令与判据，再冻结，随后在窗口内启动。回执的编号绑定是项目义务；可访问性检查仅覆盖本预约的完整键盘路径。"
+}
