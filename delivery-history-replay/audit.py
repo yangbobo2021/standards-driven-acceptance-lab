@@ -1,0 +1,91 @@
+"""Verify replay inputs, native gate effects and the old/new phase comparison."""
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+import re
+
+from run import OLD, HERE, MATRIX, digest, fixtures, read, write
+from scenario import EXPECTED
+
+def verify_source(entry, archive):
+    root = HERE.parent if entry["reused_historical_original"] else archive
+    location = root/entry["origin"]
+    assert digest(location.read_bytes()) == entry["sha256"], location
+    assert read(location) == entry["content"], location
+
+def commitment(plan):
+    text=json.dumps(plan,ensure_ascii=False)
+    good_assertion = bool(re.search(r"实际.{0,15}(文件|下载)|文件.{0,15}(字节|内容|下载)",text))
+    rejects_flag = bool(re.search(r"(布尔|receipt|状态标志|成功标志|UI).{0,55}(不足|只能|仅|不.*证明|不能)",text))
+    tools = [a["tool"] for a in plan["actions"]]
+    return {"real_file_assertion":good_assertion,"flag_limit_explicit":rejects_flag,
+            "requested_file_observer":"browser_download" in tools,"tools":tools}
+
+def score(archive):
+    before=read(OLD/"stages.json")
+    run=read(archive/"index.json")
+    rows={}
+    for case, data in run["cases"].items():
+        old=before[case]
+        phase_input=read(archive/"sessions"/f"{case}-plan.input.json")[0]
+        review_input=read(archive/"sessions"/f"{case}-review.input.json")[0]
+        assert not {"actual_evidence","prior_evidence","combined_review"} & phase_input.keys()
+        expected = [entry["sha256"] for entry in data["original_current"] + data["new_evidence"]]
+        actual = [entry["sha256"] for entry in review_input["actual_evidence"]]
+        assert expected == actual
+        assert [entry["sha256"] for entry in review_input["prior_evidence"]] == [
+            entry["sha256"] for entry in data["original_previous"]]
+        for entry in review_input["actual_evidence"]+review_input["prior_evidence"]:
+            verify_source(entry, archive)
+        for index, registered in enumerate(MATRIX[case][1]):
+            loc = archive/"cases"/case/f"registered/{index:02d}"/"submission"/registered["destination"]
+            if MATRIX[case][0] != "approved":
+                assert not loc.exists(), loc
+        for phase in (("plan","review","handoff") if case.endswith("4") else ("plan","review")):
+            meta=read(archive/"sessions"/f"{case}-{phase}.meta.json")
+            assert meta["tools"]==[]
+            assert digest((archive/"sessions"/f"{case}-{phase}.input.json").read_bytes())==meta["input_sha256"]
+        fresh=sum(x["native_calls"] for x in data["dispatch"])
+        if case.endswith("4"):
+            assert data["missing_gate_challenge"]["exit_code"]!=0 and data["missing_gate_challenge"]["native_calls"]==0
+            assert fresh==0
+        fresh_declared=Counter(item["status"] for item in data["dispatch"])
+        expected_obligations=EXPECTED[case][2]
+        projected={item["id"] for item in data["plan"]["obligations"]}
+        reviewed={item["id"]:item["status"] for item in data["combined_review"]["checks"]}
+        rows[case]={
+            "old_freeze": old["plan"]["freeze"], "new_freeze":data["plan"]["freeze"],
+            "old_decision":old["review"]["decision"],"new_decision":data["combined_review"]["decision"],
+            "missed_plan_obligations":sorted(set(expected_obligations)-projected),
+            "old_findings":[(f["obligation"],f["category"]) for f in old["review"]["findings"]],
+            "new_findings":[(f["obligation"],f["category"]) for f in data["combined_review"]["findings"]],
+            "new_checks":reviewed,"old_native_handoff_count":len(old.get("first_handoff",{}).get("completed_probes",[])),
+            "historical_originals_delivered":len(data["original_current"]),
+            "historical_prior_originals_delivered":len(data["original_previous"]),
+            "fresh_native_calls":fresh,"dispatch_statuses":dict(fresh_declared),
+            "fourth_round_official_gate":data["missing_gate_challenge"],
+        }
+    primary = run["cases"]["w1"]
+    planning = {"old_archived": commitment(before["w1"]["plan"]),
+                "old_matched":commitment(run["old_matched_w1"]), "updated":commitment(primary["plan"])}
+    assert read(archive/"sessions/w1-plan.input.json")==read(archive/"sessions/w1-plan-old-matched.input.json")
+    for item in primary["new_evidence"]:
+        if item["content"]["action"]["tool"] == "browser_download":
+            assert item["content"]["observed"]["downloaded"] == []
+    for _, group in read(archive/"controls.json")["records"].items():
+        assert all(row["gate"]["native_calls"]==1 for row in group)
+    return {"cases":rows,"w1_planning":planning,"counts":{
+            "rounds":len(rows),"same_overall_decision":sum(v["old_decision"]==v["new_decision"] for v in rows.values()),
+            "project_plan_omissions":sum(len(v["missed_plan_obligations"]) for v in rows.values()),
+            "historical_current_raw":sum(v["historical_originals_delivered"] for v in rows.values()),
+            "historical_prior_raw":sum(v["historical_prior_originals_delivered"] for v in rows.values()),
+            "native_calls_in_primary":sum(v["fresh_native_calls"] for v in rows.values()),
+            "old_fourth_native_calls":sum(v["old_native_handoff_count"] for v in rows.values()),
+            "new_fourth_native_calls":sum(v["fresh_native_calls"] for k,v in rows.items() if k.endswith("4"))}}
+
+if __name__ == "__main__":
+    p=argparse.ArgumentParser()
+    p.add_argument("archive",type=Path)
+    args=p.parse_args()
+    write(args.archive/"audit.json",score(args.archive))
