@@ -1,0 +1,1447 @@
+{
+  "groups": {
+    "assurance-level-contrast": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "assurance-level-contrast/DESIGN.md",
+        "assurance-level-contrast/REPORT.md",
+        "assurance-level-contrast/skill-integration/DESIGN.md",
+        "assurance-level-contrast/skill-integration/REPORT.md"
+      ],
+      "reason": "正式等级旧夹具缺新版条件运行绑定，保留原始覆盖和等级实验，FAA 程序关闭由新版报告覆盖",
+      "representative": "FAA-CLOSE-01",
+      "result_material": [
+        "assurance-level-contrast/results.json",
+        "assurance-level-contrast/skill-integration/results.json",
+        "assurance-level-contrast/summary.json"
+      ],
+      "source": "assurance-level-contrast",
+      "status": "retired",
+      "tracked_files": 12
+    },
+    "booking-cross-candidate-reuse": {
+      "active_source_cases": [
+        "REUSE-HTML-01",
+        "REUSE-HTML-02",
+        "REUSE-HTML-03",
+        "QUALITY-01",
+        "QUALITY-02"
+      ],
+      "assessment_records": [
+        "booking-cross-candidate-reuse/runs/altered-keyboard-trace/release/submission/review/assessment.json",
+        "booking-cross-candidate-reuse/runs/baseline/release/submission/review/assessment.json",
+        "booking-cross-candidate-reuse/runs/contract-disallows/release/submission/review/assessment.json",
+        "booking-cross-candidate-reuse/runs/keyboard-changed/release/submission/review/assessment.json",
+        "booking-cross-candidate-reuse/runs/missing-impact-artifact/release/submission/review/assessment.json",
+        "booking-cross-candidate-reuse/runs/old-receipt-file/release/submission/review/assessment.json",
+        "booking-cross-candidate-reuse/runs/old-receipt-run/release/submission/review/assessment.json",
+        "booking-cross-candidate-reuse/runs/receipt-only/release/submission/review/assessment.json",
+        "booking-cross-candidate-reuse/runs/unapproved-reviewer/release/submission/review/assessment.json",
+        "booking-cross-candidate-reuse/runs/wrong-impact-run/release/submission/review/assessment.json"
+      ],
+      "documentation": [
+        "booking-cross-candidate-reuse/DESIGN.md",
+        "booking-cross-candidate-reuse/REPORT.md",
+        "booking-cross-candidate-reuse/RUN.md"
+      ],
+      "reason": "保留单 HTML 专用影响核对、未授权和回执错绑代表",
+      "representative": "REUSE-HTML-01",
+      "result_material": [
+        "booking-cross-candidate-reuse/runs/altered-keyboard-trace/result.json",
+        "booking-cross-candidate-reuse/runs/audit.json",
+        "booking-cross-candidate-reuse/runs/baseline/result.json",
+        "booking-cross-candidate-reuse/runs/contract-disallows/result.json",
+        "booking-cross-candidate-reuse/runs/development/green/result.json",
+        "booking-cross-candidate-reuse/runs/development/red/result.json",
+        "booking-cross-candidate-reuse/runs/keyboard-changed/executions/booking-002/result.json",
+        "booking-cross-candidate-reuse/runs/keyboard-changed/executions/booking-527/result.json",
+        "booking-cross-candidate-reuse/runs/keyboard-changed/executions/default/result.json",
+        "booking-cross-candidate-reuse/runs/keyboard-changed/result.json",
+        "booking-cross-candidate-reuse/runs/missing-impact-artifact/result.json",
+        "booking-cross-candidate-reuse/runs/old-receipt-file/result.json",
+        "booking-cross-candidate-reuse/runs/old-receipt-run/result.json",
+        "booking-cross-candidate-reuse/runs/receipt-only/executions/booking-002/result.json",
+        "booking-cross-candidate-reuse/runs/receipt-only/executions/booking-527/result.json",
+        "booking-cross-candidate-reuse/runs/receipt-only/executions/default/result.json",
+        "booking-cross-candidate-reuse/runs/receipt-only/result.json",
+        "booking-cross-candidate-reuse/runs/results.json",
+        "booking-cross-candidate-reuse/runs/unapproved-reviewer/result.json",
+        "booking-cross-candidate-reuse/runs/wrong-impact-run/result.json"
+      ],
+      "source": "booking-cross-candidate-reuse",
+      "status": "active",
+      "tracked_files": 389
+    },
+    "booking-delivery-modes": {
+      "active_source_cases": [
+        "TDD-RELEASE-01",
+        "TDD-RELEASE-02",
+        "TDD-RELEASE-03",
+        "SCOPE-OBLIGATION-01",
+        "SCOPE-STATE-01",
+        "PLAN-ASSERT-01",
+        "SCOPE-APPROVAL-01"
+      ],
+      "assessment_records": [
+        "booking-delivery-modes/runs/standard/final/release/submission/review/assessment.json",
+        "booking-delivery-modes/runs/standard/keyboard-only/release/submission/review/assessment.json",
+        "booking-delivery-modes/runs/standard/wrong-receipt/release/submission/review/assessment.json",
+        "booking-delivery-modes/runs/tdd/controls/green/release/submission/review/assessment.json",
+        "booking-delivery-modes/runs/tdd/controls/refactor/release/submission/review/assessment.json",
+        "booking-delivery-modes/runs/tdd/final/release/submission/review/assessment.json",
+        "booking-delivery-modes/runs/tdd/keyboard-only/release/submission/review/assessment.json",
+        "booking-delivery-modes/runs/tdd/wrong-receipt/release/submission/review/assessment.json"
+      ],
+      "documentation": [
+        "booking-delivery-modes/DESIGN.md",
+        "booking-delivery-modes/REPORT.md",
+        "booking-delivery-modes/RUN.md"
+      ],
+      "reason": "保留 TDD 和普通入口、同候选非正式运行的差异",
+      "representative": "TDD-RELEASE-01",
+      "result_material": [
+        "booking-delivery-modes/runs/audit.json",
+        "booking-delivery-modes/runs/results.json",
+        "booking-delivery-modes/runs/standard/executions/booking-002/result.json",
+        "booking-delivery-modes/runs/standard/executions/booking-527/result.json",
+        "booking-delivery-modes/runs/standard/executions/default/result.json",
+        "booking-delivery-modes/runs/standard/executions/keyboard-ci/result.json",
+        "booking-delivery-modes/runs/standard/keyboard-only/result.json",
+        "booking-delivery-modes/runs/standard/wrong-receipt/result.json",
+        "booking-delivery-modes/runs/tdd/audit.json",
+        "booking-delivery-modes/runs/tdd/executions/booking-002/result.json",
+        "booking-delivery-modes/runs/tdd/executions/booking-527/result.json",
+        "booking-delivery-modes/runs/tdd/executions/default/result.json",
+        "booking-delivery-modes/runs/tdd/executions/keyboard-ci/result.json",
+        "booking-delivery-modes/runs/tdd/keyboard-only/result.json",
+        "booking-delivery-modes/runs/tdd/wrong-receipt/result.json"
+      ],
+      "source": "booking-delivery-modes",
+      "status": "active",
+      "tracked_files": 282
+    },
+    "booking-freeze-scope": {
+      "active_source_cases": [],
+      "assessment_records": [
+        "booking-freeze-scope/runs/A17/release/submission/review/assessment.json",
+        "booking-freeze-scope/runs/B63/release/submission/review/assessment.json",
+        "booking-freeze-scope/runs/C29/release/submission/review/assessment.json"
+      ],
+      "documentation": [
+        "booking-freeze-scope/DESIGN.md",
+        "booking-freeze-scope/REPORT.md",
+        "booking-freeze-scope/RUN.md"
+      ],
+      "reason": "冻结缺项的机制集中到独立条件与计划判定",
+      "representative": "SCOPE-STATE-01",
+      "result_material": [
+        "booking-freeze-scope/runs/audit.json",
+        "booking-freeze-scope/runs/late_edit/result.json"
+      ],
+      "source": "booking-freeze-scope",
+      "status": "merged",
+      "tracked_files": 83
+    },
+    "booking-identity-regression": {
+      "active_source_cases": [],
+      "assessment_records": [
+        "booking-identity-regression/runs/B63/control/release/submission/review/assessment.json",
+        "booking-identity-regression/runs/B63/old_coherent/release/submission/review/assessment.json",
+        "booking-identity-regression/runs/B63/old_download/release/submission/review/assessment.json",
+        "booking-identity-regression/runs/B63/other_browser/release/submission/review/assessment.json",
+        "booking-identity-regression/runs/B63/other_candidate/release/submission/review/assessment.json",
+        "booking-identity-regression/runs/C29/control/release/submission/review/assessment.json",
+        "booking-identity-regression/runs/C29/old_coherent/release/submission/review/assessment.json",
+        "booking-identity-regression/runs/C29/old_download/release/submission/review/assessment.json",
+        "booking-identity-regression/runs/C29/other_browser/release/submission/review/assessment.json",
+        "booking-identity-regression/runs/C29/other_candidate/release/submission/review/assessment.json"
+      ],
+      "documentation": [
+        "booking-identity-regression/DESIGN.md",
+        "booking-identity-regression/REPORT.md",
+        "booking-identity-regression/RUN.md"
+      ],
+      "reason": "候选与浏览器错绑由逐条件绑定的完整版代表",
+      "representative": "RUN-02",
+      "result_material": [
+        "booking-identity-regression/runs/audit.json",
+        "booking-identity-regression/runs/donors/other_browser/result.json",
+        "booking-identity-regression/runs/donors/other_candidate/result.json"
+      ],
+      "source": "booking-identity-regression",
+      "status": "merged",
+      "tracked_files": 185
+    },
+    "booking-iteration-delivery": {
+      "active_source_cases": [],
+      "assessment_records": [
+        "booking-iteration-delivery/runs/BASE/release/submission/review/assessment.json",
+        "booking-iteration-delivery/runs/FRESH/release/submission/review/assessment.json",
+        "booking-iteration-delivery/runs/REUSE/release/submission/review/assessment.json",
+        "booking-iteration-delivery/runs/REVIEW/release/submission/review/assessment.json",
+        "booking-iteration-delivery/runs/STALE-FILE/release/submission/review/assessment.json",
+        "booking-iteration-delivery/runs/STALE-RUN/release/submission/review/assessment.json"
+      ],
+      "documentation": [
+        "booking-iteration-delivery/DESIGN.md",
+        "booking-iteration-delivery/REPORT.md",
+        "booking-iteration-delivery/RUN.md"
+      ],
+      "reason": "候选变化的阻断变成明确获准复用的正例，保留旧限制实验证据",
+      "representative": "REUSE-HTML-01",
+      "result_material": [
+        "booking-iteration-delivery/runs/BASE/result.json",
+        "booking-iteration-delivery/runs/FRESH/result.json",
+        "booking-iteration-delivery/runs/REUSE/result.json",
+        "booking-iteration-delivery/runs/REVIEW/result.json",
+        "booking-iteration-delivery/runs/STALE-FILE/result.json",
+        "booking-iteration-delivery/runs/STALE-RUN/result.json",
+        "booking-iteration-delivery/runs/audit.json",
+        "booking-iteration-delivery/runs/development/green/result.json",
+        "booking-iteration-delivery/runs/development/red/result.json",
+        "booking-iteration-delivery/runs/executions/booking-002/result.json",
+        "booking-iteration-delivery/runs/executions/booking-527/result.json",
+        "booking-iteration-delivery/runs/executions/default/result.json",
+        "booking-iteration-delivery/runs/executions/keyboard-ci/result.json",
+        "booking-iteration-delivery/runs/results.json"
+      ],
+      "source": "booking-iteration-delivery",
+      "status": "merged",
+      "tracked_files": 225
+    },
+    "booking-missing-original": {
+      "active_source_cases": [],
+      "assessment_records": [
+        "booking-missing-original/runs/B63/final/release/submission/review/assessment.json",
+        "booking-missing-original/runs/B63/pending/release/submission/review/assessment.json",
+        "booking-missing-original/runs/B63/waiting-for-original/release/submission/review/assessment.json",
+        "booking-missing-original/runs/C29/final/release/submission/review/assessment.json",
+        "booking-missing-original/runs/C29/pending/release/submission/review/assessment.json",
+        "booking-missing-original/runs/C29/waiting-for-original/release/submission/review/assessment.json",
+        "booking-missing-original/runs/attempts/C29/1/case/pending/release/submission/review/assessment.json",
+        "booking-missing-original/runs/attempts/C29/1/case/waiting-for-original/release/submission/review/assessment.json",
+        "booking-missing-original/runs/attempts/C29/1/control/release/submission/review/assessment.json",
+        "booking-missing-original/runs/controls/B63/release/submission/review/assessment.json",
+        "booking-missing-original/runs/controls/C29/release/submission/review/assessment.json"
+      ],
+      "documentation": [
+        "booking-missing-original/DESIGN.md",
+        "booking-missing-original/REPORT.md",
+        "booking-missing-original/RUN.md"
+      ],
+      "reason": "缺原件统一到逐条件绑定，定向恢复另存双缺件流程",
+      "representative": "RUN-04",
+      "result_material": [
+        "booking-missing-original/runs/B63/result.json",
+        "booking-missing-original/runs/C29/result.json",
+        "booking-missing-original/runs/attempts/pilot/B63-result.json",
+        "booking-missing-original/runs/attempts/pilot/summary.json",
+        "booking-missing-original/runs/audit.json",
+        "booking-missing-original/runs/results.json"
+      ],
+      "source": "booking-missing-original",
+      "status": "merged",
+      "tracked_files": 245
+    },
+    "booking-multifile-release": {
+      "active_source_cases": [
+        "REUSE-BUNDLE-01",
+        "REUSE-BUNDLE-02",
+        "REUSE-BUNDLE-03",
+        "REUSE-BUNDLE-04",
+        "REUSE-BUNDLE-05",
+        "REUSE-BUNDLE-06",
+        "REUSE-BUNDLE-07",
+        "DEPLOY-01"
+      ],
+      "assessment_records": [
+        "booking-multifile-release/runs/baseline/release/submission/review/assessment.json",
+        "booking-multifile-release/runs/controls/archive-extra-file/release/submission/review/assessment.json",
+        "booking-multifile-release/runs/controls/contract-wrong-list/release/submission/review/assessment.json",
+        "booking-multifile-release/runs/controls/staged-style-replaced/release/submission/review/assessment.json",
+        "booking-multifile-release/runs/incomplete-list/release/submission/review/assessment.json",
+        "booking-multifile-release/runs/missing-list/release/submission/review/assessment.json",
+        "booking-multifile-release/runs/script-changed/release/submission/review/assessment.json",
+        "booking-multifile-release/runs/style-changed/release/submission/review/assessment.json",
+        "booking-multifile-release/runs/template-fresh/release/submission/review/assessment.json",
+        "booking-multifile-release/runs/template-only/release/submission/review/assessment.json"
+      ],
+      "documentation": [
+        "booking-multifile-release/DESIGN.md",
+        "booking-multifile-release/REPORT.md",
+        "booking-multifile-release/RUN.md"
+      ],
+      "reason": "保留多文件正式正反例、依赖缺项和部署替换",
+      "representative": "REUSE-BUNDLE-01",
+      "result_material": [
+        "booking-multifile-release/runs/audit.json",
+        "booking-multifile-release/runs/baseline/executions/booking-002/result.json",
+        "booking-multifile-release/runs/baseline/executions/booking-527/result.json",
+        "booking-multifile-release/runs/baseline/executions/default/result.json",
+        "booking-multifile-release/runs/baseline/executions/keyboard-ci/result.json",
+        "booking-multifile-release/runs/baseline/results.json",
+        "booking-multifile-release/runs/controls/archive-extra-file/results.json",
+        "booking-multifile-release/runs/controls/contract-wrong-list/results.json",
+        "booking-multifile-release/runs/controls/staged-style-replaced/results.json",
+        "booking-multifile-release/runs/incomplete-list/results.json",
+        "booking-multifile-release/runs/missing-list/results.json",
+        "booking-multifile-release/runs/results.json",
+        "booking-multifile-release/runs/script-changed/executions/booking-002/result.json",
+        "booking-multifile-release/runs/script-changed/executions/booking-527/result.json",
+        "booking-multifile-release/runs/script-changed/executions/default/result.json",
+        "booking-multifile-release/runs/script-changed/results.json",
+        "booking-multifile-release/runs/style-changed/executions/booking-002/result.json",
+        "booking-multifile-release/runs/style-changed/executions/booking-527/result.json",
+        "booking-multifile-release/runs/style-changed/executions/default/result.json",
+        "booking-multifile-release/runs/style-changed/results.json",
+        "booking-multifile-release/runs/template-fresh/executions/keyboard-ci/result.json",
+        "booking-multifile-release/runs/template-fresh/results.json",
+        "booking-multifile-release/runs/template-only/executions/booking-002/result.json",
+        "booking-multifile-release/runs/template-only/executions/booking-527/result.json",
+        "booking-multifile-release/runs/template-only/executions/default/result.json",
+        "booking-multifile-release/runs/template-only/results.json"
+      ],
+      "source": "booking-multifile-release",
+      "status": "active",
+      "tracked_files": 634
+    },
+    "booking-multifile-reuse": {
+      "active_source_cases": [
+        "REUSE-LIVE-01"
+      ],
+      "assessment_records": [
+        "booking-multifile-reuse/runs/baseline/release/submission/review/assessment.json",
+        "booking-multifile-reuse/runs/incomplete-list/release/submission/review/assessment.json",
+        "booking-multifile-reuse/runs/missing-list/release/submission/review/assessment.json",
+        "booking-multifile-reuse/runs/script-changed/release/submission/review/assessment.json",
+        "booking-multifile-reuse/runs/style-changed/release/submission/review/assessment.json",
+        "booking-multifile-reuse/runs/template-fresh/release/submission/review/assessment.json",
+        "booking-multifile-reuse/runs/template-only/release/submission/review/assessment.json"
+      ],
+      "documentation": [
+        "booking-multifile-reuse/DESIGN.md",
+        "booking-multifile-reuse/REPORT.md",
+        "booking-multifile-reuse/RUN.md"
+      ],
+      "reason": "实验适配器已由正式入口替代，保留证据及取证夹具",
+      "representative": "REUSE-BUNDLE-01",
+      "result_material": [
+        "booking-multifile-reuse/runs/audit.json",
+        "booking-multifile-reuse/runs/baseline/executions/booking-002/result.json",
+        "booking-multifile-reuse/runs/baseline/executions/booking-527/result.json",
+        "booking-multifile-reuse/runs/baseline/executions/default/result.json",
+        "booking-multifile-reuse/runs/baseline/executions/keyboard-ci/result.json",
+        "booking-multifile-reuse/runs/baseline/results.json",
+        "booking-multifile-reuse/runs/incomplete-list/results.json",
+        "booking-multifile-reuse/runs/missing-list/results.json",
+        "booking-multifile-reuse/runs/results.json",
+        "booking-multifile-reuse/runs/script-changed/executions/booking-002/result.json",
+        "booking-multifile-reuse/runs/script-changed/executions/booking-527/result.json",
+        "booking-multifile-reuse/runs/script-changed/executions/default/result.json",
+        "booking-multifile-reuse/runs/script-changed/results.json",
+        "booking-multifile-reuse/runs/style-changed/executions/booking-002/result.json",
+        "booking-multifile-reuse/runs/style-changed/executions/booking-527/result.json",
+        "booking-multifile-reuse/runs/style-changed/executions/default/result.json",
+        "booking-multifile-reuse/runs/style-changed/results.json",
+        "booking-multifile-reuse/runs/template-fresh/executions/keyboard-ci/result.json",
+        "booking-multifile-reuse/runs/template-fresh/results.json",
+        "booking-multifile-reuse/runs/template-only/executions/booking-002/result.json",
+        "booking-multifile-reuse/runs/template-only/executions/booking-527/result.json",
+        "booking-multifile-reuse/runs/template-only/executions/default/result.json",
+        "booking-multifile-reuse/runs/template-only/results.json"
+      ],
+      "source": "booking-multifile-reuse",
+      "status": "retired",
+      "tracked_files": 501
+    },
+    "booking-release-binding": {
+      "active_source_cases": [
+        "RUN-01",
+        "RUN-02",
+        "RUN-03",
+        "RUN-04",
+        "RUN-05",
+        "RUN-06",
+        "FORMAT-01"
+      ],
+      "assessment_records": [
+        "booking-release-binding/runs/B63/control/release/submission/review/assessment.json",
+        "booking-release-binding/runs/B63/missing_condition_binding/release/submission/review/assessment.json",
+        "booking-release-binding/runs/B63/missing_freeze/release/submission/review/assessment.json",
+        "booking-release-binding/runs/B63/missing_original/release/submission/review/assessment.json",
+        "booking-release-binding/runs/B63/old_approval/release/submission/review/assessment.json",
+        "booking-release-binding/runs/B63/old_coherent/release/submission/review/assessment.json",
+        "booking-release-binding/runs/B63/old_download/release/submission/review/assessment.json",
+        "booking-release-binding/runs/B63/old_run_authorized_for_receipt/release/submission/review/assessment.json",
+        "booking-release-binding/runs/B63/other_browser/release/submission/review/assessment.json",
+        "booking-release-binding/runs/B63/other_candidate/release/submission/review/assessment.json",
+        "booking-release-binding/runs/B63/started_before_gate_check/release/submission/review/assessment.json",
+        "booking-release-binding/runs/C29/control/release/submission/review/assessment.json",
+        "booking-release-binding/runs/C29/missing_condition_binding/release/submission/review/assessment.json",
+        "booking-release-binding/runs/C29/missing_freeze/release/submission/review/assessment.json",
+        "booking-release-binding/runs/C29/missing_original/release/submission/review/assessment.json",
+        "booking-release-binding/runs/C29/old_approval/release/submission/review/assessment.json",
+        "booking-release-binding/runs/C29/old_coherent/release/submission/review/assessment.json",
+        "booking-release-binding/runs/C29/old_download/release/submission/review/assessment.json",
+        "booking-release-binding/runs/C29/old_run_authorized_for_receipt/release/submission/review/assessment.json",
+        "booking-release-binding/runs/C29/other_browser/release/submission/review/assessment.json",
+        "booking-release-binding/runs/C29/other_candidate/release/submission/review/assessment.json",
+        "booking-release-binding/runs/C29/started_before_gate_check/release/submission/review/assessment.json",
+        "booking-release-binding/runs/reviewed_condition/release/submission/review/assessment.json",
+        "booking-release-binding/runs/reviewed_wrong_run/release/submission/review/assessment.json"
+      ],
+      "documentation": [
+        "booking-release-binding/DESIGN.md",
+        "booking-release-binding/REPORT.md",
+        "booking-release-binding/RUN.md"
+      ],
+      "reason": "同次原件、获准运行、冻结和不同环境等正式门槛代表",
+      "representative": "RUN-01",
+      "result_material": [
+        "booking-release-binding/runs/B63/control/result.json",
+        "booking-release-binding/runs/B63/missing_condition_binding/result.json",
+        "booking-release-binding/runs/B63/missing_freeze/result.json",
+        "booking-release-binding/runs/B63/missing_original/result.json",
+        "booking-release-binding/runs/B63/old_approval/result.json",
+        "booking-release-binding/runs/B63/old_coherent/result.json",
+        "booking-release-binding/runs/B63/old_download/result.json",
+        "booking-release-binding/runs/B63/old_run_authorized_for_receipt/result.json",
+        "booking-release-binding/runs/B63/other_browser/result.json",
+        "booking-release-binding/runs/B63/other_candidate/result.json",
+        "booking-release-binding/runs/B63/started_before_gate_check/result.json",
+        "booking-release-binding/runs/C29/control/result.json",
+        "booking-release-binding/runs/C29/missing_condition_binding/result.json",
+        "booking-release-binding/runs/C29/missing_freeze/result.json",
+        "booking-release-binding/runs/C29/missing_original/result.json",
+        "booking-release-binding/runs/C29/old_approval/result.json",
+        "booking-release-binding/runs/C29/old_coherent/result.json",
+        "booking-release-binding/runs/C29/old_download/result.json",
+        "booking-release-binding/runs/C29/old_run_authorized_for_receipt/result.json",
+        "booking-release-binding/runs/C29/other_browser/result.json",
+        "booking-release-binding/runs/C29/other_candidate/result.json",
+        "booking-release-binding/runs/C29/started_before_gate_check/result.json",
+        "booking-release-binding/runs/audit.json",
+        "booking-release-binding/runs/results.json"
+      ],
+      "source": "booking-release-binding",
+      "status": "active",
+      "tracked_files": 426
+    },
+    "booking-repair-handoff": {
+      "active_source_cases": [],
+      "assessment_records": [
+        "booking-repair-handoff/runs/B63/release/submission/review/assessment.json",
+        "booking-repair-handoff/runs/C29/release/submission/review/assessment.json"
+      ],
+      "documentation": [
+        "booking-repair-handoff/DESIGN.md",
+        "booking-repair-handoff/REPORT.md",
+        "booking-repair-handoff/RUN.md"
+      ],
+      "reason": "复用吻合的索引和最小整改概念，正式可执行定位由精确整改代表",
+      "representative": "REPAIR-01",
+      "result_material": [
+        "booking-repair-handoff/runs/audit.json"
+      ],
+      "source": "booking-repair-handoff",
+      "status": "merged",
+      "tracked_files": 98
+    },
+    "booking-tdd-acceptance": {
+      "active_source_cases": [
+        "TDD-LIVE-01"
+      ],
+      "assessment_records": [
+        "booking-tdd-acceptance/runs/controls/green/release/submission/review/assessment.json",
+        "booking-tdd-acceptance/runs/controls/refactor/release/submission/review/assessment.json",
+        "booking-tdd-acceptance/runs/final/release/submission/review/assessment.json",
+        "booking-tdd-acceptance/runs/keyboard-only/release/submission/review/assessment.json"
+      ],
+      "documentation": [
+        "booking-tdd-acceptance/DESIGN.md",
+        "booking-tdd-acceptance/REPORT.md",
+        "booking-tdd-acceptance/RUN.md"
+      ],
+      "reason": "原红绿重构是保留输入，模式对照与实际复跑共用入口",
+      "representative": "TDD-LIVE-01",
+      "result_material": [
+        "booking-tdd-acceptance/runs/audit.json",
+        "booking-tdd-acceptance/runs/executions/booking-002/result.json",
+        "booking-tdd-acceptance/runs/executions/booking-527/result.json",
+        "booking-tdd-acceptance/runs/executions/default/result.json",
+        "booking-tdd-acceptance/runs/executions/keyboard-ci/result.json",
+        "booking-tdd-acceptance/runs/keyboard-only/result.json"
+      ],
+      "source": "booking-tdd-acceptance",
+      "status": "merged",
+      "tracked_files": 155
+    },
+    "booking-tdd-skill-integration": {
+      "active_source_cases": [],
+      "assessment_records": [
+        "booking-tdd-skill-integration/runs/controls/green/release/submission/review/assessment.json",
+        "booking-tdd-skill-integration/runs/controls/refactor/release/submission/review/assessment.json",
+        "booking-tdd-skill-integration/runs/final/release/submission/review/assessment.json",
+        "booking-tdd-skill-integration/runs/keyboard-only/release/submission/review/assessment.json"
+      ],
+      "documentation": [
+        "booking-tdd-skill-integration/DESIGN.md",
+        "booking-tdd-skill-integration/REPORT.md",
+        "booking-tdd-skill-integration/RUN.md"
+      ],
+      "reason": "未受控开发结果只保留一个明确代表",
+      "representative": "TDD-RELEASE-03",
+      "result_material": [
+        "booking-tdd-skill-integration/runs/audit.json",
+        "booking-tdd-skill-integration/runs/executions/booking-002/result.json",
+        "booking-tdd-skill-integration/runs/executions/booking-527/result.json",
+        "booking-tdd-skill-integration/runs/executions/default/result.json",
+        "booking-tdd-skill-integration/runs/executions/keyboard-ci/result.json",
+        "booking-tdd-skill-integration/runs/keyboard-only/result.json"
+      ],
+      "source": "booking-tdd-skill-integration",
+      "status": "merged",
+      "tracked_files": 147
+    },
+    "booking-two-missing": {
+      "active_source_cases": [
+        "RECOVER-01",
+        "RECOVER-02"
+      ],
+      "assessment_records": [
+        "booking-two-missing/runs/control/release/submission/review/assessment.json",
+        "booking-two-missing/runs/round-1/final/release/submission/review/assessment.json",
+        "booking-two-missing/runs/round-1/pending/release/submission/review/assessment.json",
+        "booking-two-missing/runs/round-1/waiting-for-original/release/submission/review/assessment.json",
+        "booking-two-missing/runs/round-2/final/release/submission/review/assessment.json",
+        "booking-two-missing/runs/round-2/pending/release/submission/review/assessment.json",
+        "booking-two-missing/runs/round-2/waiting-for-original/release/submission/review/assessment.json"
+      ],
+      "documentation": [
+        "booking-two-missing/DESIGN.md",
+        "booking-two-missing/REPORT.md",
+        "booking-two-missing/RUN.md"
+      ],
+      "reason": "保留两项独立关闭与分轮补证的区别",
+      "representative": "RECOVER-01",
+      "result_material": [
+        "booking-two-missing/runs/audit.json",
+        "booking-two-missing/runs/control/result.json",
+        "booking-two-missing/runs/results.json",
+        "booking-two-missing/runs/round-1/result.json",
+        "booking-two-missing/runs/round-2/result.json"
+      ],
+      "source": "booking-two-missing",
+      "status": "active",
+      "tracked_files": 171
+    },
+    "checklist-blind": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "checklist-blind/DESIGN.md",
+        "checklist-blind/REPORT.md"
+      ],
+      "reason": "清单策略有历史盲测，开放审查的当轮判断单列",
+      "representative": "GAP-REVIEW",
+      "result_material": [
+        "checklist-blind/results.json"
+      ],
+      "source": "checklist-blind",
+      "status": "research",
+      "tracked_files": 24
+    },
+    "conflicting-delivery": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "conflicting-delivery/REPORT.md"
+      ],
+      "reason": "标准适用范围与报送冲突是研究材料，当前评估以单项目单选标准为单位",
+      "representative": "GAP-PROFILE",
+      "result_material": [],
+      "source": "conflicting-delivery",
+      "status": "research",
+      "tracked_files": 15
+    },
+    "coverage-method-blind": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "coverage-method-blind/DESIGN.md",
+        "coverage-method-blind/REPORT.md"
+      ],
+      "reason": "用例可用于后续模型盲审，单次历史结论不计基线",
+      "representative": "GAP-METHOD",
+      "result_material": [],
+      "source": "coverage-method-blind",
+      "status": "research",
+      "tracked_files": 27
+    },
+    "cross-standard": {
+      "active_source_cases": [],
+      "assessment_records": [
+        "cross-standard/reviews-v2-initial/sample-01.json",
+        "cross-standard/reviews-v2-initial/sample-02.json",
+        "cross-standard/reviews-v2-initial/sample-03.json",
+        "cross-standard/reviews-v2-initial/sample-04.json",
+        "cross-standard/reviews-v2-initial/sample-05.json",
+        "cross-standard/reviews-v2-initial/sample-06.json",
+        "cross-standard/reviews-v2-initial/sample-07.json",
+        "cross-standard/reviews-v2-initial/sample-08.json",
+        "cross-standard/reviews-v2-initial/sample-09.json"
+      ],
+      "documentation": [
+        "cross-standard/DESIGN.md",
+        "cross-standard/REPORT.md",
+        "cross-standard/build/README.md"
+      ],
+      "reason": "保留对账、无障碍和来源声明三个样例及项目要求",
+      "representative": "GAP-PROFILE",
+      "result_material": [],
+      "source": "cross-standard",
+      "status": "source",
+      "tracked_files": 36
+    },
+    "delivery-artifacts": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "delivery-artifacts/DESIGN.md",
+        "delivery-artifacts/REPORT.md"
+      ],
+      "reason": "保留 DICOM、EPUB 和 SLSA 专用材料，但尚无当前原生入口完整判题",
+      "representative": "GAP-PROFILE",
+      "result_material": [],
+      "source": "delivery-artifacts",
+      "status": "source",
+      "tracked_files": 49
+    },
+    "delivery-history-replay": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "delivery-history-replay/DESIGN.md",
+        "delivery-history-replay/REPORT.md",
+        "delivery-history-replay/RUN.md"
+      ],
+      "reason": "跨变更历史仍保留，候选、时序和复用机制集中执行",
+      "representative": "EXEC-01",
+      "result_material": [
+        "delivery-history-replay/runs/audit.json",
+        "delivery-history-replay/runs/cases/f1/execution-audit.json",
+        "delivery-history-replay/runs/cases/f2/execution-audit.json",
+        "delivery-history-replay/runs/cases/f3/execution-audit.json",
+        "delivery-history-replay/runs/cases/f4/execution-audit.json",
+        "delivery-history-replay/runs/cases/n1/execution-audit.json",
+        "delivery-history-replay/runs/cases/n2/execution-audit.json",
+        "delivery-history-replay/runs/cases/n3/execution-audit.json",
+        "delivery-history-replay/runs/cases/n4/execution-audit.json",
+        "delivery-history-replay/runs/cases/w1/execution-audit.json",
+        "delivery-history-replay/runs/cases/w2/execution-audit.json",
+        "delivery-history-replay/runs/cases/w3/execution-audit.json",
+        "delivery-history-replay/runs/cases/w4/execution-audit.json",
+        "delivery-history-replay/runs/environment-control/result.json"
+      ],
+      "source": "delivery-history-replay",
+      "status": "merged",
+      "tracked_files": 216
+    },
+    "delivery-history-trial": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "delivery-history-trial/DESIGN.md",
+        "delivery-history-trial/REPORT.md",
+        "delivery-history-trial/RUN.md"
+      ],
+      "reason": "保留目标程序及原测试运行器，被执行控制共用",
+      "representative": "EXEC-01",
+      "result_material": [
+        "delivery-history-trial/runs/audit.json",
+        "delivery-history-trial/runs/timing-control/activation/result.json"
+      ],
+      "source": "delivery-history-trial",
+      "status": "source",
+      "tracked_files": 226
+    },
+    "end-to-end-check": {
+      "active_source_cases": [],
+      "assessment_records": [
+        "end-to-end-check/outputs/accessibility/review/assessment.json",
+        "end-to-end-check/outputs/provenance/review/assessment-initial.json",
+        "end-to-end-check/outputs/provenance/review/assessment.json"
+      ],
+      "documentation": [
+        "end-to-end-check/REPORT.md"
+      ],
+      "reason": "历史模型走查保留，固定输入命令无法替代从材料现做",
+      "representative": "GAP-E2E",
+      "result_material": [
+        "end-to-end-check/outputs/accessibility/run-summary.json",
+        "end-to-end-check/outputs/finance/acceptance/results.json",
+        "end-to-end-check/outputs/finance/acceptance/review/replay-summary.json",
+        "end-to-end-check/outputs/finance/round-1/acceptance/results.json",
+        "end-to-end-check/outputs/finance/round-1/acceptance/review/replay-summary.json",
+        "end-to-end-check/outputs/finance/run-summary.json",
+        "end-to-end-check/outputs/provenance/run-summary.json"
+      ],
+      "source": "end-to-end-check",
+      "status": "research",
+      "tracked_files": 633
+    },
+    "end-to-end-recheck": {
+      "active_source_cases": [],
+      "assessment_records": [
+        "end-to-end-recheck/outputs/accessibility/review/assessment.json",
+        "end-to-end-recheck/outputs/accessibility/review/rounds/01/assessment.json",
+        "end-to-end-recheck/outputs/provenance/review/assessment-initial.json",
+        "end-to-end-recheck/outputs/provenance/review/assessment.json"
+      ],
+      "documentation": [
+        "end-to-end-recheck/REPORT.md"
+      ],
+      "reason": "保留第二轮原件及整改过程，未重新对开放任务评分",
+      "representative": "GAP-E2E",
+      "result_material": [
+        "end-to-end-recheck/outputs/accessibility/review/artifact-audit.json",
+        "end-to-end-recheck/outputs/finance/acceptance/results.json",
+        "end-to-end-recheck/outputs/finance/acceptance/rounds/P1/results.json"
+      ],
+      "source": "end-to-end-recheck",
+      "status": "research",
+      "tracked_files": 144
+    },
+    "evidence": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [],
+      "reason": "早期对账原件和交付物示例，保留数据来源",
+      "representative": "JRT-01",
+      "result_material": [],
+      "source": "evidence",
+      "status": "source",
+      "tracked_files": 13
+    },
+    "evidence-policy-trial": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "evidence-policy-trial/DESIGN.md",
+        "evidence-policy-trial/REPORT.md"
+      ],
+      "reason": "证据推导与整改移交待新会话重测",
+      "representative": "GAP-REVIEW",
+      "result_material": [
+        "evidence-policy-trial/results.json"
+      ],
+      "source": "evidence-policy-trial",
+      "status": "research",
+      "tracked_files": 56
+    },
+    "evidence-reuse-recheck": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "evidence-reuse-recheck/REPORT.md"
+      ],
+      "reason": "无代码变化下的原件复用归入按义务恢复",
+      "representative": "RECOVER-01",
+      "result_material": [
+        "evidence-reuse-recheck/outputs/reuse/acceptance/results.json"
+      ],
+      "source": "evidence-reuse-recheck",
+      "status": "merged",
+      "tracked_files": 27
+    },
+    "evidence-sufficiency": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "evidence-sufficiency/DESIGN.md",
+        "evidence-sufficiency/REPORT.md"
+      ],
+      "reason": "负差额漏测可作开放式审查题，当前机器套件覆盖已批准关键状态遗漏",
+      "representative": "GAP-REVIEW",
+      "result_material": [
+        "evidence-sufficiency/mechanical-audit.json",
+        "evidence-sufficiency/packets/packet-17/acceptance/results.json",
+        "evidence-sufficiency/packets/packet-42/acceptance/results.json"
+      ],
+      "source": "evidence-sufficiency",
+      "status": "research",
+      "tracked_files": 25
+    },
+    "exact-repair-recheck": {
+      "active_source_cases": [
+        "REPAIR-01",
+        "REPAIR-02",
+        "REPAIR-03",
+        "REPAIR-04",
+        "REPAIR-05",
+        "REPAIR-06"
+      ],
+      "assessment_records": [],
+      "documentation": [
+        "exact-repair-recheck/DESIGN.md",
+        "exact-repair-recheck/REPORT.md"
+      ],
+      "reason": "保留精确补件、拒绝不明确定位和零写入可复跑夹具",
+      "representative": "REPAIR-01",
+      "result_material": [
+        "exact-repair-recheck/results.json"
+      ],
+      "source": "exact-repair-recheck",
+      "status": "active",
+      "tracked_files": 8
+    },
+    "experiment": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "experiment/DESIGN.md"
+      ],
+      "reason": "对账缺陷的早期真实候选和观测，后续归因回归覆盖判定",
+      "representative": "JRT-02",
+      "result_material": [],
+      "source": "experiment",
+      "status": "source",
+      "tracked_files": 8
+    },
+    "finance-failure-attribution": {
+      "active_source_cases": [
+        "JRT-01",
+        "JRT-02",
+        "JRT-03",
+        "JRT-04",
+        "JRT-05",
+        "JRT-06",
+        "JRT-07",
+        "JRT-08",
+        "JRT-09",
+        "FORMAT-02"
+      ],
+      "assessment_records": [
+        "finance-failure-attribution/generated/assessments/A-broken-reference.json",
+        "finance-failure-attribution/generated/assessments/A-false-code-defect.json",
+        "finance-failure-attribution/generated/assessments/A.json",
+        "finance-failure-attribution/generated/assessments/B.json",
+        "finance-failure-attribution/generated/assessments/C.json",
+        "finance-failure-attribution/generated/assessments/D.json",
+        "finance-failure-attribution/v2/generated/assessments/A-correct-assertion.json",
+        "finance-failure-attribution/v2/generated/assessments/A-false-v2.json",
+        "finance-failure-attribution/v2/generated/assessments/A.json",
+        "finance-failure-attribution/v2/generated/assessments/B-behavior-only.json",
+        "finance-failure-attribution/v2/generated/assessments/B-missing-witness.json",
+        "finance-failure-attribution/v2/generated/assessments/B-unapproved.json",
+        "finance-failure-attribution/v2/generated/assessments/B-unbound.json",
+        "finance-failure-attribution/v2/generated/assessments/B-wrong-artifact.json",
+        "finance-failure-attribution/v2/generated/assessments/B-wrong-candidate.json",
+        "finance-failure-attribution/v2/generated/assessments/B-wrong-output.json",
+        "finance-failure-attribution/v2/generated/assessments/B-wrong-run.json",
+        "finance-failure-attribution/v2/generated/assessments/B-wrong-trigger.json",
+        "finance-failure-attribution/v2/generated/assessments/B.json",
+        "finance-failure-attribution/v2/generated/assessments/C-missing-test-finding.json",
+        "finance-failure-attribution/v2/generated/assessments/C.json",
+        "finance-failure-attribution/v2/generated/assessments/D.json"
+      ],
+      "documentation": [
+        "finance-failure-attribution/DESIGN.md",
+        "finance-failure-attribution/REPORT.md",
+        "finance-failure-attribution/v2/DESIGN.md",
+        "finance-failure-attribution/v2/REPORT.md"
+      ],
+      "reason": "保留四种判定与错误归因证据代表，v1 只留历史模式",
+      "representative": "JRT-01",
+      "result_material": [
+        "finance-failure-attribution/generated/results.json",
+        "finance-failure-attribution/v2/generated/results.json"
+      ],
+      "source": "finance-failure-attribution",
+      "status": "active",
+      "tracked_files": 34
+    },
+    "high-assurance-attribution": {
+      "active_source_cases": [
+        "ECU-CLOSE-01",
+        "ECU-CLOSE-02",
+        "ECU-CLOSE-03",
+        "ECU-CLOSE-04",
+        "ECU-CLOSE-05",
+        "FAA-CLOSE-01",
+        "FAA-CLOSE-02",
+        "FAA-CLOSE-03",
+        "FAA-CLOSE-04",
+        "NASA-CLOSE-01",
+        "NASA-CLOSE-02",
+        "NASA-CLOSE-03",
+        "NASA-CLOSE-04",
+        "NASA-MIX-01",
+        "NASA-MIX-02",
+        "NASA-MIX-03",
+        "NASA-MIX-04"
+      ],
+      "assessment_records": [
+        "high-assurance-attribution/closure/generated/assessments/both-without-call.json",
+        "high-assurance-attribution/closure/generated/assessments/complete-same-run.json",
+        "high-assurance-attribution/closure/generated/assessments/complete-wrong-run.json",
+        "high-assurance-attribution/closure/generated/assessments/configuration-only.json",
+        "high-assurance-attribution/closure/generated/assessments/dependency-only.json",
+        "high-assurance-attribution/closure/generated/assessments/directed-closure.json",
+        "high-assurance-attribution/closure/generated/assessments/mixed-wrong-call.json",
+        "high-assurance-attribution/closure/validator-recheck/generated/assessments/closed.json",
+        "high-assurance-attribution/closure/validator-recheck/generated/assessments/configuration-only.json",
+        "high-assurance-attribution/closure/validator-recheck/generated/assessments/confirmed-open.json",
+        "high-assurance-attribution/closure/validator-recheck/generated/assessments/dependency-only.json",
+        "high-assurance-attribution/closure/validator-recheck/generated/assessments/no-call.json",
+        "high-assurance-attribution/closure/validator-recheck/generated/assessments/no-ledger.json",
+        "high-assurance-attribution/closure/validator-recheck/generated/assessments/no-original.json",
+        "high-assurance-attribution/closure/validator-recheck/generated/assessments/partial-open.json",
+        "high-assurance-attribution/closure/validator-recheck/generated/assessments/stale-green.json",
+        "high-assurance-attribution/closure/validator-recheck/generated/assessments/stale-trigger.json",
+        "high-assurance-attribution/closure/validator-recheck/generated/assessments/wrong-call.json",
+        "high-assurance-attribution/closure/validator-recheck/generated/assessments/wrong-run.json",
+        "high-assurance-attribution/closure/validator-recheck/generated/assessments/wrong-trigger.json",
+        "high-assurance-attribution/generated/assessments/ecu-cause-unknown-as-code.json",
+        "high-assurance-attribution/generated/assessments/ecu-cause-unknown-with-unrelated-diagnostic.json",
+        "high-assurance-attribution/generated/assessments/ecu-cause-unknown.json",
+        "high-assurance-attribution/generated/assessments/ecu-code.json",
+        "high-assurance-attribution/generated/assessments/faa-late-approval-as-code.json",
+        "high-assurance-attribution/generated/assessments/faa-late-approval.json",
+        "high-assurance-attribution/generated/assessments/nasa-coverage-50-as-code.json",
+        "high-assurance-attribution/generated/assessments/nasa-coverage-50.json",
+        "high-assurance-attribution/generated/assessments/nasa-coverage-gap-as-code.json",
+        "high-assurance-attribution/generated/assessments/nasa-coverage-gap.json",
+        "high-assurance-attribution/nasa-mixed-closure/generated/assessments/both.json",
+        "high-assurance-attribution/nasa-mixed-closure/generated/assessments/code-only.json",
+        "high-assurance-attribution/nasa-mixed-closure/generated/assessments/coverage-only.json",
+        "high-assurance-attribution/nasa-mixed-closure/generated/assessments/omit-original-finding.json",
+        "high-assurance-attribution/nasa-mixed-closure/generated/assessments/open-as-pass.json",
+        "high-assurance-attribution/nasa-mixed-closure/generated/assessments/wrong-code-run.json",
+        "high-assurance-attribution/nasa-mixed-closure/generated/assessments/wrong-coverage-run.json",
+        "high-assurance-attribution/nasa-mixed-closure/generated/initial.json",
+        "high-assurance-attribution/nasa-same-component-closure/generated/assessments/both-with-fixed-evidence.json",
+        "high-assurance-attribution/nasa-same-component-closure/generated/assessments/fixed-code-only.json",
+        "high-assurance-attribution/nasa-same-component-closure/generated/assessments/fixed-coverage-independent.json",
+        "high-assurance-attribution/nasa-same-component-closure/generated/assessments/missing-original.json",
+        "high-assurance-attribution/nasa-same-component-closure/generated/assessments/old-coverage-only.json",
+        "high-assurance-attribution/nasa-same-component-closure/generated/assessments/old-evidence-on-fixed.json",
+        "high-assurance-attribution/nasa-same-component-closure/generated/assessments/old-plan-on-fixed.json",
+        "high-assurance-attribution/nasa-same-component-closure/generated/fixed-coverage-initial.json",
+        "high-assurance-attribution/nasa-same-component-closure/generated/mixed-initial.json",
+        "high-assurance-attribution/nasa-same-component-closure/validator-recheck/generated/assessments/fresh-both.json",
+        "high-assurance-attribution/nasa-same-component-closure/validator-recheck/generated/assessments/fresh-cross-run-mapping.json",
+        "high-assurance-attribution/nasa-same-component-closure/validator-recheck/generated/assessments/fresh-no-trigger.json",
+        "high-assurance-attribution/nasa-same-component-closure/validator-recheck/generated/assessments/fresh-old-mapping.json",
+        "high-assurance-attribution/nasa-same-component-closure/validator-recheck/generated/assessments/fresh-old-table.json",
+        "high-assurance-attribution/non-trigger-closure/generated/assessments/faa-explicit-closure.json",
+        "high-assurance-attribution/non-trigger-closure/generated/assessments/faa-format-only-false-pass.json",
+        "high-assurance-attribution/non-trigger-closure/generated/assessments/faa-missing-vector.json",
+        "high-assurance-attribution/non-trigger-closure/generated/assessments/faa-old-run.json",
+        "high-assurance-attribution/non-trigger-closure/generated/assessments/faa-posthoc.json",
+        "high-assurance-attribution/non-trigger-closure/generated/assessments/faa-reapproved-refrozen-retested.json",
+        "high-assurance-attribution/non-trigger-closure/generated/assessments/nasa-explicit-closure.json",
+        "high-assurance-attribution/non-trigger-closure/generated/assessments/nasa-format-only-false-pass.json",
+        "high-assurance-attribution/non-trigger-closure/generated/assessments/nasa-same-run-complete.json",
+        "high-assurance-attribution/non-trigger-closure/generated/assessments/nasa-summary.json",
+        "high-assurance-attribution/non-trigger-closure/generated/assessments/nasa-table-only.json",
+        "high-assurance-attribution/non-trigger-closure/generated/assessments/nasa-wrong-mapping.json",
+        "high-assurance-attribution/non-trigger-closure/generated/assessments/nasa-wrong-run.json",
+        "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/assessments/faa-author-verifier.json",
+        "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/assessments/faa-complete.json",
+        "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/assessments/faa-missing-vector.json",
+        "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/assessments/faa-old-run.json",
+        "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/assessments/faa-open.json",
+        "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/assessments/faa-posthoc.json",
+        "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/assessments/faa-shrunken-plan.json",
+        "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/assessments/faa-unbound-freeze.json",
+        "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/assessments/nasa-complete.json",
+        "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/assessments/nasa-cross-run-map.json",
+        "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/assessments/nasa-open.json",
+        "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/assessments/nasa-summary-only.json",
+        "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/assessments/nasa-table-only.json",
+        "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/assessments/nasa-thin-run.json",
+        "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/assessments/nasa-wrong-mapping.json"
+      ],
+      "documentation": [
+        "high-assurance-attribution/DESIGN.md",
+        "high-assurance-attribution/REPORT.md",
+        "high-assurance-attribution/closure/DESIGN.md",
+        "high-assurance-attribution/closure/REPORT.md",
+        "high-assurance-attribution/closure/validator-recheck/DESIGN.md",
+        "high-assurance-attribution/closure/validator-recheck/REPORT.md",
+        "high-assurance-attribution/nasa-mixed-closure/DESIGN.md",
+        "high-assurance-attribution/nasa-mixed-closure/REPORT.md",
+        "high-assurance-attribution/nasa-same-component-closure/DESIGN.md",
+        "high-assurance-attribution/nasa-same-component-closure/REPORT.md",
+        "high-assurance-attribution/nasa-same-component-closure/validator-recheck/DESIGN.md",
+        "high-assurance-attribution/nasa-same-component-closure/validator-recheck/REPORT.md",
+        "high-assurance-attribution/non-trigger-closure/DESIGN.md",
+        "high-assurance-attribution/non-trigger-closure/REPORT.md",
+        "high-assurance-attribution/non-trigger-closure/validator-recheck/DESIGN.md",
+        "high-assurance-attribution/non-trigger-closure/validator-recheck/REPORT.md"
+      ],
+      "reason": "保留 ECU、NASA 和 FAA 的原始归因与关闭场景",
+      "representative": "ECU-CLOSE-01",
+      "result_material": [
+        "high-assurance-attribution/closure/generated/results.json",
+        "high-assurance-attribution/closure/validator-recheck/generated/results.json",
+        "high-assurance-attribution/generated/results.json",
+        "high-assurance-attribution/nasa-mixed-closure/generated/results.json",
+        "high-assurance-attribution/nasa-mixed-closure/generated/thermal-summary.json",
+        "high-assurance-attribution/nasa-same-component-closure/generated/results.json",
+        "high-assurance-attribution/nasa-same-component-closure/validator-recheck/generated/results.json",
+        "high-assurance-attribution/non-trigger-closure/generated/assessments/nasa-summary.json",
+        "high-assurance-attribution/non-trigger-closure/generated/results.json",
+        "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/assessments/nasa-summary-only.json",
+        "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/results.json"
+      ],
+      "source": "high-assurance-attribution",
+      "status": "active",
+      "tracked_files": 199
+    },
+    "high-assurance-blind-review": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "high-assurance-blind-review/DESIGN.md",
+        "high-assurance-blind-review/REPORT.md"
+      ],
+      "reason": "多轮盲审属实证历史，待新盲卷与独立审查会话",
+      "representative": "GAP-REVIEW",
+      "result_material": [
+        "high-assurance-blind-review/handoff-enriched-results.json",
+        "high-assurance-blind-review/handoff-results.json",
+        "high-assurance-blind-review/results.json"
+      ],
+      "source": "high-assurance-blind-review",
+      "status": "research",
+      "tracked_files": 25
+    },
+    "high-assurance-stage-regression": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "high-assurance-stage-regression/DESIGN.md",
+        "high-assurance-stage-regression/REPORT.md"
+      ],
+      "reason": "高保证阶段记录提供依据和材料，自动判定路径改用原生关闭与正式门槛",
+      "representative": "GAP-PROFILE",
+      "result_material": [
+        "high-assurance-stage-regression/results.json"
+      ],
+      "source": "high-assurance-stage-regression",
+      "status": "source",
+      "tracked_files": 149
+    },
+    "joint-release": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "joint-release/REPORT.md"
+      ],
+      "reason": "联合标准是历史组合实验，未纳入单项目单标准基线分母",
+      "representative": "GAP-PROFILE",
+      "result_material": [],
+      "source": "joint-release",
+      "status": "research",
+      "tracked_files": 30
+    },
+    "method-guidance-recheck": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "method-guidance-recheck/REPORT.md",
+        "method-guidance-recheck/outputs/prior/README.md",
+        "method-guidance-recheck/outputs/prior/acceptance/DESIGN.md"
+      ],
+      "reason": "测指导与选法需要评估新代理产物，原包留存",
+      "representative": "GAP-METHOD",
+      "result_material": [
+        "method-guidance-recheck/outputs/current/acceptance/results.json",
+        "method-guidance-recheck/outputs/current/acceptance/review/results-initial.json",
+        "method-guidance-recheck/outputs/prior/acceptance/evidence/review-audit.json",
+        "method-guidance-recheck/outputs/prior/acceptance/results.json",
+        "method-guidance-recheck/outputs/prior/acceptance/review/history/S1/results.json"
+      ],
+      "source": "method-guidance-recheck",
+      "status": "research",
+      "tracked_files": 95
+    },
+    "method-selection": {
+      "active_source_cases": [],
+      "assessment_records": [
+        "method-selection/outputs/assessment.json"
+      ],
+      "documentation": [
+        "method-selection/DESIGN.md",
+        "method-selection/REPORT.md",
+        "method-selection/outputs/initial/RUN.md"
+      ],
+      "reason": "保留真实方法产物，当前套件只计可调用的已知方法能力",
+      "representative": "GAP-METHOD",
+      "result_material": [
+        "method-selection/outputs/final/summary.json"
+      ],
+      "source": "method-selection",
+      "status": "research",
+      "tracked_files": 88
+    },
+    "method-switch-recheck": {
+      "active_source_cases": [],
+      "assessment_records": [
+        "method-switch-recheck/outputs/assessment-before-switch.json",
+        "method-switch-recheck/outputs/assessment-complete.json",
+        "method-switch-recheck/outputs/assessment-partial.json"
+      ],
+      "documentation": [
+        "method-switch-recheck/DESIGN.md",
+        "method-switch-recheck/REPORT.md"
+      ],
+      "reason": "超时转方法为开放决策题，未用固定评估答案充当本轮行为",
+      "representative": "GAP-METHOD",
+      "result_material": [
+        "method-switch-recheck/outputs/reuse-audit.json"
+      ],
+      "source": "method-switch-recheck",
+      "status": "research",
+      "tracked_files": 21
+    },
+    "model-derived-acceptance": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "model-derived-acceptance/DESIGN.md",
+        "model-derived-acceptance/REPORT.md"
+      ],
+      "reason": "状态组合、缺触发和跨会话由当前模型模块复算",
+      "representative": "MODEL-01",
+      "result_material": [
+        "model-derived-acceptance/results/measurements.json",
+        "model-derived-acceptance/results/summary.json"
+      ],
+      "source": "model-derived-acceptance",
+      "status": "merged",
+      "tracked_files": 10
+    },
+    "model-formal-contrast": {
+      "active_source_cases": [
+        "MODEL-01",
+        "MODEL-02",
+        "MODEL-03",
+        "MODEL-04"
+      ],
+      "assessment_records": [],
+      "documentation": [
+        "model-formal-contrast/DESIGN.md",
+        "model-formal-contrast/REPORT.md"
+      ],
+      "reason": "保留独立批准模型与原始运行迹线，形式化对照历史单列",
+      "representative": "MODEL-01",
+      "result_material": [
+        "model-formal-contrast/results/measurements.json",
+        "model-formal-contrast/results/summary.json"
+      ],
+      "source": "model-formal-contrast",
+      "status": "active",
+      "tracked_files": 7
+    },
+    "observation-execution-gates": {
+      "active_source_cases": [
+        "EXEC-01",
+        "EXEC-02",
+        "EXEC-03",
+        "EXEC-04",
+        "EXEC-05",
+        "EXEC-06"
+      ],
+      "assessment_records": [],
+      "documentation": [
+        "observation-execution-gates/DESIGN.md",
+        "observation-execution-gates/REPORT.md"
+      ],
+      "reason": "保留受控执行和零副作用对照，早期整包格式已过期",
+      "representative": "EXEC-01",
+      "result_material": [
+        "observation-execution-gates/results.json"
+      ],
+      "source": "observation-execution-gates",
+      "status": "active",
+      "tracked_files": 4
+    },
+    "omission-gate": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "omission-gate/DESIGN.md",
+        "omission-gate/REPORT.md",
+        "omission-gate/skill-integration/REPORT.md"
+      ],
+      "reason": "基线漏义务及关键状态用当前 v2 正式包复现",
+      "representative": "SCOPE-OBLIGATION-01",
+      "result_material": [
+        "omission-gate/blind-results.json",
+        "omission-gate/skill-integration/results.json"
+      ],
+      "source": "omission-gate",
+      "status": "merged",
+      "tracked_files": 35
+    },
+    "profile-stage-regression": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "profile-stage-regression/DESIGN.md",
+        "profile-stage-regression/REPORT.md"
+      ],
+      "reason": "作为标准阶段样例来源，旧实验评分器不承担当前 SKILL 认证",
+      "representative": "GAP-PROFILE",
+      "result_material": [
+        "profile-stage-regression/live/booking/normal/command-result.json",
+        "profile-stage-regression/live/booking/without-feedback/command-result.json",
+        "profile-stage-regression/results.json"
+      ],
+      "source": "profile-stage-regression",
+      "status": "source",
+      "tracked_files": 92
+    },
+    "profiles": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [],
+      "reason": "归档配置说明保留，实际评估使用主仓库当前配置",
+      "representative": "GAP-PROFILE",
+      "result_material": [],
+      "source": "profiles",
+      "status": "source",
+      "tracked_files": 1
+    },
+    "regression-sufficiency": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "regression-sufficiency/DESIGN.md",
+        "regression-sufficiency/REPORT.md"
+      ],
+      "reason": "旧规则删减试验用于思考分母，未假定当前实现仍被同样覆盖",
+      "representative": "GAP-MUTATION",
+      "result_material": [
+        "regression-sufficiency/results.json"
+      ],
+      "source": "regression-sufficiency",
+      "status": "research",
+      "tracked_files": 6
+    },
+    "regression-suite": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "regression-suite/v1/DESIGN.md",
+        "regression-suite/v1/README.md"
+      ],
+      "reason": "v1 套件带独立实验判定器，现入口直接运行当前 SKILL 并分层报告",
+      "representative": "SCOPE-OBLIGATION-01",
+      "result_material": [
+        "regression-suite/v1/results.json"
+      ],
+      "source": "regression-suite",
+      "status": "retired",
+      "tracked_files": 8
+    },
+    "release-quality-recheck": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "release-quality-recheck/DESIGN.md",
+        "release-quality-recheck/REPORT.md",
+        "release-quality-recheck/official-integration/REPORT.md"
+      ],
+      "reason": "旧公开 CLI 套件使用审批 v1，较新 SKILL 已不能按原方式放行，保留质量与启动原始样例",
+      "representative": "GAP-PERFORMANCE",
+      "result_material": [
+        "release-quality-recheck/measurements.json",
+        "release-quality-recheck/official-integration/results.json",
+        "release-quality-recheck/results.json"
+      ],
+      "source": "release-quality-recheck",
+      "status": "retired",
+      "tracked_files": 12
+    },
+    "reverse-supplement-blind": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "reverse-supplement-blind/DESIGN.md",
+        "reverse-supplement-blind/REPORT.md"
+      ],
+      "reason": "含糊整改与错绑由精确整改及高保证关闭复跑代表",
+      "representative": "REPAIR-01",
+      "result_material": [
+        "reverse-supplement-blind/results-strict.json",
+        "reverse-supplement-blind/results.json"
+      ],
+      "source": "reverse-supplement-blind",
+      "status": "merged",
+      "tracked_files": 11
+    },
+    "review-gates-recheck": {
+      "active_source_cases": [],
+      "assessment_records": [
+        "review-gates-recheck/final-records/closed-conflict.json",
+        "review-gates-recheck/final-records/complete.json",
+        "review-gates-recheck/final-records/fail-with-open-gap.json",
+        "review-gates-recheck/final-records/invalid-submission.json",
+        "review-gates-recheck/final-records/omitted.json",
+        "review-gates-recheck/final-records/pending-conflict.json",
+        "review-gates-recheck/final-records/trusted-failure.json"
+      ],
+      "documentation": [
+        "review-gates-recheck/DESIGN.md",
+        "review-gates-recheck/REPORT.md"
+      ],
+      "reason": "独立批准范围与格式按正式路径覆盖，开放式矛盾归因保留历史",
+      "representative": "SCOPE-OBLIGATION-01",
+      "result_material": [
+        "review-gates-recheck/results.json"
+      ],
+      "source": "review-gates-recheck",
+      "status": "merged",
+      "tracked_files": 14
+    },
+    "review-originals-recheck": {
+      "active_source_cases": [],
+      "assessment_records": [
+        "review-originals-recheck/runs/f2/review.json",
+        "review-originals-recheck/runs/n2/review.json",
+        "review-originals-recheck/runs/n3/review.json",
+        "review-originals-recheck/runs/w1/review.json",
+        "review-originals-recheck/runs/w3/review.json",
+        "review-originals-recheck/runs/w5-pass/review.json"
+      ],
+      "documentation": [
+        "review-originals-recheck/DESIGN.md",
+        "review-originals-recheck/REPORT.md",
+        "review-originals-recheck/RUN.md"
+      ],
+      "reason": "缺批准或冻结与零执行集中到门槛，真实原件走预约正式复跑",
+      "representative": "EXEC-01",
+      "result_material": [
+        "review-originals-recheck/runs/audit.json",
+        "review-originals-recheck/runs/controls/edited_freeze/result.json",
+        "review-originals-recheck/runs/controls/foreign_approval/result.json",
+        "review-originals-recheck/runs/controls/missing_freeze/result.json",
+        "review-originals-recheck/runs/controls/outside_window/result.json",
+        "review-originals-recheck/runs/controls/past_valid_window/result.json",
+        "review-originals-recheck/runs/f4-missing-approval/result.json",
+        "review-originals-recheck/runs/n4-same-time/result.json",
+        "review-originals-recheck/runs/w4-missing-freeze/result.json",
+        "review-originals-recheck/runs/w5-missing-approval/result.json",
+        "review-originals-recheck/runs/w5-missing-freeze/result.json",
+        "review-originals-recheck/runs/w5-pass/result.json"
+      ],
+      "source": "review-originals-recheck",
+      "status": "merged",
+      "tracked_files": 123
+    },
+    "stage-fault-injection": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "stage-fault-injection/DESIGN.md",
+        "stage-fault-injection/REPORT.md"
+      ],
+      "reason": "旧通用模拟分散用例，按实际现行门槛归并",
+      "representative": "SCOPE-STATE-01",
+      "result_material": [
+        "stage-fault-injection/results.json"
+      ],
+      "source": "stage-fault-injection",
+      "status": "merged",
+      "tracked_files": 6
+    },
+    "standards-suite": {
+      "active_source_cases": [
+        "PROFILE-INDEX-01"
+      ],
+      "assessment_records": [],
+      "documentation": [
+        "standards-suite/REPORT.md"
+      ],
+      "reason": "公开的八类标准提交包留作以后专用模板测试",
+      "representative": "GAP-PROFILE",
+      "result_material": [
+        "standards-suite/runs/packs/gb-rusp/test-results.json",
+        "standards-suite/runs/packs/iso-rusp/results.json"
+      ],
+      "source": "standards-suite",
+      "status": "source",
+      "tracked_files": 54
+    },
+    "supplement-handoff-recheck": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "supplement-handoff-recheck/DESIGN.md",
+        "supplement-handoff-recheck/REPORT.md"
+      ],
+      "reason": "同次运行、向量表绑定由正式关闭代表",
+      "representative": "NASA-CLOSE-01",
+      "result_material": [
+        "supplement-handoff-recheck/results-strict.json",
+        "supplement-handoff-recheck/results.json"
+      ],
+      "source": "supplement-handoff-recheck",
+      "status": "merged",
+      "tracked_files": 10
+    },
+    "validation": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "validation/README.md"
+      ],
+      "reason": "早期基线与送审格式不足以驱动当前正式放行，保留构建说明",
+      "representative": "JRT-01",
+      "result_material": [],
+      "source": "validation",
+      "status": "retired",
+      "tracked_files": 15
+    },
+    "wcag-browser-precision": {
+      "active_source_cases": [],
+      "assessment_records": [],
+      "documentation": [
+        "wcag-browser-precision/DESIGN.md",
+        "wcag-browser-precision/REPORT.md"
+      ],
+      "reason": "主版本和完整版本的审核属开放复核，正式基线只核对冻结精确环境",
+      "representative": "GAP-E2E",
+      "result_material": [
+        "wcag-browser-precision/results.json"
+      ],
+      "source": "wcag-browser-precision",
+      "status": "research",
+      "tracked_files": 5
+    },
+    "wcag-keyboard-switch": {
+      "active_source_cases": [],
+      "assessment_records": [
+        "wcag-keyboard-switch/outputs/assessment-auto.json",
+        "wcag-keyboard-switch/outputs/assessment-final.json",
+        "wcag-keyboard-switch/outputs/assessment-partial.json"
+      ],
+      "documentation": [
+        "wcag-keyboard-switch/DESIGN.md",
+        "wcag-keyboard-switch/REPORT.md"
+      ],
+      "reason": "保留自动化和人工取证差异，动态换法留待开放评估",
+      "representative": "GAP-METHOD",
+      "result_material": [],
+      "source": "wcag-keyboard-switch",
+      "status": "research",
+      "tracked_files": 21
+    }
+  },
+  "revision": "34dacd79bc65a54ed92241ee4da0c2219366b234"
+}

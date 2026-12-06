@@ -1,0 +1,16 @@
+source	status	kept_as	reason
+booking-release-binding/runs/C29	merged	RUN-01, RUN-02, RUN-03, RUN-04, RUN-05, RUN-06	C29 与 B63 的条件绑定和冻结错误走同一判定，保留 B63 代表，原对照和材料仍可复跑
+booking-delivery-modes/runs/tdd/wrong-receipt 和 standard/wrong-receipt	merged	QUALITY-01	相同文件内容质量合同，各自产生的错文件都走实际字节复算
+booking-multifile-release/runs/controls/staged-style-replaced	active	DEPLOY-01	部署输入替换与复用影响分析不是同一门槛，分别保留
+booking-missing-original/runs 与 booking-identity-regression/runs	merged	RUN-04, RECOVER-01, RECOVER-02	缺原件的门槛只保留一份，分轮补证后已有条件能否保留另行计分
+finance-failure-attribution/generated/assessments/A-false-code-defect.json	retired	JRT-05, FORMAT-02	v1 问题报告不作为当前归因依据，保留 v2 同机制反例和旧档案读取能力
+finance-failure-attribution/v2/generated/assessments/B-wrong-artifact.json 等	merged	JRT-08, RUN-02	先覆盖同候选错运行及另一个候选或环境这两条信任断点，其他触发、字段和错件扩展保留原记录
+high-assurance-attribution/non-trigger-closure/validator-recheck/generated/assessments/faa-old-run.json	merged	FAA-CLOSE-02	迟批和旧执行组合走同一事前批准拒绝，保留迟批对照
+high-assurance-attribution/nasa-same-component-closure/validator-recheck/generated/assessments/fresh-old-mapping.json	merged	NASA-CLOSE-04	同一映射错绑谓词由另一运行的原始表与映射代表，旧候选覆盖另留 NASA-MIX-02
+observation-execution-gates/results.json 的 same_clock 和 not_open	merged	EXEC-04, EXEC-05	严格时序和时间窗各留一条负例，保留旧完整时钟边界数据
+exact-repair-recheck/run.py 的无批准旧正例	retired	REPAIR-01, REPAIR-06	旧正例没有正式执行批准，升级同一目标为有批准正例，并把旧做法变成负例
+exact-repair-recheck/run.py 的点记法、材料编号等模糊定位	merged	REPAIR-02	都拒用非精确 JSON 指针，材料号为代表
+booking-multifile-reuse/trial_gate.py	retired	REUSE-BUNDLE-01 至 REUSE-BUNDLE-07	试验入口由同条件正式入口替代，原试验环境、材料和脚本仍留存
+release-quality-recheck/official-integration/recheck.py	retired	GAP-PERFORMANCE	旧套件仍用发布批准 v1，当前正式入口先拦版本，性能和账本原始数据保留待适配
+assurance-level-contrast/skill-integration/recheck.py 与 model-formal-contrast/compare.py	retired	GAP-ASSURANCE-RELEASE, MODEL-01	早期正式放行包未提供新版逐条件运行绑定，现行状态组件重跑和高保证关闭分别记录
+regression-suite/v1/run.py	retired	SCOPE-STATE-01, GAP-MUTATION	规则镜像的独立判定结果和历史删减试验证据继续留存，当前统一入口直接调用本版 SKILL

@@ -196,3 +196,17 @@ def profiles(skill):
     return {"outcome": "profiles-indexed" if indexed == existing and not missing_sections else "profile-index-gap",
             "profiles": sorted(indexed), "unindexed": sorted(existing - indexed), "missing": sorted(indexed - existing),
             "missing_sections": missing_sections}
+
+
+if __name__ == "__main__":
+    kind, location, scratch = sys.argv[1:]
+    skill, work = Path(location), Path(scratch)
+    cases = json.load(sys.stdin)
+    operations = {"execution": executions, "repair": repairs, "model": models}
+    if kind in operations:
+        result = operations[kind](skill, work, cases)
+    elif kind == "browser":
+        result = browser(skill, work)
+    else:
+        raise ValueError(f"unknown isolated adapter {kind}")
+    print(json.dumps(result, ensure_ascii=False))

@@ -1,0 +1,86 @@
+"""Index the retained historical experiments and render the active coverage matrix."""
+import csv
+import json
+from pathlib import Path
+import subprocess
+from collections import defaultdict
+
+from adapters import LAB, read, write
+from evaluate import ARCHIVE_REVISION, HERE, load_catalog
+
+
+STAGES = {"scope": "标准与适用范围", "deliverables": "专用交付物", "plan": "测试方法、计划及冻结",
+          "take_evidence": "执行、取证与复用", "audit": "审查、归因与放行", "close": "整改与复验关闭"}
+LEVELS = {"release": "正式放行原件重放", "record": "结构化记录与复验校验",
+          "execution": "实跑执行门槛", "repair": "实跑精确材料整改", "model": "模型覆盖组件重算",
+          "tdd": "实跑开发测试", "browser": "实跑浏览器及正式放行", "profiles": "配置目录结构检查"}
+GAPS = {
+    "GAP-PROFILE": ("标准与专用交付物", "首次选标准、版本适用性和条款映射，SLSA、DICOM、EPUB、FHIR 等的专用内容验收待用新项目材料评估。"),
+    "GAP-E2E": ("从需求到验收", "Agent 从零产出标准化计划、交付物和最终决定的独立端到端评估未重做。"),
+    "GAP-METHOD": ("选法及换方法", "给定证据缺口时选择形式化证明、性能实测或人工观察，求解超时后的换法，以及发现漏计划义务待复测。"),
+    "GAP-REVIEW": ("开放式证据审查", "未登记的关键状态、矛盾原件和证据推导不足能否在新盲卷发现，整改说明能否让新接手者一次补对。"),
+    "GAP-MUTATION": ("测试有效性", "历史删减实验没有覆盖当前全部实现分支。当前基线给出代表案例覆盖，未重新测代码分支和规则变异杀伤率。"),
+    "GAP-PERFORMANCE": ("质量合同专项", "P95、并发、账本持久化以及配置替换待迁移 v2 正式运行证据并复跑，当前放行质量验证以真实文件和键盘轨迹为主。"),
+    "GAP-ASSURANCE-RELEASE": ("高保证", "FAA 等级及适用目标的新版完整正式放行与完整适航声明未重跑。现有 FAA、NASA、ECU 案例验证已整理的归因和关闭。"),
+}
+
+
+def corpus_index(cases):
+    with (HERE / "history.tsv").open() as source:
+        history = {row["source"]: row for row in csv.DictReader(source, delimiter="\t")}
+    indexed = subprocess.check_output(["git", "ls-tree", "-r", "--name-only", "-z", ARCHIVE_REVISION], cwd=LAB)
+    paths = sorted(Path(name) for name in indexed.decode().split("\0") if name)
+    roots = defaultdict(list)
+    for path in paths:
+        if len(path.parts) > 1:
+            roots[path.parts[0]].append(path)
+    if set(history) != set(roots):
+        raise ValueError(f"unclassified or stale historical roots: {sorted(set(history) ^ set(roots))}")
+    known = {case["id"] for case in cases} | GAPS.keys()
+    for row in history.values():
+        if row["representative"] not in known:
+            raise ValueError(f"unknown representative: {row['representative']}")
+    result = {}
+    for root, entries in sorted(roots.items()):
+        assessments, results, readers = [], [], []
+        for path in entries:
+            leaf = path.name
+            if leaf in {"DESIGN.md", "REPORT.md", "RUN.md", "README.md"}:
+                readers.append(path.as_posix())
+            if path.suffix != ".json":
+                continue
+            if any(term in leaf for term in ("result", "audit", "measurement", "summary")):
+                results.append(path.as_posix())
+            try:
+                data = read(LAB / path)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(data, dict) and "decision" in data and isinstance(data.get("checks"), list):
+                assessments.append(path.as_posix())
+        result[root] = {**history[root], "tracked_files": len(entries), "assessment_records": assessments,
+                        "result_material": results, "documentation": readers,
+                        "active_source_cases": [case["id"] for case in cases if Path(case["source"]).parts[0] == root]}
+    return result
+
+
+def matrix(cases):
+    lines = ["# 质量评估覆盖矩阵", "", "计数单位是当前目录中的评分用例。验证层级分别列出，记录校验、组件复算和产品实跑各自保留其结论范围。", "",
+             "| 阶段 | 标准或样例 | 验证层级 | 用例数 | 用例编号 |", "| --- | --- | --- | --- | --- |"]
+    for stage, title in STAGES.items():
+        groups = defaultdict(list)
+        for case in cases:
+            if case["stage"] == stage:
+                groups[(case["profile"], case["kind"])].append(case["id"])
+        for (profile, kind), ids in sorted(groups.items()):
+            lines.append(f"| {title} | {profile} | {LEVELS[kind]} | {len(ids)} | {', '.join(ids)} |")
+    lines.extend(["", "## 尚未纳入当前分母", "", "| 缺口 | 能力 | 待评估内容 |", "| --- | --- | --- |"])
+    lines.extend(f"| {key} | {title} | {body} |" for key, (title, body) in GAPS.items())
+    return "\n".join(lines) + "\n"
+
+
+if __name__ == "__main__":
+    cases = load_catalog()
+    groups = corpus_index(cases)
+    write(HERE / "archive-index.json", {"revision": ARCHIVE_REVISION, "groups": groups})
+    (HERE / "COVERAGE.md").write_text(matrix(cases))
+    print(f"Indexed {len(groups)} historical groups and {len(cases)} active cases.")

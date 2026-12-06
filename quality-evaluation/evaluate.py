@@ -1,5 +1,6 @@
 """Run the current Skill against the versioned quality evaluation catalog."""
 import argparse
+import json
 from collections import Counter
 from dataclasses import dataclass, field
 from hashlib import sha256
@@ -19,8 +20,7 @@ APPROVAL = "independent-approval.json"
 QUALITY = "quality.json"
 ARCHIVE_REVISION = "34dacd79bc65a54ed92241ee4da0c2219366b234"
 STAGES = ("scope", "deliverables", "plan", "take_evidence", "audit", "close")
-BATCHES = {"model": adapters.models}
-ISOLATED = {"execution": adapters.executions, "repair": adapters.repairs}
+ISOLATED = {"execution", "repair"}
 
 
 def revision(path):
@@ -123,6 +123,15 @@ def record_case(ctx, case):
             "categories": [finding["category"] for finding in record.get("findings", []) if "category" in finding]}
 
 
+def run_adapter(skill, scratch, kind, cases):
+    scratch.mkdir()
+    command = [sys.executable, "-B", str(HERE / "adapters.py"), kind, str(skill), str(scratch)]
+    run = subprocess.run(command, input=json.dumps(cases), capture_output=True, text=True, check=False, timeout=100)
+    if run.returncode:
+        raise RuntimeError(run.stderr.strip() or f"{kind} adapter exited {run.returncode}")
+    return json.loads(run.stdout)
+
+
 @dataclass
 class Evaluation:
     skill: Path
@@ -140,19 +149,17 @@ class Evaluation:
             return adapters.profiles(self.skill)
         if kind in ISOLATED:
             work = self.scratch / case["id"]
-            work.mkdir()
-            return ISOLATED[kind](self.skill, work, [case])[case["variant"]]
+            return run_adapter(self.skill, work, kind, [case])[case["variant"]]
         work = self.scratch / kind
-        if kind in BATCHES:
+        if kind == "model":
             if kind not in self.cache:
-                work.mkdir()
-                self.cache[kind] = BATCHES[kind](self.skill, work, [item for item in self.catalog if item["kind"] == kind])
+                self.cache[kind] = run_adapter(self.skill, work, kind, [item for item in self.catalog if item["kind"] == kind])
             return self.cache[kind][case["variant"]]
-        work.mkdir()
         if kind == "tdd":
+            work.mkdir()
             return adapters.tdd(work)
         if kind == "browser":
-            return adapters.browser(self.skill, work)
+            return run_adapter(self.skill, work, kind, [case])
         raise ValueError(f"unknown case kind {kind}")
 
 
