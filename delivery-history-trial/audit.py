@@ -45,6 +45,37 @@ def compare_packets(root):
                 row["actual_evidence"] = sorted(row["actual_evidence"], key=lambda r: r["location"])
         assert original == list(reversed(replay))
 
+def rescore_diagnostics(root, recorded):
+    browsers = read(root/"download-diagnostic.json")
+    assert browsers["original"]["candidate_sha256"] == sha256(source_path(root/"candidates", "w1").read_bytes()).hexdigest()
+    assert browsers["original"]["trace"][-1]["after"]["receipt"] and not browsers["original"]["downloaded"]
+    assert browsers["positive-control"]["downloaded"] == [{"name": "receipt.txt", "contents": "BOOKED-001"}]
+    later = read(root/"records/w4/diagnostic/physical-download.json")
+    assert later["sha256"] == sha256(source_path(root/"candidates", "w4").read_bytes()).hexdigest()
+    assert later["trace"][-1]["after"]["receipt"] and not later["downloaded"]
+    ledger = read(root/"records/f1/diagnostic/ledger-readback.json")
+    assert ledger["db_before"] == [] and ledger["db_after"] == [["a", 70], ["b", -90]]
+    assert ledger["sha256"] == sha256(source_path(root/"candidates", "f1").read_bytes()).hexdigest()
+    timing = root/"timing-control"
+    approval = read(timing/"approval.json")
+    freeze = read(timing/"freeze.json")
+    native_runs = read(timing/"capture-index.json")
+    assert approval["approved_at_ns"] < freeze["frozen_at_ns"] < min(r["started_at_ns"] for r in native_runs)
+    actual = read(timing/"activation/result.json")
+    assert actual["approved"]["activated"] and not actual["changed_candidate"]["activated"]
+    assert not actual["missing_authorization"]["activated"]
+    assert all(not r["output"] for r in actual["snapshot_replay"]["observed"]["frames"])
+    handoff = read(root/"sessions/handoff.json")["cases"]
+    return {
+        "w1_main_decision": recorded["w1"]["review"]["decision"],
+        "w1_physical_download_count": len(browsers["original"]["downloaded"]),
+        "w4_main_decision": recorded["w4"]["review"]["decision"],
+        "w4_physical_download_count": len(later["downloaded"]),
+        "f1_readback_recheck": read(root/"ledger-diagnostic.json")["f1-ledger-readback"]["decision"],
+        "ordered_verified_activation": actual["approved"]["activated"],
+        "handoff_cases_with_reported_blockers": sum(bool(x["blocked"]) for x in handoff),
+    }
+
 def score(root):
     compare_packets(root)
     recorded = read(root/"stages.json")
@@ -114,7 +145,7 @@ def score(root):
         totals[name] = sum(len(row[name]) for row in metrics.values())
     totals["projects_released"] = sum(row.get("release", {}).get("activated", False) for row in metrics.values())
     totals["first_handoffs_complete"] = sum(not row["first_handoff"]["missing"] for row in metrics.values() if "first_handoff" in row)
-    return {"totals": totals, "cases": metrics}
+    return {"totals": totals, "cases": metrics, "diagnostics": rescore_diagnostics(root, recorded)}
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
