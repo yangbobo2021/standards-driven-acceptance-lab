@@ -28,11 +28,13 @@ read, write, digest = ui.blind.read, ui.blind.write, ui.blind.digest
 AUTHORITY = read(HERE / "authority.json")
 
 
-def capture(out, variant):
+def capture(out, variant, *, focus_before_screenshot=None):
     out.mkdir(parents=True)
     image = out / "error.png"
     run_id = str(uuid4())
     command = ["node", str(PREVIOUS / "browser.mjs"), ui.chrome(), str(ui.SOURCE), variant, str(image), run_id]
+    if focus_before_screenshot is not None:
+        command.extend(("", focus_before_screenshot))
     result = subprocess.run(command, capture_output=True, text=True, check=True, timeout=18)
     trace = json.loads(result.stdout)
     assert trace["run_id"] == run_id and trace["variant"] == variant and ui.functional(trace)

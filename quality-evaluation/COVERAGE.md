@@ -36,6 +36,7 @@
 | 审查、归因与放行 | 普通产品验收 / 同一台架 | 实时取证及正式放行 | 1 | FAA-ORD-01 |
 | 审查、归因与放行 | 普通软件 / 界面恢复 | 实跑浏览器搭配独立评审重放，或正式冻结前证明口径校验 | 2 | MET-UI-02, MET-UI-03 |
 | 审查、归因与放行 | 普通软件 / 界面恢复 | 实跑同次恢复取证及独立界面审查重放 | 3 | UI-RECOVERY-02, UI-RECOVERY-03, UI-RECOVERY-04 |
+| 审查、归因与放行 | 普通软件 / 界面恢复 | 整套替换的正式运行绑定和最小原件恢复 | 3 | UI-REPLACE-01, UI-REPLACE-02, UI-REPLACE-03 |
 | 审查、归因与放行 | 普通软件 / 界面恢复 | 运行错绑校验、实际按钮行为和独立审查重放 | 4 | UI-REVERSE-01, UI-REVERSE-02, UI-REVERSE-03, UI-REVERSE-04 |
 | 审查、归因与放行 | 账本持久化 / 领料恢复项目合同 | 实时取证及正式放行 | 6 | LEDGER-01, LEDGER-02, LEDGER-03, LEDGER-04, LEDGER-05, LEDGER-06 |
 | 整改与复验关闭 | EPUB Accessibility 1.0 / 可发现性 | 新义务定向复验及原件复用核对 | 3 | SCOPE-RETEST-01, SCOPE-RETEST-02, SCOPE-RETEST-03 |

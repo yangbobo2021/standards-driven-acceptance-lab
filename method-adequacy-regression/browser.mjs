@@ -4,7 +4,7 @@ import {tmpdir} from "node:os";
 import path from "node:path";
 import {pathToFileURL} from "node:url";
 
-const [browser, source, variant, screenshot, runId, recoveryMode] = process.argv.slice(2);
+const [browser, source, variant, screenshot, runId, recoveryMode, captureFocus] = process.argv.slice(2);
 const profile = await mkdtemp(path.join(tmpdir(), "reading-room-chrome-"));
 const child = spawn(browser, ["--headless", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
   "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"], {stdio: "ignore"});
@@ -69,6 +69,9 @@ try {
   const initial = await state();
   await evaluate('document.querySelector("#code").value = "OLD-17"; document.querySelector("#submit").click()');
   const rejected = await state();
+  if (captureFocus) {
+    await evaluate(`document.querySelector(${JSON.stringify(captureFocus)}).focus()`);
+  }
   const image = await send("Page.captureScreenshot", {format: "png"});
   await writeFile(screenshot, Buffer.from(image.data, "base64"));
   const recoveryLabel = runId ? await evaluate('document.querySelector("#recover").textContent') : undefined;

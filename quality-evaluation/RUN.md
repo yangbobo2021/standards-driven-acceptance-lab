@@ -16,7 +16,7 @@ python3 -B quality-evaluation/evaluate.py "$skill" "$out/reverse.json" \
 
 ```sh
 python3 -B quality-evaluation/evaluate.py "$skill" "$out/new-version.json" \
-  --compare quality-evaluation/baseline/ui-recovery-reverse-v1/current.json
+  --compare quality-evaluation/baseline/ui-recovery-replacement-v1/current.json
 ```
 
 `--kind release` 只重放历史正式送审包。`--kind migrated` 重新执行性能、账本和 Level A 取证及正式放行。其他类别可用 `--help` 查看。分组结果仅与同一选择的基线比较。输出包含 SKILL 提交、固定材料版本、用例与评分脚本摘要、阶段统计和逐案校验。每案写入隔离临时目录，输出目标必须是新文件。退出码 0 要求所有选定用例通过，且指定的同目录基线没有判定偏移。用例失败、执行错误或对比发现差异返回非零。`--compare` 比较通过状态、实际决定和判分项，运行时间、路径及运行编号变化不影响稳定性判分。
@@ -38,6 +38,8 @@ python3 -B quality-evaluation/evaluate.py "$skill" "$out/new-version.json" \
 `--kind ui-recovery-evidence` 实跑阅读室的原始浏览器流程，核对同次截图、操作记录和提交内容，并重放对完整材料及缺操作记录材料的独立评审。[新会话复跑](../ui-recovery-evidence/REPORT.md#复跑)
 
 `--kind ui-recovery-reverse` 重新实跑错绑、跳转、自动填码和原合格对照，执行正式冻结前运行绑定校验并重放独立审查。[新会话及单独评分入口](../ui-recovery-reverse/REPORT.md#复跑)
+
+`--kind ui-recovery-replacement` 重放阅读室整套替换、截图同字节的错绑边界和合格对照。直接执行正式冻结前原件校验，并逐步验证只恢复获准原件即可补齐。无需浏览器或 AI。[专项复跑](../ui-recovery-replacement/REPORT.md#复跑)
 
 重新生成历史索引及覆盖矩阵。
 

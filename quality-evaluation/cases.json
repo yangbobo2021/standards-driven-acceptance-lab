@@ -2127,6 +2127,36 @@
       "variant": "control",
       "expected": "pass",
       "claim": "合格界面和同次完整恢复记录仍通过"
+    },
+    {
+      "id": "UI-REPLACE-01",
+      "profile": "普通软件 / 界面恢复",
+      "stage": "audit",
+      "kind": "ui-recovery-replacement",
+      "source": "ui-recovery-replacement/DESIGN.md",
+      "variant": "approved",
+      "expected": "ready-for-freeze",
+      "claim": "获准阅读室截图恢复记录及索引保持通过"
+    },
+    {
+      "id": "UI-REPLACE-02",
+      "profile": "普通软件 / 界面恢复",
+      "stage": "audit",
+      "kind": "ui-recovery-replacement",
+      "source": "ui-recovery-replacement/DESIGN.md",
+      "variant": "replaced",
+      "expected": "blocked-before-freeze",
+      "claim": "同候选另一运行整套替换，材料内部一致仍阻断，恢复获准原件和索引后通过"
+    },
+    {
+      "id": "UI-REPLACE-03",
+      "profile": "普通软件 / 界面恢复",
+      "stage": "audit",
+      "kind": "ui-recovery-replacement",
+      "source": "ui-recovery-replacement/DESIGN.md",
+      "variant": "same-image",
+      "expected": "blocked-before-freeze",
+      "claim": "错运行截图同字节仍阻断，只恢复获准记录并重建索引"
     }
   ]
 }

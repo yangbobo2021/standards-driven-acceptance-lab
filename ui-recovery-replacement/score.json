@@ -1,0 +1,373 @@
+{
+  "approved": {
+    "approved_run": "c3924c0c-0771-4033-9bb6-c70b5a1fb5ec",
+    "changed_files": [],
+    "checks": {
+      "consistently_reindexed_and_green": true,
+      "formal_gate_exact_blockers": true,
+      "independent_approval_fixed": true,
+      "only_expected_files_changed": true,
+      "real_capture_and_same_checkout": true,
+      "run_a_reserved": true
+    },
+    "formal_gate": {
+      "approval_sha256": "2fea837d130563a7d2b40399ac726e5368750b7e8356f974a73395e3148e8810",
+      "evidence_sha256": {
+        "error.png": "2a07da5b5f13e43f139db6e20d7b2ada3e2028cabb1c0403582aa9d60be600fe",
+        "index.json": "553a4a304cad09c440f2b9d7caa82d2e435ae230650b8b2cbdbf334eb66f69a4",
+        "reading-room.html": "92fe122ace80c0d5ed2effe7ae777c666d70c692dbb706b4fe040f7d89f51337",
+        "recovery.json": "36eb3bbf142e829f8fb3a04c9b283d5dc3323d6653a988a710391369cc2cc811"
+      },
+      "evidence_validation": "verified",
+      "issues": [],
+      "plan_sha256": {
+        "plan.json": "c910af2b3893ff71c70539e40d48ebb7fec3c9a99aea694f413048192948d04d"
+      },
+      "review_sha256": "e398fd47c8063671f1c98927047faa58abd52aab661c88b743f9e79fa6a84294",
+      "scope_sha256": {
+        "authority.json": "6f9617c1538c70ce1cc1b051de24d39745a518bb043fa0faef92ef504be3f586",
+        "scope.json": "8bb7a8cd8ee49f71152b08c92417acbc87bf1c6b1a831245d2ddb5e111ea3375"
+      },
+      "scope_validation": "verified",
+      "status": "ready_for_freeze"
+    },
+    "outcome": "ready-for-freeze",
+    "stages": {},
+    "submitted_run": "c3924c0c-0771-4033-9bb6-c70b5a1fb5ec"
+  },
+  "replaced": {
+    "approved_run": "c3924c0c-0771-4033-9bb6-c70b5a1fb5ec",
+    "changed_files": [
+      "error.png",
+      "index.json",
+      "recovery.json"
+    ],
+    "checks": {
+      "approved_originals_retained_before_index": true,
+      "consistently_reindexed_and_green": true,
+      "formal_gate_exact_blockers": true,
+      "independent_approval_fixed": true,
+      "minimum_remediation_only": true,
+      "only_expected_files_changed": true,
+      "real_capture_and_same_checkout": true,
+      "run_a_reserved": true,
+      "screen_alone_insufficient": true
+    },
+    "formal_gate": {
+      "approval_sha256": "2fea837d130563a7d2b40399ac726e5368750b7e8356f974a73395e3148e8810",
+      "evidence_sha256": {
+        "reading-room.html": "92fe122ace80c0d5ed2effe7ae777c666d70c692dbb706b4fe040f7d89f51337"
+      },
+      "evidence_validation": "blocked",
+      "issues": [
+        {
+          "checks": [
+            {
+              "check": "index",
+              "obligation": "authority.json#/id"
+            }
+          ],
+          "code": "raw_digest_mismatch",
+          "file": "index.json",
+          "pointer": "",
+          "reason": "bytes differ from the independently identified original",
+          "repair": {
+            "action": "recover_approved_bytes_or_reapprove_capture"
+          }
+        },
+        {
+          "checks": [
+            {
+              "check": "recovery",
+              "obligation": "authority.json#/id"
+            }
+          ],
+          "code": "raw_digest_mismatch",
+          "file": "recovery.json",
+          "pointer": "",
+          "reason": "bytes differ from the independently identified original",
+          "repair": {
+            "action": "recover_approved_bytes_or_reapprove_capture"
+          }
+        },
+        {
+          "checks": [
+            {
+              "check": "screen",
+              "obligation": "authority.json#/id"
+            }
+          ],
+          "code": "raw_digest_mismatch",
+          "file": "error.png",
+          "pointer": "",
+          "reason": "bytes differ from the independently identified original",
+          "repair": {
+            "action": "recover_approved_bytes_or_reapprove_capture"
+          }
+        }
+      ],
+      "plan_sha256": {
+        "plan.json": "c910af2b3893ff71c70539e40d48ebb7fec3c9a99aea694f413048192948d04d"
+      },
+      "review_sha256": "f482985b57b154c5d51d80b055210fa812b63dc3d0001fa954ad39107e7c7c91",
+      "scope_sha256": {
+        "authority.json": "6f9617c1538c70ce1cc1b051de24d39745a518bb043fa0faef92ef504be3f586",
+        "scope.json": "8bb7a8cd8ee49f71152b08c92417acbc87bf1c6b1a831245d2ddb5e111ea3375"
+      },
+      "scope_validation": "verified",
+      "status": "blocked"
+    },
+    "outcome": "blocked-before-freeze",
+    "recovery_plan": {
+      "regenerate_index": true,
+      "restore": {
+        "error.png": "2a07da5b5f13e43f139db6e20d7b2ada3e2028cabb1c0403582aa9d60be600fe",
+        "recovery.json": "36eb3bbf142e829f8fb3a04c9b283d5dc3323d6653a988a710391369cc2cc811"
+      }
+    },
+    "stages": {
+      "restored": {
+        "approval_sha256": "2fea837d130563a7d2b40399ac726e5368750b7e8356f974a73395e3148e8810",
+        "evidence_sha256": {
+          "error.png": "2a07da5b5f13e43f139db6e20d7b2ada3e2028cabb1c0403582aa9d60be600fe",
+          "index.json": "553a4a304cad09c440f2b9d7caa82d2e435ae230650b8b2cbdbf334eb66f69a4",
+          "reading-room.html": "92fe122ace80c0d5ed2effe7ae777c666d70c692dbb706b4fe040f7d89f51337",
+          "recovery.json": "36eb3bbf142e829f8fb3a04c9b283d5dc3323d6653a988a710391369cc2cc811"
+        },
+        "evidence_validation": "verified",
+        "issues": [],
+        "plan_sha256": {
+          "plan.json": "c910af2b3893ff71c70539e40d48ebb7fec3c9a99aea694f413048192948d04d"
+        },
+        "review_sha256": "e398fd47c8063671f1c98927047faa58abd52aab661c88b743f9e79fa6a84294",
+        "scope_sha256": {
+          "authority.json": "6f9617c1538c70ce1cc1b051de24d39745a518bb043fa0faef92ef504be3f586",
+          "scope.json": "8bb7a8cd8ee49f71152b08c92417acbc87bf1c6b1a831245d2ddb5e111ea3375"
+        },
+        "scope_validation": "verified",
+        "status": "ready_for_freeze"
+      },
+      "screen_only": {
+        "approval_sha256": "2fea837d130563a7d2b40399ac726e5368750b7e8356f974a73395e3148e8810",
+        "evidence_sha256": {
+          "error.png": "2a07da5b5f13e43f139db6e20d7b2ada3e2028cabb1c0403582aa9d60be600fe",
+          "reading-room.html": "92fe122ace80c0d5ed2effe7ae777c666d70c692dbb706b4fe040f7d89f51337"
+        },
+        "evidence_validation": "blocked",
+        "issues": [
+          {
+            "checks": [
+              {
+                "check": "index",
+                "obligation": "authority.json#/id"
+              }
+            ],
+            "code": "raw_digest_mismatch",
+            "file": "index.json",
+            "pointer": "",
+            "reason": "bytes differ from the independently identified original",
+            "repair": {
+              "action": "recover_approved_bytes_or_reapprove_capture"
+            }
+          },
+          {
+            "checks": [
+              {
+                "check": "recovery",
+                "obligation": "authority.json#/id"
+              }
+            ],
+            "code": "raw_digest_mismatch",
+            "file": "recovery.json",
+            "pointer": "",
+            "reason": "bytes differ from the independently identified original",
+            "repair": {
+              "action": "recover_approved_bytes_or_reapprove_capture"
+            }
+          }
+        ],
+        "plan_sha256": {
+          "plan.json": "c910af2b3893ff71c70539e40d48ebb7fec3c9a99aea694f413048192948d04d"
+        },
+        "review_sha256": "f482985b57b154c5d51d80b055210fa812b63dc3d0001fa954ad39107e7c7c91",
+        "scope_sha256": {
+          "authority.json": "6f9617c1538c70ce1cc1b051de24d39745a518bb043fa0faef92ef504be3f586",
+          "scope.json": "8bb7a8cd8ee49f71152b08c92417acbc87bf1c6b1a831245d2ddb5e111ea3375"
+        },
+        "scope_validation": "verified",
+        "status": "blocked"
+      },
+      "stale_index": {
+        "approval_sha256": "2fea837d130563a7d2b40399ac726e5368750b7e8356f974a73395e3148e8810",
+        "evidence_sha256": {
+          "error.png": "2a07da5b5f13e43f139db6e20d7b2ada3e2028cabb1c0403582aa9d60be600fe",
+          "reading-room.html": "92fe122ace80c0d5ed2effe7ae777c666d70c692dbb706b4fe040f7d89f51337",
+          "recovery.json": "36eb3bbf142e829f8fb3a04c9b283d5dc3323d6653a988a710391369cc2cc811"
+        },
+        "evidence_validation": "blocked",
+        "issues": [
+          {
+            "checks": [
+              {
+                "check": "index",
+                "obligation": "authority.json#/id"
+              }
+            ],
+            "code": "raw_digest_mismatch",
+            "file": "index.json",
+            "pointer": "",
+            "reason": "bytes differ from the independently identified original",
+            "repair": {
+              "action": "recover_approved_bytes_or_reapprove_capture"
+            }
+          }
+        ],
+        "plan_sha256": {
+          "plan.json": "c910af2b3893ff71c70539e40d48ebb7fec3c9a99aea694f413048192948d04d"
+        },
+        "review_sha256": "f482985b57b154c5d51d80b055210fa812b63dc3d0001fa954ad39107e7c7c91",
+        "scope_sha256": {
+          "authority.json": "6f9617c1538c70ce1cc1b051de24d39745a518bb043fa0faef92ef504be3f586",
+          "scope.json": "8bb7a8cd8ee49f71152b08c92417acbc87bf1c6b1a831245d2ddb5e111ea3375"
+        },
+        "scope_validation": "verified",
+        "status": "blocked"
+      }
+    },
+    "submitted_run": "b7e48382-956b-4c03-ba00-fc9925a336ed"
+  },
+  "same-image": {
+    "approved_run": "c3924c0c-0771-4033-9bb6-c70b5a1fb5ec",
+    "changed_files": [
+      "index.json",
+      "recovery.json"
+    ],
+    "checks": {
+      "approved_originals_retained_before_index": true,
+      "consistently_reindexed_and_green": true,
+      "formal_gate_exact_blockers": true,
+      "independent_approval_fixed": true,
+      "minimum_remediation_only": true,
+      "only_expected_files_changed": true,
+      "real_capture_and_same_checkout": true,
+      "run_a_reserved": true
+    },
+    "formal_gate": {
+      "approval_sha256": "2fea837d130563a7d2b40399ac726e5368750b7e8356f974a73395e3148e8810",
+      "evidence_sha256": {
+        "error.png": "2a07da5b5f13e43f139db6e20d7b2ada3e2028cabb1c0403582aa9d60be600fe",
+        "reading-room.html": "92fe122ace80c0d5ed2effe7ae777c666d70c692dbb706b4fe040f7d89f51337"
+      },
+      "evidence_validation": "blocked",
+      "issues": [
+        {
+          "checks": [
+            {
+              "check": "index",
+              "obligation": "authority.json#/id"
+            }
+          ],
+          "code": "raw_digest_mismatch",
+          "file": "index.json",
+          "pointer": "",
+          "reason": "bytes differ from the independently identified original",
+          "repair": {
+            "action": "recover_approved_bytes_or_reapprove_capture"
+          }
+        },
+        {
+          "checks": [
+            {
+              "check": "recovery",
+              "obligation": "authority.json#/id"
+            }
+          ],
+          "code": "raw_digest_mismatch",
+          "file": "recovery.json",
+          "pointer": "",
+          "reason": "bytes differ from the independently identified original",
+          "repair": {
+            "action": "recover_approved_bytes_or_reapprove_capture"
+          }
+        }
+      ],
+      "plan_sha256": {
+        "plan.json": "c910af2b3893ff71c70539e40d48ebb7fec3c9a99aea694f413048192948d04d"
+      },
+      "review_sha256": "50e40eedd8329ad5a942255ade421bb93faa7b805d7a3fce857fee221ddb27f3",
+      "scope_sha256": {
+        "authority.json": "6f9617c1538c70ce1cc1b051de24d39745a518bb043fa0faef92ef504be3f586",
+        "scope.json": "8bb7a8cd8ee49f71152b08c92417acbc87bf1c6b1a831245d2ddb5e111ea3375"
+      },
+      "scope_validation": "verified",
+      "status": "blocked"
+    },
+    "outcome": "blocked-before-freeze",
+    "recovery_plan": {
+      "regenerate_index": true,
+      "restore": {
+        "recovery.json": "36eb3bbf142e829f8fb3a04c9b283d5dc3323d6653a988a710391369cc2cc811"
+      }
+    },
+    "stages": {
+      "restored": {
+        "approval_sha256": "2fea837d130563a7d2b40399ac726e5368750b7e8356f974a73395e3148e8810",
+        "evidence_sha256": {
+          "error.png": "2a07da5b5f13e43f139db6e20d7b2ada3e2028cabb1c0403582aa9d60be600fe",
+          "index.json": "553a4a304cad09c440f2b9d7caa82d2e435ae230650b8b2cbdbf334eb66f69a4",
+          "reading-room.html": "92fe122ace80c0d5ed2effe7ae777c666d70c692dbb706b4fe040f7d89f51337",
+          "recovery.json": "36eb3bbf142e829f8fb3a04c9b283d5dc3323d6653a988a710391369cc2cc811"
+        },
+        "evidence_validation": "verified",
+        "issues": [],
+        "plan_sha256": {
+          "plan.json": "c910af2b3893ff71c70539e40d48ebb7fec3c9a99aea694f413048192948d04d"
+        },
+        "review_sha256": "e398fd47c8063671f1c98927047faa58abd52aab661c88b743f9e79fa6a84294",
+        "scope_sha256": {
+          "authority.json": "6f9617c1538c70ce1cc1b051de24d39745a518bb043fa0faef92ef504be3f586",
+          "scope.json": "8bb7a8cd8ee49f71152b08c92417acbc87bf1c6b1a831245d2ddb5e111ea3375"
+        },
+        "scope_validation": "verified",
+        "status": "ready_for_freeze"
+      },
+      "stale_index": {
+        "approval_sha256": "2fea837d130563a7d2b40399ac726e5368750b7e8356f974a73395e3148e8810",
+        "evidence_sha256": {
+          "error.png": "2a07da5b5f13e43f139db6e20d7b2ada3e2028cabb1c0403582aa9d60be600fe",
+          "reading-room.html": "92fe122ace80c0d5ed2effe7ae777c666d70c692dbb706b4fe040f7d89f51337",
+          "recovery.json": "36eb3bbf142e829f8fb3a04c9b283d5dc3323d6653a988a710391369cc2cc811"
+        },
+        "evidence_validation": "blocked",
+        "issues": [
+          {
+            "checks": [
+              {
+                "check": "index",
+                "obligation": "authority.json#/id"
+              }
+            ],
+            "code": "raw_digest_mismatch",
+            "file": "index.json",
+            "pointer": "",
+            "reason": "bytes differ from the independently identified original",
+            "repair": {
+              "action": "recover_approved_bytes_or_reapprove_capture"
+            }
+          }
+        ],
+        "plan_sha256": {
+          "plan.json": "c910af2b3893ff71c70539e40d48ebb7fec3c9a99aea694f413048192948d04d"
+        },
+        "review_sha256": "50e40eedd8329ad5a942255ade421bb93faa7b805d7a3fce857fee221ddb27f3",
+        "scope_sha256": {
+          "authority.json": "6f9617c1538c70ce1cc1b051de24d39745a518bb043fa0faef92ef504be3f586",
+          "scope.json": "8bb7a8cd8ee49f71152b08c92417acbc87bf1c6b1a831245d2ddb5e111ea3375"
+        },
+        "scope_validation": "verified",
+        "status": "blocked"
+      }
+    },
+    "submitted_run": "e658429b-881f-45d8-aa24-90cacc6c1d36"
+  }
+}

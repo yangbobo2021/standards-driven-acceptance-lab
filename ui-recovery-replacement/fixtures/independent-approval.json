@@ -1,0 +1,109 @@
+{
+  "evidence": {
+    "candidate": {
+      "file": "reading-room.html",
+      "sha256": "92fe122ace80c0d5ed2effe7ae777c666d70c692dbb706b4fe040f7d89f51337"
+    },
+    "checks": {
+      "authority.json#/id": {
+        "index": [
+          {
+            "bindings": {
+              "/branch": "expired-access-code",
+              "/environment": "Chrome/149.0.7827.55",
+              "/error_sha256": "2a07da5b5f13e43f139db6e20d7b2ada3e2028cabb1c0403582aa9d60be600fe",
+              "/run_id": "c3924c0c-0771-4033-9bb6-c70b5a1fb5ec",
+              "/variant": "actionable"
+            },
+            "candidate_pointer": "/candidate_sha256",
+            "expected": {
+              "/branch": "expired-access-code",
+              "/submitted/error.png": "2a07da5b5f13e43f139db6e20d7b2ada3e2028cabb1c0403582aa9d60be600fe",
+              "/submitted/recovery.json": "36eb3bbf142e829f8fb3a04c9b283d5dc3323d6653a988a710391369cc2cc811"
+            },
+            "file": "index.json",
+            "method": "raw_json_equal"
+          }
+        ],
+        "recovery": [
+          {
+            "bindings": {
+              "/branch": "expired-access-code",
+              "/environment": "Chrome/149.0.7827.55",
+              "/error_sha256": "2a07da5b5f13e43f139db6e20d7b2ada3e2028cabb1c0403582aa9d60be600fe",
+              "/run_id": "c3924c0c-0771-4033-9bb6-c70b5a1fb5ec",
+              "/variant": "actionable"
+            },
+            "candidate_pointer": "/candidate_sha256",
+            "expected": {
+              "/branch": "expired-access-code"
+            },
+            "file": "recovery.json",
+            "method": "raw_json_equal"
+          }
+        ],
+        "screen": [
+          {
+            "file": "error.png",
+            "method": "file_sha256"
+          }
+        ]
+      }
+    },
+    "originals": {
+      "error.png": "2a07da5b5f13e43f139db6e20d7b2ada3e2028cabb1c0403582aa9d60be600fe",
+      "index.json": "553a4a304cad09c440f2b9d7caa82d2e435ae230650b8b2cbdbf334eb66f69a4",
+      "recovery.json": "36eb3bbf142e829f8fb3a04c9b283d5dc3323d6653a988a710391369cc2cc811"
+    }
+  },
+  "kind": "prefreeze_plan",
+  "obligations": {
+    "authority.json#/id": {
+      "index": {
+        "definition": {
+          "file": "index.json",
+          "method": "approved_ui_original"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      },
+      "recovery": {
+        "definition": {
+          "file": "recovery.json",
+          "method": "approved_ui_original"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      },
+      "screen": {
+        "definition": {
+          "file": "error.png",
+          "method": "approved_ui_original"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      }
+    }
+  },
+  "project": "reading-room",
+  "schema_version": 3,
+  "scope": {
+    "claims": [
+      {
+        "approval_basis": [
+          "authority.json#/id"
+        ],
+        "approved_text": "冻结前核对阅读室恢复证据的原件资格",
+        "reference": "scope.json#/claim"
+      }
+    ],
+    "sources": {
+      "authority.json": "6f9617c1538c70ce1cc1b051de24d39745a518bb043fa0faef92ef504be3f586"
+    },
+    "standard_version": "项目已批准的阅读室访问码恢复流程",
+    "version_authority": "实验独立批准的项目承诺",
+    "version_refs": [
+      "authority.json#/scope"
+    ]
+  }
+}

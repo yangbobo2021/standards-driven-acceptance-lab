@@ -29,6 +29,7 @@ EVIDENCE_REPLACEMENT = FRONT / "evidence-replacement"
 METHOD_ADEQUACY = LAB / "method-adequacy-regression"
 UI_RECOVERY = LAB / "ui-recovery-evidence"
 UI_REVERSE = LAB / "ui-recovery-reverse"
+UI_REPLACEMENT = LAB / "ui-recovery-replacement"
 ARCHIVE_REVISION = "34dacd79bc65a54ed92241ee4da0c2219366b234"
 STAGES = ("scope", "deliverables", "plan", "take_evidence", "audit", "close")
 ISOLATED = {"execution", "repair"}
@@ -198,6 +199,10 @@ class Evaluation:
             if kind not in self.cache:
                 self.cache[kind] = adapters.load("ui_recovery_reverse", UI_REVERSE / "run.py")
             return self.cache[kind].run_case(self.skill, self.scratch / case["id"], case)
+        if kind == "ui-recovery-replacement":
+            if kind not in self.cache:
+                self.cache[kind] = adapters.load("ui_recovery_replacement", UI_REPLACEMENT / "run.py")
+            return self.cache[kind].run_case(self.skill, self.scratch / case["id"], case)
         if kind in ISOLATED:
             work = self.scratch / case["id"]
             return run_adapter(self.skill, work, kind, [case])[case["variant"]]
@@ -220,7 +225,7 @@ class Evaluation:
 
 def grade(case, seen):
     checks = {"outcome": seen["outcome"] == case["expected"]}
-    if case["kind"] in {"method-adequacy", "ui-recovery-evidence", "ui-recovery-reverse"}:
+    if case["kind"] in {"method-adequacy", "ui-recovery-evidence", "ui-recovery-reverse", "ui-recovery-replacement"}:
         checks.update(seen["checks"])
         return checks
     if case["kind"] == "evidence-replacement":
@@ -445,11 +450,13 @@ def evaluate(skill, cases):
     recovery_inputs.extend(path for path in sorted((UI_RECOVERY / "runs").rglob("*")) if path.is_file())
     reverse_inputs = [UI_REVERSE / name for name in ("DESIGN.md", "replacement.html", "run.py")]
     reverse_inputs.extend(path for path in sorted((UI_REVERSE / "runs").rglob("*")) if path.is_file())
+    ui_replacement_inputs = [UI_REPLACEMENT / name for name in ("DESIGN.md", "run.py")]
+    ui_replacement_inputs.extend(path for path in sorted((UI_REPLACEMENT / "fixtures").rglob("*")) if path.is_file())
     return {"schema": 1, "skill_revision": before, "catalog_sha256": digest(CATALOG),
             "fixture_archive_revision": ARCHIVE_REVISION,
             "harness_digests": {file.relative_to(LAB).as_posix(): digest(file) for file in
                                 (HERE / "evaluate.py", HERE / "adapters.py", HERE / "release_controls.py",
-                                 *prefreeze.INPUTS, *front_inputs, *scope_inputs, *method_inputs, *recovery_inputs, *reverse_inputs,
+                                 *prefreeze.INPUTS, *front_inputs, *scope_inputs, *method_inputs, *recovery_inputs, *reverse_inputs, *ui_replacement_inputs,
                                  *sorted((LAB / "formal-v2-migration").glob("*.py")))},
             "totals": count(records.values()),
             "by_stage": stages, "by_kind": kinds, "cases": records}
@@ -478,7 +485,7 @@ if __name__ == "__main__":
     parser.add_argument("--kind", choices=("release", "record", "execution", "repair", "model", "tdd", "browser", "profiles",
                                         "migrated", "prefreeze", "front-half", "scope-reverse", "scope-retest",
                                         "native-evidence", "evidence-replacement", "method-adequacy", "ui-recovery-evidence",
-                                        "ui-recovery-reverse"))
+                                        "ui-recovery-reverse", "ui-recovery-replacement"))
     args = parser.parse_args()
     if args.output.exists():
         parser.error("choose a new output file to preserve previous runs")
