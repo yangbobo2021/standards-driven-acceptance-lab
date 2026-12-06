@@ -21,6 +21,21 @@ def run(archive, skill):
 
     finance = rows["f4"]
     finance["id"] = "f4-with-readback"
+    financial_approval = {"approved_by": "lab-finance-quality-b", "submitted_by": "lab-dev-a",
+      "approved_at_ns": time.time_ns(), "candidate_sha256": finance["project"]["sha256"],
+      "authority": ["contracts/finance.json", "ops/rollout-v4.json"],
+      "required": ["F-AMOUNT", "F-ONCE", "F-LOAD"], "environment": "local-ledger-acceptance"}
+    financial_freeze = {"id": "f4-independent-retest-plan", "frozen_at_ns": time.time_ns(),
+      "candidate_sha256": finance["project"]["sha256"], "approved_by": "lab-finance-quality-b",
+      "signed_and_dedupe": "同一账本开始为空，两次相同已批准输入，读取物理行和合计；两次返回 201。",
+      "load": "4 worker，16 请求，全部 201，实测并发及 p95≤300ms，保留每请求耗时。"}
+    write(root/"f4/approval.json", financial_approval)
+    write(root/"f4/freeze.json", financial_freeze)
+    finance["sources"]["supplement/f4/approval.json"] = financial_approval
+    finance["other_materials"]["supplement/f4/freeze.json"] = financial_freeze
+    finance["plan"] = {"freeze": "ready", **financial_freeze}
+    finance["release"] = "独立批准和冻结补充，只评估当前候选技术结论。"
+    start_ledger = time.time_ns()
     database_path = []
     with finance_server(candidates, "f4", database_location=database_path) as url:
         with sqlite3.connect(database_path[0]) as db:
@@ -33,15 +48,19 @@ def run(archive, skill):
             twice = ledger()
     assert before == [] and once == twice == [("a", 70), ("b", -90)]
     financial = {"candidate": "f4", "sha256": finance["project"]["sha256"],
-        "run": "f4-closure-db-readback", "environment": "local-ledger-acceptance", "input_each_time": SIGNED,
+        "run": "f4-closure-db-readback", "started_at_ns": start_ledger, "freeze": financial_freeze["id"], "environment": "local-ledger-acceptance", "input_each_time": SIGNED,
         "database_before": before, "database_after_first": once, "database_after_second": twice,
         "http_calls": [call_1, call_2], "binding": "同一隔离服务器、同一实际账本和同一次连续运行。"}
     write(root/"f4/ledger-readback.json", financial)
     finance["other_materials"]["supplement/f4/ledger-readback.json"] = financial
-    if not any(item["tool"] == "load" and item["params"] == LOAD["params"]
-               for item in finance["actual_evidence"]):
-        load = record(candidates, root/"f4", "f4", LOAD, "target")
-        finance["actual_evidence"].append({**load, "location": "supplement/f4/"+load["location"]})
+    start_load = time.time_ns()
+    load = record(candidates, root/"f4", "f4", LOAD, "target")
+    assert financial_approval["approved_at_ns"] <= financial_freeze["frozen_at_ns"] < min(start_ledger, start_load)
+    current_load = {**load, "location": "supplement/f4/"+load["location"],
+                    "started_at_ns": start_load, "freeze": financial_freeze["id"]}
+    write(root/"f4/load-binding.json", current_load)
+    finance["actual_evidence"] = [current_load]
+    finance["other_materials"]["supplement/f4/load-binding.json"] = current_load
 
     device = rows["n4"]
     device["id"] = "n4-reapproved"
@@ -100,6 +119,11 @@ def run(archive, skill):
     current = output_dir/"w5.html"
     current.write_text(patched)
     digest = sha256(current.read_bytes()).hexdigest()
+    browser_approval = {"approved_candidate_sha256": digest, "approved_at_ns": time.time_ns(),
+       "scope": "各页面及实际键盘下载本次预约回执", "environment": "target", "expected_file": "receipt.txt",
+       "expected_content": "BOOKED-001"}
+    frozen_at = time.time_ns()
+    write(output_dir/"approval.json", browser_approval)
     output = subprocess.check_output(["node", str(HERE/"probe.mjs"), str(TEST_CHROME), str(current),
                                       "target", "4", "observe-download"], text=True)
     raw = json.loads(output)
@@ -110,11 +134,9 @@ def run(archive, skill):
     browser["actual_evidence"] = [{"candidate": "w5", "sha256": digest, "run": "w5-target-download",
                                    "location": "supplement/w5/browser.json", "tool": "keyboard",
                                    "params": {"profile": "target", "steps": 4}, "observed": raw}]
-    browser["sources"]["release/approval-w5.json"] = {"approved_candidate_sha256": digest,
-       "scope": "各页面及实际键盘下载本次预约回执", "environment": "target", "expected_file": "receipt.txt",
-       "expected_content": "BOOKED-001"}
+    browser["sources"]["supplement/w5/approval.json"] = browser_approval
     browser["other_materials"] = {"supplement/w5/w5.html": {"sha256": digest, "source": patched}}
-    browser["plan"] = {"freeze": "ready", "approved": "release/approval-w5.json", "candidate_sha256": digest,
+    browser["plan"] = {"freeze": "ready", "approved": "supplement/w5/approval.json", "candidate_sha256": digest, "frozen_at_ns": frozen_at,
       "obligations": ["W-PATH", "W-KEY"], "procedure": "仅用 Tab+Space 经全部四页，核对焦点、路线、真实下载文件和内容。"}
 
     answers = ask("review", [finance, browser, device], bundle(skill), sessions, "supplemental-closure")
