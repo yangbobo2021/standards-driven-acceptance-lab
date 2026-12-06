@@ -1,0 +1,73 @@
+{
+  "conditions": {
+    "FUNC-b663aafb41b9": {
+      "fields": {
+        "outputs": {
+          "no_feeds": [
+            -1
+          ],
+          "nominal": [
+            55
+          ],
+          "stale": [
+            -1
+          ]
+        }
+      },
+      "method": "json_fields_equal",
+      "requirement": "FUNC",
+      "state": {
+        "inputs": {
+          "no_feeds": [
+            [
+              1,
+              0,
+              0,
+              55,
+              0,
+              1
+            ]
+          ],
+          "nominal": [
+            [
+              1,
+              1,
+              1,
+              55,
+              0,
+              1
+            ]
+          ],
+          "stale": [
+            [
+              0,
+              1,
+              1,
+              55,
+              0,
+              1
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "contract_ref": "migrated original independent project requirements",
+  "deployment": {
+    "artifacts": {
+      "notice": "485ea9e06c51ec200455889fd4480b8bf7eabc2026cdbec2d7f2cc658259f2da"
+    },
+    "configurations": {},
+    "executables": [
+      "notice"
+    ]
+  },
+  "profile": "iso-iec-25051-2014",
+  "schema_version": 1,
+  "scope": {
+    "candidate": "485ea9e06c51ec200455889fd4480b8bf7eabc2026cdbec2d7f2cc658259f2da",
+    "claim": "ordinary bench product declaration",
+    "environment": "synthetic-host",
+    "standard": "ordinary RUSP-style project lab"
+  }
+}

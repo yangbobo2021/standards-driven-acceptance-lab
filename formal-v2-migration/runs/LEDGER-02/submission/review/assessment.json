@@ -1,0 +1,62 @@
+{
+  "case_id": "LEDGER-02",
+  "checks": [
+    {
+      "evidence": [
+        "observations.json#/conditions/LEDGER-5528dc955f51",
+        "evidence/run.json#/conditions/LEDGER-5528dc955f51"
+      ],
+      "evidence_sufficiency": {
+        "covered": "送审计划",
+        "gaps": [],
+        "reasoning": "原实验全绿提交者的通过主张",
+        "status": "sufficient"
+      },
+      "reason": "送审所列用例报告为通过，或项目基线声称不适用。",
+      "requirement": "LEDGER",
+      "status": "pass"
+    }
+  ],
+  "decision": "pass",
+  "evidence_conflicts": [],
+  "findings": [],
+  "profile": "iso-iec-25023-2016",
+  "release_authorization": null,
+  "release_eligibility": "eligible",
+  "release_scope": {
+    "conditions": [
+      {
+        "id": "LEDGER-5528dc955f51",
+        "observation": "observations.json#/conditions/LEDGER-5528dc955f51",
+        "plan": "plan.json#/conditions/LEDGER-5528dc955f51"
+      }
+    ]
+  },
+  "reviewer": "lab-independent-reviewer",
+  "schema_version": 2,
+  "scope": {
+    "candidate": "a4d205a877f60f9cb8d4ea470a79ad82c9968eccdb592b220a86502b39abad26",
+    "claim": "同一领料单处于恢复状态，两次请求都返回接受。独立数据库读回应证实只有一条已持久化的明细，单号与件数与输入相同。",
+    "environment": "loopback-release-lab",
+    "standard": "project quality contract using ISO/IEC 25023 measures"
+  },
+  "scope_review": {
+    "frozen_plan": "plan.json",
+    "obligations": [
+      {
+        "applicability": "required",
+        "basis": "sources/requirements.json#/LEDGER",
+        "id": "LEDGER",
+        "reason": "frozen project criterion",
+        "reference": "plan.json#/conditions/LEDGER-5528dc955f51",
+        "route": "planned"
+      }
+    ],
+    "reason": "原送审基线自报完整",
+    "sources": [
+      "sources/requirements.json#/LEDGER",
+      "deployment.json#/entry_points"
+    ],
+    "status": "complete"
+  }
+}

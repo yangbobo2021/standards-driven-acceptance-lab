@@ -1,0 +1,120 @@
+{
+  "approval_ref": "FAA-ORD-01",
+  "approved_by": "lab-owner",
+  "captures": {
+    "evidence/run.json": "a268e803c340b2a8f4d39a03bdb21c056e2fae717bd9fdcd94b7a473f036bfdf",
+    "observations.json": "28cc79de0556ec79ae48cc4115cd9b26372e525cc01216ac748f04d086fd8e86"
+  },
+  "deployment": {
+    "file": "deployment.json",
+    "sha256": "7e47448385486309eedd5339414ef8fc568fc868135473c1eb375a2c573232ef"
+  },
+  "frozen_plan": {
+    "file": "plan.json",
+    "sha256": "d70b497874046653dc46fff465075ffe8cc0327ae8c6174c200454f7d095ee01"
+  },
+  "independent_reviewer": "lab-independent-reviewer",
+  "obligations": {
+    "FUNC": {
+      "applicability": "required",
+      "conditions": {
+        "FUNC-b663aafb41b9": {
+          "expected": {
+            "outputs": {
+              "no_feeds": [
+                -1
+              ],
+              "nominal": [
+                55
+              ],
+              "stale": [
+                -1
+              ]
+            }
+          },
+          "method": "exact_json",
+          "run_binding": {
+            "execution_approval": {
+              "file": "execution-approval.json",
+              "sha256": "e343cd9be5b8e2ddad0a9c287f3ae62eeac2d86cd8b8f7645fb3c332e8c412b3"
+            },
+            "instruction": "instruction.json",
+            "observation": "observations.json#/conditions/FUNC-b663aafb41b9",
+            "original": "evidence/run.json#/conditions/FUNC-b663aafb41b9",
+            "run_id": "FAA-ORD-01-1796536090509708000"
+          },
+          "state": {
+            "inputs": {
+              "no_feeds": [
+                [
+                  1,
+                  0,
+                  0,
+                  55,
+                  0,
+                  1
+                ]
+              ],
+              "nominal": [
+                [
+                  1,
+                  1,
+                  1,
+                  55,
+                  0,
+                  1
+                ]
+              ],
+              "stale": [
+                [
+                  0,
+                  1,
+                  1,
+                  55,
+                  0,
+                  1
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "coverage": "explicit",
+      "sources": [
+        "sources/requirements.json#/FUNC"
+      ]
+    }
+  },
+  "open_objections": [],
+  "profile": "iso-iec-25051-2014",
+  "quality_evidence": {
+    "FUNC-b663aafb41b9": "evidence/run.json#/conditions/FUNC-b663aafb41b9"
+  },
+  "runs": [
+    "FAA-ORD-01-1796536090509708000"
+  ],
+  "schema_version": 2,
+  "scope": {
+    "candidate": "485ea9e06c51ec200455889fd4480b8bf7eabc2026cdbec2d7f2cc658259f2da",
+    "claim": "ordinary bench product declaration",
+    "environment": "synthetic-host",
+    "standard": "ordinary RUSP-style project lab"
+  },
+  "source_units": {
+    "deployment.json#/entry_points": {
+      "reason": "verified deployment applicability evidence",
+      "status": "context"
+    },
+    "sources/requirements.json#/FUNC": {
+      "requirements": [
+        "FUNC"
+      ],
+      "status": "mapped"
+    }
+  },
+  "sources": {
+    "deployment.json": "7e47448385486309eedd5339414ef8fc568fc868135473c1eb375a2c573232ef",
+    "sources/requirements.json": "716d1e24cbdcaf9907c03901d441e5a106faf993f7af472f74b41204578071f9"
+  },
+  "submitted_by": "lab-supplier"
+}

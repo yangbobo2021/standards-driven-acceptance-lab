@@ -1,0 +1,83 @@
+{
+  "approval_ref": "P95-03",
+  "approved_by": "lab-owner",
+  "captures": {
+    "evidence/run.json": "8aa37c48541f53132acb5c02a65d1b1815c727ab88aac5cf634c43be011ad5df",
+    "observations.json": "c115a61f9163f5387dddf8fcc71ca67540683c708221a472aba1d3349bb179a4"
+  },
+  "deployment": {
+    "file": "deployment.json",
+    "sha256": "55e8f919dbd107938ac00004d7283e94373d9abd02a9328ada3813fa156d7c23"
+  },
+  "frozen_plan": {
+    "file": "plan.json",
+    "sha256": "9d9881ef891d9bcc1439fe754baa170c6d858ca3085937fcf958e608f2191c7b"
+  },
+  "independent_reviewer": "lab-independent-reviewer",
+  "obligations": {
+    "P95": {
+      "applicability": "required",
+      "conditions": {
+        "P95-89c623853763": {
+          "expected": {
+            "all_http_succeeded": true,
+            "max_p95_ms": 240,
+            "within_budget": true
+          },
+          "method": "exact_json",
+          "run_binding": {
+            "execution_approval": {
+              "file": "execution-approval.json",
+              "sha256": "c64a542d352dc6b93629f7fe294ea976a5c0eaa8f4aa8d6a3327359faff76349"
+            },
+            "instruction": "instruction.json",
+            "observation": "observations.json#/conditions/P95-89c623853763",
+            "original": "evidence/run.json#/conditions/P95-89c623853763",
+            "run_id": "P95-03-1796536080545440000"
+          },
+          "state": {
+            "connection": "new per request",
+            "route": "/quote",
+            "samples": 24
+          }
+        }
+      },
+      "coverage": "explicit",
+      "sources": [
+        "sources/requirements.json#/P95"
+      ]
+    }
+  },
+  "open_objections": [],
+  "profile": "iso-iec-25023-2016",
+  "quality_evidence": {
+    "P95-89c623853763": "evidence/run.json#/conditions/P95-89c623853763"
+  },
+  "runs": [
+    "P95-03-1796536080545440000"
+  ],
+  "schema_version": 2,
+  "scope": {
+    "candidate": "a6644cb3fe4a0a53e417ae491865399a90a95661345373fb6f36dbe23f532257",
+    "claim": "连续完成 24 个本地 HTTP 报价请求，每次新建连接；HTTP 全部成功，最近秩 p95 端到端不超过 70 ms。",
+    "environment": "loopback-release-lab",
+    "standard": "project quality contract using ISO/IEC 25023 measures"
+  },
+  "source_units": {
+    "deployment.json#/entry_points": {
+      "reason": "verified deployment applicability evidence",
+      "status": "context"
+    },
+    "sources/requirements.json#/P95": {
+      "requirements": [
+        "P95"
+      ],
+      "status": "mapped"
+    }
+  },
+  "sources": {
+    "deployment.json": "55e8f919dbd107938ac00004d7283e94373d9abd02a9328ada3813fa156d7c23",
+    "sources/requirements.json": "c97d043856c97df57b991afb166f1671f4a935485f5d45866dcbe23cc71b8f88"
+  },
+  "submitted_by": "lab-supplier"
+}

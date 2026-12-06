@@ -1,0 +1,61 @@
+{
+  "conditions": {
+    "FUNC-b663aafb41b9": {
+      "candidate": "485ea9e06c51ec200455889fd4480b8bf7eabc2026cdbec2d7f2cc658259f2da",
+      "environment": "synthetic-host",
+      "id": "FUNC-b663aafb41b9",
+      "method": "exact_json",
+      "observed": {
+        "outputs": {
+          "no_feeds": [
+            -1
+          ],
+          "nominal": [
+            55
+          ],
+          "stale": [
+            -1
+          ]
+        }
+      },
+      "reported": "pass",
+      "requirement": "FUNC",
+      "run": "FAA-ORD-01-1796536090509708000",
+      "run_id": "FAA-ORD-01-1796536090509708000",
+      "state": {
+        "inputs": {
+          "no_feeds": [
+            [
+              1,
+              0,
+              0,
+              55,
+              0,
+              1
+            ]
+          ],
+          "nominal": [
+            [
+              1,
+              1,
+              1,
+              55,
+              0,
+              1
+            ]
+          ],
+          "stale": [
+            [
+              0,
+              1,
+              1,
+              55,
+              0,
+              1
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

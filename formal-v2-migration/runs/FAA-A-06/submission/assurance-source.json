@@ -1,0 +1,51 @@
+{
+  "allocation": {
+    "allocated_by": "lab-owner",
+    "basis": "assurance-source.json#/basis",
+    "candidate": "485ea9e06c51ec200455889fd4480b8bf7eabc2026cdbec2d7f2cc658259f2da",
+    "environment": "synthetic-host",
+    "level": "A"
+  },
+  "basis": "Synthetic local bench allocation, accepted plan and selected objectives.",
+  "plan": {
+    "accepted_by": "lab-owner",
+    "allocation": "assurance-source.json#/allocation",
+    "basis": "assurance-source.json#/basis",
+    "candidate": "485ea9e06c51ec200455889fd4480b8bf7eabc2026cdbec2d7f2cc658259f2da",
+    "environment": "synthetic-host",
+    "frozen_plan_sha256": "f2e5cc56b2dd3ff99be2a08ccfe2a9441f70474cad8ba11cc8ea22da6f08348c",
+    "level": "A"
+  },
+  "registry": {
+    "candidate": "485ea9e06c51ec200455889fd4480b8bf7eabc2026cdbec2d7f2cc658259f2da",
+    "claim": "selected_objectives",
+    "environment": "synthetic-host",
+    "level": "A",
+    "objectives": {
+      "FUNC": {
+        "basis": "assurance-source.json#/basis",
+        "conditions": [
+          "FUNC-8f8d5dd2ef2e"
+        ],
+        "independent": true,
+        "kind": "requirements_based"
+      },
+      "M5-STATE": {
+        "basis": "assurance-source.json#/basis",
+        "conditions": [
+          "M5-STATE-285c5d8aa149"
+        ],
+        "independent": true,
+        "kind": "requirements_based"
+      },
+      "M6-HISTORY": {
+        "basis": "assurance-source.json#/basis",
+        "conditions": [
+          "M6-HISTORY-63451675c25b"
+        ],
+        "independent": true,
+        "kind": "requirements_based"
+      }
+    }
+  }
+}

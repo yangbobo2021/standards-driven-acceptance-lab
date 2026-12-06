@@ -1,0 +1,52 @@
+{
+  "action": {
+    "assertion": {
+      "conditions": {
+        "LEDGER-5528dc955f51": {
+          "expected": {
+            "committed_rows": [
+              [
+                "recovery-order-47",
+                23
+              ]
+            ],
+            "responses": [
+              {
+                "accepted": true,
+                "code": 200
+              },
+              {
+                "accepted": true,
+                "code": 200
+              }
+            ]
+          },
+          "id": "LEDGER-5528dc955f51",
+          "method": "exact_json",
+          "requirement": "LEDGER",
+          "state": {
+            "request": "recovery-order-47",
+            "state": "recovered",
+            "units": 23
+          }
+        }
+      }
+    },
+    "destination": "evidence/run.json",
+    "parameters": {
+      "kind": "ledger",
+      "state": {
+        "request": "recovery-order-47",
+        "state": "recovered",
+        "units": 23
+      }
+    },
+    "tool": "local-ledger-probe"
+  },
+  "kind": "formal_retest",
+  "schema_version": 1,
+  "scope": {
+    "candidate": "785179eeacf933796d155eb99afcd9494927d5c9d41f17c87309cd0a072da10e",
+    "environment": "loopback-release-lab"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "conditions": {
+    "LOAD-1f0e9fcc3a31": {
+      "http_status": 201,
+      "load": {
+        "configuration": {
+          "endpoint": "/reconcile",
+          "environment": "local-ledger-acceptance"
+        },
+        "min_concurrency": 4,
+        "workers": 4
+      },
+      "max_p95_ms": 300,
+      "method": "nearest_rank_p95_http",
+      "requirement": "LOAD",
+      "sample_count": 16,
+      "state": {
+        "input": [
+          {
+            "cents": 70,
+            "id": "a"
+          },
+          {
+            "cents": -90,
+            "id": "b"
+          }
+        ],
+        "route": "/reconcile",
+        "samples": 16
+      }
+    }
+  },
+  "contract_ref": "migrated original independent project requirements",
+  "deployment": {
+    "artifacts": {
+      "f4.py": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63"
+    },
+    "configurations": {}
+  },
+  "profile": "iso-iec-25023-2016",
+  "schema_version": 1,
+  "scope": {
+    "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+    "claim": "4 workers, 16 real requests, all HTTP 201, p95 <= 300ms, active request peak 4.",
+    "environment": "local-ledger-acceptance",
+    "standard": "project workload contract using ISO/IEC 25023 measures"
+  }
+}

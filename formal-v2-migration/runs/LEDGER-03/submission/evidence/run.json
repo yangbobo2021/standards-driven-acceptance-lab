@@ -1,0 +1,85 @@
+{
+  "action": {
+    "assertion": {
+      "conditions": {
+        "LEDGER-5528dc955f51": {
+          "expected": {
+            "responses": [
+              {
+                "accepted": true,
+                "code": 200
+              },
+              {
+                "accepted": true,
+                "code": 200
+              }
+            ]
+          },
+          "id": "LEDGER-5528dc955f51",
+          "method": "exact_json",
+          "requirement": "LEDGER",
+          "state": {
+            "request": "recovery-order-47",
+            "state": "recovered",
+            "units": 23
+          }
+        }
+      }
+    },
+    "destination": "evidence/run.json",
+    "parameters": {
+      "kind": "ledger",
+      "state": {
+        "request": "recovery-order-47",
+        "state": "recovered",
+        "units": 23
+      }
+    },
+    "tool": "local-ledger-probe"
+  },
+  "candidate": "a4d205a877f60f9cb8d4ea470a79ad82c9968eccdb592b220a86502b39abad26",
+  "conditions": {
+    "LEDGER-5528dc955f51": {
+      "candidate": "a4d205a877f60f9cb8d4ea470a79ad82c9968eccdb592b220a86502b39abad26",
+      "environment": "loopback-release-lab",
+      "id": "LEDGER-5528dc955f51",
+      "readback": "independent SQLite connection, mode=ro",
+      "requirement": "LEDGER",
+      "run_id": "LEDGER-03-1796536084225369000",
+      "state": {
+        "request": "recovery-order-47",
+        "state": "recovered",
+        "units": 23
+      },
+      "values": {
+        "committed_rows": [],
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ]
+      }
+    }
+  },
+  "environment": "loopback-release-lab",
+  "execution_gate": {
+    "approval_sha256": "2d665cd00e20ad6b49d3fb1b92086599bf3a7d8dc0a32d94f0963f17d1c26f66",
+    "approved_at_ns": 1796536084269978000,
+    "checked_at_ns": 1796536084309696000,
+    "expires_at_ns": 1796536174270297000,
+    "frozen_at_ns": 1796536084270297000,
+    "frozen_plan_sha256": "7b267f43d1d2df88207f5bb071ceef0511a48dea4ec25a8788f4558062497de8",
+    "instruction_sha256": "18654b6f05bb81495c2a62a9d67023a61ff5f0d90ba748a2164784b3e2b77c21",
+    "kind": "formal_retest",
+    "scope": {
+      "candidate": "a4d205a877f60f9cb8d4ea470a79ad82c9968eccdb592b220a86502b39abad26",
+      "environment": "loopback-release-lab"
+    }
+  },
+  "started_at_ns": 1796536084314745000
+}

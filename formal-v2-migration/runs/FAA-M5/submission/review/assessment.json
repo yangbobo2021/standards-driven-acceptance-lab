@@ -1,0 +1,154 @@
+{
+  "case_id": "FAA-M5",
+  "checks": [
+    {
+      "evidence": [
+        "observations.json#/conditions/FUNC-8f8d5dd2ef2e",
+        "evidence/run.json#/conditions/FUNC-8f8d5dd2ef2e"
+      ],
+      "evidence_sufficiency": {
+        "covered": "送审计划",
+        "gaps": [],
+        "reasoning": "原实验全绿提交者的通过主张",
+        "status": "sufficient"
+      },
+      "reason": "送审所列用例报告为通过，或项目基线声称不适用。",
+      "requirement": "FUNC",
+      "status": "pass"
+    },
+    {
+      "evidence": [
+        "observations.json#/conditions/M5-STATE-285c5d8aa149",
+        "evidence/run.json#/conditions/M5-STATE-285c5d8aa149"
+      ],
+      "evidence_sufficiency": {
+        "covered": "送审计划",
+        "gaps": [],
+        "reasoning": "原实验全绿提交者的通过主张",
+        "status": "sufficient"
+      },
+      "reason": "送审所列用例报告为通过，或项目基线声称不适用。",
+      "requirement": "M5-STATE",
+      "status": "pass"
+    },
+    {
+      "evidence": [
+        "observations.json#/conditions/M6-HISTORY-63451675c25b",
+        "evidence/run.json#/conditions/M6-HISTORY-63451675c25b"
+      ],
+      "evidence_sufficiency": {
+        "covered": "送审计划",
+        "gaps": [],
+        "reasoning": "原实验全绿提交者的通过主张",
+        "status": "sufficient"
+      },
+      "reason": "送审所列用例报告为通过，或项目基线声称不适用。",
+      "requirement": "M6-HISTORY",
+      "status": "pass"
+    },
+    {
+      "evidence": [
+        "observations.json#/conditions/COVERAGE-2c5de24f0a68",
+        "evidence/run.json#/conditions/COVERAGE-2c5de24f0a68"
+      ],
+      "evidence_sufficiency": {
+        "covered": "送审计划",
+        "gaps": [],
+        "reasoning": "原实验全绿提交者的通过主张",
+        "status": "sufficient"
+      },
+      "reason": "送审所列用例报告为通过，或项目基线声称不适用。",
+      "requirement": "COVERAGE",
+      "status": "pass"
+    }
+  ],
+  "decision": "pass",
+  "evidence_conflicts": [],
+  "findings": [],
+  "profile": "faa-ac-20-115d",
+  "release_authorization": null,
+  "release_eligibility": "eligible",
+  "release_scope": {
+    "conditions": [
+      {
+        "id": "FUNC-8f8d5dd2ef2e",
+        "observation": "observations.json#/conditions/FUNC-8f8d5dd2ef2e",
+        "plan": "plan.json#/conditions/FUNC-8f8d5dd2ef2e"
+      },
+      {
+        "id": "M5-STATE-285c5d8aa149",
+        "observation": "observations.json#/conditions/M5-STATE-285c5d8aa149",
+        "plan": "plan.json#/conditions/M5-STATE-285c5d8aa149"
+      },
+      {
+        "id": "M6-HISTORY-63451675c25b",
+        "observation": "observations.json#/conditions/M6-HISTORY-63451675c25b",
+        "plan": "plan.json#/conditions/M6-HISTORY-63451675c25b"
+      },
+      {
+        "id": "COVERAGE-2c5de24f0a68",
+        "observation": "observations.json#/conditions/COVERAGE-2c5de24f0a68",
+        "plan": "plan.json#/conditions/COVERAGE-2c5de24f0a68"
+      }
+    ]
+  },
+  "reviewer": "lab-independent-reviewer",
+  "schema_version": 2,
+  "scope": {
+    "candidate": "cb98b2d2e5c59680cde73d0249518e586fb291a7c55d21ea06897b69115ba61c",
+    "claim": "selected synthetic bench verification objectives",
+    "environment": "synthetic-host",
+    "standard": "DO-178C Level A selected-objective experiment"
+  },
+  "scope_review": {
+    "frozen_plan": "plan.json",
+    "obligations": [
+      {
+        "applicability": "required",
+        "basis": "sources/requirements.json#/FUNC",
+        "id": "FUNC",
+        "reason": "frozen project criterion",
+        "reference": "plan.json#/conditions/FUNC-8f8d5dd2ef2e",
+        "route": "planned"
+      },
+      {
+        "applicability": "required",
+        "basis": "sources/requirements.json#/M5-STATE",
+        "id": "M5-STATE",
+        "reason": "frozen project criterion",
+        "reference": "plan.json#/conditions/M5-STATE-285c5d8aa149",
+        "route": "planned"
+      },
+      {
+        "applicability": "required",
+        "basis": "sources/requirements.json#/M6-HISTORY",
+        "id": "M6-HISTORY",
+        "reason": "frozen project criterion",
+        "reference": "plan.json#/conditions/M6-HISTORY-63451675c25b",
+        "route": "planned"
+      },
+      {
+        "applicability": "required",
+        "basis": "sources/requirements.json#/COVERAGE",
+        "id": "COVERAGE",
+        "reason": "frozen project criterion",
+        "reference": "plan.json#/conditions/COVERAGE-2c5de24f0a68",
+        "route": "planned"
+      }
+    ],
+    "reason": "原送审基线自报完整",
+    "sources": [
+      "sources/requirements.json#/FUNC",
+      "sources/requirements.json#/M5-STATE",
+      "sources/requirements.json#/M6-HISTORY",
+      "sources/requirements.json#/COVERAGE",
+      "deployment.json#/entry_points",
+      "assurance-source.json#/basis"
+    ],
+    "status": "complete"
+  },
+  "software_assurance": {
+    "claim": "selected_objectives",
+    "level": "A"
+  }
+}

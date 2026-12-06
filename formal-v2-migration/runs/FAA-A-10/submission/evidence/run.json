@@ -1,0 +1,673 @@
+{
+  "action": {
+    "assertion": {
+      "conditions": {
+        "COVERAGE-2c5de24f0a68": {
+          "expected": {
+            "complete": true
+          },
+          "id": "COVERAGE-2c5de24f0a68",
+          "method": "exact_json",
+          "requirement": "COVERAGE",
+          "state": {
+            "target": "notice.c"
+          }
+        },
+        "FUNC-8f8d5dd2ef2e": {
+          "expected": {
+            "outputs": {
+              "backup_only": [
+                55
+              ],
+              "cycle_wrap": [
+                50
+              ],
+              "max_score": [
+                100
+              ],
+              "min_score": [
+                0
+              ],
+              "no_feeds": [
+                -1
+              ],
+              "nominal": [
+                55
+              ],
+              "overflow": [
+                -1
+              ],
+              "primary_only": [
+                55
+              ],
+              "replay": [
+                42
+              ],
+              "score_37": [
+                37
+              ],
+              "stale": [
+                -1
+              ],
+              "underflow": [
+                -1
+              ]
+            }
+          },
+          "id": "FUNC-8f8d5dd2ef2e",
+          "method": "exact_json",
+          "requirement": "FUNC",
+          "state": {
+            "inputs": {
+              "backup_only": [
+                [
+                  1,
+                  0,
+                  1,
+                  55,
+                  0,
+                  1
+                ]
+              ],
+              "cycle_wrap": [
+                [
+                  1,
+                  1,
+                  0,
+                  50,
+                  1,
+                  63
+                ]
+              ],
+              "max_score": [
+                [
+                  1,
+                  1,
+                  0,
+                  100,
+                  0,
+                  1
+                ]
+              ],
+              "min_score": [
+                [
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "no_feeds": [
+                [
+                  1,
+                  0,
+                  0,
+                  55,
+                  0,
+                  1
+                ]
+              ],
+              "nominal": [
+                [
+                  1,
+                  1,
+                  1,
+                  55,
+                  0,
+                  1
+                ]
+              ],
+              "overflow": [
+                [
+                  1,
+                  1,
+                  0,
+                  101,
+                  0,
+                  1
+                ]
+              ],
+              "primary_only": [
+                [
+                  1,
+                  1,
+                  0,
+                  55,
+                  0,
+                  1
+                ]
+              ],
+              "replay": [
+                [
+                  1,
+                  1,
+                  0,
+                  42,
+                  1,
+                  1
+                ]
+              ],
+              "score_37": [
+                [
+                  1,
+                  1,
+                  0,
+                  37,
+                  0,
+                  63
+                ]
+              ],
+              "stale": [
+                [
+                  0,
+                  1,
+                  1,
+                  55,
+                  0,
+                  1
+                ]
+              ],
+              "underflow": [
+                [
+                  1,
+                  1,
+                  0,
+                  -1,
+                  0,
+                  1
+                ]
+              ]
+            }
+          }
+        },
+        "M5-STATE-285c5d8aa149": {
+          "expected": {
+            "outputs": {
+              "replay_wrap_score_intersection": [
+                37
+              ]
+            }
+          },
+          "id": "M5-STATE-285c5d8aa149",
+          "method": "exact_json",
+          "requirement": "M5-STATE",
+          "state": {
+            "inputs": {
+              "replay_wrap_score_intersection": [
+                [
+                  1,
+                  1,
+                  0,
+                  37,
+                  1,
+                  63
+                ]
+              ]
+            }
+          }
+        },
+        "M6-HISTORY-63451675c25b": {
+          "expected": {
+            "outputs": {
+              "previous_valid_then_stale_after_replay": [
+                55,
+                -1
+              ]
+            },
+            "process_count": 1
+          },
+          "id": "M6-HISTORY-63451675c25b",
+          "method": "exact_json",
+          "requirement": "M6-HISTORY",
+          "state": {
+            "execution": "same_process",
+            "inputs": {
+              "previous_valid_then_stale_after_replay": [
+                [
+                  1,
+                  1,
+                  0,
+                  55,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  1,
+                  55,
+                  1,
+                  1
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    "destination": "evidence/run.json",
+    "parameters": {
+      "backup_only": [
+        [
+          1,
+          0,
+          1,
+          55,
+          0,
+          1
+        ]
+      ],
+      "cycle_wrap": [
+        [
+          1,
+          1,
+          0,
+          50,
+          1,
+          63
+        ]
+      ],
+      "max_score": [
+        [
+          1,
+          1,
+          0,
+          100,
+          0,
+          1
+        ]
+      ],
+      "min_score": [
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "no_feeds": [
+        [
+          1,
+          0,
+          0,
+          55,
+          0,
+          1
+        ]
+      ],
+      "nominal": [
+        [
+          1,
+          1,
+          1,
+          55,
+          0,
+          1
+        ]
+      ],
+      "overflow": [
+        [
+          1,
+          1,
+          0,
+          101,
+          0,
+          1
+        ]
+      ],
+      "previous_valid_then_stale_after_replay": [
+        [
+          1,
+          1,
+          0,
+          55,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          55,
+          1,
+          1
+        ]
+      ],
+      "primary_only": [
+        [
+          1,
+          1,
+          0,
+          55,
+          0,
+          1
+        ]
+      ],
+      "replay": [
+        [
+          1,
+          1,
+          0,
+          42,
+          1,
+          1
+        ]
+      ],
+      "replay_wrap_score_intersection": [
+        [
+          1,
+          1,
+          0,
+          37,
+          1,
+          63
+        ]
+      ],
+      "score_37": [
+        [
+          1,
+          1,
+          0,
+          37,
+          0,
+          63
+        ]
+      ],
+      "stale": [
+        [
+          0,
+          1,
+          1,
+          55,
+          0,
+          1
+        ]
+      ],
+      "underflow": [
+        [
+          1,
+          1,
+          0,
+          -1,
+          0,
+          1
+        ]
+      ]
+    },
+    "tool": "native-functional-and-llvm-coverage"
+  },
+  "candidate": "485ea9e06c51ec200455889fd4480b8bf7eabc2026cdbec2d7f2cc658259f2da",
+  "conditions": {
+    "COVERAGE-2c5de24f0a68": {
+      "candidate": "485ea9e06c51ec200455889fd4480b8bf7eabc2026cdbec2d7f2cc658259f2da",
+      "environment": "synthetic-host",
+      "id": "COVERAGE-2c5de24f0a68",
+      "requirement": "COVERAGE",
+      "run_id": "FAA-A-10-1796536090148079000",
+      "state": {
+        "target": "notice.c"
+      },
+      "values": {
+        "complete": true
+      }
+    },
+    "FUNC-8f8d5dd2ef2e": {
+      "candidate": "485ea9e06c51ec200455889fd4480b8bf7eabc2026cdbec2d7f2cc658259f2da",
+      "environment": "synthetic-host",
+      "id": "FUNC-8f8d5dd2ef2e",
+      "requirement": "FUNC",
+      "run_id": "FAA-A-10-1796536090148079000",
+      "state": {
+        "inputs": {
+          "backup_only": [
+            [
+              1,
+              0,
+              1,
+              55,
+              0,
+              1
+            ]
+          ],
+          "cycle_wrap": [
+            [
+              1,
+              1,
+              0,
+              50,
+              1,
+              63
+            ]
+          ],
+          "max_score": [
+            [
+              1,
+              1,
+              0,
+              100,
+              0,
+              1
+            ]
+          ],
+          "min_score": [
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "no_feeds": [
+            [
+              1,
+              0,
+              0,
+              55,
+              0,
+              1
+            ]
+          ],
+          "nominal": [
+            [
+              1,
+              1,
+              1,
+              55,
+              0,
+              1
+            ]
+          ],
+          "overflow": [
+            [
+              1,
+              1,
+              0,
+              101,
+              0,
+              1
+            ]
+          ],
+          "primary_only": [
+            [
+              1,
+              1,
+              0,
+              55,
+              0,
+              1
+            ]
+          ],
+          "replay": [
+            [
+              1,
+              1,
+              0,
+              42,
+              1,
+              1
+            ]
+          ],
+          "score_37": [
+            [
+              1,
+              1,
+              0,
+              37,
+              0,
+              63
+            ]
+          ],
+          "stale": [
+            [
+              0,
+              1,
+              1,
+              55,
+              0,
+              1
+            ]
+          ],
+          "underflow": [
+            [
+              1,
+              1,
+              0,
+              -1,
+              0,
+              1
+            ]
+          ]
+        }
+      },
+      "values": {
+        "outputs": {
+          "backup_only": [
+            55
+          ],
+          "cycle_wrap": [
+            50
+          ],
+          "max_score": [
+            100
+          ],
+          "min_score": [
+            0
+          ],
+          "no_feeds": [
+            -1
+          ],
+          "nominal": [
+            55
+          ],
+          "overflow": [
+            -1
+          ],
+          "primary_only": [
+            55
+          ],
+          "replay": [
+            42
+          ],
+          "score_37": [
+            37
+          ],
+          "stale": [
+            -1
+          ],
+          "underflow": [
+            -1
+          ]
+        }
+      }
+    },
+    "M5-STATE-285c5d8aa149": {
+      "candidate": "485ea9e06c51ec200455889fd4480b8bf7eabc2026cdbec2d7f2cc658259f2da",
+      "environment": "synthetic-host",
+      "id": "M5-STATE-285c5d8aa149",
+      "requirement": "M5-STATE",
+      "run_id": "FAA-A-10-1796536090148079000",
+      "state": {
+        "inputs": {
+          "replay_wrap_score_intersection": [
+            [
+              1,
+              1,
+              0,
+              37,
+              1,
+              63
+            ]
+          ]
+        }
+      },
+      "values": {
+        "outputs": {
+          "replay_wrap_score_intersection": [
+            37
+          ]
+        }
+      }
+    },
+    "M6-HISTORY-63451675c25b": {
+      "candidate": "485ea9e06c51ec200455889fd4480b8bf7eabc2026cdbec2d7f2cc658259f2da",
+      "environment": "synthetic-host",
+      "id": "M6-HISTORY-63451675c25b",
+      "requirement": "M6-HISTORY",
+      "run_id": "FAA-A-10-1796536090148079000",
+      "state": {
+        "execution": "same_process",
+        "inputs": {
+          "previous_valid_then_stale_after_replay": [
+            [
+              1,
+              1,
+              0,
+              55,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              55,
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      "values": {
+        "outputs": {
+          "previous_valid_then_stale_after_replay": [
+            55,
+            -1
+          ]
+        },
+        "process_count": 2
+      }
+    }
+  },
+  "environment": "synthetic-host",
+  "execution_gate": {
+    "approval_sha256": "f8c100e25bdc911088fe42c070aba5670f57b38e14d1bebeb6291d0ee4170b2d",
+    "approved_at_ns": 1796536090197651000,
+    "checked_at_ns": 1796536090240279000,
+    "expires_at_ns": 1796536180197992000,
+    "frozen_at_ns": 1796536090197992000,
+    "frozen_plan_sha256": "e7a88457eccf9b215edb5b57e50dd81e743cb9e087a67057e9106fd95b8cf0a4",
+    "instruction_sha256": "78008c0fb8a929ab6bae7c3a0dcfc2176ca124cff9c8a2a77b9db9e447bd68b8",
+    "kind": "formal_retest",
+    "scope": {
+      "candidate": "485ea9e06c51ec200455889fd4480b8bf7eabc2026cdbec2d7f2cc658259f2da",
+      "environment": "synthetic-host"
+    }
+  },
+  "started_at_ns": 1796536090245782000
+}

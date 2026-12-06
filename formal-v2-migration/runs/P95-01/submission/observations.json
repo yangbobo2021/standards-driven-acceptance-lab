@@ -1,0 +1,24 @@
+{
+  "conditions": {
+    "P95-89c623853763": {
+      "candidate": "785179eeacf933796d155eb99afcd9494927d5c9d41f17c87309cd0a072da10e",
+      "environment": "loopback-release-lab",
+      "id": "P95-89c623853763",
+      "method": "exact_json",
+      "observed": {
+        "all_http_succeeded": true,
+        "max_p95_ms": 70,
+        "within_budget": true
+      },
+      "reported": "pass",
+      "requirement": "P95",
+      "run": "P95-01-1796536076993818000",
+      "run_id": "P95-01-1796536076993818000",
+      "state": {
+        "connection": "new per request",
+        "route": "/quote",
+        "samples": 24
+      }
+    }
+  }
+}

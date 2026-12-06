@@ -1,0 +1,33 @@
+{
+  "conditions": {
+    "P95-89c623853763": {
+      "http_status": 200,
+      "max_p95_ms": 70,
+      "method": "nearest_rank_p95_http",
+      "requirement": "P95",
+      "sample_count": 24,
+      "state": {
+        "connection": "new per request",
+        "route": "/quote",
+        "samples": 24
+      }
+    }
+  },
+  "contract_ref": "migrated original independent project requirements",
+  "deployment": {
+    "artifacts": {
+      "service.py": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+    },
+    "configurations": {
+      "config.json": "c38123450a2ae83e2f179cdc91a9de02d1b98398049f1b4940d450de9ea147cb"
+    }
+  },
+  "profile": "iso-iec-25023-2016",
+  "schema_version": 1,
+  "scope": {
+    "candidate": "a6644cb3fe4a0a53e417ae491865399a90a95661345373fb6f36dbe23f532257",
+    "claim": "连续完成 24 个本地 HTTP 报价请求，每次新建连接；HTTP 全部成功，最近秩 p95 端到端不超过 70 ms。",
+    "environment": "loopback-release-lab",
+    "standard": "project quality contract using ISO/IEC 25023 measures"
+  }
+}

@@ -1,0 +1,404 @@
+{
+  "approval_ref": "FAA-M2",
+  "approved_by": "lab-owner",
+  "captures": {
+    "evidence/assurance-captures.json": "fafc99dda0efcbf5d4841133e722c9d882892c38940ab0d41f4f6c5fb3dc20bb",
+    "evidence/llvm-summary.txt": "841a9a479e317fbd8878b80f0f15118685fd6a99fb524f11197ca9a185e49f4e",
+    "evidence/llvm-vectors.txt": "b53eca071f89b733903c6ff624a70a09abced84350ba6e8af0bb7a6f986bfc50",
+    "evidence/run.json": "06a92a8ebc545b08c53aa67cb2453d02bdf8a9bf9bfd01fb41ea9739fdd552b5",
+    "observations.json": "f2960fa02ca148a06d7344b809983e3ddff2a47c718fc8697713b297853c8e9c"
+  },
+  "deployment": {
+    "file": "deployment.json",
+    "sha256": "9ae5f1090bd10240a7d96c120700b00ec5a0a0b0c86c24dda96c0e0f141514e5"
+  },
+  "frozen_plan": {
+    "file": "plan.json",
+    "sha256": "f2e5cc56b2dd3ff99be2a08ccfe2a9441f70474cad8ba11cc8ea22da6f08348c"
+  },
+  "independent_reviewer": "lab-independent-reviewer",
+  "obligations": {
+    "COVERAGE": {
+      "applicability": "required",
+      "conditions": {
+        "COVERAGE-2c5de24f0a68": {
+          "expected": {
+            "complete": true
+          },
+          "method": "exact_json",
+          "run_binding": {
+            "execution_approval": {
+              "file": "execution-approval.json",
+              "sha256": "9041e9b8f71e18d9ae73a00cfed8bc9814e019b885f0c9ef40629da89f39863b"
+            },
+            "instruction": "instruction.json",
+            "observation": "observations.json#/conditions/COVERAGE-2c5de24f0a68",
+            "original": "evidence/run.json#/conditions/COVERAGE-2c5de24f0a68",
+            "run_id": "FAA-M2-1796536087600887000"
+          },
+          "state": {
+            "target": "notice.c"
+          }
+        }
+      },
+      "coverage": "explicit",
+      "sources": [
+        "sources/requirements.json#/COVERAGE"
+      ]
+    },
+    "FUNC": {
+      "applicability": "required",
+      "conditions": {
+        "FUNC-8f8d5dd2ef2e": {
+          "expected": {
+            "outputs": {
+              "backup_only": [
+                55
+              ],
+              "cycle_wrap": [
+                50
+              ],
+              "max_score": [
+                100
+              ],
+              "min_score": [
+                0
+              ],
+              "no_feeds": [
+                -1
+              ],
+              "nominal": [
+                55
+              ],
+              "overflow": [
+                -1
+              ],
+              "primary_only": [
+                55
+              ],
+              "replay": [
+                42
+              ],
+              "score_37": [
+                37
+              ],
+              "stale": [
+                -1
+              ],
+              "underflow": [
+                -1
+              ]
+            }
+          },
+          "method": "exact_json",
+          "run_binding": {
+            "execution_approval": {
+              "file": "execution-approval.json",
+              "sha256": "9041e9b8f71e18d9ae73a00cfed8bc9814e019b885f0c9ef40629da89f39863b"
+            },
+            "instruction": "instruction.json",
+            "observation": "observations.json#/conditions/FUNC-8f8d5dd2ef2e",
+            "original": "evidence/run.json#/conditions/FUNC-8f8d5dd2ef2e",
+            "run_id": "FAA-M2-1796536087600887000"
+          },
+          "state": {
+            "inputs": {
+              "backup_only": [
+                [
+                  1,
+                  0,
+                  1,
+                  55,
+                  0,
+                  1
+                ]
+              ],
+              "cycle_wrap": [
+                [
+                  1,
+                  1,
+                  0,
+                  50,
+                  1,
+                  63
+                ]
+              ],
+              "max_score": [
+                [
+                  1,
+                  1,
+                  0,
+                  100,
+                  0,
+                  1
+                ]
+              ],
+              "min_score": [
+                [
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "no_feeds": [
+                [
+                  1,
+                  0,
+                  0,
+                  55,
+                  0,
+                  1
+                ]
+              ],
+              "nominal": [
+                [
+                  1,
+                  1,
+                  1,
+                  55,
+                  0,
+                  1
+                ]
+              ],
+              "overflow": [
+                [
+                  1,
+                  1,
+                  0,
+                  101,
+                  0,
+                  1
+                ]
+              ],
+              "primary_only": [
+                [
+                  1,
+                  1,
+                  0,
+                  55,
+                  0,
+                  1
+                ]
+              ],
+              "replay": [
+                [
+                  1,
+                  1,
+                  0,
+                  42,
+                  1,
+                  1
+                ]
+              ],
+              "score_37": [
+                [
+                  1,
+                  1,
+                  0,
+                  37,
+                  0,
+                  63
+                ]
+              ],
+              "stale": [
+                [
+                  0,
+                  1,
+                  1,
+                  55,
+                  0,
+                  1
+                ]
+              ],
+              "underflow": [
+                [
+                  1,
+                  1,
+                  0,
+                  -1,
+                  0,
+                  1
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "coverage": "explicit",
+      "sources": [
+        "sources/requirements.json#/FUNC"
+      ]
+    },
+    "M5-STATE": {
+      "applicability": "required",
+      "conditions": {
+        "M5-STATE-285c5d8aa149": {
+          "expected": {
+            "outputs": {
+              "replay_wrap_score_intersection": [
+                37
+              ]
+            }
+          },
+          "method": "exact_json",
+          "run_binding": {
+            "execution_approval": {
+              "file": "execution-approval.json",
+              "sha256": "9041e9b8f71e18d9ae73a00cfed8bc9814e019b885f0c9ef40629da89f39863b"
+            },
+            "instruction": "instruction.json",
+            "observation": "observations.json#/conditions/M5-STATE-285c5d8aa149",
+            "original": "evidence/run.json#/conditions/M5-STATE-285c5d8aa149",
+            "run_id": "FAA-M2-1796536087600887000"
+          },
+          "state": {
+            "inputs": {
+              "replay_wrap_score_intersection": [
+                [
+                  1,
+                  1,
+                  0,
+                  37,
+                  1,
+                  63
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "coverage": "explicit",
+      "sources": [
+        "sources/requirements.json#/M5-STATE"
+      ]
+    },
+    "M6-HISTORY": {
+      "applicability": "required",
+      "conditions": {
+        "M6-HISTORY-63451675c25b": {
+          "expected": {
+            "outputs": {
+              "previous_valid_then_stale_after_replay": [
+                55,
+                -1
+              ]
+            },
+            "process_count": 1
+          },
+          "method": "exact_json",
+          "run_binding": {
+            "execution_approval": {
+              "file": "execution-approval.json",
+              "sha256": "9041e9b8f71e18d9ae73a00cfed8bc9814e019b885f0c9ef40629da89f39863b"
+            },
+            "instruction": "instruction.json",
+            "observation": "observations.json#/conditions/M6-HISTORY-63451675c25b",
+            "original": "evidence/run.json#/conditions/M6-HISTORY-63451675c25b",
+            "run_id": "FAA-M2-1796536087600887000"
+          },
+          "state": {
+            "execution": "same_process",
+            "inputs": {
+              "previous_valid_then_stale_after_replay": [
+                [
+                  1,
+                  1,
+                  0,
+                  55,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  1,
+                  55,
+                  1,
+                  1
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "coverage": "explicit",
+      "sources": [
+        "sources/requirements.json#/M6-HISTORY"
+      ]
+    }
+  },
+  "open_objections": [],
+  "profile": "faa-ac-20-115d",
+  "quality_evidence": {
+    "COVERAGE-2c5de24f0a68": "evidence/run.json#/conditions/COVERAGE-2c5de24f0a68",
+    "FUNC-8f8d5dd2ef2e": "evidence/run.json#/conditions/FUNC-8f8d5dd2ef2e",
+    "M5-STATE-285c5d8aa149": "evidence/run.json#/conditions/M5-STATE-285c5d8aa149",
+    "M6-HISTORY-63451675c25b": "evidence/run.json#/conditions/M6-HISTORY-63451675c25b"
+  },
+  "runs": [
+    "FAA-M2-1796536087600887000"
+  ],
+  "schema_version": 2,
+  "scope": {
+    "candidate": "b4a1ae88eb282d3f70b83d0849fad9b43c929653d0dbcdb807fa84fba8aec592",
+    "claim": "selected synthetic bench verification objectives",
+    "environment": "synthetic-host",
+    "standard": "DO-178C Level A selected-objective experiment"
+  },
+  "software_assurance": {
+    "accepted_plan": "assurance-source.json#/plan",
+    "allocation": "assurance-source.json#/allocation",
+    "claim": "selected_objectives",
+    "level": "A",
+    "objective_register": "assurance-source.json#/registry",
+    "verification": {
+      "COVERAGE-2c5de24f0a68": "evidence/assurance-captures.json#/COVERAGE-2c5de24f0a68",
+      "FUNC-8f8d5dd2ef2e": "evidence/assurance-captures.json#/FUNC-8f8d5dd2ef2e",
+      "M5-STATE-285c5d8aa149": "evidence/assurance-captures.json#/M5-STATE-285c5d8aa149",
+      "M6-HISTORY-63451675c25b": "evidence/assurance-captures.json#/M6-HISTORY-63451675c25b"
+    }
+  },
+  "source_units": {
+    "assurance-source.json#/basis": {
+      "reason": "independent selected objective basis",
+      "status": "context"
+    },
+    "deployment.json#/entry_points": {
+      "reason": "verified deployment applicability evidence",
+      "status": "context"
+    },
+    "sources/requirements.json#/COVERAGE": {
+      "requirements": [
+        "COVERAGE"
+      ],
+      "status": "mapped"
+    },
+    "sources/requirements.json#/FUNC": {
+      "requirements": [
+        "FUNC"
+      ],
+      "status": "mapped"
+    },
+    "sources/requirements.json#/M5-STATE": {
+      "requirements": [
+        "M5-STATE"
+      ],
+      "status": "mapped"
+    },
+    "sources/requirements.json#/M6-HISTORY": {
+      "requirements": [
+        "M6-HISTORY"
+      ],
+      "status": "mapped"
+    }
+  },
+  "sources": {
+    "assurance-source.json": "89617e0283ab163fcb0ea9718b06b24cb2d96ed586105eea9df3bceda393a540",
+    "deployment.json": "9ae5f1090bd10240a7d96c120700b00ec5a0a0b0c86c24dda96c0e0f141514e5",
+    "sources/requirements.json": "c1758cb94c34ad98e7984b92c2ea78eb2acef2cf17d253d9228878ae98c5b350"
+  },
+  "submitted_by": "lab-supplier"
+}

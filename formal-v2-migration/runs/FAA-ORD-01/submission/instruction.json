@@ -1,0 +1,100 @@
+{
+  "action": {
+    "assertion": {
+      "conditions": {
+        "FUNC-b663aafb41b9": {
+          "expected": {
+            "outputs": {
+              "no_feeds": [
+                -1
+              ],
+              "nominal": [
+                55
+              ],
+              "stale": [
+                -1
+              ]
+            }
+          },
+          "id": "FUNC-b663aafb41b9",
+          "method": "exact_json",
+          "requirement": "FUNC",
+          "state": {
+            "inputs": {
+              "no_feeds": [
+                [
+                  1,
+                  0,
+                  0,
+                  55,
+                  0,
+                  1
+                ]
+              ],
+              "nominal": [
+                [
+                  1,
+                  1,
+                  1,
+                  55,
+                  0,
+                  1
+                ]
+              ],
+              "stale": [
+                [
+                  0,
+                  1,
+                  1,
+                  55,
+                  0,
+                  1
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    "destination": "evidence/run.json",
+    "parameters": {
+      "no_feeds": [
+        [
+          1,
+          0,
+          0,
+          55,
+          0,
+          1
+        ]
+      ],
+      "nominal": [
+        [
+          1,
+          1,
+          1,
+          55,
+          0,
+          1
+        ]
+      ],
+      "stale": [
+        [
+          0,
+          1,
+          1,
+          55,
+          0,
+          1
+        ]
+      ]
+    },
+    "tool": "native-functional-and-llvm-coverage"
+  },
+  "kind": "formal_retest",
+  "schema_version": 1,
+  "scope": {
+    "candidate": "485ea9e06c51ec200455889fd4480b8bf7eabc2026cdbec2d7f2cc658259f2da",
+    "environment": "synthetic-host"
+  }
+}

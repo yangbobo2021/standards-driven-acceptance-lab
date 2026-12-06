@@ -1,0 +1,56 @@
+{
+  "conditions": {
+    "FUNC-b663aafb41b9": {
+      "expected": {
+        "outputs": {
+          "no_feeds": [
+            -1
+          ],
+          "nominal": [
+            55
+          ],
+          "stale": [
+            -1
+          ]
+        }
+      },
+      "id": "FUNC-b663aafb41b9",
+      "method": "exact_json",
+      "requirement": "FUNC",
+      "state": {
+        "inputs": {
+          "no_feeds": [
+            [
+              1,
+              0,
+              0,
+              55,
+              0,
+              1
+            ]
+          ],
+          "nominal": [
+            [
+              1,
+              1,
+              1,
+              55,
+              0,
+              1
+            ]
+          ],
+          "stale": [
+            [
+              0,
+              1,
+              1,
+              55,
+              0,
+              1
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

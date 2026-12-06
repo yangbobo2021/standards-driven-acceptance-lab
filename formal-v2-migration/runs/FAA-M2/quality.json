@@ -1,0 +1,266 @@
+{
+  "conditions": {
+    "COVERAGE-2c5de24f0a68": {
+      "fields": {
+        "complete": true
+      },
+      "method": "json_fields_equal",
+      "requirement": "COVERAGE",
+      "state": {
+        "target": "notice.c"
+      }
+    },
+    "FUNC-8f8d5dd2ef2e": {
+      "fields": {
+        "outputs": {
+          "backup_only": [
+            55
+          ],
+          "cycle_wrap": [
+            50
+          ],
+          "max_score": [
+            100
+          ],
+          "min_score": [
+            0
+          ],
+          "no_feeds": [
+            -1
+          ],
+          "nominal": [
+            55
+          ],
+          "overflow": [
+            -1
+          ],
+          "primary_only": [
+            55
+          ],
+          "replay": [
+            42
+          ],
+          "score_37": [
+            37
+          ],
+          "stale": [
+            -1
+          ],
+          "underflow": [
+            -1
+          ]
+        }
+      },
+      "method": "json_fields_equal",
+      "requirement": "FUNC",
+      "state": {
+        "inputs": {
+          "backup_only": [
+            [
+              1,
+              0,
+              1,
+              55,
+              0,
+              1
+            ]
+          ],
+          "cycle_wrap": [
+            [
+              1,
+              1,
+              0,
+              50,
+              1,
+              63
+            ]
+          ],
+          "max_score": [
+            [
+              1,
+              1,
+              0,
+              100,
+              0,
+              1
+            ]
+          ],
+          "min_score": [
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "no_feeds": [
+            [
+              1,
+              0,
+              0,
+              55,
+              0,
+              1
+            ]
+          ],
+          "nominal": [
+            [
+              1,
+              1,
+              1,
+              55,
+              0,
+              1
+            ]
+          ],
+          "overflow": [
+            [
+              1,
+              1,
+              0,
+              101,
+              0,
+              1
+            ]
+          ],
+          "primary_only": [
+            [
+              1,
+              1,
+              0,
+              55,
+              0,
+              1
+            ]
+          ],
+          "replay": [
+            [
+              1,
+              1,
+              0,
+              42,
+              1,
+              1
+            ]
+          ],
+          "score_37": [
+            [
+              1,
+              1,
+              0,
+              37,
+              0,
+              63
+            ]
+          ],
+          "stale": [
+            [
+              0,
+              1,
+              1,
+              55,
+              0,
+              1
+            ]
+          ],
+          "underflow": [
+            [
+              1,
+              1,
+              0,
+              -1,
+              0,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    "M5-STATE-285c5d8aa149": {
+      "fields": {
+        "outputs": {
+          "replay_wrap_score_intersection": [
+            37
+          ]
+        }
+      },
+      "method": "json_fields_equal",
+      "requirement": "M5-STATE",
+      "state": {
+        "inputs": {
+          "replay_wrap_score_intersection": [
+            [
+              1,
+              1,
+              0,
+              37,
+              1,
+              63
+            ]
+          ]
+        }
+      }
+    },
+    "M6-HISTORY-63451675c25b": {
+      "fields": {
+        "outputs": {
+          "previous_valid_then_stale_after_replay": [
+            55,
+            -1
+          ]
+        },
+        "process_count": 1
+      },
+      "method": "json_fields_equal",
+      "requirement": "M6-HISTORY",
+      "state": {
+        "execution": "same_process",
+        "inputs": {
+          "previous_valid_then_stale_after_replay": [
+            [
+              1,
+              1,
+              0,
+              55,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              55,
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "contract_ref": "migrated original independent project requirements",
+  "deployment": {
+    "artifacts": {
+      "notice": "b4a1ae88eb282d3f70b83d0849fad9b43c929653d0dbcdb807fa84fba8aec592"
+    },
+    "configurations": {},
+    "executables": [
+      "notice"
+    ]
+  },
+  "profile": "faa-ac-20-115d",
+  "schema_version": 1,
+  "scope": {
+    "candidate": "b4a1ae88eb282d3f70b83d0849fad9b43c929653d0dbcdb807fa84fba8aec592",
+    "claim": "selected synthetic bench verification objectives",
+    "environment": "synthetic-host",
+    "standard": "DO-178C Level A selected-objective experiment"
+  },
+  "software_assurance": {
+    "claim": "selected_objectives",
+    "level": "A",
+    "objective_register_sha256": "89617e0283ab163fcb0ea9718b06b24cb2d96ed586105eea9df3bceda393a540"
+  }
+}

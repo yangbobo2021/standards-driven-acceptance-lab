@@ -1,0 +1,19 @@
+{
+  "conditions": {
+    "P95-89c623853763": {
+      "expected": {
+        "all_http_succeeded": true,
+        "max_p95_ms": 70,
+        "within_budget": true
+      },
+      "id": "P95-89c623853763",
+      "method": "exact_json",
+      "requirement": "P95",
+      "state": {
+        "connection": "new per request",
+        "route": "/quote",
+        "samples": 24
+      }
+    }
+  }
+}

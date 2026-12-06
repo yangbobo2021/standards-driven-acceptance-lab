@@ -1,0 +1,173 @@
+{
+  "candidate": "b4a1ae88eb282d3f70b83d0849fad9b43c929653d0dbcdb807fa84fba8aec592",
+  "entry_points": [
+    "notice"
+  ],
+  "environment": "synthetic-host",
+  "reachable_states": [
+    {
+      "inputs": {
+        "backup_only": [
+          [
+            1,
+            0,
+            1,
+            55,
+            0,
+            1
+          ]
+        ],
+        "cycle_wrap": [
+          [
+            1,
+            1,
+            0,
+            50,
+            1,
+            63
+          ]
+        ],
+        "max_score": [
+          [
+            1,
+            1,
+            0,
+            100,
+            0,
+            1
+          ]
+        ],
+        "min_score": [
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "no_feeds": [
+          [
+            1,
+            0,
+            0,
+            55,
+            0,
+            1
+          ]
+        ],
+        "nominal": [
+          [
+            1,
+            1,
+            1,
+            55,
+            0,
+            1
+          ]
+        ],
+        "overflow": [
+          [
+            1,
+            1,
+            0,
+            101,
+            0,
+            1
+          ]
+        ],
+        "primary_only": [
+          [
+            1,
+            1,
+            0,
+            55,
+            0,
+            1
+          ]
+        ],
+        "replay": [
+          [
+            1,
+            1,
+            0,
+            42,
+            1,
+            1
+          ]
+        ],
+        "score_37": [
+          [
+            1,
+            1,
+            0,
+            37,
+            0,
+            63
+          ]
+        ],
+        "stale": [
+          [
+            0,
+            1,
+            1,
+            55,
+            0,
+            1
+          ]
+        ],
+        "underflow": [
+          [
+            1,
+            1,
+            0,
+            -1,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "inputs": {
+        "replay_wrap_score_intersection": [
+          [
+            1,
+            1,
+            0,
+            37,
+            1,
+            63
+          ]
+        ]
+      }
+    },
+    {
+      "execution": "same_process",
+      "inputs": {
+        "previous_valid_then_stale_after_replay": [
+          [
+            1,
+            1,
+            0,
+            55,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            55,
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "target": "notice.c"
+    }
+  ]
+}

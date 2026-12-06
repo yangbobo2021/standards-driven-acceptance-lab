@@ -1,0 +1,154 @@
+{
+  "approval_event_sha256": "460442e1dc4735b340dba41e6863c84a7a3e2546b4e38471daca3f2662cf8088",
+  "conditions": {
+    "FUNC-b663aafb41b9": {
+      "expected": {
+        "outputs": {
+          "no_feeds": [
+            -1
+          ],
+          "nominal": [
+            55
+          ],
+          "stale": [
+            -1
+          ]
+        }
+      },
+      "id": "FUNC-b663aafb41b9",
+      "method": "exact_json",
+      "requirement": "FUNC",
+      "state": {
+        "inputs": {
+          "no_feeds": [
+            [
+              1,
+              0,
+              0,
+              55,
+              0,
+              1
+            ]
+          ],
+          "nominal": [
+            [
+              1,
+              1,
+              1,
+              55,
+              0,
+              1
+            ]
+          ],
+          "stale": [
+            [
+              0,
+              1,
+              1,
+              55,
+              0,
+              1
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "frozen_action": {
+    "assertion": {
+      "conditions": {
+        "FUNC-b663aafb41b9": {
+          "expected": {
+            "outputs": {
+              "no_feeds": [
+                -1
+              ],
+              "nominal": [
+                55
+              ],
+              "stale": [
+                -1
+              ]
+            }
+          },
+          "id": "FUNC-b663aafb41b9",
+          "method": "exact_json",
+          "requirement": "FUNC",
+          "state": {
+            "inputs": {
+              "no_feeds": [
+                [
+                  1,
+                  0,
+                  0,
+                  55,
+                  0,
+                  1
+                ]
+              ],
+              "nominal": [
+                [
+                  1,
+                  1,
+                  1,
+                  55,
+                  0,
+                  1
+                ]
+              ],
+              "stale": [
+                [
+                  0,
+                  1,
+                  1,
+                  55,
+                  0,
+                  1
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    "destination": "evidence/run.json",
+    "parameters": {
+      "no_feeds": [
+        [
+          1,
+          0,
+          0,
+          55,
+          0,
+          1
+        ]
+      ],
+      "nominal": [
+        [
+          1,
+          1,
+          1,
+          55,
+          0,
+          1
+        ]
+      ],
+      "stale": [
+        [
+          0,
+          1,
+          1,
+          55,
+          0,
+          1
+        ]
+      ]
+    },
+    "tool": "native-functional-and-llvm-coverage"
+  },
+  "frozen_at_ns": 1796536090556321000,
+  "scope": {
+    "candidate": "485ea9e06c51ec200455889fd4480b8bf7eabc2026cdbec2d7f2cc658259f2da",
+    "environment": "synthetic-host"
+  }
+}

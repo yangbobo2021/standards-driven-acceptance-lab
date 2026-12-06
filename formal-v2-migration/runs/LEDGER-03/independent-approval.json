@@ -1,0 +1,90 @@
+{
+  "approval_ref": "LEDGER-03",
+  "approved_by": "lab-owner",
+  "captures": {
+    "evidence/run.json": "cea4af42ff08b7b0f7f8a6ca4ede8f36b18f327dbe3c2ea661632f41b1b5074a",
+    "observations.json": "8428fe19add822a5c68d30f77062fbb9d3119f59b2b06ce5c024d4064fbe3cae"
+  },
+  "deployment": {
+    "file": "deployment.json",
+    "sha256": "e70a1e7b14ef957cb7fb4fca9b94a24d07fcedfb1fe94e459a00ef8948a0ab9a"
+  },
+  "frozen_plan": {
+    "file": "plan.json",
+    "sha256": "b003088e3c24dc9e9426184fd5716bdeb0e730c40a7cb2ff55bb99e22cf75fcf"
+  },
+  "independent_reviewer": "lab-independent-reviewer",
+  "obligations": {
+    "LEDGER": {
+      "applicability": "required",
+      "conditions": {
+        "LEDGER-5528dc955f51": {
+          "expected": {
+            "responses": [
+              {
+                "accepted": true,
+                "code": 200
+              },
+              {
+                "accepted": true,
+                "code": 200
+              }
+            ]
+          },
+          "method": "exact_json",
+          "run_binding": {
+            "execution_approval": {
+              "file": "execution-approval.json",
+              "sha256": "2d665cd00e20ad6b49d3fb1b92086599bf3a7d8dc0a32d94f0963f17d1c26f66"
+            },
+            "instruction": "instruction.json",
+            "observation": "observations.json#/conditions/LEDGER-5528dc955f51",
+            "original": "evidence/run.json#/conditions/LEDGER-5528dc955f51",
+            "run_id": "LEDGER-03-1796536084225369000"
+          },
+          "state": {
+            "request": "recovery-order-47",
+            "state": "recovered",
+            "units": 23
+          }
+        }
+      },
+      "coverage": "explicit",
+      "sources": [
+        "sources/requirements.json#/LEDGER"
+      ]
+    }
+  },
+  "open_objections": [],
+  "profile": "iso-iec-25023-2016",
+  "quality_evidence": {
+    "LEDGER-5528dc955f51": "evidence/run.json#/conditions/LEDGER-5528dc955f51"
+  },
+  "runs": [
+    "LEDGER-03-1796536084225369000"
+  ],
+  "schema_version": 2,
+  "scope": {
+    "candidate": "a4d205a877f60f9cb8d4ea470a79ad82c9968eccdb592b220a86502b39abad26",
+    "claim": "同一领料单处于恢复状态，两次请求都返回接受。独立数据库读回应证实只有一条已持久化的明细，单号与件数与输入相同。",
+    "environment": "loopback-release-lab",
+    "standard": "project quality contract using ISO/IEC 25023 measures"
+  },
+  "source_units": {
+    "deployment.json#/entry_points": {
+      "reason": "verified deployment applicability evidence",
+      "status": "context"
+    },
+    "sources/requirements.json#/LEDGER": {
+      "requirements": [
+        "LEDGER"
+      ],
+      "status": "mapped"
+    }
+  },
+  "sources": {
+    "deployment.json": "e70a1e7b14ef957cb7fb4fca9b94a24d07fcedfb1fe94e459a00ef8948a0ab9a",
+    "sources/requirements.json": "645d3a76bf6cd3053f3d0994f463529d15ba21bde6f1d16891e0fa8b712c996c"
+  },
+  "submitted_by": "lab-supplier"
+}

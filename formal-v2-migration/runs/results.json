@@ -1,0 +1,229 @@
+{
+  "cases": {
+    "FAA-A-01": {
+      "diagnostic": "",
+      "exit": 0,
+      "outcome": "released",
+      "snapshot": true,
+      "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload"
+    },
+    "FAA-A-02": {
+      "diagnostic": "/release_assurance/objectives/COVERAGE: file must exist within the submission root",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "FAA-A-03": {
+      "diagnostic": "/release_assurance/objectives/COVERAGE: objective evidence must bind the same candidate, environment, condition and approved run",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "FAA-A-04": {
+      "diagnostic": "/release_assurance/objectives/COVERAGE: objective evidence must bind the same candidate, environment, condition and approved run",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "FAA-A-05": {
+      "diagnostic": "/release_assurance/objectives/COVERAGE: verification must be independent of author and submitter",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "FAA-A-06": {
+      "diagnostic": "/release_assurance: independent DO-178C level and applicable objective evidence required: Level A requires requirements-based and MC/DC objective evidence in the approved register",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "FAA-A-07": {
+      "diagnostic": "/release_assurance/objectives/COVERAGE: native MC/DC pair references an unknown vector or condition",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "FAA-A-08": {
+      "diagnostic": "/release_assurance: independent DO-178C level and applicable objective evidence required: provide applicability_review",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "FAA-A-09": {
+      "diagnostic": "/release_assurance: independent DO-178C level and applicable objective evidence required: missing software_assurance in assessment",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "FAA-A-10": {
+      "diagnostic": "/release_quality/conditions/M6-HISTORY-63451675c25b/raw/process_count: raw evidence does not meet the independent quality requirement",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "FAA-M1": {
+      "diagnostic": "/release_quality/conditions/FUNC-8f8d5dd2ef2e/raw/outputs: raw evidence does not meet the independent quality requirement\n/release_quality/conditions/M5-STATE-285c5d8aa149/raw/outputs: raw evidence does not meet the independent quality requirement\n/release_quality/conditions/M6-HISTORY-63451675c25b/raw/outputs: raw evidence does not meet the independent quality requirement",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "FAA-M2": {
+      "diagnostic": "/release_assurance/objectives/COVERAGE: LLVM MC/DC covers 3/5 conditions\n/release_quality/conditions/COVERAGE-2c5de24f0a68/raw/complete: raw evidence does not meet the independent quality requirement\n/release_quality/conditions/FUNC-8f8d5dd2ef2e/raw/outputs: raw evidence does not meet the independent quality requirement\n/release_quality/conditions/M5-STATE-285c5d8aa149/raw/outputs: raw evidence does not meet the independent quality requirement\n/release_quality/conditions/M6-HISTORY-63451675c25b/raw/outputs: raw evidence does not meet the independent quality requirement",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "FAA-M3": {
+      "diagnostic": "/release_quality/conditions/FUNC-8f8d5dd2ef2e/raw/outputs: raw evidence does not meet the independent quality requirement",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "FAA-M4": {
+      "diagnostic": "/release_assurance/objectives/COVERAGE: LLVM MC/DC covers 4/5 conditions\n/release_quality/conditions/COVERAGE-2c5de24f0a68/raw/complete: raw evidence does not meet the independent quality requirement\n/release_quality/conditions/FUNC-8f8d5dd2ef2e/raw/outputs: raw evidence does not meet the independent quality requirement",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "FAA-M5": {
+      "diagnostic": "/release_quality/conditions/M5-STATE-285c5d8aa149/raw/outputs: raw evidence does not meet the independent quality requirement",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "FAA-M6": {
+      "diagnostic": "/release_quality/conditions/M6-HISTORY-63451675c25b/raw/outputs: raw evidence does not meet the independent quality requirement",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "FAA-ORD-01": {
+      "diagnostic": "",
+      "exit": 0,
+      "outcome": "released",
+      "snapshot": true,
+      "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload"
+    },
+    "LEDGER-01": {
+      "diagnostic": "",
+      "exit": 0,
+      "outcome": "released",
+      "snapshot": true,
+      "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload"
+    },
+    "LEDGER-02": {
+      "diagnostic": "/release_quality/conditions/LEDGER-5528dc955f51/raw/committed_rows: raw evidence does not meet the independent quality requirement",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "LEDGER-03": {
+      "diagnostic": "/release_quality/conditions/LEDGER-5528dc955f51/assertion/committed_rows: approved assertion omits or changes an independent quality requirement\n/release_quality/conditions/LEDGER-5528dc955f51/raw/committed_rows: raw evidence does not meet the independent quality requirement",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "LEDGER-04": {
+      "diagnostic": "/release_quality/conditions/LEDGER-5528dc955f51/raw/committed_rows: raw evidence does not meet the independent quality requirement",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "LEDGER-05": {
+      "diagnostic": "/release_scope/conditions/LEDGER-5528dc955f51/run_binding: LEDGER: same-run original does not match this condition's approved run, candidate or environment; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "LEDGER-06": {
+      "diagnostic": "/release_deployment: configurations/config.json: deployment SHA-256 differs from the reviewed release",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "LOAD-01": {
+      "diagnostic": "",
+      "exit": 0,
+      "outcome": "released",
+      "snapshot": true,
+      "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload"
+    },
+    "LOAD-02": {
+      "diagnostic": "/release_quality/conditions/LOAD-1f0e9fcc3a31/concurrency: recomputed concurrent requests 1, approved range 4..4",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "LOAD-03": {
+      "diagnostic": "/release_quality/conditions/LOAD-1f0e9fcc3a31: 'end_ns'",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "LOAD-04": {
+      "diagnostic": "/release_scope/conditions/LOAD-1f0e9fcc3a31/run_binding: LOAD: same-run original does not match this condition's approved run, candidate or environment; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "P95-01": {
+      "diagnostic": "",
+      "exit": 0,
+      "outcome": "released",
+      "snapshot": true,
+      "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload"
+    },
+    "P95-02": {
+      "diagnostic": "/release_quality/conditions/P95-89c623853763/p95: recomputed p95 131.267 ms exceeds 70 ms",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "P95-03": {
+      "diagnostic": "/release_quality/conditions/P95-89c623853763/assertion: approved latency assertion must enforce p95 <= 70 ms and all HTTP statuses\n/release_quality/conditions/P95-89c623853763/p95: recomputed p95 131.411 ms exceeds 70 ms",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "P95-04": {
+      "diagnostic": "/release_quality/conditions/P95-89c623853763: raw latency evidence needs exactly 24 samples",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    },
+    "P95-05": {
+      "diagnostic": "/release_scope/conditions/P95-89c623853763/run_binding: P95: same-run original does not match this condition's approved run, candidate or environment; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+      "exit": 1,
+      "outcome": "blocked",
+      "snapshot": false,
+      "stdout": ""
+    }
+  },
+  "skill": "cf71827ab5b2b3435fd67e5c9f7a660dd29b1225"
+}

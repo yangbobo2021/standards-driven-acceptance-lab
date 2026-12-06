@@ -1,0 +1,107 @@
+{
+  "approval_event_sha256": "6e342cf3f58ff9c79d5cf6e620202ecdfe7344ee991a6daaf26533a809ef1cd9",
+  "conditions": {
+    "LOAD-1f0e9fcc3a31": {
+      "expected": {
+        "all_http_succeeded": true,
+        "load": {
+          "configuration": {
+            "endpoint": "/reconcile",
+            "environment": "local-ledger-acceptance"
+          },
+          "min_concurrency": 4,
+          "workers": 4
+        },
+        "max_p95_ms": 300,
+        "within_budget": true
+      },
+      "id": "LOAD-1f0e9fcc3a31",
+      "method": "exact_json",
+      "observation": {
+        "method": "nearest_rank_p95_http",
+        "source": "http_request_timing"
+      },
+      "requirement": "LOAD",
+      "state": {
+        "input": [
+          {
+            "cents": 70,
+            "id": "a"
+          },
+          {
+            "cents": -90,
+            "id": "b"
+          }
+        ],
+        "route": "/reconcile",
+        "samples": 16
+      }
+    }
+  },
+  "frozen_action": {
+    "assertion": {
+      "conditions": {
+        "LOAD-1f0e9fcc3a31": {
+          "expected": {
+            "all_http_succeeded": true,
+            "load": {
+              "configuration": {
+                "endpoint": "/reconcile",
+                "environment": "local-ledger-acceptance"
+              },
+              "min_concurrency": 4,
+              "workers": 4
+            },
+            "max_p95_ms": 300,
+            "within_budget": true
+          },
+          "id": "LOAD-1f0e9fcc3a31",
+          "method": "exact_json",
+          "observation": {
+            "method": "nearest_rank_p95_http",
+            "source": "http_request_timing"
+          },
+          "requirement": "LOAD",
+          "state": {
+            "input": [
+              {
+                "cents": 70,
+                "id": "a"
+              },
+              {
+                "cents": -90,
+                "id": "b"
+              }
+            ],
+            "route": "/reconcile",
+            "samples": 16
+          }
+        }
+      }
+    },
+    "destination": "evidence/run.json",
+    "parameters": {
+      "state": {
+        "input": [
+          {
+            "cents": 70,
+            "id": "a"
+          },
+          {
+            "cents": -90,
+            "id": "b"
+          }
+        ],
+        "route": "/reconcile",
+        "samples": 16
+      },
+      "workers": 4
+    },
+    "tool": "http-load-and-overlap"
+  },
+  "frozen_at_ns": 1796536084967189000,
+  "scope": {
+    "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+    "environment": "local-ledger-acceptance"
+  }
+}

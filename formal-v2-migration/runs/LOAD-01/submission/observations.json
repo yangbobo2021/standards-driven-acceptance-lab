@@ -1,0 +1,41 @@
+{
+  "conditions": {
+    "LOAD-1f0e9fcc3a31": {
+      "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+      "environment": "local-ledger-acceptance",
+      "id": "LOAD-1f0e9fcc3a31",
+      "method": "exact_json",
+      "observed": {
+        "all_http_succeeded": true,
+        "load": {
+          "configuration": {
+            "endpoint": "/reconcile",
+            "environment": "local-ledger-acceptance"
+          },
+          "min_concurrency": 4,
+          "workers": 4
+        },
+        "max_p95_ms": 300,
+        "within_budget": true
+      },
+      "reported": "pass",
+      "requirement": "LOAD",
+      "run": "LOAD-01-1796536084897119000",
+      "run_id": "LOAD-01-1796536084897119000",
+      "state": {
+        "input": [
+          {
+            "cents": 70,
+            "id": "a"
+          },
+          {
+            "cents": -90,
+            "id": "b"
+          }
+        ],
+        "route": "/reconcile",
+        "samples": 16
+      }
+    }
+  }
+}

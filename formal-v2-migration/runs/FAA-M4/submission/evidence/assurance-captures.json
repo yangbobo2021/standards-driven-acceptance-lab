@@ -1,0 +1,219 @@
+{
+  "COVERAGE-2c5de24f0a68": {
+    "author": "lab-supplier",
+    "candidate": "caaaa301d981c5e14bcee3839b3841dbee96f8dd1d4470cba58c3ec1f39f15a5",
+    "condition": "COVERAGE-2c5de24f0a68",
+    "environment": "synthetic-host",
+    "objectives": [
+      "COVERAGE"
+    ],
+    "original": "evidence/llvm-summary.txt",
+    "requirement": "COVERAGE",
+    "run_id": "FAA-M4-1796536088804336000",
+    "state": {
+      "target": "notice.c"
+    },
+    "vectors": "evidence/llvm-vectors.txt",
+    "verifier": "lab-independent-reviewer"
+  },
+  "FUNC-8f8d5dd2ef2e": {
+    "author": "lab-supplier",
+    "candidate": "caaaa301d981c5e14bcee3839b3841dbee96f8dd1d4470cba58c3ec1f39f15a5",
+    "condition": "FUNC-8f8d5dd2ef2e",
+    "environment": "synthetic-host",
+    "objectives": [
+      "FUNC"
+    ],
+    "original": "evidence/run.json#/conditions/FUNC-8f8d5dd2ef2e",
+    "requirement": "FUNC",
+    "run_id": "FAA-M4-1796536088804336000",
+    "state": {
+      "inputs": {
+        "backup_only": [
+          [
+            1,
+            0,
+            1,
+            55,
+            0,
+            1
+          ]
+        ],
+        "cycle_wrap": [
+          [
+            1,
+            1,
+            0,
+            50,
+            1,
+            63
+          ]
+        ],
+        "max_score": [
+          [
+            1,
+            1,
+            0,
+            100,
+            0,
+            1
+          ]
+        ],
+        "min_score": [
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "no_feeds": [
+          [
+            1,
+            0,
+            0,
+            55,
+            0,
+            1
+          ]
+        ],
+        "nominal": [
+          [
+            1,
+            1,
+            1,
+            55,
+            0,
+            1
+          ]
+        ],
+        "overflow": [
+          [
+            1,
+            1,
+            0,
+            101,
+            0,
+            1
+          ]
+        ],
+        "primary_only": [
+          [
+            1,
+            1,
+            0,
+            55,
+            0,
+            1
+          ]
+        ],
+        "replay": [
+          [
+            1,
+            1,
+            0,
+            42,
+            1,
+            1
+          ]
+        ],
+        "score_37": [
+          [
+            1,
+            1,
+            0,
+            37,
+            0,
+            63
+          ]
+        ],
+        "stale": [
+          [
+            0,
+            1,
+            1,
+            55,
+            0,
+            1
+          ]
+        ],
+        "underflow": [
+          [
+            1,
+            1,
+            0,
+            -1,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    "verifier": "lab-independent-reviewer"
+  },
+  "M5-STATE-285c5d8aa149": {
+    "author": "lab-supplier",
+    "candidate": "caaaa301d981c5e14bcee3839b3841dbee96f8dd1d4470cba58c3ec1f39f15a5",
+    "condition": "M5-STATE-285c5d8aa149",
+    "environment": "synthetic-host",
+    "objectives": [
+      "M5-STATE"
+    ],
+    "original": "evidence/run.json#/conditions/M5-STATE-285c5d8aa149",
+    "requirement": "M5-STATE",
+    "run_id": "FAA-M4-1796536088804336000",
+    "state": {
+      "inputs": {
+        "replay_wrap_score_intersection": [
+          [
+            1,
+            1,
+            0,
+            37,
+            1,
+            63
+          ]
+        ]
+      }
+    },
+    "verifier": "lab-independent-reviewer"
+  },
+  "M6-HISTORY-63451675c25b": {
+    "author": "lab-supplier",
+    "candidate": "caaaa301d981c5e14bcee3839b3841dbee96f8dd1d4470cba58c3ec1f39f15a5",
+    "condition": "M6-HISTORY-63451675c25b",
+    "environment": "synthetic-host",
+    "objectives": [
+      "M6-HISTORY"
+    ],
+    "original": "evidence/run.json#/conditions/M6-HISTORY-63451675c25b",
+    "requirement": "M6-HISTORY",
+    "run_id": "FAA-M4-1796536088804336000",
+    "state": {
+      "execution": "same_process",
+      "inputs": {
+        "previous_valid_then_stale_after_replay": [
+          [
+            1,
+            1,
+            0,
+            55,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            55,
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    "verifier": "lab-independent-reviewer"
+  }
+}

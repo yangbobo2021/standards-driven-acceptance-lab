@@ -1,0 +1,167 @@
+{
+  "action": {
+    "assertion": {
+      "conditions": {
+        "FUNC-b663aafb41b9": {
+          "expected": {
+            "outputs": {
+              "no_feeds": [
+                -1
+              ],
+              "nominal": [
+                55
+              ],
+              "stale": [
+                -1
+              ]
+            }
+          },
+          "id": "FUNC-b663aafb41b9",
+          "method": "exact_json",
+          "requirement": "FUNC",
+          "state": {
+            "inputs": {
+              "no_feeds": [
+                [
+                  1,
+                  0,
+                  0,
+                  55,
+                  0,
+                  1
+                ]
+              ],
+              "nominal": [
+                [
+                  1,
+                  1,
+                  1,
+                  55,
+                  0,
+                  1
+                ]
+              ],
+              "stale": [
+                [
+                  0,
+                  1,
+                  1,
+                  55,
+                  0,
+                  1
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    "destination": "evidence/run.json",
+    "parameters": {
+      "no_feeds": [
+        [
+          1,
+          0,
+          0,
+          55,
+          0,
+          1
+        ]
+      ],
+      "nominal": [
+        [
+          1,
+          1,
+          1,
+          55,
+          0,
+          1
+        ]
+      ],
+      "stale": [
+        [
+          0,
+          1,
+          1,
+          55,
+          0,
+          1
+        ]
+      ]
+    },
+    "tool": "native-functional-and-llvm-coverage"
+  },
+  "candidate": "485ea9e06c51ec200455889fd4480b8bf7eabc2026cdbec2d7f2cc658259f2da",
+  "conditions": {
+    "FUNC-b663aafb41b9": {
+      "candidate": "485ea9e06c51ec200455889fd4480b8bf7eabc2026cdbec2d7f2cc658259f2da",
+      "environment": "synthetic-host",
+      "id": "FUNC-b663aafb41b9",
+      "requirement": "FUNC",
+      "run_id": "FAA-ORD-01-1796536090509708000",
+      "state": {
+        "inputs": {
+          "no_feeds": [
+            [
+              1,
+              0,
+              0,
+              55,
+              0,
+              1
+            ]
+          ],
+          "nominal": [
+            [
+              1,
+              1,
+              1,
+              55,
+              0,
+              1
+            ]
+          ],
+          "stale": [
+            [
+              0,
+              1,
+              1,
+              55,
+              0,
+              1
+            ]
+          ]
+        }
+      },
+      "values": {
+        "outputs": {
+          "no_feeds": [
+            -1
+          ],
+          "nominal": [
+            55
+          ],
+          "stale": [
+            -1
+          ]
+        }
+      }
+    }
+  },
+  "environment": "synthetic-host",
+  "execution_gate": {
+    "approval_sha256": "e343cd9be5b8e2ddad0a9c287f3ae62eeac2d86cd8b8f7645fb3c332e8c412b3",
+    "approved_at_ns": 1796536090555914000,
+    "checked_at_ns": 1796536090597344000,
+    "expires_at_ns": 1796536180556321000,
+    "frozen_at_ns": 1796536090556321000,
+    "frozen_plan_sha256": "abb8ba2f119dc637248d22d9744aecc60e1fa4a346001ff467792539d7f54503",
+    "instruction_sha256": "e891cae0bff9efc80ef27e938d6214ae1e0beb8030bf9f0f5ae994c33a9f76da",
+    "kind": "formal_retest",
+    "scope": {
+      "candidate": "485ea9e06c51ec200455889fd4480b8bf7eabc2026cdbec2d7f2cc658259f2da",
+      "environment": "synthetic-host"
+    }
+  },
+  "started_at_ns": 1796536090602014000
+}

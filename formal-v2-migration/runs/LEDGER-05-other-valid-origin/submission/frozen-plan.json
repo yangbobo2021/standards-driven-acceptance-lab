@@ -1,0 +1,82 @@
+{
+  "approval_event_sha256": "0c880709e41c4db3badb5a190db2bb9646ddb136562a64c6929a1ae5434aba39",
+  "conditions": {
+    "LEDGER-5528dc955f51": {
+      "expected": {
+        "committed_rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ],
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ]
+      },
+      "id": "LEDGER-5528dc955f51",
+      "method": "exact_json",
+      "requirement": "LEDGER",
+      "state": {
+        "request": "recovery-order-47",
+        "state": "recovered",
+        "units": 23
+      }
+    }
+  },
+  "frozen_action": {
+    "assertion": {
+      "conditions": {
+        "LEDGER-5528dc955f51": {
+          "expected": {
+            "committed_rows": [
+              [
+                "recovery-order-47",
+                23
+              ]
+            ],
+            "responses": [
+              {
+                "accepted": true,
+                "code": 200
+              },
+              {
+                "accepted": true,
+                "code": 200
+              }
+            ]
+          },
+          "id": "LEDGER-5528dc955f51",
+          "method": "exact_json",
+          "requirement": "LEDGER",
+          "state": {
+            "request": "recovery-order-47",
+            "state": "recovered",
+            "units": 23
+          }
+        }
+      }
+    },
+    "destination": "evidence/run.json",
+    "parameters": {
+      "kind": "ledger",
+      "state": {
+        "request": "recovery-order-47",
+        "state": "recovered",
+        "units": 23
+      }
+    },
+    "tool": "local-ledger-probe"
+  },
+  "frozen_at_ns": 1796536085538727000,
+  "scope": {
+    "candidate": "785179eeacf933796d155eb99afcd9494927d5c9d41f17c87309cd0a072da10e",
+    "environment": "loopback-release-lab"
+  }
+}

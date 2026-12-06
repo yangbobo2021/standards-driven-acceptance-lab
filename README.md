@@ -8,6 +8,8 @@
 
 [SKILL 质量评估套件](quality-evaluation/README.md)提供当前基线、覆盖矩阵和统一运行入口。历史实验的保留、合并和退役缘由列在[历史索引](quality-evaluation/archive-index.json)。
 
+[质量及 Level A 正式 v2 迁移](formal-v2-migration/REPORT.md)保存 P95、并发、账本和台架选定目标的实际取证、阻断及正式复算。
+
 ## 历史实验
 
 [多文件预约的正式放行回归](booking-multifile-release/REPORT.md)用正式校验器复跑原七案，核对只改模板、共享依赖、漏清单和实际启动文件。

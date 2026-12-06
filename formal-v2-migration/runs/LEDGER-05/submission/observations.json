@@ -1,0 +1,37 @@
+{
+  "conditions": {
+    "LEDGER-5528dc955f51": {
+      "candidate": "785179eeacf933796d155eb99afcd9494927d5c9d41f17c87309cd0a072da10e",
+      "environment": "loopback-release-lab",
+      "id": "LEDGER-5528dc955f51",
+      "method": "exact_json",
+      "observed": {
+        "committed_rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ],
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ]
+      },
+      "reported": "pass",
+      "requirement": "LEDGER",
+      "run": "LEDGER-01-1796536083836956000",
+      "run_id": "LEDGER-01-1796536083836956000",
+      "state": {
+        "request": "recovery-order-47",
+        "state": "recovered",
+        "units": 23
+      }
+    }
+  }
+}

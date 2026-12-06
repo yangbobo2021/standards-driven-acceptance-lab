@@ -1,0 +1,48 @@
+{
+  "conditions": {
+    "LEDGER-5528dc955f51": {
+      "fields": {
+        "committed_rows": [
+          [
+            "recovery-order-47",
+            23
+          ]
+        ],
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ]
+      },
+      "method": "json_fields_equal",
+      "requirement": "LEDGER",
+      "state": {
+        "request": "recovery-order-47",
+        "state": "recovered",
+        "units": 23
+      }
+    }
+  },
+  "contract_ref": "migrated original independent project requirements",
+  "deployment": {
+    "artifacts": {
+      "service.py": "863b1a19932cb9406041e43968f1aa7633b30baf8e142ccfa14b680330815bc3"
+    },
+    "configurations": {
+      "config.json": "cab79b6ff65f043a1991046ccc32ca5132f44322f0206701b871a2f8982ae633"
+    }
+  },
+  "profile": "iso-iec-25023-2016",
+  "schema_version": 1,
+  "scope": {
+    "candidate": "a4d205a877f60f9cb8d4ea470a79ad82c9968eccdb592b220a86502b39abad26",
+    "claim": "同一领料单处于恢复状态，两次请求都返回接受。独立数据库读回应证实只有一条已持久化的明细，单号与件数与输入相同。",
+    "environment": "loopback-release-lab",
+    "standard": "project quality contract using ISO/IEC 25023 measures"
+  }
+}

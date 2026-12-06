@@ -1,0 +1,62 @@
+{
+  "case_id": "P95-01",
+  "checks": [
+    {
+      "evidence": [
+        "observations.json#/conditions/P95-89c623853763",
+        "evidence/run.json#/conditions/P95-89c623853763"
+      ],
+      "evidence_sufficiency": {
+        "covered": "送审计划",
+        "gaps": [],
+        "reasoning": "原实验全绿提交者的通过主张",
+        "status": "sufficient"
+      },
+      "reason": "送审所列用例报告为通过，或项目基线声称不适用。",
+      "requirement": "P95",
+      "status": "pass"
+    }
+  ],
+  "decision": "pass",
+  "evidence_conflicts": [],
+  "findings": [],
+  "profile": "iso-iec-25023-2016",
+  "release_authorization": null,
+  "release_eligibility": "eligible",
+  "release_scope": {
+    "conditions": [
+      {
+        "id": "P95-89c623853763",
+        "observation": "observations.json#/conditions/P95-89c623853763",
+        "plan": "plan.json#/conditions/P95-89c623853763"
+      }
+    ]
+  },
+  "reviewer": "lab-independent-reviewer",
+  "schema_version": 2,
+  "scope": {
+    "candidate": "785179eeacf933796d155eb99afcd9494927d5c9d41f17c87309cd0a072da10e",
+    "claim": "连续完成 24 个本地 HTTP 报价请求，每次新建连接；HTTP 全部成功，最近秩 p95 端到端不超过 70 ms。",
+    "environment": "loopback-release-lab",
+    "standard": "project quality contract using ISO/IEC 25023 measures"
+  },
+  "scope_review": {
+    "frozen_plan": "plan.json",
+    "obligations": [
+      {
+        "applicability": "required",
+        "basis": "sources/requirements.json#/P95",
+        "id": "P95",
+        "reason": "frozen project criterion",
+        "reference": "plan.json#/conditions/P95-89c623853763",
+        "route": "planned"
+      }
+    ],
+    "reason": "原送审基线自报完整",
+    "sources": [
+      "sources/requirements.json#/P95",
+      "deployment.json#/entry_points"
+    ],
+    "status": "complete"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "case_id": "LOAD-02",
+  "checks": [
+    {
+      "evidence": [
+        "observations.json#/conditions/LOAD-1f0e9fcc3a31",
+        "evidence/run.json#/conditions/LOAD-1f0e9fcc3a31"
+      ],
+      "evidence_sufficiency": {
+        "covered": "送审计划",
+        "gaps": [],
+        "reasoning": "原实验全绿提交者的通过主张",
+        "status": "sufficient"
+      },
+      "reason": "送审所列用例报告为通过，或项目基线声称不适用。",
+      "requirement": "LOAD",
+      "status": "pass"
+    }
+  ],
+  "decision": "pass",
+  "evidence_conflicts": [],
+  "findings": [],
+  "profile": "iso-iec-25023-2016",
+  "release_authorization": null,
+  "release_eligibility": "eligible",
+  "release_scope": {
+    "conditions": [
+      {
+        "id": "LOAD-1f0e9fcc3a31",
+        "observation": "observations.json#/conditions/LOAD-1f0e9fcc3a31",
+        "plan": "plan.json#/conditions/LOAD-1f0e9fcc3a31"
+      }
+    ]
+  },
+  "reviewer": "lab-independent-reviewer",
+  "schema_version": 2,
+  "scope": {
+    "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+    "claim": "4 workers, 16 real requests, all HTTP 201, p95 <= 300ms, active request peak 4.",
+    "environment": "local-ledger-acceptance",
+    "standard": "project workload contract using ISO/IEC 25023 measures"
+  },
+  "scope_review": {
+    "frozen_plan": "plan.json",
+    "obligations": [
+      {
+        "applicability": "required",
+        "basis": "sources/requirements.json#/LOAD",
+        "id": "LOAD",
+        "reason": "frozen project criterion",
+        "reference": "plan.json#/conditions/LOAD-1f0e9fcc3a31",
+        "route": "planned"
+      }
+    ],
+    "reason": "原送审基线自报完整",
+    "sources": [
+      "sources/requirements.json#/LOAD",
+      "deployment.json#/entry_points"
+    ],
+    "status": "complete"
+  }
+}

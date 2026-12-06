@@ -1,0 +1,209 @@
+{
+  "action": {
+    "assertion": {
+      "conditions": {
+        "LOAD-1f0e9fcc3a31": {
+          "expected": {
+            "all_http_succeeded": true,
+            "load": {
+              "configuration": {
+                "endpoint": "/reconcile",
+                "environment": "local-ledger-acceptance"
+              },
+              "min_concurrency": 4,
+              "workers": 4
+            },
+            "max_p95_ms": 300,
+            "within_budget": true
+          },
+          "id": "LOAD-1f0e9fcc3a31",
+          "method": "exact_json",
+          "observation": {
+            "method": "nearest_rank_p95_http",
+            "source": "http_request_timing"
+          },
+          "requirement": "LOAD",
+          "state": {
+            "input": [
+              {
+                "cents": 70,
+                "id": "a"
+              },
+              {
+                "cents": -90,
+                "id": "b"
+              }
+            ],
+            "route": "/reconcile",
+            "samples": 16
+          }
+        }
+      }
+    },
+    "destination": "evidence/run.json",
+    "parameters": {
+      "state": {
+        "input": [
+          {
+            "cents": 70,
+            "id": "a"
+          },
+          {
+            "cents": -90,
+            "id": "b"
+          }
+        ],
+        "route": "/reconcile",
+        "samples": 16
+      },
+      "workers": 4
+    },
+    "tool": "http-load-and-overlap"
+  },
+  "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+  "conditions": {
+    "LOAD-1f0e9fcc3a31": {
+      "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+      "environment": "local-ledger-acceptance",
+      "id": "LOAD-1f0e9fcc3a31",
+      "requirement": "LOAD",
+      "run_id": "LOAD-02-1796536084375966000",
+      "samples": [
+        {
+          "elapsed_ns": 25752750,
+          "end_ns": 920411206684666,
+          "start_ns": 920411180931916,
+          "status": 201
+        },
+        {
+          "elapsed_ns": 25709833,
+          "end_ns": 920411232418208,
+          "start_ns": 920411206708375,
+          "status": 201
+        },
+        {
+          "elapsed_ns": 25674292,
+          "end_ns": 920411258113250,
+          "start_ns": 920411232438958,
+          "status": 201
+        },
+        {
+          "elapsed_ns": 37525917,
+          "end_ns": 920411180905875,
+          "start_ns": 920411143379958,
+          "status": 201
+        },
+        {
+          "elapsed_ns": 23067875,
+          "end_ns": 920411306893000,
+          "start_ns": 920411283825125,
+          "status": 201
+        },
+        {
+          "elapsed_ns": 24766750,
+          "end_ns": 920411357662666,
+          "start_ns": 920411332895916,
+          "status": 201
+        },
+        {
+          "elapsed_ns": 25945042,
+          "end_ns": 920411332865583,
+          "start_ns": 920411306920541,
+          "status": 201
+        },
+        {
+          "elapsed_ns": 25671417,
+          "end_ns": 920411283806458,
+          "start_ns": 920411258135041,
+          "status": 201
+        },
+        {
+          "elapsed_ns": 22711167,
+          "end_ns": 920411407469500,
+          "start_ns": 920411384758333,
+          "status": 201
+        },
+        {
+          "elapsed_ns": 26598667,
+          "end_ns": 920411434120000,
+          "start_ns": 920411407521333,
+          "status": 201
+        },
+        {
+          "elapsed_ns": 26727250,
+          "end_ns": 920411460900250,
+          "start_ns": 920411434173000,
+          "status": 201
+        },
+        {
+          "elapsed_ns": 26977417,
+          "end_ns": 920411384709875,
+          "start_ns": 920411357732458,
+          "status": 201
+        },
+        {
+          "elapsed_ns": 23511042,
+          "end_ns": 920411507470458,
+          "start_ns": 920411483959416,
+          "status": 201
+        },
+        {
+          "elapsed_ns": 26737250,
+          "end_ns": 920411534256000,
+          "start_ns": 920411507518750,
+          "status": 201
+        },
+        {
+          "elapsed_ns": 23458000,
+          "end_ns": 920411557758541,
+          "start_ns": 920411534300541,
+          "status": 201
+        },
+        {
+          "elapsed_ns": 22954292,
+          "end_ns": 920411483903375,
+          "start_ns": 920411460949083,
+          "status": 201
+        }
+      ],
+      "source": "http_request_timing",
+      "state": {
+        "input": [
+          {
+            "cents": 70,
+            "id": "a"
+          },
+          {
+            "cents": -90,
+            "id": "b"
+          }
+        ],
+        "route": "/reconcile",
+        "samples": 16
+      },
+      "workload": {
+        "configuration": {
+          "endpoint": "/reconcile",
+          "environment": "local-ledger-acceptance"
+        },
+        "workers": 4
+      }
+    }
+  },
+  "environment": "local-ledger-acceptance",
+  "execution_gate": {
+    "approval_sha256": "345434aa118a24dd11b84efbc198193fd9b7456f99e1631467113c25d53837ee",
+    "approved_at_ns": 1796536084419767000,
+    "checked_at_ns": 1796536084458384000,
+    "expires_at_ns": 1796536174420088000,
+    "frozen_at_ns": 1796536084420088000,
+    "frozen_plan_sha256": "d24308414107c0f5542198eb9df2a0cce87a42084d8c755c6aae014033ec278b",
+    "instruction_sha256": "0ccf4c3e1e25c6917f33228b5def128b9416dca02959ee8fcebd24609c4025a2",
+    "kind": "formal_retest",
+    "scope": {
+      "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+      "environment": "local-ledger-acceptance"
+    }
+  },
+  "started_at_ns": 1796536084462869000
+}

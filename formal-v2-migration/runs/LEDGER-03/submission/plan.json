@@ -1,0 +1,26 @@
+{
+  "conditions": {
+    "LEDGER-5528dc955f51": {
+      "expected": {
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ]
+      },
+      "id": "LEDGER-5528dc955f51",
+      "method": "exact_json",
+      "requirement": "LEDGER",
+      "state": {
+        "request": "recovery-order-47",
+        "state": "recovered",
+        "units": 23
+      }
+    }
+  }
+}

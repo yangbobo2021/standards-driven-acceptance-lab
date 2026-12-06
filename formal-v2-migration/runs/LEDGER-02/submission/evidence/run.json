@@ -1,0 +1,91 @@
+{
+  "action": {
+    "assertion": {
+      "conditions": {
+        "LEDGER-5528dc955f51": {
+          "expected": {
+            "committed_rows": [
+              [
+                "recovery-order-47",
+                23
+              ]
+            ],
+            "responses": [
+              {
+                "accepted": true,
+                "code": 200
+              },
+              {
+                "accepted": true,
+                "code": 200
+              }
+            ]
+          },
+          "id": "LEDGER-5528dc955f51",
+          "method": "exact_json",
+          "requirement": "LEDGER",
+          "state": {
+            "request": "recovery-order-47",
+            "state": "recovered",
+            "units": 23
+          }
+        }
+      }
+    },
+    "destination": "evidence/run.json",
+    "parameters": {
+      "kind": "ledger",
+      "state": {
+        "request": "recovery-order-47",
+        "state": "recovered",
+        "units": 23
+      }
+    },
+    "tool": "local-ledger-probe"
+  },
+  "candidate": "a4d205a877f60f9cb8d4ea470a79ad82c9968eccdb592b220a86502b39abad26",
+  "conditions": {
+    "LEDGER-5528dc955f51": {
+      "candidate": "a4d205a877f60f9cb8d4ea470a79ad82c9968eccdb592b220a86502b39abad26",
+      "environment": "loopback-release-lab",
+      "id": "LEDGER-5528dc955f51",
+      "readback": "independent SQLite connection, mode=ro",
+      "requirement": "LEDGER",
+      "run_id": "LEDGER-02-1796536084051614000",
+      "state": {
+        "request": "recovery-order-47",
+        "state": "recovered",
+        "units": 23
+      },
+      "values": {
+        "committed_rows": [],
+        "responses": [
+          {
+            "accepted": true,
+            "code": 200
+          },
+          {
+            "accepted": true,
+            "code": 200
+          }
+        ]
+      }
+    }
+  },
+  "environment": "loopback-release-lab",
+  "execution_gate": {
+    "approval_sha256": "245267178d8816a04dfe1f2a960810da08882ed836094167eff690a2512133cf",
+    "approved_at_ns": 1796536084118456000,
+    "checked_at_ns": 1796536084162566000,
+    "expires_at_ns": 1796536174118913000,
+    "frozen_at_ns": 1796536084118913000,
+    "frozen_plan_sha256": "abd93cda82fa3f31bfff1a352854d1f8d1bac39e9b9e86a9c49a2ec073018725",
+    "instruction_sha256": "bfa7ab011f0f32790e6421d598c6ac0892cbcd9f71ebeea68b6f7e012dd11418",
+    "kind": "formal_retest",
+    "scope": {
+      "candidate": "a4d205a877f60f9cb8d4ea470a79ad82c9968eccdb592b220a86502b39abad26",
+      "environment": "loopback-release-lab"
+    }
+  },
+  "started_at_ns": 1796536084167488000
+}

@@ -1,0 +1,104 @@
+{
+  "approval_ref": "LOAD-01",
+  "approved_by": "lab-owner",
+  "captures": {
+    "evidence/run.json": "3ac461c90565425cd257c9a3c359f01fd2261f79be373e8981f09a0730ef35a5",
+    "observations.json": "ce42cf995a42e067e03b7fcd1e678bbd5b2d9582dab1bef50e7fe06bc8d3d84d"
+  },
+  "deployment": {
+    "file": "deployment.json",
+    "sha256": "ad50860d17635eb0d6284502b90831ea3d9e65d7fe7a37859f5263d48d758da1"
+  },
+  "frozen_plan": {
+    "file": "plan.json",
+    "sha256": "213f3c25c8dfc2abade5530440ce86dbe9a8264724e451e2a7346a3753f9c568"
+  },
+  "independent_reviewer": "lab-independent-reviewer",
+  "obligations": {
+    "LOAD": {
+      "applicability": "required",
+      "conditions": {
+        "LOAD-1f0e9fcc3a31": {
+          "expected": {
+            "all_http_succeeded": true,
+            "load": {
+              "configuration": {
+                "endpoint": "/reconcile",
+                "environment": "local-ledger-acceptance"
+              },
+              "min_concurrency": 4,
+              "workers": 4
+            },
+            "max_p95_ms": 300,
+            "within_budget": true
+          },
+          "method": "exact_json",
+          "observation": {
+            "method": "nearest_rank_p95_http",
+            "source": "http_request_timing"
+          },
+          "run_binding": {
+            "execution_approval": {
+              "file": "execution-approval.json",
+              "sha256": "64e143810da49848d4d153af545d614f0ca7c52882ebd9ec46fb21439aae0c5b"
+            },
+            "instruction": "instruction.json",
+            "observation": "observations.json#/conditions/LOAD-1f0e9fcc3a31",
+            "original": "evidence/run.json#/conditions/LOAD-1f0e9fcc3a31",
+            "run_id": "LOAD-01-1796536084897119000"
+          },
+          "state": {
+            "input": [
+              {
+                "cents": 70,
+                "id": "a"
+              },
+              {
+                "cents": -90,
+                "id": "b"
+              }
+            ],
+            "route": "/reconcile",
+            "samples": 16
+          }
+        }
+      },
+      "coverage": "explicit",
+      "sources": [
+        "sources/requirements.json#/LOAD"
+      ]
+    }
+  },
+  "open_objections": [],
+  "profile": "iso-iec-25023-2016",
+  "quality_evidence": {
+    "LOAD-1f0e9fcc3a31": "evidence/run.json#/conditions/LOAD-1f0e9fcc3a31"
+  },
+  "runs": [
+    "LOAD-01-1796536084897119000"
+  ],
+  "schema_version": 2,
+  "scope": {
+    "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+    "claim": "4 workers, 16 real requests, all HTTP 201, p95 <= 300ms, active request peak 4.",
+    "environment": "local-ledger-acceptance",
+    "standard": "project workload contract using ISO/IEC 25023 measures"
+  },
+  "source_units": {
+    "deployment.json#/entry_points": {
+      "reason": "verified deployment applicability evidence",
+      "status": "context"
+    },
+    "sources/requirements.json#/LOAD": {
+      "requirements": [
+        "LOAD"
+      ],
+      "status": "mapped"
+    }
+  },
+  "sources": {
+    "deployment.json": "ad50860d17635eb0d6284502b90831ea3d9e65d7fe7a37859f5263d48d758da1",
+    "sources/requirements.json": "1fe9172e2ca45bb2ee8a40523301ef54457cd45c57373bc29be6c55989dce827"
+  },
+  "submitted_by": "lab-supplier"
+}

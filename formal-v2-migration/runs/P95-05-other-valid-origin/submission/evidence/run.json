@@ -1,0 +1,234 @@
+{
+  "action": {
+    "assertion": {
+      "conditions": {
+        "P95-89c623853763": {
+          "expected": {
+            "all_http_succeeded": true,
+            "max_p95_ms": 70,
+            "within_budget": true
+          },
+          "id": "P95-89c623853763",
+          "method": "exact_json",
+          "requirement": "P95",
+          "state": {
+            "connection": "new per request",
+            "route": "/quote",
+            "samples": 24
+          }
+        }
+      }
+    },
+    "destination": "evidence/run.json",
+    "parameters": {
+      "kind": "latency",
+      "state": {
+        "connection": "new per request",
+        "route": "/quote",
+        "samples": 24
+      }
+    },
+    "tool": "local-latency-probe"
+  },
+  "candidate": "785179eeacf933796d155eb99afcd9494927d5c9d41f17c87309cd0a072da10e",
+  "conditions": {
+    "P95-89c623853763": {
+      "candidate": "785179eeacf933796d155eb99afcd9494927d5c9d41f17c87309cd0a072da10e",
+      "environment": "loopback-release-lab",
+      "id": "P95-89c623853763",
+      "requirement": "P95",
+      "run_id": "P95-05-other-valid-origin-1796536085186151000",
+      "samples": [
+        {
+          "body": {
+            "quote": "available"
+          },
+          "elapsed_ns": 5287250,
+          "status": 200
+        },
+        {
+          "body": {
+            "quote": "available"
+          },
+          "elapsed_ns": 5442792,
+          "status": 200
+        },
+        {
+          "body": {
+            "quote": "available"
+          },
+          "elapsed_ns": 5412333,
+          "status": 200
+        },
+        {
+          "body": {
+            "quote": "available"
+          },
+          "elapsed_ns": 5340791,
+          "status": 200
+        },
+        {
+          "body": {
+            "quote": "available"
+          },
+          "elapsed_ns": 5481958,
+          "status": 200
+        },
+        {
+          "body": {
+            "quote": "available"
+          },
+          "elapsed_ns": 5121375,
+          "status": 200
+        },
+        {
+          "body": {
+            "quote": "available"
+          },
+          "elapsed_ns": 5408333,
+          "status": 200
+        },
+        {
+          "body": {
+            "quote": "available"
+          },
+          "elapsed_ns": 5433083,
+          "status": 200
+        },
+        {
+          "body": {
+            "quote": "available"
+          },
+          "elapsed_ns": 5342042,
+          "status": 200
+        },
+        {
+          "body": {
+            "quote": "available"
+          },
+          "elapsed_ns": 5284709,
+          "status": 200
+        },
+        {
+          "body": {
+            "quote": "available"
+          },
+          "elapsed_ns": 5336500,
+          "status": 200
+        },
+        {
+          "body": {
+            "quote": "available"
+          },
+          "elapsed_ns": 5365000,
+          "status": 200
+        },
+        {
+          "body": {
+            "quote": "available"
+          },
+          "elapsed_ns": 5318458,
+          "status": 200
+        },
+        {
+          "body": {
+            "quote": "available"
+          },
+          "elapsed_ns": 5537333,
+          "status": 200
+        },
+        {
+          "body": {
+            "quote": "available"
+          },
+          "elapsed_ns": 5384542,
+          "status": 200
+        },
+        {
+          "body": {
+            "quote": "available"
+          },
+          "elapsed_ns": 5367750,
+          "status": 200
+        },
+        {
+          "body": {
+            "quote": "available"
+          },
+          "elapsed_ns": 5447000,
+          "status": 200
+        },
+        {
+          "body": {
+            "quote": "available"
+          },
+          "elapsed_ns": 5343416,
+          "status": 200
+        },
+        {
+          "body": {
+            "quote": "available"
+          },
+          "elapsed_ns": 5321709,
+          "status": 200
+        },
+        {
+          "body": {
+            "quote": "available"
+          },
+          "elapsed_ns": 5350583,
+          "status": 200
+        },
+        {
+          "body": {
+            "quote": "available"
+          },
+          "elapsed_ns": 5411750,
+          "status": 200
+        },
+        {
+          "body": {
+            "quote": "available"
+          },
+          "elapsed_ns": 5460917,
+          "status": 200
+        },
+        {
+          "body": {
+            "quote": "available"
+          },
+          "elapsed_ns": 4746625,
+          "status": 200
+        },
+        {
+          "body": {
+            "quote": "available"
+          },
+          "elapsed_ns": 5534959,
+          "status": 200
+        }
+      ],
+      "state": {
+        "connection": "new per request",
+        "route": "/quote",
+        "samples": 24
+      }
+    }
+  },
+  "environment": "loopback-release-lab",
+  "execution_gate": {
+    "approval_sha256": "c10af08e00198ad7528af1ad99d8c843e66cf04c94f688d980fc62d8860452d4",
+    "approved_at_ns": 1796536085237396000,
+    "checked_at_ns": 1796536085280150000,
+    "expires_at_ns": 1796536175237785000,
+    "frozen_at_ns": 1796536085237785000,
+    "frozen_plan_sha256": "ea13bb85f06ebd8e555f03124d8fc3d870389fac71d670daaa8cb9ee62ad65a2",
+    "instruction_sha256": "365972eabaee9b1d2c447bf2256c2ca5e148691698a067ca7380882b84d0b6aa",
+    "kind": "formal_retest",
+    "scope": {
+      "candidate": "785179eeacf933796d155eb99afcd9494927d5c9d41f17c87309cd0a072da10e",
+      "environment": "loopback-release-lab"
+    }
+  },
+  "started_at_ns": 1796536085286065000
+}

@@ -1,0 +1,33 @@
+{
+  "candidate_sha256": "b4a1ae88eb282d3f70b83d0849fad9b43c929653d0dbcdb807fa84fba8aec592",
+  "compiled_source_sha256": "41d34fe0bca84fe1f679d18da3bfd8c45c03ac639b5121bdbfa47871c70e6b6e",
+  "failed_inputs": [
+    "backup_only",
+    "cycle_wrap",
+    "max_score",
+    "min_score",
+    "previous_valid_then_stale_after_replay",
+    "primary_only",
+    "replay",
+    "replay_wrap_score_intersection",
+    "score_37"
+  ],
+  "mcdc_covered": 3,
+  "mcdc_total": 5,
+  "processes": {
+    "backup_only": 1,
+    "cycle_wrap": 1,
+    "max_score": 1,
+    "min_score": 1,
+    "no_feeds": 1,
+    "nominal": 1,
+    "overflow": 1,
+    "previous_valid_then_stale_after_replay": 1,
+    "primary_only": 1,
+    "replay": 1,
+    "replay_wrap_score_intersection": 1,
+    "score_37": 1,
+    "stale": 1,
+    "underflow": 1
+  }
+}

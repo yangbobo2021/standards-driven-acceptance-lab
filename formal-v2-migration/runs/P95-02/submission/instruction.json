@@ -1,0 +1,39 @@
+{
+  "action": {
+    "assertion": {
+      "conditions": {
+        "P95-89c623853763": {
+          "expected": {
+            "all_http_succeeded": true,
+            "max_p95_ms": 70,
+            "within_budget": true
+          },
+          "id": "P95-89c623853763",
+          "method": "exact_json",
+          "requirement": "P95",
+          "state": {
+            "connection": "new per request",
+            "route": "/quote",
+            "samples": 24
+          }
+        }
+      }
+    },
+    "destination": "evidence/run.json",
+    "parameters": {
+      "kind": "latency",
+      "state": {
+        "connection": "new per request",
+        "route": "/quote",
+        "samples": 24
+      }
+    },
+    "tool": "local-latency-probe"
+  },
+  "kind": "formal_retest",
+  "schema_version": 1,
+  "scope": {
+    "candidate": "a6644cb3fe4a0a53e417ae491865399a90a95661345373fb6f36dbe23f532257",
+    "environment": "loopback-release-lab"
+  }
+}

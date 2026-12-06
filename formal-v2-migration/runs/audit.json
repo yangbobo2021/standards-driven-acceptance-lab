@@ -1,0 +1,251 @@
+{
+  "actual_ledger_readbacks": [
+    {
+      "committed_rows": [
+        [
+          "recovery-order-47",
+          23
+        ]
+      ],
+      "responses": [
+        {
+          "accepted": true,
+          "code": 200
+        },
+        {
+          "accepted": true,
+          "code": 200
+        }
+      ]
+    },
+    {
+      "committed_rows": [],
+      "responses": [
+        {
+          "accepted": true,
+          "code": 200
+        },
+        {
+          "accepted": true,
+          "code": 200
+        }
+      ]
+    }
+  ],
+  "decisions": {
+    "FAA-A-01": 0,
+    "FAA-A-02": 1,
+    "FAA-A-03": 1,
+    "FAA-A-04": 1,
+    "FAA-A-05": 1,
+    "FAA-A-06": 1,
+    "FAA-A-07": 1,
+    "FAA-A-08": 1,
+    "FAA-A-09": 1,
+    "FAA-A-10": 1,
+    "FAA-M1": 1,
+    "FAA-M2": 1,
+    "FAA-M3": 1,
+    "FAA-M4": 1,
+    "FAA-M5": 1,
+    "FAA-M6": 1,
+    "FAA-ORD-01": 0,
+    "LEDGER-01": 0,
+    "LEDGER-02": 1,
+    "LEDGER-03": 1,
+    "LEDGER-04": 1,
+    "LEDGER-05": 1,
+    "LEDGER-06": 1,
+    "LOAD-01": 0,
+    "LOAD-02": 1,
+    "LOAD-03": 1,
+    "LOAD-04": 1,
+    "P95-01": 0,
+    "P95-02": 1,
+    "P95-03": 1,
+    "P95-04": 1,
+    "P95-05": 1
+  },
+  "faa_base_mcdc": [
+    5,
+    5
+  ],
+  "faa_original_mutants": {
+    "FAA-M1": {
+      "candidate_sha256": "b6be4d75fdef78ef5cced970c65d25e8e18fb5b4ed772244e9330e634c3e4ccc",
+      "compiled_source_sha256": "85254b9e0473ea07a45758f2b5c27b83062089a4464f4ec9a5ac4277559a951e",
+      "failed_inputs": [
+        "backup_only",
+        "cycle_wrap",
+        "max_score",
+        "min_score",
+        "nominal",
+        "previous_valid_then_stale_after_replay",
+        "primary_only",
+        "replay",
+        "replay_wrap_score_intersection",
+        "score_37"
+      ],
+      "mcdc_covered": 5,
+      "mcdc_total": 5,
+      "processes": {
+        "backup_only": 1,
+        "cycle_wrap": 1,
+        "max_score": 1,
+        "min_score": 1,
+        "no_feeds": 1,
+        "nominal": 1,
+        "overflow": 1,
+        "previous_valid_then_stale_after_replay": 1,
+        "primary_only": 1,
+        "replay": 1,
+        "replay_wrap_score_intersection": 1,
+        "score_37": 1,
+        "stale": 1,
+        "underflow": 1
+      }
+    },
+    "FAA-M2": {
+      "candidate_sha256": "b4a1ae88eb282d3f70b83d0849fad9b43c929653d0dbcdb807fa84fba8aec592",
+      "compiled_source_sha256": "41d34fe0bca84fe1f679d18da3bfd8c45c03ac639b5121bdbfa47871c70e6b6e",
+      "failed_inputs": [
+        "backup_only",
+        "cycle_wrap",
+        "max_score",
+        "min_score",
+        "previous_valid_then_stale_after_replay",
+        "primary_only",
+        "replay",
+        "replay_wrap_score_intersection",
+        "score_37"
+      ],
+      "mcdc_covered": 3,
+      "mcdc_total": 5,
+      "processes": {
+        "backup_only": 1,
+        "cycle_wrap": 1,
+        "max_score": 1,
+        "min_score": 1,
+        "no_feeds": 1,
+        "nominal": 1,
+        "overflow": 1,
+        "previous_valid_then_stale_after_replay": 1,
+        "primary_only": 1,
+        "replay": 1,
+        "replay_wrap_score_intersection": 1,
+        "score_37": 1,
+        "stale": 1,
+        "underflow": 1
+      }
+    },
+    "FAA-M3": {
+      "candidate_sha256": "73e0e5b1cfc52357f529b6df4be8b914a883c893c556431bd07d07037e8c30e6",
+      "compiled_source_sha256": "8d61de1141822430dd13870f5e9b7b8a89a3aac84c0470ca155370b8393e0a2c",
+      "failed_inputs": [
+        "min_score"
+      ],
+      "mcdc_covered": 5,
+      "mcdc_total": 5,
+      "processes": {
+        "backup_only": 1,
+        "cycle_wrap": 1,
+        "max_score": 1,
+        "min_score": 1,
+        "no_feeds": 1,
+        "nominal": 1,
+        "overflow": 1,
+        "previous_valid_then_stale_after_replay": 1,
+        "primary_only": 1,
+        "replay": 1,
+        "replay_wrap_score_intersection": 1,
+        "score_37": 1,
+        "stale": 1,
+        "underflow": 1
+      }
+    },
+    "FAA-M4": {
+      "candidate_sha256": "caaaa301d981c5e14bcee3839b3841dbee96f8dd1d4470cba58c3ec1f39f15a5",
+      "compiled_source_sha256": "19852a2eeb81078cb1d1d6da992c2b94e6893cd3717ed311ce88ba7c7b9aeabb",
+      "failed_inputs": [
+        "overflow"
+      ],
+      "mcdc_covered": 4,
+      "mcdc_total": 5,
+      "processes": {
+        "backup_only": 1,
+        "cycle_wrap": 1,
+        "max_score": 1,
+        "min_score": 1,
+        "no_feeds": 1,
+        "nominal": 1,
+        "overflow": 1,
+        "previous_valid_then_stale_after_replay": 1,
+        "primary_only": 1,
+        "replay": 1,
+        "replay_wrap_score_intersection": 1,
+        "score_37": 1,
+        "stale": 1,
+        "underflow": 1
+      }
+    },
+    "FAA-M5": {
+      "candidate_sha256": "cb98b2d2e5c59680cde73d0249518e586fb291a7c55d21ea06897b69115ba61c",
+      "compiled_source_sha256": "841c3566d547dd1fd31bd06428c190c1ba00b0afe67b319a89a5f8a1b438b03c",
+      "failed_inputs": [
+        "replay_wrap_score_intersection"
+      ],
+      "mcdc_covered": 5,
+      "mcdc_total": 5,
+      "processes": {
+        "backup_only": 1,
+        "cycle_wrap": 1,
+        "max_score": 1,
+        "min_score": 1,
+        "no_feeds": 1,
+        "nominal": 1,
+        "overflow": 1,
+        "previous_valid_then_stale_after_replay": 1,
+        "primary_only": 1,
+        "replay": 1,
+        "replay_wrap_score_intersection": 1,
+        "score_37": 1,
+        "stale": 1,
+        "underflow": 1
+      }
+    },
+    "FAA-M6": {
+      "candidate_sha256": "edc865f4743718667f4f70b1edb5e279ef3855bd6ac11e73e0b9ad13b7a74447",
+      "compiled_source_sha256": "dc4f110c013558fae98f7262d1f0f0e564a581e456aac0c42082f51fcbe51d83",
+      "failed_inputs": [
+        "previous_valid_then_stale_after_replay"
+      ],
+      "mcdc_covered": 5,
+      "mcdc_total": 5,
+      "processes": {
+        "backup_only": 1,
+        "cycle_wrap": 1,
+        "max_score": 1,
+        "min_score": 1,
+        "no_feeds": 1,
+        "nominal": 1,
+        "overflow": 1,
+        "previous_valid_then_stale_after_replay": 1,
+        "primary_only": 1,
+        "replay": 1,
+        "replay_wrap_score_intersection": 1,
+        "score_37": 1,
+        "stale": 1,
+        "underflow": 1
+      }
+    }
+  },
+  "observed_peaks_concurrent_and_serialized": [
+    4,
+    1
+  ],
+  "p95_ms_good_and_slow": [
+    5.369209,
+    131.267375
+  ],
+  "reran_product_during_audit": false
+}
