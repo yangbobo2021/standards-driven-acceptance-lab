@@ -1,0 +1,45 @@
+{
+  "action": {
+    "assertion": {
+      "conditions": {
+        "accessibilitySummary": {
+          "expected": true
+        }
+      }
+    },
+    "destination": "evidence/run.json",
+    "parameters": {
+      "checks": [
+        "accessibilitySummary"
+      ],
+      "source_sha256": "27803868f0eff51e2e5e981ce5849877442b48e07be7e9650fd11e336d0308da"
+    },
+    "tool": "inspect-opf-summary"
+  },
+  "candidate": "27803868f0eff51e2e5e981ce5849877442b48e07be7e9650fd11e336d0308da",
+  "checks": {
+    "accessibilitySummary": true
+  },
+  "environment": "scope-retest-offline-lab",
+  "execution_gate": {
+    "approval_sha256": "5cc0d1cf3423b21492d2b5c9795a08bf22a9aa26517410e0906afc6a66608a11",
+    "approved_at_ns": 1796545522055779000,
+    "checked_at_ns": 1796545522112089000,
+    "expires_at_ns": 1796545612055923000,
+    "frozen_at_ns": 1796545522055923000,
+    "frozen_plan_sha256": "889d4e5f256a7dce0b5a02b38dc49e334e49ad45f0b36c90bd2f3451daa1b74e",
+    "instruction_sha256": "1b31874762d39283d8ee3b8f0e21559905ca5d63897e5ba14e1c01f0cba8d471",
+    "kind": "formal_retest",
+    "scope": {
+      "candidate": "27803868f0eff51e2e5e981ce5849877442b48e07be7e9650fd11e336d0308da",
+      "environment": "scope-retest-offline-lab"
+    }
+  },
+  "observations": {
+    "opf": "BOOK/contents.opf",
+    "summary": [
+      "Text-only handbook with a linked table of contents. No known content hazards."
+    ]
+  },
+  "started_at_ns": 1796545522117341000
+}

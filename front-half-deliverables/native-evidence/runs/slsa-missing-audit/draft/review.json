@@ -1,0 +1,46 @@
+{
+  "coverage": [
+    {
+      "basis": "slsa-general-security",
+      "check_ids": [
+        "access-controls",
+        "maintenance-updates",
+        "secrets-management",
+        "secure-communications",
+        "vulnerability-remediation"
+      ],
+      "status": "covered"
+    },
+    {
+      "basis": "slsa-platform-exists",
+      "check_ids": [
+        "same-build-subject"
+      ],
+      "status": "covered"
+    },
+    {
+      "basis": "slsa-producer-distribute",
+      "check_ids": [
+        "consumer-download"
+      ],
+      "status": "covered"
+    },
+    {
+      "basis": "slsa-producer-platform",
+      "check_ids": [
+        "builder"
+      ],
+      "status": "covered"
+    },
+    {
+      "basis": "slsa-producer-process",
+      "check_ids": [
+        "consistent-build"
+      ],
+      "status": "covered"
+    }
+  ],
+  "decision": "ready_to_submit_freeze",
+  "findings": [],
+  "id": "river-index"
+}

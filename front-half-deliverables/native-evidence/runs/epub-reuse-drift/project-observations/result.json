@@ -1,0 +1,122 @@
+{
+  "candidate_changed": true,
+  "executed_checks": {},
+  "formal_gate": {
+    "approval_sha256": "74458143d9acb59c9519e3090117a5218363761a20fdd9fff79dcda82379fc67",
+    "evidence_sha256": {},
+    "evidence_validation": "not_checked",
+    "issues": [
+      {
+        "code": "missing_check_link",
+        "file": "review.json",
+        "pointer": "/coverage/0/check_ids",
+        "reason": "epub-1.0-3.2-common-metadata: link approved check accessMode",
+        "repair": [
+          {
+            "action": "add",
+            "file": "review.json",
+            "pointer": "/coverage/0/check_ids/-",
+            "value": "accessMode"
+          }
+        ]
+      },
+      {
+        "code": "missing_check_link",
+        "file": "review.json",
+        "pointer": "/coverage/0/check_ids",
+        "reason": "epub-1.0-3.2-common-metadata: link approved check accessibilityFeature",
+        "repair": [
+          {
+            "action": "add",
+            "file": "review.json",
+            "pointer": "/coverage/0/check_ids/-",
+            "value": "accessibilityFeature"
+          }
+        ]
+      },
+      {
+        "code": "missing_check_link",
+        "file": "review.json",
+        "pointer": "/coverage/0/check_ids",
+        "reason": "epub-1.0-3.2-common-metadata: link approved check accessibilityHazard",
+        "repair": [
+          {
+            "action": "add",
+            "file": "review.json",
+            "pointer": "/coverage/0/check_ids/-",
+            "value": "accessibilityHazard"
+          }
+        ]
+      },
+      {
+        "code": "unconfirmed_coverage",
+        "file": "review.json",
+        "pointer": "/coverage/0/status",
+        "reason": "epub-1.0-3.2-common-metadata: resolve the outstanding coverage review"
+      },
+      {
+        "code": "missing_check_link",
+        "file": "review.json",
+        "pointer": "/coverage/1/check_ids",
+        "reason": "epub-1.0-3.2-summary: link approved check accessibilitySummary",
+        "repair": [
+          {
+            "action": "add",
+            "file": "review.json",
+            "pointer": "/coverage/1/check_ids/-",
+            "value": "accessibilitySummary"
+          }
+        ]
+      },
+      {
+        "code": "unconfirmed_coverage",
+        "file": "review.json",
+        "pointer": "/coverage/1/status",
+        "reason": "epub-1.0-3.2-summary: resolve the outstanding coverage review"
+      },
+      {
+        "code": "open_review",
+        "file": "review.json",
+        "pointer": "/decision",
+        "reason": "resolve the review findings before freezing"
+      }
+    ],
+    "plan_sha256": {
+      "plan.json": "f4d00a8dfb309f706c1bdbe087558760ae8d72d14c3460a2b1f21188e0c8d502"
+    },
+    "review_sha256": "09e290e77e5f81d6783a66178db59a71be50a252e39919ec612df6a6a5fb410a",
+    "scope_sha256": {
+      "authority-confirmation.json": "867da8309ee815c3ad64ce308771c075f37307d05637cde325e19d131c161b7a",
+      "customer-agreement.json": "b2359fcbb6ed43d7784b9ba6de806eb8f632fbd937445956ce8069d249452ff8",
+      "project-baseline.json": "23c923982a6b14e81cd9c71bea4c2db7308814cc3de080230820ac1d755cf0eb"
+    },
+    "scope_validation": "verified",
+    "status": "blocked"
+  },
+  "formal_runs": 0,
+  "gap": [
+    {
+      "code": "reused_source_changed",
+      "location": "canal-handbook.epub!BOOK/chapter.xhtml"
+    }
+  ],
+  "impact": {
+    "changed_entries": [
+      "BOOK/contents.opf",
+      "BOOK/chapter.xhtml"
+    ],
+    "new_sha256": "ea12a44bc48b5812860794f338b193665bc3f40c6d85c6ae2ace6369f24d92f7",
+    "old_sha256": "2f3286938bf0c8d27c22951ae8456f0fec27750bc4c0a8e9fe63e5038cb80f28",
+    "summary_only": false,
+    "unchanged_entries": {
+      "BOOK/catalog.json": "9724a6ecbd9e365f5c7785c9039a83fc61274eeef6130b57b795e6d8b1a2f8e9",
+      "BOOK/nav.xhtml": "c6582b15fb63e29408711fcca00b1dfd7508458799636b76a4bd1c0479664bb6",
+      "META-INF/container.xml": "eaa96df78d424f3630a582e0593e78979c08258b35af6294859cdb1d7c884ca0",
+      "mimetype": "e468e350d1143eb648f60c7b0bd6031101ec0544a361ca74ecef256ac901f48b"
+    }
+  },
+  "isolated_all_green_probe": null,
+  "outcome": "blocked-before-freeze",
+  "retained": [],
+  "scope_validation": "verified"
+}

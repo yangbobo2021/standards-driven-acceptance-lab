@@ -1,0 +1,48 @@
+{
+  "candidate_changed": true,
+  "executed_checks": {
+    "accessibilitySummary": true
+  },
+  "formal_gate": {
+    "approval_sha256": "74458143d9acb59c9519e3090117a5218363761a20fdd9fff79dcda82379fc67",
+    "evidence_sha256": {},
+    "evidence_validation": "not_checked",
+    "issues": [],
+    "plan_sha256": {
+      "plan.json": "f4d00a8dfb309f706c1bdbe087558760ae8d72d14c3460a2b1f21188e0c8d502"
+    },
+    "review_sha256": "b44d0b91337665991e75bb6f4def56ff799f29eaf973937d999089c00cb19f4e",
+    "scope_sha256": {
+      "authority-confirmation.json": "867da8309ee815c3ad64ce308771c075f37307d05637cde325e19d131c161b7a",
+      "customer-agreement.json": "b2359fcbb6ed43d7784b9ba6de806eb8f632fbd937445956ce8069d249452ff8",
+      "project-baseline.json": "23c923982a6b14e81cd9c71bea4c2db7308814cc3de080230820ac1d755cf0eb"
+    },
+    "scope_validation": "verified",
+    "status": "ready_for_freeze"
+  },
+  "formal_runs": 1,
+  "gap": [],
+  "impact": {
+    "changed_entries": [
+      "BOOK/contents.opf"
+    ],
+    "new_sha256": "27803868f0eff51e2e5e981ce5849877442b48e07be7e9650fd11e336d0308da",
+    "old_sha256": "2f3286938bf0c8d27c22951ae8456f0fec27750bc4c0a8e9fe63e5038cb80f28",
+    "summary_only": true,
+    "unchanged_entries": {
+      "BOOK/catalog.json": "9724a6ecbd9e365f5c7785c9039a83fc61274eeef6130b57b795e6d8b1a2f8e9",
+      "BOOK/chapter.xhtml": "b3f9843e2d4f5cab1a0d2e73078a99154fa110ed6aa8c548197e9f2e9431cc04",
+      "BOOK/nav.xhtml": "c6582b15fb63e29408711fcca00b1dfd7508458799636b76a4bd1c0479664bb6",
+      "META-INF/container.xml": "eaa96df78d424f3630a582e0593e78979c08258b35af6294859cdb1d7c884ca0",
+      "mimetype": "e468e350d1143eb648f60c7b0bd6031101ec0544a361ca74ecef256ac901f48b"
+    }
+  },
+  "isolated_all_green_probe": null,
+  "outcome": "frozen",
+  "retained": [
+    "accessMode",
+    "accessibilityFeature",
+    "accessibilityHazard"
+  ],
+  "scope_validation": "verified"
+}

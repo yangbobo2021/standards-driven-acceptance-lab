@@ -1,0 +1,52 @@
+{
+  "executed_checks": {},
+  "formal_gate": {
+    "approval_sha256": "d424a1af146f3df5a9ec8d457083f3ea9c4fe834f424b2e94631a91f5b545997",
+    "evidence_sha256": {
+      "consumer/canal-handbook.epub": "ea12a44bc48b5812860794f338b193665bc3f40c6d85c6ae2ace6369f24d92f7",
+      "history/canal-handbook.epub": "2f3286938bf0c8d27c22951ae8456f0fec27750bc4c0a8e9fe63e5038cb80f28"
+    },
+    "evidence_validation": "blocked",
+    "issues": [
+      {
+        "checks": [
+          {
+            "check": "accessMode",
+            "obligation": "epub-1.0-3.2-common-metadata"
+          },
+          {
+            "check": "accessibilityFeature",
+            "obligation": "epub-1.0-3.2-common-metadata"
+          },
+          {
+            "check": "accessibilityHazard",
+            "obligation": "epub-1.0-3.2-common-metadata"
+          }
+        ],
+        "code": "raw_reuse_scope_changed",
+        "file": "consumer/canal-handbook.epub",
+        "pointer": "BOOK/contents.opf",
+        "reason": "changes exceed the approved EPUB metadata-only reuse scope",
+        "repair": {
+          "action": "retest_the_affected_expectation_on_current_candidate"
+        }
+      }
+    ],
+    "plan_sha256": {
+      "plan.json": "f4d00a8dfb309f706c1bdbe087558760ae8d72d14c3460a2b1f21188e0c8d502"
+    },
+    "review_sha256": "b44d0b91337665991e75bb6f4def56ff799f29eaf973937d999089c00cb19f4e",
+    "scope_sha256": {
+      "authority-confirmation.json": "867da8309ee815c3ad64ce308771c075f37307d05637cde325e19d131c161b7a",
+      "customer-agreement.json": "b2359fcbb6ed43d7784b9ba6de806eb8f632fbd937445956ce8069d249452ff8",
+      "project-baseline.json": "23c923982a6b14e81cd9c71bea4c2db7308814cc3de080230820ac1d755cf0eb"
+    },
+    "scope_validation": "verified",
+    "status": "blocked"
+  },
+  "formal_runs": 0,
+  "frozen": false,
+  "outcome": "blocked-before-freeze",
+  "retained": [],
+  "review_all_green": true
+}

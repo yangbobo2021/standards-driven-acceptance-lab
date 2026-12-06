@@ -28,6 +28,8 @@
 
 [EPUB 与 SLSA 范围整改复验](front-half-deliverables/scope-retest/REPORT.md)记录批准变更后的缺证阻断、定向复验、旧证据复用和错绑反例。
 
+[正式冻结前原始证据校验复跑](front-half-deliverables/native-evidence/REPORT.md)记录全绿审查下的缺证、错绑、判据失败及定向复验对照。
+
 ## 历史实验
 
 [多文件预约的正式放行回归](booking-multifile-release/REPORT.md)用正式校验器复跑原七案，核对只改模板、共享依赖、漏清单和实际启动文件。

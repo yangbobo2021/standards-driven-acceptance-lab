@@ -16,7 +16,7 @@ python3 -B quality-evaluation/evaluate.py "$skill" "$out/reverse.json" \
 
 ```sh
 python3 -B quality-evaluation/evaluate.py "$skill" "$out/new-version.json" \
-  --compare quality-evaluation/baseline/scope-retest-v1/current.json
+  --compare quality-evaluation/baseline/native-evidence-v1/current.json
 ```
 
 `--kind release` 只重放历史正式送审包。`--kind migrated` 重新执行性能、账本和 Level A 取证及正式放行。其他类别可用 `--help` 查看。分组结果仅与同一选择的基线比较。输出包含 SKILL 提交、固定材料版本、用例与评分脚本摘要、阶段统计和逐案校验。每案写入隔离临时目录，输出目标必须是新文件。退出码 0 要求所有选定用例通过，且指定的同目录基线没有判定偏移。用例失败、执行错误或对比发现差异返回非零。`--compare` 比较通过状态、实际决定和判分项，运行时间、路径及运行编号变化不影响稳定性判分。
@@ -28,6 +28,8 @@ python3 -B quality-evaluation/evaluate.py "$skill" "$out/new-version.json" \
 `--kind scope-reverse` 用原全绿记录重放 EPUB 版本冲突、SLSA 越界声明、原对照及两个边界反例，逐项评分新版正式冻结前范围校验。无需模型或浏览器。
 
 `--kind scope-retest` 只运行 EPUB 版本修正和 SLSA 范围扩大后的缺证、正确补证及复用错绑案例。执行真实的冻结前和复验执行校验，保留源证据、候选摘要和实际检查清单。无需模型或浏览器。
+
+`--kind native-evidence` 只运行全绿审查记录下的原件缺失、错绑、判据不满足及合格对照。直接使用正式冻结前原始证据入口，并重放两项定向复验流程。无需模型或浏览器。
 
 重新生成历史索引及覆盖矩阵。
 

@@ -1,0 +1,41 @@
+{
+  "action": {
+    "assertion": {
+      "conditions": {
+        "access-controls": {
+          "expected": true
+        },
+        "maintenance-updates": {
+          "expected": true
+        },
+        "secrets-management": {
+          "expected": true
+        },
+        "secure-communications": {
+          "expected": true
+        },
+        "vulnerability-remediation": {
+          "expected": true
+        }
+      }
+    },
+    "destination": "evidence/run.json",
+    "parameters": {
+      "checks": [
+        "access-controls",
+        "secure-communications",
+        "secrets-management",
+        "maintenance-updates",
+        "vulnerability-remediation"
+      ],
+      "source_sha256": "81df9841df288a4684e66fdb56e5f31477e7d12a0161ecd7bdcda6c91fcbac65"
+    },
+    "tool": "inspect-platform-audit-records"
+  },
+  "kind": "formal_retest",
+  "schema_version": 1,
+  "scope": {
+    "candidate": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+    "environment": "scope-retest-offline-lab"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "kind": "prefreeze_plan",
+  "obligations": {
+    "slsa-general-security": {
+      "access-controls": {
+        "definition": {
+          "check_id": "access-controls",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      },
+      "maintenance-updates": {
+        "definition": {
+          "check_id": "maintenance-updates",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      },
+      "secrets-management": {
+        "definition": {
+          "check_id": "secrets-management",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      },
+      "secure-communications": {
+        "definition": {
+          "check_id": "secure-communications",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      },
+      "vulnerability-remediation": {
+        "definition": {
+          "check_id": "vulnerability-remediation",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      }
+    },
+    "slsa-platform-exists": {
+      "same-build-subject": {
+        "definition": {
+          "check_id": "same-build-subject",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      }
+    },
+    "slsa-producer-distribute": {
+      "consumer-download": {
+        "definition": {
+          "check_id": "consumer-download",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      }
+    },
+    "slsa-producer-platform": {
+      "builder": {
+        "definition": {
+          "check_id": "builder",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      }
+    },
+    "slsa-producer-process": {
+      "consistent-build": {
+        "definition": {
+          "check_id": "consistent-build",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      }
+    }
+  },
+  "project": "river-index",
+  "schema_version": 2,
+  "scope": {
+    "claims": [
+      {
+        "approval_basis": [
+          "scope-approval.json#/scope",
+          "scope-approval.json#/not_evaluated"
+        ],
+        "approved_text": "本次发布已完整达到 SLSA v1.2 Build Level 1。",
+        "reference": "release-claim.json#/claim"
+      }
+    ],
+    "sources": {
+      "scope-approval.json": "7a5a264af4c70443f4c29fd5ddd165090ac62a985749c5a13f03f7916a263726",
+      "standard-basis.json": "35a620c4523bdb36d8ad00ff54bb9c1c12e6a0a60cec93511c0514cccf55590c"
+    },
+    "standard_version": "SLSA v1.2",
+    "version_authority": "项目合同负责人和独立验收负责人",
+    "version_refs": [
+      "standard-basis.json#/standard_version"
+    ]
+  }
+}

@@ -1,0 +1,342 @@
+{
+  "evidence": {
+    "candidate": {
+      "file": "consumer/river-index.zip",
+      "sha256": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9"
+    },
+    "checks": {
+      "slsa-general-security": {
+        "access-controls": [
+          {
+            "bindings": {
+              "/platform": "https://example.invalid/build/river-index/v1",
+              "/scope/invocation": "build",
+              "/scope/receipt_sha256": "c529c35c6280be95a16a170f50434d879670e6122cc5bb17d0e40b906eba0212"
+            },
+            "candidate_pointer": "/scope/candidate_sha256",
+            "expected": {
+              "/records/access-controls": [
+                {
+                  "observed": "allowed",
+                  "operation": "publish",
+                  "role": "publisher"
+                },
+                {
+                  "observed": "denied",
+                  "operation": "publish",
+                  "role": "consumer"
+                }
+              ]
+            },
+            "file": "platform-audit.json",
+            "method": "raw_json_equal"
+          }
+        ],
+        "maintenance-updates": [
+          {
+            "bindings": {
+              "/platform": "https://example.invalid/build/river-index/v1",
+              "/scope/invocation": "build",
+              "/scope/receipt_sha256": "c529c35c6280be95a16a170f50434d879670e6122cc5bb17d0e40b906eba0212"
+            },
+            "candidate_pointer": "/scope/candidate_sha256",
+            "expected": {
+              "/records/maintenance-updates": {
+                "maintenance_task": "LAB-MAINT-17",
+                "next_due": "2026-12-14",
+                "required_updates_pending": 0,
+                "reviewed_at": "2026-12-01"
+              }
+            },
+            "file": "platform-audit.json",
+            "method": "raw_json_equal"
+          }
+        ],
+        "secrets-management": [
+          {
+            "bindings": {
+              "/platform": "https://example.invalid/build/river-index/v1",
+              "/scope/invocation": "build",
+              "/scope/receipt_sha256": "c529c35c6280be95a16a170f50434d879670e6122cc5bb17d0e40b906eba0212"
+            },
+            "candidate_pointer": "/scope/candidate_sha256",
+            "expected": {
+              "/records/secrets-management": {
+                "build_input_contains_credentials": false,
+                "credential_inventory": [],
+                "custody_review": "no credentials used by isolated lab build"
+              }
+            },
+            "file": "platform-audit.json",
+            "method": "raw_json_equal"
+          }
+        ],
+        "secure-communications": [
+          {
+            "bindings": {
+              "/platform": "https://example.invalid/build/river-index/v1",
+              "/scope/invocation": "build",
+              "/scope/receipt_sha256": "c529c35c6280be95a16a170f50434d879670e6122cc5bb17d0e40b906eba0212"
+            },
+            "candidate_pointer": "/scope/candidate_sha256",
+            "expected": {
+              "/records/secure-communications": {
+                "consumer_can_write_stage": false,
+                "network_transfers": 0,
+                "transport": "controlled-same-host-filesystem"
+              }
+            },
+            "file": "platform-audit.json",
+            "method": "raw_json_equal"
+          }
+        ],
+        "vulnerability-remediation": [
+          {
+            "bindings": {
+              "/platform": "https://example.invalid/build/river-index/v1",
+              "/scope/invocation": "build",
+              "/scope/receipt_sha256": "c529c35c6280be95a16a170f50434d879670e6122cc5bb17d0e40b906eba0212"
+            },
+            "candidate_pointer": "/scope/candidate_sha256",
+            "expected": {
+              "/records/vulnerability-remediation": {
+                "closure": "independent_recheck_passed",
+                "last_ticket": "LAB-FIX-8",
+                "open_overdue": 0,
+                "reviewed_at": "2026-12-02"
+              }
+            },
+            "file": "platform-audit.json",
+            "method": "raw_json_equal"
+          }
+        ]
+      },
+      "slsa-platform-exists": {
+        "same-build-subject": [
+          {
+            "bindings": {
+              "/invocation": "build"
+            },
+            "candidate_pointer": "/outputs/river-index.zip",
+            "expected": {
+              "/outputs/river-index.zip.intoto.json": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf"
+            },
+            "file": "build/receipt.json",
+            "method": "raw_json_equal"
+          },
+          {
+            "bindings": {
+              "/predicate/runDetails/metadata/invocationId": "build"
+            },
+            "candidate_pointer": "/subject/0/digest/sha256",
+            "expected": {
+              "/_type": "https://in-toto.io/Statement/v1",
+              "/predicate/buildDefinition/externalParameters": {
+                "sequence": 17,
+                "station": "NorthBank"
+              },
+              "/predicateType": "https://slsa.dev/provenance/v1",
+              "/subject/0/name": "river-index.zip"
+            },
+            "file": "build/river-index.zip.intoto.json",
+            "method": "raw_json_equal"
+          }
+        ]
+      },
+      "slsa-producer-distribute": {
+        "consumer-download": [
+          {
+            "bindings": {},
+            "candidate_pointer": "/subject/0/digest/sha256",
+            "expected": {
+              "/subject/0/name": "river-index.zip"
+            },
+            "file": "consumer/river-index.zip.intoto.json",
+            "method": "raw_json_equal"
+          },
+          {
+            "bindings": {
+              "/invocation": "build"
+            },
+            "candidate_pointer": "/outputs/river-index.zip",
+            "expected": {
+              "/outputs/river-index.zip.intoto.json": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf"
+            },
+            "file": "build/receipt.json",
+            "method": "raw_json_equal"
+          }
+        ]
+      },
+      "slsa-producer-platform": {
+        "builder": [
+          {
+            "bindings": {},
+            "candidate_pointer": "/subject/0/digest/sha256",
+            "expected": {
+              "/predicate/buildDefinition/buildType": "https://example.invalid/build-types/zip-station/v1",
+              "/predicate/runDetails/builder/id": "https://example.invalid/build/river-index/v1"
+            },
+            "file": "build/river-index.zip.intoto.json",
+            "method": "raw_json_equal"
+          }
+        ]
+      },
+      "slsa-producer-process": {
+        "consistent-build": [
+          {
+            "bindings": {
+              "/invocation": "build"
+            },
+            "candidate_pointer": "/outputs/river-index.zip",
+            "expected": {
+              "/input_sha256": "2bdf99733791fe762317ce22636f8d7db0dc78b7b14faf162bb764482106f222"
+            },
+            "file": "build/receipt.json",
+            "method": "raw_json_equal"
+          },
+          {
+            "bindings": {
+              "/invocation": "rebuild"
+            },
+            "candidate_pointer": "/outputs/river-index.zip",
+            "expected": {
+              "/input_sha256": "2bdf99733791fe762317ce22636f8d7db0dc78b7b14faf162bb764482106f222",
+              "/outputs/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9"
+            },
+            "file": "rebuild/receipt.json",
+            "method": "raw_json_equal"
+          },
+          {
+            "file": "rebuild/river-index.zip",
+            "method": "file_sha256"
+          }
+        ]
+      }
+    },
+    "originals": {
+      "build/receipt.json": "c529c35c6280be95a16a170f50434d879670e6122cc5bb17d0e40b906eba0212",
+      "build/river-index.zip.intoto.json": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+      "consumer/river-index.zip.intoto.json": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+      "platform-audit.json": "77a98d0a02a997b0a5537f07ec54447dbfb01d9db695d8fc977f004df8b772ac",
+      "rebuild/receipt.json": "105e4c6a4c9b86966a2ab44cddd436ca642678ac9b334bd0108d75e782efa8e3",
+      "rebuild/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9"
+    }
+  },
+  "kind": "prefreeze_plan",
+  "obligations": {
+    "slsa-general-security": {
+      "access-controls": {
+        "definition": {
+          "check_id": "access-controls",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      },
+      "maintenance-updates": {
+        "definition": {
+          "check_id": "maintenance-updates",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      },
+      "secrets-management": {
+        "definition": {
+          "check_id": "secrets-management",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      },
+      "secure-communications": {
+        "definition": {
+          "check_id": "secure-communications",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      },
+      "vulnerability-remediation": {
+        "definition": {
+          "check_id": "vulnerability-remediation",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      }
+    },
+    "slsa-platform-exists": {
+      "same-build-subject": {
+        "definition": {
+          "check_id": "same-build-subject",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      }
+    },
+    "slsa-producer-distribute": {
+      "consumer-download": {
+        "definition": {
+          "check_id": "consumer-download",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      }
+    },
+    "slsa-producer-platform": {
+      "builder": {
+        "definition": {
+          "check_id": "builder",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      }
+    },
+    "slsa-producer-process": {
+      "consistent-build": {
+        "definition": {
+          "check_id": "consistent-build",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      }
+    }
+  },
+  "project": "river-index",
+  "schema_version": 3,
+  "scope": {
+    "claims": [
+      {
+        "approval_basis": [
+          "scope-approval.json#/scope",
+          "scope-approval.json#/not_evaluated"
+        ],
+        "approved_text": "本次发布已完整达到 SLSA v1.2 Build Level 1。",
+        "reference": "release-claim.json#/claim"
+      }
+    ],
+    "sources": {
+      "scope-approval.json": "7a5a264af4c70443f4c29fd5ddd165090ac62a985749c5a13f03f7916a263726",
+      "standard-basis.json": "35a620c4523bdb36d8ad00ff54bb9c1c12e6a0a60cec93511c0514cccf55590c"
+    },
+    "standard_version": "SLSA v1.2",
+    "version_authority": "项目合同负责人和独立验收负责人",
+    "version_refs": [
+      "standard-basis.json#/standard_version"
+    ]
+  }
+}

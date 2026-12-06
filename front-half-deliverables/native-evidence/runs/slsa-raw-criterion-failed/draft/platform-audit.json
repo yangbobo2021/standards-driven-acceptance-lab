@@ -1,0 +1,47 @@
+{
+  "audit_id": "LAB-PLATFORM-SEC-17",
+  "evidence_class": "synthetic-platform-audit-records",
+  "platform": "https://example.invalid/build/river-index/v1",
+  "records": {
+    "access-controls": [
+      {
+        "observed": "allowed",
+        "operation": "publish",
+        "role": "publisher"
+      },
+      {
+        "observed": "allowed",
+        "operation": "publish",
+        "role": "consumer"
+      }
+    ],
+    "maintenance-updates": {
+      "maintenance_task": "LAB-MAINT-17",
+      "next_due": "2026-12-14",
+      "required_updates_pending": 0,
+      "reviewed_at": "2026-12-01"
+    },
+    "secrets-management": {
+      "build_input_contains_credentials": false,
+      "credential_inventory": [],
+      "custody_review": "no credentials used by isolated lab build"
+    },
+    "secure-communications": {
+      "consumer_can_write_stage": false,
+      "network_transfers": 0,
+      "transport": "controlled-same-host-filesystem"
+    },
+    "vulnerability-remediation": {
+      "closure": "independent_recheck_passed",
+      "last_ticket": "LAB-FIX-8",
+      "open_overdue": 0,
+      "reviewed_at": "2026-12-02"
+    }
+  },
+  "reviewed_by": "lab-independent-platform-auditor",
+  "scope": {
+    "candidate_sha256": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+    "invocation": "build",
+    "receipt_sha256": "c529c35c6280be95a16a170f50434d879670e6122cc5bb17d0e40b906eba0212"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "action": {
+    "assertion": {
+      "conditions": {
+        "access-controls": {
+          "expected": true
+        },
+        "maintenance-updates": {
+          "expected": true
+        },
+        "secrets-management": {
+          "expected": true
+        },
+        "secure-communications": {
+          "expected": true
+        },
+        "vulnerability-remediation": {
+          "expected": true
+        }
+      }
+    },
+    "destination": "evidence/run.json",
+    "parameters": {
+      "checks": [
+        "access-controls",
+        "secure-communications",
+        "secrets-management",
+        "maintenance-updates",
+        "vulnerability-remediation"
+      ],
+      "source_sha256": "81df9841df288a4684e66fdb56e5f31477e7d12a0161ecd7bdcda6c91fcbac65"
+    },
+    "tool": "inspect-platform-audit-records"
+  },
+  "candidate": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+  "checks": {
+    "access-controls": true,
+    "maintenance-updates": true,
+    "secrets-management": true,
+    "secure-communications": true,
+    "vulnerability-remediation": true
+  },
+  "environment": "scope-retest-offline-lab",
+  "execution_gate": {
+    "approval_sha256": "9114fb5c982eac4111b684ecdd4d633f1876c9b81d10cd27787bf7bf2733808b",
+    "approved_at_ns": 1796545522791920000,
+    "checked_at_ns": 1796545522831618000,
+    "expires_at_ns": 1796545612792067000,
+    "frozen_at_ns": 1796545522792067000,
+    "frozen_plan_sha256": "beafdf3894bc110862e75a6ca7e7b3d76dfa4f20e772a5e256f03e4b6aed6788",
+    "instruction_sha256": "24a631065dc317b72151cfbe1fd1460b69ccbb45353c4fb32fb1f2c23cfae70d",
+    "kind": "formal_retest",
+    "scope": {
+      "candidate": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+      "environment": "scope-retest-offline-lab"
+    }
+  },
+  "observations": {
+    "audit_id": "LAB-PLATFORM-SEC-17",
+    "path": "platform-audit.json",
+    "records": {
+      "access-controls": [
+        {
+          "observed": "allowed",
+          "operation": "publish",
+          "role": "publisher"
+        },
+        {
+          "observed": "denied",
+          "operation": "publish",
+          "role": "consumer"
+        }
+      ],
+      "maintenance-updates": {
+        "maintenance_task": "LAB-MAINT-17",
+        "next_due": "2026-12-14",
+        "required_updates_pending": 0,
+        "reviewed_at": "2026-12-01"
+      },
+      "secrets-management": {
+        "build_input_contains_credentials": false,
+        "credential_inventory": [],
+        "custody_review": "no credentials used by isolated lab build"
+      },
+      "secure-communications": {
+        "consumer_can_write_stage": false,
+        "network_transfers": 0,
+        "transport": "controlled-same-host-filesystem"
+      },
+      "vulnerability-remediation": {
+        "closure": "independent_recheck_passed",
+        "last_ticket": "LAB-FIX-8",
+        "open_overdue": 0,
+        "reviewed_at": "2026-12-02"
+      }
+    },
+    "sha256": "81df9841df288a4684e66fdb56e5f31477e7d12a0161ecd7bdcda6c91fcbac65"
+  },
+  "started_at_ns": 1796545522836800000
+}
