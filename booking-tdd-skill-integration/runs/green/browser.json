@@ -1,0 +1,97 @@
+{
+  "candidate": "79da721c3a0697825b2a0faac9514d15cc02604bff68b5c02bf972b277215fc4",
+  "environment": "chrome-for-testing/149.0.7827.55/target",
+  "run_id": "development-green-1796529917218396000",
+  "started_at_ns": 1796529917218396000,
+  "observed": {
+    "browser": "Chrome/149.0.7827.55",
+    "profile": "target",
+    "trace": [
+      {
+        "step": "slot",
+        "focus": "",
+        "receipt": false
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "slot",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "details",
+          "focus": "",
+          "receipt": false
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "details",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "confirm",
+          "focus": "",
+          "receipt": false
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "confirm",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "done",
+          "focus": "",
+          "receipt": false
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "done",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "done",
+          "focus": "action",
+          "receipt": true
+        }
+      }
+    ],
+    "downloaded": [
+      {
+        "name": "receipt.txt",
+        "contents": "BOOKED-527"
+      }
+    ]
+  },
+  "scope": "development feedback",
+  "actual": {
+    "filename": "receipt.txt",
+    "sha256": "4b6e4a62029cb6b7b1aae71ccb9fcbd93a501e86df79b9bd7ca2ff753a9b2bbe"
+  },
+  "expected": {
+    "filename": "receipt.txt",
+    "sha256": "4b6e4a62029cb6b7b1aae71ccb9fcbd93a501e86df79b9bd7ca2ff753a9b2bbe"
+  },
+  "assertion_exit": 0
+}

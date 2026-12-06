@@ -1,0 +1,31 @@
+{
+  "conditions": {
+    "W-PATH-9db608347b35": {
+      "id": "W-PATH-9db608347b35",
+      "requirement": "W-PATH",
+      "state": {
+        "flow": "four-step keyboard booking"
+      },
+      "method": "exact_json",
+      "expected": {
+        "/pages": [
+          "slot",
+          "details",
+          "confirm",
+          "done",
+          "done"
+        ],
+        "/focus_before": [
+          "action",
+          "action",
+          "action",
+          "action"
+        ]
+      },
+      "observation": {
+        "method": "raw_json_equal",
+        "source": "browser_keyboard_trace"
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "development": {
+    "red": {
+      "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+      "component_failures": 2,
+      "browser_assertion": 1,
+      "downloaded": "BOOKED-001",
+      "tests_sha256": "c401c5e5099732ae2cc8bc2f7b5bc052bf7a432a6475d7fe99c6d98b8d8d0cc2"
+    },
+    "green": {
+      "candidate": "79da721c3a0697825b2a0faac9514d15cc02604bff68b5c02bf972b277215fc4",
+      "component_failures": 0,
+      "browser_assertion": 0,
+      "downloaded": "BOOKED-527",
+      "tests_sha256": "c401c5e5099732ae2cc8bc2f7b5bc052bf7a432a6475d7fe99c6d98b8d8d0cc2"
+    },
+    "refactor": {
+      "candidate": "754d4db7fda572d184fb41bb3086aa8706951f8ba3f65ab0bc815d9f0d60acff",
+      "component_failures": 0,
+      "browser_assertion": 0,
+      "downloaded": "BOOKED-527",
+      "tests_sha256": "c401c5e5099732ae2cc8bc2f7b5bc052bf7a432a6475d7fe99c6d98b8d8d0cc2"
+    }
+  },
+  "formal_runs": {
+    "keyboard-ci": {
+      "run_id": "keyboard-ci-1796529922552136000",
+      "candidate": "754d4db7fda572d184fb41bb3086aa8706951f8ba3f65ab0bc815d9f0d60acff",
+      "actual_start_ns": 1796529922552136000,
+      "approved_ns": 1796529922506672000,
+      "frozen_ns": 1796529922506889000
+    },
+    "default": {
+      "run_id": "default-1796529925241572000",
+      "candidate": "754d4db7fda572d184fb41bb3086aa8706951f8ba3f65ab0bc815d9f0d60acff",
+      "actual_start_ns": 1796529925241572000,
+      "approved_ns": 1796529925196216000,
+      "frozen_ns": 1796529925196444000
+    },
+    "booking-002": {
+      "run_id": "booking-002-1796529927862026000",
+      "candidate": "754d4db7fda572d184fb41bb3086aa8706951f8ba3f65ab0bc815d9f0d60acff",
+      "actual_start_ns": 1796529927862026000,
+      "approved_ns": 1796529927818227000,
+      "frozen_ns": 1796529927818519000
+    },
+    "booking-527": {
+      "run_id": "booking-527-1796529930468995000",
+      "candidate": "754d4db7fda572d184fb41bb3086aa8706951f8ba3f65ab0bc815d9f0d60acff",
+      "actual_start_ns": 1796529930468995000,
+      "approved_ns": 1796529930424702000,
+      "frozen_ns": 1796529930424952000
+    }
+  },
+  "formal_results": {
+    "keyboard_only": {
+      "exit_code": 1,
+      "stdout": "review/assessment.json: valid record (insufficient_evidence); technical release blocked",
+      "stderr": "",
+      "snapshot_created": false
+    },
+    "green": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "/release_scope/conditions/3/observation: original observation must match requirement, full state, candidate, environment and approved run",
+      "snapshot_created": false
+    },
+    "refactor": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "/release_scope/conditions/W-KEY-10564c426ed0/run_binding: W-KEY: run must contain the original execution_gate and started_at_ns; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+      "snapshot_created": false
+    },
+    "final": {
+      "exit_code": 0,
+      "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+      "stderr": "",
+      "snapshot_created": true
+    }
+  },
+  "retrospective_approval_rejected": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "/release_scope/conditions/W-KEY-10564c426ed0/run_binding: W-KEY: actual start must be at or after the gate check and within the approved window; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+    "snapshot_created": false
+  },
+  "keyboard_run_reused": "keyboard-ci-1796529922552136000",
+  "browser_calls_during_audit": 0
+}
