@@ -1,6 +1,6 @@
 # SKILL 质量评估基线
 
-当前 SKILL `cf71827ab5b2b3435fd67e5c9f7a660dd29b1225` 的 **111 条评分用例全部通过**。正序和逆序分别执行，所有判定、预期诊断和稳定判分项一致，失败 0、执行错误 0。测试使用脚本，模型盲审没有计入本轮分母。 [正序原始结果](baseline/current.json) · [逆序及对比结果](baseline/reverse.json)
+本历史基线使用 SKILL `cf71827ab5b2b3435fd67e5c9f7a660dd29b1225`，**111 条评分用例全部通过**。正序和逆序分别执行，所有判定、预期诊断和稳定判分项一致，失败 0、执行错误 0。测试使用脚本，模型盲审没有计入该轮分母。 [正序原始结果](baseline/current.json) · [逆序及对比结果](baseline/reverse.json) · [115 案基线](../prefreeze-blind-recheck/structured/semantic-regression/REPORT.md)
 
 ## 历史盘点与归并
 

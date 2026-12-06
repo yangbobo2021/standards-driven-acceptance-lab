@@ -1,6 +1,6 @@
 # SKILL 质量评估套件
 
-这是用于后续版本回归的统一入口。用例直接调用待评 SKILL，分别评估正式放行、结构化记录校验、方法组件和真实执行。冻结的用例目录有 111 条。当前基线用正序和逆序分别执行两次，结果见 [基线报告](REPORT.md)。
+这是用于后续版本回归的统一入口。用例评估正式放行、结构化记录校验、方法组件、真实执行及冻结前项目判据。冻结的用例目录有 115 条。 [当前基线](../prefreeze-blind-recheck/structured/semantic-regression/REPORT.md) · [历史基线](REPORT.md)
 
 - [用例目录与评分预期](cases.json) · [校验器削弱实验](../checker-mutation-recheck/REPORT.md)
 - [覆盖矩阵与尚未覆盖的职责](COVERAGE.md)

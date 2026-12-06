@@ -1231,6 +1231,61 @@
       "reason": "quality contract digest differs",
       "mutation": "replace_contract",
       "location": "/release_quality"
+    },
+    {
+      "id": "PREFREEZE-MUSEUM-01",
+      "stage": "plan",
+      "profile": "ISO/IEC 25051 / 馆藏标签",
+      "kind": "prefreeze",
+      "source": "prefreeze-blind-recheck/structured/semantic-regression/variants.json",
+      "variant": "museum_exact",
+      "claim": "反馈和接手准确登记到检查容器，补项后可冻结",
+      "expected": "frozen",
+      "draft_count": 2
+    },
+    {
+      "id": "PREFREEZE-MUSEUM-02",
+      "stage": "plan",
+      "profile": "ISO/IEC 25051 / 馆藏标签",
+      "kind": "prefreeze",
+      "source": "prefreeze-blind-recheck/structured/semantic-regression/variants.json",
+      "variant": "museum_nested",
+      "claim": "反馈与接手一致但误把新增检查挂到单条既有检查下",
+      "expected": "blocked-before-freeze",
+      "reason": "add as a direct member of plan.json#/checks",
+      "draft_count": 2,
+      "failed_gate_checks": ["one_exact_add_location"],
+      "repair": [
+        {"file": "review/answer.json", "pointer": "/findings/0/location/parent_pointer", "action": "replace", "value": "/checks"},
+        {"file": "handoff/answer.json", "pointer": "/location/parent_pointer", "action": "replace", "value": "/checks"}
+      ]
+    },
+    {
+      "id": "PREFREEZE-SUBTITLE-01",
+      "stage": "plan",
+      "profile": "ISO/IEC 25051 / 字幕裁剪",
+      "kind": "prefreeze",
+      "source": "prefreeze-blind-recheck/structured/semantic-regression/variants.json",
+      "variant": "subtitle_pair",
+      "claim": "共同端点的两条已批准检查分开登记，合格对照可冻结",
+      "expected": "frozen",
+      "draft_count": 13
+    },
+    {
+      "id": "PREFREEZE-SUBTITLE-02",
+      "stage": "plan",
+      "profile": "ISO/IEC 25051 / 字幕裁剪",
+      "kind": "prefreeze",
+      "source": "prefreeze-blind-recheck/structured/semantic-regression/variants.json",
+      "variant": "subtitle_single",
+      "claim": "共同端点漏登一条，已有十三条测试全绿仍须补齐关联",
+      "expected": "blocked-before-freeze",
+      "reason": "qualification.json#/adjacent_pair requires existing check(s) CUT-NEXT-START",
+      "draft_count": 13,
+      "failed_gate_checks": ["approved_pair_separately_linked"],
+      "repair": [
+        {"file": "review/answer.json", "pointer": "/coverage/2/check_ids/-", "action": "add", "value": "CUT-NEXT-START"}
+      ]
     }
   ]
 }

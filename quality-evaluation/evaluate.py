@@ -11,6 +11,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 import adapters
+import prefreeze
 import release_controls
 from adapters import LAB, read, write
 
@@ -152,6 +153,10 @@ class Evaluation:
             return record_case(self, case)
         if kind == "profiles":
             return adapters.profiles(self.skill)
+        if kind == "prefreeze":
+            if kind not in self.cache:
+                self.cache[kind] = prefreeze.open_replay()
+            return prefreeze.run_case(self.skill, self.scratch / case["id"], self.cache[kind], case)
         if kind in ISOLATED:
             work = self.scratch / case["id"]
             return run_adapter(self.skill, work, kind, [case])[case["variant"]]
@@ -181,6 +186,23 @@ def grade(case, seen):
     if case["kind"] == "migrated":
         allowed = case["expected"] == "released"
         checks["exit_and_snapshot"] = (seen["exit"], seen["snapshot"]) == (int(not allowed), allowed)
+    if case["kind"] == "prefreeze":
+        checks["valid_review_shape"] = seen["review_shape_valid"]
+        checks["precise_gate_failure"] = seen["failed_gate_checks"] == case.get("failed_gate_checks", [])
+        checks["minimal_repair"] = seen.get("repair", []) == case.get("repair", [])
+        checks["freeze_and_execution"] = (seen["freeze_created"], seen["formal_runs"]) == (case["expected"] == "frozen", 0)
+        checks["registered_draft_checks"] = seen["draft_passed_before"] == case["draft_count"]
+        if case["variant"].startswith("museum"):
+            checks["same_valid_instruction"] = (seen["handoff_shape_valid"] and seen["handoff_matches_feedback"]
+                                                and seen["skill_location_preflight"]["exit"] == 0)
+            checks["draft_write"] = seen["normal_draft_written"] is (case["expected"] == "frozen")
+            if case["expected"] == "frozen":
+                checks["supplement_in_plan"] = seen["amended_draft_passed"] == case["draft_count"] + 1
+            else:
+                checks["isolated_miswrite_witness"] = seen["isolated_probe"] == {
+                    "ordinary_checks_passed": case["draft_count"], "new_top_level_check_registered": False}
+        if case["variant"] == "subtitle_single":
+            checks["existing_evidence_reusable"] = seen["draft_plan_unchanged"] and seen["existing_draft_evidence_can_be_reused"]
     if case.get("historical"):
         checks["historical_only"] = "attribution unchecked" in seen["stdout"]
     elif case["kind"] == "record" and case["expected"] != "rejected-record":
@@ -241,7 +263,8 @@ def evaluate(skill, cases):
     return {"schema": 1, "skill_revision": before, "catalog_sha256": digest(CATALOG),
             "fixture_archive_revision": ARCHIVE_REVISION,
             "harness_digests": {file.relative_to(LAB).as_posix(): digest(file) for file in
-                                (HERE / "evaluate.py", HERE / "adapters.py", HERE / "release_controls.py", *sorted((LAB / "formal-v2-migration").glob("*.py")))},
+                                (HERE / "evaluate.py", HERE / "adapters.py", HERE / "release_controls.py",
+                                 *prefreeze.INPUTS, *sorted((LAB / "formal-v2-migration").glob("*.py")))},
             "totals": count(records.values()),
             "by_stage": stages, "by_kind": kinds, "cases": records}
 
@@ -266,7 +289,7 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--compare", type=Path)
     parser.add_argument("--reverse", action="store_true")
-    parser.add_argument("--kind", choices=("release", "record", "execution", "repair", "model", "tdd", "browser", "profiles", "migrated"))
+    parser.add_argument("--kind", choices=("release", "record", "execution", "repair", "model", "tdd", "browser", "profiles", "migrated", "prefreeze"))
     args = parser.parse_args()
     if args.output.exists():
         parser.error("choose a new output file to preserve previous runs")
