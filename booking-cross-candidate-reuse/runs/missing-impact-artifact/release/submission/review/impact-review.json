@@ -1,0 +1,59 @@
+{
+  "reviewer": "lab-independent-change-reviewer",
+  "reviewed_at_ns": 1796533013480971000,
+  "previous_release": "bdbab43607b53d7513d95cdabcfee9cf192a0df2",
+  "previous_candidate": "754d4db7fda572d184fb41bb3086aa8706951f8ba3f65ab0bc815d9f0d60acff",
+  "candidate": "79ebb79efc21acc48d7bd72a625b52f86cf1e56d69ab310022cc7a6528bd6789",
+  "environment": "chrome-for-testing/149.0.7827.55/target",
+  "unchanged": [
+    "W-PATH"
+  ],
+  "changed": [
+    "W-KEY"
+  ],
+  "reason": "The single byte patch changes the payload in a download URL for the fixed string IDs. The page sequence, rendering, focus, handler, filename and link activation stay the same.",
+  "scope": "Reuse proposed only for the old keyboard observation of pages and focus. Download bytes require fresh approved runs from the new candidate.",
+  "keyboard": {
+    "run_binding": {
+      "run_id": "keyboard-ci-1796530520093543000",
+      "observation": "observations.json#/conditions/W-PATH-9db608347b35",
+      "original": "evidence/keyboard-ci.json#/W-PATH",
+      "instruction": "execution/keyboard-ci/instruction.json",
+      "execution_approval": {
+        "file": "run-approvals/keyboard-ci.json",
+        "sha256": "86c4d42174929f0d737a49c97e69e43d54dd7e80694c77fe7359b5aaf398e493"
+      }
+    },
+    "original_sha256": "8a7521d2e56c8bccbb2d3c49a8388a56f51900396a4a8af88b20edde8317cf55",
+    "expected": {
+      "/pages": [
+        "slot",
+        "details",
+        "confirm",
+        "done",
+        "done"
+      ],
+      "/focus_before": [
+        "action",
+        "action",
+        "action",
+        "action"
+      ]
+    },
+    "old_values_recomputed": {
+      "pages": [
+        "slot",
+        "details",
+        "confirm",
+        "done",
+        "done"
+      ],
+      "focus_before": [
+        "action",
+        "action",
+        "action",
+        "action"
+      ]
+    }
+  }
+}

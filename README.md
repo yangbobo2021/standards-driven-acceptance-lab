@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[预约证据的跨候选复用](booking-cross-candidate-reuse/REPORT.md)实测只改回执时保留获准旧键盘轨迹，阻断影响证据缺失、真实键盘变更和旧回执。
+
 [预约回执的迭代交付](booking-iteration-delivery/REPORT.md)从首轮放行后只改回执，实测跨候选键盘证据复用、定向取证和旧回执错用。
 
 [TDD 与常规交付验收对照](booking-delivery-modes/REPORT.md)用同一预约候选分别跑两条流程，核对合格放行、缺回执阻断和正确文件名下的内容错配。

@@ -1,0 +1,40 @@
+{
+  "W-KEY": {
+    "filename": "receipt.txt",
+    "promise": "回执字节为 Reservation: 加空格后紧跟本次预约编号。",
+    "samples": [
+      {
+        "booking": null,
+        "case": "default",
+        "text": "Reservation: BOOKED-001"
+      },
+      {
+        "booking": "BOOKED-002",
+        "case": "booking-002",
+        "text": "Reservation: BOOKED-002"
+      },
+      {
+        "booking": "BOOKED-527",
+        "case": "booking-527",
+        "text": "Reservation: BOOKED-527"
+      }
+    ]
+  },
+  "W-PATH": {
+    "focus_before": [
+      "action",
+      "action",
+      "action",
+      "action"
+    ],
+    "pages": [
+      "slot",
+      "details",
+      "confirm",
+      "done",
+      "done"
+    ],
+    "promise": "四组 Tab、Space 可完成预约流程并激活下载按钮。"
+  },
+  "order": "开发循环用于验证实现。正式采信执行时，先独立批准目标、指令与判据，再冻结，随后在窗口内启动。回执的编号绑定是项目义务；可访问性检查仅覆盖本预约的完整键盘路径。"
+}

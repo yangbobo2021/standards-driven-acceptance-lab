@@ -1,0 +1,28 @@
+{
+  "exit_codes": {
+    "baseline": 0,
+    "receipt-only": 0,
+    "missing-impact-artifact": 1,
+    "unapproved-reviewer": 1,
+    "wrong-impact-run": 1,
+    "contract-disallows": 1,
+    "keyboard-changed": 1,
+    "old-receipt-run": 1,
+    "old-receipt-file": 1,
+    "altered-keyboard-trace": 1
+  },
+  "old_keyboard_run": "keyboard-ci-1796530520093543000",
+  "old_candidate": "754d4db7fda572d184fb41bb3086aa8706951f8ba3f65ab0bc815d9f0d60acff",
+  "new_candidate": "79ebb79efc21acc48d7bd72a625b52f86cf1e56d69ab310022cc7a6528bd6789",
+  "keyboard_evidence_unchanged_bytes": true,
+  "formal_keyboard_runs_receipt_only": 0,
+  "formal_receipt_runs_receipt_only": 3,
+  "changed_keyboard_route": [
+    "slot",
+    "confirm",
+    "details",
+    "done",
+    "done"
+  ],
+  "audit_browser_invocations": 0
+}
