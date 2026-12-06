@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[实际观察与正式执行门槛](observation-execution-gates/REPORT.md)复跑实际下载、账本原件、目标负荷和设备原触发，检查放行与执行批准。
+
 [三条连续开发线的阶段验收试验](delivery-history-trial/REPORT.md)实跑十二个里程碑，检查范围、计划、真实取证、独立审查、整改接手和本地放行。逐案跟踪验收预期与实际执行的差异。
 
 [覆盖与测试方法的双阶段对照](coverage-method-blind/REPORT.md)用四个项目比较现行版与试验版对测试指导、前置义务漏项、方法选错和报告反馈的处理。

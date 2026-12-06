@@ -18,7 +18,7 @@ sys.path.insert(0, str(LAB / "omission-gate/skill-integration"))
 from recheck import adapt, digest, fixture_digest, read, write
 from targets import SIGNED, TEST_CHROME, execute, finance_server, request
 
-REVISION = "0b336f7153c497a66742a06af4edc091f0d8fd91"
+REVISION = "70a111ab1f34bbbb43e3733efe5a2b43e0ccbdfe"
 RECEIPT = b"BOOKED-001"
 METHODS = {
     "browser": {"method": "artifact_sha256", "filename": "receipt.txt",
@@ -274,7 +274,7 @@ def execution_controls(work, skill, candidates):
                     checked = json.loads(result["out"])
                     assert checked["execution_gate"]["instruction_sha256"] == digest(path)
                     started = time.time_ns()
-                    assert approve < freeze < started and started >= checked["execution_gate"]["checked_at_ns"]
+                    assert approve < freeze < started and checked["execution_gate"]["checked_at_ns"] <= started < checked["execution_gate"]["expires_at_ns"]
                     action = checked["request"]["action"]
                     assert action["tool"] == "sequence"
                     observed = execute(candidates, "n4", action["tool"], action["parameters"], "ordered-gate-rerun")
