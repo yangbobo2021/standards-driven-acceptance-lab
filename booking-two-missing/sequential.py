@@ -36,7 +36,6 @@ def stage(archive):
     vault = area/"available-archive"
     older = LAB/"booking-repair-handoff/runs"/CASE/"historical-run/submission"
     donor = LAB/"booking-identity-regression/runs/donors/other_browser/submission/evidence/keyboard.json"
-    copy(older/RUN,vault/"earlier-run.json")
     copy(older/FILE,vault/FILE)
     copy(donor,vault/"alternate-browser.json")
     set_search_roots(area)

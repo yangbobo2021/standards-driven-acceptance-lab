@@ -1,0 +1,53 @@
+{
+  "retested": "W-KEY-9db608347b35",
+  "new_run": "B63-targeted-W-KEY-1796528734833962000",
+  "native_calls": 1,
+  "before": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "/checks/0/evidence/1: 'evidence/browser_download.json#/W-KEY': file must exist within the submission root\n/checks/0/evidence/2: 'downloads/receipt.txt': file must exist within the submission root\n/checks/1/evidence/1: 'evidence/reused-keyboard.json#/W-PATH': file must exist within the submission root",
+    "snapshot_created": false
+  },
+  "before_conditions": {
+    "W-KEY-9db608347b35": {
+      "status": "blocked",
+      "errors": [
+        "/condition/run_binding: file must exist within the submission root"
+      ],
+      "approved_run": "B63-retest-1796526442266793000"
+    },
+    "W-PATH-9db608347b35": {
+      "status": "blocked",
+      "errors": [
+        "/condition/run_binding: file must exist within the submission root"
+      ],
+      "approved_run": "B63-1796525933965123000"
+    }
+  },
+  "approved_but_no_original": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "/checks/0/evidence/1: 'evidence/browser_download.json#/W-KEY': file must exist within the submission root\n/checks/0/evidence/2: 'downloads/receipt.txt': file must exist within the submission root\n/checks/1/evidence/1: 'evidence/reused-keyboard.json#/W-PATH': file must exist within the submission root",
+    "snapshot_created": false
+  },
+  "after": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "/checks/1/evidence/1: 'evidence/reused-keyboard.json#/W-PATH': file must exist within the submission root",
+    "snapshot_created": false
+  },
+  "conditions": {
+    "W-KEY-9db608347b35": {
+      "status": "pass",
+      "errors": [],
+      "approved_run": "B63-targeted-W-KEY-1796528734833962000"
+    },
+    "W-PATH-9db608347b35": {
+      "status": "blocked",
+      "errors": [
+        "/condition/run_binding: file must exist within the submission root"
+      ],
+      "approved_run": "B63-1796525933965123000"
+    }
+  }
+}

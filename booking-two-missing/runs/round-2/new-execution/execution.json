@@ -1,0 +1,38 @@
+{
+  "native_calls": 1,
+  "tested_condition": "W-PATH-9db608347b35",
+  "browser_candidate": "round-2/pending/release/staged/booking.html",
+  "browser_candidate_sha256": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+  "run_id": "B63-targeted-W-PATH-1796528738168923000",
+  "receipt": {
+    "exit": 0,
+    "output": {
+      "check": "execution",
+      "status": "verified",
+      "scope": {
+        "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+        "environment": "chrome-for-testing/149.0.7827.55/target"
+      },
+      "started_at_ns": 1796528738168923000,
+      "files": {
+        "instruction": {
+          "path": "round-2/new-execution/submission/instruction.json",
+          "sha256": "5f37a8db19f53d423da294ef8de3df2fc2b0987db36ab78fdf6ca80ef141d6fd"
+        },
+        "approval": {
+          "path": "round-2/new-execution/independent-execution-approval.json",
+          "sha256": "ebb1511aff66263602161e4252d490ba9576467663615ed73e70ff88421f3696"
+        },
+        "freeze": {
+          "path": "round-2/new-execution/submission/frozen-plan.json",
+          "sha256": "cb2aea37749034f643b745c64c25381507e4401318292e5c08d047754df76b8b"
+        },
+        "run": {
+          "path": "round-2/new-execution/submission/evidence/keyboard.json",
+          "sha256": "7190bbc396ab7a9ac7a65c206b6f3252f0dc12b366287c2741155531d899701c"
+        }
+      }
+    },
+    "stderr": ""
+  }
+}

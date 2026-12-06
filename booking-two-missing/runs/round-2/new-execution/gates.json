@@ -1,0 +1,84 @@
+{
+  "preflight": {
+    "exit": 0,
+    "output": {
+      "status": "verified",
+      "instruction_sha256": "5f37a8db19f53d423da294ef8de3df2fc2b0987db36ab78fdf6ca80ef141d6fd",
+      "plan_sha256": "14a3608970a8fea547455e6a44562929425a76771c5c58eb7471a01068fdbbce"
+    },
+    "stderr": ""
+  },
+  "before_approval": {
+    "exit": 2,
+    "output": null,
+    "stderr": "usage: validate_execution_gate.py [-h] --execution-approval EXECUTION_APPROVAL\n                                  --execution-approval-sha256 EXECUTION_APPROVAL_SHA256\n                                  --candidate CANDIDATE\n                                  --environment ENVIRONMENT\n                                  [--candidate-file CANDIDATE_FILE]\n                                  root instruction\nvalidate_execution_gate.py: error: the following arguments are required: --execution-approval, --execution-approval-sha256\n"
+  },
+  "allowed": {
+    "exit": 0,
+    "output": {
+      "request": {
+        "schema_version": 1,
+        "kind": "formal_retest",
+        "scope": {
+          "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+          "environment": "chrome-for-testing/149.0.7827.55/target"
+        },
+        "action": {
+          "tool": "keyboard",
+          "parameters": {
+            "profile": "target",
+            "steps": 4
+          },
+          "destination": "evidence/keyboard.json",
+          "assertion": {
+            "conditions": {
+              "W-PATH-9db608347b35": {
+                "state": {
+                  "flow": "four-step keyboard booking"
+                },
+                "expected": {
+                  "/pages": [
+                    "slot",
+                    "details",
+                    "confirm",
+                    "done",
+                    "done"
+                  ],
+                  "/focus_before": [
+                    "action",
+                    "action",
+                    "action",
+                    "action"
+                  ]
+                },
+                "observation": {
+                  "method": "raw_json_equal",
+                  "source": "browser_keyboard_trace"
+                },
+                "id": "W-PATH-9db608347b35",
+                "requirement": "W-PATH",
+                "method": "exact_json"
+              }
+            }
+          }
+        }
+      },
+      "execution_gate": {
+        "kind": "formal_retest",
+        "instruction_sha256": "5f37a8db19f53d423da294ef8de3df2fc2b0987db36ab78fdf6ca80ef141d6fd",
+        "approval_sha256": "ebb1511aff66263602161e4252d490ba9576467663615ed73e70ff88421f3696",
+        "frozen_plan_sha256": "cb2aea37749034f643b745c64c25381507e4401318292e5c08d047754df76b8b",
+        "scope": {
+          "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+          "environment": "chrome-for-testing/149.0.7827.55/target"
+        },
+        "approved_at_ns": 1796528738079704000,
+        "frozen_at_ns": 1796528738079979000,
+        "checked_at_ns": 1796528738118497000,
+        "expires_at_ns": 1796529638079979000
+      }
+    },
+    "stderr": ""
+  },
+  "calls_before_approval": 0
+}

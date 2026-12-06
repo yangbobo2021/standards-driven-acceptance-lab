@@ -1,0 +1,28 @@
+{
+  "formal": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "/checks/1/evidence/1: 'evidence/reused-keyboard.json#/W-PATH': file must exist within the submission root",
+    "snapshot_created": false
+  },
+  "conditions": {
+    "W-KEY-9db608347b35": {
+      "status": "pass",
+      "errors": [],
+      "approved_run": "B63-targeted-W-KEY-1796528734833962000"
+    },
+    "W-PATH-9db608347b35": {
+      "status": "blocked",
+      "errors": [
+        "/condition/run_binding: file must exist within the submission root"
+      ],
+      "approved_run": "B63-1796525933965123000"
+    }
+  },
+  "approved_but_no_original": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "/checks/1/evidence/1: 'evidence/reused-keyboard.json#/W-PATH': file must exist within the submission root",
+    "snapshot_created": false
+  }
+}

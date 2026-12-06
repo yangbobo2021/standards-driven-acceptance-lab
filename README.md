@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[预约双缺件的分轮复验](booking-two-missing/REPORT.md)先补回执并保留有效证据，再只补键盘，核对两项齐备后才放行。
+
 [预约原件不可取得时的定向复验](booking-missing-original/REPORT.md)隔离缺失回执与键盘原件，先阻断，只复验缺项，再核对其它证据原样复用。
 
 [正式放行的逐条件运行绑定](booking-release-binding/REPORT.md)用原预约两案核验旧下载和运行号成套换回仍被拦下，保留合格旧键盘并复算最小补证。

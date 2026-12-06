@@ -1,0 +1,33 @@
+{
+  "rounds": {
+    "round-1": {
+      "tested": "W-KEY-9db608347b35",
+      "run_id": "B63-targeted-W-KEY-1796528734833962000",
+      "after": 1,
+      "condition_states": {
+        "W-KEY-9db608347b35": "pass",
+        "W-PATH-9db608347b35": "blocked"
+      },
+      "native_calls": 1
+    },
+    "round-2": {
+      "tested": "W-PATH-9db608347b35",
+      "run_id": "B63-targeted-W-PATH-1796528738168923000",
+      "after": 0,
+      "condition_states": {
+        "W-KEY-9db608347b35": "pass",
+        "W-PATH-9db608347b35": "pass"
+      },
+      "native_calls": 1
+    }
+  },
+  "preserved_receipt_run": "B63-targeted-W-KEY-1796528734833962000",
+  "formal_gate_without_first_receipt": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "/checks/0/evidence/2: 'downloads/receipt.txt': file must exist within the submission root",
+    "snapshot_created": false
+  },
+  "only_scripted_verification": true,
+  "browser_calls_during_audit": 0
+}

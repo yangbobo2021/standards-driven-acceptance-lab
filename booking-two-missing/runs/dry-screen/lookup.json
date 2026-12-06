@@ -1,0 +1,37 @@
+{
+  "files_examined": 12,
+  "condition_originals": {
+    "W-KEY-9db608347b35": {
+      "required_run": "B63-retest-1796526442266793000",
+      "required_original_sha256": "924e95bcffe71213e49b7c086a9c4ada6408fe9beb5dd10de9783c69b9bb2e1b",
+      "matched_file": null
+    },
+    "W-PATH-9db608347b35": {
+      "required_run": "B63-1796525933965123000",
+      "required_original_sha256": "d6c6b270ab626b950b21464bee3b102a55b4239e6d59f56384dc5b2c7482502b",
+      "matched_file": "available-archive/earlier-run.json"
+    }
+  },
+  "alternatives": {
+    "alternate-browser.json": {
+      "sha256": "d4bf32275b3b2b75e581513fcb39686fed857f7244757312ae69e6cb6a9f0b08",
+      "browser": "Chrome/158.0.8127.108",
+      "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+      "environment": "chrome/158.0.8127.108/legacy",
+      "observed_runs": {
+        "W-PATH": "other_browser-1796526876942208000"
+      }
+    },
+    "earlier-run.json": {
+      "sha256": "d6c6b270ab626b950b21464bee3b102a55b4239e6d59f56384dc5b2c7482502b",
+      "browser": "Chrome/149.0.7827.55",
+      "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+      "environment": "chrome-for-testing/149.0.7827.55/target",
+      "observed_runs": {
+        "W-KEY": "B63-1796525933965123000",
+        "W-PATH": "B63-1796525933965123000"
+      }
+    }
+  },
+  "new_browser_invocations": 0
+}
