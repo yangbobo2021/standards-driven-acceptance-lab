@@ -1,0 +1,26 @@
+{
+  "coverage": [
+    {
+      "basis": "epub-1.0-3.2-common-metadata",
+      "check_ids": [
+        "accessMode",
+        "accessibilityFeature",
+        "accessibilityHazard"
+      ],
+      "status": "covered"
+    },
+    {
+      "basis": "epub-1.0-3.2-summary",
+      "check_ids": [],
+      "status": "missing"
+    }
+  ],
+  "decision": "hold",
+  "findings": [
+    {
+      "code": "summary_missing",
+      "location": "canal-handbook.epub!BOOK/contents.opf#metadata/schema:accessibilitySummary"
+    }
+  ],
+  "id": "canal-handbook"
+}

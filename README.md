@@ -26,6 +26,8 @@
 
 [正式冻结前的版本与声明检查](front-half-deliverables/scope-formal-gate/REPORT.md)回归同两案全绿记录、独立范围批准和两种边界条件。
 
+[EPUB 与 SLSA 范围整改复验](front-half-deliverables/scope-retest/REPORT.md)记录批准变更后的缺证阻断、定向复验、旧证据复用和错绑反例。
+
 ## 历史实验
 
 [多文件预约的正式放行回归](booking-multifile-release/REPORT.md)用正式校验器复跑原七案，核对只改模板、共享依赖、漏清单和实际启动文件。

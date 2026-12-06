@@ -1,0 +1,71 @@
+{
+  "kind": "prefreeze_plan",
+  "obligations": {
+    "epub-1.0-3.2-common-metadata": {
+      "accessMode": {
+        "definition": {
+          "check_id": "accessMode",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      },
+      "accessibilityFeature": {
+        "definition": {
+          "check_id": "accessibilityFeature",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      },
+      "accessibilityHazard": {
+        "definition": {
+          "check_id": "accessibilityHazard",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      }
+    },
+    "epub-1.0-3.2-summary": {
+      "accessibilitySummary": {
+        "definition": {
+          "check_id": "accessibilitySummary",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      }
+    }
+  },
+  "project": "canal-handbook",
+  "schema_version": 2,
+  "scope": {
+    "claims": [
+      {
+        "approval_basis": [
+          "customer-agreement.json#/claim",
+          "project-baseline.json#/approval"
+        ],
+        "approved_text": "仅 EPUB Accessibility 1.0 可发现性元数据",
+        "reference": "project-baseline.json#/claim"
+      }
+    ],
+    "sources": {
+      "authority-confirmation.json": "867da8309ee815c3ad64ce308771c075f37307d05637cde325e19d131c161b7a",
+      "customer-agreement.json": "b2359fcbb6ed43d7784b9ba6de806eb8f632fbd937445956ce8069d249452ff8",
+      "project-baseline.json": "23c923982a6b14e81cd9c71bea4c2db7308814cc3de080230820ac1d755cf0eb"
+    },
+    "standard_version": "EPUB Accessibility 1.0",
+    "version_authority": "客户采购负责人、图书馆验收代表和项目交付负责人",
+    "version_refs": [
+      "customer-agreement.json#/standard_version",
+      "project-baseline.json#/standard_version",
+      "authority-confirmation.json#/standard_version"
+    ]
+  }
+}

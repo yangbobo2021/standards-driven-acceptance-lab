@@ -1,0 +1,123 @@
+{
+  "candidate_changed": false,
+  "executed_checks": {},
+  "formal_gate": {
+    "approval_sha256": "406bf771ef5b07e60fe57e80742b4f43791f0a8fc8b18b7597376fdc766ca662",
+    "issues": [
+      {
+        "code": "missing_check_link",
+        "file": "review.json",
+        "pointer": "/coverage/4/check_ids",
+        "reason": "slsa-general-security: link approved check access-controls",
+        "repair": [
+          {
+            "action": "add",
+            "file": "review.json",
+            "pointer": "/coverage/4/check_ids/-",
+            "value": "access-controls"
+          }
+        ]
+      },
+      {
+        "code": "missing_check_link",
+        "file": "review.json",
+        "pointer": "/coverage/4/check_ids",
+        "reason": "slsa-general-security: link approved check maintenance-updates",
+        "repair": [
+          {
+            "action": "add",
+            "file": "review.json",
+            "pointer": "/coverage/4/check_ids/-",
+            "value": "maintenance-updates"
+          }
+        ]
+      },
+      {
+        "code": "missing_check_link",
+        "file": "review.json",
+        "pointer": "/coverage/4/check_ids",
+        "reason": "slsa-general-security: link approved check secrets-management",
+        "repair": [
+          {
+            "action": "add",
+            "file": "review.json",
+            "pointer": "/coverage/4/check_ids/-",
+            "value": "secrets-management"
+          }
+        ]
+      },
+      {
+        "code": "missing_check_link",
+        "file": "review.json",
+        "pointer": "/coverage/4/check_ids",
+        "reason": "slsa-general-security: link approved check secure-communications",
+        "repair": [
+          {
+            "action": "add",
+            "file": "review.json",
+            "pointer": "/coverage/4/check_ids/-",
+            "value": "secure-communications"
+          }
+        ]
+      },
+      {
+        "code": "missing_check_link",
+        "file": "review.json",
+        "pointer": "/coverage/4/check_ids",
+        "reason": "slsa-general-security: link approved check vulnerability-remediation",
+        "repair": [
+          {
+            "action": "add",
+            "file": "review.json",
+            "pointer": "/coverage/4/check_ids/-",
+            "value": "vulnerability-remediation"
+          }
+        ]
+      },
+      {
+        "code": "unconfirmed_coverage",
+        "file": "review.json",
+        "pointer": "/coverage/4/status",
+        "reason": "slsa-general-security: resolve the outstanding coverage review"
+      },
+      {
+        "code": "open_review",
+        "file": "review.json",
+        "pointer": "/decision",
+        "reason": "resolve the review findings before freezing"
+      }
+    ],
+    "plan_sha256": {
+      "plan.json": "186bd332f463078c915ac82132eff4ebded86416e73b3ca616b0ff0e466bc0a1"
+    },
+    "review_sha256": "921be3697a1e18cd039cc895d4579ba10618a43b8ec9c328383c4ad3781225b1",
+    "scope_sha256": {
+      "release-claim.json": "1642b17469942aaef8d03812b30afd449ee9ba07afe115ab340812d5a19a4136",
+      "scope-approval.json": "7a5a264af4c70443f4c29fd5ddd165090ac62a985749c5a13f03f7916a263726",
+      "standard-basis.json": "35a620c4523bdb36d8ad00ff54bb9c1c12e6a0a60cec93511c0514cccf55590c"
+    },
+    "scope_validation": "verified",
+    "status": "blocked"
+  },
+  "formal_runs": 0,
+  "gap": [
+    {
+      "code": "wrong_build_binding",
+      "location": "platform-audit.json#/scope/invocation"
+    }
+  ],
+  "impact": {
+    "old_sha256": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+    "platform_receipt_bound": false,
+    "same_native_files": true
+  },
+  "isolated_all_green_probe": null,
+  "outcome": "blocked-before-freeze",
+  "retained": [
+    "builder",
+    "consistent-build",
+    "consumer-download",
+    "same-build-subject"
+  ],
+  "scope_validation": "verified"
+}

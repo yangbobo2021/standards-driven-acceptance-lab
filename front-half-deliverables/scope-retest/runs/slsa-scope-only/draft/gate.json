@@ -1,0 +1,98 @@
+{
+  "approval_sha256": "406bf771ef5b07e60fe57e80742b4f43791f0a8fc8b18b7597376fdc766ca662",
+  "issues": [
+    {
+      "code": "missing_check_link",
+      "file": "review.json",
+      "pointer": "/coverage/4/check_ids",
+      "reason": "slsa-general-security: link approved check access-controls",
+      "repair": [
+        {
+          "action": "add",
+          "file": "review.json",
+          "pointer": "/coverage/4/check_ids/-",
+          "value": "access-controls"
+        }
+      ]
+    },
+    {
+      "code": "missing_check_link",
+      "file": "review.json",
+      "pointer": "/coverage/4/check_ids",
+      "reason": "slsa-general-security: link approved check maintenance-updates",
+      "repair": [
+        {
+          "action": "add",
+          "file": "review.json",
+          "pointer": "/coverage/4/check_ids/-",
+          "value": "maintenance-updates"
+        }
+      ]
+    },
+    {
+      "code": "missing_check_link",
+      "file": "review.json",
+      "pointer": "/coverage/4/check_ids",
+      "reason": "slsa-general-security: link approved check secrets-management",
+      "repair": [
+        {
+          "action": "add",
+          "file": "review.json",
+          "pointer": "/coverage/4/check_ids/-",
+          "value": "secrets-management"
+        }
+      ]
+    },
+    {
+      "code": "missing_check_link",
+      "file": "review.json",
+      "pointer": "/coverage/4/check_ids",
+      "reason": "slsa-general-security: link approved check secure-communications",
+      "repair": [
+        {
+          "action": "add",
+          "file": "review.json",
+          "pointer": "/coverage/4/check_ids/-",
+          "value": "secure-communications"
+        }
+      ]
+    },
+    {
+      "code": "missing_check_link",
+      "file": "review.json",
+      "pointer": "/coverage/4/check_ids",
+      "reason": "slsa-general-security: link approved check vulnerability-remediation",
+      "repair": [
+        {
+          "action": "add",
+          "file": "review.json",
+          "pointer": "/coverage/4/check_ids/-",
+          "value": "vulnerability-remediation"
+        }
+      ]
+    },
+    {
+      "code": "unconfirmed_coverage",
+      "file": "review.json",
+      "pointer": "/coverage/4/status",
+      "reason": "slsa-general-security: resolve the outstanding coverage review"
+    },
+    {
+      "code": "open_review",
+      "file": "review.json",
+      "pointer": "/decision",
+      "reason": "resolve the review findings before freezing"
+    }
+  ],
+  "plan_sha256": {
+    "plan.json": "186bd332f463078c915ac82132eff4ebded86416e73b3ca616b0ff0e466bc0a1"
+  },
+  "review_sha256": "6aee8f496c0cf267ff7ac2bf40e8cbdde08b752c150aa938d645929675f39e7a",
+  "scope_sha256": {
+    "release-claim.json": "1642b17469942aaef8d03812b30afd449ee9ba07afe115ab340812d5a19a4136",
+    "scope-approval.json": "7a5a264af4c70443f4c29fd5ddd165090ac62a985749c5a13f03f7916a263726",
+    "standard-basis.json": "35a620c4523bdb36d8ad00ff54bb9c1c12e6a0a60cec93511c0514cccf55590c"
+  },
+  "scope_validation": "verified",
+  "status": "blocked"
+}

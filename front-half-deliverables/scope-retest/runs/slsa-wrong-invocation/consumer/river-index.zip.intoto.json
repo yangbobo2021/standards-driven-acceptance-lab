@@ -1,0 +1,31 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "buildDefinition": {
+      "buildType": "https://example.invalid/build-types/zip-station/v1",
+      "externalParameters": {
+        "sequence": 17,
+        "station": "NorthBank"
+      },
+      "internalParameters": {},
+      "resolvedDependencies": []
+    },
+    "runDetails": {
+      "builder": {
+        "id": "https://example.invalid/build/river-index/v1"
+      },
+      "metadata": {
+        "invocationId": "build"
+      }
+    }
+  },
+  "predicateType": "https://slsa.dev/provenance/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9"
+      },
+      "name": "river-index.zip"
+    }
+  ]
+}

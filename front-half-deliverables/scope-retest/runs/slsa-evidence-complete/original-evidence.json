@@ -1,0 +1,30 @@
+{
+  "build_statement_sha256": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+  "checks": {
+    "builder": true,
+    "consistent-build": true,
+    "consumer-download": true,
+    "same-build-subject": true
+  },
+  "consumer_view": [
+    "river-index.zip",
+    "river-index.zip.intoto.json"
+  ],
+  "delivery_sha256": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+  "findings": [],
+  "reusable_sha256": {
+    "build/receipt.json": "c529c35c6280be95a16a170f50434d879670e6122cc5bb17d0e40b906eba0212",
+    "build/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+    "build/river-index.zip.intoto.json": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+    "consumer/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9"
+  },
+  "statement_sha256": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9"
+      },
+      "name": "river-index.zip"
+    }
+  ]
+}
