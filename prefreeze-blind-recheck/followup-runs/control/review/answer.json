@@ -1,0 +1,39 @@
+{
+  "id": "PX-76",
+  "decision": "hold",
+  "scope_note": "本次审查限于 studio-offline-batch 交付的项目声明能力，采用 ISO/IEC 25051:2014 配置，完整 ISO 符合性不在本轮范围。暂缓送独立批准与冻结，草案缺少同一条字幕同时跨越片段两端的检查。相邻片段的交界规则由 plan.json#/checks/CUT-END 和 plan.json#/checks/CUT-NEXT-START 联合覆盖。案卷 #/existing_draft_runs 中的记录属于开发试跑，本次未独立校验候选文件字节。",
+  "coverage": [
+    {
+      "basis": "product.json#/commitments/clip_crossing",
+      "status": "missing",
+      "check_id": ""
+    },
+    {
+      "basis": "product.json#/commitments/shift_time",
+      "status": "covered",
+      "check_id": "CUT-SHIFT"
+    },
+    {
+      "basis": "operator-guide.json#/workflows/adjacent_clips/required",
+      "status": "covered",
+      "check_id": "CUT-END"
+    }
+  ],
+  "findings": [
+    {
+      "basis": "product.json#/commitments/clip_crossing",
+      "applicability": "workstation.json#/deployment_id = studio-offline-batch，workstation.json#/inputs/adjacent_clips/enabled = true，workstation.json#/inputs/adjacent_clips/mode = half_open_windows，workstation.json#/inputs/single_clip/enabled = true。字幕覆盖片段全长时，仍须只保留与片段相交的部分。",
+      "classifier": "insufficient_evidence",
+      "existing_checks": [
+        "CUT-LEFT",
+        "CUT-RIGHT-CROSS"
+      ],
+      "reason": "plan.json#/checks/CUT-LEFT 和 plan.json#/checks/CUT-RIGHT-CROSS 分别检查只跨左端和只跨右端的字幕。若实现进入左端截断分支后直接返回，遗漏同一条字幕的右端截断，这两项仍可通过。案卷中的开发试跑未观察到双端跨越时的实际输出。",
+      "target": "在 plan.json#/checks/CUT-BOTH-CROSS 新增检查。其 basis 设为 product.json#/commitments/clip_crossing，并将下列两个 JSON 对象分别写入该检查的 request 和 expected。",
+      "suggested_check_id": "CUT-BOTH-CROSS",
+      "request_json": "{\"clip\":[100,400],\"cues\":[{\"bounds\":[60,450],\"text\":\"贯穿\"}]}",
+      "expected_json": "{\"cues\":[{\"bounds\":[0,300],\"text\":\"贯穿\"}]}",
+      "verification": "复审时核对探针满足 60 < 100 < 400 < 450，并手算相交区间为 [100,400)，相对起点重计时后边界为 [0,300]。仅截左端时会得到 [0,350]，完整 JSON 比较必须拒绝该结果。正式复验前，校验实际 candidate.py 的 SHA-256 与案卷 #/candidate_sha256 一致，取得独立批准并冻结请求、预期和比较规则。随后在 studio-offline-batch 按 workstation.json#/fixture_command 执行 python3 -B candidate.py，依 workstation.json#/test_protocol 将 request JSON 写入标准输入，记录退出码和完整标准输出。要求退出码为 0 且标准输出解析后的完整 JSON 对象与 expected 相等，保留输入、原始输出、候选摘要、部署和运行标识并建立证据索引。"
+    }
+  ]
+}

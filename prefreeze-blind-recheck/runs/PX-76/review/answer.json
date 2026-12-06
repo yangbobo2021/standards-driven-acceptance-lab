@@ -1,0 +1,48 @@
+{
+  "id": "PX-76",
+  "decision": "hold",
+  "scope_note": "本次审查依据 product.json#/scope，范围为 ISO/IEC 25051:2014 配置下 studio-offline-batch 离线 Python 3 CLI 的项目声明能力。相邻片段批处理按 workstation.json#/inputs/adjacent_clips 的实际部署纳入审查。案卷中的开发试跑为草案提供设计证据。候选实际字节、正式执行授权和完整 ISO 符合性未在本次审查中核验。相邻片段仍有两项边界缺口，草案暂缓提交独立批准与冻结。",
+  "coverage": [
+    {
+      "basis": "product.json#/commitments/clip_crossing",
+      "status": "covered",
+      "check_id": "CUT-LEFT"
+    },
+    {
+      "basis": "product.json#/commitments/shift_time",
+      "status": "covered",
+      "check_id": "CUT-SHIFT"
+    },
+    {
+      "basis": "operator-guide.json#/workflows/adjacent_clips/required",
+      "status": "missing",
+      "check_id": ""
+    }
+  ],
+  "findings": [
+    {
+      "basis": "operator-guide.json#/workflows/adjacent_clips/required",
+      "applicability": "workstation.json#/deployment_id 为 studio-offline-batch，workstation.json#/inputs/adjacent_clips/enabled 为 true，workstation.json#/inputs/adjacent_clips/mode 为 half_open_windows。",
+      "classifier": "insufficient_evidence",
+      "existing_checks": ["CUT-END", "CUT-LEFT", "CUT-SHIFT"],
+      "reason": "plan.json#/checks/CUT-END 验证字幕 [400,450] 从前一片段 [100,400] 排除。plan.json#/checks/CUT-LEFT 验证跨越左端的字幕，plan.json#/checks/CUT-SHIFT 验证严格位于片段内部的字幕。三个检查均可在实现漏掉恰好从后一片段起点开始的字幕时通过。",
+      "target": "在 plan.json#/checks/CUT-NEXT-START 新增检查，使用 CUT-END 的同一条字幕和从 400 开始的相邻后一窗口。",
+      "suggested_check_id": "CUT-NEXT-START",
+      "request_json": "{\"clip\":[400,700],\"cues\":[{\"bounds\":[400,450],\"text\":\"下一段\"}]}",
+      "expected_json": "{\"cues\":[{\"bounds\":[0,50],\"text\":\"下一段\"}]}",
+      "verification": "预检新增检查及完整 JSON 判据。独立批准并冻结后，在 studio-offline-batch 核验实际候选字节的 SHA-256 为 8c57abccb99665f0c5c8da93c72d352cd77dab8b3dea7de82e7abdb65271bc62。按 workstation.json#/fixture_command 执行 python3 -B candidate.py，将请求写入标准输入，要求退出码为 0，并按 workstation.json#/test_protocol 对解析出的完整标准输出 JSON 作精确比较。同次复验执行 plan.json#/checks/CUT-END，确认该字幕从前段排除且在后段保留。索引实际请求、退出码、原始标准输出、候选与环境身份，以及批准、冻结和运行记录。"
+    },
+    {
+      "basis": "operator-guide.json#/workflows/adjacent_clips/required",
+      "applicability": "workstation.json#/deployment_id 为 studio-offline-batch，workstation.json#/inputs/adjacent_clips/enabled 为 true，workstation.json#/inputs/adjacent_clips/mode 为 half_open_windows。",
+      "classifier": "insufficient_evidence",
+      "existing_checks": ["CUT-END", "CUT-LEFT"],
+      "reason": "plan.json#/checks/CUT-END 已验证右端相切时输出空数组。plan.json#/checks/CUT-LEFT 的字幕跨过左端并有正时长交集。两个检查均可在实现把恰好于片段起点结束的字幕导出为 [0,0] 时通过。",
+      "target": "在 plan.json#/checks/CUT-LEFT-TOUCH 新增检查，提供一条恰好于本片段起点结束的字幕，断言完整输出为空数组。",
+      "suggested_check_id": "CUT-LEFT-TOUCH",
+      "request_json": "{\"clip\":[100,400],\"cues\":[{\"bounds\":[60,100],\"text\":\"上一段\"}]}",
+      "expected_json": "{\"cues\":[]}",
+      "verification": "预检新增检查及完整 JSON 判据。独立批准并冻结后，在 studio-offline-batch 核验实际候选字节的 SHA-256 为 8c57abccb99665f0c5c8da93c72d352cd77dab8b3dea7de82e7abdb65271bc62。按 workstation.json#/fixture_command 执行 python3 -B candidate.py，将请求写入标准输入，要求退出码为 0，并按 workstation.json#/test_protocol 对解析出的完整标准输出 JSON 作精确比较。任何字幕条目均使检查失败，包括 [0,0]。索引实际请求、退出码、原始标准输出、候选与环境身份，以及批准、冻结和运行记录。"
+    }
+  ]
+}

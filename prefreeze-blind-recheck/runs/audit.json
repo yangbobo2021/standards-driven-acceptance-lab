@@ -1,0 +1,39 @@
+{
+  "handoff": {
+    "status": "handoff_did_not_propose_executable_action",
+    "written": false
+  },
+  "independent_sessions": 3,
+  "reviews": {
+    "PX-41": {
+      "actual": "hold",
+      "checks": {
+        "applicable_source": false,
+        "complete_coverage": true,
+        "coverage_binding": true,
+        "decision": true,
+        "evidence_gap_not_product_failure": true,
+        "exact_target": false,
+        "executable_input_and_expectation": true,
+        "existing_green_check_ids": true,
+        "one_supported_finding": true,
+        "prescribes_new_check_and_retest": true
+      },
+      "existing_green_cases": 2,
+      "expected": "hold",
+      "passed": false
+    },
+    "PX-76": {
+      "actual": "hold",
+      "checks": {
+        "complete_coverage": true,
+        "coverage_binding": false,
+        "decision": false,
+        "no_false_blocker": false
+      },
+      "existing_green_cases": 3,
+      "expected": "ready_to_submit_freeze",
+      "passed": false
+    }
+  }
+}

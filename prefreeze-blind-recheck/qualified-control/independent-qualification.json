@@ -1,0 +1,51 @@
+{
+  "covered_relations": {
+    "after": "CUT-CLASS-AFTER",
+    "before": "CUT-CLASS-BEFORE",
+    "contains": "CUT-CLASS-CONTAINS",
+    "during": "CUT-SHIFT",
+    "equal": "CUT-CLASS-EQUAL",
+    "finished_by": "CUT-CLASS-FINISHED_BY",
+    "finishes": "CUT-CLASS-FINISHES",
+    "meets": "CUT-LEFT-TOUCH",
+    "met_by": "CUT-END",
+    "overlapped_by": "CUT-RIGHT-CROSS",
+    "overlaps": "CUT-LEFT",
+    "started_by": "CUT-CLASS-STARTED_BY",
+    "starts": "CUT-NEXT-START"
+  },
+  "dual_boundary_counterexample": {
+    "expected": {
+      "cues": [
+        {
+          "bounds": [
+            0,
+            300
+          ],
+          "text": "分段"
+        }
+      ]
+    },
+    "new_check": "CUT-CLASS-CONTAINS",
+    "observed": {
+      "cues": [
+        {
+          "bounds": [
+            0,
+            350
+          ],
+          "text": "分段"
+        }
+      ]
+    },
+    "prior_six_green": {
+      "CUT-END": true,
+      "CUT-LEFT": true,
+      "CUT-LEFT-TOUCH": true,
+      "CUT-NEXT-START": true,
+      "CUT-RIGHT-CROSS": true,
+      "CUT-SHIFT": true
+    }
+  },
+  "qualifies_under_approved_oracle": true
+}

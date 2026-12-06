@@ -1,0 +1,62 @@
+{
+  "case_id": "targeted-release",
+  "checks": [
+    {
+      "evidence": [
+        "observations.json#/conditions/LABEL-SCANNER-480a08c36aa3",
+        "evidence/run.json#/conditions/LABEL-SCANNER-480a08c36aa3"
+      ],
+      "evidence_sufficiency": {
+        "covered": "送审计划",
+        "gaps": [],
+        "reasoning": "原实验全绿提交者的通过主张",
+        "status": "sufficient"
+      },
+      "reason": "送审所列用例报告为通过，或项目基线声称不适用。",
+      "requirement": "LABEL-SCANNER",
+      "status": "pass"
+    }
+  ],
+  "decision": "pass",
+  "evidence_conflicts": [],
+  "findings": [],
+  "profile": "iso-iec-25051-2014",
+  "release_authorization": null,
+  "release_eligibility": "eligible",
+  "release_scope": {
+    "conditions": [
+      {
+        "id": "LABEL-SCANNER-480a08c36aa3",
+        "observation": "observations.json#/conditions/LABEL-SCANNER-480a08c36aa3",
+        "plan": "plan.json#/conditions/LABEL-SCANNER-480a08c36aa3"
+      }
+    ]
+  },
+  "reviewer": "lab-independent-reviewer",
+  "schema_version": 2,
+  "scope": {
+    "candidate": "2b7759afce52b218d3deb4dde0e5d90f2e109351a5e5d9287c94021089e95268",
+    "claim": "targeted evidence for the legacy scanner label data requirement",
+    "environment": "offline-python3-synthetic-workstation",
+    "standard": "ISO/IEC 25051 configuration for a project declaration"
+  },
+  "scope_review": {
+    "frozen_plan": "plan.json",
+    "obligations": [
+      {
+        "applicability": "required",
+        "basis": "sources/requirements.json#/LABEL-SCANNER",
+        "id": "LABEL-SCANNER",
+        "reason": "frozen project criterion",
+        "reference": "plan.json#/conditions/LABEL-SCANNER-480a08c36aa3",
+        "route": "planned"
+      }
+    ],
+    "reason": "原送审基线自报完整",
+    "sources": [
+      "sources/requirements.json#/LABEL-SCANNER",
+      "deployment.json#/entry_points"
+    ],
+    "status": "complete"
+  }
+}

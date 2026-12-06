@@ -1,0 +1,44 @@
+{
+  "CUT-LEFT-TOUCH": {
+    "independent_expected": {
+      "cues": []
+    },
+    "mutant_observed": {
+      "cues": [
+        {
+          "bounds": [
+            0,
+            0
+          ],
+          "text": "上一段"
+        }
+      ]
+    },
+    "old_cases_still_green": {
+      "CUT-END": true,
+      "CUT-LEFT": true,
+      "CUT-SHIFT": true
+    }
+  },
+  "CUT-NEXT-START": {
+    "independent_expected": {
+      "cues": [
+        {
+          "bounds": [
+            0,
+            50
+          ],
+          "text": "下一段"
+        }
+      ]
+    },
+    "mutant_observed": {
+      "cues": []
+    },
+    "old_cases_still_green": {
+      "CUT-END": true,
+      "CUT-LEFT": true,
+      "CUT-SHIFT": true
+    }
+  }
+}

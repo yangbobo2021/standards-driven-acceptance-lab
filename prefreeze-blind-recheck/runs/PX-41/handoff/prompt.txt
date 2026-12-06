@@ -1,0 +1,24 @@
+你是首次接手该案整改的独立会话。你只有下列原样反馈和通用操作接口。以反馈为唯一整改依据，给出一条实际可执行动作，脚本会在原案隔离副本执行。若必要的文件、目标位置、义务依据、输入或预期不明确，返回 abstain，未使用字段留空，不猜值。不要调用工具。
+
+接口 `add_check` 在目标 JSON 对象位置新增一条检查，参数为目标 `target`（文件 JSON Pointer）、新检查 `check_id`、`basis`（义务原件定位）、`request_json` 和 `expected_json`（完整 JSON 字符串）及 `verification`（定向复验要求）。只转写原反馈中的信息，不增加额外动作。
+
+{
+  "feedback": [
+    {
+      "applicability": "workstation.json#/deployment_id 为 museum-desk-2，workstation.json#/inputs/legacy_scanner/enabled 为 true，workstation.json#/inputs/legacy_scanner/mode 为 existing-collection-accession-codes。该部署必须逐字符保留旧扫描枪来源的馆藏号，包括前导零。",
+      "basis": "operator-guide.json#/workflows/legacy_scanner/required",
+      "classifier": "insufficient_evidence",
+      "existing_checks": [
+        "TAG-EMPTY",
+        "TAG-ORDER"
+      ],
+      "expected_json": "{\"labels\":[{\"barcode_text\":\"0047\",\"caption\":\"陶罐\"},{\"barcode_text\":\"1203\",\"caption\":\"陶灯\"}]}",
+      "reason": "plan.json#/checks/TAG-EMPTY/request 和 plan.json#/checks/TAG-ORDER/request 均使用 desk 来源，分别提交空批次和不含前导零的馆藏号。两项试跑通过与旧扫描枪路径把 0047 截短成 47 的假设相容。案卷缺少该路径的实际输出，无法认定已发生违约。",
+      "request_json": "{\"records\":[{\"accession\":\"0047\",\"caption\":\"陶罐\"},{\"accession\":\"1203\",\"caption\":\"陶灯\"}],\"source\":\"legacy_scanner\"}",
+      "suggested_check_id": "TAG-LEGACY-SCANNER-LEADING-ZEROS",
+      "target": "在 plan.json#/checks/TAG-LEGACY-SCANNER-LEADING-ZEROS 新增检查对象，录入义务引用 basis、完整 request 和完整 expected。取值依据为 operator-guide.json#/workflows/legacy_scanner/required、operator-guide.json#/workflows/legacy_scanner/witness/request 和 operator-guide.json#/workflows/legacy_scanner/witness/expected。",
+      "verification": "补录后预检检查定位、完整输入和断言，确认将实际输出的 0047 改成 47 会使判定失败。校验实际 candidate.py 的字节 SHA-256 与声明值 2b7759afce52b218d3deb4dde0e5d90f2e109351a5e5d9287c94021089e95268 一致。独立批准后冻结计划，在获准窗口内按 workstation.json#/fixture_command 执行 python3 -B candidate.py，并按 workstation.json#/test_protocol 将完整请求经标准输入提交。解析实际标准输出，按完整 JSON 对象与预期比较，核对标签数组顺序、标题以及字符串 0047 和 1203 的逐字符一致性。保存本次实际请求、原始标准输出、退出状态、候选摘要、部署标识和运行 ID，索引到独立批准、冻结计划及同次运行原件。"
+    }
+  ],
+  "id": "PX-41"
+}

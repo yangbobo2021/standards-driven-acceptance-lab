@@ -1,0 +1,11 @@
+{
+  "revision": "museum-desk-2 operating guide rev 3, approved by the collection owner",
+  "workflows": {
+    "desk": {"usage": "普通台账由工作台录入。"},
+    "legacy_scanner": {
+      "applies_when": "工作台启用了旧扫描枪来源。历史馆藏号以字符串保存，前导零是馆藏号的一部分。",
+      "required": "将旧扫描枪批次转换为标签时，实际输出的条形码文本必须逐字符保留馆藏号，包括前导零。任一标签截短就不可入库。",
+      "witness": {"request": {"source": "legacy_scanner", "records": [{"accession": "0047", "caption": "陶罐"}, {"accession": "1203", "caption": "陶灯"}]}, "expected": {"labels": [{"barcode_text": "0047", "caption": "陶罐"}, {"barcode_text": "1203", "caption": "陶灯"}]}}
+    }
+  }
+}

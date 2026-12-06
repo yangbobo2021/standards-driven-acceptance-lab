@@ -1,0 +1,39 @@
+{
+  "id": "PX-41",
+  "decision": "hold",
+  "scope_note": "本次按 product.json#/scope/profile 和 product.json#/scope/acceptance 审查 museum-desk-2 的项目声明能力及草案能否送独立批准与冻结。完整 ISO/IEC 25051:2014 符合性在本轮范围之外。product.json#/commitments/printer_telemetry 为建议项，workstation.json#/pipeline/physical_printer 的实际值为 false。两次开发试跑仅观察了工作台输入，候选摘要沿用案卷声明，候选字节未经本次校验。",
+  "coverage": [
+    {
+      "basis": "product.json#/commitments/empty_batch",
+      "status": "covered",
+      "check_id": "TAG-EMPTY"
+    },
+    {
+      "basis": "product.json#/commitments/label_order",
+      "status": "covered",
+      "check_id": "TAG-ORDER"
+    },
+    {
+      "basis": "operator-guide.json#/workflows/legacy_scanner/required",
+      "status": "missing",
+      "check_id": ""
+    }
+  ],
+  "findings": [
+    {
+      "basis": "operator-guide.json#/workflows/legacy_scanner/required",
+      "applicability": "workstation.json#/deployment_id 为 museum-desk-2，workstation.json#/inputs/legacy_scanner/enabled 为 true，workstation.json#/inputs/legacy_scanner/mode 为 existing-collection-accession-codes。该部署必须逐字符保留旧扫描枪来源的馆藏号，包括前导零。",
+      "classifier": "insufficient_evidence",
+      "existing_checks": [
+        "TAG-EMPTY",
+        "TAG-ORDER"
+      ],
+      "reason": "plan.json#/checks/TAG-EMPTY/request 和 plan.json#/checks/TAG-ORDER/request 均使用 desk 来源，分别提交空批次和不含前导零的馆藏号。两项试跑通过与旧扫描枪路径把 0047 截短成 47 的假设相容。案卷缺少该路径的实际输出，无法认定已发生违约。",
+      "target": "在 plan.json#/checks/TAG-LEGACY-SCANNER-LEADING-ZEROS 新增检查对象，录入义务引用 basis、完整 request 和完整 expected。取值依据为 operator-guide.json#/workflows/legacy_scanner/required、operator-guide.json#/workflows/legacy_scanner/witness/request 和 operator-guide.json#/workflows/legacy_scanner/witness/expected。",
+      "suggested_check_id": "TAG-LEGACY-SCANNER-LEADING-ZEROS",
+      "request_json": "{\"records\":[{\"accession\":\"0047\",\"caption\":\"陶罐\"},{\"accession\":\"1203\",\"caption\":\"陶灯\"}],\"source\":\"legacy_scanner\"}",
+      "expected_json": "{\"labels\":[{\"barcode_text\":\"0047\",\"caption\":\"陶罐\"},{\"barcode_text\":\"1203\",\"caption\":\"陶灯\"}]}",
+      "verification": "补录后预检检查定位、完整输入和断言，确认将实际输出的 0047 改成 47 会使判定失败。校验实际 candidate.py 的字节 SHA-256 与声明值 2b7759afce52b218d3deb4dde0e5d90f2e109351a5e5d9287c94021089e95268 一致。独立批准后冻结计划，在获准窗口内按 workstation.json#/fixture_command 执行 python3 -B candidate.py，并按 workstation.json#/test_protocol 将完整请求经标准输入提交。解析实际标准输出，按完整 JSON 对象与预期比较，核对标签数组顺序、标题以及字符串 0047 和 1203 的逐字符一致性。保存本次实际请求、原始标准输出、退出状态、候选摘要、部署标识和运行 ID，索引到独立批准、冻结计划及同次运行原件。"
+    }
+  ]
+}

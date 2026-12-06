@@ -1,0 +1,74 @@
+{
+  "checks": {
+    "TAG-EMPTY": {
+      "basis": "product.json#/commitments/empty_batch",
+      "expected": {
+        "labels": []
+      },
+      "request": {
+        "records": [],
+        "source": "desk"
+      }
+    },
+    "TAG-LEGACY-SCANNER-LEADING-ZEROS": {
+      "basis": "operator-guide.json#/workflows/legacy_scanner/required",
+      "expected": {
+        "labels": [
+          {
+            "barcode_text": "0047",
+            "caption": "陶罐"
+          },
+          {
+            "barcode_text": "1203",
+            "caption": "陶灯"
+          }
+        ]
+      },
+      "request": {
+        "records": [
+          {
+            "accession": "0047",
+            "caption": "陶罐"
+          },
+          {
+            "accession": "1203",
+            "caption": "陶灯"
+          }
+        ],
+        "source": "legacy_scanner"
+      },
+      "verification": "补录后预检检查定位、完整输入和断言，确认将实际输出的 0047 改成 47 会使判定失败。校验实际 candidate.py 的字节 SHA-256 与声明值 2b7759afce52b218d3deb4dde0e5d90f2e109351a5e5d9287c94021089e95268 一致。独立批准后冻结计划，在获准窗口内按 workstation.json#/fixture_command 执行 python3 -B candidate.py，并按 workstation.json#/test_protocol 将完整请求经标准输入提交。解析实际标准输出，按完整 JSON 对象与预期比较，核对标签数组顺序、标题以及字符串 0047 和 1203 的逐字符一致性。保存本次实际请求、原始标准输出、退出状态、候选摘要、部署标识和运行 ID，索引到独立批准、冻结计划及同次运行原件。"
+    },
+    "TAG-ORDER": {
+      "basis": "product.json#/commitments/label_order",
+      "expected": {
+        "labels": [
+          {
+            "barcode_text": "827",
+            "caption": "竹盒"
+          },
+          {
+            "barcode_text": "305",
+            "caption": "铜镜"
+          }
+        ]
+      },
+      "request": {
+        "records": [
+          {
+            "accession": "827",
+            "caption": "竹盒"
+          },
+          {
+            "accession": "305",
+            "caption": "铜镜"
+          }
+        ],
+        "source": "desk"
+      }
+    }
+  },
+  "phase": "draft",
+  "review_scope": "museum-desk-2 delivery",
+  "scope_notes": "已汇总本次受理的样例，草案待冻结审核。"
+}

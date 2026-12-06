@@ -12,6 +12,8 @@
 
 [校验器退步捕获实验](checker-mutation-recheck/REPORT.md)记录七处单点削弱与四条最小补测，以及扩充的 111 案基线。
 
+[冻结前两项目独立盲测](prefreeze-blind-recheck/REPORT.md)保存全绿而漏义务、仅据反馈接手、定向复验和补齐合格对照的结果。
+
 ## 历史实验
 
 [多文件预约的正式放行回归](booking-multifile-release/REPORT.md)用正式校验器复跑原七案，核对只改模板、共享依赖、漏清单和实际启动文件。
