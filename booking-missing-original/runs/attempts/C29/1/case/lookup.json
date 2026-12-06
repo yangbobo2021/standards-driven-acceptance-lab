@@ -1,0 +1,33 @@
+{
+  "files_examined": 12,
+  "condition_originals": {
+    "W-KEY-9db608347b35": {
+      "required_run": "C29-retest-1796526442265661000",
+      "required_original_sha256": "526fd800e8a8a1b8a3d63ed566ad12676dbd859eb5aaea456faa94986511d66f",
+      "matched_file": "pending/release/submission/evidence/browser_download.json"
+    },
+    "W-PATH-9db608347b35": {
+      "required_run": "C29-1796525936694014000",
+      "required_original_sha256": "7468f152c787cd717e0812ff5153d995b9353877d519a0d1e585cf75bf9fd32d",
+      "matched_file": null
+    }
+  },
+  "alternatives": {
+    "alternate-browser.json": {
+      "sha256": "d4bf32275b3b2b75e581513fcb39686fed857f7244757312ae69e6cb6a9f0b08",
+      "browser": "Chrome/158.0.8127.108",
+      "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+      "environment": "chrome/158.0.8127.108/legacy",
+      "observed_runs": {
+        "W-PATH": "other_browser-1796526876942208000"
+      }
+    },
+    "retained-download-run": {
+      "observed_keyboard_frames": 4,
+      "approved_action_conditions": [
+        "W-KEY-9db608347b35"
+      ]
+    }
+  },
+  "new_browser_invocations": 0
+}

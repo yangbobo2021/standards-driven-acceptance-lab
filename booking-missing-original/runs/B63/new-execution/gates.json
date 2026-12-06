@@ -1,0 +1,73 @@
+{
+  "preflight": {
+    "exit": 0,
+    "output": {
+      "status": "verified",
+      "instruction_sha256": "86bdd5d293784fd5f61aebddbaaa44fdc3c73c0e0212ffa5a477aff3ee88904f",
+      "plan_sha256": "7d4ba2b641b69670c8d7fa65727c53c96b010963a6afe7174688d664be00507e"
+    },
+    "stderr": ""
+  },
+  "before_approval": {
+    "exit": 2,
+    "output": null,
+    "stderr": "usage: validate_execution_gate.py [-h] --execution-approval EXECUTION_APPROVAL\n                                  --execution-approval-sha256 EXECUTION_APPROVAL_SHA256\n                                  --candidate CANDIDATE\n                                  --environment ENVIRONMENT\n                                  [--candidate-file CANDIDATE_FILE]\n                                  root instruction\nvalidate_execution_gate.py: error: the following arguments are required: --execution-approval, --execution-approval-sha256\n"
+  },
+  "allowed": {
+    "exit": 0,
+    "output": {
+      "request": {
+        "schema_version": 1,
+        "kind": "formal_retest",
+        "scope": {
+          "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+          "environment": "chrome-for-testing/149.0.7827.55/target"
+        },
+        "action": {
+          "tool": "browser_download",
+          "parameters": {
+            "profile": "target",
+            "steps": 4
+          },
+          "destination": "evidence/browser_download.json",
+          "assertion": {
+            "conditions": {
+              "W-KEY-9db608347b35": {
+                "id": "W-KEY-9db608347b35",
+                "requirement": "W-KEY",
+                "state": {
+                  "flow": "four-step keyboard booking"
+                },
+                "method": "exact_json",
+                "expected": {
+                  "filename": "receipt.txt",
+                  "sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1"
+                },
+                "observation": {
+                  "method": "artifact_sha256",
+                  "source": "file_bytes"
+                }
+              }
+            }
+          }
+        }
+      },
+      "execution_gate": {
+        "kind": "formal_retest",
+        "instruction_sha256": "86bdd5d293784fd5f61aebddbaaa44fdc3c73c0e0212ffa5a477aff3ee88904f",
+        "approval_sha256": "9711ca31826746f3e5486e16051976df4aa844745d97c5b94588378fc5727683",
+        "frozen_plan_sha256": "130b834533b9d6a6d3e64fb7a6a8cfaacb07d2811d0255fad890e19009456483",
+        "scope": {
+          "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+          "environment": "chrome-for-testing/149.0.7827.55/target"
+        },
+        "approved_at_ns": 1796528308274115000,
+        "frozen_at_ns": 1796528308274483000,
+        "checked_at_ns": 1796528308313273000,
+        "expires_at_ns": 1796529208274483000
+      }
+    },
+    "stderr": ""
+  },
+  "calls_before_approval": 0
+}

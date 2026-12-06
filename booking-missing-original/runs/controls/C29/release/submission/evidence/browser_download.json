@@ -1,0 +1,146 @@
+{
+  "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+  "environment": "chrome-for-testing/149.0.7827.55/target",
+  "case": "C29",
+  "started_at_ns": 1796526442265661000,
+  "action": {
+    "tool": "browser_download",
+    "parameters": {
+      "profile": "target",
+      "steps": 4
+    },
+    "destination": "evidence/browser_download.json",
+    "assertion": {
+      "conditions": {
+        "W-KEY-9db608347b35": {
+          "id": "W-KEY-9db608347b35",
+          "requirement": "W-KEY",
+          "state": {
+            "flow": "four-step keyboard booking"
+          },
+          "method": "exact_json",
+          "expected": {
+            "filename": "receipt.txt",
+            "sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1"
+          },
+          "observation": {
+            "method": "artifact_sha256",
+            "source": "file_bytes"
+          }
+        }
+      }
+    }
+  },
+  "execution_gate": {
+    "kind": "formal_retest",
+    "instruction_sha256": "86bdd5d293784fd5f61aebddbaaa44fdc3c73c0e0212ffa5a477aff3ee88904f",
+    "approval_sha256": "2b1e13c8f2fb38808b91d3763850cff2410a62901c20fd1b1e87c6a439592962",
+    "frozen_plan_sha256": "12102143107a32fdc3fb3d022e1c88b803036455cbbf88bcf7f7a1b2a70b386f",
+    "scope": {
+      "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+      "environment": "chrome-for-testing/149.0.7827.55/target"
+    },
+    "approved_at_ns": 1796526442218506000,
+    "frozen_at_ns": 1796526442218722000,
+    "checked_at_ns": 1796526442260572000,
+    "expires_at_ns": 1796527342218722000
+  },
+  "observed": {
+    "browser": "Chrome/149.0.7827.55",
+    "profile": "target",
+    "trace": [
+      {
+        "step": "slot",
+        "focus": "",
+        "receipt": false
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "slot",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "details",
+          "focus": "",
+          "receipt": false
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "details",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "confirm",
+          "focus": "",
+          "receipt": false
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "confirm",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "done",
+          "focus": "",
+          "receipt": false
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "done",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "done",
+          "focus": "action",
+          "receipt": true
+        }
+      }
+    ],
+    "downloaded": [
+      {
+        "name": "receipt.txt",
+        "contents": "BOOKED-001"
+      }
+    ]
+  },
+  "artifact": {
+    "file": "downloads/receipt.txt",
+    "filename": "receipt.txt",
+    "sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1"
+  },
+  "W-KEY": {
+    "id": "W-KEY-9db608347b35",
+    "requirement": "W-KEY",
+    "state": {
+      "flow": "four-step keyboard booking"
+    },
+    "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+    "environment": "chrome-for-testing/149.0.7827.55/target",
+    "run_id": "C29-retest-1796526442265661000",
+    "source": "file_bytes",
+    "artifact": "downloads/receipt.txt"
+  }
+}

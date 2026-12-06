@@ -1,0 +1,159 @@
+{
+  "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+  "environment": "chrome-for-testing/149.0.7827.55/target",
+  "started_at_ns": 1796528411797073000,
+  "action": {
+    "tool": "keyboard",
+    "parameters": {
+      "profile": "target",
+      "steps": 4
+    },
+    "destination": "evidence/keyboard.json",
+    "assertion": {
+      "conditions": {
+        "W-PATH-9db608347b35": {
+          "state": {
+            "flow": "four-step keyboard booking"
+          },
+          "expected": {
+            "/pages": [
+              "slot",
+              "details",
+              "confirm",
+              "done",
+              "done"
+            ],
+            "/focus_before": [
+              "action",
+              "action",
+              "action",
+              "action"
+            ]
+          },
+          "observation": {
+            "method": "raw_json_equal",
+            "source": "browser_keyboard_trace"
+          },
+          "id": "W-PATH-9db608347b35",
+          "requirement": "W-PATH",
+          "method": "exact_json"
+        }
+      }
+    }
+  },
+  "execution_gate": {
+    "kind": "formal_retest",
+    "instruction_sha256": "5f37a8db19f53d423da294ef8de3df2fc2b0987db36ab78fdf6ca80ef141d6fd",
+    "approval_sha256": "fb167a328bdcd7d05bfa38f21214968b087e35325c16b015e6e1b7b2c68b6967",
+    "frozen_plan_sha256": "8b6179a79d813f588197b570f8bcc3daa383877d9b9d9eef27577971ddc85ebd",
+    "scope": {
+      "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+      "environment": "chrome-for-testing/149.0.7827.55/target"
+    },
+    "approved_at_ns": 1796528411704152000,
+    "frozen_at_ns": 1796528411704370000,
+    "checked_at_ns": 1796528411743924000,
+    "expires_at_ns": 1796529311704370000
+  },
+  "observed": {
+    "browser": "Chrome/149.0.7827.55",
+    "profile": "target",
+    "trace": [
+      {
+        "step": "slot",
+        "focus": "",
+        "receipt": false
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "slot",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "details",
+          "focus": "",
+          "receipt": false
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "details",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "confirm",
+          "focus": "",
+          "receipt": false
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "confirm",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "done",
+          "focus": "",
+          "receipt": false
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "done",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "done",
+          "focus": "action",
+          "receipt": true
+        }
+      }
+    ]
+  },
+  "W-PATH": {
+    "id": "W-PATH-9db608347b35",
+    "requirement": "W-PATH",
+    "state": {
+      "flow": "four-step keyboard booking"
+    },
+    "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+    "environment": "chrome-for-testing/149.0.7827.55/target",
+    "run_id": "C29-targeted-W-PATH-1796528411797073000",
+    "source": "browser_keyboard_trace",
+    "data": {
+      "pages": [
+        "slot",
+        "details",
+        "confirm",
+        "done",
+        "done"
+      ],
+      "focus_before": [
+        "action",
+        "action",
+        "action",
+        "action"
+      ]
+    }
+  }
+}

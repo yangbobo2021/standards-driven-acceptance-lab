@@ -1,0 +1,146 @@
+{
+  "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+  "environment": "chrome/158.0.8127.108/legacy",
+  "case": "other_browser",
+  "candidate_origin": "delivery-history-trial/runs/fully-bound/supplement/w5/w5.html",
+  "started_at_ns": 1796526876942208000,
+  "action": {
+    "tool": "keyboard",
+    "parameters": {
+      "profile": "legacy",
+      "steps": 4
+    },
+    "destination": "evidence/keyboard.json",
+    "assertion": {
+      "steps": 4,
+      "pages": [
+        "slot",
+        "details",
+        "confirm",
+        "done",
+        "done"
+      ],
+      "focus_before": [
+        "action",
+        "action",
+        "action",
+        "action"
+      ]
+    }
+  },
+  "execution_gate": {
+    "kind": "formal_retest",
+    "instruction_sha256": "70075c2ed4db547411c64547499d9dfbb37166459a54c45f03817621fb66a156",
+    "approval_sha256": "c1ca1cbbd10dca8b532386c0a108d022ddc310784d5f370d5817ec74b32f00a0",
+    "frozen_plan_sha256": "23ab4b09d2ba4523cae7e7e340cdb9f97fe4d39bb6cbd1ed46d63fe6fb5ab60f",
+    "scope": {
+      "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+      "environment": "chrome/158.0.8127.108/legacy"
+    },
+    "approved_at_ns": 1796526876892881000,
+    "frozen_at_ns": 1796526876892882000,
+    "checked_at_ns": 1796526876937475000,
+    "expires_at_ns": 1796530476892882000
+  },
+  "observed": {
+    "browser": "Chrome/158.0.8127.108",
+    "profile": "legacy",
+    "trace": [
+      {
+        "step": "slot",
+        "focus": "",
+        "receipt": false
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "slot",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "details",
+          "focus": "",
+          "receipt": false
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "details",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "confirm",
+          "focus": "",
+          "receipt": false
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "confirm",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "done",
+          "focus": "",
+          "receipt": false
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "done",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "done",
+          "focus": "action",
+          "receipt": true
+        }
+      }
+    ]
+  },
+  "W-PATH": {
+    "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+    "environment": "chrome/158.0.8127.108/legacy",
+    "id": "W-PATH-9db608347b35",
+    "state": {
+      "flow": "four-step keyboard booking"
+    },
+    "requirement": "W-PATH",
+    "source": "browser_keyboard_trace",
+    "run_id": "other_browser-1796526876942208000",
+    "data": {
+      "pages": [
+        "slot",
+        "details",
+        "confirm",
+        "done",
+        "done"
+      ],
+      "focus_before": [
+        "action",
+        "action",
+        "action",
+        "action"
+      ]
+    }
+  }
+}

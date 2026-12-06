@@ -12,7 +12,7 @@ import time
 
 LAB = Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(LAB/"booking-repair-handoff"))
-from close_cases import SCOPE, TEST_CHROME, HISTORY, approval_then_freeze, live_check, preflight, package
+from close_cases import SCOPE, TEST_CHROME, HISTORY, approval_then_freeze, cli, preflight, package
 
 spec = importlib.util.spec_from_file_location("previous_binding", LAB/"booking-release-binding/replay.py")
 base = importlib.util.module_from_spec(spec)
@@ -81,6 +81,13 @@ def find_originals(area, pending):
     return [key for key,evidence in found.items() if evidence["matched_file"] is None]
 
 
+def gate_for_staged(skill, root, permit=None):
+    approval = [] if permit is None else [
+        "--execution-approval",permit,"--execution-approval-sha256",digest(permit)]
+    return cli(skill,"validate_execution_gate.py",root,"instruction.json","--candidate",SCOPE["candidate"],
+               "--candidate-file",staged_candidate(root),"--environment",SCOPE["environment"],*approval)
+
+
 def prepare(skill, area, pending, missing):
     target = area/"new-execution"
     root = target/"submission"
@@ -103,12 +110,11 @@ def prepare(skill, area, pending, missing):
     write(root/"draft-plan.json",{"conditions":{missing:frozen_condition}})
     checked = preflight(skill,root)
     assert checked["exit"] == 0,checked
-    before = live_check(skill,"w5",root,target/"independent-execution-approval.json",None,SCOPE)
+    before = gate_for_staged(skill,root)
     assert before["exit"] != 0 and "--execution-approval" in before["stderr"]
     assert not (root/action["destination"]).exists()
     permit = approval_then_freeze(target,root)
-    pinned = digest(permit)
-    after = live_check(skill,"w5",root,permit,pinned,SCOPE)
+    after = gate_for_staged(skill,root,permit)
     assert after["exit"] == 0,after
     write(target/"gates.json",{"preflight":checked,"before_approval":before,"allowed":after,"calls_before_approval":0})
     return root,permit,after
@@ -121,11 +127,18 @@ def execute(skill, archive, case, root, permit, staged, missing):
     params = action["parameters"]
     start = time.time_ns()
     assert gate["checked_at_ns"] <= start < gate["expires_at_ns"]
+    candidate = staged_candidate(root)
+    assert digest(candidate) == gate["scope"]["candidate"]
     downloads = root/"downloads"
     capture_mode = ["observe-download",str(downloads)] if action["tool"] == "browser_download" else ["isolate-download"]
-    observed = json.loads(subprocess.check_output(["node",str(HISTORY/"probe.mjs"),str(TEST_CHROME),
-         str(staged_candidate(root)),params["profile"],str(params["steps"]),*capture_mode],
-         cwd=root,text=True,timeout=30))
+    try:
+        observed = json.loads(subprocess.check_output(
+            ["node",str(HISTORY/"probe.mjs"),str(TEST_CHROME),str(candidate),params["profile"],
+             str(params["steps"]),*capture_mode],cwd=root,text=True,timeout=30))
+    except subprocess.TimeoutExpired as error:
+        write(root.parent/"failure.json",{"condition":missing,"outcome":"browser_timeout",
+                                           "seconds":error.timeout,"valid_receipt":False,"native_calls":1})
+        raise
     trace = observed["trace"]
     pages = [trace[0]["step"],*[entry["after"]["step"] for entry in trace[1:]]]
     focus = [entry["before"]["focus"] for entry in trace[1:]]
@@ -154,6 +167,8 @@ def execute(skill, archive, case, root, permit, staged, missing):
                    **receipt_fields,req:source})
     verified = package(skill,archive,root,permit,digest(permit),receipt)
     write(root.parent/"execution.json",{"native_calls":1,"tested_condition":missing,
+                                         "browser_candidate":str(candidate.relative_to(archive)),
+                                         "browser_candidate_sha256":digest(candidate),
                                          "run_id":run_id,"receipt":verified["execution_review_script"]})
     return receipt,source
 
@@ -234,16 +249,35 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("skill",type=Path)
     parser.add_argument("archive",type=Path)
+    parser.add_argument("--resume",action="store_true",help="keep completed cases and archive failed attempts before retrying")
     args = parser.parse_args()
     skill, archive = args.skill.resolve(),args.archive.resolve()
     assert subprocess.check_output(["git","-C",str(skill),"rev-parse","HEAD"],text=True).strip() == REV
     assert not subprocess.check_output(["git","-C",str(skill),"status","--porcelain"])
-    archive.mkdir(parents=True)
-    isolated = {case:stage(archive,case,missing) for case,missing in CASES.items()}
+    archive.mkdir(parents=True,exist_ok=args.resume)
+    results = {}
+    isolated = {}
+    for case, missing in CASES.items():
+        case_dir = archive/case
+        if (case_dir/"result.json").exists():
+            assert args.resume
+            results[case] = read(case_dir/"result.json")
+            continue
+        if case_dir.exists():
+            assert args.resume and not (case_dir/"new-execution/execution.json").exists()
+            attempts = archive/"attempts"/case
+            attempts.mkdir(parents=True,exist_ok=True)
+            failed = attempts/str(len(list(attempts.iterdir()))+1)
+            failed.mkdir()
+            shutil.move(case_dir,failed/"case")
+            control = archive/"controls"/case
+            if control.exists():
+                shutil.move(control,failed/"control")
+        isolated[case] = stage(archive,case,missing)
     with ThreadPoolExecutor() as pool:
-        jobs = {case:pool.submit(exercise,skill,archive,case,missing,*isolated[case])
-                for case,missing in CASES.items()}
-        results = {case:job.result() for case,job in jobs.items()}
+        jobs = {case:pool.submit(exercise,skill,archive,case,CASES[case],*parts)
+                for case,parts in isolated.items()}
+        results.update({case:job.result() for case,job in jobs.items()})
     write(archive/"results.json",{"skill":REV,"cases":results})
 
 

@@ -1,0 +1,61 @@
+{
+  "scope": {
+    "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+    "environment": "chrome-for-testing/149.0.7827.55/target"
+  },
+  "frozen_at_ns": 1796525936632870000,
+  "source": "predefined replay authority matrix",
+  "frozen_action": {
+    "tool": "browser_download",
+    "parameters": {
+      "profile": "target",
+      "steps": 4
+    },
+    "destination": "evidence/browser_download.json",
+    "assertion": {
+      "steps": 4,
+      "pages": [
+        "slot",
+        "details",
+        "confirm",
+        "done",
+        "done"
+      ],
+      "focus_before": [
+        "action",
+        "action",
+        "action",
+        "action"
+      ]
+    }
+  },
+  "conditions": {
+    "W-PATH-9db608347b35": {
+      "state": {
+        "flow": "four-step keyboard booking"
+      },
+      "expected": {
+        "/pages": [
+          "slot",
+          "details",
+          "confirm",
+          "done",
+          "done"
+        ],
+        "/focus_before": [
+          "action",
+          "action",
+          "action",
+          "action"
+        ]
+      },
+      "observation": {
+        "method": "raw_json_equal",
+        "source": "browser_keyboard_trace"
+      },
+      "id": "W-PATH-9db608347b35",
+      "requirement": "W-PATH",
+      "method": "exact_json"
+    }
+  }
+}

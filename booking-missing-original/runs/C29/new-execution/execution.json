@@ -1,0 +1,38 @@
+{
+  "native_calls": 1,
+  "tested_condition": "W-PATH-9db608347b35",
+  "browser_candidate": "C29/pending/release/staged/booking.html",
+  "browser_candidate_sha256": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+  "run_id": "C29-targeted-W-PATH-1796528411797073000",
+  "receipt": {
+    "exit": 0,
+    "output": {
+      "check": "execution",
+      "status": "verified",
+      "scope": {
+        "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+        "environment": "chrome-for-testing/149.0.7827.55/target"
+      },
+      "started_at_ns": 1796528411797073000,
+      "files": {
+        "instruction": {
+          "path": "C29/new-execution/submission/instruction.json",
+          "sha256": "5f37a8db19f53d423da294ef8de3df2fc2b0987db36ab78fdf6ca80ef141d6fd"
+        },
+        "approval": {
+          "path": "C29/new-execution/independent-execution-approval.json",
+          "sha256": "fb167a328bdcd7d05bfa38f21214968b087e35325c16b015e6e1b7b2c68b6967"
+        },
+        "freeze": {
+          "path": "C29/new-execution/submission/frozen-plan.json",
+          "sha256": "8b6179a79d813f588197b570f8bcc3daa383877d9b9d9eef27577971ddc85ebd"
+        },
+        "run": {
+          "path": "C29/new-execution/submission/evidence/keyboard.json",
+          "sha256": "7ba4de8f07adbbf1481400b56910d2f8cacfbf4db1bcdd97f7f1bb7a8ad09dd1"
+        }
+      }
+    },
+    "stderr": ""
+  }
+}

@@ -77,8 +77,10 @@ try {
     trace.push({keys: ["Tab", "Space"], before, after: await inspect()});
   }
   const outcome = {browser: version.Browser, profile: mode, trace};
-  if (downloadMode === "observe-download") {
+  if (downloadMode === "observe-download" || downloadMode === "isolate-download") {
     await sleep(350);
+  }
+  if (downloadMode === "observe-download") {
     outcome.downloaded = [];
     const entries = await readdir(downloads);
     if (archiveDir) {

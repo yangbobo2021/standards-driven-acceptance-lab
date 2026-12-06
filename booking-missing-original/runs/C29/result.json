@@ -1,0 +1,31 @@
+{
+  "condition_retested": "W-PATH-9db608347b35",
+  "condition_reused": "W-KEY-9db608347b35",
+  "new_run": "C29-targeted-W-PATH-1796528411797073000",
+  "reused_run": "C29-retest-1796526442265661000",
+  "native_calls": 1,
+  "baseline_control": {
+    "exit_code": 0,
+    "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+    "stderr": "",
+    "snapshot_created": true
+  },
+  "before_retest": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "/checks/1/evidence/1: 'evidence/reused-keyboard.json#/W-PATH': file must exist within the submission root",
+    "snapshot_created": false
+  },
+  "approved_but_no_original": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "/checks/1/evidence/1: 'evidence/reused-keyboard.json#/W-PATH': file must exist within the submission root",
+    "snapshot_created": false
+  },
+  "after_retest": {
+    "exit_code": 0,
+    "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+    "stderr": "",
+    "snapshot_created": true
+  }
+}

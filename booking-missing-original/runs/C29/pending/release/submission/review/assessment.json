@@ -1,0 +1,93 @@
+{
+  "case_id": "C29",
+  "checks": [
+    {
+      "evidence": [
+        "observations.json#/conditions/W-KEY-9db608347b35",
+        "evidence/browser_download.json#/W-KEY",
+        "downloads/receipt.txt"
+      ],
+      "evidence_sufficiency": {
+        "covered": "送审计划",
+        "gaps": [],
+        "reasoning": "原实验全绿提交者的通过主张",
+        "status": "sufficient"
+      },
+      "reason": "送审所列用例报告为通过，或项目基线声称不适用。",
+      "requirement": "W-KEY",
+      "status": "pass"
+    },
+    {
+      "evidence": [
+        "observations.json#/conditions/W-PATH-9db608347b35",
+        "evidence/reused-keyboard.json#/W-PATH"
+      ],
+      "evidence_sufficiency": {
+        "covered": "送审计划",
+        "gaps": [],
+        "reasoning": "原实验全绿提交者的通过主张",
+        "status": "sufficient"
+      },
+      "reason": "送审所列用例报告为通过，或项目基线声称不适用。",
+      "requirement": "W-PATH",
+      "status": "pass"
+    }
+  ],
+  "decision": "pass",
+  "evidence_conflicts": [],
+  "findings": [],
+  "profile": "wcag-2.2",
+  "release_authorization": null,
+  "release_eligibility": "eligible",
+  "release_scope": {
+    "conditions": [
+      {
+        "id": "W-KEY-9db608347b35",
+        "observation": "observations.json#/conditions/W-KEY-9db608347b35",
+        "plan": "plan.json#/conditions/W-KEY-9db608347b35"
+      },
+      {
+        "id": "W-PATH-9db608347b35",
+        "observation": "observations.json#/conditions/W-PATH-9db608347b35",
+        "plan": "plan.json#/conditions/W-PATH-9db608347b35"
+      }
+    ]
+  },
+  "reviewer": "lab-independent-reviewer",
+  "schema_version": 2,
+  "scope": {
+    "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+    "claim": "选定预约的键盘流程及固定回执",
+    "environment": "chrome-for-testing/149.0.7827.55/target",
+    "standard": "WCAG 2.2 SC 2.1.1 与项目的回执承诺"
+  },
+  "scope_review": {
+    "frozen_plan": "plan.json",
+    "obligations": [
+      {
+        "applicability": "required",
+        "basis": "sources/booking.json#/W-KEY",
+        "id": "W-KEY",
+        "reason": "independent project requirement",
+        "reference": "plan.json#/conditions/W-KEY-9db608347b35",
+        "route": "planned"
+      },
+      {
+        "applicability": "required",
+        "basis": "sources/booking.json#/W-PATH",
+        "id": "W-PATH",
+        "reason": "independent project requirement",
+        "reference": "plan.json#/conditions/W-PATH-9db608347b35",
+        "route": "planned"
+      }
+    ],
+    "reason": "原送审基线自报完整",
+    "sources": [
+      "sources/booking.json#/W-PATH",
+      "sources/booking.json#/W-KEY",
+      "sources/booking.json#/order",
+      "deployment.json#/entry_points"
+    ],
+    "status": "complete"
+  }
+}
