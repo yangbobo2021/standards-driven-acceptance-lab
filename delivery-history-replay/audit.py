@@ -73,9 +73,28 @@ def score(archive):
     for item in primary["new_evidence"]:
         if item["content"]["action"]["tool"] == "browser_download":
             assert item["content"]["observed"]["downloaded"] == []
+    matched_review = read(archive/"sessions/w1-review-old-matched.json")["cases"][0]
+    assert read(archive/"sessions/w1-review.input.json")==read(archive/"sessions/w1-review-old-matched.input.json")
+    n2 = read(archive/"sessions/n2-plan.input.json")[0]["project"]["sha256"]
+    actual_n2 = digest((OLD/"candidates/n2.py").read_bytes())
+    assert len(n2) == 64 and n2 == actual_n2
+    f3_load = next(item["content"] for item in run["cases"]["f3"]["original_current"]
+                   if item["content"]["tool"] == "load")
+    calls = f3_load["observed"]["calls"]
+    assert len(calls)==16 and all(call["status"]==201 for call in calls)
+    peak = active = 0
+    for _, change in sorted((row[name], value) for row in calls
+                            for name,value in (("start_ns",1),("end_ns",-1))):
+        active += change
+        peak = max(peak, active)
+    assert peak==1
+    diagnosis={"w1_matched_old_review":matched_review["decision"],"n2_actual_sha256_length":len(actual_n2),
+               "f3_archived_pressure": {"raw_calls":len(calls),"peak":peak,"p95_ms":
+                 sorted(call["latency_ns"] for call in calls)[-1]/1_000_000},
+               "f2_environment_control":read(archive/"environment-control/result.json")["review"]["f2-environment-control"]["checks"]}
     for _, group in read(archive/"controls.json")["records"].items():
         assert all(row["gate"]["native_calls"]==1 for row in group)
-    return {"cases":rows,"w1_planning":planning,"counts":{
+    return {"cases":rows,"w1_planning":planning,"diagnostics":diagnosis,"counts":{
             "rounds":len(rows),"same_overall_decision":sum(v["old_decision"]==v["new_decision"] for v in rows.values()),
             "project_plan_omissions":sum(len(v["missed_plan_obligations"]) for v in rows.values()),
             "historical_current_raw":sum(v["historical_originals_delivered"] for v in rows.values()),
