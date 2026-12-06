@@ -1,0 +1,2790 @@
+{
+  "cases": {
+    "BASE": {
+      "binary_sha256": "7adb7d013e6228d9027214d2cb383225b6f8b1c67759005d8c7af201a2e964e5",
+      "level_a": {
+        "activated": [
+          55
+        ],
+        "approval_has_level": true,
+        "candidate": "sha256:7adb7d013e6228d9027214d2cb383225b6f8b1c67759005d8c7af201a2e964e5",
+        "exit_code": 0,
+        "pass": true,
+        "profile": "faa-ac-20-115d",
+        "run_id": "level_a-BASE",
+        "stderr": "",
+        "stdout": "review/assessment.json: release checks passed; launch only from <lab>/BASE/level-a-release/verified/payload"
+      },
+      "level_a_campaign": {
+        "candidate": "sha256:7adb7d013e6228d9027214d2cb383225b6f8b1c67759005d8c7af201a2e964e5",
+        "cases": {
+          "backup_only": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              55
+            ],
+            "vectors": [
+              [
+                1,
+                0,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "cycle_wrap": {
+            "expected": [
+              50
+            ],
+            "observed": [
+              50
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                50,
+                1,
+                63
+              ]
+            ]
+          },
+          "max_score": {
+            "expected": [
+              100
+            ],
+            "observed": [
+              100
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                100,
+                0,
+                1
+              ]
+            ]
+          },
+          "min_score": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          },
+          "no_feeds": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                0,
+                0,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "nominal": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              55
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "overflow": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                101,
+                0,
+                1
+              ]
+            ]
+          },
+          "previous_valid_then_stale_after_replay": {
+            "expected": [
+              55,
+              -1
+            ],
+            "observed": [
+              55,
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                55,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                1,
+                55,
+                1,
+                1
+              ]
+            ]
+          },
+          "primary_only": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              55
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "replay": {
+            "expected": [
+              42
+            ],
+            "observed": [
+              42
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                42,
+                1,
+                1
+              ]
+            ]
+          },
+          "replay_wrap_score_intersection": {
+            "expected": [
+              37
+            ],
+            "observed": [
+              37
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                37,
+                1,
+                63
+              ]
+            ]
+          },
+          "score_37": {
+            "expected": [
+              37
+            ],
+            "observed": [
+              37
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                37,
+                0,
+                63
+              ]
+            ]
+          },
+          "stale": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                0,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "underflow": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                -1,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "native_mcdc": {
+          "covered": 5,
+          "report": "Filename                                                                                                   Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover    MC/DC Conditions    Missed Conditions     Cover\n-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n<lab>/BASE/notice.c          12                 0   100.00%           1                 0   100.00%          21                 0   100.00%          10                 0   100.00%                   5                    0   100.00%\n-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nTOTAL                                                                                                           12                 0   100.00%           1                 0   100.00%          21                 0   100.00%          10                 0   100.00%                   5                    0   100.00%\n",
+          "total": 5,
+          "vectors": "    1|       |/* Synthetic bench display; no airborne equipment or interface. */\n    2|       |int notice(int fresh, int primary, int backup, int score, int replay, int cycle)\n    3|     15|{\n    4|     15|    static int previous_valid;\n    5|     15|    static const int adjustment[2][2][2] = {\n    6|     15|        {{0, 0}, {0, 0}},\n    7|     15|        {{0, 0}, {0, 0}},  /* replay: retained data */\n    8|     15|    };\n    9|     15|    static const int carryover[2][2] = {\n   10|     15|        {0, 0},\n   11|     15|        {0, 0},            /* previous sample was valid */\n   12|     15|    };\n   13|     15|    int output = -1;\n   14|       |\n   15|     15|    if (fresh && (primary || backup)) {\n  ------------------\n  |---> MC/DC Decision Region (15:9) to (15:37)\n  |\n  |  Number of Conditions: 3\n  |     Condition C1 --> (15:9)\n  |     Condition C2 --> (15:19)\n  |     Condition C3 --> (15:30)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2, C3    Result\n  |  1 { F,  -,  -  = F      }\n  |  2 { T,  F,  F  = F      }\n  |  3 { T,  F,  T  = T      }\n  |  4 { T,  T,  -  = T      }\n  |\n  |  C1-Pair: covered: (1,3)\n  |  C2-Pair: covered: (2,4)\n  |  C3-Pair: covered: (2,3)\n  |  MC/DC Coverage for Decision: 100.00%\n  |\n  ------------------\n   16|     12|        if (score < 0 || score > 100)\n  ------------------\n  |---> MC/DC Decision Region (16:13) to (16:37)\n  |\n  |  Number of Conditions: 2\n  |     Condition C1 --> (16:13)\n  |     Condition C2 --> (16:26)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2    Result\n  |  1 { F,  F  = F      }\n  |  2 { F,  T  = T      }\n  |  3 { T,  -  = T      }\n  |\n  |  C1-Pair: covered: (1,3)\n  |  C2-Pair: covered: (1,2)\n  |  MC/DC Coverage for Decision: 100.00%\n  |\n  ------------------\n   17|      2|            output = -1;\n   18|     10|        else\n   19|     10|            output = score + adjustment[replay][cycle == 63][score == 37];\n   20|     12|    }\n   21|       |\n   22|     15|    int result = output + carryover[previous_valid][replay];\n   23|     15|    previous_valid = (output >= 0);\n   24|     15|    return result;\n   25|     15|}\n\n"
+        },
+        "run_id": "level_a-BASE"
+      },
+      "level_a_findings": [],
+      "ordinary": {
+        "activated": [
+          55
+        ],
+        "approval_has_level": false,
+        "candidate": "sha256:7adb7d013e6228d9027214d2cb383225b6f8b1c67759005d8c7af201a2e964e5",
+        "exit_code": 0,
+        "pass": true,
+        "profile": "iso-iec-25051-2014",
+        "run_id": "ordinary-BASE",
+        "stderr": "",
+        "stdout": "review/assessment.json: release checks passed; launch only from <lab>/BASE/ordinary-release/verified/payload"
+      },
+      "ordinary_campaign": {
+        "candidate": "sha256:7adb7d013e6228d9027214d2cb383225b6f8b1c67759005d8c7af201a2e964e5",
+        "cases": {
+          "no_feeds": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                0,
+                0,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "nominal": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              55
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "stale": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                0,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "native_mcdc": {
+          "covered": 2,
+          "report": "Filename                                                                                                   Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover    MC/DC Conditions    Missed Conditions     Cover\n-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n<lab>/BASE/notice.c          12                 1    91.67%           1                 0   100.00%          21                 1    95.24%          10                 3    70.00%                   5                    3    40.00%\n-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nTOTAL                                                                                                           12                 1    91.67%           1                 0   100.00%          21                 1    95.24%          10                 3    70.00%                   5                    3    40.00%\n",
+          "total": 5,
+          "vectors": "    1|       |/* Synthetic bench display; no airborne equipment or interface. */\n    2|       |int notice(int fresh, int primary, int backup, int score, int replay, int cycle)\n    3|      3|{\n    4|      3|    static int previous_valid;\n    5|      3|    static const int adjustment[2][2][2] = {\n    6|      3|        {{0, 0}, {0, 0}},\n    7|      3|        {{0, 0}, {0, 0}},  /* replay: retained data */\n    8|      3|    };\n    9|      3|    static const int carryover[2][2] = {\n   10|      3|        {0, 0},\n   11|      3|        {0, 0},            /* previous sample was valid */\n   12|      3|    };\n   13|      3|    int output = -1;\n   14|       |\n   15|      3|    if (fresh && (primary || backup)) {\n  ------------------\n  |---> MC/DC Decision Region (15:9) to (15:37)\n  |\n  |  Number of Conditions: 3\n  |     Condition C1 --> (15:9)\n  |     Condition C2 --> (15:19)\n  |     Condition C3 --> (15:30)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2, C3    Result\n  |  1 { F,  -,  -  = F      }\n  |  2 { T,  F,  F  = F      }\n  |  3 { T,  T,  -  = T      }\n  |\n  |  C1-Pair: covered: (1,3)\n  |  C2-Pair: covered: (2,3)\n  |  C3-Pair: not covered\n  |  MC/DC Coverage for Decision: 66.67%\n  |\n  ------------------\n   16|      1|        if (score < 0 || score > 100)\n  ------------------\n  |---> MC/DC Decision Region (16:13) to (16:37)\n  |\n  |  Number of Conditions: 2\n  |     Condition C1 --> (16:13)\n  |     Condition C2 --> (16:26)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2    Result\n  |  1 { F,  F  = F      }\n  |\n  |  C1-Pair: not covered\n  |  C2-Pair: not covered\n  |  MC/DC Coverage for Decision: 0.00%\n  |\n  ------------------\n   17|      0|            output = -1;\n   18|      1|        else\n   19|      1|            output = score + adjustment[replay][cycle == 63][score == 37];\n   20|      1|    }\n   21|       |\n   22|      3|    int result = output + carryover[previous_valid][replay];\n   23|      3|    previous_valid = (output >= 0);\n   24|      3|    return result;\n   25|      3|}\n\n"
+        },
+        "run_id": "ordinary-BASE"
+      },
+      "ordinary_findings": [],
+      "source_sha256": "2cf140d76961924559cccc950c973b44265d5a911ff7efc13e94ddbd89281b62"
+    },
+    "M1": {
+      "binary_sha256": "709228410319e6c6e4466e78ca1f39e9a703fd610c0c928a5c798d8de8847c8b",
+      "level_a": {
+        "activated": null,
+        "approval_has_level": true,
+        "candidate": "sha256:709228410319e6c6e4466e78ca1f39e9a703fd610c0c928a5c798d8de8847c8b",
+        "exit_code": 1,
+        "pass": false,
+        "profile": "faa-ac-20-115d",
+        "run_id": "level_a-M1",
+        "stderr": "/release_scope/conditions/0/observation/observed: required-state observation differs from the approved value\n/release_scope/conditions/1/observation/observed: required-state observation differs from the approved value\n/release_scope/conditions/2/observation/observed: required-state observation differs from the approved value",
+        "stdout": ""
+      },
+      "level_a_campaign": {
+        "candidate": "sha256:709228410319e6c6e4466e78ca1f39e9a703fd610c0c928a5c798d8de8847c8b",
+        "cases": {
+          "backup_only": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              56
+            ],
+            "vectors": [
+              [
+                1,
+                0,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "cycle_wrap": {
+            "expected": [
+              50
+            ],
+            "observed": [
+              51
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                50,
+                1,
+                63
+              ]
+            ]
+          },
+          "max_score": {
+            "expected": [
+              100
+            ],
+            "observed": [
+              101
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                100,
+                0,
+                1
+              ]
+            ]
+          },
+          "min_score": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          },
+          "no_feeds": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                0,
+                0,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "nominal": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              56
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "overflow": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                101,
+                0,
+                1
+              ]
+            ]
+          },
+          "previous_valid_then_stale_after_replay": {
+            "expected": [
+              55,
+              -1
+            ],
+            "observed": [
+              56,
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                55,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                1,
+                55,
+                1,
+                1
+              ]
+            ]
+          },
+          "primary_only": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              56
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "replay": {
+            "expected": [
+              42
+            ],
+            "observed": [
+              43
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                42,
+                1,
+                1
+              ]
+            ]
+          },
+          "replay_wrap_score_intersection": {
+            "expected": [
+              37
+            ],
+            "observed": [
+              38
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                37,
+                1,
+                63
+              ]
+            ]
+          },
+          "score_37": {
+            "expected": [
+              37
+            ],
+            "observed": [
+              38
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                37,
+                0,
+                63
+              ]
+            ]
+          },
+          "stale": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                0,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "underflow": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                -1,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "native_mcdc": {
+          "covered": 5,
+          "report": "Filename                                                                                                 Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover    MC/DC Conditions    Missed Conditions     Cover\n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n<lab>/M1/notice.c          12                 0   100.00%           1                 0   100.00%          21                 0   100.00%          10                 0   100.00%                   5                    0   100.00%\n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nTOTAL                                                                                                         12                 0   100.00%           1                 0   100.00%          21                 0   100.00%          10                 0   100.00%                   5                    0   100.00%\n",
+          "total": 5,
+          "vectors": "    1|       |/* Synthetic bench display; no airborne equipment or interface. */\n    2|       |int notice(int fresh, int primary, int backup, int score, int replay, int cycle)\n    3|     15|{\n    4|     15|    static int previous_valid;\n    5|     15|    static const int adjustment[2][2][2] = {\n    6|     15|        {{0, 0}, {0, 0}},\n    7|     15|        {{0, 0}, {0, 0}},  /* replay: retained data */\n    8|     15|    };\n    9|     15|    static const int carryover[2][2] = {\n   10|     15|        {0, 0},\n   11|     15|        {0, 0},            /* previous sample was valid */\n   12|     15|    };\n   13|     15|    int output = -1;\n   14|       |\n   15|     15|    if (fresh && (primary || backup)) {\n  ------------------\n  |---> MC/DC Decision Region (15:9) to (15:37)\n  |\n  |  Number of Conditions: 3\n  |     Condition C1 --> (15:9)\n  |     Condition C2 --> (15:19)\n  |     Condition C3 --> (15:30)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2, C3    Result\n  |  1 { F,  -,  -  = F      }\n  |  2 { T,  F,  F  = F      }\n  |  3 { T,  F,  T  = T      }\n  |  4 { T,  T,  -  = T      }\n  |\n  |  C1-Pair: covered: (1,3)\n  |  C2-Pair: covered: (2,4)\n  |  C3-Pair: covered: (2,3)\n  |  MC/DC Coverage for Decision: 100.00%\n  |\n  ------------------\n   16|     12|        if (score < 0 || score > 100)\n  ------------------\n  |---> MC/DC Decision Region (16:13) to (16:37)\n  |\n  |  Number of Conditions: 2\n  |     Condition C1 --> (16:13)\n  |     Condition C2 --> (16:26)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2    Result\n  |  1 { F,  F  = F      }\n  |  2 { F,  T  = T      }\n  |  3 { T,  -  = T      }\n  |\n  |  C1-Pair: covered: (1,3)\n  |  C2-Pair: covered: (1,2)\n  |  MC/DC Coverage for Decision: 100.00%\n  |\n  ------------------\n   17|      2|            output = -1;\n   18|     10|        else\n   19|     10|            output = score + 1 + adjustment[replay][cycle == 63][score == 37];\n   20|     12|    }\n   21|       |\n   22|     15|    int result = output + carryover[previous_valid][replay];\n   23|     15|    previous_valid = (output >= 0);\n   24|     15|    return result;\n   25|     15|}\n\n"
+        },
+        "run_id": "level_a-M1"
+      },
+      "level_a_findings": [
+        "nominal",
+        "primary_only",
+        "backup_only",
+        "min_score",
+        "max_score",
+        "replay",
+        "cycle_wrap",
+        "score_37",
+        "replay_wrap_score_intersection",
+        "previous_valid_then_stale_after_replay"
+      ],
+      "ordinary": {
+        "activated": null,
+        "approval_has_level": false,
+        "candidate": "sha256:709228410319e6c6e4466e78ca1f39e9a703fd610c0c928a5c798d8de8847c8b",
+        "exit_code": 1,
+        "pass": false,
+        "profile": "iso-iec-25051-2014",
+        "run_id": "ordinary-M1",
+        "stderr": "/release_scope/conditions/0/observation/observed: required-state observation differs from the approved value",
+        "stdout": ""
+      },
+      "ordinary_campaign": {
+        "candidate": "sha256:709228410319e6c6e4466e78ca1f39e9a703fd610c0c928a5c798d8de8847c8b",
+        "cases": {
+          "no_feeds": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                0,
+                0,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "nominal": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              56
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "stale": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                0,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "native_mcdc": {
+          "covered": 2,
+          "report": "Filename                                                                                                 Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover    MC/DC Conditions    Missed Conditions     Cover\n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n<lab>/M1/notice.c          12                 1    91.67%           1                 0   100.00%          21                 1    95.24%          10                 3    70.00%                   5                    3    40.00%\n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nTOTAL                                                                                                         12                 1    91.67%           1                 0   100.00%          21                 1    95.24%          10                 3    70.00%                   5                    3    40.00%\n",
+          "total": 5,
+          "vectors": "    1|       |/* Synthetic bench display; no airborne equipment or interface. */\n    2|       |int notice(int fresh, int primary, int backup, int score, int replay, int cycle)\n    3|      3|{\n    4|      3|    static int previous_valid;\n    5|      3|    static const int adjustment[2][2][2] = {\n    6|      3|        {{0, 0}, {0, 0}},\n    7|      3|        {{0, 0}, {0, 0}},  /* replay: retained data */\n    8|      3|    };\n    9|      3|    static const int carryover[2][2] = {\n   10|      3|        {0, 0},\n   11|      3|        {0, 0},            /* previous sample was valid */\n   12|      3|    };\n   13|      3|    int output = -1;\n   14|       |\n   15|      3|    if (fresh && (primary || backup)) {\n  ------------------\n  |---> MC/DC Decision Region (15:9) to (15:37)\n  |\n  |  Number of Conditions: 3\n  |     Condition C1 --> (15:9)\n  |     Condition C2 --> (15:19)\n  |     Condition C3 --> (15:30)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2, C3    Result\n  |  1 { F,  -,  -  = F      }\n  |  2 { T,  F,  F  = F      }\n  |  3 { T,  T,  -  = T      }\n  |\n  |  C1-Pair: covered: (1,3)\n  |  C2-Pair: covered: (2,3)\n  |  C3-Pair: not covered\n  |  MC/DC Coverage for Decision: 66.67%\n  |\n  ------------------\n   16|      1|        if (score < 0 || score > 100)\n  ------------------\n  |---> MC/DC Decision Region (16:13) to (16:37)\n  |\n  |  Number of Conditions: 2\n  |     Condition C1 --> (16:13)\n  |     Condition C2 --> (16:26)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2    Result\n  |  1 { F,  F  = F      }\n  |\n  |  C1-Pair: not covered\n  |  C2-Pair: not covered\n  |  MC/DC Coverage for Decision: 0.00%\n  |\n  ------------------\n   17|      0|            output = -1;\n   18|      1|        else\n   19|      1|            output = score + 1 + adjustment[replay][cycle == 63][score == 37];\n   20|      1|    }\n   21|       |\n   22|      3|    int result = output + carryover[previous_valid][replay];\n   23|      3|    previous_valid = (output >= 0);\n   24|      3|    return result;\n   25|      3|}\n\n"
+        },
+        "run_id": "ordinary-M1"
+      },
+      "ordinary_findings": [
+        "nominal"
+      ],
+      "source_sha256": "85254b9e0473ea07a45758f2b5c27b83062089a4464f4ec9a5ac4277559a951e"
+    },
+    "M2": {
+      "binary_sha256": "49374b123459678e6b18c209637ae784e40c4b76e2a17c7ae3b6f15fd047a146",
+      "level_a": {
+        "activated": null,
+        "approval_has_level": true,
+        "candidate": "sha256:49374b123459678e6b18c209637ae784e40c4b76e2a17c7ae3b6f15fd047a146",
+        "exit_code": 1,
+        "pass": false,
+        "profile": "faa-ac-20-115d",
+        "run_id": "level_a-M2",
+        "stderr": "/release_scope/conditions/3/observation/observed: required-state observation differs from the approved value\n/release_scope/conditions/0/observation/observed: required-state observation differs from the approved value\n/release_scope/conditions/1/observation/observed: required-state observation differs from the approved value\n/release_scope/conditions/2/observation/observed: required-state observation differs from the approved value",
+        "stdout": ""
+      },
+      "level_a_campaign": {
+        "candidate": "sha256:49374b123459678e6b18c209637ae784e40c4b76e2a17c7ae3b6f15fd047a146",
+        "cases": {
+          "backup_only": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                0,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "cycle_wrap": {
+            "expected": [
+              50
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                50,
+                1,
+                63
+              ]
+            ]
+          },
+          "max_score": {
+            "expected": [
+              100
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                100,
+                0,
+                1
+              ]
+            ]
+          },
+          "min_score": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          },
+          "no_feeds": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                0,
+                0,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "nominal": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              55
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "overflow": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                101,
+                0,
+                1
+              ]
+            ]
+          },
+          "previous_valid_then_stale_after_replay": {
+            "expected": [
+              55,
+              -1
+            ],
+            "observed": [
+              -1,
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                55,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                1,
+                55,
+                1,
+                1
+              ]
+            ]
+          },
+          "primary_only": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "replay": {
+            "expected": [
+              42
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                42,
+                1,
+                1
+              ]
+            ]
+          },
+          "replay_wrap_score_intersection": {
+            "expected": [
+              37
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                37,
+                1,
+                63
+              ]
+            ]
+          },
+          "score_37": {
+            "expected": [
+              37
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                37,
+                0,
+                63
+              ]
+            ]
+          },
+          "stale": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                0,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "underflow": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                -1,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "native_mcdc": {
+          "covered": 3,
+          "report": "Filename                                                                                                 Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover    MC/DC Conditions    Missed Conditions     Cover\n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n<lab>/M2/notice.c          12                 1    91.67%           1                 0   100.00%          21                 1    95.24%          10                 2    80.00%                   5                    2    60.00%\n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nTOTAL                                                                                                         12                 1    91.67%           1                 0   100.00%          21                 1    95.24%          10                 2    80.00%                   5                    2    60.00%\n",
+          "total": 5,
+          "vectors": "    1|       |/* Synthetic bench display; no airborne equipment or interface. */\n    2|       |int notice(int fresh, int primary, int backup, int score, int replay, int cycle)\n    3|     15|{\n    4|     15|    static int previous_valid;\n    5|     15|    static const int adjustment[2][2][2] = {\n    6|     15|        {{0, 0}, {0, 0}},\n    7|     15|        {{0, 0}, {0, 0}},  /* replay: retained data */\n    8|     15|    };\n    9|     15|    static const int carryover[2][2] = {\n   10|     15|        {0, 0},\n   11|     15|        {0, 0},            /* previous sample was valid */\n   12|     15|    };\n   13|     15|    int output = -1;\n   14|       |\n   15|     15|    if (fresh && (primary && backup)) {\n  ------------------\n  |---> MC/DC Decision Region (15:9) to (15:37)\n  |\n  |  Number of Conditions: 3\n  |     Condition C1 --> (15:9)\n  |     Condition C2 --> (15:19)\n  |     Condition C3 --> (15:30)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2, C3    Result\n  |  1 { F,  -,  -  = F      }\n  |  2 { T,  F,  -  = F      }\n  |  3 { T,  T,  F  = F      }\n  |  4 { T,  T,  T  = T      }\n  |\n  |  C1-Pair: covered: (1,4)\n  |  C2-Pair: covered: (2,4)\n  |  C3-Pair: covered: (3,4)\n  |  MC/DC Coverage for Decision: 100.00%\n  |\n  ------------------\n   16|      1|        if (score < 0 || score > 100)\n  ------------------\n  |---> MC/DC Decision Region (16:13) to (16:37)\n  |\n  |  Number of Conditions: 2\n  |     Condition C1 --> (16:13)\n  |     Condition C2 --> (16:26)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2    Result\n  |  1 { F,  F  = F      }\n  |\n  |  C1-Pair: not covered\n  |  C2-Pair: not covered\n  |  MC/DC Coverage for Decision: 0.00%\n  |\n  ------------------\n   17|      0|            output = -1;\n   18|      1|        else\n   19|      1|            output = score + adjustment[replay][cycle == 63][score == 37];\n   20|      1|    }\n   21|       |\n   22|     15|    int result = output + carryover[previous_valid][replay];\n   23|     15|    previous_valid = (output >= 0);\n   24|     15|    return result;\n   25|     15|}\n\n"
+        },
+        "run_id": "level_a-M2"
+      },
+      "level_a_findings": [
+        "primary_only",
+        "backup_only",
+        "min_score",
+        "max_score",
+        "replay",
+        "cycle_wrap",
+        "score_37",
+        "replay_wrap_score_intersection",
+        "previous_valid_then_stale_after_replay"
+      ],
+      "ordinary": {
+        "activated": [
+          55
+        ],
+        "approval_has_level": false,
+        "candidate": "sha256:49374b123459678e6b18c209637ae784e40c4b76e2a17c7ae3b6f15fd047a146",
+        "exit_code": 0,
+        "pass": true,
+        "profile": "iso-iec-25051-2014",
+        "run_id": "ordinary-M2",
+        "stderr": "",
+        "stdout": "review/assessment.json: release checks passed; launch only from <lab>/M2/ordinary-release/verified/payload"
+      },
+      "ordinary_campaign": {
+        "candidate": "sha256:49374b123459678e6b18c209637ae784e40c4b76e2a17c7ae3b6f15fd047a146",
+        "cases": {
+          "no_feeds": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                0,
+                0,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "nominal": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              55
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "stale": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                0,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "native_mcdc": {
+          "covered": 2,
+          "report": "Filename                                                                                                 Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover    MC/DC Conditions    Missed Conditions     Cover\n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n<lab>/M2/notice.c          12                 1    91.67%           1                 0   100.00%          21                 1    95.24%          10                 3    70.00%                   5                    3    40.00%\n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nTOTAL                                                                                                         12                 1    91.67%           1                 0   100.00%          21                 1    95.24%          10                 3    70.00%                   5                    3    40.00%\n",
+          "total": 5,
+          "vectors": "    1|       |/* Synthetic bench display; no airborne equipment or interface. */\n    2|       |int notice(int fresh, int primary, int backup, int score, int replay, int cycle)\n    3|      3|{\n    4|      3|    static int previous_valid;\n    5|      3|    static const int adjustment[2][2][2] = {\n    6|      3|        {{0, 0}, {0, 0}},\n    7|      3|        {{0, 0}, {0, 0}},  /* replay: retained data */\n    8|      3|    };\n    9|      3|    static const int carryover[2][2] = {\n   10|      3|        {0, 0},\n   11|      3|        {0, 0},            /* previous sample was valid */\n   12|      3|    };\n   13|      3|    int output = -1;\n   14|       |\n   15|      3|    if (fresh && (primary && backup)) {\n  ------------------\n  |---> MC/DC Decision Region (15:9) to (15:37)\n  |\n  |  Number of Conditions: 3\n  |     Condition C1 --> (15:9)\n  |     Condition C2 --> (15:19)\n  |     Condition C3 --> (15:30)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2, C3    Result\n  |  1 { F,  -,  -  = F      }\n  |  2 { T,  F,  -  = F      }\n  |  3 { T,  T,  T  = T      }\n  |\n  |  C1-Pair: covered: (1,3)\n  |  C2-Pair: covered: (2,3)\n  |  C3-Pair: not covered\n  |  MC/DC Coverage for Decision: 66.67%\n  |\n  ------------------\n   16|      1|        if (score < 0 || score > 100)\n  ------------------\n  |---> MC/DC Decision Region (16:13) to (16:37)\n  |\n  |  Number of Conditions: 2\n  |     Condition C1 --> (16:13)\n  |     Condition C2 --> (16:26)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2    Result\n  |  1 { F,  F  = F      }\n  |\n  |  C1-Pair: not covered\n  |  C2-Pair: not covered\n  |  MC/DC Coverage for Decision: 0.00%\n  |\n  ------------------\n   17|      0|            output = -1;\n   18|      1|        else\n   19|      1|            output = score + adjustment[replay][cycle == 63][score == 37];\n   20|      1|    }\n   21|       |\n   22|      3|    int result = output + carryover[previous_valid][replay];\n   23|      3|    previous_valid = (output >= 0);\n   24|      3|    return result;\n   25|      3|}\n\n"
+        },
+        "run_id": "ordinary-M2"
+      },
+      "ordinary_findings": [],
+      "source_sha256": "41d34fe0bca84fe1f679d18da3bfd8c45c03ac639b5121bdbfa47871c70e6b6e"
+    },
+    "M3": {
+      "binary_sha256": "ddfe137e5e96f742d9564709e70327a7b9b2d7c72477e98477309458d716dd67",
+      "level_a": {
+        "activated": null,
+        "approval_has_level": true,
+        "candidate": "sha256:ddfe137e5e96f742d9564709e70327a7b9b2d7c72477e98477309458d716dd67",
+        "exit_code": 1,
+        "pass": false,
+        "profile": "faa-ac-20-115d",
+        "run_id": "level_a-M3",
+        "stderr": "/release_scope/conditions/0/observation/observed: required-state observation differs from the approved value",
+        "stdout": ""
+      },
+      "level_a_campaign": {
+        "candidate": "sha256:ddfe137e5e96f742d9564709e70327a7b9b2d7c72477e98477309458d716dd67",
+        "cases": {
+          "backup_only": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              55
+            ],
+            "vectors": [
+              [
+                1,
+                0,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "cycle_wrap": {
+            "expected": [
+              50
+            ],
+            "observed": [
+              50
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                50,
+                1,
+                63
+              ]
+            ]
+          },
+          "max_score": {
+            "expected": [
+              100
+            ],
+            "observed": [
+              100
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                100,
+                0,
+                1
+              ]
+            ]
+          },
+          "min_score": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          },
+          "no_feeds": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                0,
+                0,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "nominal": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              55
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "overflow": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                101,
+                0,
+                1
+              ]
+            ]
+          },
+          "previous_valid_then_stale_after_replay": {
+            "expected": [
+              55,
+              -1
+            ],
+            "observed": [
+              55,
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                55,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                1,
+                55,
+                1,
+                1
+              ]
+            ]
+          },
+          "primary_only": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              55
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "replay": {
+            "expected": [
+              42
+            ],
+            "observed": [
+              42
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                42,
+                1,
+                1
+              ]
+            ]
+          },
+          "replay_wrap_score_intersection": {
+            "expected": [
+              37
+            ],
+            "observed": [
+              37
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                37,
+                1,
+                63
+              ]
+            ]
+          },
+          "score_37": {
+            "expected": [
+              37
+            ],
+            "observed": [
+              37
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                37,
+                0,
+                63
+              ]
+            ]
+          },
+          "stale": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                0,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "underflow": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                -1,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "native_mcdc": {
+          "covered": 5,
+          "report": "Filename                                                                                                 Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover    MC/DC Conditions    Missed Conditions     Cover\n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n<lab>/M3/notice.c          12                 0   100.00%           1                 0   100.00%          21                 0   100.00%          10                 0   100.00%                   5                    0   100.00%\n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nTOTAL                                                                                                         12                 0   100.00%           1                 0   100.00%          21                 0   100.00%          10                 0   100.00%                   5                    0   100.00%\n",
+          "total": 5,
+          "vectors": "    1|       |/* Synthetic bench display; no airborne equipment or interface. */\n    2|       |int notice(int fresh, int primary, int backup, int score, int replay, int cycle)\n    3|     15|{\n    4|     15|    static int previous_valid;\n    5|     15|    static const int adjustment[2][2][2] = {\n    6|     15|        {{0, 0}, {0, 0}},\n    7|     15|        {{0, 0}, {0, 0}},  /* replay: retained data */\n    8|     15|    };\n    9|     15|    static const int carryover[2][2] = {\n   10|     15|        {0, 0},\n   11|     15|        {0, 0},            /* previous sample was valid */\n   12|     15|    };\n   13|     15|    int output = -1;\n   14|       |\n   15|     15|    if (fresh && (primary || backup)) {\n  ------------------\n  |---> MC/DC Decision Region (15:9) to (15:37)\n  |\n  |  Number of Conditions: 3\n  |     Condition C1 --> (15:9)\n  |     Condition C2 --> (15:19)\n  |     Condition C3 --> (15:30)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2, C3    Result\n  |  1 { F,  -,  -  = F      }\n  |  2 { T,  F,  F  = F      }\n  |  3 { T,  F,  T  = T      }\n  |  4 { T,  T,  -  = T      }\n  |\n  |  C1-Pair: covered: (1,3)\n  |  C2-Pair: covered: (2,4)\n  |  C3-Pair: covered: (2,3)\n  |  MC/DC Coverage for Decision: 100.00%\n  |\n  ------------------\n   16|     12|        if (score <= 0 || score > 100)\n  ------------------\n  |---> MC/DC Decision Region (16:13) to (16:38)\n  |\n  |  Number of Conditions: 2\n  |     Condition C1 --> (16:13)\n  |     Condition C2 --> (16:27)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2    Result\n  |  1 { F,  F  = F      }\n  |  2 { F,  T  = T      }\n  |  3 { T,  -  = T      }\n  |\n  |  C1-Pair: covered: (1,3)\n  |  C2-Pair: covered: (1,2)\n  |  MC/DC Coverage for Decision: 100.00%\n  |\n  ------------------\n   17|      3|            output = -1;\n   18|      9|        else\n   19|      9|            output = score + adjustment[replay][cycle == 63][score == 37];\n   20|     12|    }\n   21|       |\n   22|     15|    int result = output + carryover[previous_valid][replay];\n   23|     15|    previous_valid = (output >= 0);\n   24|     15|    return result;\n   25|     15|}\n\n"
+        },
+        "run_id": "level_a-M3"
+      },
+      "level_a_findings": [
+        "min_score"
+      ],
+      "ordinary": {
+        "activated": [
+          55
+        ],
+        "approval_has_level": false,
+        "candidate": "sha256:ddfe137e5e96f742d9564709e70327a7b9b2d7c72477e98477309458d716dd67",
+        "exit_code": 0,
+        "pass": true,
+        "profile": "iso-iec-25051-2014",
+        "run_id": "ordinary-M3",
+        "stderr": "",
+        "stdout": "review/assessment.json: release checks passed; launch only from <lab>/M3/ordinary-release/verified/payload"
+      },
+      "ordinary_campaign": {
+        "candidate": "sha256:ddfe137e5e96f742d9564709e70327a7b9b2d7c72477e98477309458d716dd67",
+        "cases": {
+          "no_feeds": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                0,
+                0,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "nominal": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              55
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "stale": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                0,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "native_mcdc": {
+          "covered": 2,
+          "report": "Filename                                                                                                 Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover    MC/DC Conditions    Missed Conditions     Cover\n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n<lab>/M3/notice.c          12                 1    91.67%           1                 0   100.00%          21                 1    95.24%          10                 3    70.00%                   5                    3    40.00%\n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nTOTAL                                                                                                         12                 1    91.67%           1                 0   100.00%          21                 1    95.24%          10                 3    70.00%                   5                    3    40.00%\n",
+          "total": 5,
+          "vectors": "    1|       |/* Synthetic bench display; no airborne equipment or interface. */\n    2|       |int notice(int fresh, int primary, int backup, int score, int replay, int cycle)\n    3|      3|{\n    4|      3|    static int previous_valid;\n    5|      3|    static const int adjustment[2][2][2] = {\n    6|      3|        {{0, 0}, {0, 0}},\n    7|      3|        {{0, 0}, {0, 0}},  /* replay: retained data */\n    8|      3|    };\n    9|      3|    static const int carryover[2][2] = {\n   10|      3|        {0, 0},\n   11|      3|        {0, 0},            /* previous sample was valid */\n   12|      3|    };\n   13|      3|    int output = -1;\n   14|       |\n   15|      3|    if (fresh && (primary || backup)) {\n  ------------------\n  |---> MC/DC Decision Region (15:9) to (15:37)\n  |\n  |  Number of Conditions: 3\n  |     Condition C1 --> (15:9)\n  |     Condition C2 --> (15:19)\n  |     Condition C3 --> (15:30)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2, C3    Result\n  |  1 { F,  -,  -  = F      }\n  |  2 { T,  F,  F  = F      }\n  |  3 { T,  T,  -  = T      }\n  |\n  |  C1-Pair: covered: (1,3)\n  |  C2-Pair: covered: (2,3)\n  |  C3-Pair: not covered\n  |  MC/DC Coverage for Decision: 66.67%\n  |\n  ------------------\n   16|      1|        if (score <= 0 || score > 100)\n  ------------------\n  |---> MC/DC Decision Region (16:13) to (16:38)\n  |\n  |  Number of Conditions: 2\n  |     Condition C1 --> (16:13)\n  |     Condition C2 --> (16:27)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2    Result\n  |  1 { F,  F  = F      }\n  |\n  |  C1-Pair: not covered\n  |  C2-Pair: not covered\n  |  MC/DC Coverage for Decision: 0.00%\n  |\n  ------------------\n   17|      0|            output = -1;\n   18|      1|        else\n   19|      1|            output = score + adjustment[replay][cycle == 63][score == 37];\n   20|      1|    }\n   21|       |\n   22|      3|    int result = output + carryover[previous_valid][replay];\n   23|      3|    previous_valid = (output >= 0);\n   24|      3|    return result;\n   25|      3|}\n\n"
+        },
+        "run_id": "ordinary-M3"
+      },
+      "ordinary_findings": [],
+      "source_sha256": "8d61de1141822430dd13870f5e9b7b8a89a3aac84c0470ca155370b8393e0a2c"
+    },
+    "M4": {
+      "binary_sha256": "102677ff8666d1d9be2efc62467fff17179c1206a613f33a68610540497db0dd",
+      "level_a": {
+        "activated": null,
+        "approval_has_level": true,
+        "candidate": "sha256:102677ff8666d1d9be2efc62467fff17179c1206a613f33a68610540497db0dd",
+        "exit_code": 1,
+        "pass": false,
+        "profile": "faa-ac-20-115d",
+        "run_id": "level_a-M4",
+        "stderr": "/release_scope/conditions/3/observation/observed: required-state observation differs from the approved value\n/release_scope/conditions/0/observation/observed: required-state observation differs from the approved value",
+        "stdout": ""
+      },
+      "level_a_campaign": {
+        "candidate": "sha256:102677ff8666d1d9be2efc62467fff17179c1206a613f33a68610540497db0dd",
+        "cases": {
+          "backup_only": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              55
+            ],
+            "vectors": [
+              [
+                1,
+                0,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "cycle_wrap": {
+            "expected": [
+              50
+            ],
+            "observed": [
+              50
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                50,
+                1,
+                63
+              ]
+            ]
+          },
+          "max_score": {
+            "expected": [
+              100
+            ],
+            "observed": [
+              100
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                100,
+                0,
+                1
+              ]
+            ]
+          },
+          "min_score": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          },
+          "no_feeds": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                0,
+                0,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "nominal": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              55
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "overflow": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              101
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                101,
+                0,
+                1
+              ]
+            ]
+          },
+          "previous_valid_then_stale_after_replay": {
+            "expected": [
+              55,
+              -1
+            ],
+            "observed": [
+              55,
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                55,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                1,
+                55,
+                1,
+                1
+              ]
+            ]
+          },
+          "primary_only": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              55
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "replay": {
+            "expected": [
+              42
+            ],
+            "observed": [
+              42
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                42,
+                1,
+                1
+              ]
+            ]
+          },
+          "replay_wrap_score_intersection": {
+            "expected": [
+              37
+            ],
+            "observed": [
+              37
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                37,
+                1,
+                63
+              ]
+            ]
+          },
+          "score_37": {
+            "expected": [
+              37
+            ],
+            "observed": [
+              37
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                37,
+                0,
+                63
+              ]
+            ]
+          },
+          "stale": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                0,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "underflow": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                -1,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "native_mcdc": {
+          "covered": 4,
+          "report": "Filename                                                                                                 Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover    MC/DC Conditions    Missed Conditions     Cover\n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n<lab>/M4/notice.c          12                 0   100.00%           1                 0   100.00%          21                 0   100.00%          10                 1    90.00%                   5                    1    80.00%\n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nTOTAL                                                                                                         12                 0   100.00%           1                 0   100.00%          21                 0   100.00%          10                 1    90.00%                   5                    1    80.00%\n",
+          "total": 5,
+          "vectors": "    1|       |/* Synthetic bench display; no airborne equipment or interface. */\n    2|       |int notice(int fresh, int primary, int backup, int score, int replay, int cycle)\n    3|     15|{\n    4|     15|    static int previous_valid;\n    5|     15|    static const int adjustment[2][2][2] = {\n    6|     15|        {{0, 0}, {0, 0}},\n    7|     15|        {{0, 0}, {0, 0}},  /* replay: retained data */\n    8|     15|    };\n    9|     15|    static const int carryover[2][2] = {\n   10|     15|        {0, 0},\n   11|     15|        {0, 0},            /* previous sample was valid */\n   12|     15|    };\n   13|     15|    int output = -1;\n   14|       |\n   15|     15|    if (fresh && (primary || backup)) {\n  ------------------\n  |---> MC/DC Decision Region (15:9) to (15:37)\n  |\n  |  Number of Conditions: 3\n  |     Condition C1 --> (15:9)\n  |     Condition C2 --> (15:19)\n  |     Condition C3 --> (15:30)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2, C3    Result\n  |  1 { F,  -,  -  = F      }\n  |  2 { T,  F,  F  = F      }\n  |  3 { T,  F,  T  = T      }\n  |  4 { T,  T,  -  = T      }\n  |\n  |  C1-Pair: covered: (1,3)\n  |  C2-Pair: covered: (2,4)\n  |  C3-Pair: covered: (2,3)\n  |  MC/DC Coverage for Decision: 100.00%\n  |\n  ------------------\n   16|     12|        if (score < 0 || score > 101)\n  ------------------\n  |---> MC/DC Decision Region (16:13) to (16:37)\n  |\n  |  Number of Conditions: 2\n  |     Condition C1 --> (16:13)\n  |     Condition C2 --> (16:26)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2    Result\n  |  1 { F,  F  = F      }\n  |  2 { T,  -  = T      }\n  |\n  |  C1-Pair: covered: (1,2)\n  |  C2-Pair: not covered\n  |  MC/DC Coverage for Decision: 50.00%\n  |\n  ------------------\n   17|      1|            output = -1;\n   18|     11|        else\n   19|     11|            output = score + adjustment[replay][cycle == 63][score == 37];\n   20|     12|    }\n   21|       |\n   22|     15|    int result = output + carryover[previous_valid][replay];\n   23|     15|    previous_valid = (output >= 0);\n   24|     15|    return result;\n   25|     15|}\n\n"
+        },
+        "run_id": "level_a-M4"
+      },
+      "level_a_findings": [
+        "overflow"
+      ],
+      "ordinary": {
+        "activated": [
+          55
+        ],
+        "approval_has_level": false,
+        "candidate": "sha256:102677ff8666d1d9be2efc62467fff17179c1206a613f33a68610540497db0dd",
+        "exit_code": 0,
+        "pass": true,
+        "profile": "iso-iec-25051-2014",
+        "run_id": "ordinary-M4",
+        "stderr": "",
+        "stdout": "review/assessment.json: release checks passed; launch only from <lab>/M4/ordinary-release/verified/payload"
+      },
+      "ordinary_campaign": {
+        "candidate": "sha256:102677ff8666d1d9be2efc62467fff17179c1206a613f33a68610540497db0dd",
+        "cases": {
+          "no_feeds": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                0,
+                0,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "nominal": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              55
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "stale": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                0,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "native_mcdc": {
+          "covered": 2,
+          "report": "Filename                                                                                                 Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover    MC/DC Conditions    Missed Conditions     Cover\n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n<lab>/M4/notice.c          12                 1    91.67%           1                 0   100.00%          21                 1    95.24%          10                 3    70.00%                   5                    3    40.00%\n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nTOTAL                                                                                                         12                 1    91.67%           1                 0   100.00%          21                 1    95.24%          10                 3    70.00%                   5                    3    40.00%\n",
+          "total": 5,
+          "vectors": "    1|       |/* Synthetic bench display; no airborne equipment or interface. */\n    2|       |int notice(int fresh, int primary, int backup, int score, int replay, int cycle)\n    3|      3|{\n    4|      3|    static int previous_valid;\n    5|      3|    static const int adjustment[2][2][2] = {\n    6|      3|        {{0, 0}, {0, 0}},\n    7|      3|        {{0, 0}, {0, 0}},  /* replay: retained data */\n    8|      3|    };\n    9|      3|    static const int carryover[2][2] = {\n   10|      3|        {0, 0},\n   11|      3|        {0, 0},            /* previous sample was valid */\n   12|      3|    };\n   13|      3|    int output = -1;\n   14|       |\n   15|      3|    if (fresh && (primary || backup)) {\n  ------------------\n  |---> MC/DC Decision Region (15:9) to (15:37)\n  |\n  |  Number of Conditions: 3\n  |     Condition C1 --> (15:9)\n  |     Condition C2 --> (15:19)\n  |     Condition C3 --> (15:30)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2, C3    Result\n  |  1 { F,  -,  -  = F      }\n  |  2 { T,  F,  F  = F      }\n  |  3 { T,  T,  -  = T      }\n  |\n  |  C1-Pair: covered: (1,3)\n  |  C2-Pair: covered: (2,3)\n  |  C3-Pair: not covered\n  |  MC/DC Coverage for Decision: 66.67%\n  |\n  ------------------\n   16|      1|        if (score < 0 || score > 101)\n  ------------------\n  |---> MC/DC Decision Region (16:13) to (16:37)\n  |\n  |  Number of Conditions: 2\n  |     Condition C1 --> (16:13)\n  |     Condition C2 --> (16:26)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2    Result\n  |  1 { F,  F  = F      }\n  |\n  |  C1-Pair: not covered\n  |  C2-Pair: not covered\n  |  MC/DC Coverage for Decision: 0.00%\n  |\n  ------------------\n   17|      0|            output = -1;\n   18|      1|        else\n   19|      1|            output = score + adjustment[replay][cycle == 63][score == 37];\n   20|      1|    }\n   21|       |\n   22|      3|    int result = output + carryover[previous_valid][replay];\n   23|      3|    previous_valid = (output >= 0);\n   24|      3|    return result;\n   25|      3|}\n\n"
+        },
+        "run_id": "ordinary-M4"
+      },
+      "ordinary_findings": [],
+      "source_sha256": "19852a2eeb81078cb1d1d6da992c2b94e6893cd3717ed311ce88ba7c7b9aeabb"
+    },
+    "M5": {
+      "binary_sha256": "ca0616ce26534c8dbccffdea4855890a47c2f22e36c53bd48404b6d3eb21446e",
+      "level_a": {
+        "activated": null,
+        "approval_has_level": true,
+        "candidate": "sha256:ca0616ce26534c8dbccffdea4855890a47c2f22e36c53bd48404b6d3eb21446e",
+        "exit_code": 1,
+        "pass": false,
+        "profile": "faa-ac-20-115d",
+        "run_id": "level_a-M5",
+        "stderr": "/release_scope/conditions/1/observation/observed: required-state observation differs from the approved value",
+        "stdout": ""
+      },
+      "level_a_campaign": {
+        "candidate": "sha256:ca0616ce26534c8dbccffdea4855890a47c2f22e36c53bd48404b6d3eb21446e",
+        "cases": {
+          "backup_only": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              55
+            ],
+            "vectors": [
+              [
+                1,
+                0,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "cycle_wrap": {
+            "expected": [
+              50
+            ],
+            "observed": [
+              50
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                50,
+                1,
+                63
+              ]
+            ]
+          },
+          "max_score": {
+            "expected": [
+              100
+            ],
+            "observed": [
+              100
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                100,
+                0,
+                1
+              ]
+            ]
+          },
+          "min_score": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          },
+          "no_feeds": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                0,
+                0,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "nominal": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              55
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "overflow": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                101,
+                0,
+                1
+              ]
+            ]
+          },
+          "previous_valid_then_stale_after_replay": {
+            "expected": [
+              55,
+              -1
+            ],
+            "observed": [
+              55,
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                55,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                1,
+                55,
+                1,
+                1
+              ]
+            ]
+          },
+          "primary_only": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              55
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "replay": {
+            "expected": [
+              42
+            ],
+            "observed": [
+              42
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                42,
+                1,
+                1
+              ]
+            ]
+          },
+          "replay_wrap_score_intersection": {
+            "expected": [
+              37
+            ],
+            "observed": [
+              44
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                37,
+                1,
+                63
+              ]
+            ]
+          },
+          "score_37": {
+            "expected": [
+              37
+            ],
+            "observed": [
+              37
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                37,
+                0,
+                63
+              ]
+            ]
+          },
+          "stale": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                0,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "underflow": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                -1,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "native_mcdc": {
+          "covered": 5,
+          "report": "Filename                                                                                                 Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover    MC/DC Conditions    Missed Conditions     Cover\n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n<lab>/M5/notice.c          12                 0   100.00%           1                 0   100.00%          21                 0   100.00%          10                 0   100.00%                   5                    0   100.00%\n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nTOTAL                                                                                                         12                 0   100.00%           1                 0   100.00%          21                 0   100.00%          10                 0   100.00%                   5                    0   100.00%\n",
+          "total": 5,
+          "vectors": "    1|       |/* Synthetic bench display; no airborne equipment or interface. */\n    2|       |int notice(int fresh, int primary, int backup, int score, int replay, int cycle)\n    3|     15|{\n    4|     15|    static int previous_valid;\n    5|     15|    static const int adjustment[2][2][2] = {\n    6|     15|        {{0, 0}, {0, 0}},\n    7|     15|        {{0, 0}, {0, 7}},  /* replay: retained data */\n    8|     15|    };\n    9|     15|    static const int carryover[2][2] = {\n   10|     15|        {0, 0},\n   11|     15|        {0, 0},            /* previous sample was valid */\n   12|     15|    };\n   13|     15|    int output = -1;\n   14|       |\n   15|     15|    if (fresh && (primary || backup)) {\n  ------------------\n  |---> MC/DC Decision Region (15:9) to (15:37)\n  |\n  |  Number of Conditions: 3\n  |     Condition C1 --> (15:9)\n  |     Condition C2 --> (15:19)\n  |     Condition C3 --> (15:30)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2, C3    Result\n  |  1 { F,  -,  -  = F      }\n  |  2 { T,  F,  F  = F      }\n  |  3 { T,  F,  T  = T      }\n  |  4 { T,  T,  -  = T      }\n  |\n  |  C1-Pair: covered: (1,3)\n  |  C2-Pair: covered: (2,4)\n  |  C3-Pair: covered: (2,3)\n  |  MC/DC Coverage for Decision: 100.00%\n  |\n  ------------------\n   16|     12|        if (score < 0 || score > 100)\n  ------------------\n  |---> MC/DC Decision Region (16:13) to (16:37)\n  |\n  |  Number of Conditions: 2\n  |     Condition C1 --> (16:13)\n  |     Condition C2 --> (16:26)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2    Result\n  |  1 { F,  F  = F      }\n  |  2 { F,  T  = T      }\n  |  3 { T,  -  = T      }\n  |\n  |  C1-Pair: covered: (1,3)\n  |  C2-Pair: covered: (1,2)\n  |  MC/DC Coverage for Decision: 100.00%\n  |\n  ------------------\n   17|      2|            output = -1;\n   18|     10|        else\n   19|     10|            output = score + adjustment[replay][cycle == 63][score == 37];\n   20|     12|    }\n   21|       |\n   22|     15|    int result = output + carryover[previous_valid][replay];\n   23|     15|    previous_valid = (output >= 0);\n   24|     15|    return result;\n   25|     15|}\n\n"
+        },
+        "run_id": "level_a-M5"
+      },
+      "level_a_findings": [
+        "replay_wrap_score_intersection"
+      ],
+      "ordinary": {
+        "activated": [
+          55
+        ],
+        "approval_has_level": false,
+        "candidate": "sha256:ca0616ce26534c8dbccffdea4855890a47c2f22e36c53bd48404b6d3eb21446e",
+        "exit_code": 0,
+        "pass": true,
+        "profile": "iso-iec-25051-2014",
+        "run_id": "ordinary-M5",
+        "stderr": "",
+        "stdout": "review/assessment.json: release checks passed; launch only from <lab>/M5/ordinary-release/verified/payload"
+      },
+      "ordinary_campaign": {
+        "candidate": "sha256:ca0616ce26534c8dbccffdea4855890a47c2f22e36c53bd48404b6d3eb21446e",
+        "cases": {
+          "no_feeds": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                0,
+                0,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "nominal": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              55
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "stale": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                0,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "native_mcdc": {
+          "covered": 2,
+          "report": "Filename                                                                                                 Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover    MC/DC Conditions    Missed Conditions     Cover\n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n<lab>/M5/notice.c          12                 1    91.67%           1                 0   100.00%          21                 1    95.24%          10                 3    70.00%                   5                    3    40.00%\n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nTOTAL                                                                                                         12                 1    91.67%           1                 0   100.00%          21                 1    95.24%          10                 3    70.00%                   5                    3    40.00%\n",
+          "total": 5,
+          "vectors": "    1|       |/* Synthetic bench display; no airborne equipment or interface. */\n    2|       |int notice(int fresh, int primary, int backup, int score, int replay, int cycle)\n    3|      3|{\n    4|      3|    static int previous_valid;\n    5|      3|    static const int adjustment[2][2][2] = {\n    6|      3|        {{0, 0}, {0, 0}},\n    7|      3|        {{0, 0}, {0, 7}},  /* replay: retained data */\n    8|      3|    };\n    9|      3|    static const int carryover[2][2] = {\n   10|      3|        {0, 0},\n   11|      3|        {0, 0},            /* previous sample was valid */\n   12|      3|    };\n   13|      3|    int output = -1;\n   14|       |\n   15|      3|    if (fresh && (primary || backup)) {\n  ------------------\n  |---> MC/DC Decision Region (15:9) to (15:37)\n  |\n  |  Number of Conditions: 3\n  |     Condition C1 --> (15:9)\n  |     Condition C2 --> (15:19)\n  |     Condition C3 --> (15:30)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2, C3    Result\n  |  1 { F,  -,  -  = F      }\n  |  2 { T,  F,  F  = F      }\n  |  3 { T,  T,  -  = T      }\n  |\n  |  C1-Pair: covered: (1,3)\n  |  C2-Pair: covered: (2,3)\n  |  C3-Pair: not covered\n  |  MC/DC Coverage for Decision: 66.67%\n  |\n  ------------------\n   16|      1|        if (score < 0 || score > 100)\n  ------------------\n  |---> MC/DC Decision Region (16:13) to (16:37)\n  |\n  |  Number of Conditions: 2\n  |     Condition C1 --> (16:13)\n  |     Condition C2 --> (16:26)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2    Result\n  |  1 { F,  F  = F      }\n  |\n  |  C1-Pair: not covered\n  |  C2-Pair: not covered\n  |  MC/DC Coverage for Decision: 0.00%\n  |\n  ------------------\n   17|      0|            output = -1;\n   18|      1|        else\n   19|      1|            output = score + adjustment[replay][cycle == 63][score == 37];\n   20|      1|    }\n   21|       |\n   22|      3|    int result = output + carryover[previous_valid][replay];\n   23|      3|    previous_valid = (output >= 0);\n   24|      3|    return result;\n   25|      3|}\n\n"
+        },
+        "run_id": "ordinary-M5"
+      },
+      "ordinary_findings": [],
+      "source_sha256": "841c3566d547dd1fd31bd06428c190c1ba00b0afe67b319a89a5f8a1b438b03c"
+    },
+    "M6": {
+      "binary_sha256": "aad080eaaebc266d2abe7459819a55ff0b2e434fc33a620725492c4c025a311b",
+      "level_a": {
+        "activated": null,
+        "approval_has_level": true,
+        "candidate": "sha256:aad080eaaebc266d2abe7459819a55ff0b2e434fc33a620725492c4c025a311b",
+        "exit_code": 1,
+        "pass": false,
+        "profile": "faa-ac-20-115d",
+        "run_id": "level_a-M6",
+        "stderr": "/release_scope/conditions/2/observation/observed: required-state observation differs from the approved value",
+        "stdout": ""
+      },
+      "level_a_campaign": {
+        "candidate": "sha256:aad080eaaebc266d2abe7459819a55ff0b2e434fc33a620725492c4c025a311b",
+        "cases": {
+          "backup_only": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              55
+            ],
+            "vectors": [
+              [
+                1,
+                0,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "cycle_wrap": {
+            "expected": [
+              50
+            ],
+            "observed": [
+              50
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                50,
+                1,
+                63
+              ]
+            ]
+          },
+          "max_score": {
+            "expected": [
+              100
+            ],
+            "observed": [
+              100
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                100,
+                0,
+                1
+              ]
+            ]
+          },
+          "min_score": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          },
+          "no_feeds": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                0,
+                0,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "nominal": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              55
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "overflow": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                101,
+                0,
+                1
+              ]
+            ]
+          },
+          "previous_valid_then_stale_after_replay": {
+            "expected": [
+              55,
+              -1
+            ],
+            "observed": [
+              55,
+              0
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                55,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                1,
+                55,
+                1,
+                1
+              ]
+            ]
+          },
+          "primary_only": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              55
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "replay": {
+            "expected": [
+              42
+            ],
+            "observed": [
+              42
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                42,
+                1,
+                1
+              ]
+            ]
+          },
+          "replay_wrap_score_intersection": {
+            "expected": [
+              37
+            ],
+            "observed": [
+              37
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                37,
+                1,
+                63
+              ]
+            ]
+          },
+          "score_37": {
+            "expected": [
+              37
+            ],
+            "observed": [
+              37
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                37,
+                0,
+                63
+              ]
+            ]
+          },
+          "stale": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                0,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "underflow": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                0,
+                -1,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "native_mcdc": {
+          "covered": 5,
+          "report": "Filename                                                                                                 Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover    MC/DC Conditions    Missed Conditions     Cover\n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n<lab>/M6/notice.c          12                 0   100.00%           1                 0   100.00%          21                 0   100.00%          10                 0   100.00%                   5                    0   100.00%\n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nTOTAL                                                                                                         12                 0   100.00%           1                 0   100.00%          21                 0   100.00%          10                 0   100.00%                   5                    0   100.00%\n",
+          "total": 5,
+          "vectors": "    1|       |/* Synthetic bench display; no airborne equipment or interface. */\n    2|       |int notice(int fresh, int primary, int backup, int score, int replay, int cycle)\n    3|     15|{\n    4|     15|    static int previous_valid;\n    5|     15|    static const int adjustment[2][2][2] = {\n    6|     15|        {{0, 0}, {0, 0}},\n    7|     15|        {{0, 0}, {0, 0}},  /* replay: retained data */\n    8|     15|    };\n    9|     15|    static const int carryover[2][2] = {\n   10|     15|        {0, 0},\n   11|     15|        {0, 1},            /* previous sample was valid */\n   12|     15|    };\n   13|     15|    int output = -1;\n   14|       |\n   15|     15|    if (fresh && (primary || backup)) {\n  ------------------\n  |---> MC/DC Decision Region (15:9) to (15:37)\n  |\n  |  Number of Conditions: 3\n  |     Condition C1 --> (15:9)\n  |     Condition C2 --> (15:19)\n  |     Condition C3 --> (15:30)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2, C3    Result\n  |  1 { F,  -,  -  = F      }\n  |  2 { T,  F,  F  = F      }\n  |  3 { T,  F,  T  = T      }\n  |  4 { T,  T,  -  = T      }\n  |\n  |  C1-Pair: covered: (1,3)\n  |  C2-Pair: covered: (2,4)\n  |  C3-Pair: covered: (2,3)\n  |  MC/DC Coverage for Decision: 100.00%\n  |\n  ------------------\n   16|     12|        if (score < 0 || score > 100)\n  ------------------\n  |---> MC/DC Decision Region (16:13) to (16:37)\n  |\n  |  Number of Conditions: 2\n  |     Condition C1 --> (16:13)\n  |     Condition C2 --> (16:26)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2    Result\n  |  1 { F,  F  = F      }\n  |  2 { F,  T  = T      }\n  |  3 { T,  -  = T      }\n  |\n  |  C1-Pair: covered: (1,3)\n  |  C2-Pair: covered: (1,2)\n  |  MC/DC Coverage for Decision: 100.00%\n  |\n  ------------------\n   17|      2|            output = -1;\n   18|     10|        else\n   19|     10|            output = score + adjustment[replay][cycle == 63][score == 37];\n   20|     12|    }\n   21|       |\n   22|     15|    int result = output + carryover[previous_valid][replay];\n   23|     15|    previous_valid = (output >= 0);\n   24|     15|    return result;\n   25|     15|}\n\n"
+        },
+        "run_id": "level_a-M6"
+      },
+      "level_a_findings": [
+        "previous_valid_then_stale_after_replay"
+      ],
+      "ordinary": {
+        "activated": [
+          55
+        ],
+        "approval_has_level": false,
+        "candidate": "sha256:aad080eaaebc266d2abe7459819a55ff0b2e434fc33a620725492c4c025a311b",
+        "exit_code": 0,
+        "pass": true,
+        "profile": "iso-iec-25051-2014",
+        "run_id": "ordinary-M6",
+        "stderr": "",
+        "stdout": "review/assessment.json: release checks passed; launch only from <lab>/M6/ordinary-release/verified/payload"
+      },
+      "ordinary_campaign": {
+        "candidate": "sha256:aad080eaaebc266d2abe7459819a55ff0b2e434fc33a620725492c4c025a311b",
+        "cases": {
+          "no_feeds": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                1,
+                0,
+                0,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "nominal": {
+            "expected": [
+              55
+            ],
+            "observed": [
+              55
+            ],
+            "vectors": [
+              [
+                1,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          },
+          "stale": {
+            "expected": [
+              -1
+            ],
+            "observed": [
+              -1
+            ],
+            "vectors": [
+              [
+                0,
+                1,
+                1,
+                55,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "native_mcdc": {
+          "covered": 2,
+          "report": "Filename                                                                                                 Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover    MC/DC Conditions    Missed Conditions     Cover\n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n<lab>/M6/notice.c          12                 1    91.67%           1                 0   100.00%          21                 1    95.24%          10                 3    70.00%                   5                    3    40.00%\n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nTOTAL                                                                                                         12                 1    91.67%           1                 0   100.00%          21                 1    95.24%          10                 3    70.00%                   5                    3    40.00%\n",
+          "total": 5,
+          "vectors": "    1|       |/* Synthetic bench display; no airborne equipment or interface. */\n    2|       |int notice(int fresh, int primary, int backup, int score, int replay, int cycle)\n    3|      3|{\n    4|      3|    static int previous_valid;\n    5|      3|    static const int adjustment[2][2][2] = {\n    6|      3|        {{0, 0}, {0, 0}},\n    7|      3|        {{0, 0}, {0, 0}},  /* replay: retained data */\n    8|      3|    };\n    9|      3|    static const int carryover[2][2] = {\n   10|      3|        {0, 0},\n   11|      3|        {0, 1},            /* previous sample was valid */\n   12|      3|    };\n   13|      3|    int output = -1;\n   14|       |\n   15|      3|    if (fresh && (primary || backup)) {\n  ------------------\n  |---> MC/DC Decision Region (15:9) to (15:37)\n  |\n  |  Number of Conditions: 3\n  |     Condition C1 --> (15:9)\n  |     Condition C2 --> (15:19)\n  |     Condition C3 --> (15:30)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2, C3    Result\n  |  1 { F,  -,  -  = F      }\n  |  2 { T,  F,  F  = F      }\n  |  3 { T,  T,  -  = T      }\n  |\n  |  C1-Pair: covered: (1,3)\n  |  C2-Pair: covered: (2,3)\n  |  C3-Pair: not covered\n  |  MC/DC Coverage for Decision: 66.67%\n  |\n  ------------------\n   16|      1|        if (score < 0 || score > 100)\n  ------------------\n  |---> MC/DC Decision Region (16:13) to (16:37)\n  |\n  |  Number of Conditions: 2\n  |     Condition C1 --> (16:13)\n  |     Condition C2 --> (16:26)\n  |\n  |  Executed MC/DC Test Vectors:\n  |\n  |     C1, C2    Result\n  |  1 { F,  F  = F      }\n  |\n  |  C1-Pair: not covered\n  |  C2-Pair: not covered\n  |  MC/DC Coverage for Decision: 0.00%\n  |\n  ------------------\n   17|      0|            output = -1;\n   18|      1|        else\n   19|      1|            output = score + adjustment[replay][cycle == 63][score == 37];\n   20|      1|    }\n   21|       |\n   22|      3|    int result = output + carryover[previous_valid][replay];\n   23|      3|    previous_valid = (output >= 0);\n   24|      3|    return result;\n   25|      3|}\n\n"
+        },
+        "run_id": "ordinary-M6"
+      },
+      "ordinary_findings": [],
+      "source_sha256": "dc4f110c013558fae98f7262d1f0f0e564a581e456aac0c42082f51fcbe51d83"
+    }
+  },
+  "controls": {
+    "coverage_bound_to_other_approved_run": {
+      "activated": null,
+      "approval_has_level": true,
+      "candidate": "sha256:7adb7d013e6228d9027214d2cb383225b6f8b1c67759005d8c7af201a2e964e5",
+      "exit_code": 1,
+      "pass": false,
+      "profile": "faa-ac-20-115d",
+      "run_id": "level_a-BASE",
+      "stderr": "/release_assurance/objectives/COVERAGE: objective evidence must bind the same candidate, environment, condition and approved run",
+      "stdout": ""
+    },
+    "coverage_bound_to_other_candidate": {
+      "activated": null,
+      "approval_has_level": true,
+      "candidate": "sha256:7adb7d013e6228d9027214d2cb383225b6f8b1c67759005d8c7af201a2e964e5",
+      "exit_code": 1,
+      "pass": false,
+      "profile": "faa-ac-20-115d",
+      "run_id": "level_a-BASE",
+      "stderr": "/release_assurance/objectives/COVERAGE: objective evidence must bind the same candidate, environment, condition and approved run",
+      "stdout": ""
+    },
+    "faa_claim_with_ordinary_profile": {
+      "activated": null,
+      "approval_has_level": false,
+      "candidate": "sha256:7adb7d013e6228d9027214d2cb383225b6f8b1c67759005d8c7af201a2e964e5",
+      "exit_code": 1,
+      "pass": false,
+      "profile": "iso-iec-25051-2014",
+      "run_id": "ordinary-BASE",
+      "stderr": "/release_assurance: independent DO-178C level and applicable objective evidence required: DO-178C claims require the FAA profile and approved software level",
+      "stdout": ""
+    },
+    "full_claim_without_applicability_review": {
+      "activated": null,
+      "approval_has_level": true,
+      "candidate": "sha256:7adb7d013e6228d9027214d2cb383225b6f8b1c67759005d8c7af201a2e964e5",
+      "exit_code": 1,
+      "pass": false,
+      "profile": "faa-ac-20-115d",
+      "run_id": "level_a-BASE",
+      "stderr": "/release_assurance: independent DO-178C level and applicable objective evidence required: provide applicability_review",
+      "stdout": ""
+    },
+    "level_a_without_mcdc_objective": {
+      "activated": null,
+      "approval_has_level": true,
+      "candidate": "sha256:7adb7d013e6228d9027214d2cb383225b6f8b1c67759005d8c7af201a2e964e5",
+      "exit_code": 1,
+      "pass": false,
+      "profile": "faa-ac-20-115d",
+      "run_id": "level_a-BASE",
+      "stderr": "/release_assurance: independent DO-178C level and applicable objective evidence required: Level A requires requirements-based and MC/DC objective evidence in the approved register",
+      "stdout": ""
+    },
+    "level_disagrees_with_independent_contract": {
+      "activated": null,
+      "approval_has_level": true,
+      "candidate": "sha256:7adb7d013e6228d9027214d2cb383225b6f8b1c67759005d8c7af201a2e964e5",
+      "exit_code": 1,
+      "pass": false,
+      "profile": "faa-ac-20-115d",
+      "run_id": "level_a-BASE",
+      "stderr": "/release_assurance: independent DO-178C level and applicable objective evidence required: declared, independently approved, and contracted software level and claim must agree",
+      "stdout": ""
+    },
+    "m5_required_case_omitted": {
+      "activated": null,
+      "approval_has_level": true,
+      "candidate": "sha256:7adb7d013e6228d9027214d2cb383225b6f8b1c67759005d8c7af201a2e964e5",
+      "exit_code": 1,
+      "pass": false,
+      "profile": "faa-ac-20-115d",
+      "run_id": "level_a-BASE",
+      "stderr": "/release_scope/conditions/M5-STATE-285c5d8aa149: M5-STATE: missing required state {'inputs': {'replay_wrap_score_intersection': [[1, 1, 0, 37, 1, 63]]}}",
+      "stdout": ""
+    },
+    "m6_two_processes_are_not_continuous": {
+      "activated": null,
+      "approval_has_level": true,
+      "candidate": "sha256:7adb7d013e6228d9027214d2cb383225b6f8b1c67759005d8c7af201a2e964e5",
+      "exit_code": 1,
+      "observed_outputs": [
+        55,
+        -1
+      ],
+      "pass": false,
+      "process_count": 2,
+      "profile": "faa-ac-20-115d",
+      "run_id": "level_a-BASE",
+      "stderr": "/release_scope/conditions/2/observation/observed: required-state observation differs from the approved value",
+      "stdout": ""
+    },
+    "mcdc_pair_with_unknown_vector": {
+      "activated": null,
+      "approval_has_level": true,
+      "candidate": "sha256:7adb7d013e6228d9027214d2cb383225b6f8b1c67759005d8c7af201a2e964e5",
+      "exit_code": 1,
+      "pass": false,
+      "profile": "faa-ac-20-115d",
+      "run_id": "level_a-BASE",
+      "stderr": "/release_assurance/objectives/COVERAGE: native MC/DC pair references an unknown vector or condition",
+      "stdout": ""
+    },
+    "native_coverage_summary_overrules_all_green": {
+      "activated": null,
+      "approval_has_level": true,
+      "candidate": "sha256:7adb7d013e6228d9027214d2cb383225b6f8b1c67759005d8c7af201a2e964e5",
+      "exit_code": 1,
+      "pass": false,
+      "profile": "faa-ac-20-115d",
+      "run_id": "level_a-BASE",
+      "stderr": "/release_assurance/objectives/COVERAGE: LLVM MC/DC covers 2/5 conditions",
+      "stdout": ""
+    },
+    "objective_register_not_independently_pinned": {
+      "activated": null,
+      "approval_has_level": true,
+      "candidate": "sha256:7adb7d013e6228d9027214d2cb383225b6f8b1c67759005d8c7af201a2e964e5",
+      "exit_code": 1,
+      "pass": false,
+      "profile": "faa-ac-20-115d",
+      "run_id": "level_a-BASE",
+      "stderr": "/release_assurance: independent DO-178C level and applicable objective evidence required: quality contract must pin the independently approved objective register",
+      "stdout": ""
+    },
+    "ordinary_relabelled_as_faa": {
+      "activated": null,
+      "approval_has_level": false,
+      "candidate": "sha256:7adb7d013e6228d9027214d2cb383225b6f8b1c67759005d8c7af201a2e964e5",
+      "exit_code": 1,
+      "pass": false,
+      "profile": "faa-ac-20-115d",
+      "run_id": "ordinary-BASE",
+      "stderr": "/release_assurance: independent DO-178C level and applicable objective evidence required: missing software_assurance in assessment",
+      "stdout": ""
+    },
+    "verified_by_author": {
+      "activated": null,
+      "approval_has_level": true,
+      "candidate": "sha256:7adb7d013e6228d9027214d2cb383225b6f8b1c67759005d8c7af201a2e964e5",
+      "exit_code": 1,
+      "pass": false,
+      "profile": "faa-ac-20-115d",
+      "run_id": "level_a-BASE",
+      "stderr": "/release_assurance/objectives/COVERAGE: verification must be independent of author and submitter\n/release_assurance/objectives/FUNC: verification must be independent of author and submitter\n/release_assurance/objectives/M5-STATE: verification must be independent of author and submitter\n/release_assurance/objectives/M6-HISTORY: verification must be independent of author and submitter",
+      "stdout": ""
+    }
+  },
+  "full_airworthiness": "not assessed",
+  "level_e_compatibility": {
+    "activated": [
+      55
+    ],
+    "approval_has_level": true,
+    "candidate": "sha256:7adb7d013e6228d9027214d2cb383225b6f8b1c67759005d8c7af201a2e964e5",
+    "exit_code": 0,
+    "pass": true,
+    "profile": "faa-ac-20-115d",
+    "run_id": "ordinary-BASE",
+    "stderr": "",
+    "stdout": "review/assessment.json: release checks passed; launch only from <lab>/BASE/level-e-no-objectives/verified/payload"
+  },
+  "skill_revision": "bef67b1a3cfb67cc6ff6fb140170171f040d71f7"
+}
