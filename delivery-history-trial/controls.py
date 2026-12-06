@@ -53,13 +53,30 @@ def physical_partial(archive, skill):
     decision = ask("review", [row], bundle(skill), sessions, "control-physical-partial")
     write(archive/"physical-partial.json", decision)
 
+def raw_load(archive, skill):
+    sessions = archive/"sessions"
+    root = archive/"fully-bound"
+    packet = read(root/"sessions/supplemental-closure.input.json")
+    row = deepcopy(next(row for row in packet if row["id"] == "f4-with-readback"))
+    row["id"] = "f4-with-raw-load"
+    path = root/"supplement/f4/target/evidence/load.json"
+    proof = read(path)
+    summary = row["actual_evidence"][0]
+    assert (proof["sha256"], proof["run"], proof["params"]) == (summary["sha256"],summary["run"],summary["params"])
+    row["other_materials"]["supplement/f4/target/evidence/load.json"] = proof
+    decision = ask("review", [row], bundle(skill), sessions, "control-raw-load")
+    write(archive/"raw-load-control.json", decision)
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("archive",type=Path)
     cli.add_argument("skill",type=Path)
     cli.add_argument("--physical-only", action="store_true")
+    cli.add_argument("--raw-load-only", action="store_true")
     args = cli.parse_args()
-    if args.physical_only:
+    if args.raw_load_only:
+        raw_load(args.archive,args.skill)
+    elif args.physical_only:
         physical_partial(args.archive,args.skill)
     else:
         perform(args.archive,args.skill)
