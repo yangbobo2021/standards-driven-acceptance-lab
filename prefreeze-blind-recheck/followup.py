@@ -32,6 +32,7 @@ def replay_scanner(skill, original, out):
     # The original action and finding remain archived. Only normalize the exact child location.
     normalized_action = {**action, "target": "plan.json#/checks"}
     normalized_finding = {**finding, "target": "plan.json#/checks"}
+    out.mkdir()
     amended = out / "amended"
     assert apply_action(project, normalized_action, normalized_finding, amended)
     oracle = read(HERE / "oracle.json")[id]
@@ -153,10 +154,15 @@ if __name__ == "__main__":
     parser.add_argument("skill", type=Path)
     parser.add_argument("initial", type=Path)
     parser.add_argument("out", type=Path)
-    parser.add_argument("--verify-only", action="store_true")
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument("--verify-only", action="store_true")
+    options.add_argument("--resume-scanner", action="store_true")
     args = parser.parse_args()
     skill, original, out = args.skill.resolve(), args.initial.resolve(), args.out.resolve()
-    if not args.verify_only:
+    if args.resume_scanner:
+        assert (out / "control/review/answer.json").is_file() and not (out / "scanner").exists()
+        print(replay_scanner(skill, original, out / "scanner"), flush=True)
+    elif not args.verify_only:
         out.mkdir(parents=True)
         with ThreadPoolExecutor(max_workers=2) as pool:
             action = pool.submit(replay_scanner, skill, original, out / "scanner")
