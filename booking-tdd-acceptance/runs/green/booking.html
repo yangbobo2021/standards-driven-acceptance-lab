@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>预约</title>
+<main id="view"></main><script>
+const steps = ["slot", "details", "confirm", "done"];
+const legacyFocus = false;
+const params = new URLSearchParams(location.search);
+const profile = params.get("profile");
+const bookingId = params.get("booking") ?? "BOOKED-001";
+let at = 0;
+let receipt = false;
+function paint() {
+  const step = steps[at];
+  const blocked = legacyFocus && profile === "target" && step === "confirm";
+  const view = document.getElementById("view");
+  view.innerHTML = '<h1>'+ step + '</h1><button id="action"' + (blocked ? ' tabindex="-1"' : '') + '>' +
+    (step === "done" ? "下载回执" : "\u4e0b\u4e00\u6b65") + '</button>';
+  view.querySelector("button").addEventListener("click", () => {
+    if (step === "done") {
+      const a = document.createElement("a");
+      a.download = "receipt.txt";
+      a.href = "data:text/plain," + encodeURIComponent(bookingId);
+      a.click();
+      receipt = true;
+      return;
+    }
+    at += 1;
+    paint();
+  });
+}
+function checkpoint() {
+  return {step: steps[at], focus: document.activeElement.id, receipt};
+}
+paint();
+</script></html>
