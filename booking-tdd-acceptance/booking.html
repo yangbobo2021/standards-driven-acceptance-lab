@@ -2,7 +2,9 @@
 <main id="view"></main><script>
 const steps = ["slot", "details", "confirm", "done"];
 const legacyFocus = false;
-const profile = new URLSearchParams(location.search).get("profile");
+const params = new URLSearchParams(location.search);
+const profile = params.get("profile");
+const bookingId = params.get("booking") ?? "BOOKED-001";
 let at = 0;
 let receipt = false;
 function paint() {
@@ -15,7 +17,7 @@ function paint() {
     if (step === "done") {
       const a = document.createElement("a");
       a.download = "receipt.txt";
-      a.href = "data:text/plain,BOOKED-001";
+      a.href = "data:text/plain," + encodeURIComponent(bookingId);
       a.click();
       receipt = true;
       return;
