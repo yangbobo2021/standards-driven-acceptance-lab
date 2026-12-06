@@ -155,6 +155,10 @@ class Evaluation:
             if kind not in self.cache:
                 self.cache[kind] = run_adapter(self.skill, work, kind, [item for item in self.catalog if item["kind"] == kind])
             return self.cache[kind][case["variant"]]
+        if kind == "migrated":
+            if kind not in self.cache:
+                self.cache[kind] = run_adapter(self.skill, work, kind, [item for item in self.catalog if item["kind"] == kind])
+            return self.cache[kind][case["id"]]
         if kind == "tdd":
             work.mkdir()
             return adapters.tdd(work)
@@ -167,8 +171,11 @@ def grade(case, seen):
     checks = {"outcome": seen["outcome"] == case["expected"]}
     if case.get("reason"):
         checks["reason"] = case["reason"] in seen.get("diagnostic", "")
-    if case["kind"] == "release" and case.get("location"):
+    if case["kind"] in {"release", "migrated"} and case.get("location"):
         checks["location"] = case["location"] in seen["diagnostic"]
+    if case["kind"] == "migrated":
+        allowed = case["expected"] == "released"
+        checks["exit_and_snapshot"] = (seen["exit"], seen["snapshot"]) == (int(not allowed), allowed)
     if case.get("historical"):
         checks["historical_only"] = "attribution unchecked" in seen["stdout"]
     elif case["kind"] == "record" and case["expected"] != "rejected-record":
@@ -228,7 +235,8 @@ def evaluate(skill, cases):
              for kind in sorted({case["kind"] for case in cases})}
     return {"schema": 1, "skill_revision": before, "catalog_sha256": digest(CATALOG),
             "fixture_archive_revision": ARCHIVE_REVISION,
-            "harness_digests": {name: digest(HERE / name) for name in ("evaluate.py", "adapters.py")},
+            "harness_digests": {file.relative_to(LAB).as_posix(): digest(file) for file in
+                                (HERE / "evaluate.py", HERE / "adapters.py", *sorted((LAB / "formal-v2-migration").glob("*.py")))},
             "totals": count(records.values()),
             "by_stage": stages, "by_kind": kinds, "cases": records}
 
@@ -253,7 +261,7 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--compare", type=Path)
     parser.add_argument("--reverse", action="store_true")
-    parser.add_argument("--kind", choices=("release", "record", "execution", "repair", "model", "tdd", "browser", "profiles"))
+    parser.add_argument("--kind", choices=("release", "record", "execution", "repair", "model", "tdd", "browser", "profiles", "migrated"))
     args = parser.parse_args()
     if args.output.exists():
         parser.error("choose a new output file to preserve previous runs")

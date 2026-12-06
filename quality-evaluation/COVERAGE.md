@@ -12,8 +12,13 @@
 | 执行、取证与复用 | WCAG 2.2 / 项目回执 | 正式放行原件重放 | 13 | REUSE-BUNDLE-01, REUSE-BUNDLE-02, REUSE-BUNDLE-03, REUSE-BUNDLE-04, REUSE-BUNDLE-05, REUSE-BUNDLE-06, REUSE-BUNDLE-07, REUSE-HTML-01, REUSE-HTML-02, REUSE-HTML-03, TDD-RELEASE-01, TDD-RELEASE-02, TDD-RELEASE-03 |
 | 执行、取证与复用 | WCAG 2.2 / 项目回执 | 实跑开发测试 | 1 | TDD-LIVE-01 |
 | 执行、取证与复用 | 通用 / ECU 本地样例 | 实跑执行门槛 | 6 | EXEC-01, EXEC-02, EXEC-03, EXEC-04, EXEC-05, EXEC-06 |
+| 审查、归因与放行 | FAA / DO-178C Level A 原台架选定目标 | 实时取证及正式放行 | 16 | FAA-A-01, FAA-A-02, FAA-A-03, FAA-A-04, FAA-A-05, FAA-A-06, FAA-A-07, FAA-A-08, FAA-A-09, FAA-A-10, FAA-M1, FAA-M2, FAA-M3, FAA-M4, FAA-M5, FAA-M6 |
+| 审查、归因与放行 | ISO/IEC 25023 / P95 项目合同 | 实时取证及正式放行 | 5 | P95-01, P95-02, P95-03, P95-04, P95-05 |
+| 审查、归因与放行 | ISO/IEC 25023 / 并发项目合同 | 实时取证及正式放行 | 4 | LOAD-01, LOAD-02, LOAD-03, LOAD-04 |
 | 审查、归因与放行 | JR/T 0364 / 对账样例 | 结构化记录与复验校验 | 10 | JRT-01, JRT-02, JRT-03, JRT-04, JRT-05, JRT-06, JRT-07, JRT-08, JRT-09, FORMAT-02 |
 | 审查、归因与放行 | WCAG 2.2 / 项目回执 | 正式放行原件重放 | 10 | DEPLOY-01, QUALITY-01, QUALITY-02, RUN-01, RUN-02, RUN-03, RUN-04, RUN-05, RUN-06, FORMAT-01 |
+| 审查、归因与放行 | 普通产品验收 / 同一台架 | 实时取证及正式放行 | 1 | FAA-ORD-01 |
+| 审查、归因与放行 | 账本持久化 / 领料恢复项目合同 | 实时取证及正式放行 | 6 | LEDGER-01, LEDGER-02, LEDGER-03, LEDGER-04, LEDGER-05, LEDGER-06 |
 | 整改与复验关闭 | FAA / DO-178C 程序样例 | 结构化记录与复验校验 | 4 | FAA-CLOSE-01, FAA-CLOSE-02, FAA-CLOSE-03, FAA-CLOSE-04 |
 | 整改与复验关闭 | ISO 26262 / ECU 样例 | 结构化记录与复验校验 | 5 | ECU-CLOSE-01, ECU-CLOSE-02, ECU-CLOSE-03, ECU-CLOSE-04, ECU-CLOSE-05 |
 | 整改与复验关闭 | NASA-STD-8739.8B 样例 | 结构化记录与复验校验 | 8 | NASA-CLOSE-01, NASA-CLOSE-02, NASA-CLOSE-03, NASA-CLOSE-04, NASA-MIX-01, NASA-MIX-02, NASA-MIX-03, NASA-MIX-04 |
@@ -29,5 +34,5 @@
 | GAP-METHOD | 选法及换方法 | 给定证据缺口时选择形式化证明、性能实测或人工观察，求解超时后的换法，以及发现漏计划义务待复测。 |
 | GAP-REVIEW | 开放式证据审查 | 未登记的关键状态、矛盾原件和证据推导不足能否在新盲卷发现，整改说明能否让新接手者一次补对。 |
 | GAP-MUTATION | 测试有效性 | 历史删减实验没有覆盖当前全部实现分支。当前基线给出代表案例覆盖，未重新测代码分支和规则变异杀伤率。 |
-| GAP-PERFORMANCE | 质量合同专项 | P95、并发、账本持久化以及配置替换待迁移 v2 正式运行证据并复跑，当前放行质量验证以真实文件和键盘轨迹为主。 |
-| GAP-ASSURANCE-RELEASE | 高保证 | FAA 等级及适用目标的新版完整正式放行与完整适航声明未重跑。现有 FAA、NASA、ECU 案例验证已整理的归因和关闭。 |
+| GAP-PERFORMANCE | 质量合同专项 | 已覆盖本地固定负荷、P95、账本及配置替换。真实部署网络、长时间负荷与其他工作负荷仍需新增项目证据。 |
+| GAP-ASSURANCE-RELEASE | 高保证 | 已验证 FAA Level A 台架的选定目标和新版正式放行。完整适航声明、全套适用目标及生产独立性仍未评估。 |

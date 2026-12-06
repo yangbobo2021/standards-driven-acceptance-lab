@@ -11,6 +11,6 @@ observation-execution-gates/results.json 的 same_clock 和 not_open	merged	EXEC
 exact-repair-recheck/run.py 的无批准旧正例	retired	REPAIR-01, REPAIR-06	旧正例没有正式执行批准，升级同一目标为有批准正例，并把旧做法变成负例
 exact-repair-recheck/run.py 的点记法、材料编号等模糊定位	merged	REPAIR-02	都拒用非精确 JSON 指针，材料号为代表
 booking-multifile-reuse/trial_gate.py	retired	REUSE-BUNDLE-01 至 REUSE-BUNDLE-07	试验入口由同条件正式入口替代，原试验环境、材料和脚本仍留存
-release-quality-recheck/official-integration/recheck.py	retired	GAP-PERFORMANCE	旧套件仍用发布批准 v1，当前正式入口先拦版本，性能和账本原始数据保留待适配
-assurance-level-contrast/skill-integration/recheck.py 与 model-formal-contrast/compare.py	retired	GAP-ASSURANCE-RELEASE, MODEL-01	早期正式放行包未提供新版逐条件运行绑定，现行状态组件重跑和高保证关闭分别记录
+release-quality-recheck/official-integration/recheck.py	retired	P95-01, LEDGER-01	旧套件仍用发布批准 v1，原报价与账本项目判据已按正式 v2 重取证
+assurance-level-contrast/skill-integration/recheck.py 与 model-formal-contrast/compare.py	retired	FAA-A-01, MODEL-01	早期正式包缺新版逐条件运行绑定，原 Level A 台架重取证，模型组件另评
 regression-suite/v1/run.py	retired	SCOPE-STATE-01, GAP-MUTATION	规则镜像的独立判定结果和历史删减试验证据继续留存，当前统一入口直接调用本版 SKILL

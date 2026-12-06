@@ -207,6 +207,11 @@ if __name__ == "__main__":
         result = operations[kind](skill, work, cases)
     elif kind == "browser":
         result = browser(skill, work)
+    elif kind == "migrated":
+        sys.path.insert(0, str(LAB / "formal-v2-migration"))
+        from migrate import run
+
+        result = run(skill, work, {case["id"] for case in cases})
     else:
         raise ValueError(f"unknown isolated adapter {kind}")
     print(json.dumps(result, ensure_ascii=False))

@@ -9,8 +9,8 @@
         "assurance-level-contrast/skill-integration/DESIGN.md",
         "assurance-level-contrast/skill-integration/REPORT.md"
       ],
-      "reason": "正式等级旧夹具缺新版条件运行绑定，保留原始覆盖和等级实验，FAA 程序关闭由新版报告覆盖",
-      "representative": "FAA-CLOSE-01",
+      "reason": "旧入口缺逐条件绑定，保留实验，现从原 C 台架重新批准并执行 v2 的 Level A 选定目标",
+      "representative": "FAA-A-01",
       "result_material": [
         "assurance-level-contrast/results.json",
         "assurance-level-contrast/skill-integration/results.json",
@@ -1161,7 +1161,7 @@
         "observation-execution-gates/DESIGN.md",
         "observation-execution-gates/REPORT.md"
       ],
-      "reason": "保留受控执行和零副作用对照，早期整包格式已过期",
+      "reason": "保留受控执行与零副作用，原并发负荷由 LOAD-01 以新版运行重取证",
       "representative": "EXEC-01",
       "result_material": [
         "observation-execution-gates/results.json"
@@ -1257,8 +1257,8 @@
         "release-quality-recheck/REPORT.md",
         "release-quality-recheck/official-integration/REPORT.md"
       ],
-      "reason": "旧公开 CLI 套件使用审批 v1，较新 SKILL 已不能按原方式放行，保留质量与启动原始样例",
-      "representative": "GAP-PERFORMANCE",
+      "reason": "退役审批 v1 入口，原报价、账本与待启动配置材料由正式 v2 回归重取证",
+      "representative": "P95-01",
       "result_material": [
         "release-quality-recheck/measurements.json",
         "release-quality-recheck/official-integration/results.json",

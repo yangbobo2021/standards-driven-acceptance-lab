@@ -1,5 +1,5 @@
 source	status	representative	reason
-assurance-level-contrast	retired	FAA-CLOSE-01	正式等级旧夹具缺新版条件运行绑定，保留原始覆盖和等级实验，FAA 程序关闭由新版报告覆盖
+assurance-level-contrast	retired	FAA-A-01	旧入口缺逐条件绑定，保留实验，现从原 C 台架重新批准并执行 v2 的 Level A 选定目标
 booking-cross-candidate-reuse	active	REUSE-HTML-01	保留单 HTML 专用影响核对、未授权和回执错绑代表
 booking-delivery-modes	active	TDD-RELEASE-01	保留 TDD 和普通入口、同候选非正式运行的差异
 booking-freeze-scope	merged	SCOPE-STATE-01	冻结缺项的机制集中到独立条件与计划判定
@@ -38,13 +38,13 @@ method-selection	research	GAP-METHOD	保留真实方法产物，当前套件只�
 method-switch-recheck	research	GAP-METHOD	超时转方法为开放决策题，未用固定评估答案充当本轮行为
 model-derived-acceptance	merged	MODEL-01	状态组合、缺触发和跨会话由当前模型模块复算
 model-formal-contrast	active	MODEL-01	保留独立批准模型与原始运行迹线，形式化对照历史单列
-observation-execution-gates	active	EXEC-01	保留受控执行和零副作用对照，早期整包格式已过期
+observation-execution-gates	active	EXEC-01	保留受控执行与零副作用，原并发负荷由 LOAD-01 以新版运行重取证
 omission-gate	merged	SCOPE-OBLIGATION-01	基线漏义务及关键状态用当前 v2 正式包复现
 profile-stage-regression	source	GAP-PROFILE	作为标准阶段样例来源，旧实验评分器不承担当前 SKILL 认证
 profiles	source	GAP-PROFILE	归档配置说明保留，实际评估使用主仓库当前配置
 regression-sufficiency	research	GAP-MUTATION	旧规则删减试验用于思考分母，未假定当前实现仍被同样覆盖
 regression-suite	retired	SCOPE-OBLIGATION-01	v1 套件带独立实验判定器，现入口直接运行当前 SKILL 并分层报告
-release-quality-recheck	retired	GAP-PERFORMANCE	旧公开 CLI 套件使用审批 v1，较新 SKILL 已不能按原方式放行，保留质量与启动原始样例
+release-quality-recheck	retired	P95-01	退役审批 v1 入口，原报价、账本与待启动配置材料由正式 v2 回归重取证
 reverse-supplement-blind	merged	REPAIR-01	含糊整改与错绑由精确整改及高保证关闭复跑代表
 review-gates-recheck	merged	SCOPE-OBLIGATION-01	独立批准范围与格式按正式路径覆盖，开放式矛盾归因保留历史
 review-originals-recheck	merged	EXEC-01	缺批准或冻结与零执行集中到门槛，真实原件走预约正式复跑
