@@ -33,7 +33,7 @@
     "release": {
       "error": 0,
       "fail": 0,
-      "pass": 29
+      "pass": 33
     },
     "repair": {
       "error": 0,
@@ -50,7 +50,7 @@
     "audit": {
       "error": 0,
       "fail": 0,
-      "pass": 52
+      "pass": 54
     },
     "close": {
       "error": 0,
@@ -65,7 +65,7 @@
     "plan": {
       "error": 0,
       "fail": 0,
-      "pass": 6
+      "pass": 8
     },
     "scope": {
       "error": 0,
@@ -87,6 +87,21 @@
       },
       "observed": {
         "diagnostic": "/release_deployment: artifacts/shared/focus.css: deployment SHA-256 differs from the reviewed release",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "DEPLOY-02": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality: quality contract digest differs from --quality-contract-sha256",
         "exit": 1,
         "outcome": "blocked",
         "snapshot": false,
@@ -1161,7 +1176,7 @@
         "reason": true
       },
       "observed": {
-        "diagnostic": "/release_quality/conditions/P95-89c623853763/p95: recomputed p95 131.665 ms exceeds 70 ms",
+        "diagnostic": "/release_quality/conditions/P95-89c623853763/p95: recomputed p95 131.012 ms exceeds 70 ms",
         "exit": 1,
         "outcome": "blocked",
         "snapshot": false,
@@ -1177,7 +1192,7 @@
         "reason": true
       },
       "observed": {
-        "diagnostic": "/release_quality/conditions/P95-89c623853763/assertion: approved latency assertion must enforce p95 <= 70 ms and all HTTP statuses\n/release_quality/conditions/P95-89c623853763/p95: recomputed p95 131.746 ms exceeds 70 ms",
+        "diagnostic": "/release_quality/conditions/P95-89c623853763/assertion: approved latency assertion must enforce p95 <= 70 ms and all HTTP statuses\n/release_quality/conditions/P95-89c623853763/p95: recomputed p95 131.127 ms exceeds 70 ms",
         "exit": 1,
         "outcome": "blocked",
         "snapshot": false,
@@ -1640,6 +1655,21 @@
       },
       "status": "pass"
     },
+    "RUN-07": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/W-PATH-9db608347b35/run_binding: W-PATH: restore this condition's independently approved observation reference; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
     "SCOPE-APPROVAL-01": {
       "checks": {
         "outcome": true,
@@ -1677,6 +1707,36 @@
       },
       "observed": {
         "diagnostic": "/release_scope/conditions/W-KEY-10564c426ed0: W-KEY: missing required state {'booking': 'BOOKED-527'}",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "SCOPE-STATE-02": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/approval/obligations/W-KEY/conditions: approved full coverage omits a reachable state",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "SCOPE-STATE-03": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/approval/conditions/W-KEY-10564c426ed0: approved condition is outside the reachable state inventory",
         "exit": 1,
         "outcome": "blocked",
         "snapshot": false,
@@ -1751,7 +1811,7 @@
       "status": "pass"
     }
   },
-  "catalog_sha256": "dbd916547973849abcc4d17066ee67d504b671959ab0481d19bc528ec7b24b37",
+  "catalog_sha256": "5da58928dd68ce29845f4c13e6f042843a6a448161acc067394c3d026ba61ea7",
   "comparison": {
     "changed_cases": []
   },
@@ -1762,13 +1822,14 @@
     "formal-v2-migration/quality_cases.py": "160340bda375ba837615be0d1691d35c8ee1cb3c1a6e89463341b049b000a34f",
     "formal-v2-migration/release_v2.py": "78c526a56920d13457163ec4f3ce5672fa2e677227654679fffdb820b8977c05",
     "quality-evaluation/adapters.py": "efef07ebe219f2ad620bf9038401a9d1ad58c7bf2aab6703d513147cc7372645",
-    "quality-evaluation/evaluate.py": "a5f631ea153b40255e98c1c29ce148860acf812e3455aaacd976d0cce11b481c"
+    "quality-evaluation/evaluate.py": "1178e67c87716334ac10e68e50fdeb4ec1a51ec7077cff714fa009b2380d5583",
+    "quality-evaluation/release_controls.py": "2dbb78fb1628d5da0673542d302142cdd2df308fd8dbd620e03b05cac70c4210"
   },
   "schema": 1,
   "skill_revision": "cf71827ab5b2b3435fd67e5c9f7a660dd29b1225",
   "totals": {
     "error": 0,
     "fail": 0,
-    "pass": 107
+    "pass": 111
   }
 }

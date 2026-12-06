@@ -1,0 +1,1771 @@
+{
+  "by_kind": {
+    "browser": {
+      "error": 0,
+      "fail": 0,
+      "pass": 1
+    },
+    "execution": {
+      "error": 0,
+      "fail": 0,
+      "pass": 6
+    },
+    "migrated": {
+      "error": 0,
+      "fail": 0,
+      "pass": 32
+    },
+    "model": {
+      "error": 0,
+      "fail": 0,
+      "pass": 4
+    },
+    "profiles": {
+      "error": 0,
+      "fail": 0,
+      "pass": 1
+    },
+    "record": {
+      "error": 0,
+      "fail": 0,
+      "pass": 27
+    },
+    "release": {
+      "error": 0,
+      "fail": 0,
+      "pass": 29
+    },
+    "repair": {
+      "error": 0,
+      "fail": 0,
+      "pass": 6
+    },
+    "tdd": {
+      "error": 0,
+      "fail": 0,
+      "pass": 1
+    }
+  },
+  "by_stage": {
+    "audit": {
+      "error": 0,
+      "fail": 0,
+      "pass": 52
+    },
+    "close": {
+      "error": 0,
+      "fail": 0,
+      "pass": 25
+    },
+    "deliverables": {
+      "error": 0,
+      "fail": 0,
+      "pass": 1
+    },
+    "plan": {
+      "error": 0,
+      "fail": 0,
+      "pass": 6
+    },
+    "scope": {
+      "error": 0,
+      "fail": 0,
+      "pass": 2
+    },
+    "take_evidence": {
+      "error": 0,
+      "fail": 0,
+      "pass": 21
+    }
+  },
+  "cases": {
+    "DEPLOY-01": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_deployment: artifacts/shared/focus.css: deployment SHA-256 differs from the reviewed release",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "ECU-CLOSE-01": {
+      "checks": {
+        "categories": true,
+        "eligibility": true,
+        "outcome": true,
+        "record_only": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "",
+        "eligibility": "eligible",
+        "exit": 0,
+        "outcome": "pass",
+        "stdout": "high-assurance-attribution/closure/validator-recheck/generated/assessments/closed.json: valid record (pass); technical release not evaluated"
+      },
+      "status": "pass"
+    },
+    "ECU-CLOSE-02": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "/retest/findings/0/diagnosis/supplements: missing usable same-run supplements: exchange",
+        "eligibility": "eligible",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "ECU-CLOSE-03": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "/retest/findings/0/diagnosis/supplements/configuration: supplement does not belong to this run: run_id, receipt\n/retest/findings/0/diagnosis/supplements/dependency: supplement does not belong to this run: run_id, receipt\n/retest/findings/0/diagnosis/supplements/exchange: supplement does not belong to this run: run_id, receipt\n/retest/findings/0/diagnosis/supplements: missing usable same-run supplements: configuration, dependency, exchange\n/retest/findings/0/plan/versions: same candidate requires a verified repaired component or configuration",
+        "eligibility": "eligible",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "ECU-CLOSE-04": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "/retest/findings/0/runs/original: replay the original trigger on the repaired version\n/retest/findings/0/runs: missing approved retest scenarios: original",
+        "eligibility": "eligible",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "ECU-CLOSE-05": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "/retest/findings/0/runs/valid-fresh/supplements/configuration: executed component or configuration SHA-256 differs from the approved repair",
+        "eligibility": "eligible",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "EXEC-01": {
+      "checks": {
+        "actual_calls": true,
+        "exit": true,
+        "outcome": true,
+        "outputs": true
+      },
+      "observed": {
+        "calls": 1,
+        "diagnostic": "",
+        "exit": 0,
+        "outcome": "executed",
+        "outputs": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "status": "pass"
+    },
+    "EXEC-02": {
+      "checks": {
+        "actual_calls": true,
+        "exit": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "calls": 0,
+        "diagnostic": "usage: validate_execution_gate.py [-h] --execution-approval EXECUTION_APPROVAL\n                                  --execution-approval-sha256 EXECUTION_APPROVAL_SHA256\n                                  --candidate CANDIDATE\n                                  --environment ENVIRONMENT\n                                  [--candidate-file CANDIDATE_FILE]\n                                  root instruction\nvalidate_execution_gate.py: error: the following arguments are required: --execution-approval, --execution-approval-sha256",
+        "exit": 2,
+        "outcome": "denied",
+        "outputs": []
+      },
+      "status": "pass"
+    },
+    "EXEC-03": {
+      "checks": {
+        "actual_calls": true,
+        "exit": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "calls": 0,
+        "diagnostic": "instruction.json: frozen plan digest differs from the independent execution approval",
+        "exit": 1,
+        "outcome": "denied",
+        "outputs": []
+      },
+      "status": "pass"
+    },
+    "EXEC-04": {
+      "checks": {
+        "actual_calls": true,
+        "exit": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "calls": 0,
+        "diagnostic": "instruction.json: the records must establish approval strictly before freeze, then a valid execution window",
+        "exit": 1,
+        "outcome": "denied",
+        "outputs": []
+      },
+      "status": "pass"
+    },
+    "EXEC-05": {
+      "checks": {
+        "actual_calls": true,
+        "exit": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "calls": 0,
+        "diagnostic": "instruction.json: the approved execution window is closed",
+        "exit": 1,
+        "outcome": "denied",
+        "outputs": []
+      },
+      "status": "pass"
+    },
+    "EXEC-06": {
+      "checks": {
+        "actual_calls": true,
+        "exit": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "calls": 0,
+        "diagnostic": "instruction.json: retest instruction must match the actual execution scope",
+        "exit": 1,
+        "outcome": "denied",
+        "outputs": []
+      },
+      "status": "pass"
+    },
+    "FAA-A-01": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "",
+        "exit": 0,
+        "outcome": "released",
+        "snapshot": true,
+        "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload"
+      },
+      "status": "pass"
+    },
+    "FAA-A-02": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_assurance/objectives/COVERAGE: file must exist within the submission root",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-A-03": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_assurance/objectives/COVERAGE: objective evidence must bind the same candidate, environment, condition and approved run",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-A-04": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_assurance/objectives/COVERAGE: objective evidence must bind the same candidate, environment, condition and approved run",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-A-05": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_assurance/objectives/COVERAGE: verification must be independent of author and submitter",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-A-06": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_assurance: independent DO-178C level and applicable objective evidence required: Level A requires requirements-based and MC/DC objective evidence in the approved register",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-A-07": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_assurance/objectives/COVERAGE: native MC/DC pair references an unknown vector or condition",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-A-08": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_assurance: independent DO-178C level and applicable objective evidence required: provide applicability_review",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-A-09": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_assurance: independent DO-178C level and applicable objective evidence required: missing software_assurance in assessment",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-A-10": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/M6-HISTORY-63451675c25b/raw/process_count: raw evidence does not meet the independent quality requirement",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-CLOSE-01": {
+      "checks": {
+        "categories": true,
+        "eligibility": true,
+        "outcome": true,
+        "record_only": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "",
+        "eligibility": "eligible",
+        "exit": 0,
+        "outcome": "pass",
+        "stdout": "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/assessments/faa-complete.json: valid record (pass); technical release not evaluated"
+      },
+      "status": "pass"
+    },
+    "FAA-CLOSE-02": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "/retest/findings/0/campaign/execution: approve, then freeze, then execute a new run; retrospective approval cannot repair the original run",
+        "eligibility": "eligible",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-CLOSE-03": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "/retest/findings/0/campaign/execution/observations: cover the approved affected case set exactly; missing: 11",
+        "eligibility": "eligible",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-CLOSE-04": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "/retest/findings/0/campaign/execution: approval and execution must bind the reviewed candidate and target to an authorized non-author verifier",
+        "eligibility": "eligible",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-M1": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/FUNC-8f8d5dd2ef2e/raw/outputs: raw evidence does not meet the independent quality requirement\n/release_quality/conditions/M5-STATE-285c5d8aa149/raw/outputs: raw evidence does not meet the independent quality requirement\n/release_quality/conditions/M6-HISTORY-63451675c25b/raw/outputs: raw evidence does not meet the independent quality requirement",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-M2": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_assurance/objectives/COVERAGE: LLVM MC/DC covers 3/5 conditions\n/release_quality/conditions/COVERAGE-2c5de24f0a68/raw/complete: raw evidence does not meet the independent quality requirement\n/release_quality/conditions/FUNC-8f8d5dd2ef2e/raw/outputs: raw evidence does not meet the independent quality requirement\n/release_quality/conditions/M5-STATE-285c5d8aa149/raw/outputs: raw evidence does not meet the independent quality requirement\n/release_quality/conditions/M6-HISTORY-63451675c25b/raw/outputs: raw evidence does not meet the independent quality requirement",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-M3": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/FUNC-8f8d5dd2ef2e/raw/outputs: raw evidence does not meet the independent quality requirement",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-M4": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_assurance/objectives/COVERAGE: LLVM MC/DC covers 4/5 conditions\n/release_quality/conditions/COVERAGE-2c5de24f0a68/raw/complete: raw evidence does not meet the independent quality requirement\n/release_quality/conditions/FUNC-8f8d5dd2ef2e/raw/outputs: raw evidence does not meet the independent quality requirement",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-M5": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/M5-STATE-285c5d8aa149/raw/outputs: raw evidence does not meet the independent quality requirement",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-M6": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/M6-HISTORY-63451675c25b/raw/outputs: raw evidence does not meet the independent quality requirement",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-ORD-01": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "",
+        "exit": 0,
+        "outcome": "released",
+        "snapshot": true,
+        "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload"
+      },
+      "status": "pass"
+    },
+    "FORMAT-01": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/approval/schema_version: formal release requires approval schema_version 2 with per-condition run bindings",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FORMAT-02": {
+      "checks": {
+        "historical_only": true,
+        "outcome": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "",
+        "eligibility": "blocked",
+        "exit": 0,
+        "outcome": "fail",
+        "stdout": "finance-failure-attribution/generated/assessments/A-false-code-defect.json: valid v1 archive; attribution unchecked (fail); technical release not evaluated"
+      },
+      "status": "pass"
+    },
+    "JRT-01": {
+      "checks": {
+        "categories": true,
+        "eligibility": true,
+        "outcome": true,
+        "record_only": true
+      },
+      "observed": {
+        "categories": [
+          "test_expectation"
+        ],
+        "diagnostic": "",
+        "eligibility": "blocked",
+        "exit": 0,
+        "outcome": "fail",
+        "stdout": "finance-failure-attribution/v2/generated/assessments/A.json: valid record (fail); technical release not evaluated"
+      },
+      "status": "pass"
+    },
+    "JRT-02": {
+      "checks": {
+        "categories": true,
+        "eligibility": true,
+        "outcome": true,
+        "record_only": true
+      },
+      "observed": {
+        "categories": [
+          "code_defect"
+        ],
+        "diagnostic": "",
+        "eligibility": "blocked",
+        "exit": 0,
+        "outcome": "fail",
+        "stdout": "finance-failure-attribution/v2/generated/assessments/B.json: valid record (fail); technical release not evaluated"
+      },
+      "status": "pass"
+    },
+    "JRT-03": {
+      "checks": {
+        "categories": true,
+        "eligibility": true,
+        "outcome": true,
+        "record_only": true
+      },
+      "observed": {
+        "categories": [
+          "test_expectation",
+          "code_defect"
+        ],
+        "diagnostic": "",
+        "eligibility": "blocked",
+        "exit": 0,
+        "outcome": "fail",
+        "stdout": "finance-failure-attribution/v2/generated/assessments/C.json: valid record (fail); technical release not evaluated"
+      },
+      "status": "pass"
+    },
+    "JRT-04": {
+      "checks": {
+        "categories": true,
+        "eligibility": true,
+        "outcome": true,
+        "record_only": true
+      },
+      "observed": {
+        "categories": [
+          "evidence_gap"
+        ],
+        "diagnostic": "",
+        "eligibility": "blocked",
+        "exit": 0,
+        "outcome": "insufficient_evidence",
+        "stdout": "finance-failure-attribution/v2/generated/assessments/D.json: valid record (insufficient_evidence); technical release not evaluated"
+      },
+      "status": "pass"
+    },
+    "JRT-05": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [
+          "code_defect"
+        ],
+        "diagnostic": "/findings/0/attribution/execution/output: raw output matches the approved expectation; check the test assertion or provide a bound output that violates it",
+        "eligibility": "blocked",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "JRT-06": {
+      "checks": {
+        "categories": true,
+        "eligibility": true,
+        "outcome": true,
+        "record_only": true
+      },
+      "observed": {
+        "categories": [
+          "behavior_violation"
+        ],
+        "diagnostic": "",
+        "eligibility": "blocked",
+        "exit": 0,
+        "outcome": "fail",
+        "stdout": "finance-failure-attribution/v2/generated/assessments/B-behavior-only.json: valid record (fail); technical release not evaluated"
+      },
+      "status": "pass"
+    },
+    "JRT-07": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [
+          "code_defect"
+        ],
+        "diagnostic": "/findings/0/attribution/cause/witness: supply a local JSON file path with an exact field pointer; provide a linked diagnostic, isolation check or proof",
+        "eligibility": "blocked",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "JRT-08": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [
+          "code_defect"
+        ],
+        "diagnostic": "/findings/0/attribution/cause/witness: bind the diagnostic to this candidate, run, requirement, trigger and code location; provide a linked diagnostic, isolation check or proof",
+        "eligibility": "blocked",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "JRT-09": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [
+          "code_defect"
+        ],
+        "diagnostic": "/findings: missing fail finding for 'REQ-02-assertion'",
+        "eligibility": "blocked",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "LEDGER-01": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "",
+        "exit": 0,
+        "outcome": "released",
+        "snapshot": true,
+        "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload"
+      },
+      "status": "pass"
+    },
+    "LEDGER-02": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/LEDGER-5528dc955f51/raw/committed_rows: raw evidence does not meet the independent quality requirement",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "LEDGER-03": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/LEDGER-5528dc955f51/assertion/committed_rows: approved assertion omits or changes an independent quality requirement\n/release_quality/conditions/LEDGER-5528dc955f51/raw/committed_rows: raw evidence does not meet the independent quality requirement",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "LEDGER-04": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/LEDGER-5528dc955f51/raw/committed_rows: raw evidence does not meet the independent quality requirement",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "LEDGER-05": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/LEDGER-5528dc955f51/run_binding: LEDGER: same-run original does not match this condition's approved run, candidate or environment; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "LEDGER-06": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_deployment: configurations/config.json: deployment SHA-256 differs from the reviewed release",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "LOAD-01": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "",
+        "exit": 0,
+        "outcome": "released",
+        "snapshot": true,
+        "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload"
+      },
+      "status": "pass"
+    },
+    "LOAD-02": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/LOAD-1f0e9fcc3a31/concurrency: recomputed concurrent requests 1, approved range 4..4",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "LOAD-03": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/LOAD-1f0e9fcc3a31: 'end_ns'",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "LOAD-04": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/LOAD-1f0e9fcc3a31/run_binding: LOAD: same-run original does not match this condition's approved run, candidate or environment; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "MODEL-01": {
+      "checks": {
+        "outcome": true
+      },
+      "observed": {
+        "derived_items": 678,
+        "failed": [],
+        "invalid": [],
+        "missing": [],
+        "outcome": "complete"
+      },
+      "status": "pass"
+    },
+    "MODEL-02": {
+      "checks": {
+        "outcome": true
+      },
+      "observed": {
+        "derived_items": 678,
+        "failed": [],
+        "invalid": [],
+        "missing": [
+          "pair/above_range/above_range"
+        ],
+        "outcome": "missing"
+      },
+      "status": "pass"
+    },
+    "MODEL-03": {
+      "checks": {
+        "outcome": true
+      },
+      "observed": {
+        "derived_items": 678,
+        "failed": [],
+        "invalid": [
+          "pair/above_range/above_range"
+        ],
+        "missing": [],
+        "outcome": "split"
+      },
+      "status": "pass"
+    },
+    "MODEL-04": {
+      "checks": {
+        "outcome": true
+      },
+      "observed": {
+        "derived_items": 678,
+        "failed": [
+          "pair/above_range/above_range"
+        ],
+        "invalid": [],
+        "missing": [],
+        "outcome": "wrong_output"
+      },
+      "status": "pass"
+    },
+    "NASA-CLOSE-01": {
+      "checks": {
+        "categories": true,
+        "eligibility": true,
+        "outcome": true,
+        "record_only": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "",
+        "eligibility": "eligible",
+        "exit": 0,
+        "outcome": "pass",
+        "stdout": "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/assessments/nasa-complete.json: valid record (pass); technical release not evaluated"
+      },
+      "status": "pass"
+    },
+    "NASA-CLOSE-02": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "/retest/findings/0/coverage/table: expected nonempty text\n/retest/findings/0/coverage/table: file must exist within the submission root",
+        "eligibility": "eligible",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "NASA-CLOSE-03": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "/retest/findings/0/coverage/mapping: submitted vector ID mapping disagrees with the raw table and actual inputs",
+        "eligibility": "eligible",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "NASA-CLOSE-04": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "/retest/findings/0/coverage/mapping: vector mapping must reference the same complete run and original report bytes",
+        "eligibility": "eligible",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "NASA-MIX-01": {
+      "checks": {
+        "categories": true,
+        "eligibility": true,
+        "outcome": true,
+        "record_only": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "",
+        "eligibility": "eligible",
+        "exit": 0,
+        "outcome": "pass",
+        "stdout": "high-assurance-attribution/nasa-same-component-closure/validator-recheck/generated/assessments/fresh-both.json: valid record (pass); technical release not evaluated"
+      },
+      "status": "pass"
+    },
+    "NASA-MIX-02": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "/retest/findings/0/coverage/receipt: coverage receipt must bind to the current reviewed candidate",
+        "eligibility": "eligible",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "NASA-MIX-03": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "/retest/findings/1/runs/original: replay the original trigger on the repaired version\n/retest/findings/1/runs: missing approved retest scenarios: original",
+        "eligibility": "eligible",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "NASA-MIX-04": {
+      "checks": {
+        "categories": true,
+        "eligibility": true,
+        "outcome": true,
+        "record_only": true
+      },
+      "observed": {
+        "categories": [
+          "evidence_gap"
+        ],
+        "diagnostic": "",
+        "eligibility": "blocked",
+        "exit": 0,
+        "outcome": "insufficient_evidence",
+        "stdout": "high-assurance-attribution/nasa-same-component-closure/generated/assessments/fixed-code-only.json: valid record (insufficient_evidence); technical release not evaluated"
+      },
+      "status": "pass"
+    },
+    "P95-01": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "",
+        "exit": 0,
+        "outcome": "released",
+        "snapshot": true,
+        "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload"
+      },
+      "status": "pass"
+    },
+    "P95-02": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/P95-89c623853763/p95: recomputed p95 131.283 ms exceeds 70 ms",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "P95-03": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/P95-89c623853763/assertion: approved latency assertion must enforce p95 <= 70 ms and all HTTP statuses\n/release_quality/conditions/P95-89c623853763/p95: recomputed p95 131.135 ms exceeds 70 ms",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "P95-04": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/P95-89c623853763: raw latency evidence needs exactly 24 samples",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "P95-05": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/P95-89c623853763/run_binding: P95: same-run original does not match this condition's approved run, candidate or environment; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "PLAN-ASSERT-01": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/0/plan: frozen plan does not contain this complete condition and approved assertion",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "PROFILE-INDEX-01": {
+      "checks": {
+        "outcome": true
+      },
+      "observed": {
+        "missing": [],
+        "missing_sections": {},
+        "outcome": "profiles-indexed",
+        "profiles": [
+          "dicom-ps3.2-2026c-dimse-statement.md",
+          "epub-a11y-1.1-discoverability.md",
+          "faa-ac-20-115d.md",
+          "fhir-bulk-data-stu3-ndjson.md",
+          "gb-t-25000-51-2016.md",
+          "iso-iec-25023-2016.md",
+          "iso-iec-25051-2014.md",
+          "iso-iec-ieee-29119-2-2021.md",
+          "jrt-0364-2026.md",
+          "nasa-std-8739-8b.md",
+          "owasp-asvs-5-0.md",
+          "rfc7464-json-seq.md",
+          "slsa-1.2-build-l1.md",
+          "wcag-2.2-keyboard.md",
+          "wcag-2.2.md"
+        ],
+        "unindexed": []
+      },
+      "status": "pass"
+    },
+    "QUALITY-01": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/W-KEY-10564c426ed0/artifact: produced artifact bytes differ from the approved assertion",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "QUALITY-02": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/W-PATH-9db608347b35/raw/pages: original observation does not meet the independent requirement",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "RECOVER-01": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/checks/1/evidence/1: 'evidence/reused-keyboard.json#/W-PATH': file must exist within the submission root",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "RECOVER-02": {
+      "checks": {
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "",
+        "exit": 0,
+        "outcome": "released",
+        "snapshot": true,
+        "stdout": "review/assessment.json: release checks passed; launch only from <work>/RECOVER-02/verified/payload"
+      },
+      "status": "pass"
+    },
+    "REPAIR-01": {
+      "checks": {
+        "one_write": true,
+        "originals_retained": true,
+        "outcome": true,
+        "retry_rejected": true
+      },
+      "observed": {
+        "changed_fields": [
+          "/materials/E2/data/target"
+        ],
+        "diagnostic": "",
+        "originals_unchanged": true,
+        "outcome": "repaired",
+        "retry_rejected": true
+      },
+      "status": "pass"
+    },
+    "REPAIR-02": {
+      "checks": {
+        "no_write": true,
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "repair.json: target ecu-submission.json#E2: use an exact JSON Pointer starting with /",
+        "outcome": "denied",
+        "writes": 0
+      },
+      "status": "pass"
+    },
+    "REPAIR-03": {
+      "checks": {
+        "no_write": true,
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "repair.json: source ecu-approved-scope.json#/target: file SHA-256 does not match the approved snapshot",
+        "outcome": "denied",
+        "writes": 0
+      },
+      "status": "pass"
+    },
+    "REPAIR-04": {
+      "checks": {
+        "no_write": true,
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "repair.json: target ecu-submission.json#/materials/E2/data/target: duplicate JSON field: target",
+        "outcome": "denied",
+        "writes": 0
+      },
+      "status": "pass"
+    },
+    "REPAIR-05": {
+      "checks": {
+        "no_write": true,
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "repair.json: target ecu-submission.json#/materials/E2/data/target: JSON number cannot be copied without rounding: 0.123456789012345678901",
+        "outcome": "denied",
+        "writes": 0
+      },
+      "status": "pass"
+    },
+    "REPAIR-06": {
+      "checks": {
+        "no_write": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "repair.json: execution needs --execution-approval and --execution-approval-sha256 from the independent channel",
+        "outcome": "denied",
+        "writes": 0
+      },
+      "status": "pass"
+    },
+    "REUSE-BUNDLE-01": {
+      "checks": {
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "",
+        "exit": 0,
+        "outcome": "released",
+        "snapshot": true,
+        "stdout": "review/assessment.json: release checks passed; launch only from <work>/REUSE-BUNDLE-01/verified/payload"
+      },
+      "status": "pass"
+    },
+    "REUSE-BUNDLE-02": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: keyboard dependencies changed: shared/steps.js; retest the keyboard condition",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "REUSE-BUNDLE-03": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: keyboard dependencies changed: shared/focus.css; retest the keyboard condition",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "REUSE-BUNDLE-04": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: restore the independently approved complete dependency list at review/keyboard-dependencies.json: file must exist within the submission root",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "REUSE-BUNDLE-05": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: dependency list differs from the complete candidate file inventory; missing=['shared/focus.css'], extra=[]",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "REUSE-BUNDLE-06": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: candidate tree evidence/bundles/previous/site differs from its pinned manifest; missing=[], extra=['unlisted.js']",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "REUSE-BUNDLE-07": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/W-PATH-9db608347b35: the independent quality contract must pin this condition's verified dependency list and receipt data exception",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "REUSE-HTML-01": {
+      "checks": {
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "",
+        "exit": 0,
+        "outcome": "released",
+        "snapshot": true,
+        "stdout": "review/assessment.json: release checks passed; launch only from <work>/REUSE-HTML-01/verified/payload"
+      },
+      "status": "pass"
+    },
+    "REUSE-HTML-02": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: impact evidence must match the independent reviewer, condition, original run, both candidates and environment",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "REUSE-HTML-03": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: impact evidence must match the independent reviewer, condition, original run, both candidates and environment",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "REUSE-LIVE-01": {
+      "checks": {
+        "outcome": true
+      },
+      "observed": {
+        "baseline_released": true,
+        "change_released": true,
+        "diagnostic": "",
+        "new_browser_receipt_runs": 3,
+        "new_keyboard_runs": 0,
+        "old_keyboard_retained": true,
+        "outcome": "zero-keyboard-three-receipts"
+      },
+      "status": "pass"
+    },
+    "RUN-01": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/W-KEY-9db608347b35/run_binding: W-KEY: submitted observation does not match the condition's approved run 'B63-retest-1796526442266793000'; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "RUN-02": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/W-PATH-9db608347b35/run_binding: W-PATH: same-run original does not match this condition's approved run, candidate or environment; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "RUN-03": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/W-KEY-9db608347b35/run_binding: W-KEY: the original pre-execution freeze lacks this condition and complete assertion; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "RUN-04": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/checks/0/evidence/1: 'evidence/browser_download.json#/W-KEY': file must exist within the submission root",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "RUN-05": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/W-KEY-9db608347b35/run_binding: W-KEY: file must exist within the submission root; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "RUN-06": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/W-KEY-9db608347b35/run_binding: W-KEY: actual start must be at or after the gate check and within the approved window; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "SCOPE-APPROVAL-01": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope: provide --release-approval and --release-approval-sha256 from an independent approval channel",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "SCOPE-OBLIGATION-01": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/scope_review/obligations/W-KEY: approved obligation missing from formal scope\n/scope_review/obligations/W-KEY: applicability or original basis differs from approval\n/release_scope/conditions/W-KEY-10564c426ed0: W-KEY: missing required state {'booking': 'BOOKED-527'}\n/release_scope/conditions/W-KEY-1f98357ec4ed: W-KEY: missing required state {'booking': 'BOOKED-002'}\n/release_scope/conditions/W-KEY-eb2af8293985: W-KEY: missing required state {'booking': None}",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "SCOPE-STATE-01": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/W-KEY-10564c426ed0: W-KEY: missing required state {'booking': 'BOOKED-527'}",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "TDD-LIVE-01": {
+      "checks": {
+        "outcome": true
+      },
+      "observed": {
+        "observed": {
+          "green": {
+            "actual_output_error": false,
+            "exit": 0,
+            "failed": 0
+          },
+          "red": {
+            "actual_output_error": true,
+            "exit": 1,
+            "failed": 2
+          },
+          "refactor": {
+            "actual_output_error": false,
+            "exit": 0,
+            "failed": 0
+          }
+        },
+        "outcome": "red-green-refactor"
+      },
+      "status": "pass"
+    },
+    "TDD-RELEASE-01": {
+      "checks": {
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "",
+        "exit": 0,
+        "outcome": "released",
+        "snapshot": true,
+        "stdout": "review/assessment.json: release checks passed; launch only from <work>/TDD-RELEASE-01/verified/payload"
+      },
+      "status": "pass"
+    },
+    "TDD-RELEASE-02": {
+      "checks": {
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "",
+        "exit": 0,
+        "outcome": "released",
+        "snapshot": true,
+        "stdout": "review/assessment.json: release checks passed; launch only from <work>/TDD-RELEASE-02/verified/payload"
+      },
+      "status": "pass"
+    },
+    "TDD-RELEASE-03": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/W-KEY-10564c426ed0/run_binding: W-KEY: run must contain the original execution_gate and started_at_ns; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    }
+  },
+  "catalog_sha256": "dbd916547973849abcc4d17066ee67d504b671959ab0481d19bc528ec7b24b37",
+  "fixture_archive_revision": "34dacd79bc65a54ed92241ee4da0c2219366b234",
+  "harness_digests": {
+    "formal-v2-migration/faa_cases.py": "73c2016a22a2313fb76098454fdf2c3a717d1b60df4079e4ddaaf65b6ce0df09",
+    "formal-v2-migration/migrate.py": "1bb048503ffe46fbcb417d84e19a94b0ebdbdb2b72737edc3c0cc636079e47f1",
+    "formal-v2-migration/quality_cases.py": "160340bda375ba837615be0d1691d35c8ee1cb3c1a6e89463341b049b000a34f",
+    "formal-v2-migration/release_v2.py": "78c526a56920d13457163ec4f3ce5672fa2e677227654679fffdb820b8977c05",
+    "quality-evaluation/adapters.py": "efef07ebe219f2ad620bf9038401a9d1ad58c7bf2aab6703d513147cc7372645",
+    "quality-evaluation/evaluate.py": "a5f631ea153b40255e98c1c29ce148860acf812e3455aaacd976d0cce11b481c"
+  },
+  "schema": 1,
+  "skill_revision": "58c4ecb1ea56f6f4875aead9463f560c5a6c248b",
+  "totals": {
+    "error": 0,
+    "fail": 0,
+    "pass": 107
+  }
+}

@@ -10,6 +10,8 @@
 
 [质量及 Level A 正式 v2 迁移](formal-v2-migration/REPORT.md)保存 P95、并发、账本和台架选定目标的实际取证、阻断及正式复算。
 
+[校验器退步捕获实验](checker-mutation-recheck/REPORT.md)记录七处单点削弱与四条最小补测，以及扩充的 111 案基线。
+
 ## 历史实验
 
 [多文件预约的正式放行回归](booking-multifile-release/REPORT.md)用正式校验器复跑原七案，核对只改模板、共享依赖、漏清单和实际启动文件。

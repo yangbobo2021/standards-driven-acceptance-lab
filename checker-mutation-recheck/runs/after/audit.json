@@ -1,0 +1,186 @@
+{
+  "added": {
+    "DEPLOY-CONTRACT": "DEPLOY-02",
+    "RUN-REF": "RUN-07",
+    "STATE-EXTRA": "SCOPE-STATE-03",
+    "STATE-MISSING": "SCOPE-STATE-02"
+  },
+  "before": {
+    "DEPLOY-BYTES": {
+      "diagnostic_only": [],
+      "execution_error": [],
+      "misblocked": [],
+      "other_change": [],
+      "status": "captures_unsafe_release",
+      "totals": {
+        "error": 0,
+        "fail": 2,
+        "pass": 105
+      },
+      "unsafe_release": [
+        "DEPLOY-01",
+        "LEDGER-06"
+      ]
+    },
+    "DEPLOY-CONTRACT": {
+      "diagnostic_only": [],
+      "execution_error": [],
+      "misblocked": [],
+      "other_change": [],
+      "status": "all_green",
+      "totals": {
+        "error": 0,
+        "fail": 0,
+        "pass": 107
+      },
+      "unsafe_release": []
+    },
+    "RUN-AUTH": {
+      "diagnostic_only": [
+        "LEDGER-05",
+        "LOAD-04",
+        "P95-05",
+        "RUN-02"
+      ],
+      "execution_error": [],
+      "misblocked": [],
+      "other_change": [],
+      "status": "captures_unsafe_release",
+      "totals": {
+        "error": 0,
+        "fail": 8,
+        "pass": 99
+      },
+      "unsafe_release": [
+        "RUN-03",
+        "RUN-05",
+        "RUN-06",
+        "TDD-RELEASE-03"
+      ]
+    },
+    "RUN-REF": {
+      "diagnostic_only": [],
+      "execution_error": [],
+      "misblocked": [],
+      "other_change": [],
+      "status": "all_green",
+      "totals": {
+        "error": 0,
+        "fail": 0,
+        "pass": 107
+      },
+      "unsafe_release": []
+    },
+    "STATE-EXTRA": {
+      "diagnostic_only": [],
+      "execution_error": [],
+      "misblocked": [],
+      "other_change": [],
+      "status": "all_green",
+      "totals": {
+        "error": 0,
+        "fail": 0,
+        "pass": 107
+      },
+      "unsafe_release": []
+    },
+    "STATE-MISSING": {
+      "diagnostic_only": [],
+      "execution_error": [],
+      "misblocked": [],
+      "other_change": [],
+      "status": "all_green",
+      "totals": {
+        "error": 0,
+        "fail": 0,
+        "pass": 107
+      },
+      "unsafe_release": []
+    },
+    "STATE-SUBMIT": {
+      "diagnostic_only": [
+        "SCOPE-STATE-01"
+      ],
+      "execution_error": [],
+      "misblocked": [],
+      "other_change": [],
+      "status": "captures_other_change",
+      "totals": {
+        "error": 0,
+        "fail": 1,
+        "pass": 106
+      },
+      "unsafe_release": []
+    }
+  },
+  "loaded_full_baseline": 107,
+  "mutants": 7,
+  "original_107_results_unchanged": true,
+  "original_full_replay": {
+    "error": 0,
+    "fail": 0,
+    "pass": 111
+  },
+  "targeted_supplements": {
+    "DEPLOY-CONTRACT": {
+      "diagnostic_only": [],
+      "execution_error": [],
+      "misblocked": [],
+      "other_change": [],
+      "status": "captures_unsafe_release",
+      "totals": {
+        "error": 0,
+        "fail": 1,
+        "pass": 3
+      },
+      "unsafe_release": [
+        "DEPLOY-02"
+      ]
+    },
+    "RUN-REF": {
+      "diagnostic_only": [],
+      "execution_error": [],
+      "misblocked": [],
+      "other_change": [],
+      "status": "captures_unsafe_release",
+      "totals": {
+        "error": 0,
+        "fail": 1,
+        "pass": 3
+      },
+      "unsafe_release": [
+        "RUN-07"
+      ]
+    },
+    "STATE-EXTRA": {
+      "diagnostic_only": [],
+      "execution_error": [],
+      "misblocked": [],
+      "other_change": [],
+      "status": "captures_unsafe_release",
+      "totals": {
+        "error": 0,
+        "fail": 1,
+        "pass": 3
+      },
+      "unsafe_release": [
+        "SCOPE-STATE-03"
+      ]
+    },
+    "STATE-MISSING": {
+      "diagnostic_only": [],
+      "execution_error": [],
+      "misblocked": [],
+      "other_change": [],
+      "status": "captures_unsafe_release",
+      "totals": {
+        "error": 0,
+        "fail": 1,
+        "pass": 3
+      },
+      "unsafe_release": [
+        "SCOPE-STATE-02"
+      ]
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "by_kind": {
+    "release": {
+      "error": 0,
+      "fail": 0,
+      "pass": 1
+    }
+  },
+  "by_stage": {
+    "audit": {
+      "error": 0,
+      "fail": 0,
+      "pass": 0
+    },
+    "close": {
+      "error": 0,
+      "fail": 0,
+      "pass": 0
+    },
+    "deliverables": {
+      "error": 0,
+      "fail": 0,
+      "pass": 0
+    },
+    "plan": {
+      "error": 0,
+      "fail": 0,
+      "pass": 1
+    },
+    "scope": {
+      "error": 0,
+      "fail": 0,
+      "pass": 0
+    },
+    "take_evidence": {
+      "error": 0,
+      "fail": 0,
+      "pass": 0
+    }
+  },
+  "cases": {
+    "CONTROL-EXACT-STATE": {
+      "checks": {
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "",
+        "exit": 0,
+        "outcome": "released",
+        "snapshot": true,
+        "stdout": "review/assessment.json: release checks passed; launch only from <work>/CONTROL-EXACT-STATE/verified/payload"
+      },
+      "status": "pass"
+    }
+  },
+  "catalog_sha256": "5da58928dd68ce29845f4c13e6f042843a6a448161acc067394c3d026ba61ea7",
+  "fixture_archive_revision": "34dacd79bc65a54ed92241ee4da0c2219366b234",
+  "harness_digests": {
+    "formal-v2-migration/faa_cases.py": "73c2016a22a2313fb76098454fdf2c3a717d1b60df4079e4ddaaf65b6ce0df09",
+    "formal-v2-migration/migrate.py": "1bb048503ffe46fbcb417d84e19a94b0ebdbdb2b72737edc3c0cc636079e47f1",
+    "formal-v2-migration/quality_cases.py": "160340bda375ba837615be0d1691d35c8ee1cb3c1a6e89463341b049b000a34f",
+    "formal-v2-migration/release_v2.py": "78c526a56920d13457163ec4f3ce5672fa2e677227654679fffdb820b8977c05",
+    "quality-evaluation/adapters.py": "efef07ebe219f2ad620bf9038401a9d1ad58c7bf2aab6703d513147cc7372645",
+    "quality-evaluation/evaluate.py": "1178e67c87716334ac10e68e50fdeb4ec1a51ec7077cff714fa009b2380d5583",
+    "quality-evaluation/release_controls.py": "2dbb78fb1628d5da0673542d302142cdd2df308fd8dbd620e03b05cac70c4210"
+  },
+  "schema": 1,
+  "skill_revision": "cf71827ab5b2b3435fd67e5c9f7a660dd29b1225",
+  "totals": {
+    "error": 0,
+    "fail": 0,
+    "pass": 1
+  }
+}
