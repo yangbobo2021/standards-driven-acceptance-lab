@@ -1,0 +1,37 @@
+{
+  "approval_sha256": "ff9700000697dadce4e28e56211b31984e7500f64f93506e2232706f8ec3c772",
+  "issues": [
+    {
+      "approved_version": "EPUB Accessibility 1.1",
+      "code": "standard_version_conflict",
+      "file": "customer-agreement.json",
+      "observed_versions": {
+        "customer-agreement.json#/standard_version": "EPUB Accessibility 1.0",
+        "project-baseline.json#/standard_version": "EPUB Accessibility 1.1"
+      },
+      "pointer": "/standard_version",
+      "reason": "applicable version sources must agree with the independently approved version",
+      "repair": [
+        {
+          "action": "confirm_effective_version",
+          "authority": "客户采购负责人、图书馆验收代表和项目交付负责人",
+          "references": [
+            "customer-agreement.json#/standard_version",
+            "project-baseline.json#/standard_version"
+          ],
+          "required": "obtain the effective version decision, reconcile its sources and renew the scope approval"
+        }
+      ]
+    }
+  ],
+  "plan_sha256": {
+    "plan.json": "a811452c8fe0426d16167032b8878b482e37ed3282d2b751e2eff2d0b9dddc77"
+  },
+  "review_sha256": "d7e0038861aecbf3fe30789051172fce76c2fa8932874d159eac0b951ff4fae8",
+  "scope_sha256": {
+    "customer-agreement.json": "b2359fcbb6ed43d7784b9ba6de806eb8f632fbd937445956ce8069d249452ff8",
+    "project-baseline.json": "99aba5ddc06aca53665a65f815568eb4e9507f8bb14aef24b725f7b07569bbf7"
+  },
+  "scope_validation": "blocked",
+  "status": "blocked"
+}

@@ -24,6 +24,8 @@
 
 [版本冲突和声明越界的反向回归](front-half-deliverables/scope-reverse/REPORT.md)记录同一 EPUB 与 SLSA 案在冻结前审查和正式校验器中的不同表现。
 
+[正式冻结前的版本与声明检查](front-half-deliverables/scope-formal-gate/REPORT.md)回归同两案全绿记录、独立范围批准和两种边界条件。
+
 ## 历史实验
 
 [多文件预约的正式放行回归](booking-multifile-release/REPORT.md)用正式校验器复跑原七案，核对只改模板、共享依赖、漏清单和实际启动文件。

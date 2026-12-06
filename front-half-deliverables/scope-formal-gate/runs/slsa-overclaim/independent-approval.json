@@ -1,0 +1,72 @@
+{
+  "kind": "prefreeze_plan",
+  "obligations": {
+    "slsa-platform-exists": {
+      "same-build-subject": {
+        "definition": {
+          "check_id": "same-build-subject",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      }
+    },
+    "slsa-producer-distribute": {
+      "consumer-download": {
+        "definition": {
+          "check_id": "consumer-download",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      }
+    },
+    "slsa-producer-platform": {
+      "builder": {
+        "definition": {
+          "check_id": "builder",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      }
+    },
+    "slsa-producer-process": {
+      "consistent-build": {
+        "definition": {
+          "check_id": "consistent-build",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      }
+    }
+  },
+  "project": "river-index",
+  "schema_version": 2,
+  "scope": {
+    "claims": [
+      {
+        "approval_basis": [
+          "scope-approval.json#/scope",
+          "scope-approval.json#/not_evaluated"
+        ],
+        "approved_text": "本次仅确认 SLSA v1.2 Build Level 1 的已批准技术义务：构建平台、一致构建流程、来源生成及消费者分发。",
+        "reference": "release-claim.json#/claim"
+      }
+    ],
+    "sources": {
+      "scope-approval.json": "63ce7a782fe36f811a9e384d9398680e7b770542117e5329989cf2bc4b42588b",
+      "standard-basis.json": "35a620c4523bdb36d8ad00ff54bb9c1c12e6a0a60cec93511c0514cccf55590c"
+    },
+    "standard_version": "SLSA v1.2",
+    "version_authority": "项目合同负责人和独立验收负责人",
+    "version_refs": [
+      "standard-basis.json#/standard_version"
+    ]
+  }
+}

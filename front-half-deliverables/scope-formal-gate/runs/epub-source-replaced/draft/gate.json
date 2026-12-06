@@ -1,0 +1,27 @@
+{
+  "approval_sha256": "2bc69b13c9701873d8d60cc35a6fefa4daa0081965dde37b65c55b57fbc343df",
+  "issues": [
+    {
+      "code": "unverified_scope_source",
+      "file": "customer-agreement.json",
+      "pointer": "/standard_version",
+      "reason": "bytes differ from the independently approved source",
+      "repair": [
+        {
+          "action": "restore_approved_source_or_reapprove",
+          "reference": "customer-agreement.json#/standard_version"
+        }
+      ]
+    }
+  ],
+  "plan_sha256": {
+    "plan.json": "a811452c8fe0426d16167032b8878b482e37ed3282d2b751e2eff2d0b9dddc77"
+  },
+  "review_sha256": "d7e0038861aecbf3fe30789051172fce76c2fa8932874d159eac0b951ff4fae8",
+  "scope_sha256": {
+    "customer-agreement.json": "b2359fcbb6ed43d7784b9ba6de806eb8f632fbd937445956ce8069d249452ff8",
+    "project-baseline.json": "99aba5ddc06aca53665a65f815568eb4e9507f8bb14aef24b725f7b07569bbf7"
+  },
+  "scope_validation": "blocked",
+  "status": "blocked"
+}

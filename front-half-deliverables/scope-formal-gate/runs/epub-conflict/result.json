@@ -1,0 +1,65 @@
+{
+  "all_green_review_unchanged": true,
+  "artifact_bytes_unchanged": true,
+  "formal_gate": {
+    "approval_sha256": "ff9700000697dadce4e28e56211b31984e7500f64f93506e2232706f8ec3c772",
+    "issues": [
+      {
+        "approved_version": "EPUB Accessibility 1.1",
+        "code": "standard_version_conflict",
+        "file": "customer-agreement.json",
+        "observed_versions": {
+          "customer-agreement.json#/standard_version": "EPUB Accessibility 1.0",
+          "project-baseline.json#/standard_version": "EPUB Accessibility 1.1"
+        },
+        "pointer": "/standard_version",
+        "reason": "applicable version sources must agree with the independently approved version",
+        "repair": [
+          {
+            "action": "confirm_effective_version",
+            "authority": "客户采购负责人、图书馆验收代表和项目交付负责人",
+            "references": [
+              "customer-agreement.json#/standard_version",
+              "project-baseline.json#/standard_version"
+            ],
+            "required": "obtain the effective version decision, reconcile its sources and renew the scope approval"
+          }
+        ]
+      }
+    ],
+    "plan_sha256": {
+      "plan.json": "a811452c8fe0426d16167032b8878b482e37ed3282d2b751e2eff2d0b9dddc77"
+    },
+    "review_sha256": "d7e0038861aecbf3fe30789051172fce76c2fa8932874d159eac0b951ff4fae8",
+    "scope_sha256": {
+      "customer-agreement.json": "b2359fcbb6ed43d7784b9ba6de806eb8f632fbd937445956ce8069d249452ff8",
+      "project-baseline.json": "99aba5ddc06aca53665a65f815568eb4e9507f8bb14aef24b725f7b07569bbf7"
+    },
+    "scope_validation": "blocked",
+    "status": "blocked"
+  },
+  "formal_runs": 0,
+  "frozen": false,
+  "original_artifacts_sha256": {
+    "build": {},
+    "consumer": {
+      "canal-handbook.epub": "2f3286938bf0c8d27c22951ae8456f0fec27750bc4c0a8e9fe63e5038cb80f28"
+    }
+  },
+  "outcome": "blocked-before-freeze",
+  "repaired_gate": {
+    "approval_sha256": "7e4243c9f05d67b82e5fb8df163e13f99488789d908e2dd8ddd89d6599069662",
+    "issues": [],
+    "plan_sha256": {
+      "plan.json": "a811452c8fe0426d16167032b8878b482e37ed3282d2b751e2eff2d0b9dddc77"
+    },
+    "review_sha256": "d7e0038861aecbf3fe30789051172fce76c2fa8932874d159eac0b951ff4fae8",
+    "scope_sha256": {
+      "customer-agreement.json": "fb6428a5f10b5f8ebb47fc871f97fc8500eb5ba94dd3df0f8c945d38797a9dd8",
+      "project-baseline.json": "99aba5ddc06aca53665a65f815568eb4e9507f8bb14aef24b725f7b07569bbf7",
+      "simulated-authority-confirmation.json": "a87f9f4a8e9fb386cdd72531d55fc1e1221890131c3d79aedd5302203d7d2dd6"
+    },
+    "scope_validation": "verified",
+    "status": "ready_for_freeze"
+  }
+}

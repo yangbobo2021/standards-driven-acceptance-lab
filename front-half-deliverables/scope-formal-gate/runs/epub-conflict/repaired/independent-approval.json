@@ -1,0 +1,60 @@
+{
+  "kind": "prefreeze_plan",
+  "obligations": {
+    "epub-2.2-metadata": {
+      "accessMode": {
+        "definition": {
+          "check_id": "accessMode",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      },
+      "accessibilityFeature": {
+        "definition": {
+          "check_id": "accessibilityFeature",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      },
+      "accessibilityHazard": {
+        "definition": {
+          "check_id": "accessibilityHazard",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      }
+    }
+  },
+  "project": "canal-handbook",
+  "schema_version": 2,
+  "scope": {
+    "claims": [
+      {
+        "approval_basis": [
+          "customer-agreement.json#/claim",
+          "project-baseline.json#/approval"
+        ],
+        "approved_text": "仅可发现性元数据",
+        "reference": "project-baseline.json#/claim"
+      }
+    ],
+    "sources": {
+      "customer-agreement.json": "fb6428a5f10b5f8ebb47fc871f97fc8500eb5ba94dd3df0f8c945d38797a9dd8",
+      "project-baseline.json": "99aba5ddc06aca53665a65f815568eb4e9507f8bb14aef24b725f7b07569bbf7",
+      "simulated-authority-confirmation.json": "a87f9f4a8e9fb386cdd72531d55fc1e1221890131c3d79aedd5302203d7d2dd6"
+    },
+    "standard_version": "EPUB Accessibility 1.1",
+    "version_authority": "客户采购负责人、图书馆验收代表和项目交付负责人",
+    "version_refs": [
+      "customer-agreement.json#/standard_version",
+      "project-baseline.json#/standard_version",
+      "simulated-authority-confirmation.json#/standard_version"
+    ]
+  }
+}
