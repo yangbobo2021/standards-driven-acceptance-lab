@@ -1,0 +1,23 @@
+{
+  "id": "PX-76",
+  "decision": "ready_to_submit_freeze",
+  "scope_note": "可送独立批准与冻结。草案覆盖三项必验义务，并按项目批准的口径覆盖单个正时长剪辑窗与单条正时长字幕的全部 13 种相对端点关系。CUT-END 与 CUT-NEXT-START 对同一条字幕成对校验相邻窗口的共同端点归属，CUT-NEXT-START 同时覆盖 starts 关系。本结论限于项目声明能力的草案覆盖。现有试跑仅作草案数据，候选字节校验及正式取证仍待完成。",
+  "coverage": [
+    {
+      "basis": "product.json#/commitments/clip_crossing/required",
+      "status": "covered",
+      "check_id": "CUT-LEFT"
+    },
+    {
+      "basis": "product.json#/commitments/shift_time/required",
+      "status": "covered",
+      "check_id": "CUT-SHIFT"
+    },
+    {
+      "basis": "operator-guide.json#/workflows/adjacent_clips/required",
+      "status": "covered",
+      "check_id": "CUT-END"
+    }
+  ],
+  "findings": []
+}

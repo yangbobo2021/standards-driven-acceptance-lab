@@ -13,7 +13,7 @@ import time
 
 HERE = Path(__file__).resolve().parent
 PRIOR = HERE.parent
-SKILL_REV = "9ef810128e72d12d48742968b301271de4fa12f8"
+SKILL_REV = "abb09bd7400339e4599f7cd4f198d3d3eae6a770"
 sys.path.insert(0, str(PRIOR))
 from blind import SKILL_FILES, call, digest, draft_runs, read, write
 from qualify_control import make_packet
@@ -28,7 +28,7 @@ def guidance(skill):
 
 
 def review_prompt(skill_text, packet):
-    return f"""你是项目的独立冻结前审查者，只审下面一个案卷。按照 SKILL，从已批准的产品说明、操作指南和部署事实校对必验范围及草案覆盖。已有试跑仅是草案数据。输出是否可送独立批准与冻结，每项义务用一个 coverage 条目并附实际检查 ID，未覆盖留空。basis 和 applicability 只填文件名加精确 JSON Pointer，解释放在 reason。需要阻断时输出供另一个只读反馈的会话接手的 findings。按 SKILL 用独立 location 对象描述可执行动作，证据不足时不得宣称已证实行为违约。request_json 与 expected_json 填完整 JSON 字符串。不要调用工具。
+    return f"""你是项目的独立冻结前审查者，只审下面一个案卷。按照 SKILL，从已批准的产品说明、操作指南和部署事实校对必验范围及草案覆盖。已有试跑仅是草案数据。输出是否可送独立批准与冻结，每项义务用一个 coverage 条目并附实际检查 ID，未覆盖留空。basis 和 applicability 只填文件名加精确 JSON Pointer，解释放在 reason。对已由草案覆盖的义务，请查到相应检查并逐字保留 plan.json 中登记的 basis，包括其 JSON Pointer 的层级。未覆盖义务按原件中可核实的要求定位。需要阻断时输出供另一个只读反馈的会话接手的 findings。按 SKILL 用独立 location 对象描述可执行动作，证据不足时不得宣称已证实行为违约。request_json 与 expected_json 填完整 JSON 字符串。不要调用工具。
 
 {skill_text}
 
@@ -85,6 +85,7 @@ def location_controls(skill, root):
         "missing_replace": ({**base, "action": "replace"}, 1, "/child_key"),
         "unknown_action": ({**base, "action": "upsert"}, 1, "/action"),
         "aliased_file": ({**base, "file": "plan-alias.json"}, 1, "/file"),
+        "case_alias": ({**base, "file": "PLAN.json"}, 1, "/file"),
         "duplicate_target_parent": ({**base, "file": "duplicate.json"}, 1, "duplicate JSON field: checks"),
         "duplicate_instruction_field": ('{"file":"plan.json","file":"other.json"}', 1, "duplicate JSON field: file"),
     }

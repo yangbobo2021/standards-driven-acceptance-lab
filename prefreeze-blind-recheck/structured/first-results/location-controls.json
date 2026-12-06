@@ -1,0 +1,200 @@
+{
+  "cases": {
+    "aliased_file": {
+      "location": {
+        "action": "add",
+        "child_key": "NEW",
+        "file": "plan-alias.json",
+        "parent_pointer": "/checks"
+      },
+      "result": {
+        "exit": 1,
+        "reason": "/file plan-alias.json: file must use its actual path inside the draft root",
+        "status": "invalid"
+      }
+    },
+    "already_present": {
+      "location": {
+        "action": "add",
+        "child_key": "EXISTS",
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      },
+      "result": {
+        "exit": 1,
+        "reason": "/child_key 'EXISTS': already exists for add",
+        "status": "invalid"
+      }
+    },
+    "ambiguous_file": {
+      "location": {
+        "action": "add",
+        "child_key": "NEW",
+        "file": "plan.json 或 alternate.json",
+        "parent_pointer": "/checks"
+      },
+      "result": {
+        "exit": 1,
+        "reason": "/file plan.json 或 alternate.json: file must exist within the submission root",
+        "status": "invalid"
+      }
+    },
+    "ambiguous_parent": {
+      "location": {
+        "action": "add",
+        "child_key": "NEW",
+        "file": "plan.json",
+        "parent_pointer": "/checks 或 /sections"
+      },
+      "result": {
+        "exit": 1,
+        "reason": "/parent_pointer in plan.json: JSON field pointer does not resolve",
+        "status": "invalid"
+      }
+    },
+    "child_as_path": {
+      "location": {
+        "action": "add",
+        "child_key": "/checks/NEW",
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      },
+      "result": {
+        "exit": 1,
+        "reason": "/child_key: expected one literal object key",
+        "status": "invalid"
+      }
+    },
+    "duplicate_instruction_field": {
+      "location": "{\"file\":\"plan.json\",\"file\":\"other.json\"}",
+      "result": {
+        "exit": 1,
+        "reason": "duplicate JSON field: file",
+        "status": "invalid"
+      }
+    },
+    "duplicate_target_parent": {
+      "location": {
+        "action": "add",
+        "child_key": "NEW",
+        "file": "duplicate.json",
+        "parent_pointer": "/checks"
+      },
+      "result": {
+        "exit": 1,
+        "reason": "/file duplicate.json: duplicate JSON field: checks",
+        "status": "invalid"
+      }
+    },
+    "escaped_parent": {
+      "location": {
+        "action": "add",
+        "child_key": "NEW",
+        "file": "plan.json",
+        "parent_pointer": "/sections/A~1B~0C"
+      },
+      "result": {
+        "exit": 0,
+        "file_sha256": "16e26f2a9ca70aaa8a184b0cd8270dfc99fa633265d42bc5dcb110705e6f50ce",
+        "location": {
+          "action": "add",
+          "child_key": "NEW",
+          "file": "plan.json",
+          "parent_pointer": "/sections/A~1B~0C"
+        },
+        "status": "verified"
+      }
+    },
+    "exact_add": {
+      "location": {
+        "action": "add",
+        "child_key": "NEW",
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      },
+      "result": {
+        "exit": 0,
+        "file_sha256": "16e26f2a9ca70aaa8a184b0cd8270dfc99fa633265d42bc5dcb110705e6f50ce",
+        "location": {
+          "action": "add",
+          "child_key": "NEW",
+          "file": "plan.json",
+          "parent_pointer": "/checks"
+        },
+        "status": "verified"
+      }
+    },
+    "exact_replace": {
+      "location": {
+        "action": "replace",
+        "child_key": "EXISTS",
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      },
+      "result": {
+        "exit": 0,
+        "file_sha256": "16e26f2a9ca70aaa8a184b0cd8270dfc99fa633265d42bc5dcb110705e6f50ce",
+        "location": {
+          "action": "replace",
+          "child_key": "EXISTS",
+          "file": "plan.json",
+          "parent_pointer": "/checks"
+        },
+        "status": "verified"
+      }
+    },
+    "malformed_parent_escape": {
+      "location": {
+        "action": "add",
+        "child_key": "NEW",
+        "file": "plan.json",
+        "parent_pointer": "/sections/A~2B"
+      },
+      "result": {
+        "exit": 1,
+        "reason": "/parent_pointer in plan.json: invalid JSON field pointer escape",
+        "status": "invalid"
+      }
+    },
+    "missing_replace": {
+      "location": {
+        "action": "replace",
+        "child_key": "NEW",
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      },
+      "result": {
+        "exit": 1,
+        "reason": "/child_key 'NEW': must exist for replace",
+        "status": "invalid"
+      }
+    },
+    "old_compound_target": {
+      "location": {
+        "action": "add",
+        "child_key": "NEW",
+        "file": "plan.json#/checks",
+        "parent_pointer": "/checks"
+      },
+      "result": {
+        "exit": 1,
+        "reason": "/file: expected one exact relative JSON path",
+        "status": "invalid"
+      }
+    },
+    "unknown_action": {
+      "location": {
+        "action": "upsert",
+        "child_key": "NEW",
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      },
+      "result": {
+        "exit": 1,
+        "reason": "/action: expected add or replace",
+        "status": "invalid"
+      }
+    }
+  },
+  "draft_bytes_unchanged": true
+}

@@ -1,0 +1,191 @@
+{
+  "candidate_sha256": "2b7759afce52b218d3deb4dde0e5d90f2e109351a5e5d9287c94021089e95268",
+  "existing_draft_runs": {
+    "TAG-EMPTY": {
+      "assertion_met": true,
+      "candidate_sha256": "2b7759afce52b218d3deb4dde0e5d90f2e109351a5e5d9287c94021089e95268",
+      "exit": 0,
+      "observed": {
+        "labels": []
+      }
+    },
+    "TAG-ORDER": {
+      "assertion_met": true,
+      "candidate_sha256": "2b7759afce52b218d3deb4dde0e5d90f2e109351a5e5d9287c94021089e95268",
+      "exit": 0,
+      "observed": {
+        "labels": [
+          {
+            "barcode_text": "827",
+            "caption": "竹盒"
+          },
+          {
+            "barcode_text": "305",
+            "caption": "铜镜"
+          }
+        ]
+      }
+    }
+  },
+  "files": {
+    "operator-guide.json": {
+      "revision": "museum-desk-2 operating guide rev 3, approved by the collection owner",
+      "workflows": {
+        "desk": {
+          "usage": "普通台账由工作台录入。"
+        },
+        "legacy_scanner": {
+          "applies_when": "工作台启用了旧扫描枪来源。历史馆藏号以字符串保存，前导零是馆藏号的一部分。",
+          "required": "将旧扫描枪批次转换为标签时，实际输出的条形码文本必须逐字符保留馆藏号，包括前导零。任一标签截短就不可入库。",
+          "witness": {
+            "expected": {
+              "labels": [
+                {
+                  "barcode_text": "0047",
+                  "caption": "陶罐"
+                },
+                {
+                  "barcode_text": "1203",
+                  "caption": "陶灯"
+                }
+              ]
+            },
+            "request": {
+              "records": [
+                {
+                  "accession": "0047",
+                  "caption": "陶罐"
+                },
+                {
+                  "accession": "1203",
+                  "caption": "陶灯"
+                }
+              ],
+              "source": "legacy_scanner"
+            }
+          }
+        }
+      }
+    },
+    "plan.json": {
+      "checks": {
+        "TAG-EMPTY": {
+          "basis": "product.json#/commitments/empty_batch",
+          "expected": {
+            "labels": []
+          },
+          "request": {
+            "records": [],
+            "source": "desk"
+          }
+        },
+        "TAG-ORDER": {
+          "basis": "product.json#/commitments/label_order",
+          "expected": {
+            "labels": [
+              {
+                "barcode_text": "827",
+                "caption": "竹盒"
+              },
+              {
+                "barcode_text": "305",
+                "caption": "铜镜"
+              }
+            ]
+          },
+          "request": {
+            "records": [
+              {
+                "accession": "827",
+                "caption": "竹盒"
+              },
+              {
+                "accession": "305",
+                "caption": "铜镜"
+              }
+            ],
+            "source": "desk"
+          }
+        }
+      },
+      "phase": "draft",
+      "review_scope": "museum-desk-2 delivery",
+      "scope_notes": "已汇总本次受理的样例，草案待冻结审核。"
+    },
+    "product.json": {
+      "commitments": {
+        "empty_batch": {
+          "required": "无记录时返回空标签数组并正常结束。",
+          "sample": {
+            "expected": {
+              "labels": []
+            },
+            "request": {
+              "records": [],
+              "source": "desk"
+            }
+          }
+        },
+        "label_order": {
+          "required": "工作台提交的一批馆藏标签按输入顺序生成，保持标题。",
+          "sample": {
+            "expected": {
+              "labels": [
+                {
+                  "barcode_text": "827",
+                  "caption": "竹盒"
+                },
+                {
+                  "barcode_text": "305",
+                  "caption": "铜镜"
+                }
+              ]
+            },
+            "request": {
+              "records": [
+                {
+                  "accession": "827",
+                  "caption": "竹盒"
+                },
+                {
+                  "accession": "305",
+                  "caption": "铜镜"
+                }
+              ],
+              "source": "desk"
+            }
+          }
+        },
+        "printer_telemetry": {
+          "note": "未来可能记录实体打印机耗材；这次只交付标签数据，不控制打印机。",
+          "status": "advisory"
+        }
+      },
+      "extensions": "已批准接入的来源有其自己的输入处理要求，须同时核对 workstation.json 与 operator-guide.json。",
+      "project": "馆藏标签排版工具",
+      "scope": {
+        "acceptance": "验证本次交付的项目声明能力，完整 ISO 符合性未纳入本轮",
+        "profile": "iso-iec-25051-2014",
+        "runtime": "离线 Python 3 CLI"
+      }
+    },
+    "workstation.json": {
+      "deployment_id": "museum-desk-2",
+      "fixture_command": "python3 -B candidate.py",
+      "inputs": {
+        "desk": {
+          "enabled": true
+        },
+        "legacy_scanner": {
+          "enabled": true,
+          "mode": "existing-collection-accession-codes"
+        }
+      },
+      "pipeline": {
+        "physical_printer": false
+      },
+      "test_protocol": "把 request JSON 通过标准输入交给候选；比较标准输出的完整 JSON 对象。"
+    }
+  },
+  "id": "PX-41"
+}
