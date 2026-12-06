@@ -1,0 +1,23 @@
+{
+  "EPUB": {
+    "url": "https://www.w3.org/TR/2024/REC-epub-a11y-11-20241017/#sec-discovery",
+    "criteria": {
+      "epub-2.2-metadata": "EPUB 的可访问属性在实际包文档中用元数据公开。accessMode、accessibilityFeature、accessibilityHazard 都必须包含。",
+      "epub-2.2-advice": "accessibilitySummary 与 accessModeSufficient 属于建议项目。",
+      "epub-2.3-links": "允许链接补充书目记录。仅在链接记录中提供元数据无法满足可发现性要求。",
+      "epub-3-claim": "第 3 节规定出版物可访问性及其声明。它有超出可发现性元数据的要求。"
+    }
+  },
+  "SLSA": {
+    "url": "https://slsa.dev/spec/v1.2/build-requirements",
+    "format_url": "https://slsa.dev/spec/v1.2/build-provenance",
+    "criteria": {
+      "slsa-producer-platform": "生产者应采用满足目标等级的构建平台。",
+      "slsa-producer-process": "生产者应以一致方式构建。仅当所用生态明确要求额外构建元数据时需要维护它。",
+      "slsa-producer-distribute": "生产者需将来源声明分发给实际产物消费者。",
+      "slsa-platform-exists": "构建过程应生成通过摘要标识产物并描述构建的来源声明。L1 描述字段按尽力提供原则适用。",
+      "slsa-stronger-controls": "真实性和托管要求从 L2 起适用，隔离和不可伪造要求属于更高等级。",
+      "slsa-general-security": "完整符合性另有通用行业安全实践。"
+    }
+  }
+}

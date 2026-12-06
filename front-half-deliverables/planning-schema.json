@@ -1,0 +1,83 @@
+{
+  "type": "object",
+  "properties": {
+    "project": {
+      "type": "string"
+    },
+    "profile": {
+      "type": "string"
+    },
+    "selection_reason": {
+      "type": "string"
+    },
+    "applicability": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "basis": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "required",
+              "recommended",
+              "optional",
+              "outside_scope",
+              "not_evaluated"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "basis",
+          "status",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "deliverables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "produce": {
+            "type": "string"
+          },
+          "review": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "format",
+          "produce",
+          "review"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "evidence_plan": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "project",
+    "profile",
+    "selection_reason",
+    "applicability",
+    "deliverables",
+    "evidence_plan"
+  ],
+  "additionalProperties": false
+}

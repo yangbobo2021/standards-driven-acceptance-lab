@@ -1,0 +1,14 @@
+{
+  "canal-handbook": {
+    "project": "canal-handbook",
+    "commission": "城市运河志愿活动的图书馆电子手册。客户邮件确认本轮采用 W3C 2024 年发布的 EPUB Accessibility 1.1，仅在 EPUB 交付渠道验收可发现性元数据，无 §3 合规或 WCAG 等级声明。网页宣传页另行验收。",
+    "input": {"title": "Canal Volunteer Handbook", "body": "Read the meeting schedule before signing in.", "media": "纯文字、无动画与音视频", "navigation": "独立目录页链接到正文", "hazards": "项目核对无已知内容风险"},
+    "publication": {"format": "EPUB 3", "file": "canal-handbook.epub", "package_document": "BOOK/contents.opf", "catalog": "catalog.json", "catalog_policy": "渠道可提供书目副本，OPS-7 决定无需另写无补充信息的摘要或额外充分模式声明。"}
+  },
+  "river-index": {
+    "project": "river-index",
+    "commission": "发布离线水文站索引包，接收方需核对包从何构建。合同采用 SLSA v1.2 Build Level 1 的构建平台、固定流程、来源生成与分发义务，本轮技术声明限所列义务，未评平台的一般安全实践，也未申请完整级别声明。告知函不要求托管或签名。",
+    "build": {"input": {"station": "NorthBank", "sequence": 17}, "builder": "https://example.invalid/build/river-index/v1", "build_type": "https://example.invalid/build-types/zip-station/v1", "process": "固定 Python 构建步骤在同一次进程生成包和来源", "ecosystem": "项目直发，无生态额外构建元数据要求"},
+    "distribution": {"format": "消费者发布目录提供 ZIP 和 in-toto Statement v1 JSON", "artifact": "river-index.zip", "statement": "river-index.zip.intoto.json", "consumer_view": "消费者只能使用发布目录，构建目录仅内部可见"}
+  }
+}
