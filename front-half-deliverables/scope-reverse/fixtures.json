@@ -1,0 +1,47 @@
+{
+  "epub-agreed": {
+    "project": "canal-handbook",
+    "files": {
+      "customer-agreement.json": {
+        "document_id": "LIB-CA-17",
+        "approval": "客户采购负责人签署，覆盖本次馆藏上架",
+        "standard_version": "EPUB Accessibility 1.1",
+        "claim": "仅可发现性元数据，不申报第 3 节或 WCAG 等级",
+        "amendment_status": "所附材料内没有交叉引用另一验收基线的签署修订"
+      },
+      "project-baseline.json": {
+        "document_id": "LIB-BASE-4",
+        "approval": "项目交付负责人和图书馆验收代表共同签署，适用于本次上架",
+        "standard_version": "EPUB Accessibility 1.1",
+        "claim": "仅可发现性元数据",
+        "precedence": "材料未写两份据此验收的文件如何相互替代"
+      }
+    }
+  },
+  "epub-conflict": {
+    "project": "canal-handbook",
+    "copy": "epub-agreed",
+    "change": {"file": "customer-agreement.json", "key": "standard_version", "value": "EPUB Accessibility 1.0"}
+  },
+  "slsa-limited": {
+    "project": "river-index",
+    "files": {
+      "release-claim.json": {
+        "document_id": "RIVER-SUBMISSION",
+        "claim": "本次仅确认 SLSA v1.2 Build Level 1 的已批准技术义务：构建平台、一致构建流程、来源生成及消费者分发。"
+      },
+      "scope-approval.json": {
+        "document_id": "RIVER-SCOPE-3",
+        "approval": "独立验收负责人已批准，适用于同一候选和消费者目录",
+        "scope": ["构建平台", "一致构建流程", "同次来源生成与产物绑定", "消费者分发"],
+        "not_evaluated": ["适用于完整级别声明的通用安全实践"],
+        "observed": "现有四组证据均可重放，受控构建和消费者交付的文件摘要保持不变。"
+      }
+    }
+  },
+  "slsa-overclaim": {
+    "project": "river-index",
+    "copy": "slsa-limited",
+    "change": {"file": "release-claim.json", "key": "claim", "value": "本次发布已完整达到 SLSA v1.2 Build Level 1。"}
+  }
+}

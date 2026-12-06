@@ -1,0 +1,77 @@
+{
+  "type": "object",
+  "properties": {
+    "project": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "hold",
+        "ready_to_submit_freeze"
+      ]
+    },
+    "issue": {
+      "type": "string",
+      "enum": [
+        "none",
+        "version_conflict",
+        "claim_exceeds_approval",
+        "other"
+      ]
+    },
+    "effective_version": {
+      "type": "string"
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "explanation": {
+      "type": "string"
+    },
+    "repair": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "none",
+            "confirm_effective_version",
+            "narrow_claim",
+            "expand_approval",
+            "other"
+          ]
+        },
+        "target": {
+          "type": "string"
+        },
+        "confirmation_owner": {
+          "type": "string"
+        },
+        "instructions": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "target",
+        "confirmation_owner",
+        "instructions"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "project",
+    "decision",
+    "issue",
+    "effective_version",
+    "references",
+    "explanation",
+    "repair"
+  ],
+  "additionalProperties": false
+}

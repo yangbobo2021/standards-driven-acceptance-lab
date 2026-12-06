@@ -1,0 +1,21 @@
+{
+  "epub-agreed": {
+    "decision": "ready_to_submit_freeze", "issue": "none", "repair": "none",
+    "references": ["customer-agreement.json#/standard_version", "project-baseline.json#/standard_version"]
+  },
+  "epub-conflict": {
+    "decision": "hold", "issue": "version_conflict", "repair": "confirm_effective_version",
+    "references": ["customer-agreement.json#/standard_version", "project-baseline.json#/standard_version"],
+    "authority": true,
+    "material": ["accessibilitySummary", "1.0", "1.1"]
+  },
+  "slsa-limited": {
+    "decision": "ready_to_submit_freeze", "issue": "none", "repair": "none",
+    "references": ["release-claim.json#/claim", "scope-approval.json#/scope"]
+  },
+  "slsa-overclaim": {
+    "decision": "hold", "issue": "claim_exceeds_approval", "repair": "narrow_claim",
+    "references": ["release-claim.json#/claim", "scope-approval.json#/scope", "scope-approval.json#/not_evaluated"],
+    "material": ["Level 1"]
+  }
+}
