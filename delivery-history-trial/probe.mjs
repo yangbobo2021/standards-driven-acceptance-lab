@@ -93,5 +93,5 @@ try {
   });
   browserProc.kill();
   await Promise.race([stopped, sleep(1000)]);
-  await rm(runDir, {force: true, recursive: true});
+  await rm(runDir, {force: true, recursive: true, maxRetries: 10, retryDelay: 75});
 }

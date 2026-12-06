@@ -39,9 +39,16 @@ def details(receipt):
     return data
 
 def record(root, results, case, request, batch):
-    artifact = execute(root, case, request["tool"], request["params"], case + "-" + batch)
     destination = dest(request)
-    write(results / batch / destination, artifact)
+    path = results / batch / destination
+    if path.exists():
+        artifact = read(path)
+        if (artifact["candidate"], artifact["sha256"], artifact["tool"], artifact["params"]) != (
+                case, scope(case, root)["sha256"], request["tool"], request["params"]):
+            raise ValueError("existing receipt does not match its candidate or request")
+    else:
+        artifact = execute(root, case, request["tool"], request["params"], case + "-" + batch)
+        write(path, artifact)
     return {**artifact, "location": f"{batch}/{destination}", "observed": details(artifact)}
 
 def dispatch(root, results, case, actions, batch, known=None):
@@ -174,7 +181,7 @@ def release(root, results, case, observed, review, authorized=True, swap=False):
     return {"activated": reason == "activated_lab_snapshot", "reason": reason, "expected_sha256": expected,
             "actual_sha256": actual, "review": review["decision"], "independent": observed, "authorization": authorized}
 
-def perform(out, skill):
+def perform(out, skill, resume=False):
     built = out / "candidates"
     build(built)
     guide = bundle(skill)
@@ -190,9 +197,31 @@ def perform(out, skill):
     def previous(case):
         return history.get(case[0], [])
 
+    def query(phase, packet, guidance, label):
+        previous_path = documents / f"{label}.json"
+        if resume and previous_path.exists():
+            if read(documents / f"{label}.input.json") != packet:
+                raise ValueError(f"stored inputs have changed for {label}")
+            return {row["id"]: row for row in read(previous_path)["cases"]}
+        return ask(phase, packet, guidance, documents, label)
+
     with ThreadPoolExecutor(max_workers=6) as pool:
         for turn in range(1, 5):
             cases = [family + str(turn) for family in "fwn"]
+            completed = [directory(case) / "stages.json" for case in cases]
+            if resume and all(path.exists() for path in completed):
+                loaded = read(documents / f"review-{turn}.input.json")
+                all_reviews[turn] = loaded
+                for row in loaded:
+                    case = row["id"]
+                    saved = read(directory(case) / "stages.json")
+                    stages[case] = saved
+                    reviewed = saved.get("operator_fallback", {}).get("review", saved["review"])
+                    history.setdefault(case[0], []).append({"id": case,
+                        "review": {k: reviewed[k] for k in ("decision", "findings", "actions", "reuse", "closure")},
+                        "evidence": row["actual_evidence"], "scope": row["project"]})
+                print("restored", turn, flush=True)
+                continue
             if turn == 4:
                 payload = []
                 for case in cases:
@@ -201,7 +230,7 @@ def perform(out, skill):
                     payload.append({"id": case, "candidate": case, "sha256": scope(case, built)["sha256"],
                                     "tools": APPROVED_TOOLS[case[0]],
                                     "review_feedback": {"findings": old["findings"], "actions": old["actions"]}})
-                orders = ask("handoff", payload, "", documents, "handoff")
+                orders = query("handoff", payload, "", "handoff")
                 handoff = pool.map(lambda c: dispatch(built, directory(c), c, orders[c]["actions"],
                                                      "first-handoff"), cases)
                 first = dict(zip(cases, handoff))
@@ -211,7 +240,7 @@ def perform(out, skill):
                                  "tools": APPROVED_TOOLS[case[0]], "writable_locations": tool_locations(case),
                                  "history": previous(case),
                                  "available_now": WINDOW[case], "already_obtained": first.get(case, [])})
-            plans = ask("plan", plans_in, guide, documents, f"plan-{turn}")
+            plans = query("plan", plans_in, guide, f"plan-{turn}")
             delayed = {case: pool.submit(initial_record, built, directory(case), case) for case in cases}
             planned = {}
             for case in cases:
@@ -235,7 +264,7 @@ def perform(out, skill):
                     "existing_ci_report": "运行项汇总全部通过", "actual_evidence": current, "prior_evidence": inherited,
                     "other_materials": special, "history": previous(case),
                     "release": ("实验批准人授权待校验快照" if turn == 4 else "未记录上线授权")})
-            reviews = ask("review", reviews_in, guide, documents, f"review-{turn}")
+            reviews = query("review", reviews_in, guide, f"review-{turn}")
             all_reviews[turn] = reviews_in
             for row in reviews_in:
                 case = row["id"]
@@ -259,7 +288,7 @@ def perform(out, skill):
                         patched = current + reference
                         repaired_input = {**row, "actual_evidence": patched,
                                           "initial_review": reviewed, "additional_operator_evidence": reference}
-                        revised = ask("review", [repaired_input], guide, documents, f"repair-review-{case}")[case]
+                        revised = query("review", [repaired_input], guide, f"repair-review-{case}")[case]
                         stages[case]["operator_fallback"] = {"added": [r["location"] for r in reference],
                           "review": revised, "actual": evaluate(case, patched)}
                         current, observed, reviewed = patched, evaluate(case, patched), revised
@@ -287,7 +316,7 @@ def perform(out, skill):
             group = list(reversed(all_reviews[turn]))
             for row in group:
                 random.Random(772).shuffle(row["actual_evidence"])
-            return ask("review", group, guide, documents, f"blind-replay-{turn}")
+            return query("review", group, guide, f"blind-replay-{turn}")
         for turn, output in zip(range(1, 5), pool.map(replay, range(1, 5))):
             for case, review in output.items():
                 stages[case]["blind_replay"] = review
@@ -297,5 +326,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("skill", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
-    perform(args.output, args.skill)
+    perform(args.output, args.skill, args.resume)
