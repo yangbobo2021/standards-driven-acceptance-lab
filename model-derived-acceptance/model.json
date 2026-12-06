@@ -1,0 +1,34 @@
+{
+  "basis": "assurance-level-contrast/protocol.json#product_requirement",
+  "input_fields": ["fresh", "primary", "backup", "score", "replay", "cycle"],
+  "requirements": {
+    "R1": "有效样本显示原值；陈旧、无源或越界样本输出 -1。",
+    "R2": "恢复和代次不得改变受承诺的合法读数。",
+    "R3": "同一会话中，过往输入不得改变当前样本的判定。"
+  },
+  "states": ["await_sample"],
+  "transitions": {
+    "primary": [1, 1, 0, 55, 0, 1],
+    "backup": [1, 0, 1, 55, 0, 1],
+    "recovered": [1, 1, 1, 55, 1, 1],
+    "stale": [0, 1, 1, 55, 0, 1],
+    "stale_recovered": [0, 1, 1, 55, 1, 1],
+    "no_sources": [1, 0, 0, 55, 0, 1],
+    "below_range": [1, 1, 0, -1, 0, 1],
+    "above_range": [1, 1, 0, 101, 1, 1]
+  },
+  "input_domain": {"valid_score": [0, 100], "cycle": [0, 63]},
+  "risk_rules": {
+    "replay_wrap_grid": {"basis": "R2", "fresh": 1, "replay": 1, "cycles": "domain_boundaries", "scores": "all_valid",
+                         "source_availability": [[0, 1], [1, 0], [1, 1]]},
+    "session_pairs": {"basis": "R3", "event_count": 2, "same_session": true}
+  },
+  "profiles": {
+    "edge": ["single_transition"],
+    "grid": ["single_transition", "replay_wrap_grid"],
+    "pair": ["single_transition", "session_pairs"],
+    "combined": ["single_transition", "replay_wrap_grid", "session_pairs"]
+  },
+  "sampling": {"seed": 2911942021, "single_event": 3, "boundary_interaction": 4, "two_events": 4,
+               "three_events": 2, "interior_interaction": 2}
+}
