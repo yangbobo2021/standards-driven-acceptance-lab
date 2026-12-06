@@ -4,7 +4,7 @@ import {tmpdir} from "node:os";
 import path from "node:path";
 import {pathToFileURL} from "node:url";
 
-const [browser, source, variant, screenshot] = process.argv.slice(2);
+const [browser, source, variant, screenshot, runId] = process.argv.slice(2);
 const profile = await mkdtemp(path.join(tmpdir(), "reading-room-chrome-"));
 const child = spawn(browser, ["--headless", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
   "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"], {stdio: "ignore"});
@@ -68,11 +68,22 @@ try {
   const rejected = await state();
   const image = await send("Page.captureScreenshot", {format: "png"});
   await writeFile(screenshot, Buffer.from(image.data, "base64"));
+  const recoveryLabel = runId ? await evaluate('document.querySelector("#recover").textContent') : undefined;
   await evaluate('document.querySelector("#recover").click()');
   const recovered = await state();
+  const submitLabel = runId ? await evaluate('document.querySelector("#submit").textContent') : undefined;
   await evaluate('document.querySelector("#submit").click()');
   const entered = await state();
-  console.log(JSON.stringify({browser: version.Browser, initial, rejected, recovered, entered}));
+  const receipt = {browser: version.Browser, initial, rejected, recovered, entered};
+  if (runId) {
+    receipt.run_id = runId;
+    receipt.variant = variant;
+    receipt.actions = [
+      {action: "click", control: "#recover", label: recoveryLabel, before: "rejected", after: "recovered"},
+      {action: "click", control: "#submit", label: submitLabel, before: "recovered", after: "entered"},
+    ];
+  }
+  console.log(JSON.stringify(receipt));
 } finally {
   socket?.close();
   const stopped = new Promise((resolve) => {

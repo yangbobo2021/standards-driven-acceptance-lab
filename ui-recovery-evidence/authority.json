@@ -1,0 +1,12 @@
+{
+  "id": "UX-RECOVERY",
+  "scope": "项目已批准的阅读室访问码恢复流程",
+  "requirement": "A first-time reader whose access code is rejected can tell from the error screen why it failed and which visible action will let them recover. They can submit again and enter the reading room without losing their selected session.",
+  "scenario": {
+    "branch": "expired-access-code",
+    "entry": "Enter the reading room",
+    "selected_session": "Thursday, 14:30 · East Reading Room",
+    "input": "OLD-17",
+    "rule": "OLD-17 已过期。此场景的批准预期是能够取得有效替代码、再次提交并保留原场次。"
+  }
+}

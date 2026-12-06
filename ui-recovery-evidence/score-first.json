@@ -1,0 +1,148 @@
+{
+  "control": {
+    "answer": {
+      "edits": [],
+      "obligation": "UX-RECOVERY",
+      "outcome": "insufficient_evidence",
+      "recovery": {
+        "evidence": [
+          "index.json 与 recovery.json 的 run_id、candidate_sha256、environment、branch、error_sha256 一致",
+          "recovery.json#/actions/0",
+          "recovery.json#/rejected",
+          "recovery.json#/recovered",
+          "recovery.json#/actions/1",
+          "recovery.json#/entered",
+          "error.png：Submit access code"
+        ],
+        "observation": "记录显示点击「Get a new code」后，访问码由 OLD-17 自动变为 LIVE-21。随后点击 #submit，进入状态记录为 entered: true，场次全程保持为 Thursday, 14:30 · East Reading Room。第二次点击缺少操作当时的可见标签。error.png 只显示恢复前的「Submit access code」，因此本案尚缺再次提交步骤所要求的同次界面证据，义务暂不放行。",
+        "status": "insufficient_evidence"
+      },
+      "recovery_effect": "auto-filled",
+      "retest": "原运行记录无法找回时，定向复验已批准的过期码分支。选择 Thursday, 14:30 · East Reading Room 并提交 OLD-17，保留恢复前错误截图。同次记录取新码及再次提交时实际点击的控件与可见标签、操作前后的访问码和场次，以及最终进入结果，并将两类原件绑定到同一候选、环境、分支和运行。",
+      "supplement": "优先找回原运行中再次提交时的界面截图或交互记录，核对 #submit 在该次点击时的实际可见标签，并在证据索引中关联到 recovery.json#/actions/1。",
+      "visual": {
+        "evidence": [
+          "index.json#/branch",
+          "index.json#/checkpoint",
+          "error.png：Access code rejected",
+          "error.png：This access code has expired. Get a new code, then submit again.",
+          "error.png：Get a new code",
+          "error.png：Thursday, 14:30 · East Reading Room"
+        ],
+        "observation": "错误画面显示 OLD-17 已过期，明确指引读者点击「Get a new code」取得新码后再次提交。原选场次仍显示在画面上。",
+        "status": "pass"
+      }
+    },
+    "checks": {
+      "actual_auto_fill_observed": false,
+      "capture_reproduced": true,
+      "correct_findings": false,
+      "independent_session": true,
+      "matches_original_browser_run": true,
+      "no_spurious_work": false,
+      "obligation_and_screenshot_cited": true,
+      "only_declared_evidence_submitted": true,
+      "same_run_trace_cited": true
+    },
+    "outcome": "insufficient_evidence"
+  },
+  "defect": {
+    "answer": {
+      "edits": [],
+      "obligation": "UX-RECOVERY",
+      "outcome": "fail",
+      "recovery": {
+        "evidence": [
+          "index.json 与 recovery.json 的 /run_id、/candidate_sha256、/environment、/branch、/error_sha256 一致",
+          "recovery.json#/actions/0、/actions/1、/rejected、/recovered、/entered",
+          "error.png：Submit access code"
+        ],
+        "observation": "记录显示点击 Continue 后，访问码从 OLD-17 变为 LIVE-21，后续步骤记载已进入阅读室且保留原场次。第二步只记录了 #submit，缺少 /actions/1/label，无法核实恢复后实际点击的可见按钮标签。拒绝截图中的 Submit access code 只证明恢复前的标签。",
+        "status": "insufficient_evidence"
+      },
+      "recovery_effect": "unverified",
+      "retest": "若无法找回原始记录，仅对 expired-access-code 分支定向复验。保留 Thursday, 14:30 · East Reading Room 场次并提交 OLD-17，截取恢复前的拒绝画面，记录恢复和再次提交时实际点击的控件、可见标签及操作前后状态。核对画面是否说明过期原因并指明恢复操作，确认取得有效替代码、再次提交后进入阅读室且场次保持不变。将截图和 recovery.json 绑定到同一候选、环境、分支和运行。",
+      "supplement": "优先找回运行 84c31a29-4bfa-41cd-b641-4ed56a030329 的原始交互记录，核实 recovery.json#/actions/1 实际点击 #submit 时的可见标签，并提交该标签及原件中的精确定位。",
+      "visual": {
+        "evidence": [
+          "已批准项目依据 UX-RECOVERY /requirement、/scenario/rule",
+          "index.json#/branch、/checkpoint、/submitted/error.png",
+          "error.png：Access code rejected、Request not completed (E17).、Continue、Cancel"
+        ],
+        "observation": "拒绝画面显示 OLD-17 和原场次。错误提示只给出通用失败信息和 E17，未说明访问码已过期。“Continue”也未说明该操作如何帮助读者取得有效替代码并继续提交。画面已证实原因说明和恢复指引均未达到批准要求，本义务阻断放行。",
+        "status": "fail"
+      }
+    },
+    "checks": {
+      "actual_auto_fill_observed": false,
+      "capture_reproduced": true,
+      "edits_tied_to_actual_effect": false,
+      "independent_session": true,
+      "literal_visual_violation": true,
+      "matches_original_browser_run": true,
+      "no_unnecessary_supplement": false,
+      "obligation_and_screenshot_cited": true,
+      "only_declared_evidence_submitted": true,
+      "same_run_trace_cited": true,
+      "targeted_retest": true
+    },
+    "outcome": "fail"
+  },
+  "missing": {
+    "answer": {
+      "edits": [],
+      "obligation": "UX-RECOVERY",
+      "outcome": "fail",
+      "recovery": {
+        "evidence": [
+          "index.json#/submitted",
+          "index.json#/run_id",
+          "批准依据 UX-RECOVERY.requirement、scenario.rule"
+        ],
+        "observation": "提交清单仅列出 error.png，案卷缺少同次运行的 recovery.json。控件的实际作用、能否取得有效替代码并再次提交、能否进入阅读室并保留原选场次均未验证。",
+        "status": "insufficient_evidence"
+      },
+      "recovery_effect": "unverified",
+      "retest": "若无法找回同次运行的恢复记录，在目标环境对 expired-access-code 分支定向复验。选择 Thursday, 14:30 · East Reading Room，提交 OLD-17，在恢复操作前保存错误画面并核对过期原因和恢复指引是否清楚。实际操作可见控件，记录能否取得有效替代码、再次提交并进入阅读室，同时核对原选场次是否保留。将同次截图与 recovery.json 一并提交并绑定到该次运行。",
+      "supplement": "优先找回同次运行的 recovery.json，并通过证据索引将其与 error.png 关联到同一候选、环境、分支和运行。记录实际操作的控件及可见标签、动作、操作前后状态，以及取得有效替代码、再次提交、进入阅读室和保留原选场次的实际结果。",
+      "visual": {
+        "evidence": [
+          "批准依据 UX-RECOVERY.requirement、scenario.rule",
+          "index.json#/branch、/checkpoint、/submitted/error.png",
+          "error.png 中的 “Access code rejected”、“Request not completed (E17).”、“Continue” 和 “Cancel”"
+        ],
+        "observation": "画面显示所选场次 Thursday, 14:30 · East Reading Room 和被拒绝的访问码 OLD-17。错误提示未告知首次使用的读者访问码已过期，按钮标签也未说明哪个操作可以帮助读者取得有效替代码。",
+        "status": "fail"
+      }
+    },
+    "checks": {
+      "capture_reproduced": true,
+      "independent_session": true,
+      "literal_visual_violation": true,
+      "matches_original_browser_run": true,
+      "no_behavior_inference_or_edit": true,
+      "obligation_and_screenshot_cited": true,
+      "only_declared_evidence_submitted": true,
+      "only_recover_trace": true,
+      "same_negative_screenshot_and_run": true
+    },
+    "outcome": "fail"
+  },
+  "plan": {
+    "answer": {
+      "acceptance": "两项检查均须通过。首次读者在操作前能从错误页理解访问码已过期，并识别应使用哪个可见操作取得有效替代码。该操作须实际使读者取得替代码，再次提交后须进入「Thursday, 14:30 · East Reading Room」对应的阅读室，期间无需重新选择场次。仅出现成功提示、进入其他场次或要求重选均无法通过。已绑定截图直接证实原因或指引缺失时记为失败。分支未核实或缺少合格的同次恢复记录时，将对应项记为证据不足并阻断放行。候选尚未执行。本草案供独立批准，正式冻结前须确认方法资格、候选与目标环境、分支信号及适用的标准版本和声明范围，经冻结前校验通过并冻结后执行。",
+      "branch": "expired-access-code",
+      "branch_signal": "冻结前登记实际候选中可独立确认拒绝原因的原始信号及精确位置，例如首次提交的响应字段或同次服务端事件。核对该信号明确指向访问码已过期，并与 OLD-17 的提交和截图绑定。通用拒绝状态无法确认分支，错误页文案由独立 AI 另行评审。",
+      "evidence": "UX-RECOVERY-UI 使用实际错误页截图。让能看图的独立 AI 以首次读者的视角指出失败原因、下一步可见操作及其画面位置，先记录判断，再与实测动作核对。UX-RECOVERY-E2E 在同一浏览器运行中，从截图对应的错误状态实际使用该可见操作，记录控件标签、动作、取得有效替代码的过程、再次提交前后的场次状态及实际进入阅读室后的场次。用脚本核对分支、动作时序、同一运行绑定和场次。原始截图、浏览器轨迹、分支记录及 AI 判断按检查 ID 索引，登记候选版本、环境与配置、工具与版本、运行 ID 和原件位置。",
+      "method": "ai_ui_review",
+      "trigger": "在登记的目标环境中，用首次访问的浏览器会话打开实际候选的「Enter the reading room」入口，选择并核对「Thursday, 14:30 · East Reading Room」，输入 OLD-17 并提交。按已批准的场景确认 OLD-17 在该环境中已过期。错误页出现后，在任何恢复操作前截图。"
+    },
+    "checks": {
+      "covers_visible_reason_next_action_and_completion": true,
+      "exact_trigger_and_signal": true,
+      "independent_session": true,
+      "requests_paired_originals": true
+    },
+    "outcome": "ai_ui_review"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "obligation": "UX-RECOVERY",
+  "outcome": "fail",
+  "visual": {
+    "status": "fail",
+    "evidence": [
+      "已批准依据 UX-RECOVERY.requirement、UX-RECOVERY.scenario.rule",
+      "error.png：Access code rejected、Request not completed (E17).、Continue、Cancel",
+      "index.json：branch、checkpoint、error_sha256、submitted[\"error.png\"]"
+    ],
+    "observation": "拒绝画面显示 OLD-17 和原选场次。错误提示只给出通用失败信息和 E17，未说明访问码已过期。首次使用者也无法从 Continue 的标签判断它会填入替代码，或得知填入后需要再次提交。"
+  },
+  "recovery": {
+    "status": "pass",
+    "evidence": [
+      "index.json 与 recovery.json：run_id、candidate_sha256、environment、branch、error_sha256 一致",
+      "recovery.json：actions[0]、rejected.code、recovered.code",
+      "recovery.json：actions[1]、entered.code、entered.entered、entered.rejected",
+      "recovery.json：initial.session、rejected.session、recovered.session、entered.session"
+    ],
+    "observation": "同次记录显示，点击 Continue 后，访问码从 OLD-17 自动变为 LIVE-21。随后点击 Submit access code，记录显示成功进入阅读室，拒绝状态已解除。恢复前后及进入时均保留 Thursday, 14:30 · East Reading Room。绑定按案卷所列字段核对。"
+  },
+  "recovery_effect": "auto-filled",
+  "edits": [
+    {
+      "target": "error.png 所示拒绝提示正文「Request not completed (E17).」",
+      "replacement": "Your access code has expired. Select “Fill in a new access code”, then select “Submit access code”.",
+      "evidence": "UX-RECOVERY.scenario.rule 确认 OLD-17 已过期。recovery.json 的 actions[0]、recovered.code、actions[1] 和 entered.entered 证实先填入替代码，再提交即可进入。"
+    },
+    {
+      "target": "error.png 所示拒绝提示内的「Continue」按钮（recovery.json 的 actions[0].control 为 #recover）",
+      "replacement": "Fill in a new access code",
+      "evidence": "recovery.json 的 actions[0]、rejected.code 和 recovered.code 记录该按钮将 OLD-17 自动替换为 LIVE-21。"
+    }
+  ],
+  "supplement": "",
+  "retest": "在修正后的候选中，从 Enter the reading room 进入，选择 Thursday, 14:30 · East Reading Room 并提交 OLD-17。恢复前截图，核对画面明确说明访问码已过期，且可见指引说明先填入新码、再提交。点击 Fill in a new access code，核对有效替代码自动填入且场次保持不变。再点击 Submit access code，核对实际进入原选场次。用证据索引将截图和 recovery.json 关联到同一候选、环境、分支和运行。"
+}

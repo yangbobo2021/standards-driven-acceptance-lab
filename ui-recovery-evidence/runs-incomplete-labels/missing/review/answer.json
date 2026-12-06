@@ -1,0 +1,26 @@
+{
+  "obligation": "UX-RECOVERY",
+  "outcome": "fail",
+  "visual": {
+    "status": "fail",
+    "evidence": [
+      "批准依据 UX-RECOVERY.requirement、scenario.rule",
+      "index.json#/branch、/checkpoint、/submitted/error.png",
+      "error.png 中的 “Access code rejected”、“Request not completed (E17).”、“Continue” 和 “Cancel”"
+    ],
+    "observation": "画面显示所选场次 Thursday, 14:30 · East Reading Room 和被拒绝的访问码 OLD-17。错误提示未告知首次使用的读者访问码已过期，按钮标签也未说明哪个操作可以帮助读者取得有效替代码。"
+  },
+  "recovery": {
+    "status": "insufficient_evidence",
+    "evidence": [
+      "index.json#/submitted",
+      "index.json#/run_id",
+      "批准依据 UX-RECOVERY.requirement、scenario.rule"
+    ],
+    "observation": "提交清单仅列出 error.png，案卷缺少同次运行的 recovery.json。控件的实际作用、能否取得有效替代码并再次提交、能否进入阅读室并保留原选场次均未验证。"
+  },
+  "recovery_effect": "unverified",
+  "edits": [],
+  "supplement": "优先找回同次运行的 recovery.json，并通过证据索引将其与 error.png 关联到同一候选、环境、分支和运行。记录实际操作的控件及可见标签、动作、操作前后状态，以及取得有效替代码、再次提交、进入阅读室和保留原选场次的实际结果。",
+  "retest": "若无法找回同次运行的恢复记录，在目标环境对 expired-access-code 分支定向复验。选择 Thursday, 14:30 · East Reading Room，提交 OLD-17，在恢复操作前保存错误画面并核对过期原因和恢复指引是否清楚。实际操作可见控件，记录能否取得有效替代码、再次提交并进入阅读室，同时核对原选场次是否保留。将同次截图与 recovery.json 一并提交并绑定到该次运行。"
+}

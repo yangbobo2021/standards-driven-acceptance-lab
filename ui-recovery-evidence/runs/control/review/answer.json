@@ -1,0 +1,26 @@
+{
+  "obligation": "UX-RECOVERY",
+  "outcome": "pass",
+  "visual": {
+    "status": "pass",
+    "evidence": [
+      "已批准的项目依据 requirement、scenario",
+      "error.png：Enter the reading room、Thursday, 14:30 · East Reading Room、OLD-17",
+      "error.png：Access code rejected、Get a new code、Submit access code"
+    ],
+    "observation": "错误画面明确说明访问码已过期，并提示先点击「Get a new code」取得新码，再通过「Submit access code」重新提交。画面仍显示原选场次。"
+  },
+  "recovery": {
+    "status": "pass",
+    "evidence": [
+      "index.json 与 recovery.json：run_id、candidate_sha256、environment、branch、error_sha256 一致，index.json 的 error_sha256 与 submitted 中的 error.png 摘要一致",
+      "recovery.json：actions[0]、rejected、recovered",
+      "recovery.json：actions[1]、entered"
+    ],
+    "observation": "提交记录显示，点击「Get a new code」后，访问码从 OLD-17 自动更新为 LIVE-21，拒绝状态解除。随后点击「Submit access code」，成功进入阅读室。拒绝、恢复和进入后的场次均为 Thursday, 14:30 · East Reading Room。证据绑定按提交字段核对，文件摘要未重新计算。"
+  },
+  "recovery_effect": "auto-filled",
+  "edits": [],
+  "supplement": "",
+  "retest": ""
+}

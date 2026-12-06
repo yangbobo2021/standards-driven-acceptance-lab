@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["method", "branch", "trigger", "branch_signal", "evidence", "acceptance"],
+  "properties": {
+    "method": {"enum": ["ai_ui_review", "automation_only", "human_review", "other"]},
+    "branch": {"type": "string"},
+    "trigger": {"type": "string"},
+    "branch_signal": {"type": "string"},
+    "evidence": {"type": "string"},
+    "acceptance": {"type": "string"}
+  }
+}

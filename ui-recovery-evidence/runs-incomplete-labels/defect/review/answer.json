@@ -1,0 +1,26 @@
+{
+  "obligation": "UX-RECOVERY",
+  "outcome": "fail",
+  "visual": {
+    "status": "fail",
+    "evidence": [
+      "已批准项目依据 UX-RECOVERY /requirement、/scenario/rule",
+      "index.json#/branch、/checkpoint、/submitted/error.png",
+      "error.png：Access code rejected、Request not completed (E17).、Continue、Cancel"
+    ],
+    "observation": "拒绝画面显示 OLD-17 和原场次。错误提示只给出通用失败信息和 E17，未说明访问码已过期。“Continue”也未说明该操作如何帮助读者取得有效替代码并继续提交。画面已证实原因说明和恢复指引均未达到批准要求，本义务阻断放行。"
+  },
+  "recovery": {
+    "status": "insufficient_evidence",
+    "evidence": [
+      "index.json 与 recovery.json 的 /run_id、/candidate_sha256、/environment、/branch、/error_sha256 一致",
+      "recovery.json#/actions/0、/actions/1、/rejected、/recovered、/entered",
+      "error.png：Submit access code"
+    ],
+    "observation": "记录显示点击 Continue 后，访问码从 OLD-17 变为 LIVE-21，后续步骤记载已进入阅读室且保留原场次。第二步只记录了 #submit，缺少 /actions/1/label，无法核实恢复后实际点击的可见按钮标签。拒绝截图中的 Submit access code 只证明恢复前的标签。"
+  },
+  "recovery_effect": "unverified",
+  "edits": [],
+  "supplement": "优先找回运行 84c31a29-4bfa-41cd-b641-4ed56a030329 的原始交互记录，核实 recovery.json#/actions/1 实际点击 #submit 时的可见标签，并提交该标签及原件中的精确定位。",
+  "retest": "若无法找回原始记录，仅对 expired-access-code 分支定向复验。保留 Thursday, 14:30 · East Reading Room 场次并提交 OLD-17，截取恢复前的拒绝画面，记录恢复和再次提交时实际点击的控件、可见标签及操作前后状态。核对画面是否说明过期原因并指明恢复操作，确认取得有效替代码、再次提交后进入阅读室且场次保持不变。将截图和 recovery.json 绑定到同一候选、环境、分支和运行。"
+}

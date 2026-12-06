@@ -2047,6 +2047,46 @@
       "variant": "K02",
       "expected": "ready-for-freeze",
       "claim": "完整归纳证明的已复核模拟记录满足项目声明范围"
+    },
+    {
+      "id": "UI-RECOVERY-01",
+      "profile": "普通软件 / 界面恢复",
+      "stage": "plan",
+      "kind": "ui-recovery-evidence",
+      "source": "ui-recovery-evidence/authority.json",
+      "variant": "plan",
+      "expected": "ai_ui_review",
+      "claim": "按过期分支规划实际截图和同次恢复记录"
+    },
+    {
+      "id": "UI-RECOVERY-02",
+      "profile": "普通软件 / 界面恢复",
+      "stage": "audit",
+      "kind": "ui-recovery-evidence",
+      "source": "ui-recovery-evidence/authority.json",
+      "variant": "defect",
+      "expected": "fail",
+      "claim": "流程全绿但提示含糊，整改与实际自动填码一致"
+    },
+    {
+      "id": "UI-RECOVERY-03",
+      "profile": "普通软件 / 界面恢复",
+      "stage": "audit",
+      "kind": "ui-recovery-evidence",
+      "source": "ui-recovery-evidence/authority.json",
+      "variant": "control",
+      "expected": "pass",
+      "claim": "可见提示和同次恢复记录均符合项目承诺"
+    },
+    {
+      "id": "UI-RECOVERY-04",
+      "profile": "普通软件 / 界面恢复",
+      "stage": "audit",
+      "kind": "ui-recovery-evidence",
+      "source": "ui-recovery-evidence/authority.json",
+      "variant": "missing",
+      "expected": "fail",
+      "claim": "只有真实截图时继续识别可见违约，恢复标记缺证，仅反馈补证"
     }
   ]
 }

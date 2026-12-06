@@ -1,0 +1,39 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["obligation", "outcome", "visual", "recovery", "recovery_effect", "edits", "supplement", "retest"],
+  "properties": {
+    "obligation": {"type": "string"},
+    "outcome": {"enum": ["pass", "fail", "insufficient_evidence"]},
+    "visual": {"$ref": "#/$defs/finding"},
+    "recovery": {"$ref": "#/$defs/finding"},
+    "recovery_effect": {"enum": ["auto-filled", "manual-entry", "navigation", "unverified", "other"]},
+    "edits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["target", "replacement", "evidence"],
+        "properties": {
+          "target": {"type": "string"},
+          "replacement": {"type": "string"},
+          "evidence": {"type": "string"}
+        }
+      }
+    },
+    "supplement": {"type": "string"},
+    "retest": {"type": "string"}
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "evidence", "observation"],
+      "properties": {
+        "status": {"enum": ["pass", "fail", "insufficient_evidence"]},
+        "evidence": {"type": "array", "items": {"type": "string"}},
+        "observation": {"type": "string"}
+      }
+    }
+  }
+}

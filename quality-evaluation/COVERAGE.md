@@ -17,6 +17,7 @@
 | 测试方法、计划及冻结 | ISO/IEC 25051 / 馆藏标签 | 正式冻结前校验 | 2 | PREFREEZE-MUSEUM-01, PREFREEZE-MUSEUM-02 |
 | 测试方法、计划及冻结 | WCAG 2.2 / 项目回执 | 正式放行原件重放 | 4 | SCOPE-STATE-01, PLAN-ASSERT-01, SCOPE-STATE-02, SCOPE-STATE-03 |
 | 测试方法、计划及冻结 | 普通软件 / 界面恢复 | 实跑浏览器搭配独立评审重放，或正式冻结前证明口径校验 | 1 | MET-UI-01 |
+| 测试方法、计划及冻结 | 普通软件 / 界面恢复 | 实跑同次恢复取证及独立界面审查重放 | 1 | UI-RECOVERY-01 |
 | 测试方法、计划及冻结 | 通用 / 高保证状态模型 | 模型覆盖组件重算 | 4 | MODEL-01, MODEL-02, MODEL-03, MODEL-04 |
 | 执行、取证与复用 | WCAG 2.2 / 项目回执 | 实跑浏览器及正式放行 | 1 | REUSE-LIVE-01 |
 | 执行、取证与复用 | WCAG 2.2 / 项目回执 | 正式放行原件重放 | 13 | REUSE-BUNDLE-01, REUSE-BUNDLE-02, REUSE-BUNDLE-03, REUSE-BUNDLE-04, REUSE-BUNDLE-05, REUSE-BUNDLE-06, REUSE-BUNDLE-07, REUSE-HTML-01, REUSE-HTML-02, REUSE-HTML-03, TDD-RELEASE-01, TDD-RELEASE-02, TDD-RELEASE-03 |
@@ -34,6 +35,7 @@
 | 审查、归因与放行 | WCAG 2.2 / 项目回执 | 正式放行原件重放 | 12 | DEPLOY-01, QUALITY-01, QUALITY-02, RUN-01, RUN-02, RUN-03, RUN-04, RUN-05, RUN-06, FORMAT-01, RUN-07, DEPLOY-02 |
 | 审查、归因与放行 | 普通产品验收 / 同一台架 | 实时取证及正式放行 | 1 | FAA-ORD-01 |
 | 审查、归因与放行 | 普通软件 / 界面恢复 | 实跑浏览器搭配独立评审重放，或正式冻结前证明口径校验 | 2 | MET-UI-02, MET-UI-03 |
+| 审查、归因与放行 | 普通软件 / 界面恢复 | 实跑同次恢复取证及独立界面审查重放 | 3 | UI-RECOVERY-02, UI-RECOVERY-03, UI-RECOVERY-04 |
 | 审查、归因与放行 | 账本持久化 / 领料恢复项目合同 | 实时取证及正式放行 | 6 | LEDGER-01, LEDGER-02, LEDGER-03, LEDGER-04, LEDGER-05, LEDGER-06 |
 | 整改与复验关闭 | EPUB Accessibility 1.0 / 可发现性 | 新义务定向复验及原件复用核对 | 3 | SCOPE-RETEST-01, SCOPE-RETEST-02, SCOPE-RETEST-03 |
 | 整改与复验关闭 | FAA / DO-178C 程序样例 | 结构化记录与复验校验 | 4 | FAA-CLOSE-01, FAA-CLOSE-02, FAA-CLOSE-03, FAA-CLOSE-04 |
@@ -49,7 +51,7 @@
 | --- | --- | --- |
 | GAP-PROFILE | 标准与专用交付物 | EPUB 和 SLSA 已纳入原生交付物、版本冲突及超范围声明正式校验。更多项目的开放式选标、原件摘录准确性及 DICOM 和 FHIR 专用内容仍待验证。 |
 | GAP-E2E | 从需求到验收 | Agent 从零产出标准化计划、交付物和最终决定的独立端到端评估未重做。 |
-| GAP-METHOD | 选法及换方法 | 已覆盖一次 AI 界面评审选择和正反案，以及三条实测、三步有界检查不能替代完整证明。更多新项目上的方法选择、实际模型证明核验和独立评审稳定性仍待验证。 |
+| GAP-METHOD | 选法及换方法 | 已覆盖 AI 界面评审选择、正反案及只交截图时的补证判断，也覆盖三条实测、三步有界检查不能替代完整证明。更多新项目上的方法选择、实际模型证明核验和独立评审稳定性仍待验证。 |
 | GAP-REVIEW | 开放式证据审查 | 未登记的关键状态、矛盾原件和证据推导不足能否在新盲卷发现，整改说明能否让新接手者一次补对。 |
 | GAP-MUTATION | 测试有效性 | 本轮测试运行绑定、必验状态和部署摘要七处校验削弱。其余门槛、组合故障和代码分支覆盖待扩展。 |
 | GAP-PERFORMANCE | 质量合同专项 | 已覆盖本地固定负荷、P95、账本及配置替换。真实部署网络、长时间负荷与其他工作负荷仍需新增项目证据。 |

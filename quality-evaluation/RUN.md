@@ -16,7 +16,7 @@ python3 -B quality-evaluation/evaluate.py "$skill" "$out/reverse.json" \
 
 ```sh
 python3 -B quality-evaluation/evaluate.py "$skill" "$out/new-version.json" \
-  --compare quality-evaluation/baseline/method-adequacy-v1/current.json
+  --compare quality-evaluation/baseline/ui-recovery-v1/current.json
 ```
 
 `--kind release` 只重放历史正式送审包。`--kind migrated` 重新执行性能、账本和 Level A 取证及正式放行。其他类别可用 `--help` 查看。分组结果仅与同一选择的基线比较。输出包含 SKILL 提交、固定材料版本、用例与评分脚本摘要、阶段统计和逐案校验。每案写入隔离临时目录，输出目标必须是新文件。退出码 0 要求所有选定用例通过，且指定的同目录基线没有判定偏移。用例失败、执行错误或对比发现差异返回非零。`--compare` 比较通过状态、实际决定和判分项，运行时间、路径及运行编号变化不影响稳定性判分。
@@ -34,6 +34,8 @@ python3 -B quality-evaluation/evaluate.py "$skill" "$out/new-version.json" \
 `--kind evidence-replacement` 重放 EPUB 及 SLSA 的内部一致替换材料和原版对照，核对独立批准摘要及单文件恢复后的冻结前判定。无需模型或浏览器。
 
 `--kind method-adequacy` 重新实跑阅读室两份候选变体的浏览器流程，重放独立 AI 规划与界面审查，并对控制器三份原始记录运行正式冻结前证据校验。[新开独立会话的复跑方法](../method-adequacy-regression/REPORT.md#复跑)
+
+`--kind ui-recovery-evidence` 实跑阅读室的原始浏览器流程，核对同次截图、操作记录和提交内容，并重放对完整材料及缺操作记录材料的独立评审。[新会话复跑](../ui-recovery-evidence/REPORT.md#复跑)
 
 重新生成历史索引及覆盖矩阵。
 

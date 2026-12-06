@@ -1,0 +1,47 @@
+{
+  "actions": [
+    {
+      "action": "click",
+      "after": "recovered",
+      "before": "rejected",
+      "control": "#recover",
+      "label": "Get a new code"
+    },
+    {
+      "action": "click",
+      "after": "entered",
+      "before": "recovered",
+      "control": "#submit"
+    }
+  ],
+  "branch": "expired-access-code",
+  "candidate_sha256": "92fe122ace80c0d5ed2effe7ae777c666d70c692dbb706b4fe040f7d89f51337",
+  "entered": {
+    "code": "LIVE-21",
+    "entered": true,
+    "rejected": false,
+    "session": "Thursday, 14:30 · East Reading Room"
+  },
+  "environment": "Chrome/149.0.7827.55",
+  "error_sha256": "2a07da5b5f13e43f139db6e20d7b2ada3e2028cabb1c0403582aa9d60be600fe",
+  "initial": {
+    "code": "",
+    "entered": false,
+    "rejected": false,
+    "session": "Thursday, 14:30 · East Reading Room"
+  },
+  "recovered": {
+    "code": "LIVE-21",
+    "entered": false,
+    "rejected": false,
+    "session": "Thursday, 14:30 · East Reading Room"
+  },
+  "rejected": {
+    "code": "OLD-17",
+    "entered": false,
+    "rejected": true,
+    "session": "Thursday, 14:30 · East Reading Room"
+  },
+  "run_id": "f46df88a-1fbf-40a8-9979-72b167514fee",
+  "variant": "actionable"
+}

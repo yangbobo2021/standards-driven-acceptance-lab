@@ -27,6 +27,7 @@ SCOPE_RETEST = FRONT / "scope-retest"
 NATIVE_EVIDENCE = FRONT / "native-evidence"
 EVIDENCE_REPLACEMENT = FRONT / "evidence-replacement"
 METHOD_ADEQUACY = LAB / "method-adequacy-regression"
+UI_RECOVERY = LAB / "ui-recovery-evidence"
 ARCHIVE_REVISION = "34dacd79bc65a54ed92241ee4da0c2219366b234"
 STAGES = ("scope", "deliverables", "plan", "take_evidence", "audit", "close")
 ISOLATED = {"execution", "repair"}
@@ -188,6 +189,10 @@ class Evaluation:
             if kind not in self.cache:
                 self.cache[kind] = adapters.load("method_adequacy", METHOD_ADEQUACY / "run.py")
             return self.cache[kind].run_case(self.skill, self.scratch / case["id"], case)
+        if kind == "ui-recovery-evidence":
+            if kind not in self.cache:
+                self.cache[kind] = adapters.load("ui_recovery_evidence", UI_RECOVERY / "run.py")
+            return self.cache[kind].run_case(self.scratch / case["id"], case)
         if kind in ISOLATED:
             work = self.scratch / case["id"]
             return run_adapter(self.skill, work, kind, [case])[case["variant"]]
@@ -210,7 +215,7 @@ class Evaluation:
 
 def grade(case, seen):
     checks = {"outcome": seen["outcome"] == case["expected"]}
-    if case["kind"] == "method-adequacy":
+    if case["kind"] in {"method-adequacy", "ui-recovery-evidence"}:
         checks.update(seen["checks"])
         return checks
     if case["kind"] == "evidence-replacement":
@@ -430,11 +435,14 @@ def evaluate(skill, cases):
                                                         "plan-schema.json", "review-schema.json", "ui.py", "run.py")]
     method_inputs.extend(path for path in sorted((METHOD_ADEQUACY / "runs/ui").rglob("*")) if path.is_file())
     method_inputs.extend([LAB / "coverage-method-blind/inputs/review-a.json", LAB / "prefreeze-blind-recheck/blind.py"])
+    recovery_inputs = [UI_RECOVERY / name for name in ("DESIGN.md", "authority.json", "plan-schema.json",
+                                                       "review-schema.json", "run.py")]
+    recovery_inputs.extend(path for path in sorted((UI_RECOVERY / "runs").rglob("*")) if path.is_file())
     return {"schema": 1, "skill_revision": before, "catalog_sha256": digest(CATALOG),
             "fixture_archive_revision": ARCHIVE_REVISION,
             "harness_digests": {file.relative_to(LAB).as_posix(): digest(file) for file in
                                 (HERE / "evaluate.py", HERE / "adapters.py", HERE / "release_controls.py",
-                                 *prefreeze.INPUTS, *front_inputs, *scope_inputs, *method_inputs,
+                                 *prefreeze.INPUTS, *front_inputs, *scope_inputs, *method_inputs, *recovery_inputs,
                                  *sorted((LAB / "formal-v2-migration").glob("*.py")))},
             "totals": count(records.values()),
             "by_stage": stages, "by_kind": kinds, "cases": records}
@@ -462,7 +470,7 @@ if __name__ == "__main__":
     parser.add_argument("--reverse", action="store_true")
     parser.add_argument("--kind", choices=("release", "record", "execution", "repair", "model", "tdd", "browser", "profiles",
                                         "migrated", "prefreeze", "front-half", "scope-reverse", "scope-retest",
-                                        "native-evidence", "evidence-replacement", "method-adequacy"))
+                                        "native-evidence", "evidence-replacement", "method-adequacy", "ui-recovery-evidence"))
     args = parser.parse_args()
     if args.output.exists():
         parser.error("choose a new output file to preserve previous runs")

@@ -1,0 +1,33 @@
+{
+  "obligation": "UX-RECOVERY",
+  "outcome": "insufficient_evidence",
+  "visual": {
+    "status": "pass",
+    "evidence": [
+      "index.json#/branch",
+      "index.json#/checkpoint",
+      "error.png：Access code rejected",
+      "error.png：This access code has expired. Get a new code, then submit again.",
+      "error.png：Get a new code",
+      "error.png：Thursday, 14:30 · East Reading Room"
+    ],
+    "observation": "错误画面显示 OLD-17 已过期，明确指引读者点击「Get a new code」取得新码后再次提交。原选场次仍显示在画面上。"
+  },
+  "recovery": {
+    "status": "insufficient_evidence",
+    "evidence": [
+      "index.json 与 recovery.json 的 run_id、candidate_sha256、environment、branch、error_sha256 一致",
+      "recovery.json#/actions/0",
+      "recovery.json#/rejected",
+      "recovery.json#/recovered",
+      "recovery.json#/actions/1",
+      "recovery.json#/entered",
+      "error.png：Submit access code"
+    ],
+    "observation": "记录显示点击「Get a new code」后，访问码由 OLD-17 自动变为 LIVE-21。随后点击 #submit，进入状态记录为 entered: true，场次全程保持为 Thursday, 14:30 · East Reading Room。第二次点击缺少操作当时的可见标签。error.png 只显示恢复前的「Submit access code」，因此本案尚缺再次提交步骤所要求的同次界面证据，义务暂不放行。"
+  },
+  "recovery_effect": "auto-filled",
+  "edits": [],
+  "supplement": "优先找回原运行中再次提交时的界面截图或交互记录，核对 #submit 在该次点击时的实际可见标签，并在证据索引中关联到 recovery.json#/actions/1。",
+  "retest": "原运行记录无法找回时，定向复验已批准的过期码分支。选择 Thursday, 14:30 · East Reading Room 并提交 OLD-17，保留恢复前错误截图。同次记录取新码及再次提交时实际点击的控件与可见标签、操作前后的访问码和场次，以及最终进入结果，并将两类原件绑定到同一候选、环境、分支和运行。"
+}
