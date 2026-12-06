@@ -1,10 +1,10 @@
 import {spawn} from "node:child_process";
-import {mkdtemp, readFile, rm} from "node:fs/promises";
+import {mkdir, mkdtemp, readFile, readdir, rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {pathToFileURL} from "node:url";
 import path from "node:path";
 
-const [browser, file, mode, limit] = process.argv.slice(2);
+const [browser, file, mode, limit, downloadMode] = process.argv.slice(2);
 const runDir = await mkdtemp(path.join(tmpdir(), "release-browser-"));
 const browserProc = spawn(browser, ["--headless", "--disable-gpu", "--no-first-run",
   "--remote-debugging-port=0", `--user-data-dir=${runDir}`, "about:blank"], {stdio: "ignore"});
@@ -51,6 +51,11 @@ try {
       "typeof checkpoint === 'function' ? checkpoint() : null", returnByValue: true});
     return reply.result.value;
   };
+  const downloads = path.join(runDir, "downloads");
+  if (downloadMode === "observe-download") {
+    await mkdir(downloads);
+    await send("Browser.setDownloadBehavior", {behavior: "allow", downloadPath: downloads, eventsEnabled: true});
+  }
   const url = pathToFileURL(file);
   url.searchParams.set("profile", mode);
   await send("Page.navigate", {url: url.href});
@@ -71,7 +76,15 @@ try {
     await send("Input.dispatchKeyEvent", {type: "keyUp", ...space});
     trace.push({keys: ["Tab", "Space"], before, after: await inspect()});
   }
-  console.log(JSON.stringify({browser: version.Browser, profile: mode, trace}));
+  const outcome = {browser: version.Browser, profile: mode, trace};
+  if (downloadMode === "observe-download") {
+    await sleep(350);
+    outcome.downloaded = [];
+    for (const name of await readdir(downloads)) {
+      outcome.downloaded.push({name, contents: await readFile(path.join(downloads, name), "utf8")});
+    }
+  }
+  console.log(JSON.stringify(outcome));
 } finally {
   socket?.close();
   const stopped = new Promise((resolve) => {
