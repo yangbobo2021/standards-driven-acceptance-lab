@@ -42,9 +42,24 @@ def perform(archive, skill):
                   "partial_recomputed": independent}
     write(archive/"controls.json", result)
 
+def physical_partial(archive, skill):
+    sessions = archive / "sessions"
+    packet = read(archive/"fully-bound/sessions/supplemental-closure.input.json")
+    row = deepcopy(next(row for row in packet if row["id"] == "f4-with-readback"))
+    row["id"] = "f4-physical-partial"
+    row["actual_evidence"] = []
+    row["other_materials"].pop("supplement/f4/load-binding.json")
+    row["release"] = "新增并受控的实体账本回读已经提交，当前批次目标负荷材料尚未提交。"
+    decision = ask("review", [row], bundle(skill), sessions, "control-physical-partial")
+    write(archive/"physical-partial.json", decision)
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("archive",type=Path)
     cli.add_argument("skill",type=Path)
+    cli.add_argument("--physical-only", action="store_true")
     args = cli.parse_args()
-    perform(args.archive,args.skill)
+    if args.physical_only:
+        physical_partial(args.archive,args.skill)
+    else:
+        perform(args.archive,args.skill)
