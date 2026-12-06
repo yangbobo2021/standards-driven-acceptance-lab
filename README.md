@@ -30,6 +30,8 @@
 
 [正式冻结前原始证据校验复跑](front-half-deliverables/native-evidence/REPORT.md)记录全绿审查下的缺证、错绑、判据失败及定向复验对照。
 
+[原件与提交摘要同时替换的反向回归](front-half-deliverables/evidence-replacement/REPORT.md)核对独立批准摘要能否拦住内部一致的替换材料及最小恢复范围。
+
 ## 历史实验
 
 [多文件预约的正式放行回归](booking-multifile-release/REPORT.md)用正式校验器复跑原七案，核对只改模板、共享依赖、漏清单和实际启动文件。

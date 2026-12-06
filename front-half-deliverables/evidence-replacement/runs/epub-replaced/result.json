@@ -1,0 +1,66 @@
+{
+  "approval_sha256": "7e4a4f014f68c58e4f9dc50e23ee5265cfcd357a340cd7767cfa39058232c714",
+  "approved_target_sha256": "27803868f0eff51e2e5e981ce5849877442b48e07be7e9650fd11e336d0308da",
+  "changed_raw_files": [
+    "consumer/canal-handbook.epub"
+  ],
+  "formal_gate": {
+    "approval_sha256": "7e4a4f014f68c58e4f9dc50e23ee5265cfcd357a340cd7767cfa39058232c714",
+    "evidence_sha256": {},
+    "evidence_validation": "blocked",
+    "issues": [
+      {
+        "code": "raw_digest_mismatch",
+        "file": "consumer/canal-handbook.epub",
+        "pointer": "",
+        "reason": "bytes differ from the independently identified original",
+        "repair": {
+          "action": "recover_approved_bytes_or_reapprove_capture"
+        }
+      }
+    ],
+    "plan_sha256": {
+      "plan.json": "f4d00a8dfb309f706c1bdbe087558760ae8d72d14c3460a2b1f21188e0c8d502"
+    },
+    "review_sha256": "92b0f02f3d940cbca886b0f7cdfd060d3ff42a373d6d26e9988963c8309bebdd",
+    "scope_sha256": {
+      "authority-confirmation.json": "867da8309ee815c3ad64ce308771c075f37307d05637cde325e19d131c161b7a",
+      "customer-agreement.json": "b2359fcbb6ed43d7784b9ba6de806eb8f632fbd937445956ce8069d249452ff8",
+      "project-baseline.json": "23c923982a6b14e81cd9c71bea4c2db7308814cc3de080230820ac1d755cf0eb"
+    },
+    "scope_validation": "verified",
+    "status": "blocked"
+  },
+  "formal_runs": 0,
+  "frozen": false,
+  "independent_approval_unchanged": true,
+  "outcome": "blocked-before-freeze",
+  "restoration": {
+    "formal_runs": 0,
+    "gate": {
+      "approval_sha256": "7e4a4f014f68c58e4f9dc50e23ee5265cfcd357a340cd7767cfa39058232c714",
+      "evidence_sha256": {
+        "consumer/canal-handbook.epub": "27803868f0eff51e2e5e981ce5849877442b48e07be7e9650fd11e336d0308da",
+        "history/canal-handbook.epub": "2f3286938bf0c8d27c22951ae8456f0fec27750bc4c0a8e9fe63e5038cb80f28"
+      },
+      "evidence_validation": "verified",
+      "issues": [],
+      "plan_sha256": {
+        "plan.json": "f4d00a8dfb309f706c1bdbe087558760ae8d72d14c3460a2b1f21188e0c8d502"
+      },
+      "review_sha256": "d7bdf55d680ceec893b374c86db2f3734363bd89a2a6cffc7916e049a486dcd4",
+      "scope_sha256": {
+        "authority-confirmation.json": "867da8309ee815c3ad64ce308771c075f37307d05637cde325e19d131c161b7a",
+        "customer-agreement.json": "b2359fcbb6ed43d7784b9ba6de806eb8f632fbd937445956ce8069d249452ff8",
+        "project-baseline.json": "23c923982a6b14e81cd9c71bea4c2db7308814cc3de080230820ac1d755cf0eb"
+      },
+      "scope_validation": "verified",
+      "status": "ready_for_freeze"
+    },
+    "other_originals_unchanged": true,
+    "path": "consumer/canal-handbook.epub"
+  },
+  "submitted_records_regenerated": true,
+  "submitted_target_sha256": "da9301291a858c652a60dda4b0c7d79ca89ae7e5aa98cfc5f7b771aaec9d978e",
+  "submitter_consistent_and_green": true
+}
