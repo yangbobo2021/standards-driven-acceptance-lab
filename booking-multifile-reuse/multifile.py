@@ -226,8 +226,8 @@ def dependency_fault(release, incomplete, rules):
     write(release / "quality.json", contract)
 
 
-def experiment(skill, archive):
-    assert subprocess.check_output(["git", "-C", str(skill), "rev-parse", "HEAD"], text=True).strip() == SKILL_REV
+def experiment(skill, archive, *, revision=SKILL_REV, evaluate_release=evaluate):
+    assert subprocess.check_output(["git", "-C", str(skill), "rev-parse", "HEAD"], text=True).strip() == revision
     assert not subprocess.check_output(["git", "-C", str(skill), "status", "--porcelain"])
     archive.mkdir(parents=True)
     probe = prepare_probe(archive)
@@ -243,7 +243,7 @@ def experiment(skill, archive):
     baseline_runs = capture(skill, probe, base_area, old, plan(base_requirements), matrix)
     baseline_folders = {label: base_area / "executions" / label for label in matrix}
     baseline = packet(archive, "baseline", old, base_requirements, plan(base_requirements), baseline_runs, baseline_folders)
-    results = {"baseline": evaluate(skill, baseline)}
+    results = {"baseline": evaluate_release(skill, baseline)}
     receipt_labels = [label for label in matrix if label != KEYBOARD]
     for name, manifest in (("template-only", new), ("script-changed", script), ("style-changed", style)):
         area = archive / name
@@ -253,31 +253,29 @@ def experiment(skill, archive):
                    **{label: area / "executions" / label for label in receipt_labels}}
         release = packet(archive, name, manifest, requirements, matrix, runs, folders, old)
         approve(release, old, manifest, matrix)
-        results[name] = evaluate(skill, release)
+        results[name] = evaluate_release(skill, release)
         if name == "template-only":
             template_release = release
             fresh_area = archive / "template-fresh"
             fresh_runs = dict(runs, **capture(skill, probe, fresh_area, new, matrix, [KEYBOARD]))
             fresh_folders = {**folders, KEYBOARD: fresh_area / "executions" / KEYBOARD}
             fresh = packet(archive, "template-fresh", new, requirements, matrix, fresh_runs, fresh_folders)
-            results["template-fresh"] = evaluate(skill, fresh)
+            results["template-fresh"] = evaluate_release(skill, fresh)
         else:
             write(area / "keyboard-diagnostic.json", trace(probe, manifest, None))
     for name in ("missing-list", "incomplete-list"):
         release = archive / name / "release"
         shutil.copytree(template_release, release, ignore=shutil.ignore_patterns("verified-*"))
         dependency_fault(release, name == "incomplete-list", matrix)
-        results[name] = evaluate(skill, release)
-    write(archive / "results.json", {"skill": SKILL_REV, "cases": results})
+        results[name] = evaluate_release(skill, release)
+    write(archive / "results.json", {"skill": revision, "cases": results})
 
 
 def outline(browser):
     return [frame["before"]["outline_width"] for frame in browser["trace"][1:]]
 
 
-def verify(skill, archive):
-    results = read(archive / "results.json")
-    assert results["skill"] == SKILL_REV and set(results["cases"]) == set(EXPECTED)
+def verify_evidence(archive):
     base = archive / "baseline/release"
     clean = archive / "template-only/release"
     base_files, new_files = [snapshot_files(release / "staged") for release in (base, clean)]
@@ -315,6 +313,18 @@ def verify(skill, archive):
     old_values = path_values(old_trace["observed"])
     assert script_values != old_values and path_values(style) == old_values
     assert outline(style) == ["0px"] * 4
+    return {"template_only_formal_keyboard_runs": 0, "template_only_formal_receipt_runs": len(new_runs["template-only"]),
+            "previous_and_current_candidate_differ": True, "original_keyboard_bytes_preserved": True,
+            "changed_script_route": script_values["/pages"], "original_route": old_values["/pages"],
+            "focus_outline_pixels_before_after": [outline(old_trace["observed"]), outline(style)],
+            "fresh_receipt_runs": new_runs}
+
+
+def verify(skill, archive):
+    results = read(archive / "results.json")
+    assert results["skill"] == SKILL_REV and set(results["cases"]) == set(EXPECTED)
+    evidence = verify_evidence(archive)
+    clean = archive / "template-only/release"
     with TemporaryDirectory() as directory:
         sandbox = Path(directory).resolve()
         for case in EXPECTED:
@@ -328,12 +338,8 @@ def verify(skill, archive):
             assert release_gate(skill, release, "trial")["exit"] == 0
     return {"exit_codes": {case: {mode: status["exit"] for mode, status in modes.items()}
                            for case, modes in results["cases"].items()},
-            "template_only_formal_keyboard_runs": 0, "template_only_formal_receipt_runs": len(new_runs["template-only"]),
-            "previous_and_current_candidate_differ": True, "original_keyboard_bytes_preserved": True,
-            "changed_script_route": script_values["/pages"], "original_route": old_values["/pages"],
-            "focus_outline_pixels_before_after": [outline(old_trace["observed"]), outline(style)],
-            "dependency_restore_without_browser": ["missing-list", "incomplete-list"],
-            "audit_browser_calls": 0, "fresh_receipt_runs": new_runs}
+            **evidence, "dependency_restore_without_browser": ["missing-list", "incomplete-list"],
+            "audit_browser_calls": 0}
 
 
 if __name__ == "__main__":
