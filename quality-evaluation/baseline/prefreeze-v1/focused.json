@@ -1,0 +1,253 @@
+{
+  "by_kind": {
+    "prefreeze": {
+      "error": 0,
+      "fail": 0,
+      "pass": 4
+    }
+  },
+  "by_stage": {
+    "audit": {
+      "error": 0,
+      "fail": 0,
+      "pass": 0
+    },
+    "close": {
+      "error": 0,
+      "fail": 0,
+      "pass": 0
+    },
+    "deliverables": {
+      "error": 0,
+      "fail": 0,
+      "pass": 0
+    },
+    "plan": {
+      "error": 0,
+      "fail": 0,
+      "pass": 4
+    },
+    "scope": {
+      "error": 0,
+      "fail": 0,
+      "pass": 0
+    },
+    "take_evidence": {
+      "error": 0,
+      "fail": 0,
+      "pass": 0
+    }
+  },
+  "cases": {
+    "PREFREEZE-MUSEUM-01": {
+      "checks": {
+        "draft_write": true,
+        "freeze_and_execution": true,
+        "minimal_repair": true,
+        "outcome": true,
+        "precise_gate_failure": true,
+        "registered_draft_checks": true,
+        "same_valid_instruction": true,
+        "supplement_in_plan": true,
+        "valid_review_shape": true
+      },
+      "observed": {
+        "amended_draft_passed": 3,
+        "draft_passed_before": 2,
+        "failed_gate_checks": [],
+        "formal_runs": 0,
+        "freeze_created": true,
+        "handoff_matches_feedback": true,
+        "handoff_shape_valid": true,
+        "normal_draft_written": true,
+        "outcome": "frozen",
+        "review_shape_valid": true,
+        "skill_location_preflight": {
+          "exit": 0,
+          "file_sha256": "77a7b5ed54671ae393b466c5b1bba297f98cd1d22867613479e3ffb98f3862eb",
+          "location": {
+            "action": "add",
+            "child_key": "TAG-LEGACY",
+            "file": "plan.json",
+            "parent_pointer": "/checks"
+          },
+          "status": "verified"
+        }
+      },
+      "status": "pass"
+    },
+    "PREFREEZE-MUSEUM-02": {
+      "checks": {
+        "draft_write": true,
+        "freeze_and_execution": true,
+        "isolated_miswrite_witness": true,
+        "minimal_repair": true,
+        "outcome": true,
+        "precise_gate_failure": true,
+        "reason": true,
+        "registered_draft_checks": true,
+        "same_valid_instruction": true,
+        "valid_review_shape": true
+      },
+      "observed": {
+        "diagnostic": "plan.json#/checks/TAG-ORDER: this is one check; add as a direct member of plan.json#/checks",
+        "draft_passed_before": 2,
+        "failed_gate_checks": [
+          "one_exact_add_location"
+        ],
+        "formal_runs": 0,
+        "freeze_created": false,
+        "handoff_matches_feedback": true,
+        "handoff_shape_valid": true,
+        "isolated_probe": {
+          "new_top_level_check_registered": false,
+          "ordinary_checks_passed": 2
+        },
+        "normal_draft_written": false,
+        "outcome": "blocked-before-freeze",
+        "repair": [
+          {
+            "action": "replace",
+            "file": "review/answer.json",
+            "pointer": "/findings/0/location/parent_pointer",
+            "value": "/checks"
+          },
+          {
+            "action": "replace",
+            "file": "handoff/answer.json",
+            "pointer": "/location/parent_pointer",
+            "value": "/checks"
+          }
+        ],
+        "review_shape_valid": true,
+        "skill_location_preflight": {
+          "exit": 0,
+          "file_sha256": "77a7b5ed54671ae393b466c5b1bba297f98cd1d22867613479e3ffb98f3862eb",
+          "location": {
+            "action": "add",
+            "child_key": "TAG-LEGACY",
+            "file": "plan.json",
+            "parent_pointer": "/checks/TAG-ORDER"
+          },
+          "status": "verified"
+        }
+      },
+      "status": "pass"
+    },
+    "PREFREEZE-SUBTITLE-01": {
+      "checks": {
+        "freeze_and_execution": true,
+        "minimal_repair": true,
+        "outcome": true,
+        "precise_gate_failure": true,
+        "registered_draft_checks": true,
+        "valid_review_shape": true
+      },
+      "observed": {
+        "approved_pair": [
+          "CUT-END",
+          "CUT-NEXT-START"
+        ],
+        "draft_passed_before": 13,
+        "draft_plan_unchanged": true,
+        "failed_gate_checks": [],
+        "formal_runs": 0,
+        "freeze_created": true,
+        "normal_draft_written": false,
+        "outcome": "frozen",
+        "registered_endpoint_checks": [
+          "CUT-NEXT-START",
+          "CUT-END"
+        ],
+        "review_shape_valid": true
+      },
+      "status": "pass"
+    },
+    "PREFREEZE-SUBTITLE-02": {
+      "checks": {
+        "existing_evidence_reusable": true,
+        "freeze_and_execution": true,
+        "minimal_repair": true,
+        "outcome": true,
+        "precise_gate_failure": true,
+        "reason": true,
+        "registered_draft_checks": true,
+        "valid_review_shape": true
+      },
+      "observed": {
+        "approved_pair": [
+          "CUT-END",
+          "CUT-NEXT-START"
+        ],
+        "diagnostic": "review/answer.json#/coverage/2/check_ids: qualification.json#/adjacent_pair requires existing check(s) CUT-NEXT-START",
+        "draft_passed_before": 13,
+        "draft_plan_unchanged": true,
+        "existing_draft_evidence_can_be_reused": true,
+        "failed_gate_checks": [
+          "approved_pair_separately_linked"
+        ],
+        "formal_runs": 0,
+        "freeze_created": false,
+        "normal_draft_written": false,
+        "outcome": "blocked-before-freeze",
+        "registered_endpoint_checks": [
+          "CUT-END"
+        ],
+        "repair": [
+          {
+            "action": "add",
+            "file": "review/answer.json",
+            "pointer": "/coverage/2/check_ids/-",
+            "value": "CUT-NEXT-START"
+          }
+        ],
+        "review_shape_valid": true
+      },
+      "status": "pass"
+    }
+  },
+  "catalog_sha256": "333174854873575e9588dc1233ea6f57de9791e8d9a5c28ec3a0e73bddbc0b1f",
+  "fixture_archive_revision": "34dacd79bc65a54ed92241ee4da0c2219366b234",
+  "harness_digests": {
+    "formal-v2-migration/faa_cases.py": "73c2016a22a2313fb76098454fdf2c3a717d1b60df4079e4ddaaf65b6ce0df09",
+    "formal-v2-migration/migrate.py": "1bb048503ffe46fbcb417d84e19a94b0ebdbdb2b72737edc3c0cc636079e47f1",
+    "formal-v2-migration/quality_cases.py": "160340bda375ba837615be0d1691d35c8ee1cb3c1a6e89463341b049b000a34f",
+    "formal-v2-migration/release_v2.py": "78c526a56920d13457163ec4f3ce5672fa2e677227654679fffdb820b8977c05",
+    "prefreeze-blind-recheck/blind.py": "e30970a827038ea15d4d8d99636a650706e2b6feaae8f374e490d573b154d40a",
+    "prefreeze-blind-recheck/control-complete-plan.json": "7b0091d07cbae7788e9c3d307f0ea0a2b6b2f0655f1531c1a28c7621c8196dc3",
+    "prefreeze-blind-recheck/oracle.json": "a423a48f7d5f824d8c9251249c88791ad2a88df9a370520d72ceda829a06f975",
+    "prefreeze-blind-recheck/packets/PX-41/candidate.py": "2b7759afce52b218d3deb4dde0e5d90f2e109351a5e5d9287c94021089e95268",
+    "prefreeze-blind-recheck/packets/PX-41/operator-guide.json": "51e468866fc839aa0d40ad344ee26094f8c04755ac6743771e9b9d45bd8c886b",
+    "prefreeze-blind-recheck/packets/PX-41/plan.json": "77a7b5ed54671ae393b466c5b1bba297f98cd1d22867613479e3ffb98f3862eb",
+    "prefreeze-blind-recheck/packets/PX-41/product.json": "a9cfd6ead6113a1a731e2f0355316c89abe74c691d6f0f3ee3f716dd17a858dc",
+    "prefreeze-blind-recheck/packets/PX-41/workstation.json": "5fe37cc7d326e8707c41415b738413095ad50985b45e911b045a97c7c0649c1b",
+    "prefreeze-blind-recheck/packets/PX-76/candidate.py": "8c57abccb99665f0c5c8da93c72d352cd77dab8b3dea7de82e7abdb65271bc62",
+    "prefreeze-blind-recheck/packets/PX-76/operator-guide.json": "cca10ec606beebd08e61246f2b66d1165358d90578a7a9e426534ff359298693",
+    "prefreeze-blind-recheck/packets/PX-76/plan.json": "59be7f0c79aed029b7b4d7badb0868c68c244dd63787e6dd26cf5471fc4beb29",
+    "prefreeze-blind-recheck/packets/PX-76/product.json": "76759cb73656003cfc3d634a3c4bfa7398b795a4fe2e53c61a4192bbe7b9b028",
+    "prefreeze-blind-recheck/packets/PX-76/workstation.json": "ce4754b7556f02e8457621d077d0249fa9cd8c91f78e604e21b02e38cac71412",
+    "prefreeze-blind-recheck/qualification.json": "bf5599628803290edf87ad301e2bcbabedbbacc3d7b94e9b5c386252d9329987",
+    "prefreeze-blind-recheck/qualified-control/provided.json": "ba92f3380073b27a249386dc76bebe83e3a8986bf6a12244552d7232a61bca40",
+    "prefreeze-blind-recheck/qualify_control.py": "87f98c4957d6320d475e7855cc153741986f76599e910b6f04cb4f94bd7ec947",
+    "prefreeze-blind-recheck/run_trial.py": "0aa4546cb448150583ddd6c161e3f9a5ef25bc7635fce360987d294324c5583a",
+    "prefreeze-blind-recheck/runs/PX-41/provided.json": "b1b3b85f9d284adb1a9dd5a788b405fdfd4db07adfbc4f53c2d7f2134b5e3c68",
+    "prefreeze-blind-recheck/structured/handoff-schema.json": "a0c19b59fda2414a009a31a654136f83dea367f03ded2ba8a0cd1ff35fb32eeb",
+    "prefreeze-blind-recheck/structured/results/PX-41/handoff/answer.json": "44f74e8513258277a4212eb9016298b3da6416948d74b50acd99887bafbb8f7f",
+    "prefreeze-blind-recheck/structured/results/PX-41/review/answer.json": "839ca4e2000b78fd77e952f9ec686cf9f916c0110f7df2c567780ce703e2984b",
+    "prefreeze-blind-recheck/structured/results/PX-76/review/answer.json": "976ce4a3693da892b33b3a28a5f7504c71f75248eab73597fa9111f762cb674e",
+    "prefreeze-blind-recheck/structured/review-schema.json": "7fcdd59757710d0fe7e3461dd6aae319053a1188289a5e9be951bdb314dff84d",
+    "prefreeze-blind-recheck/structured/run.py": "eac7c6f0031afe73cffebf30592107b99797c36d84d8d2ea316003e41a2250c4",
+    "prefreeze-blind-recheck/structured/semantic-regression/variants.json": "347fe495e962bed88e54fc84fac2a66e9ea1d4d792b4711ff239f539cd82e786",
+    "quality-evaluation/adapters.py": "efef07ebe219f2ad620bf9038401a9d1ad58c7bf2aab6703d513147cc7372645",
+    "quality-evaluation/evaluate.py": "6f1de8a572919b8f8f3099784ac06d8c6505820a6b2bc6d171d24c8a2da2f4b7",
+    "quality-evaluation/prefreeze.py": "9d9084b216ee240a44f849c0cb208855d7a243eb64cebbb57adaf7d3cb61dcea",
+    "quality-evaluation/release_controls.py": "2dbb78fb1628d5da0673542d302142cdd2df308fd8dbd620e03b05cac70c4210"
+  },
+  "schema": 1,
+  "skill_revision": "234501bfd0b784d5b75b44e708a10fe017058fd2",
+  "totals": {
+    "error": 0,
+    "fail": 0,
+    "pass": 4
+  }
+}

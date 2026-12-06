@@ -16,6 +16,8 @@
 
 [冻结前结构化整改定位复跑](prefreeze-blind-recheck/structured/REPORT.md)记录馆藏只补一条的正式复验、字幕合格案的冻结和确定性定位反例。
 
+[冻结前语义反向回归](prefreeze-blind-recheck/structured/semantic-regression/REPORT.md)记录结构合法但父路径错误、端点只登记一项的阻断和合格对照。
+
 ## 历史实验
 
 [多文件预约的正式放行回归](booking-multifile-release/REPORT.md)用正式校验器复跑原七案，核对只改模板、共享依赖、漏清单和实际启动文件。
