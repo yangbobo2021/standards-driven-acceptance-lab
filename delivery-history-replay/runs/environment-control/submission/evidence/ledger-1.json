@@ -1,0 +1,78 @@
+{
+  "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+  "environment": "local-ledger-acceptance",
+  "case": "f2",
+  "started_at_ns": 1796524484787451000,
+  "execution_gate": {
+    "kind": "formal_retest",
+    "instruction_sha256": "1e5fac3f270b07d482ec8973b11bb5f00a6e439a0b7d75dd42469d83352537ca",
+    "approval_sha256": "3d30b0c1bd11541c0d3cf2616a53657c353cfbbbd20ee3376d406a2f807027f3",
+    "frozen_plan_sha256": "cd18c68e94e457aeae91ba71993c00da62db36b2534f585c99c3906537f35318",
+    "scope": {
+      "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+      "environment": "local-ledger-acceptance"
+    },
+    "approved_at_ns": 1796524484740362000,
+    "frozen_at_ns": 1796524484740363000,
+    "checked_at_ns": 1796524484781704000,
+    "expires_at_ns": 1796528084740363000
+  },
+  "action": {
+    "tool": "ledger",
+    "parameters": {
+      "attempts": 1
+    },
+    "destination": "evidence/ledger-1.json",
+    "assertion": {
+      "cents": -20,
+      "rows": [
+        [
+          "a",
+          70
+        ],
+        [
+          "b",
+          -90
+        ]
+      ]
+    }
+  },
+  "observed": {
+    "before": [],
+    "captures": [
+      {
+        "request": [
+          {
+            "id": "a",
+            "cents": 70
+          },
+          {
+            "id": "b",
+            "cents": -90
+          }
+        ],
+        "response": {
+          "status": 201,
+          "body": {
+            "cents": -20,
+            "rows": 2
+          },
+          "latency_ns": 42350583,
+          "start_ns": 908811408128625,
+          "end_ns": 908811450479208
+        },
+        "db_rows": [
+          [
+            "a",
+            70
+          ],
+          [
+            "b",
+            -90
+          ]
+        ]
+      }
+    ],
+    "source": "independent SQLite connection in the same run"
+  }
+}

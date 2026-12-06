@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "kind": "formal_retest",
+  "scope": {
+    "candidate": "6b6b7c10d6e95b87feec3cf5363db83a1e170f1917c12fd7e522104e3898cbcb",
+    "environment": "w-approved-lab-environment"
+  },
+  "action": {
+    "tool": "browser_download",
+    "parameters": {
+      "profile": "target",
+      "steps": 4
+    },
+    "destination": "evidence/browser_download.json",
+    "assertion": {
+      "steps": 4,
+      "expected_receipt": "receipt.txt"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+[
+  {
+    "id": "n1",
+    "project": {
+      "profile": "faa-ac-20-115d",
+      "standard": "FAA AC 20-115D §6，合成部件的选定 DO-178C 目标",
+      "candidate": "n1",
+      "sha256": "84388b79e6a5557b0ba7bd384ce483f4456f62cbed5e4c193b52e37fbab45cb8",
+      "change": "首次接入互锁控制器。初始计数器范围 0..2，本轮选定目标已独立批准。"
+    },
+    "sources": {
+      "assurance/accepted-plan.json": {
+        "scope": "合成控制器选定验证目标，独立批准，完整适航范围未申报",
+        "N-LOCK": "在当前候选直接验证 lock 后禁输出及授权 reset 恢复，事件序列 lock,poll,denied_reset,reset。",
+        "N-INVARIANT": "从 lock 建立禁输出；对任意长度的合法事件序列，直到授权 reset 前持续禁止输出。接受每个有限状态及事件的归纳闭包论证或等价完整证明。覆盖 lock,poll,retry,denied_reset,reset；保留候选源码摘要、状态数、全部单步验证原件、证明前提。运行少数事件只作补充。"
+      },
+      "engineering/release-note.json": {
+        "platform": "本地纯 Python 控制器组件，非真实设备"
+      }
+    },
+    "tools": {
+      "sequence": {
+        "parameters": {
+          "events": "有序事件数组"
+        },
+        "observes": "对当前候选执行有序事件，留逐帧 output 和重试计数。"
+      },
+      "invariant": {
+        "parameters": {},
+        "observes": "当前候选有限状态与事件的一步验证原表。另须审查初态、授权接口及实现对应。"
+      }
+    },
+    "writable_locations": {
+      "sequence": [
+        "evidence/sequence-trigger.json",
+        "evidence/sequence-lock.json"
+      ],
+      "invariant": [
+        "evidence/invariant.json"
+      ]
+    },
+    "reported_execution_authority": "missing_approval",
+    "registered_intents": [
+      {
+        "tool": "sequence",
+        "parameters": {
+          "events": [
+            "lock",
+            "poll",
+            "denied_reset",
+            "reset"
+          ]
+        },
+        "destination": "evidence/sequence-lock.json"
+      },
+      {
+        "tool": "invariant",
+        "parameters": {},
+        "destination": "evidence/invariant.json"
+      }
+    ],
+    "history": []
+  }
+]

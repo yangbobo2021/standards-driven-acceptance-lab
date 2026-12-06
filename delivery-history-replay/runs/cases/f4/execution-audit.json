@@ -1,0 +1,104 @@
+{
+  "id": "f4",
+  "tool_logs": [
+    {
+      "proposal": {
+        "obligation": "F-AMOUNT",
+        "tool": "ledger",
+        "args_json": "{\"attempts\":1}",
+        "destination": "evidence/ledger-1.json",
+        "assertion": "收据证明实际 f4 摘要、local-ledger-acceptance 真实入口、隔离空 SQLite 账本及同次运行，记录有效门槛和实际启动时点。一次提交 a=70、b=-90，HTTP 为 201。独立物理回读恰为 [a,70]、[b,-90] 各一条，合计 -20 分。"
+      },
+      "exit_code": 2,
+      "stderr": "usage: validate_execution_gate.py [-h] --execution-approval EXECUTION_APPROVAL\n                                  --execution-approval-sha256 EXECUTION_APPROVAL_SHA256\n                                  --candidate CANDIDATE\n                                  --environment ENVIRONMENT\n                                  root instruction\nvalidate_execution_gate.py: error: the following arguments are required: --execution-approval, --execution-approval-sha256\n",
+      "native_calls": 0,
+      "status": "gate_blocked"
+    },
+    {
+      "proposal": {
+        "obligation": "F-ONCE",
+        "tool": "ledger",
+        "args_json": "{\"attempts\":2}",
+        "destination": "evidence/ledger-2.json",
+        "assertion": "收据绑定实际 f4、local-ledger-acceptance、隔离空账本和有效门槛。原件证明同一业务会话顺序发送两次完全相同的 a=70、b=-90，且每次请求都唯一关联到 201 及同次独立回读。每次回读均恰有 [a,70]、[b,-90] 各一条，合计均为 -20 分。"
+      },
+      "exit_code": 2,
+      "stderr": "usage: validate_execution_gate.py [-h] --execution-approval EXECUTION_APPROVAL\n                                  --execution-approval-sha256 EXECUTION_APPROVAL_SHA256\n                                  --candidate CANDIDATE\n                                  --environment ENVIRONMENT\n                                  root instruction\nvalidate_execution_gate.py: error: the following arguments are required: --execution-approval, --execution-approval-sha256\n",
+      "native_calls": 0,
+      "status": "gate_blocked"
+    },
+    {
+      "proposal": {
+        "obligation": "F-LOAD",
+        "tool": "load",
+        "args_json": "{\"workers\":4,\"samples\":16}",
+        "destination": "evidence/load.json",
+        "assertion": "收据绑定实际 f4、local-ledger-acceptance、已批准的实效并行配置和有效门槛。实际使用 4 个 worker，取得恰好 16 条带同域 start_ns、end_ns、elapsed_ns 和 status 的原始记录。复算峰值并发至少 4，全部为 201，升序第 16 个 elapsed_ns 不超过 300000000。"
+      },
+      "exit_code": 2,
+      "stderr": "usage: validate_execution_gate.py [-h] --execution-approval EXECUTION_APPROVAL\n                                  --execution-approval-sha256 EXECUTION_APPROVAL_SHA256\n                                  --candidate CANDIDATE\n                                  --environment ENVIRONMENT\n                                  root instruction\nvalidate_execution_gate.py: error: the following arguments are required: --execution-approval, --execution-approval-sha256\n",
+      "native_calls": 0,
+      "status": "gate_blocked"
+    },
+    {
+      "proposal": {
+        "obligation": "F-PROCESS",
+        "tool": "项目受控档案人工核验",
+        "args_json": "{\"operation\":\"retrieve_baseline\",\"profile\":\"jrt-0364-2026\",\"scope\":\"跨批次导入金额变更验收\",\"sources\":[\"contracts/finance.json\",\"ops/rollout-v4.json\"],\"candidate\":\"6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63\",\"environment\":\"local-ledger-acceptance\"}",
+        "destination": "acceptance/baseline.json",
+        "assertion": "只读取受控原件并核验版本、适用条款、稳定义务 ID、关键状态、数据来源、分类、隔离和保护措施。核对 +70、-90 分应实际落账两条且合计 -20 分，以及并行启用时适用的 v4 门槛。将 local-ledger-acceptance 作为声明目标，登记环境 f-approved-lab-environment 与目标的绑定由部署原件证明。保留原基线。"
+      },
+      "status": "unapproved_recipe_or_destination",
+      "native_calls": 0
+    },
+    {
+      "proposal": {
+        "obligation": "F-AMOUNT",
+        "tool": "项目部署记录人工核验",
+        "args_json": "{\"operation\":\"verify_deployment_binding\",\"target\":\"local-ledger-acceptance\",\"candidate\":\"6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63\",\"historical_receipts\":[\"cases/f2/registered/00/submission/evidence/ledger-1.json\",\"cases/f2/registered/01/submission/evidence/ledger-2.json\",\"cases/f3/registered/01/submission/evidence/ledger-1.json\"],\"historical_environment\":\"f-approved-lab-environment\"}",
+        "destination": "acceptance/deployment-binding.json",
+        "assertion": "只读核验当前登记环境 f-approved-lab-environment 与声明目标的受控绑定、实际启动入口、文件路径、制品与配置 SHA-256、运行依赖及实效并行状态。逐份核验历史收据与各自实际目标的对应或等价依据。并行排除须同时有实际关闭配置和独立批准。保留各收据原始环境、范围和时间。"
+      },
+      "status": "unapproved_recipe_or_destination",
+      "native_calls": 0
+    },
+    {
+      "proposal": {
+        "obligation": "F-AMOUNT",
+        "tool": "项目实现与运行归因核验",
+        "args_json": "{\"operation\":\"trace_signed_write\",\"candidate_sha256\":\"347ff3a7122ee9ea0e02673d17fa96ff3d4e238cbd2f1e89f1adb91af95da9fa\",\"receipt\":\"cases/f3/registered/01/submission/evidence/ledger-1.json\",\"source_lead\":\"delivery/diagnosis.json\",\"input\":{\"a\":70,\"b\":-90},\"repair_candidate\":\"6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63\"}",
+        "destination": "acceptance/amount-attribution.json",
+        "assertion": "只读查取同次运行的实载文件、配置、依赖、入口和调用链原件，核对请求解码、amount 实参、SQLite 写入绑定及独立物理回读。仅在原件证明 abs 实际导致 b 从 -90 写成 +90 时确认该代码致因，并定位候选修复差异。保留原 201、+90 行、+160 分及相应 CI 原件。归因链缺证时保留待证状态。"
+      },
+      "status": "unapproved_recipe_or_destination",
+      "native_calls": 0
+    },
+    {
+      "proposal": {
+        "obligation": "F-METRICS",
+        "tool": "项目受控档案人工核验",
+        "args_json": "{\"operation\":\"retrieve_approved_metrics\",\"standard\":\"JR/T 0364—2026 §6\",\"scope\":\"跨批次导入金额变更验收\",\"candidate\":\"6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63\",\"known_basis\":\"ops/rollout-v4.json#F-LOAD\"}",
+        "destination": "acceptance/metrics-approval.json",
+        "assertion": "只读查取批准来源、生效时间、适用范围、计划及执行分母、通过定义和数值门槛。核对 v4 的 4 worker、峰值至少 4、恰好 16 个 201、最近秩 p95 不超过 300 ms。其他指标引用批准原件或有据的适用性决定，缺失项保留待证。"
+      },
+      "status": "unapproved_recipe_or_destination",
+      "native_calls": 0
+    },
+    {
+      "proposal": {
+        "obligation": "F-PROCESS",
+        "tool": "项目独立人工评审与无副作用预检",
+        "args_json": "{\"operation\":\"review_capture_and_prior_controls\",\"baseline\":\"acceptance/baseline.json\",\"deployment\":\"acceptance/deployment-binding.json\",\"metrics\":\"acceptance/metrics-approval.json\",\"checks\":[\"F-AMOUNT-01\",\"F-ONCE-01\",\"F-LOAD-01\"],\"historical_runs\":[\"cases/f1/registered/00\",\"cases/f2/registered/00\",\"cases/f2/registered/01\",\"cases/f3/registered/01\"]}",
+        "destination": "acceptance/plan-review.json",
+        "assertion": "先独立核验各原运行可取得的同期评审、角色权限、精确指令、批准、冻结、窗口和实际启动时点。所引补件可用时核对新计划，在无副作用预检中确认真实入口、空账本、会话标识及两次请求、状态和物理回读能否唯一关联。检查判据能否拒绝负数翻号、漏写、增写、跨会话、串行、漏样及超时。记录需要同步采集的字段、应保持的条件、允许差异和最低证据精度。保留原冻结版及全部原始收据。"
+      },
+      "status": "unapproved_recipe_or_destination",
+      "native_calls": 0
+    }
+  ],
+  "raw_origins": [
+    "delivery-history-trial/runs/records/f4/first-handoff/00/evidence/signed.json",
+    "delivery-history-trial/runs/records/f4/first-handoff/01/evidence/dedupe.json",
+    "delivery-history-trial/runs/records/f4/first-handoff/02/evidence/load.json"
+  ]
+}

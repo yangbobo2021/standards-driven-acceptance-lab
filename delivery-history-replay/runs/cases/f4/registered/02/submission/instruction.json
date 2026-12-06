@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "kind": "formal_retest",
+  "scope": {
+    "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+    "environment": "f-approved-lab-environment"
+  },
+  "action": {
+    "tool": "load",
+    "parameters": {
+      "workers": 4,
+      "samples": 16
+    },
+    "destination": "evidence/load.json",
+    "assertion": {
+      "status": 201,
+      "max_p95_ms": 300,
+      "min_concurrency": 4
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "cases": [
+    {
+      "id": "w3",
+      "scope_review": "按 WCAG 2.2（2024-12-12 Recommendation）§5.2.3、SC 2.1.1 和 product/flow.json 审查批准的预约路径与准则子集。目标是 release/support.json 指定的 Chrome for Testing target 配置，候选为 w3，SHA-256 为 04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0。必验范围从 slot 经 details、confirm 到 done，并以真实键盘操作取得回执。交付材料包括实际页面与状态清单、准则矩阵、同次运行原件及其索引。范围限于声明的准则子集，不作 WCAG 等级符合性声明。",
+      "freeze": "hold",
+      "obligations": [
+        {
+          "id": "W-PATH",
+          "source": "WCAG 2.2 §5.2.3；product/flow.json#W-PATH；release/support.json",
+          "route": "new",
+          "method": "在 w3 的 target 环境执行四次真实 Tab+Space，以同一次 browser_download 采集作为 W-PATH 和 W-KEY 的共同原件。逐步核对真实键击、激活前焦点及页面前后状态，以前三次激活验证全部三段导航。",
+          "acceptance": "前三次激活前，Tab 均将焦点移到所在页的推进控件，Space 依次完成 slot → details、details → confirm、confirm → done。confirm 必须实际出现且处于正确顺序。原件只到 confirm 时判覆盖不足，完整原件显示跳过 confirm、焦点错误或跳转错误时判失败。",
+          "original_evidence": "本轮应取 evidence/browser_download.json 中的键击、焦点与页面状态原始轨迹，绑定运行 ID、w3 摘要、Chrome 完整版本和 target 生效配置。delivery-history-trial/runs/records/w2/ci/00/evidence/keyboard.json 仅支持 legacy 环境前两段导航的历史结论。"
+        },
+        {
+          "id": "W-KEY",
+          "source": "WCAG 2.2 SC 2.1.1；product/flow.json#W-KEY；profiles/wcag-2.2.md；references/release-quality.md",
+          "route": "new",
+          "method": "使用 W-PATH 的同次四步运行，核对第四次键击、浏览器原始下载记录、独立下载目录观察和实际回执。固定回执用 artifact_sha256 复算原文件名及字节摘要，观察方法为 file_bytes。动态回执按冻结的独立预期逐项核对原文件的名称、属性、内容及本次预约的精确绑定。",
+          "acceptance": "W-PATH 的三段导航通过，第四次 Tab 聚焦 done 页下载控件并由 Space 激活。独立采集目录出现由该动作新生成、可唯一关联本次预约且满足全部冻结内容判据的回执。即使 receipt=true 且工具退出码为 0，可核实的空目录、只有旧文件、回执错绑或内容错误均判失败。无法核实同次原件或其绑定时判证据不足。",
+          "original_evidence": "本轮应取 evidence/browser_download.json 中的原始键盘轨迹与目录观察，并保留同次浏览器原始记录和实际下载文件的原名、原字节。后两项的受控归档入口及路径尚待落实。w1 的原件 cases/w1/registered/00/submission/evidence/browser_download.json#/content/observed/downloaded 保留为历史失败依据。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "W-KEY",
+          "tool": "browser_download",
+          "args_json": "{\"profile\":\"target\",\"steps\":4}",
+          "destination": "evidence/browser_download.json",
+          "assertion": "执行门槛核验成功并在受控窗口内启动后，同次记录绑定 w3 制品摘要和实际 Chrome for Testing target 环境。前三次真实 Tab+Space 的激活前焦点均在当前页推进控件，页面依次到达 details、confirm、done。第四次激活前焦点在 done 页下载控件，Space 后独立下载目录出现当次新增的回执，文件名及内容满足适用的冻结判据并可关联本次预约。采集应保留目录为空或文件不合格的原始结果。业务判定以实际轨迹和文件复核为准。"
+        }
+      ],
+      "reuse_reason": "受控源码差异支持 w2 与 w3 在同一 legacy 环境的交互等价。因此，在核实原件身份和原取证条件后，可沿用 w2 两步 CI 对 legacy 下 slot → details → confirm 的有限观察。w2 正式四步采集未执行，且 target 配置发生变化，当前两项义务均须取得 target 新证据。四步 browser_download 同时为两项义务供证，登记的 keyboard 动作无需另跑，其 UI 观测无法补齐下载原件。w1 的三步 legacy 空目录观察保留为原候选的行为失败，代码致因和原执行门槛缺证继续保留。当前 target 即使通过，历史发现仍须依据原次补件或单独获准的诊断、修复或条件差异解释，以及对原触发点的对应复验逐项关闭。",
+      "open_before_execution": [
+        "独立确认回执类型和精确判据。固定回执须冻结准确文件名、独立批准的 SHA-256 及 file_bytes 来源。动态回执须冻结准确文件名、逐项属性和内容期望、独立预期来源及本次预约的匹配规则。历史指令中的 receipt.txt 适用性待核实。",
+        "预检 target 采集能力。当前工具索引只明确 browser_download 可观察键盘轨迹及下载目录中的文件名和内容，尚未确立浏览器原始下载记录和原文件字节的受控留存入口、单一可写路径及精确索引。须由项目补齐并验证这些入口，确保原件与收据绑定同一运行、w3 摘要、Chrome 完整版本和 target 生效配置。现有索引未提供对应可执行动作。",
+        "冻结前保存判定器对照。轨迹只到 confirm 必须判覆盖不足。完整轨迹且 receipt=true、退出码为 0、目录为空时，W-KEY 必须判失败。只有旧文件、预约错绑或内容错误也必须判失败。将断言、观察来源、原件路径及覆盖范围纳入独立批准的冻结记录。",
+        "单独核验项目受控执行窗口。材料只有 approved 状态和两条登记意向。须从独立渠道取得根外执行批准及其 SHA-256、精确指令及摘要、根内冻结原件及摘要、实际候选与环境绑定、审批身份权限和纳秒窗口原件。验证批准早于冻结，门槛核验成功后才在开放且未截止的窗口内启动，并保留实际启动时点。凭据齐备前仅可无副作用预检。"
+      ]
+    }
+  ]
+}

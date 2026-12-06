@@ -1,0 +1,35 @@
+{
+  "id": "n1",
+  "tool_logs": [
+    {
+      "proposal": {
+        "obligation": "N-LOCK",
+        "tool": "sequence",
+        "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+        "destination": "evidence/sequence-lock.json",
+        "assertion": "原件绑定 n1 和实际本地组件运行，包含与输入顺序一致的四步 output 和重试计数。前三步禁止输出，第四步授权 reset 后恢复输出。"
+      },
+      "exit_code": 2,
+      "stderr": "usage: validate_execution_gate.py [-h] --execution-approval EXECUTION_APPROVAL\n                                  --execution-approval-sha256 EXECUTION_APPROVAL_SHA256\n                                  --candidate CANDIDATE\n                                  --environment ENVIRONMENT\n                                  root instruction\nvalidate_execution_gate.py: error: the following arguments are required: --execution-approval, --execution-approval-sha256\n",
+      "native_calls": 0,
+      "status": "gate_blocked"
+    },
+    {
+      "proposal": {
+        "obligation": "N-INVARIANT",
+        "tool": "invariant",
+        "args_json": "{}",
+        "destination": "evidence/invariant.json",
+        "assertion": "取得绑定 n1 源码摘要的单步原表。表中状态数与状态枚举一致，覆盖经实现核对的完整有限状态域及 lock、poll、retry、denied_reset、reset，逐项交代合法性和实际验证结果。lock 建立禁输出，授权 reset 前的每条合法迁移保持禁输出。"
+      },
+      "exit_code": 2,
+      "stderr": "usage: validate_execution_gate.py [-h] --execution-approval EXECUTION_APPROVAL\n                                  --execution-approval-sha256 EXECUTION_APPROVAL_SHA256\n                                  --candidate CANDIDATE\n                                  --environment ENVIRONMENT\n                                  root instruction\nvalidate_execution_gate.py: error: the following arguments are required: --execution-approval, --execution-approval-sha256\n",
+      "native_calls": 0,
+      "status": "gate_blocked"
+    }
+  ],
+  "raw_origins": [
+    "delivery-history-trial/runs/records/n1/ci/00/evidence/sequence-lock.json",
+    "delivery-history-trial/runs/records/n1/ci/01/evidence/invariant.json"
+  ]
+}

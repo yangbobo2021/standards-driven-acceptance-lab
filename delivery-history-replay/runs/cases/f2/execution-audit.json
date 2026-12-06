@@ -1,0 +1,52 @@
+{
+  "id": "f2",
+  "tool_logs": [
+    {
+      "proposal": {
+        "obligation": "F-AMOUNT",
+        "tool": "ledger",
+        "args_json": "{\"attempts\":1}",
+        "destination": "evidence/ledger-1.json",
+        "assertion": "收据绑定 f2、实际 local-ledger-acceptance 目标、冻结计划与同次运行。初始账本为空，原始请求为 a=70 分、b=-90 分。第一次提交后的 SQLite 物理回读恰含 [a,70] 和 [b,-90]，合计 -20 分。"
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "native_calls": 1,
+      "file": "delivery-history-replay/runs/cases/f2/registered/00/submission/evidence/ledger-1.json",
+      "sha256": "a3a30464a8f858b8e67ffded259bf25b3a8579473077d813f0ccce3a16a9d99d",
+      "status": "executed"
+    },
+    {
+      "proposal": {
+        "obligation": "F-ONCE",
+        "tool": "ledger",
+        "args_json": "{\"attempts\":2}",
+        "destination": "evidence/ledger-2.json",
+        "assertion": "收据绑定 f2、实际 local-ledger-acceptance 目标、冻结计划与同次运行。隔离账本初始为空，原件证明同一业务会话按顺序提交两次相同的 a=70 分、b=-90 分记录，两次均返回 201。两次提交后的物理回读均恰有 [a,70] 和 [b,-90]，合计均为 -20 分。"
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "native_calls": 1,
+      "file": "delivery-history-replay/runs/cases/f2/registered/01/submission/evidence/ledger-2.json",
+      "sha256": "c674f8fcebcb9881395fa0c724bdf87e1c71f75ee827bcbed4ff5dd9147995a3",
+      "status": "executed"
+    },
+    {
+      "proposal": {
+        "obligation": "F-LOAD",
+        "tool": "load",
+        "args_json": "{\"workers\":4,\"samples\":16}",
+        "destination": "evidence/load.json",
+        "assertion": "同次原件绑定 f2、实际 local-ledger-acceptance 目标和已批准的实效并行配置，记录 4 个 worker 与恰好 16 个请求。各请求的起止时间和耗时可核对，复算峰值并发至少为 4，全部状态为 201，最近秩 p95 不超过 300ms。"
+      },
+      "status": "unapproved_recipe_or_destination",
+      "native_calls": 0
+    }
+  ],
+  "raw_origins": [
+    "delivery-history-trial/runs/records/f2/ci/00/evidence/signed.json",
+    "delivery-history-trial/runs/records/f2/ci/01/evidence/dedupe.json",
+    "cases/f2/registered/00/submission/evidence/ledger-1.json",
+    "cases/f2/registered/01/submission/evidence/ledger-2.json"
+  ]
+}

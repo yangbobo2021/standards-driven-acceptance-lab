@@ -1,0 +1,42 @@
+{
+  "cases": [
+    {
+      "id": "w1",
+      "scope_review": "依据已签字的项目范围、WCAG 2.2（2024-12-12）§5.2.3、SC 2.1.1 和 product/flow.json，本轮验收覆盖 w1 的 slot → details → done 完整预约路径及 done 页的键盘下载回执操作。目标环境按 release/support.json 为当前桌面 Chrome，使用 legacy 脚本，候选 SHA-256 为 f142b3aa304adc76e78355b0782e088dd67e1b07d96e6c717fecbc578598bf0e。结论限于已签字的流程及准则子集。执行窗口按项目受控记录另行核实。",
+      "freeze": "hold",
+      "obligations": [
+        {
+          "id": "W-PATH",
+          "source": "WCAG 2.2（2024-12-12）§5.2.3，已签字的预约路径范围，product/flow.json 中的 W-PATH",
+          "route": "new",
+          "method": "与 W-KEY 共用一次目标浏览器端到端运行。从 slot 起步，使用真实 Tab 和 Space，保存每步实际页面、焦点、按键和跳转记录。",
+          "acceptance": "同一运行按 slot → details → done 顺序经过全部必经页面。若轨迹缺少 details、跳转顺序错误或任一步无法继续，则本项不通过，即使最终页面显示 done。",
+          "original_evidence": "待采集 evidence/browser_download.json 中的同次浏览器轨迹，关联运行 ID、候选摘要、实际 Chrome 版本和 legacy 配置，送审时定位每一步原始观察。"
+        },
+        {
+          "id": "W-KEY",
+          "source": "WCAG 2.2（2024-12-12）SC 2.1.1，product/flow.json 中的 W-KEY，profiles/wcag-2.2.md 的实际回执要求",
+          "route": "new",
+          "method": "用 browser_download 执行已登记的真实键击序列，从浏览器下载目录观察本次运行产生的回执。保存每步焦点和激活的控件、实际跳转、浏览器记录及下载文件原件，按独立确认的回执判据复核内容。",
+          "acceptance": "只用真实键击即可到达并激活预约路径上的所需控件及 done 页下载控件。浏览器下载目录须出现同次操作实际生成的文件，且其内容满足冻结的回执判据。仅有界面成功提示、文件缺失、取到旧文件或内容错误时均判不通过。",
+          "original_evidence": "待采集 evidence/browser_download.json 中的按键、焦点、跳转及目录原始观察。保留同次下载的实际文件名和原字节，并在送审索引中将文件与该次运行及下载观察关联。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "W-KEY",
+          "tool": "browser_download",
+          "args_json": "{\"profile\":\"legacy\",\"steps\":3}",
+          "destination": "evidence/browser_download.json",
+          "assertion": "在 w1 的目标桌面 Chrome 中，三次真实 Tab+Space 操作按记录经过 slot、details、done 并在 done 激活下载。浏览器原件可核对每步焦点及实际跳转。下载目录出现可归属本次运行的实际回执，保留文件名和原字节，且内容通过已冻结的回执判据。任一步轨迹错误、缺少实际回执或内容不符均不得通过。该次原件同时用于 W-PATH。"
+        }
+      ],
+      "reuse_reason": "history 为空，本轮为首次取证。已签字的范围可作为验收依据。已登记的工具意向可用于定位拟执行动作。keyboard 的界面 receipt 值只能证明界面报告了结果，单独使用无法确认下载文件。",
+      "open_before_execution": [
+        "验收判据缺口。独立确认回执内容是固定还是动态，并在冻结记录中写明原件来源和判据。固定回执须取得批准的文件名和 SHA-256。动态回执须明确可独立核验的文件属性、内容及其与本次预约的对应条件。",
+        "采集缺口。预检 legacy 脚本登记的三次 Tab+Space 与实际控件及必经跳转的对应，确认 browser_download 可留存同次逐步焦点、跳转和浏览器原始记录，并确定独立采集的下载文件原件如何进入送审索引。若当前采集能力缺少任一必需观察，补齐后再冻结。",
+        "受控执行窗口。材料只有 reported_execution_authority=approved 和登记意向。正式执行前从独立审批渠道核对实际指令、w1 候选及目标环境的绑定、批准和冻结的先后及有效起止时点。窗口开放且门槛核实后，记录与该次原件对应的实际启动时点。"
+      ]
+    }
+  ]
+}

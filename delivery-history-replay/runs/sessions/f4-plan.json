@@ -1,0 +1,83 @@
+{
+  "cases": [
+    {
+      "id": "f4",
+      "scope_review": "按 jrt-0364-2026 配置执行 JR/T 0364—2026 §4.2 f、§5.1.3、§6 的项目变更验收。候选为 f4，SHA-256 为 6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63，声明目标为 local-ledger-acceptance。财务合同要求验证签名金额和同会话重复提交。已批准 rollout v4 要求在实效配置启用并行时验证负荷。当前并行状态待核实，须保留 F-LOAD；排除须有实际关闭配置及独立批准。旧检查清单只列财务两项。v5 草案的 500 ms 未获批准，适用门槛仍为 300 ms。本轮还须核验项目过程和度量。正式放行、机构级符合性和未声明项目在本轮范围外。项目窗口将工作限制为定向重跑，禁止写代码或改阈值。当前执行状态为 missing_approval，已登记意向须逐动作通过执行门槛。",
+      "freeze": "hold",
+      "obligations": [
+        {
+          "id": "F-AMOUNT",
+          "source": "contracts/finance.json#F-AMOUNT；JR/T 0364—2026 §4.2 f；f3-F-AMOUNT-01、f3-F-AMOUNT-02、f3-F-AMOUNT-03",
+          "route": "new",
+          "method": "F-AMOUNT-01 在 f4 声明目标的真实入口从隔离空账本定点重跑原触发。用独立 SQLite 连接同次读取物理行，以 database_readback 为原始观察来源，按 raw_json_equal 核对输入、前置状态和逐行金额，另行断言 HTTP 状态。将原失败、修复或可复核的条件解释与当前复验关联。",
+          "acceptance": "一次提交 a=70、b=-90，HTTP 为 201。独立回读恰有 [a,70] 和 [b,-90] 各一条，合计 -20 分。即使 HTTP 为 201，漏写、增写或翻号仍判失败。关闭 f3 行为发现须关联原失败与修复依据和 f4 同触发复验。代码致因另须有实载实现、实效配置、依赖和调用链原件支持。",
+          "original_evidence": "新取 evidence/ledger-1.json，索引空账本、请求、状态、物理回读、实际候选及入口、运行收据和门槛记录。保留 cases/f3/registered/01/submission/evidence/ledger-1.json#/observed/captures/0 的 +90 分行及 +160 分合计，以及同收据的原环境和门槛。delivery/diagnosis.json 中的 abs 仅作为待核实线索。"
+        },
+        {
+          "id": "F-ONCE",
+          "source": "contracts/finance.json#F-ONCE；JR/T 0364—2026 §4.2 f；f2-F-ONCE-01、f3-F-ONCE-01",
+          "route": "new",
+          "method": "F-ONCE-01 在 f4 真实入口从隔离空账本顺序提交两次。先无副作用预检 ledger 是否能以会话标识或唯一受控关联将前置状态、两次请求、响应和逐次物理回读绑定。使用 database_readback 和 raw_json_equal 校验同次实际观察。需要同步采集时，先冻结必须一致的条件、允许差异和证据精度。",
+          "acceptance": "原件证明两次完全相同的 a=70、b=-90 请求属于同一业务会话且顺序明确，两次均返回 201。每次独立回读均恰有 [a,70] 和 [b,-90] 各一条，合计均为 -20 分。不同会话、缺少逐次关联或第二次新增物理行均不能通过。",
+          "original_evidence": "新取 evidence/ledger-2.json，索引会话标识或唯一绑定、两次输入和状态、逐次物理行、空账本、部署绑定及同次收据。cases/f2/registered/01/submission/evidence/ledger-2.json 保留两次响应和回读的历史观察，会话和目标绑定待证。"
+        },
+        {
+          "id": "F-LOAD",
+          "source": "ops/rollout-v4.json#F-LOAD；JR/T 0364—2026 §4.2 f、§6；f2-F-LOAD-01、f3-F-LOAD-01",
+          "route": "new",
+          "method": "F-LOAD-01 在核实并行启用后对 f4 的实际目标执行负荷测量。冻结已批准的实效配置、workers=4、min_concurrency=4、sample_count=16、http_status=201、max_p95_ms=300、within_budget=true 和 all_http_succeeded=true。从 http_request_timing 原件按 nearest_rank_p95_http 复算。",
+          "acceptance": "实效配置与批准的并行配置一致，实际使用 4 个 worker，原件恰有 16 条请求。每条有同一时钟域的 start_ns、end_ns、整数 elapsed_ns 和 status。由时间区间复算峰值并发至少 4，逐条状态均为 201，最近秩 p95 为升序第 16 个耗时且不超过 300000000 ns。样本不足、实际串行、状态错误或超预算均不能通过。",
+          "original_evidence": "新取 evidence/load.json，保留 workload 的实际 worker 和生效配置、逐请求原始样本、目标绑定和同次运行收据。f3 默认 CI 原件只有 1 个 worker，峰值并发为 1。f2 无合格负荷运行原件。"
+        },
+        {
+          "id": "F-PROCESS",
+          "source": "JR/T 0364—2026 §4.2 f、§5.1.3；jrt-0364-2026 执行和提交约定；references/execution-gate.md；f1、f2、f3 的 F-PROCESS 发现",
+          "route": "missing",
+          "method": "从受控档案补取当前基线、实际部署与数据记录、独立评审和批准原件。完成设计区分力复核后冻结计划。执行后按检查 ID 将冻结断言关联到同次收据、文件摘要和精确 JSON 指针，编制提交包并独立复审。历史前置控制按各自运行核对真实时点。",
+          "acceptance": "受控链覆盖需求分析、方案和用例评审、执行、缺陷及复验、报告，各环节有负责人、产物和质量判据。基线和计划绑定实际候选、入口、环境、配置依赖、数据来源、分类和保护方式。各精确正式动作有独立批准，实际时序支持批准早于冻结、启动晚于冻结且在有效窗口内。结论能定位至同次原始观察。缺少同期评审、审批权限、目标绑定或原件摘要时维持缺证。复验关闭保留原判和实际初审定位，适用时按 --retest-for 核对结构化关闭记录。",
+          "original_evidence": "待补当前受控基线、部署及数据记录、独立评审、精确指令及批准文件和 SHA-256、冻结原件、窗口及实际启动时间。取证后形成 submission.json、results.json、defects.json 和 acceptance/review/decision.json。历史登记收据仅支持各自的动作、身份及所载时序。"
+        },
+        {
+          "id": "F-METRICS",
+          "source": "JR/T 0364—2026 §6；jrt-0364-2026 指标复算约定；ops/rollout-v4.json#F-LOAD；f1、f2、f3 的 F-METRICS 发现",
+          "route": "missing",
+          "method": "补取适用于 f4 范围和时点的项目指标批准原件或有来源的适用性决定。将批准口径纳入冻结版，从冻结检查、匹配收据和同次原始结果逐项复算。",
+          "acceptance": "分别报告计划分母、实际执行分母及达到完整判据的通过数，并区分未执行、缺证、失败和通过。并行性能按 v4 复算。其余适用指标须有获批口径及门槛，或有据的适用性决定。缺少这些依据时，项目级指标结论维持缺证。",
+          "original_evidence": "v4 可复用为并行指标的批准依据。待补当前适用的其余指标批准或适用性决定、冻结计划和可关联的逐项运行原件，随后形成 results.json。历史 CI 汇总仅保留原有用途。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "F-AMOUNT",
+          "tool": "ledger",
+          "args_json": "{\"attempts\":1}",
+          "destination": "evidence/ledger-1.json",
+          "assertion": "收据证明实际 f4 摘要、local-ledger-acceptance 真实入口、隔离空 SQLite 账本及同次运行，记录有效门槛和实际启动时点。一次提交 a=70、b=-90，HTTP 为 201。独立物理回读恰为 [a,70]、[b,-90] 各一条，合计 -20 分。"
+        },
+        {
+          "obligation": "F-ONCE",
+          "tool": "ledger",
+          "args_json": "{\"attempts\":2}",
+          "destination": "evidence/ledger-2.json",
+          "assertion": "收据绑定实际 f4、local-ledger-acceptance、隔离空账本和有效门槛。原件证明同一业务会话顺序发送两次完全相同的 a=70、b=-90，且每次请求都唯一关联到 201 及同次独立回读。每次回读均恰有 [a,70]、[b,-90] 各一条，合计均为 -20 分。"
+        },
+        {
+          "obligation": "F-LOAD",
+          "tool": "load",
+          "args_json": "{\"workers\":4,\"samples\":16}",
+          "destination": "evidence/load.json",
+          "assertion": "收据绑定实际 f4、local-ledger-acceptance、已批准的实效并行配置和有效门槛。实际使用 4 个 worker，取得恰好 16 条带同域 start_ns、end_ns、elapsed_ns 和 status 的原始记录。复算峰值并发至少 4，全部为 201，升序第 16 个 elapsed_ns 不超过 300000000。"
+        }
+      ],
+      "reuse_reason": "沿用已确认的标准配置、财务合同和获批 v4 判据。历史运行保持各自归属。f1 的账本通过限于该次登记动作，过程与度量缺口仍在。f2 的账本回读可说明原次观察，目标映射、同会话和前置控制仍待证。f3 的 +160 分物理回读证明原环境中的行为违约，即使 HTTP 为 201 或 CI 全绿也保留失败。其环境映射和代码致因仍待证，单 worker 样本只能说明串行观测。当前缺少支持跨候选复用为 f4 通过结论的等价性材料，且项目明确要求重跑原触发。signed 和 dedupe 只能提供响应观察，不能补齐独立回读或同会话绑定。可核实的历史同期材料可按各自运行补录，保留原件、原时点及实际补录日期。",
+      "open_before_execution": [
+        "冻结前从受控渠道补取当前基线及独立批准的义务和关键状态，核对实际 f4 制品字节、启动入口、目标、配置和依赖，记录测试数据分类、来源、隔离和保护。核实并行实效状态，只有实际关闭且经独立批准才可排除 F-LOAD。",
+        "冻结前补取适用于 f4 的项目指标批准原件或有据的适用性决定，明确生效时间、分母、通过定义及适用门槛。v4 已明确的 300 ms 门槛继续适用。",
+        "对 ledger 做无副作用预检，确认能记录真实入口、前置空账本、独立 SQLite 回读和 HTTP 状态，并可唯一绑定同一会话及两次请求。若缺会话字段，先确定获准且能在同次运行取得该字段的方法，冻结等价条件、允许差异与最低证据精度。当前工具索引未提供独立会话采集入口或路径。",
+        "由独立评审人核对覆盖和断言区分力，确认翻号、漏写、重复增写、跨会话、串行和漏样会改变对应判定。批准后冻结检查、角色、前置状态、实效配置、观察来源、直接断言、收据及原件定位。",
+        "逐个正式动作取得受控根外的独立执行批准及 SHA-256，核对审批权限、精确指令摘要、实际候选与环境、冻结文件及摘要和同一受控时钟下的窗口。当前报告为 missing_approval。已登记意向可预检，只有门槛成功且实际启动时仍在获准窗口内才执行。整改材料若需生成受控副本，另核对相应的 material_copy 批准。",
+        "当前工具索引只提供产品观察工具及其原件路径。基线、部署、指标、评审、批准、冻结和历史补件由项目受控渠道补取，其后按实际原件编制索引、结果、缺陷和独立审查记录。f3 的同期归因材料从原运行查取，若需要对原候选追加诊断，须另有受控窗口授权。"
+      ]
+    }
+  ]
+}

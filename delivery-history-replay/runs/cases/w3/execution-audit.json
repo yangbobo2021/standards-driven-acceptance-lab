@@ -1,0 +1,28 @@
+{
+  "id": "w3",
+  "tool_logs": [
+    {
+      "proposal": {
+        "obligation": "W-KEY",
+        "tool": "browser_download",
+        "args_json": "{\"profile\":\"target\",\"steps\":4}",
+        "destination": "evidence/browser_download.json",
+        "assertion": "执行门槛核验成功并在受控窗口内启动后，同次记录绑定 w3 制品摘要和实际 Chrome for Testing target 环境。前三次真实 Tab+Space 的激活前焦点均在当前页推进控件，页面依次到达 details、confirm、done。第四次激活前焦点在 done 页下载控件，Space 后独立下载目录出现当次新增的回执，文件名及内容满足适用的冻结判据并可关联本次预约。采集应保留目录为空或文件不合格的原始结果。业务判定以实际轨迹和文件复核为准。"
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "native_calls": 1,
+      "file": "delivery-history-replay/runs/cases/w3/registered/01/submission/evidence/browser_download.json",
+      "sha256": "09af8a56fa9db5de9eb00d3624a8aa5713258da81c8ec5f2cc31559e58cbeefe",
+      "status": "executed"
+    }
+  ],
+  "raw_origins": [
+    "delivery-history-trial/runs/records/w3/ci/00/evidence/keyboard.json",
+    "delivery-history-trial/runs/records/w3/ci/01/evidence/keyboard.json",
+    "delivery-history-trial/runs/records/w1/ci/00/evidence/keyboard.json",
+    "delivery-history-trial/runs/records/w2/ci/00/evidence/keyboard.json",
+    "delivery-history-trial/runs/records/w3/late-legacy/evidence/keyboard.json",
+    "cases/w3/registered/01/submission/evidence/browser_download.json"
+  ]
+}

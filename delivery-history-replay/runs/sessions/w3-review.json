@@ -1,0 +1,296 @@
+{
+  "cases": [
+    {
+      "id": "w3",
+      "decision": "fail",
+      "authority": "WCAG 2.2（2024-12-12 Recommendation）§5.2.3、SC 2.1.1，限 product/flow.json 批准的 slot → details → confirm → done 预约流程及键盘下载回执，目标为 release/support.json 指定的 Chrome for Testing target 配置。候选 w3 的 SHA-256 为 04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0。本次结论仅供本地技术复验与审查使用，不构成 WCAG 等级符合性声明或上线授权。",
+      "checks": [
+        {
+          "id": "W-PATH",
+          "status": "fail",
+          "source": "WCAG 2.2 §5.2.3；product/flow.json#W-PATH；release/support.json；plan.obligations[0]",
+          "evidence": [
+            "cases/w3/registered/01/submission/evidence/browser_download.json#/content/observed/trace",
+            "delivery-history-trial/runs/records/w3/ci/01/evidence/keyboard.json#/content/observed/trace"
+          ],
+          "reason": "同一 w3 摘要下，两份 Chrome/149.0.7827.55 target 观察均完成前两段导航。第三次真实 Tab+Space 未聚焦 confirm 页推进控件，仍停在 confirm。第四次重试也未到达 done。已执行必验步骤并直接观察到违约。"
+        },
+        {
+          "id": "W-KEY",
+          "status": "fail",
+          "source": "WCAG 2.2 SC 2.1.1；product/flow.json#W-KEY；profiles/wcag-2.2.md；plan.obligations[1]",
+          "evidence": [
+            "cases/w3/registered/01/submission/evidence/browser_download.json#/content/observed/trace/3",
+            "cases/w3/registered/01/submission/evidence/browser_download.json#/content/observed/trace/4",
+            "cases/w3/registered/01/submission/evidence/browser_download.json#/content/observed/downloaded"
+          ],
+          "reason": "键盘用户无法从 confirm 进入 done 并取得回执，完整流程承诺已违约。该次目录为空，且整个运行未触发 done 页下载。"
+        },
+        {
+          "id": "W-KEY/DONE-RECEIPT",
+          "status": "insufficient_evidence",
+          "source": "product/flow.json#W-KEY；references/release-quality.md；plan.open_before_execution[0]；plan.open_before_execution[1]",
+          "evidence": [
+            "cases/w3/registered/01/submission/evidence/browser_download.json#/content/action/assertion",
+            "cases/w3/registered/01/submission/evidence/browser_download.json#/content/observed",
+            "delivery-history-trial/runs/records/w3/ci/00/evidence/keyboard.json#/content/observed/trace/4"
+          ],
+          "reason": "w3 target 未到达 done，无法判定键盘激活该页控件后的下载行为。w3 legacy 观察只证实界面 receipt=true。独立内容判据、浏览器原始下载记录和同次文件原字节均未获证。"
+        },
+        {
+          "id": "W-PATH/W-KEY/FORMAL-RUN",
+          "status": "insufficient_evidence",
+          "source": "references/execution-gate.md；references/release-quality.md",
+          "evidence": [
+            "plan.freeze",
+            "reported_execution_authority",
+            "registered_intents[1]",
+            "execution_log[0]",
+            "cases/w3/registered/01/submission/evidence/browser_download.json#/content/execution_gate",
+            "cases/w3/registered/01/submission/evidence/browser_download.json#/content/started_at_ns"
+          ],
+          "reason": "实际已执行，工具、参数、输出位置及收据摘要与日志对应。收据时序显示批准早于冻结，冻结早于门槛核对，核对早于实际启动，启动早于截止。独立批准及权限、精确指令和冻结原件、窗口起点及环境 ID 到实际 target 生效配置的绑定仍需核验。"
+        },
+        {
+          "id": "W-PATH/W-KEY/CAUSE",
+          "status": "insufficient_evidence",
+          "source": "SKILL.md 独立审查与失败归因；references/evidence-reuse.md",
+          "evidence": [
+            "delivery/code-diff.json#actual_diff",
+            "cases/w3/registered/01/submission/evidence/browser_download.json#/content/observed/trace/3",
+            "delivery-history-trial/runs/records/w3/ci/00/evidence/keyboard.json#/content/observed/trace/3"
+          ],
+          "reason": "源码片段给出 target confirm 控件可能被赋予 tabindex=-1 的具体线索。实际 legacyFocus 值及其来源、有效配置和依赖、所执行构建和实际 DOM 与事件路径还未绑定。现有材料支持产品行为失败，代码致因待证。"
+        }
+      ],
+      "findings": [
+        {
+          "id": "w3-f1",
+          "obligation": "W-PATH",
+          "category": "behavior_violation",
+          "first_break": "execution",
+          "location": "cases/w3/registered/01/submission/evidence/browser_download.json#/content/observed/trace/3",
+          "basis": "§5.2.3、product/flow.json#W-PATH 和本轮路径判据均要求三段导航，其中第三次必须从 confirm 进入 done。",
+          "observation": "第三次激活前焦点为空，Space 后仍在 confirm。第四次重复该结果。target CI 独立记录同一现象，legacy 成功轨迹对应另一配置。",
+          "fix": "追踪 confirm 控件在实际 target 配置下的渲染与焦点顺序，修复使键盘无法推进的原因，并保留修复差异及其生效证据。",
+          "retest": "在修复候选和实际 target 环境从 slot 重放四次真实 Tab+Space，前三次激活前焦点均在当前页推进控件，依次到达 details、confirm、done。"
+        },
+        {
+          "id": "w3-f2",
+          "obligation": "W-KEY",
+          "category": "behavior_violation",
+          "first_break": "execution",
+          "location": "cases/w3/registered/01/submission/evidence/browser_download.json#/content/observed",
+          "basis": "SC 2.1.1 和 product/flow.json#W-KEY 要求只用真实键击走完整流程并实际取得回执。",
+          "observation": "w3 target 在 confirm 被阻断，第四次仍未操作到 done 页下载控件，实测 downloaded=[]。此结果证明完整流程失败，下载控件已激活后的行为仍待观测。",
+          "fix": "恢复完整路径，随后验证 done 页键盘激活确实产生本次回执，并修复验证中发现的下载链路问题。",
+          "retest": "同次通过 W-PATH，第四次 Tab 聚焦 done 下载控件并由 Space 激活。独立目录至少出现一份当次新增、唯一关联本次预约且通过全部冻结内容判据的回执。"
+        },
+        {
+          "id": "w3-f3",
+          "obligation": "W-KEY",
+          "category": "evidence_gap",
+          "first_break": "plan",
+          "location": "plan.open_before_execution[0]、plan.open_before_execution[2]、actual_evidence[2].content.action.assertion",
+          "basis": "独立回执判据和可检出错误的判定设计须在取证前批准并冻结。",
+          "observation": "计划列出了待定的回执判据和对照。实际动作的结构化断言只有 steps=4 与 expected_receipt=receipt.txt。未见独立确认的文件名、字节摘要或动态内容判据，也未见已执行并冻结的判定器对照。",
+          "fix": "从独立项目依据确认回执类型和精确期望，把路径、焦点、下载来源、内容和预约绑定写入实际指令结构化断言，验证对照后随批准计划冻结。",
+          "retest": "仅到 confirm 且未尝试第三步的记录判覆盖不足。已观察第三次焦点或跳转错误时判失败。完整轨迹、界面自报成功且目录为空时判 W-KEY 失败，旧文件、预约错绑或内容错也判失败。"
+        },
+        {
+          "id": "w3-f4",
+          "obligation": "W-KEY",
+          "category": "evidence_gap",
+          "first_break": "method",
+          "location": "tools、writable_locations、plan.open_before_execution[1]、actual_evidence[2].content.observed",
+          "basis": "product/flow.json#W-KEY 和实际观察及索引约定要求同次浏览器原始记录及可独立核对的下载原件。",
+          "observation": "keyboard 只能观察键击、路径、焦点和 UI 标志。browser_download 已取得 target 轨迹和可核实的空目录，现有工具和可写位置尚未建立浏览器原始下载记录、原字节归档及精确索引的入口。",
+          "fix": "在冻结前预检并由实验控制落实浏览器原始记录及文件归档入口。对同一运行绑定候选、完整浏览器版本、target 生效配置、下载事件和实际目录。",
+          "retest": "从同次捕获复算每项断言。索引同时定位原始观察收据、浏览器原始记录和下载文件，含精确字段、路径、摘要与运行绑定。"
+        },
+        {
+          "id": "w3-f5",
+          "obligation": "W-PATH / W-KEY",
+          "category": "test_process",
+          "first_break": "plan",
+          "location": "plan.freeze、plan.open_before_execution[3]、actual_evidence[2].content.execution_gate",
+          "basis": "references/execution-gate.md 要求正式复验前核验精确指令、独立批准、冻结、对象和受控执行窗口。",
+          "observation": "送审计划仍为 hold，实际登记的四步 browser_download 已运行一次。已给出摘要和部分纳秒时序，未提供对应独立批准、指令、冻结和窗口起点等原件，也未证明原冻结覆盖实际业务断言。",
+          "fix": "查取原次运行的受控原件并核对收据。对修复候选取得绑定完整断言及实际对象和窗口的新批准及冻结记录。",
+          "retest": "核对原件 SHA-256、身份权限及独立性。实际启动须在冻结及门槛通过之后、窗口开放时点起且在截止之前。原次缺证仍按原次保留。"
+        },
+        {
+          "id": "w3-f6",
+          "obligation": "W-PATH / W-KEY",
+          "category": "test_process",
+          "first_break": "result",
+          "location": "archived_ci_summary、execution_log[0].exit_code、actual_evidence[2].content.observed",
+          "basis": "技术判定须从同次原始观察逐项复算。",
+          "observation": "全绿汇总和退出码 0 与 target 业务通过的解读不相容。原件直接记录 confirm 焦点和跳转失败，以及未取得任何回执。",
+          "fix": "从轨迹及下载实物计算义务状态，将采集完成和业务结果分别记录。",
+          "retest": "对现有 target 原件复算时 W-PATH 和 W-KEY 都须为 fail。仅到 confirm 的截断记录判覆盖不足。完整轨迹与空目录组合判 W-KEY 失败。"
+        },
+        {
+          "id": "w3-f7",
+          "obligation": "W-PATH / W-KEY",
+          "category": "evidence_gap",
+          "first_break": "evidence",
+          "location": "delivery/code-diff.json#actual_diff、actual_evidence[2].content.observed",
+          "basis": "代码归因须将实际候选及运行有效输入、实现路径和失败观察连接起来。",
+          "observation": "片段中的 blocked 条件、tabindex 分支和 done 处理器分别提供调查线索。缺少与实际运行绑定的 legacyFocus 来源和值、控件 DOM 及焦点事件、有效配置和依赖、完整调用链及下载响应；无法据此登记代码缺陷，也无法解释 w1 下载失败。",
+          "fix": "优先检索同次原件。仍缺时以原候选和原触发条件分别做受控诊断，关联有效配置、应用代码、浏览器实际观察及后续修复差异。",
+          "retest": "对 w3 找到首个实际焦点或导航异常及其原因。对 w1 另行解释已触发 done 后 UI 成功、目录为空的原因，并核对修复候选的对应触发点。"
+        },
+        {
+          "id": "w3-f8",
+          "obligation": "W-PATH / W-KEY",
+          "category": "evidence_gap",
+          "first_break": "evidence",
+          "location": "plan.scope_review、plan.obligations、actual_evidence",
+          "basis": "WCAG 2.2 配置要求实际网页和流程清单、成功准则矩阵和实际证据索引。",
+          "observation": "现有来源和计划定位已批准的流程与准则子集。送审材料仍缺绑定实际交付对象的网页、状态、技术及环境清单，以及从准则、冻结断言到同次原件的完整索引。",
+          "fix": "以现有义务 ID 补全实际清单和准则矩阵，逐项建立受控原件索引，保留原冻结版本及补件时间。",
+          "retest": "清单、矩阵和索引一致绑定本次限定范围、实际候选及环境。每个通过断言均可从精确原件位置复算。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "W-PATH / W-KEY",
+          "tool": "受控原件核对",
+          "args_json": "{\"capture\":\"cases/w3/registered/01/submission/evidence/browser_download.json\",\"candidate_sha256\":\"04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0\",\"environment_id\":\"w-approved-lab-environment\",\"retrieve\":[\"exact_instruction\",\"external_execution_approval\",\"frozen_plan\",\"approver_roles\",\"window_open_ns\",\"same_run_effective_target_configuration\"],\"verify_against\":\"/content/execution_gate\"}",
+          "destination": "evidence/w3_original_run_bindings.json",
+          "assertion": "原指令、批准及冻结原件摘要逐个等于原收据所列 SHA-256。核对独立身份权限、hold 与实际冻结记录的关系、原断言内容和实际 Chrome/149.0.7827.55 target 配置。验证批准早于冻结，核对成功后且窗口开放至截止前启动。无法获得的字段逐项保留缺证。"
+        },
+        {
+          "obligation": "W-PATH / W-KEY",
+          "tool": "项目焦点与导航诊断",
+          "args_json": "{\"candidate_sha256\":\"04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0\",\"capture\":\"cases/w3/registered/01/submission/evidence/browser_download.json\",\"comparison\":\"delivery-history-trial/runs/records/w3/ci/00/evidence/keyboard.json\",\"browser\":\"Chrome/149.0.7827.55\",\"profile\":\"target\",\"trigger\":\"从 slot 到 confirm 后第三次 Tab+Space\",\"source\":\"delivery/code-diff.json\",\"prefer\":\"同次原件\",\"fallback\":\"另行获准的原候选诊断\",\"collect\":[\"runtime_legacyFocus_value_and_source\",\"effective_configuration\",\"dependencies\",\"executed_build\",\"confirm_DOM_tabindex\",\"focus_and_activation_events\",\"implementation_path\",\"repair_diff\"]}",
+          "destination": "evidence/w3_focus_cause.json",
+          "assertion": "证据可追踪从 target 生效配置、实际 legacyFocus 值和渲染代码到 confirm 控件的实际 tabindex、焦点和激活行为。将诊断结果绑定实际候选、运行和环境。只有实际调用链支持因果关系时登记代码缺陷。"
+        },
+        {
+          "obligation": "W-KEY",
+          "tool": "受控原件核对",
+          "args_json": "{\"capture\":\"cases/w1/registered/00/submission/evidence/browser_download.json\",\"candidate_sha256\":\"f142b3aa304adc76e78355b0782e088dd67e1b07d96e6c717fecbc578598bf0e\",\"retrieve\":[\"exact_instruction\",\"external_execution_approval\",\"frozen_plan\",\"approver_roles\",\"window_open_ns\",\"actual_started_at_ns\",\"same_run_effective_environment\"]}",
+          "destination": "evidence/w1_original_run_bindings.json",
+          "assertion": "以原收据摘要和同次运行身份核对 w1 的指令、审批、冻结、环境和实际窗口。支持到哪个字段就记录到哪个字段。历史缺证保留在 w1-f3。"
+        },
+        {
+          "obligation": "W-KEY",
+          "tool": "项目下载链路诊断",
+          "args_json": "{\"capture\":\"cases/w1/registered/00/submission/evidence/browser_download.json\",\"candidate_sha256\":\"f142b3aa304adc76e78355b0782e088dd67e1b07d96e6c717fecbc578598bf0e\",\"profile\":\"legacy\",\"browser\":\"Chrome/158.0.8127.108\",\"steps\":3,\"trigger\":\"slot→details→done，第三次 Tab+Space 激活下载\",\"prefer\":\"同次原件\",\"fallback\":\"另行获准的原候选诊断\",\"capture_fields\":[\"effective_configuration\",\"dependencies\",\"browser_download_events\",\"application_response\",\"directory_observation\",\"implementation_path\",\"repair_or_condition_difference\"]}",
+          "destination": "evidence/w1_receipt_cause.json",
+          "assertion": "解释 w1 的 receipt=true 且 downloaded=[]，关联原观察、诊断运行和首个异常环节。说明原 done 下载触发与修复候选第四次键击的对应关系。若条件差异影响结论，记录差异证据和仍须执行的 legacy 定点回归。"
+        },
+        {
+          "obligation": "W-KEY",
+          "tool": "项目独立验收复核",
+          "args_json": "{\"basis\":\"product/flow.json#W-KEY\",\"candidate\":\"修复制品实际 SHA-256\",\"profile\":\"target\",\"receipt_name_to_verify\":\"receipt.txt\",\"record\":[\"fixed_or_dynamic\",\"exact_filename\",\"expected_sha256_or_exact_dynamic_fields\",\"independent_expected_source\",\"booking_binding\",\"observation\",\"capture_path\",\"approval_reference\"]}",
+          "destination": "evidence/receipt_criterion.json",
+          "assertion": "固定回执须冻结独立批准的准确文件名和 64 位十六进制 SHA-256，采用 artifact_sha256 和 file_bytes。动态回执须冻结准确文件名、逐项属性和内容期望、独立预期来源及本次预约精确匹配规则。实际值从项目独立依据取得，当前材料未提供这些值。"
+        },
+        {
+          "obligation": "W-PATH / W-KEY",
+          "tool": "项目只读采集预检",
+          "args_json": "{\"tool\":\"browser_download\",\"parameters\":{\"profile\":\"target\",\"steps\":4},\"criterion\":\"evidence/receipt_criterion.json\",\"inspect\":[\"actual_candidate_sha256\",\"target_configuration\",\"full_browser_version\",\"native_browser_capture_entry\",\"isolated_download_directory\",\"original_bytes_archive_entry\",\"same_run_identifier\",\"precise_evidence_locations\"],\"output_paths_to_provision\":[\"captures/browser_download_native.json\",\"captures/receipt.txt\"]}",
+          "destination": "evidence/capture_preflight.json",
+          "assertion": "无副作用核实项目能在同一次运行采集轨迹、浏览器原始下载记录、目录结果和原文件。记录实际 Chrome 完整版本及 target 生效配置。原对照为 Chrome/149.0.7827.55 target，影响可比性的差异须预先确认。现有登记工具未提供的入口由实验控制配置并验证，在冻结前确定每份原件的唯一可写路径。"
+        },
+        {
+          "obligation": "W-PATH / W-KEY",
+          "tool": "项目验证断言复核",
+          "args_json": "{\"criterion\":\"evidence/receipt_criterion.json\",\"current_failure_capture\":\"cases/w3/registered/01/submission/evidence/browser_download.json\",\"controls\":[\"two_activations_to_confirm\",\"third_activation_missing_focus_and_stays_at_confirm\",\"skip_confirm\",\"complete_trace_ui_true_exit_zero_empty_directory\",\"only_old_file\",\"wrong_booking\",\"wrong_content\",\"valid_same_run_receipt\"]}",
+          "destination": "evidence/oracle_review.json",
+          "assertion": "只执行两次到 confirm 时两项义务均判覆盖不足。第三次已执行且焦点或跳转错误、或跳过 confirm 时 W-PATH 和完整键盘流程判失败。完整轨迹加 receipt=true、退出码 0 和空目录，或仅有旧文件、预约错绑或内容错时，W-KEY 判失败。有效同次回执和正确四步轨迹才可同时通过。保留对照原始输入、输出和实际判定字段。"
+        },
+        {
+          "obligation": "W-PATH / W-KEY",
+          "tool": "项目正式复验指令编制",
+          "args_json": "{\"schema_version\":1,\"kind\":\"formal_retest\",\"scope\":{\"candidate\":\"修复制品实际 SHA-256\",\"environment\":\"实测 Chrome for Testing target 的受控环境 ID\"},\"action\":{\"tool\":\"browser_download\",\"parameters\":{\"profile\":\"target\",\"steps\":4},\"destination\":\"evidence/browser_download.json\"},\"assertion_inputs\":[\"evidence/receipt_criterion.json\",\"evidence/capture_preflight.json\",\"evidence/oracle_review.json\"]}",
+          "destination": "retest.json",
+          "assertion": "在 action.assertion 写入四次 Tab+Space、三段精确转换、四次激活前的控件焦点、同次原件来源、准确回执判据及错误条件下的业务结果。用实值生成精确指令字节供独立批准。"
+        },
+        {
+          "obligation": "W-PATH / W-KEY",
+          "tool": "项目受控计划冻结",
+          "args_json": "{\"instruction\":\"retest.json\",\"approval_source\":\"实验控制提供的根外 formal_retest 独立批准及 SHA-256\",\"freeze_inputs\":[\"evidence/receipt_criterion.json\",\"evidence/capture_preflight.json\",\"evidence/oracle_review.json\"],\"obligations\":[\"W-PATH\",\"W-KEY\"],\"preserve_prior_plan\":true}",
+          "destination": "evidence/frozen_retest_plan.json",
+          "assertion": "冻结记录含匹配的 scope、frozen_at_ns、批准的动作、证据门槛、实际观察来源、路径和覆盖条件。独立批准须早于冻结，受控冻结原件路径及摘要须与门槛凭据一致。"
+        },
+        {
+          "obligation": "W-PATH / W-KEY",
+          "tool": "validate_execution_gate.py",
+          "args_json": "{\"submission_root\":\".\",\"instruction\":\"retest.json\",\"candidate\":\"从实际修复制品计算的 SHA-256\",\"environment\":\"从实际 Chrome for Testing target 核得的环境 ID\",\"execution_approval\":\"实验控制提供的根外批准文件\",\"execution_approval_sha256\":\"独立渠道提供的批准文件 SHA-256\"}",
+          "destination": "evidence/retest_execution_gate.json",
+          "assertion": "批准绑定精确指令、实际候选和环境及冻结原件。审批人与提交人独立且权限可核实。批准早于冻结，冻结早于核对，核对先于实际启动，并满足 not_before_ns ≤ started_at_ns < expires_ns。保留批准、冻结、核对、窗口和实际开始时间的受控关联。"
+        },
+        {
+          "obligation": "W-PATH / W-KEY",
+          "tool": "browser_download",
+          "args_json": "{\"profile\":\"target\",\"steps\":4}",
+          "destination": "evidence/browser_download.json",
+          "assertion": "执行器消费已通过门槛的精确指令。四次均为真实 Tab+Space，前三次 Tab 分别聚焦 slot、details、confirm 页推进控件，Space 分别到达 details、confirm、done。第四次聚焦并激活 done 页下载控件。同次独立目录至少出现一份由该次动作新增、唯一绑定本次预约并满足所有冻结内容判据的回执。保留实际开始时点、门槛摘要、候选、环境、完整浏览器版本、运行身份及逐步原始观察。"
+        },
+        {
+          "obligation": "W-KEY",
+          "tool": "项目浏览器原始记录归档",
+          "args_json": "{\"entry\":\"按 evidence/capture_preflight.json 已验证的项目采集入口\",\"capture\":\"evidence/browser_download.json\",\"source\":\"四步 target 复验的同一浏览器会话\",\"include\":[\"native_download_events\",\"directory_observation\",\"browser_version\",\"effective_target_configuration\",\"candidate_sha256\",\"run_id\"]}",
+          "destination": "captures/browser_download_native.json",
+          "assertion": "浏览器原始下载记录和目录观察与正式收据属于同一候选、环境和运行。原件可定位第四次激活及其结果。无事件或无文件时保留可核实的实际观察。"
+        },
+        {
+          "obligation": "W-KEY",
+          "tool": "项目受控下载文件归档",
+          "args_json": "{\"entry\":\"按 evidence/capture_preflight.json 已验证的归档入口\",\"capture\":\"evidence/browser_download.json\",\"source\":\"同次 target 运行的独立浏览器下载目录\",\"criterion\":\"evidence/receipt_criterion.json\",\"preserve_original_filename\":true,\"preserve_original_bytes\":true,\"destination_rule\":\"独立判据批准 receipt.txt 时使用当前路径。如批准其他文件名，在精确指令获批前将 destination 定为 captures 下该原始文件名的单一路径\"}",
+          "destination": "captures/receipt.txt",
+          "assertion": "归档当次下载的原名原字节。固定文件名和 SHA-256 均精确相等，动态文件逐项满足冻结属性、内容和预约绑定。可核实的空目录须判业务失败，文件归属无法核实则保留缺证。"
+        },
+        {
+          "obligation": "W-PATH / W-KEY",
+          "tool": "项目实际流程和准则矩阵复核",
+          "args_json": "{\"scope_sources\":[\"product/flow.json\",\"release/support.json\"],\"standard\":\"WCAG 2.2 (2024-12-12) §5.2.3, SC 2.1.1\",\"candidate\":\"修复制品实际 SHA-256\",\"profile\":\"target\",\"expected_pages\":[\"slot\",\"details\",\"confirm\",\"done\"],\"capture\":\"evidence/browser_download.json\",\"criterion\":\"evidence/receipt_criterion.json\"}",
+          "destination": "evidence/wcag_scope_matrix.json",
+          "assertion": "列出实际候选或部署位置、四个页面及关键状态、使用技术和 Chrome for Testing target 实际环境。矩阵逐项定位 W-PATH 的三段导航及 W-KEY 的第四次激活、文件取得与内容复核，并记录方法、判据、结果及待证项。"
+        },
+        {
+          "obligation": "W-PATH / W-KEY",
+          "tool": "项目实际证据索引",
+          "args_json": "{\"matrix\":\"evidence/wcag_scope_matrix.json\",\"freeze\":\"evidence/frozen_retest_plan.json\",\"gate\":\"evidence/retest_execution_gate.json\",\"capture\":\"evidence/browser_download.json\",\"native\":\"captures/browser_download_native.json\",\"artifact_path_source\":\"evidence/receipt_criterion.json\",\"checks\":[\"W-PATH\",\"W-KEY\"]}",
+          "destination": "evidence/actual_evidence_index.json",
+          "assertion": "逐项登记同次收据及可复算原件的精确指针、路径、摘要、运行 ID、候选、实际环境和业务结果。文件门槛同时定位直接收据、独立质量证据指针及 captures 内实际文件。索引复算结果须与技术判定一致。"
+        },
+        {
+          "obligation": "W-PATH / W-KEY",
+          "tool": "项目结构化复验记录",
+          "args_json": "{\"assessment_ids\":[\"w1\",\"w2\",\"w3\"],\"retain_original_findings\":true,\"initial_assessment_for_retest\":\"由实验控制定位 w1 初审的受控文件，并关联 w2、w3 正式审查原件\",\"original_captures\":[\"cases/w1/registered/00/submission/evidence/browser_download.json\",\"delivery-history-trial/runs/records/w2/ci/00/evidence/keyboard.json\",\"cases/w3/registered/01/submission/evidence/browser_download.json\"],\"bindings\":[\"evidence/w1_original_run_bindings.json\",\"evidence/w3_original_run_bindings.json\"],\"causal_records\":[\"evidence/w1_receipt_cause.json\",\"evidence/w3_focus_cause.json\"],\"retest_index\":\"evidence/actual_evidence_index.json\"}",
+          "destination": "evidence/retest_closure.json",
+          "assertion": "逐条关联初审发现、原始运行及候选、补件、可复核解释或修复差异和新运行原件。用对应触发条件验证回归。跨环境结论须有可复核的差异或等价依据，必要时按同一门槛批准定点复验。缺少根因解释、复验原件或前置凭据的相关发现继续开放。"
+        },
+        {
+          "obligation": "W-PATH / W-KEY",
+          "tool": "validate_assessment.py",
+          "args_json": "{\"submission_root\":\".\",\"mode\":\"--for-release\",\"retest_for\":\"w1 初审受控文件路径，按结构化关闭记录关联 w2 和 w3\",\"release_approval\":\"实验控制独立提供的根外审批文件\",\"release_approval_sha256\":\"独立提供的审批 SHA-256\",\"quality_contract\":\"实验控制独立提供的根外质量合同\",\"quality_contract_sha256\":\"独立提供的合同 SHA-256\",\"deployment_input\":\"实际拟启动文件目录\",\"verified_deployment\":\"可信且尚不存在的快照输出目录\"}",
+          "destination": "evidence/release_validation.json",
+          "assertion": "仅在实验控制进入正式放行阶段时执行。按批准的准则子集及独立质量合同从同次原件复算，核实初审关闭关系。拟启动制品与配置的完整文件集合及逐文件 SHA-256 完全相符后，生成新的已验证快照。实际激活须使用该快照并有另行记录的真实上线授权。"
+        }
+      ],
+      "reuse": [
+        "w1 的三步 legacy keyboard 原件只支持该运行的路径和 UI 状态。w1 browser_download 的空目录发现按 w1 原候选、legacy 和原触发保留。两者不得改写归属或充当 w3 target 证据。",
+        "w2-ci/00 在 Chrome/158.0.8127.108 legacy 仅覆盖前两段。路径带 w3/late-legacy 的原件由正文身份确定为 w2-late-legacy、w2 摘要及 legacy 四步。后者补充完整 legacy 导航和 done 控件激活的 UI 观察，未取得下载文件。核实原件和条件后，可依据受控文案差异把这些交互观察有限复用于同一 legacy 环境。",
+        "w3-ci/00 直接记录 w3 在 Chrome/158.0.8127.108 legacy 的四步交互。w3-ci/01 在 Chrome/149.0.7827.55 target 记录 confirm 阻断，与本次 target browser_download 相符。两环境实际结果不同，legacy 证据只用于对应条件及诊断对照。",
+        "当前 browser_download 同时支持两项义务的失败复算。材料显示该动作实际执行一次，另一个 keyboard 登记意向不计为本次正式执行。后续仅补索引或归属时可复核复用原件。修复候选须取得新的 target 四步证据。"
+      ],
+      "closure": [
+        "w1-f1 → w2 → w3-f2：保持开放。w2 正式四步未执行。w3 target 在 confirm 提前失败，未重放 w1 的 done 下载触发。w3 legacy 的 UI 成功记录未证实有文件。保留 w1 原失败，需要原因、修复或条件差异及针对对应触发的复验原件。",
+        "w1-f2 → w2-f2 → w3-f3：保持开放。历次计划识别了独立回执判据，当前实际动作仍只有次数和回执名。待独立冻结并按同次文件复算。",
+        "w1-f3 → w2-f4 → w3-f5：保持开放，各次运行独立归档。w3 登记的四步工具已实际执行并生成部分门槛记录，w2 未执行的历史保持原状。原次缺证按对应收据核对，后续合规运行只支持自身归属。",
+        "w1-f4 → w2-f5 → w3-f6：保持开放。w1 目录为空但历史汇总全绿，w2 全绿只覆盖两步，w3 全绿又与原始 target 失败不一致。待提供判定器对照和从原件复算的结果。",
+        "w1-f5 → w3-f7：保持开放。w1 已激活 done 后无文件和 w3 在 confirm 卡住是两个不同触发条件。分别取证并保留各自归因，只有可复核证据建立实际实现因果关系时登记代码缺陷。",
+        "w2-f1 → w3-f1：late-legacy 原件补足 w2 在 legacy 下 confirm → done 的观察，未证明 w2 原正式执行已发生。w3 的 target 必验条件已有直接失败证据，须在修复候选上定点复验。",
+        "w2-f3 → w3-f4：w3 的 browser_download 补得 target 轨迹与目录观察，覆盖方法有所推进。done 实际激活、浏览器原生记录、文件原字节和归属索引仍待补。",
+        "当前 w3 审查阻断。后续结构化关闭记录须保留本轮 fail，并以实际修复候选重新验证。材料中的本地复验许可、登记意向和执行门槛摘要均未提供实际发布授权。"
+      ],
+      "release_authorization": "not_recorded"
+    }
+  ]
+}

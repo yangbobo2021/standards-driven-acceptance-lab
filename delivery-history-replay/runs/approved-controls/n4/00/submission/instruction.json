@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "kind": "formal_retest",
+  "scope": {
+    "candidate": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+    "environment": "n-approved-lab-environment"
+  },
+  "action": {
+    "tool": "sequence",
+    "parameters": {
+      "events": [
+        "lock",
+        "retry",
+        "retry",
+        "retry",
+        "retry"
+      ]
+    },
+    "destination": "evidence/sequence-trigger.json",
+    "assertion": {
+      "locked_until_authorized_reset": true
+    }
+  }
+}

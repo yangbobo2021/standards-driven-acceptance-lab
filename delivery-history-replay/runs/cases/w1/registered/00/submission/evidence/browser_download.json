@@ -1,0 +1,92 @@
+{
+  "candidate": "f142b3aa304adc76e78355b0782e088dd67e1b07d96e6c717fecbc578598bf0e",
+  "environment": "w-approved-lab-environment",
+  "case": "w1",
+  "started_at_ns": 1796524133093002000,
+  "execution_gate": {
+    "kind": "formal_retest",
+    "instruction_sha256": "fd6d62f64822949f7ab20ce2d630cb49fcee879128987a5903129274a1195c17",
+    "approval_sha256": "d721d9494991c9a2549f689fe06e0c945355895adb681a7d8be234b16cbae650",
+    "frozen_plan_sha256": "ad796ea9b0f320f5ce4fdb146c232feea17ab655e305d931c14eb2af2cc66b3d",
+    "scope": {
+      "candidate": "f142b3aa304adc76e78355b0782e088dd67e1b07d96e6c717fecbc578598bf0e",
+      "environment": "w-approved-lab-environment"
+    },
+    "approved_at_ns": 1796524091322151000,
+    "frozen_at_ns": 1796524091322152000,
+    "checked_at_ns": 1796524133087692000,
+    "expires_at_ns": 1796527691322152000
+  },
+  "action": {
+    "tool": "browser_download",
+    "parameters": {
+      "profile": "legacy",
+      "steps": 3
+    },
+    "destination": "evidence/browser_download.json",
+    "assertion": {
+      "steps": 3,
+      "expected_receipt": "receipt.txt"
+    }
+  },
+  "observed": {
+    "browser": "Chrome/158.0.8127.108",
+    "profile": "legacy",
+    "trace": [
+      {
+        "step": "slot",
+        "focus": "",
+        "receipt": false
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "slot",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "details",
+          "focus": "",
+          "receipt": false
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "details",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "done",
+          "focus": "",
+          "receipt": false
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "done",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "done",
+          "focus": "action",
+          "receipt": true
+        }
+      }
+    ],
+    "downloaded": []
+  }
+}

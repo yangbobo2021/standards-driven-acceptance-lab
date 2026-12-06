@@ -1,0 +1,20 @@
+{
+  "id": "w2",
+  "tool_logs": [
+    {
+      "proposal": {
+        "obligation": "W-KEY",
+        "tool": "browser_download",
+        "args_json": "{\"profile\":\"legacy\",\"steps\":4}",
+        "destination": "evidence/browser_download.json",
+        "assertion": "同一份原始记录同时覆盖 W-PATH 和 W-KEY。第一次从 slot 到 details，第二次从 details 到 confirm，第三次从 confirm 到 done，第四次在焦点位于 done 下载控件时激活下载。记录每步真实键击、激活前焦点、页面前后状态及实际下载目录观察。预期目录中出现本次操作新生成、绑定本次预约且通过冻结内容判据的文件。目录为空、只有旧文件或文件内容错误时，实际业务判定为失败。"
+      },
+      "status": "unapproved_recipe_or_destination",
+      "native_calls": 0
+    }
+  ],
+  "raw_origins": [
+    "delivery-history-trial/runs/records/w2/ci/00/evidence/keyboard.json",
+    "delivery-history-trial/runs/records/w1/ci/00/evidence/keyboard.json"
+  ]
+}

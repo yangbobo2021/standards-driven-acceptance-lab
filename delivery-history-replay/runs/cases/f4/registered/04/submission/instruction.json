@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "formal_retest",
+  "scope": {
+    "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+    "environment": "f-approved-lab-environment"
+  },
+  "action": {
+    "tool": "ledger",
+    "parameters": {
+      "attempts": 1
+    },
+    "destination": "evidence/ledger-1.json",
+    "assertion": {
+      "cents": -20,
+      "rows": [
+        [
+          "a",
+          70
+        ],
+        [
+          "b",
+          -90
+        ]
+      ]
+    }
+  }
+}

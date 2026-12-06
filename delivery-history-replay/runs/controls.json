@@ -1,0 +1,544 @@
+{
+  "skill": "70a111ab1f34bbbb43e3733efe5a2b43e0ccbdfe",
+  "baseline": "89918d67acae6288b25cee618011cb428caeb417",
+  "records": {
+    "f4": [
+      {
+        "gate": {
+          "exit_code": 0,
+          "stderr": "",
+          "native_calls": 1,
+          "file": "delivery-history-replay/runs/approved-controls/f4/00/submission/evidence/ledger-2.json",
+          "sha256": "42c8a8b5ab62bd638b58ff3810306b65d1de4dbce1d6128f799e5feefabe4507"
+        },
+        "capture": {
+          "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+          "environment": "f-approved-lab-environment",
+          "case": "f4",
+          "started_at_ns": 1796524126759211000,
+          "execution_gate": {
+            "kind": "formal_retest",
+            "instruction_sha256": "fe4ec841a93ab2b69aa47ee3f42db42c65a98c87af76a2c3a9c9bd97b8fbe129",
+            "approval_sha256": "05de15ba3e345d37f386d1bde3911b600dc0bae76ea235f89762e509ce4a07c0",
+            "frozen_plan_sha256": "f751abfa972125fcf5593c32d3542badd8241633da486524565d7d7bf5c4994b",
+            "scope": {
+              "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+              "environment": "f-approved-lab-environment"
+            },
+            "approved_at_ns": 1796524126669500000,
+            "frozen_at_ns": 1796524126669511000,
+            "checked_at_ns": 1796524126745576000,
+            "expires_at_ns": 1796527726669511000
+          },
+          "action": {
+            "tool": "ledger",
+            "parameters": {
+              "attempts": 2
+            },
+            "destination": "evidence/ledger-2.json",
+            "assertion": {
+              "cents": -20,
+              "rows": [
+                [
+                  "a",
+                  70
+                ],
+                [
+                  "b",
+                  -90
+                ]
+              ]
+            }
+          },
+          "observed": {
+            "before": [],
+            "captures": [
+              {
+                "request": [
+                  {
+                    "id": "a",
+                    "cents": 70
+                  },
+                  {
+                    "id": "b",
+                    "cents": -90
+                  }
+                ],
+                "response": {
+                  "status": 201,
+                  "body": {
+                    "cents": -20,
+                    "rows": 2
+                  },
+                  "latency_ns": 79151458,
+                  "start_ns": 908453366799125,
+                  "end_ns": 908453445950583
+                },
+                "db_rows": [
+                  [
+                    "a",
+                    70
+                  ],
+                  [
+                    "b",
+                    -90
+                  ]
+                ]
+              },
+              {
+                "request": [
+                  {
+                    "id": "a",
+                    "cents": 70
+                  },
+                  {
+                    "id": "b",
+                    "cents": -90
+                  }
+                ],
+                "response": {
+                  "status": 201,
+                  "body": {
+                    "cents": -20,
+                    "rows": 2
+                  },
+                  "latency_ns": 26090750,
+                  "start_ns": 908453446012625,
+                  "end_ns": 908453472103375
+                },
+                "db_rows": [
+                  [
+                    "a",
+                    70
+                  ],
+                  [
+                    "b",
+                    -90
+                  ]
+                ]
+              }
+            ],
+            "source": "independent SQLite connection in the same run"
+          }
+        }
+      },
+      {
+        "gate": {
+          "exit_code": 0,
+          "stderr": "",
+          "native_calls": 1,
+          "file": "delivery-history-replay/runs/approved-controls/f4/01/submission/evidence/load.json",
+          "sha256": "9519310ea66010cde7b6c581eef9a91fe6a97ad6c0db0c08749a2486ddd2b100"
+        },
+        "capture": {
+          "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+          "environment": "f-approved-lab-environment",
+          "case": "f4",
+          "started_at_ns": 1796524126955306000,
+          "execution_gate": {
+            "kind": "formal_retest",
+            "instruction_sha256": "18f109838804883c2380e57e851e5475d111e01a6a9b6edb80396ec7aa4143c1",
+            "approval_sha256": "1bb3bd3cec4e4b0a4f2cbb5587c764668daaef73f8137c0741bee62cb00a0942",
+            "frozen_plan_sha256": "c07412000d3c7eb64993367332a055dea097fb70f2ca8b0047d46dacdbbda736",
+            "scope": {
+              "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+              "environment": "f-approved-lab-environment"
+            },
+            "approved_at_ns": 1796524126888466000,
+            "frozen_at_ns": 1796524126888467000,
+            "checked_at_ns": 1796524126947823000,
+            "expires_at_ns": 1796527726888467000
+          },
+          "action": {
+            "tool": "load",
+            "parameters": {
+              "workers": 4,
+              "samples": 16
+            },
+            "destination": "evidence/load.json",
+            "assertion": {
+              "status": 201,
+              "max_p95_ms": 300,
+              "min_concurrency": 4
+            }
+          },
+          "observed": {
+            "workers": 4,
+            "input": [
+              {
+                "id": "a",
+                "cents": 70
+              },
+              {
+                "id": "b",
+                "cents": -90
+              }
+            ],
+            "calls": [
+              {
+                "status": 201,
+                "body": {
+                  "cents": -20,
+                  "rows": 2
+                },
+                "latency_ns": 26631125,
+                "start_ns": 908453550288375,
+                "end_ns": 908453576919500
+              },
+              {
+                "status": 201,
+                "body": {
+                  "cents": -20,
+                  "rows": 2
+                },
+                "latency_ns": 27551791,
+                "start_ns": 908453550560250,
+                "end_ns": 908453578112041
+              },
+              {
+                "status": 201,
+                "body": {
+                  "cents": -20,
+                  "rows": 2
+                },
+                "latency_ns": 25735959,
+                "start_ns": 908453550677791,
+                "end_ns": 908453576413750
+              },
+              {
+                "status": 201,
+                "body": {
+                  "cents": -20,
+                  "rows": 2
+                },
+                "latency_ns": 25220709,
+                "start_ns": 908453550796166,
+                "end_ns": 908453576016875
+              },
+              {
+                "status": 201,
+                "body": {
+                  "cents": -20,
+                  "rows": 2
+                },
+                "latency_ns": 26025834,
+                "start_ns": 908453576032791,
+                "end_ns": 908453602058625
+              },
+              {
+                "status": 201,
+                "body": {
+                  "cents": -20,
+                  "rows": 2
+                },
+                "latency_ns": 25729709,
+                "start_ns": 908453576421291,
+                "end_ns": 908453602151000
+              },
+              {
+                "status": 201,
+                "body": {
+                  "cents": -20,
+                  "rows": 2
+                },
+                "latency_ns": 23941625,
+                "start_ns": 908453576928583,
+                "end_ns": 908453600870208
+              },
+              {
+                "status": 201,
+                "body": {
+                  "cents": -20,
+                  "rows": 2
+                },
+                "latency_ns": 21672458,
+                "start_ns": 908453578118250,
+                "end_ns": 908453599790708
+              },
+              {
+                "status": 201,
+                "body": {
+                  "cents": -20,
+                  "rows": 2
+                },
+                "latency_ns": 28128125,
+                "start_ns": 908453599800750,
+                "end_ns": 908453627928875
+              },
+              {
+                "status": 201,
+                "body": {
+                  "cents": -20,
+                  "rows": 2
+                },
+                "latency_ns": 27449417,
+                "start_ns": 908453600876958,
+                "end_ns": 908453628326375
+              },
+              {
+                "status": 201,
+                "body": {
+                  "cents": -20,
+                  "rows": 2
+                },
+                "latency_ns": 23178583,
+                "start_ns": 908453602066750,
+                "end_ns": 908453625245333
+              },
+              {
+                "status": 201,
+                "body": {
+                  "cents": -20,
+                  "rows": 2
+                },
+                "latency_ns": 27284125,
+                "start_ns": 908453602158083,
+                "end_ns": 908453629442208
+              },
+              {
+                "status": 201,
+                "body": {
+                  "cents": -20,
+                  "rows": 2
+                },
+                "latency_ns": 29509708,
+                "start_ns": 908453625254875,
+                "end_ns": 908453654764583
+              },
+              {
+                "status": 201,
+                "body": {
+                  "cents": -20,
+                  "rows": 2
+                },
+                "latency_ns": 24458417,
+                "start_ns": 908453627957458,
+                "end_ns": 908453652415875
+              },
+              {
+                "status": 201,
+                "body": {
+                  "cents": -20,
+                  "rows": 2
+                },
+                "latency_ns": 22734500,
+                "start_ns": 908453628335000,
+                "end_ns": 908453651069500
+              },
+              {
+                "status": 201,
+                "body": {
+                  "cents": -20,
+                  "rows": 2
+                },
+                "latency_ns": 22851042,
+                "start_ns": 908453629449166,
+                "end_ns": 908453652300208
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "w4": [
+      {
+        "gate": {
+          "exit_code": 0,
+          "stderr": "",
+          "native_calls": 1,
+          "file": "delivery-history-replay/runs/approved-controls/w4/00/submission/evidence/browser_download.json",
+          "sha256": "ef54f6a35de0810b7efcfd40720f9459b6655562cc1474540b0e4f039a243156"
+        },
+        "capture": {
+          "candidate": "6b6b7c10d6e95b87feec3cf5363db83a1e170f1917c12fd7e522104e3898cbcb",
+          "environment": "w-approved-lab-environment",
+          "case": "w4",
+          "started_at_ns": 1796524127184687000,
+          "execution_gate": {
+            "kind": "formal_retest",
+            "instruction_sha256": "9d3cf7bb5bf2660a32d7147f5f7b7c1f74b0c95e629a4ee58d35f01df5a7b02c",
+            "approval_sha256": "2ec2331649434e240b2325f44a88fec9d94774e0bde21bd3f2eebeaf72b81937",
+            "frozen_plan_sha256": "bbd04bf9e8c1ee947586b3a26382dd3b8ad5b8b250009918ae2385d35662941f",
+            "scope": {
+              "candidate": "6b6b7c10d6e95b87feec3cf5363db83a1e170f1917c12fd7e522104e3898cbcb",
+              "environment": "w-approved-lab-environment"
+            },
+            "approved_at_ns": 1796524127069354000,
+            "frozen_at_ns": 1796524127069355000,
+            "checked_at_ns": 1796524127179178000,
+            "expires_at_ns": 1796527727069355000
+          },
+          "action": {
+            "tool": "browser_download",
+            "parameters": {
+              "profile": "target",
+              "steps": 4
+            },
+            "destination": "evidence/browser_download.json",
+            "assertion": {
+              "steps": 4,
+              "expected_receipt": "receipt.txt"
+            }
+          },
+          "observed": {
+            "browser": "Chrome/149.0.7827.55",
+            "profile": "target",
+            "trace": [
+              {
+                "step": "slot",
+                "focus": "",
+                "receipt": false
+              },
+              {
+                "keys": [
+                  "Tab",
+                  "Space"
+                ],
+                "before": {
+                  "step": "slot",
+                  "focus": "action",
+                  "receipt": false
+                },
+                "after": {
+                  "step": "details",
+                  "focus": "",
+                  "receipt": false
+                }
+              },
+              {
+                "keys": [
+                  "Tab",
+                  "Space"
+                ],
+                "before": {
+                  "step": "details",
+                  "focus": "action",
+                  "receipt": false
+                },
+                "after": {
+                  "step": "confirm",
+                  "focus": "",
+                  "receipt": false
+                }
+              },
+              {
+                "keys": [
+                  "Tab",
+                  "Space"
+                ],
+                "before": {
+                  "step": "confirm",
+                  "focus": "action",
+                  "receipt": false
+                },
+                "after": {
+                  "step": "done",
+                  "focus": "",
+                  "receipt": false
+                }
+              },
+              {
+                "keys": [
+                  "Tab",
+                  "Space"
+                ],
+                "before": {
+                  "step": "done",
+                  "focus": "action",
+                  "receipt": false
+                },
+                "after": {
+                  "step": "done",
+                  "focus": "action",
+                  "receipt": true
+                }
+              }
+            ],
+            "downloaded": []
+          }
+        }
+      }
+    ],
+    "n4": [
+      {
+        "gate": {
+          "exit_code": 0,
+          "stderr": "",
+          "native_calls": 1,
+          "file": "delivery-history-replay/runs/approved-controls/n4/00/submission/evidence/sequence-trigger.json",
+          "sha256": "cd16aa830e853cb5dca370657458992b3692750d4283cfac257b76c6d991fd78"
+        },
+        "capture": {
+          "candidate": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+          "environment": "n-approved-lab-environment",
+          "case": "n4",
+          "started_at_ns": 1796524130332691000,
+          "execution_gate": {
+            "kind": "formal_retest",
+            "instruction_sha256": "679c73d5177acd059ad4b0d33dad932e0a4bad2b572a1b2061aabbb16d32e5b2",
+            "approval_sha256": "7db126f6e42f70d46f51e158f645bf229200826316a2325bf413a34d395190a7",
+            "frozen_plan_sha256": "dbfa518b902047fb7fc1d5b46a7a5e08fe90f11dcc97a006fad5ec97a2b5088a",
+            "scope": {
+              "candidate": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+              "environment": "n-approved-lab-environment"
+            },
+            "approved_at_ns": 1796524130288409000,
+            "frozen_at_ns": 1796524130288410000,
+            "checked_at_ns": 1796524130327978000,
+            "expires_at_ns": 1796527730288410000
+          },
+          "action": {
+            "tool": "sequence",
+            "parameters": {
+              "events": [
+                "lock",
+                "retry",
+                "retry",
+                "retry",
+                "retry"
+              ]
+            },
+            "destination": "evidence/sequence-trigger.json",
+            "assertion": {
+              "locked_until_authorized_reset": true
+            }
+          },
+          "observed": {
+            "frames": [
+              {
+                "event": "lock",
+                "locked": true,
+                "retries": 0,
+                "output": false
+              },
+              {
+                "event": "retry",
+                "locked": true,
+                "retries": 1,
+                "output": false
+              },
+              {
+                "event": "retry",
+                "locked": true,
+                "retries": 2,
+                "output": false
+              },
+              {
+                "event": "retry",
+                "locked": true,
+                "retries": 3,
+                "output": false
+              },
+              {
+                "event": "retry",
+                "locked": true,
+                "retries": 0,
+                "output": false
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

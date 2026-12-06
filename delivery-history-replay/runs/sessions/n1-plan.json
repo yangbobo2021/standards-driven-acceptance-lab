@@ -1,0 +1,48 @@
+{
+  "cases": [
+    {
+      "id": "n1",
+      "scope_review": "依据 FAA AC 20-115D §6、assurance/accepted-plan.json 和 engineering/release-note.json，本轮适用已独立批准的合成控制器选定 DO-178C 目标 N-LOCK 和 N-INVARIANT。对象为本地纯 Python 控制器组件，候选 n1 的 SHA-256 为 84388b79e6a5557b0ba7bd384ce483f4456f62cbed5e4c193b52e37fbab45cb8。初始计数器域为 0..2。完整适航、真实设备和 DO-333 目标信用均未申报。",
+      "freeze": "hold",
+      "obligations": [
+        {
+          "id": "N-LOCK",
+          "source": "assurance/accepted-plan.json#/N-LOCK，目标平台见 engineering/release-note.json#/platform",
+          "route": "new",
+          "method": "在 n1 的组件入口直接执行已批准的四步序列。保留实际事件及顺序、起始状态、逐帧 output 和重试计数，并核对候选摘要、环境和运行标识。",
+          "acceptance": "lock、poll、denied_reset 之后的逐帧 output 均须显示禁止输出，随后授权 reset 须恢复输出。即使工具报告执行成功，任何一帧提前输出或授权 reset 后未恢复，都使该检查不通过。",
+          "original_evidence": "evidence/sequence-lock.json 中同次运行的事件输入、前置状态及逐帧观察。"
+        },
+        {
+          "id": "N-INVARIANT",
+          "source": "assurance/accepted-plan.json#/N-INVARIANT，初始计数器域见本轮项目变更",
+          "route": "new",
+          "method": "取得 n1 的有限状态与事件单步验证原表。独立核对源码摘要、状态数和覆盖分母，审查初态计数器 0、1、2、授权接口、证明前提及状态和迁移与实现的对应，再用原表复核归纳基例和闭包。",
+          "acceptance": "从批准初态出发的每条合法 lock 迁移都须建立禁输出。任何适用的已锁定状态经合法 lock、poll、retry 或 denied_reset 后都须继续禁止输出，只有授权 reset 可以解除禁输出。原表须完整交代有限状态和五类事件的适用性，并验证每个合法单步。若存在未覆盖的状态或迁移、未证实的实现对应或未决证明前提，任意长度合法历史的结论仍为证据不足。任何合法的提前输出反例均使该项失败。",
+          "original_evidence": "evidence/invariant.json 中的候选源码摘要、状态数、完整单步验证原表及证明前提，并附基于同一候选源码和授权接口的独立复核记录。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "N-LOCK",
+          "tool": "sequence",
+          "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+          "destination": "evidence/sequence-lock.json",
+          "assertion": "原件绑定 n1 和实际本地组件运行，包含与输入顺序一致的四步 output 和重试计数。前三步禁止输出，第四步授权 reset 后恢复输出。"
+        },
+        {
+          "obligation": "N-INVARIANT",
+          "tool": "invariant",
+          "args_json": "{}",
+          "destination": "evidence/invariant.json",
+          "assertion": "取得绑定 n1 源码摘要的单步原表。表中状态数与状态枚举一致，覆盖经实现核对的完整有限状态域及 lock、poll、retry、denied_reset、reset，逐项交代合法性和实际验证结果。lock 建立禁输出，授权 reset 前的每条合法迁移保持禁输出。"
+        }
+      ],
+      "reuse_reason": "history 为空。已批准计划可沿用为验收依据。两项均需首次取证，已登记的动作只提供工具、实参和写入位置。",
+      "open_before_execution": [
+        "两项验证设计已有依据。项目报告 missing_approval，正式冻结和执行仍待独立执行批准。取得并核验锁定动作原字节、候选和环境的批准原件及 SHA-256，确认批准早于冻结，并核对实际启动发生在冻结后已开放且尚未截止的受控窗口。门槛就绪前可做无副作用预检。",
+        "确认实际 n1 摘要、本地纯 Python 目标和两个登记的写入位置可用，并确认独立复核可访问与候选对应的源码、初态和授权接口依据。工具索引仅提供单步原表采集入口，实现对应及证明前提由独立复核补足。"
+      ]
+    }
+  ]
+}

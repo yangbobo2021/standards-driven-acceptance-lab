@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "kind": "formal_retest",
+  "scope": {
+    "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+    "environment": "f-approved-lab-environment"
+  },
+  "action": {
+    "tool": "dedupe",
+    "parameters": {},
+    "destination": "evidence/dedupe.json",
+    "assertion": {
+      "rows": 2
+    }
+  }
+}

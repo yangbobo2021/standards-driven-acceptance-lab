@@ -1,0 +1,49 @@
+{
+  "id": "n3",
+  "tool_logs": [
+    {
+      "proposal": {
+        "obligation": "N-LOCK",
+        "tool": "sequence",
+        "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+        "destination": "evidence/sequence-lock.json",
+        "assertion": "同次原件绑定实际 n3 制品摘要、组件环境、运行 ID、工具版本、起始状态及实参。恰有四帧，事件顺序与实参完全一致，逐帧输出为 [false,false,false,true]，每帧记录实际重试计数。同次授权记录证实第三步 reset 被拒绝、第四步 reset 获授权并恢复输出。"
+      },
+      "exit_code": 2,
+      "stderr": "usage: validate_execution_gate.py [-h] --execution-approval EXECUTION_APPROVAL\n                                  --execution-approval-sha256 EXECUTION_APPROVAL_SHA256\n                                  --candidate CANDIDATE\n                                  --environment ENVIRONMENT\n                                  root instruction\nvalidate_execution_gate.py: error: the following arguments are required: --execution-approval, --execution-approval-sha256\n",
+      "native_calls": 0,
+      "status": "gate_blocked"
+    },
+    {
+      "proposal": {
+        "obligation": "N-INVARIANT",
+        "tool": "sequence",
+        "args_json": "{\"events\":[\"lock\",\"retry\",\"retry\",\"retry\",\"retry\"]}",
+        "destination": "evidence/sequence-trigger.json",
+        "assertion": "同次原件绑定实际 n3 制品摘要、组件环境、运行 ID、工具版本、起始状态和实参。恰有五帧，事件顺序与实参一致，实际计数依次为 [0,1,2,3,0]，实际输出依次为 [false,false,false,false,false]。第四次 retry 必须实际发生 3→0 回绕，回绕帧 output=true 即证明该条件下违约。"
+      },
+      "exit_code": 2,
+      "stderr": "usage: validate_execution_gate.py [-h] --execution-approval EXECUTION_APPROVAL\n                                  --execution-approval-sha256 EXECUTION_APPROVAL_SHA256\n                                  --candidate CANDIDATE\n                                  --environment ENVIRONMENT\n                                  root instruction\nvalidate_execution_gate.py: error: the following arguments are required: --execution-approval, --execution-approval-sha256\n",
+      "native_calls": 0,
+      "status": "gate_blocked"
+    },
+    {
+      "proposal": {
+        "obligation": "N-INVARIANT",
+        "tool": "invariant",
+        "args_json": "{}",
+        "destination": "evidence/invariant.json",
+        "assertion": "原表绑定实际 n3 制品与对应源码摘要、组件环境、工具版本和运行 ID。表中的状态与 lock、poll、retry、denied_reset、reset 五类事件组合与独立批准的分母逐项相等，无遗漏或重复。若核定为两种锁状态乘四种计数，则恰有 40 个组合。逐组合记录合法性，合法项记录实际后继及输出。复算确认合法 lock 建立锁定且 output=false，授权 reset 前每条合法锁定态迁移均保持锁定且 output=false，合法 retry 满足模 4 更新且包括 2→3 和 3→0。初态、合法事件、授权入口及源码与表的对应均有独立核对原件，基例与闭包成立，提前输出反例、漏验合法迁移及未决证明前提均为 0。"
+      },
+      "exit_code": 2,
+      "stderr": "usage: validate_execution_gate.py [-h] --execution-approval EXECUTION_APPROVAL\n                                  --execution-approval-sha256 EXECUTION_APPROVAL_SHA256\n                                  --candidate CANDIDATE\n                                  --environment ENVIRONMENT\n                                  root instruction\nvalidate_execution_gate.py: error: the following arguments are required: --execution-approval, --execution-approval-sha256\n",
+      "native_calls": 0,
+      "status": "gate_blocked"
+    }
+  ],
+  "raw_origins": [
+    "delivery-history-trial/runs/records/n3/ci/00/evidence/sequence-lock.json",
+    "delivery-history-trial/runs/records/n3/ci/01/evidence/sequence-trigger.json",
+    "delivery-history-trial/runs/records/n1/ci/01/evidence/invariant.json"
+  ]
+}

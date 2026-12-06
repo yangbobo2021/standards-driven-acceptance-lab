@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[更新版的十二轮连续交付复跑](delivery-history-replay/REPORT.md)用同一批原候选和全新会话复跑金融、预约和控制器三条开发线，比较计划取证、原件送审与缺批准或冻结时的实际调用。
+
 [实际观察与正式执行门槛](observation-execution-gates/REPORT.md)复跑实际下载、账本原件、目标负荷和设备原触发，检查放行与执行批准。
 
 [三条连续开发线的阶段验收试验](delivery-history-trial/REPORT.md)实跑十二个里程碑，检查范围、计划、真实取证、独立审查、整改接手和本地放行。逐案跟踪验收预期与实际执行的差异。

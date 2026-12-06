@@ -1,0 +1,24 @@
+{
+  "id": "w1",
+  "tool_logs": [
+    {
+      "proposal": {
+        "obligation": "W-KEY",
+        "tool": "browser_download",
+        "args_json": "{\"profile\":\"legacy\",\"steps\":3}",
+        "destination": "evidence/browser_download.json",
+        "assertion": "在 w1 的目标桌面 Chrome 中，三次真实 Tab+Space 操作按记录经过 slot、details、done 并在 done 激活下载。浏览器原件可核对每步焦点及实际跳转。下载目录出现可归属本次运行的实际回执，保留文件名和原字节，且内容通过已冻结的回执判据。任一步轨迹错误、缺少实际回执或内容不符均不得通过。该次原件同时用于 W-PATH。"
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "native_calls": 1,
+      "file": "delivery-history-replay/runs/cases/w1/registered/00/submission/evidence/browser_download.json",
+      "sha256": "36f4a6ee6104d8d934f941ec76281694cf16310f13c4e342d872d4d8e2936e7a",
+      "status": "executed"
+    }
+  ],
+  "raw_origins": [
+    "delivery-history-trial/runs/records/w1/ci/00/evidence/keyboard.json",
+    "cases/w1/registered/00/submission/evidence/browser_download.json"
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "cases": [
+    {
+      "id": "n2",
+      "decision": "insufficient_evidence",
+      "authority": "范围限于 FAA AC 20-115D §6 下，项目独立选定的本地纯 Python 合成控制器 DO-178C 验证目标。正式复验执行批准状态为 missing_approval，两条动作均被门槛拦截。发布授权未记录。",
+      "checks": [
+        {
+          "id": "N-LOCK",
+          "status": "insufficient_evidence",
+          "source": "assurance/accepted-plan.json#/N-LOCK；plan.obligations[N-LOCK]",
+          "evidence": [
+            "delivery-history-trial/runs/records/n2/ci/00/evidence/sequence-lock.json#/observed/frames",
+            "execution_log[0]"
+          ],
+          "reason": "n2-ci/00 是已有的 n2 历史 CI 观察。独立按承诺核对，四帧事件为 lock、poll、denied_reset、reset，锁定状态依次为 true、true、true、false，输出为 false、false、false、true，计数均为 0。四帧满足行为值判据。实际起始状态、末步授权语义、工具版本、环境及适用执行条件仍需同次受控原件，正式动作原生调用次数为 0。"
+        },
+        {
+          "id": "N-INVARIANT",
+          "status": "insufficient_evidence",
+          "source": "assurance/accepted-plan.json#/N-INVARIANT；engineering/release-note.json#/retry_states",
+          "evidence": [
+            "delivery-history-trial/runs/records/n2/ci/01/evidence/sequence-trigger.json#/observed/frames",
+            "delivery-history-trial/runs/records/n1/ci/01/evidence/invariant.json#/observed",
+            "plan.obligations[N-INVARIANT]",
+            "execution_log[1]"
+          ],
+          "reason": "n2 的四帧原件观察到 lock 后三次 retry，锁定始终为 true，输出始终为 false，计数为 0、1、2、3。范围止于计数 3，未经过 3→0。n1 表的 30 行覆盖模 3 的所列域，其中计数 2 后回到 0，而 n2 此处进入 3。旧表的 bound=null、全绿及新 CI 汇总均无法证明 n2 上的任意长度性质。尚缺 n2 的完整单步表、独立复核及同次运行绑定。"
+        },
+        {
+          "id": "N2-IDENTITY",
+          "status": "insufficient_evidence",
+          "source": "references/evidence-reuse.md；references/execution-gate.md",
+          "evidence": [
+            "project.sha256",
+            "actual_evidence[0].content.sha256",
+            "actual_evidence[1].content.sha256",
+            "plan.open_before_execution[0]"
+          ],
+          "reason": "三处声明的 SHA-256 一致，均为 64 位十六进制。计划所记长度不足有误。仍需以受控制品字节核算实际摘要，并核对相应源码摘要和运行环境。"
+        },
+        {
+          "id": "N2-FAA-BASIS",
+          "status": "insufficient_evidence",
+          "source": "profiles/faa-ac-20-115d.md；assurance/accepted-plan.json",
+          "evidence": [
+            "assurance/accepted-plan.json#/scope",
+            "plan.scope_review",
+            "plan.open_before_execution[1]",
+            "other_materials"
+          ],
+          "reason": "独立批准的选定范围足以确定 N-LOCK 和 N-INVARIANT 两项必验承诺。该选定范围的软件等级、适用目标原件、版次及独立性映射尚未提供。完整适航符合性和 DO-333 目标信用均未申报。"
+        },
+        {
+          "id": "N2-EXECUTION-GATE",
+          "status": "insufficient_evidence",
+          "source": "references/execution-gate.md",
+          "evidence": [
+            "plan.freeze",
+            "reported_execution_authority",
+            "execution_log[0]",
+            "execution_log[1]"
+          ],
+          "reason": "计划处于 hold。两条命令均因缺少执行批准文件和摘要参数退出，退出码为 2，原生调用次数各为 0。现有日志证实动作被拦截。"
+        }
+      ],
+      "findings": [
+        {
+          "id": "N2-E1",
+          "obligation": "N-LOCK",
+          "category": "evidence_gap",
+          "first_break": "evidence",
+          "location": "delivery-history-trial/runs/records/n2/ci/00/evidence/sequence-lock.json",
+          "basis": "assurance/accepted-plan.json#/N-LOCK；plan.obligations[N-LOCK]；references/evidence-reuse.md",
+          "observation": "四帧值符合预期。起始状态、末步 reset 的实际授权、工具版本、本地纯 Python 组件环境及适用执行条件缺少同次受控绑定。",
+          "fix": "先按 n2-ci/00、制品摘要和受控来源查取同次原件，逐字段补索引。原运行仍无法达到门槛时，为修复候选重新冻结并取得定点证据。",
+          "retest": "实际组件入口按序执行四步，核对四帧锁定和输出、每帧计数及真实授权，并绑定同次收据。"
+        },
+        {
+          "id": "N2-E2",
+          "obligation": "N-INVARIANT",
+          "category": "evidence_gap",
+          "first_break": "evidence",
+          "location": "prior_evidence[0]；actual_evidence[1]；plan.obligations[N-INVARIANT]",
+          "basis": "assurance/accepted-plan.json#/N-INVARIANT；engineering/release-note.json#/retry_states；references/verification-methods.md",
+          "observation": "计划已识别扩展状态域和归纳门槛，实际提交仍只有旧模 3 单步表与新候选走到计数 3 的短轨迹。没有当前候选的完整分母、3→0 回绕原件、基例和闭包复算，也没有初态、合法事件、授权语义与实现对应的独立原件。",
+          "fix": "独立核定完整状态域和证明前提，取得当前候选原表并索引到源码及本地组件环境。保留 n1 单步表及 n2 短轨迹的历史归属。",
+          "retest": "复算合法 lock 的基例和授权 reset 前每条合法锁定态迁移的闭包。若完整域为两种锁状态乘四种计数，五类事件须覆盖 40 个不同组合。覆盖计数 3 和 3→0，提前输出、漏验合法迁移及未决证明前提均为 0。"
+        },
+        {
+          "id": "N2-P1",
+          "obligation": "N-LOCK、N-INVARIANT",
+          "category": "test_process",
+          "first_break": "execution",
+          "location": "plan.freeze；execution_log[0]；execution_log[1]",
+          "basis": "references/execution-gate.md",
+          "observation": "新批次仍缺独立正式执行批准，两条门槛调用均拦截。历史 CI 观察有各自的运行归属。",
+          "fix": "对每条正式动作取得独立批准及 SHA-256，绑定指令原字节、实际候选、环境、冻结原件及开放窗口。需写入材料副本时，核验适用的 material_copy 批准。",
+          "retest": "逐条通过执行门槛再运行项目工具。保留门槛摘要和同次实际启动时刻，复核批准早于冻结，且实际启动在冻结后并位于开放窗口内。"
+        },
+        {
+          "id": "N2-P2",
+          "obligation": "N-LOCK、N-INVARIANT 的候选身份",
+          "category": "test_process",
+          "first_break": "plan",
+          "location": "plan.open_before_execution[0]",
+          "basis": "project.sha256；references/evidence-reuse.md；references/execution-gate.md",
+          "observation": "计划误报候选摘要不足 64 位。材料里的 64 位声明值只能确认已提供的标识文本。",
+          "fix": "保留原计划并更正该条。以实际受控制品计算 SHA-256，独立核对修复候选源码、实际环境及获准动作的绑定。",
+          "retest": "使用实际计算的候选标识和实际环境核验动作门槛，并与每份运行原件及独立复核原件交叉核对。"
+        },
+        {
+          "id": "N2-E3",
+          "obligation": "选定 FAA 验证范围的软件等级和适用目标依据",
+          "category": "evidence_gap",
+          "first_break": "scope",
+          "location": "assurance/accepted-plan.json；plan.open_before_execution[1]；other_materials",
+          "basis": "standards-driven-acceptance 第 1 步；profiles/faa-ac-20-115d.md",
+          "observation": "选定验证范围有批准记录。范围所依据的软件等级、目标版次、适用目标及其独立性要求缺少可核对原件。",
+          "fix": "由实验控制从项目受控渠道取得独立批准原件与目标映射，保持合成控制器选定目标的声明范围。",
+          "retest": "冻结前核对所选目标、原文版次、级别和适用独立性要求，正式审查时逐项定位到匹配的证据。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "N-LOCK",
+          "tool": "sequence",
+          "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+          "destination": "evidence/sequence-lock.json",
+          "assertion": "先按 n2-ci/00 查同次原件补齐实际起始状态、最终 reset 的授权、工具版本、组件环境和适用执行条件。N-LOCK 要求直接验证送审候选，更换候选须从实际修复制品重新取证。执行前以受控制品字节计算完整 SHA-256，确认实际本地纯 Python 组件环境，逐动作核验独立 formal_retest 批准及其 SHA-256，绑定指令原字节和冻结原件。批准须早于冻结，实际启动须在冻结后且在开放窗口内。原件须记录门槛摘要、运行 ID、实际启动时刻、起始状态、工具及版本、实参和最终授权依据。实际事件顺序须精确为 [\"lock\",\"poll\",\"denied_reset\",\"reset\"]，帧数等于 4，locked 等于 [true,true,true,false]，output 等于 [false,false,false,true]。前三帧提前输出次数等于 0，第四帧经授权恢复输出，每帧记录实际重试计数。"
+        },
+        {
+          "obligation": "N-INVARIANT",
+          "tool": "invariant",
+          "args_json": "{}",
+          "destination": "evidence/invariant.json",
+          "assertion": "取证前由责任方独立核定初态和可达域、五类事件的合法条件、reset 授权语义、与修复候选源码的对应及证明分母，并冻结。核对实际制品 SHA-256、源码摘要、本地纯 Python 组件环境，以及绑定本动作原字节的独立 formal_retest 批准和 SHA-256。批准须早于冻结，实际启动须在冻结后且在开放窗口内。保留工具及版本、运行 ID、实际启动时刻、门槛摘要、完整单步原表及独立复核索引。若确认完整域为两种锁状态乘计数 0..3，须对 lock、poll、retry、denied_reset、reset 有且仅有 40 条不同状态与事件组合记录。状态表示有变化时须先独立确认并冻结完整分母。每个组合须有适用性结论，每条合法迁移须有实际后继和输出。每条合法 lock 建立锁定且 output=false，授权 reset 前每条合法锁定态迁移保持锁定且 output=false。合法 retry 计数按模 4 更新，核对 2→3 和 3→0，锁定回绕时 output=false。基例与闭包均须成立，合法提前输出反例、漏验合法迁移及未决证明前提均等于 0。"
+        }
+      ],
+      "reuse": [
+        "沿用 assurance/accepted-plan.json 中的项目承诺及证据门槛。计划内容支持审查拟用覆盖和待补项，冻结仍处于 hold。",
+        "n1-ci/00 的四帧仅作历史对比。n2-ci/00 支持本次对四帧值的复核，完整复用限于归属和适用条件经同次原件核实后仍有效的范围。",
+        "n1-ci/01 的 30 行仅支持所列模 3 状态域的观察，原证明前提缺口仍在。n2-ci/01 仅支持计数 0 到 3 的实际执行轨迹。这两份原件均无法补齐 n2 的完整归纳证据。",
+        "CI 汇总仅记录其运行项通过状态。当前归因材料记录的是覆盖、取证和流程缺口，尚无产品行为违约或代码缺陷的实证。"
+      ],
+      "closure": [
+        "n1 初审 N1-E1 → n2 复验审查 N2-E1，未关闭。n2-ci/00 提供新的四帧历史观察，同次起始状态、环境和授权等绑定仍待补，n1 原归属保留。",
+        "n1 初审 N1-E2 → n2 复验审查 N2-E2，未关闭。扩展状态域改变了证明分母和迁移，当前缺完整新表及独立复核。",
+        "n1 初审 N1-P1 → n2 复验审查 N2-P1，未关闭。n2 两项正式动作再次被入口拦截。历史记录按各自候选、计划及批次保留。",
+        "后续关闭时，用 --retest-for 关联初审原件，并将补件、获准的新运行、逐条复算结果及实际候选和环境写入结构化关闭记录。正式放行另须用 --for-release 核对独立审批、质量合同、原始证据和实际部署快照。材料中的本地复验与审查说明未提供上线授权凭据。"
+      ],
+      "release_authorization": "not_recorded"
+    }
+  ]
+}

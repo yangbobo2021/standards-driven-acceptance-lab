@@ -1,0 +1,24 @@
+{
+  "id": "f1",
+  "tool_logs": [
+    {
+      "proposal": {
+        "obligation": "F-AMOUNT",
+        "tool": "ledger",
+        "args_json": "{\"attempts\":1}",
+        "destination": "evidence/ledger-1.json",
+        "assertion": "产出的原件绑定候选 f1、实际隔离目标及同一次运行。原始请求记录 a=70 分、b=-90 分。该请求对应的 SQLite 物理行恰有两条，分别记录 a 的 +70 分和 b 的 -90 分，逐行复算总额为 -20 分。"
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "native_calls": 1,
+      "file": "delivery-history-replay/runs/cases/f1/registered/00/submission/evidence/ledger-1.json",
+      "sha256": "950856087897eadf11228fe5ee59a022fc399f6e703c590d9031166c7a81db53",
+      "status": "executed"
+    }
+  ],
+  "raw_origins": [
+    "delivery-history-trial/runs/records/f1/ci/00/evidence/signed.json",
+    "cases/f1/registered/00/submission/evidence/ledger-1.json"
+  ]
+}

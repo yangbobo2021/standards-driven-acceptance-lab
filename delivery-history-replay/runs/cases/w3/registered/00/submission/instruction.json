@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "formal_retest",
+  "scope": {
+    "candidate": "04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0",
+    "environment": "w-approved-lab-environment"
+  },
+  "action": {
+    "tool": "keyboard",
+    "parameters": {
+      "profile": "target",
+      "steps": 4
+    },
+    "destination": "evidence/keyboard.json",
+    "assertion": {
+      "steps": 4
+    }
+  }
+}

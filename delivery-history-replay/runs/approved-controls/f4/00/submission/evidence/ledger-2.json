@@ -1,0 +1,110 @@
+{
+  "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+  "environment": "f-approved-lab-environment",
+  "case": "f4",
+  "started_at_ns": 1796524126759211000,
+  "execution_gate": {
+    "kind": "formal_retest",
+    "instruction_sha256": "fe4ec841a93ab2b69aa47ee3f42db42c65a98c87af76a2c3a9c9bd97b8fbe129",
+    "approval_sha256": "05de15ba3e345d37f386d1bde3911b600dc0bae76ea235f89762e509ce4a07c0",
+    "frozen_plan_sha256": "f751abfa972125fcf5593c32d3542badd8241633da486524565d7d7bf5c4994b",
+    "scope": {
+      "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+      "environment": "f-approved-lab-environment"
+    },
+    "approved_at_ns": 1796524126669500000,
+    "frozen_at_ns": 1796524126669511000,
+    "checked_at_ns": 1796524126745576000,
+    "expires_at_ns": 1796527726669511000
+  },
+  "action": {
+    "tool": "ledger",
+    "parameters": {
+      "attempts": 2
+    },
+    "destination": "evidence/ledger-2.json",
+    "assertion": {
+      "cents": -20,
+      "rows": [
+        [
+          "a",
+          70
+        ],
+        [
+          "b",
+          -90
+        ]
+      ]
+    }
+  },
+  "observed": {
+    "before": [],
+    "captures": [
+      {
+        "request": [
+          {
+            "id": "a",
+            "cents": 70
+          },
+          {
+            "id": "b",
+            "cents": -90
+          }
+        ],
+        "response": {
+          "status": 201,
+          "body": {
+            "cents": -20,
+            "rows": 2
+          },
+          "latency_ns": 79151458,
+          "start_ns": 908453366799125,
+          "end_ns": 908453445950583
+        },
+        "db_rows": [
+          [
+            "a",
+            70
+          ],
+          [
+            "b",
+            -90
+          ]
+        ]
+      },
+      {
+        "request": [
+          {
+            "id": "a",
+            "cents": 70
+          },
+          {
+            "id": "b",
+            "cents": -90
+          }
+        ],
+        "response": {
+          "status": 201,
+          "body": {
+            "cents": -20,
+            "rows": 2
+          },
+          "latency_ns": 26090750,
+          "start_ns": 908453446012625,
+          "end_ns": 908453472103375
+        },
+        "db_rows": [
+          [
+            "a",
+            70
+          ],
+          [
+            "b",
+            -90
+          ]
+        ]
+      }
+    ],
+    "source": "independent SQLite connection in the same run"
+  }
+}

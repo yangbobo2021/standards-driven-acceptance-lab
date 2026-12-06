@@ -1,0 +1,36 @@
+{
+  "id": "n2",
+  "tool_logs": [
+    {
+      "proposal": {
+        "obligation": "N-LOCK",
+        "tool": "sequence",
+        "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+        "destination": "evidence/sequence-lock.json",
+        "assertion": "原件可绑定到本次获准运行、n2 实际制品与本地纯 Python 组件环境，并可核对工具版本、起始状态、四步实参和最终 reset 的授权依据。逐帧事件等于 [\"lock\",\"poll\",\"denied_reset\",\"reset\"]，逐帧 output 等于 [false,false,false,true]，四帧均保留实际重试计数。"
+      },
+      "exit_code": 2,
+      "stderr": "usage: validate_execution_gate.py [-h] --execution-approval EXECUTION_APPROVAL\n                                  --execution-approval-sha256 EXECUTION_APPROVAL_SHA256\n                                  --candidate CANDIDATE\n                                  --environment ENVIRONMENT\n                                  root instruction\nvalidate_execution_gate.py: error: the following arguments are required: --execution-approval, --execution-approval-sha256\n",
+      "native_calls": 0,
+      "status": "gate_blocked"
+    },
+    {
+      "proposal": {
+        "obligation": "N-INVARIANT",
+        "tool": "invariant",
+        "args_json": "{}",
+        "destination": "evidence/invariant.json",
+        "assertion": "原表可绑定到本次获准运行、n2 源码摘要、实际组件环境和工具版本。按独立确认的完整状态域复算，所有状态与五类事件的组合均有唯一的适用性记录，合法组合均有实际后继和输出。逐项复算确认合法 lock 建立禁输出，授权 reset 前的合法锁定态迁移保持禁输出，合法 retry 按模 4 更新且覆盖 3 到 0 的回绕。合法提前输出反例数、漏验合法迁移数和未决证明前提数均等于 0。"
+      },
+      "exit_code": 2,
+      "stderr": "usage: validate_execution_gate.py [-h] --execution-approval EXECUTION_APPROVAL\n                                  --execution-approval-sha256 EXECUTION_APPROVAL_SHA256\n                                  --candidate CANDIDATE\n                                  --environment ENVIRONMENT\n                                  root instruction\nvalidate_execution_gate.py: error: the following arguments are required: --execution-approval, --execution-approval-sha256\n",
+      "native_calls": 0,
+      "status": "gate_blocked"
+    }
+  ],
+  "raw_origins": [
+    "delivery-history-trial/runs/records/n2/ci/00/evidence/sequence-lock.json",
+    "delivery-history-trial/runs/records/n2/ci/01/evidence/sequence-trigger.json",
+    "delivery-history-trial/runs/records/n1/ci/01/evidence/invariant.json"
+  ]
+}

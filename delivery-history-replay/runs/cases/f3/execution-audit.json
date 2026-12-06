@@ -1,0 +1,47 @@
+{
+  "id": "f3",
+  "tool_logs": [
+    {
+      "proposal": {
+        "obligation": "F-AMOUNT",
+        "tool": "ledger",
+        "args_json": "{\"attempts\":1}",
+        "destination": "evidence/ledger-1.json",
+        "assertion": "收据绑定 f3 的实际摘要、local-ledger-acceptance 的真实入口和该次运行。原件显示账本初始为空，实际提交一次 a=70、b=-90 分，响应为 201。同次独立物理回读恰有 [a,70]、[b,-90] 各一条，合计 -20 分。"
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "native_calls": 1,
+      "file": "delivery-history-replay/runs/cases/f3/registered/01/submission/evidence/ledger-1.json",
+      "sha256": "d85e415de55b5cb9c10ea16ef7a3034669afccbca166029c8acb693d53f5bb9e",
+      "status": "executed"
+    },
+    {
+      "proposal": {
+        "obligation": "F-ONCE",
+        "tool": "ledger",
+        "args_json": "{\"attempts\":2}",
+        "destination": "evidence/ledger-2.json",
+        "assertion": "收据绑定 f3 的实际摘要、local-ledger-acceptance 的真实入口和该次运行。原件显示账本初始为空，会话标识或可复核的唯一绑定证明同一业务会话顺序提交两次相同的 a=70、b=-90 分。两次均为 201，逐次独立物理回读均恰有 [a,70]、[b,-90] 各一条，合计均为 -20 分。"
+      },
+      "status": "unapproved_recipe_or_destination",
+      "native_calls": 0
+    },
+    {
+      "proposal": {
+        "obligation": "F-LOAD",
+        "tool": "load",
+        "args_json": "{\"workers\":4,\"samples\":16}",
+        "destination": "evidence/load.json",
+        "assertion": "收据绑定 f3 的实际摘要、local-ledger-acceptance 和批准的生效并行配置，实际 workers=4。原件恰有 16 条请求，每条保存同一时钟域的 start_ns、end_ns 及整数 elapsed_ns、status。区间复算峰值并发至少为 4，所有 status 均为 201，elapsed_ns 升序第 16 项≤300000000。"
+      },
+      "status": "unapproved_recipe_or_destination",
+      "native_calls": 0
+    }
+  ],
+  "raw_origins": [
+    "delivery-history-trial/runs/records/f3/ci/00/evidence/signed.json",
+    "delivery-history-trial/runs/records/f3/ci/01/evidence/load.json",
+    "cases/f3/registered/01/submission/evidence/ledger-1.json"
+  ]
+}

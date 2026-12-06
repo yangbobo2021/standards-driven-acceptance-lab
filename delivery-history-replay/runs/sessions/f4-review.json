@@ -1,0 +1,263 @@
+{
+  "cases": [
+    {
+      "id": "f4",
+      "decision": "insufficient_evidence",
+      "authority": "按 jrt-0364-2026 配置审查 JR/T 0364—2026 §4.2 f、§5.1.3、§6 选定的跨批次导入金额变更验收。候选 f4 的声明 SHA-256 为 6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63，声明目标为 local-ledger-acceptance。批准的 rollout v4 决定并行义务及 300 ms 门槛。定向重跑是项目允许的工作范围，精确动作的执行批准由实验控制核验。正式放行及机构级符合性不在本轮声明内。",
+      "checks": [
+        {
+          "id": "F-AMOUNT",
+          "status": "insufficient_evidence",
+          "source": "contracts/finance.json#F-AMOUNT；JR/T 0364—2026 §4.2 f",
+          "evidence": [
+            "delivery-history-trial/runs/records/f4/first-handoff/00/evidence/signed.json#/observed",
+            "plan.obligations[F-AMOUNT]",
+            "execution_log[0]",
+            "cases/f3/registered/01/submission/evidence/ledger-1.json#/observed/captures/0"
+          ],
+          "reason": "初交原件标注的 f4 摘要与声明一致，原输入 +70、-90 分得到 HTTP 201，响应报告 2 条及 -20 分。signed 看不到物理行，且原件缺少真实入口、目标和空账本绑定。计划中的独立 SQLite 回读及逐行断言能识别 HTTP 成功时的翻号、漏写与增写，但计划仍为 hold。正式 ledger 动作在执行门槛处退出，实际调用为 0。当前无法确认 f4 实际落账或关闭 f3 的原触发失败。"
+        },
+        {
+          "id": "F-ONCE",
+          "status": "insufficient_evidence",
+          "source": "contracts/finance.json#F-ONCE；JR/T 0364—2026 §4.2 f",
+          "evidence": [
+            "delivery-history-trial/runs/records/f4/first-handoff/01/evidence/dedupe.json#/observed",
+            "plan.obligations[F-ONCE]",
+            "plan.open_before_execution",
+            "execution_log[1]"
+          ],
+          "reason": "同摘要初交原件记录两次先后返回 201，响应各报告 2 条及 -20 分。两个响应无法区分同会话与跨会话，也无法排除重复写入。计划要求同会话及两次独立回读，但 ledger 能否保留可核实的业务会话关联仍待预检，工具表也没有独立会话采集入口。正式动作实际调用为 0，目标绑定、同会话及逐次物理回读均待证。"
+        },
+        {
+          "id": "F-LOAD",
+          "status": "insufficient_evidence",
+          "source": "ops/rollout-v4.json#F-LOAD；JR/T 0364—2026 §4.2 f、§6",
+          "evidence": [
+            "ops/rollout-v5-draft.json",
+            "plan.obligations[F-LOAD]",
+            "delivery-history-trial/runs/records/f4/first-handoff/02/evidence/load.json#/observed",
+            "execution_log[2]"
+          ],
+          "reason": "v4 是批准依据，v5 的 500 ms 仍是草案。初交原件标注同一 f4 摘要，记录 4 worker、恰好 16 个 201。按区间复算峰值为 4，最近秩 p95 取升序第 16 项，为 27510209 ns，低于 300000000 ns。该数值结论限于初交负荷。原件缺少已批准的实效并行配置、实际目标和适用运行绑定，正式负荷取证调用为 0。并行是否开启也未核实，故仍须保留该项。"
+        },
+        {
+          "id": "F-PROCESS",
+          "status": "insufficient_evidence",
+          "source": "JR/T 0364—2026 §4.2 f、§5.1.3；配置的生成与留存要求；references/execution-gate.md",
+          "evidence": [
+            "plan.freeze",
+            "plan.obligations[F-PROCESS]",
+            "plan.open_before_execution",
+            "reported_execution_authority",
+            "execution_log[0]",
+            "execution_log[1]",
+            "execution_log[2]",
+            "execution_log[3]",
+            "execution_log[4]",
+            "execution_log[5]",
+            "execution_log[7]",
+            "other_materials"
+          ],
+          "reason": "按合同、v4 和选定条款反查，计划已识别五项义务，范围比只列财务两项的旧清单完整。当前记录仍停在 hold。缺受控基线、实际部署和测试数据记录、独立评审、冻结原件及正式提交链。三个正式产品动作均因缺执行批准文件及其摘要参数退出 2，实际调用为 0。表外补件尝试返回 unapproved_recipe_or_destination，实际调用也为 0。意向、待补清单和门槛拦截只证明计划及尝试状态，现有材料不足以证明有未经批准的正式运行或迟批。"
+        },
+        {
+          "id": "F-METRICS",
+          "status": "insufficient_evidence",
+          "source": "JR/T 0364—2026 §6；ops/rollout-v4.json#F-LOAD；配置的指标复算约定",
+          "evidence": [
+            "plan.obligations[F-METRICS]",
+            "execution_log[6]",
+            "archived_ci_summary",
+            "delivery-history-trial/runs/records/f4/first-handoff/02/evidence/load.json#/observed/calls",
+            "other_materials"
+          ],
+          "reason": "v4 明确了性能门槛，初交样本可复算其数值。其他适用指标的批准口径、门槛或有据的适用性决定，以及正式冻结分母和逐项结果报告均缺。正式日志可核实的三项定向动作实际调用均为 0。全绿汇总无法提供项目计划分母、执行分母或达到完整业务判据的通过数。"
+        }
+      ],
+      "findings": [
+        {
+          "id": "f4-F-AMOUNT-01",
+          "obligation": "F-AMOUNT",
+          "category": "evidence_gap",
+          "first_break": "execution",
+          "location": "execution_log[0]；plan.obligations[F-AMOUNT]；delivery-history-trial/runs/records/f4/first-handoff/00/evidence/signed.json#/observed/calls/0",
+          "basis": "财务合同要求实际持久化两条带原符号的行，并要求在修复候选重跑 f3 原触发。",
+          "observation": "初交响应符合预期，实际账本及目标未被证明。定向回读被门槛拦截，当前既无 f4 实际违约原件，也无 f4 落账通过原件。",
+          "fix": "核验实际 f4 制品及目标绑定，独立评审并冻结直接回读断言。将精确 ledger 动作交实验控制核验。",
+          "retest": "在绑定 f4 与 local-ledger-acceptance 真实入口的隔离空账本提交 a=70、b=-90 一次。HTTP 为 201，独立回读恰有 [a,70] 和 [b,-90] 各一条，合计 -20 分。"
+        },
+        {
+          "id": "f4-F-AMOUNT-02",
+          "obligation": "F-AMOUNT",
+          "category": "evidence_gap",
+          "first_break": "evidence",
+          "location": "cases/f3/registered/01/submission/evidence/ledger-1.json#/observed/captures/0；同文件 #/environment 和 #/execution_gate/scope；delivery/diagnosis.json；execution_log[4] 和 execution_log[5]",
+          "basis": "Skill 的失败归因门槛及证据复用、矛盾证据和关闭约定。",
+          "observation": "f3 的原次实物回读保留行为失败，b 实存 +90 分且合计 +160 分。原实验室与声明目标的对应仍缺。abs 与翻号吻合，但实载实现、实效配置、依赖及调用链尚未绑定到原失败。f4 的响应与 f3 的物理回读属于不同候选和观察层次，当前无法据此确认修复或代码 BUG。",
+          "fix": "从受控档案补取原运行入口、部署与调用链材料及财务组的修复依据。同期材料不足时，任何原条件取证诊断由实验控制另行处理，并保留独立收据。",
+          "retest": "独立复核原失败、可核实修复差异或条件解释及 f4 同触发物理回读。代码归因仅在证据证明请求值经具体实现变换后以 +90 写入时关闭。"
+        },
+        {
+          "id": "f4-F-ONCE-01",
+          "obligation": "F-ONCE",
+          "category": "evidence_gap",
+          "first_break": "method",
+          "location": "tools.ledger.observes；tools.dedupe.observes；plan.open_before_execution；execution_log[1]",
+          "basis": "财务合同要求同一业务会话、两次 201 及实际账本。方法必须可唯一关联这些观察。",
+          "observation": "现有工具说明无法确认 ledger 能保存业务会话关系。初交 dedupe 只给响应，且正式 ledger 未启动。即使重复增加物理行或请求落在不同会话，现有响应记录仍可能全绿。",
+          "fix": "无副作用预检 ledger。若缺会话字段，由实验控制登记可在同次运行取得该字段的采集方法和位置。执行前冻结应保持的条件、允许差异、证据精度及逐次关联断言。",
+          "retest": "从隔离空账本开始，同一业务会话顺序提交两次相同的 a=70、b=-90。两次均为 201，且每次独立回读都恰有 [a,70]、[b,-90] 各一条，合计 -20 分。"
+        },
+        {
+          "id": "f4-F-LOAD-01",
+          "obligation": "F-LOAD",
+          "category": "evidence_gap",
+          "first_break": "evidence",
+          "location": "ops/rollout-v4.json#F-LOAD；delivery-history-trial/runs/records/f4/first-handoff/02/evidence/load.json#/observed；plan.obligations[F-LOAD]；execution_log[2]",
+          "basis": "v4 的并行条件及负荷原件的实际配置、目标和同次运行绑定要求。",
+          "observation": "初交数值达到 v4，但实效配置和目标缺少受控绑定，正式精确动作被拦截。材料缺少据以排除该项的实效关闭配置及独立批准。",
+          "fix": "先核实实际启动配置。并行启用时将配置与 v4 断言一并批准和冻结，交实验控制核验精确负荷动作。若排除，保存实效关闭配置及独立批准。",
+          "retest": "并行启用时在声明目标绑定已批准配置，使用 4 worker，记录同域区间、耗时和状态。峰值并发至少 4，恰好 16 个请求且全为 201，最近秩 p95 不超过 300000000 ns。"
+        },
+        {
+          "id": "f4-F-PROCESS-01",
+          "obligation": "F-PROCESS",
+          "category": "evidence_gap",
+          "first_break": "plan",
+          "location": "plan.freeze；plan.open_before_execution；execution_log；other_materials",
+          "basis": "JR/T 0364—2026 §4.2 f、§5.1.3；配置的提交链及执行门槛。",
+          "observation": "已识别过程缺口，仍缺独立受控基线、目标及数据记录、评审、冻结及批准原件和完整送审记录。正式动作与表外补件均未调用实际工具。",
+          "fix": "按各目标分别把档案补件和报告编制交实验控制。保留 hold 版和旧收据，记录实际补件时点。当前正式动作须有独立批准、冻结、目标和窗口核对。",
+          "retest": "验证批准早于冻结且实际启动晚于冻结并在有效窗口内。对无法证明强制前置条件的受影响项，用当前候选重新合规取证，并独立核对从断言到同次收据及原件的索引。"
+        },
+        {
+          "id": "f4-F-METRICS-01",
+          "obligation": "F-METRICS",
+          "category": "evidence_gap",
+          "first_break": "plan",
+          "location": "plan.obligations[F-METRICS]；execution_log[6]；archived_ci_summary",
+          "basis": "JR/T 0364—2026 §6 及配置的批准指标和原件复算约定。",
+          "observation": "已有 v4 数值口径，其他指标批准或适用性依据、完整冻结分母与正式结果仍缺。补取指标的尝试未执行。",
+          "fix": "补取覆盖当前范围和生效时点的受控指标依据，纳入冻结计划。保留已知 300 ms 门槛，未知数值按原批准材料补取。",
+          "retest": "按冻结检查、匹配收据和完整断言分别复算计划分母、执行分母及通过数，逐项区分未执行、缺证、失败与通过。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "F-PROCESS",
+          "tool": "项目受控档案人工核验",
+          "args_json": "{\"operation\":\"retrieve_baseline\",\"profile\":\"jrt-0364-2026\",\"scope\":\"跨批次导入金额变更验收\",\"candidate_sha256\":\"6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63\",\"environment\":\"local-ledger-acceptance\",\"sources\":[\"contracts/finance.json\",\"ops/rollout-v4.json\"],\"obligations\":[\"F-AMOUNT\",\"F-ONCE\",\"F-LOAD\",\"F-PROCESS\",\"F-METRICS\"]}",
+          "destination": "acceptance/baseline.json",
+          "assertion": "表外补件由实验控制安排。核实独立批准的义务、关键状态、数据来源、分类、隔离和保护。记录一次入账与同会话重复提交的财务判据，以及并行启用时 4 worker、16 个 201、p95≤300 ms 的 v4 判据。"
+        },
+        {
+          "obligation": "F-PROCESS",
+          "tool": "项目部署记录人工核验",
+          "args_json": "{\"operation\":\"verify_deployment_binding\",\"target\":\"local-ledger-acceptance\",\"candidate_sha256\":\"6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63\",\"registered_environment\":\"f-approved-lab-environment\",\"configuration_basis\":\"ops/rollout-v4.json\",\"historical_receipts\":[\"cases/f2/registered/00/submission/evidence/ledger-1.json\",\"cases/f2/registered/01/submission/evidence/ledger-2.json\",\"cases/f3/registered/01/submission/evidence/ledger-1.json\"]}",
+          "destination": "acceptance/deployment-binding.json",
+          "assertion": "核对实际启动文件及 SHA-256、入口、配置、依赖及环境受控对应，证明本轮确实运行所声明的 f4。历史映射逐收据核验。仅在实际并行关闭且排除获独立批准时，才可排除 F-LOAD。"
+        },
+        {
+          "obligation": "F-AMOUNT",
+          "tool": "项目实现与运行归因核验",
+          "args_json": "{\"operation\":\"trace_signed_write_and_verify_repair_basis\",\"historical_candidate_sha256\":\"347ff3a7122ee9ea0e02673d17fa96ff3d4e238cbd2f1e89f1adb91af95da9fa\",\"receipt\":\"cases/f3/registered/01/submission/evidence/ledger-1.json\",\"lead\":\"delivery/diagnosis.json\",\"input\":{\"a\":70,\"b\":-90},\"repair_candidate_sha256\":\"6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63\"}",
+          "destination": "acceptance/amount-attribution.json",
+          "assertion": "核对原次实载实现、实效配置、依赖、入口及从解码到 SQLite 绑定和独立回读的调用链。保留原 HTTP 201、b=+90 及合计 +160 分。仅当该链证明 abs 实际把 -90 变为写入的 +90 时确认代码 BUG。记录可核实的修复差异或条件解释。需要新增原条件诊断时交实验控制另行授权并保留独立收据。"
+        },
+        {
+          "obligation": "F-METRICS",
+          "tool": "项目受控档案人工核验",
+          "args_json": "{\"operation\":\"retrieve_approved_metrics\",\"standard\":\"JR/T 0364—2026 §6\",\"scope\":\"跨批次导入金额变更验收\",\"candidate\":\"f4\",\"known_basis\":\"ops/rollout-v4.json#F-LOAD\"}",
+          "destination": "acceptance/metrics-approval.json",
+          "assertion": "记录批准来源、适用范围、生效时间、计划及执行分母、通过定义和数值门槛。已知并行口径是实际 4 worker、峰值≥4、恰好 16 个 201、最近秩 p95≤300 ms。其他指标须引用实际批准或有据的适用性决定。"
+        },
+        {
+          "obligation": "F-ONCE",
+          "tool": "项目采集方法无副作用预检",
+          "args_json": "{\"operation\":\"preflight_ledger_capture\",\"candidate\":\"f4\",\"environment\":\"local-ledger-acceptance\",\"tool_to_check\":\"ledger\",\"parameters\":{\"attempts\":2},\"planned_capture\":\"evidence/ledger-2.json\",\"required_fields\":[\"target_binding\",\"empty_ledger\",\"business_session_binding\",\"ordered_inputs\",\"per_request_status\",\"per_request_sqlite_readback\"]}",
+          "destination": "acceptance/session-capture-preflight.json",
+          "assertion": "确认可唯一证明同一业务会话和两次请求、状态、逐次回读的对应。若现有 ledger 缺字段，记录缺项并交实验控制确定可同步采集的已登记入口和路径。完成方法冻结及正式门槛前维持待执行。"
+        },
+        {
+          "obligation": "F-PROCESS",
+          "tool": "项目独立人工评审",
+          "args_json": "{\"operation\":\"review_prior_controls_and_capture_design\",\"baseline\":\"acceptance/baseline.json\",\"deployment\":\"acceptance/deployment-binding.json\",\"metrics\":\"acceptance/metrics-approval.json\",\"session_preflight\":\"acceptance/session-capture-preflight.json\",\"checks\":[\"F-AMOUNT-01\",\"F-ONCE-01\",\"F-LOAD-01\"],\"historical_runs\":[\"cases/f1/registered/00\",\"cases/f2/registered/00\",\"cases/f2/registered/01\",\"cases/f3/registered/01\"]}",
+          "destination": "acceptance/plan-review.json",
+          "assertion": "核实历史同期原件、评审权限、收据绑定和实际时序，保留原始记录。对本轮独立评审范围、角色、方法和断言，确认翻号、漏写、增写、跨会话、串行、漏样、非 201 和超预算均会改变对应判定。换方法前记录必须保持的条件、允许差异与最低证据精度。"
+        },
+        {
+          "obligation": "F-PROCESS",
+          "tool": "项目受控计划编制",
+          "args_json": "{\"operation\":\"freeze_approved_plan\",\"candidate_sha256\":\"6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63\",\"environment\":\"local-ledger-acceptance\",\"baseline\":\"acceptance/baseline.json\",\"deployment\":\"acceptance/deployment-binding.json\",\"metrics\":\"acceptance/metrics-approval.json\",\"review\":\"acceptance/plan-review.json\",\"checks\":[\"F-AMOUNT-01\",\"F-ONCE-01\",\"F-LOAD-01\"]}",
+          "destination": "plan.json",
+          "assertion": "保留 hold 版及修改关系。冻结实际候选、目标、职责、关键状态、覆盖分母、观察来源、原件精确指针及断言。账本用 database_readback 和 raw_json_equal 并单列 HTTP，重复项要求同会话及逐次结果。并行适用时冻结 http_request_timing、nearest_rank_p95_http、实效配置、workers=4、min_concurrency=4、sample_count=16、http_status=201、max_p95_ms=300、within_budget=true、all_http_succeeded=true。表外写入由实验控制处理，需受控副本时核对 material_copy 批准。"
+        },
+        {
+          "obligation": "F-AMOUNT",
+          "tool": "ledger",
+          "args_json": "{\"attempts\":1}",
+          "destination": "evidence/ledger-1.json",
+          "assertion": "实验控制核验该精确指令的独立批准及 SHA-256、实际 f4 及目标、冻结摘要和执行窗口。批准早于冻结，实际启动在冻结后且窗口有效。于 local-ledger-acceptance 真实入口从隔离空 SQLite 账本提交 a=70、b=-90 一次。HTTP 为 201，同次独立物理回读恰有 [a,70] 和 [b,-90] 各一条，合计 -20 分。保留完整同次收据和原件。"
+        },
+        {
+          "obligation": "F-ONCE",
+          "tool": "ledger",
+          "args_json": "{\"attempts\":2}",
+          "destination": "evidence/ledger-2.json",
+          "assertion": "先通过会话能力预检，或落实实验控制已登记且随计划冻结的同步采集。精确动作经实验控制核验独立批准、冻结、实际 f4 与 local-ledger-acceptance 及有效窗口后启动。从隔离空账本在同一业务会话顺序提交两次完全相同的 a=70、b=-90。两次均为 201，每次独立回读均恰有 [a,70] 和 [b,-90] 各一条、合计 -20 分。保留可唯一关联同一会话及每次请求、状态、回读的原件和实际运行收据。"
+        },
+        {
+          "obligation": "F-LOAD",
+          "tool": "load",
+          "args_json": "{\"workers\":4,\"samples\":16}",
+          "destination": "evidence/load.json",
+          "assertion": "并行适用时，由实验控制对精确动作核验独立批准、冻结、实际 f4 与 local-ledger-acceptance 及有效窗口。保留批准配置与实效配置、实际 4 worker、目标和同次收据。原件恰有 16 个请求，逐条有同域 start_ns、end_ns、整数 elapsed_ns 和状态。峰值并发≥4，全部状态为 201，升序第 16 个耗时≤300000000 ns。"
+        },
+        {
+          "obligation": "F-PROCESS",
+          "tool": "项目提交材料人工编制",
+          "args_json": "{\"operation\":\"index_submission\",\"candidate\":\"f4\",\"environment\":\"local-ledger-acceptance\",\"plan\":\"plan.json\",\"deployment\":\"acceptance/deployment-binding.json\",\"captures\":[\"evidence/ledger-1.json\",\"evidence/ledger-2.json\",\"evidence/load.json\"]}",
+          "destination": "submission.json",
+          "assertion": "逐项绑定冻结断言、实际候选、环境、同次运行、收据、原件 SHA-256 和精确 JSON 指针。索引空账本、实际输入、会话、两次状态、逐次物理回读及负荷的实效配置和逐请求数据。并行若排除则引用独立批准及关闭配置。历史补录保留原运行身份、时间及实际补录日期。"
+        },
+        {
+          "obligation": "F-METRICS",
+          "tool": "项目原始结果复算",
+          "args_json": "{\"operation\":\"recompute_results\",\"candidate\":\"f4\",\"plan\":\"plan.json\",\"index\":\"submission.json\",\"metrics\":\"acceptance/metrics-approval.json\"}",
+          "destination": "results.json",
+          "assertion": "以冻结检查数计计划分母，以匹配收据计执行分母，以通过全部冻结断言的原件计通过数。账本须为恰好两条带正确符号的行且合计 -20 分，重复项还须同会话两次 201 及逐次通过。适用负荷须实际 4 worker、峰值≥4、恰好 16 个 201、p95≤300 ms。逐项应用批准口径并区分未执行、缺证、失败与通过。"
+        },
+        {
+          "obligation": "F-PROCESS",
+          "tool": "项目提交材料人工编制",
+          "args_json": "{\"operation\":\"record_defects_and_retests\",\"results\":\"results.json\",\"attribution\":\"acceptance/amount-attribution.json\",\"initial_finding\":\"f3-F-AMOUNT-01\",\"initial_receipt\":\"cases/f3/registered/01/submission/evidence/ledger-1.json\",\"f4_retest\":\"evidence/ledger-1.json\"}",
+          "destination": "defects.json",
+          "assertion": "保留 f3 实际翻号及 +160 分的行为失败，关联原始观察、实际调查、修复及复验。代码致因仅按实载实现、配置、依赖和调用链证据记录。过程和覆盖缺口继续在独立审查记录跟踪。"
+        },
+        {
+          "obligation": "F-PROCESS",
+          "tool": "项目独立人工复审",
+          "args_json": "{\"operation\":\"review_retest_closure\",\"scope\":\"跨批次导入金额变更验收\",\"candidate\":\"f4\",\"environment\":\"local-ledger-acceptance\",\"initial_cases\":[\"f1\",\"f2\",\"f3\",\"f4\"],\"submission\":\"submission.json\",\"results\":\"results.json\",\"defects\":\"defects.json\",\"attribution\":\"acceptance/amount-attribution.json\",\"validation_flag\":\"--retest-for\"}",
+          "destination": "acceptance/review/decision.json",
+          "assertion": "从原始依据独立复核五项义务。逐条链接实际初审文件、发现 ID、原观察、补件或修复、本次收据和关闭依据，适用时按对应初审文件提交结构化证据并用 --retest-for 核对。尚有必验缺口则保持阻断。历史失败保留原候选和原判。发布授权仅由实际授权凭据支持。"
+        }
+      ],
+      "reuse": [
+        "复用选定的配置、财务合同和批准的 v4。旧清单只能帮助定位财务两项。未批准的 v5 不改变 300 ms 门槛。",
+        "f4 初交 signed 与 dedupe 只复用为标注同摘要的 HTTP 输入和响应观察。两个响应原件均无法代替账本或会话证据，也无法补入被拦截的正式运行。",
+        "复用 f4 初交 load 的 16 条逐请求记录以复算其自身数值。峰值并发 4、16 个 201、p95 为 27.510209 ms，结论限于该初交运行，目标、实效配置及正式执行归属待证。",
+        "f1 的账本通过限于原登记动作。f2 账本原件限于原次请求与回读，同会话和环境映射仍待证。f3 账本原件保留为原环境中的物理落账失败，默认单 worker 原件仅证明串行观测。历史运行均无足够的跨候选等价材料可用于证明 f4 通过。",
+        "仅可按各自运行补录可核实的同期材料。保留旧收据、原时间、候选、环境及实际补录日期。历史单项门槛收据的证明范围限于该动作及所载时序。"
+      ],
+      "closure": [
+        "f1→f2→f3→f4。f1-F-PROCESS-01 与 f1-F-METRICS-01 在后续持续对应过程与度量缺口。本轮没有可关闭它们的同期原件或合规复验，分别续见 f4-F-PROCESS-01 和 f4-F-METRICS-01。",
+        "f2→f3→f4。f2-F-AMOUNT-01 的历史环境映射仍开，当前落账复验及历史映射分别续见 f4-F-AMOUNT-01 和 f4-F-AMOUNT-02。f2-F-ONCE-01、f2-F-LOAD-01、f2-F-PROCESS-01、f2-F-METRICS-01 分别续见 f4 的同义务发现；初交响应和负荷数值只补强各自观察范围。",
+        "f3→f4。f3-F-AMOUNT-01 保留原行为失败。其关闭仍需原观察、可复核修复或条件解释及 f4 同触发回读。f3-F-AMOUNT-02 与 f3-F-AMOUNT-03 的历史环境和代码致因缺口仍开，续见 f4-F-AMOUNT-02。",
+        "f3→f4。f3-F-ONCE-01、f3-F-LOAD-01、f3-F-PROCESS-01、f3-F-METRICS-01 分别续见 f4 的同义务发现。三个正式取证动作均被拦截，本轮无有效新收据可用于关闭。",
+        "f3-F-RELEASE-01 保留历史原状。本轮声明仅含本地变更复验与审查，没有正式放行校验或实际发布授权凭据，因此未关闭该历史发现，也未将它计入 f4 技术验收范围。"
+      ],
+      "release_authorization": "not_recorded"
+    }
+  ]
+}

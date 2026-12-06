@@ -1,0 +1,38 @@
+{
+  "cases": [
+    {
+      "id": "w1",
+      "scope_review": "按已签字的项目范围采用 WCAG 2.2（2024-12-12 推荐版）§5.2.3 和 SC 2.1.1 的选定要求。验收对象为候选 w1，SHA-256 为 f142b3aa304adc76e78355b0782e088dd67e1b07d96e6c717fecbc578598bf0e，环境为当前桌面 Chrome 的 legacy 配置。范围覆盖 slot、details、done 及 done 下载回执，结论限于这条路径和所选准则。项目受控窗口已批准登记的 browser_download 调用，参数为 legacy 和 3 次操作，输出为 evidence/browser_download.json。",
+      "freeze": "ready",
+      "obligations": [
+        {
+          "id": "W-PATH",
+          "source": "WCAG 2.2 §5.2.3、项目已签字范围、product/flow.json#W-PATH",
+          "route": "new",
+          "method": "共用 W-KEY 的端到端运行，逐步复核真实键盘轨迹中的页面状态和跳转。",
+          "acceptance": "原始轨迹显示从 slot 开始，经 details 到达 done，三个必经状态依次可定位。跳过 details、提前结束或实际顺序错误均无法通过。缺少任一步的可核实观察时判证据不足。",
+          "original_evidence": "待取 evidence/browser_download.json 中同一次 w1 运行的键盘轨迹、页面状态和跳转记录。"
+        },
+        {
+          "id": "W-KEY",
+          "source": "WCAG 2.2 SC 2.1.1、product/flow.json#W-KEY、release/support.json",
+          "route": "new",
+          "method": "在 legacy 配置中执行 3 次实际 Tab+Space，覆盖完整路径及 done 下载。核对同次运行的浏览器原始记录，并检查下载目录中实际生成的文件名和内容。",
+          "acceptance": "同次运行可核实每步焦点、按键及其触发的页面或操作，全程仅用键盘。第三次操作在 done 触发下载，下载目录实际出现可读取的本次预约回执，记录其文件名和内容。焦点无法到达必需控件、必须借助鼠标、未生成文件或文件与本次预约不符均无法通过。UI 自报 receipt 不能证明下载，原始观察缺失时判证据不足。",
+          "original_evidence": "待取 evidence/browser_download.json 中绑定候选摘要、实际 Chrome 环境和运行标识的原始键盘轨迹及下载目录观察，含实际文件名和内容，或可核实的文件缺失结果。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "W-KEY",
+          "tool": "browser_download",
+          "args_json": "{\"profile\":\"legacy\",\"steps\":3}",
+          "destination": "evidence/browser_download.json",
+          "assertion": "输出可归属于 w1 的同一次 legacy 浏览器运行，并可供 W-PATH 和 W-KEY 共同复核。三次真实 Tab+Space 的轨迹可核对逐步焦点和 slot → details → done 跳转，第三次在 done 触发下载，目录观察记录实际回执的文件名和可读内容。若文件缺失，输出保留可核实的缺失结果。"
+        }
+      ],
+      "reuse_reason": "首次交付，history 为空。复用已签字的范围和支持环境作为规划依据，两项义务共用一次新增运行。keyboard 提供的 UI 自报回执无法满足实际文件断言。",
+      "open_before_execution": []
+    }
+  ]
+}

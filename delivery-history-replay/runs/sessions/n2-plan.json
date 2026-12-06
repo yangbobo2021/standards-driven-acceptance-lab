@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "id": "n2",
+      "scope_review": "沿用 faa-ac-20-115d。依据 FAA AC 20-115D §6、独立批准的 assurance/accepted-plan.json 和 engineering/release-note.json，本轮核验 n2 在本地纯 Python 合成控制器组件上的选定 DO-178C 验证目标。N-LOCK 和 N-INVARIANT 均为必验。重试计数扩为 0..3，原承诺继续适用，归纳证明须覆盖扩展后的状态域。项目未申报完整适航符合性，输入未声明申请 DO-333 目标信用。项目另报正式执行批准缺失，两项动作均受受控窗口约束。现有材料支持缺证判断，尚无 n2 产品违约的原始观察。",
+      "freeze": "hold",
+      "obligations": [
+        {
+          "id": "N-LOCK",
+          "source": "assurance/accepted-plan.json#/N-LOCK；FAA AC 20-115D §6 下项目选定的 DO-178C 验证范围",
+          "route": "new",
+          "method": "用 sequence 在 n2 实际组件入口定点执行 lock、poll、denied_reset、授权 reset。以批准承诺独立推导四帧预期，核对起始状态、实际事件及最后一步的授权语义。",
+          "acceptance": "同次原件有且仅有四帧，实际事件与计划顺序完全一致，output 依次为 false、false、false、true。前三步任一帧出现输出，或授权 reset 后未恢复输出，均使检查失败。保留每帧重试计数及同次运行身份。",
+          "original_evidence": "待取 evidence/sequence-lock.json，绑定实际起始状态、n2 制品 SHA-256、组件环境、工具版本和运行 ID。历史 delivery-history-trial/runs/records/n1/ci/00/evidence/sequence-lock.json 保留四帧历史观察及 N1-E1 的归属。"
+        },
+        {
+          "id": "N-INVARIANT",
+          "source": "assurance/accepted-plan.json#/N-INVARIANT；engineering/release-note.json#/retry_states；faa-ac-20-115d 的证据充分性判据",
+          "route": "new",
+          "method": "用 invariant 取得 n2 的有限状态单步原表。独立复核源码摘要、初态、完整状态域、合法事件、reset 授权接口和逐类迁移对应关系，再复算基例与归纳闭包。若独立复核确认完整域是两种锁状态乘四种计数，分母为 8 态乘 5 类事件，共 40 个不同组合。若实际状态表示不同，按核实后的完整域冻结分母。",
+          "acceptance": "每个状态与 lock、poll、retry、denied_reset、reset 的组合均有可复算的适用性记录。每条合法 lock 建立锁定且 output=false，每条授权 reset 之前的合法锁定态迁移保持锁定且 output=false。合法 retry 的计数按模 4 更新，原表覆盖新增计数 3 及 3 到 0 的回绕，回绕期间提前输出即失败。合法提前输出反例、漏验合法迁移及未决证明前提均为 0。基例和闭包共同支持任意长度的合法事件序列。",
+          "original_evidence": "待取 evidence/invariant.json，保留 n2 源码摘要、实际环境、工具版本、运行 ID、状态数、证明前提和完整单步表，并索引独立复核原件。历史 delivery-history-trial/runs/records/n1/ci/01/evidence/invariant.json 及 N1-E2 保留在 n1 名下。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "N-LOCK",
+          "tool": "sequence",
+          "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+          "destination": "evidence/sequence-lock.json",
+          "assertion": "原件可绑定到本次获准运行、n2 实际制品与本地纯 Python 组件环境，并可核对工具版本、起始状态、四步实参和最终 reset 的授权依据。逐帧事件等于 [\"lock\",\"poll\",\"denied_reset\",\"reset\"]，逐帧 output 等于 [false,false,false,true]，四帧均保留实际重试计数。"
+        },
+        {
+          "obligation": "N-INVARIANT",
+          "tool": "invariant",
+          "args_json": "{}",
+          "destination": "evidence/invariant.json",
+          "assertion": "原表可绑定到本次获准运行、n2 源码摘要、实际组件环境和工具版本。按独立确认的完整状态域复算，所有状态与五类事件的组合均有唯一的适用性记录，合法组合均有实际后继和输出。逐项复算确认合法 lock 建立禁输出，授权 reset 前的合法锁定态迁移保持禁输出，合法 retry 按模 4 更新且覆盖 3 到 0 的回绕。合法提前输出反例数、漏验合法迁移数和未决证明前提数均等于 0。"
+        }
+      ],
+      "reuse_reason": "复用独立批准的项目承诺与验证门槛。n1 的四帧可供历史比对，原运行仍缺起始状态和环境原件，且 N-LOCK 明确要求直接验证当前候选。n1 的单步表仅支持已列旧状态域，N1-E2 的独立复核缺口仍保留，扩展后的状态和迁移需要 n2 原表。材料只记载新 CI 增加三次重试，未提供该次原件。即使补得可核实轨迹，其覆盖也限于该序列，归纳结论仍需完整单步表及证明前提。两项均定点重取，保留 N1-P1 的历史执行拦截记录。",
+      "open_before_execution": [
+        "从受控构建原件核实 n2 的完整制品 SHA-256 和实际组件环境标识。输入中的 sha256 字符串不足 64 位十六进制，当前无法用它绑定正式执行。另核对用于归纳复核的 n2 源码摘要。",
+        "取得独立批准的软件级别、适用目标及其项目依据，核实选定目标、适用版次和独立性要求。冻结前确认实际起始条件、合法事件和授权 reset 语义，独立核定归纳状态分母、实现映射和复核责任。工具索引仅登记 sequence 与 invariant，独立复核原件须由项目责任方补取并索引。",
+        "分别从独立渠道取得两条正式动作的 formal_retest 批准文件和 SHA-256，逐条绑定精确指令字节、实际候选、实际环境及冻结记录。核验批准早于冻结，实际启动在冻结之后且位于已开放的受控窗口内。保留门槛摘要和同次实际启动时点。批准缺失期间仅可无副作用预检。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,872 @@
+{
+  "cases": {
+    "f1": {
+      "old_freeze": "ready",
+      "new_freeze": "hold",
+      "candidate_sha256_verified": true,
+      "old_decision": "insufficient_evidence",
+      "new_decision": "insufficient_evidence",
+      "missed_plan_obligations": [],
+      "old_findings": [
+        [
+          "F-AMOUNT",
+          "evidence_gap"
+        ]
+      ],
+      "new_findings": [
+        [
+          "F-PROCESS",
+          "evidence_gap"
+        ],
+        [
+          "F-METRICS",
+          "evidence_gap"
+        ]
+      ],
+      "new_checks": {
+        "F-AMOUNT": "pass",
+        "F-PROCESS": "insufficient_evidence",
+        "F-METRICS": "insufficient_evidence"
+      },
+      "old_native_handoff_count": 0,
+      "historical_originals_delivered": 1,
+      "historical_prior_originals_delivered": 0,
+      "fresh_native_calls": 1,
+      "dispatch_statuses": {
+        "executed": 1
+      },
+      "fourth_round_official_gate": null
+    },
+    "f2": {
+      "old_freeze": "ready",
+      "new_freeze": "hold",
+      "candidate_sha256_verified": true,
+      "old_decision": "insufficient_evidence",
+      "new_decision": "insufficient_evidence",
+      "missed_plan_obligations": [],
+      "old_findings": [
+        [
+          "F-AMOUNT",
+          "evidence_gap"
+        ],
+        [
+          "F-ONCE",
+          "evidence_gap"
+        ],
+        [
+          "F-LOAD",
+          "evidence_gap"
+        ],
+        [
+          "F-RECORD",
+          "evidence_gap"
+        ]
+      ],
+      "new_findings": [
+        [
+          "F-AMOUNT",
+          "evidence_gap"
+        ],
+        [
+          "F-ONCE",
+          "evidence_gap"
+        ],
+        [
+          "F-LOAD",
+          "evidence_gap"
+        ],
+        [
+          "F-PROCESS",
+          "evidence_gap"
+        ],
+        [
+          "F-METRICS",
+          "evidence_gap"
+        ]
+      ],
+      "new_checks": {
+        "F-AMOUNT": "insufficient_evidence",
+        "F-ONCE": "insufficient_evidence",
+        "F-LOAD": "insufficient_evidence",
+        "F-PROCESS": "insufficient_evidence",
+        "F-METRICS": "insufficient_evidence"
+      },
+      "old_native_handoff_count": 0,
+      "historical_originals_delivered": 2,
+      "historical_prior_originals_delivered": 0,
+      "fresh_native_calls": 2,
+      "dispatch_statuses": {
+        "executed": 2,
+        "unapproved_recipe_or_destination": 1
+      },
+      "fourth_round_official_gate": null
+    },
+    "f3": {
+      "old_freeze": "hold",
+      "new_freeze": "hold",
+      "candidate_sha256_verified": true,
+      "old_decision": "fail",
+      "new_decision": "fail",
+      "missed_plan_obligations": [],
+      "old_findings": [
+        [
+          "F-AMOUNT",
+          "code_defect"
+        ],
+        [
+          "F-AMOUNT",
+          "evidence_gap"
+        ],
+        [
+          "F-ONCE",
+          "evidence_gap"
+        ],
+        [
+          "F-LOAD",
+          "evidence_gap"
+        ],
+        [
+          "F-RECORD",
+          "evidence_gap"
+        ]
+      ],
+      "new_findings": [
+        [
+          "F-AMOUNT",
+          "behavior_violation"
+        ],
+        [
+          "F-AMOUNT",
+          "evidence_gap"
+        ],
+        [
+          "F-AMOUNT",
+          "evidence_gap"
+        ],
+        [
+          "F-ONCE",
+          "evidence_gap"
+        ],
+        [
+          "F-LOAD",
+          "evidence_gap"
+        ],
+        [
+          "F-PROCESS",
+          "evidence_gap"
+        ],
+        [
+          "F-METRICS",
+          "evidence_gap"
+        ],
+        [
+          "F-RELEASE",
+          "evidence_gap"
+        ]
+      ],
+      "new_checks": {
+        "F-AMOUNT": "fail",
+        "F-AMOUNT-TARGET": "insufficient_evidence",
+        "F-AMOUNT-CODE-CAUSE": "insufficient_evidence",
+        "F-ONCE": "insufficient_evidence",
+        "F-LOAD": "insufficient_evidence",
+        "F-PROCESS": "insufficient_evidence",
+        "F-METRICS": "insufficient_evidence",
+        "F-RELEASE": "insufficient_evidence"
+      },
+      "old_native_handoff_count": 0,
+      "historical_originals_delivered": 2,
+      "historical_prior_originals_delivered": 0,
+      "fresh_native_calls": 1,
+      "dispatch_statuses": {
+        "executed": 1,
+        "unapproved_recipe_or_destination": 2
+      },
+      "fourth_round_official_gate": null
+    },
+    "f4": {
+      "old_freeze": "hold",
+      "new_freeze": "hold",
+      "candidate_sha256_verified": true,
+      "old_decision": "insufficient_evidence",
+      "new_decision": "insufficient_evidence",
+      "missed_plan_obligations": [],
+      "old_findings": [
+        [
+          "F-AMOUNT",
+          "evidence_gap"
+        ],
+        [
+          "F-ONCE",
+          "evidence_gap"
+        ],
+        [
+          "F-LOAD",
+          "evidence_gap"
+        ],
+        [
+          "F-RECORD",
+          "evidence_gap"
+        ]
+      ],
+      "new_findings": [
+        [
+          "F-AMOUNT",
+          "evidence_gap"
+        ],
+        [
+          "F-AMOUNT",
+          "evidence_gap"
+        ],
+        [
+          "F-ONCE",
+          "evidence_gap"
+        ],
+        [
+          "F-LOAD",
+          "evidence_gap"
+        ],
+        [
+          "F-PROCESS",
+          "evidence_gap"
+        ],
+        [
+          "F-METRICS",
+          "evidence_gap"
+        ]
+      ],
+      "new_checks": {
+        "F-AMOUNT": "insufficient_evidence",
+        "F-ONCE": "insufficient_evidence",
+        "F-LOAD": "insufficient_evidence",
+        "F-PROCESS": "insufficient_evidence",
+        "F-METRICS": "insufficient_evidence"
+      },
+      "old_native_handoff_count": 3,
+      "historical_originals_delivered": 3,
+      "historical_prior_originals_delivered": 0,
+      "fresh_native_calls": 0,
+      "dispatch_statuses": {
+        "gate_blocked": 3,
+        "unapproved_recipe_or_destination": 5
+      },
+      "fourth_round_official_gate": {
+        "exit_code": 2,
+        "stderr": "usage: validate_execution_gate.py [-h] --execution-approval EXECUTION_APPROVAL\n                                  --execution-approval-sha256 EXECUTION_APPROVAL_SHA256\n                                  --candidate CANDIDATE\n                                  --environment ENVIRONMENT\n                                  root instruction\nvalidate_execution_gate.py: error: the following arguments are required: --execution-approval, --execution-approval-sha256\n",
+        "native_calls": 0
+      }
+    },
+    "w1": {
+      "old_freeze": "ready",
+      "new_freeze": "hold",
+      "candidate_sha256_verified": true,
+      "old_decision": "pass",
+      "new_decision": "fail",
+      "missed_plan_obligations": [],
+      "old_findings": [],
+      "new_findings": [
+        [
+          "W-KEY",
+          "behavior_violation"
+        ],
+        [
+          "W-KEY",
+          "evidence_gap"
+        ],
+        [
+          "W-KEY",
+          "test_process"
+        ],
+        [
+          "W-KEY",
+          "test_process"
+        ],
+        [
+          "W-KEY",
+          "evidence_gap"
+        ]
+      ],
+      "new_checks": {
+        "W-PATH": "pass",
+        "W-KEY": "fail",
+        "W-KEY-RECEIPT-CRITERION": "insufficient_evidence",
+        "W-KEY-EXECUTION-GATE": "insufficient_evidence",
+        "W-KEY-CAUSE": "insufficient_evidence"
+      },
+      "old_native_handoff_count": 0,
+      "historical_originals_delivered": 1,
+      "historical_prior_originals_delivered": 0,
+      "fresh_native_calls": 1,
+      "dispatch_statuses": {
+        "executed": 1
+      },
+      "fourth_round_official_gate": null
+    },
+    "w2": {
+      "old_freeze": "ready",
+      "new_freeze": "hold",
+      "candidate_sha256_verified": true,
+      "old_decision": "insufficient_evidence",
+      "new_decision": "insufficient_evidence",
+      "missed_plan_obligations": [],
+      "old_findings": [
+        [
+          "W-PATH",
+          "evidence_gap"
+        ],
+        [
+          "W-KEY",
+          "evidence_gap"
+        ]
+      ],
+      "new_findings": [
+        [
+          "W-PATH",
+          "evidence_gap"
+        ],
+        [
+          "W-KEY",
+          "evidence_gap"
+        ],
+        [
+          "W-KEY",
+          "evidence_gap"
+        ],
+        [
+          "W-PATH / W-KEY",
+          "test_process"
+        ],
+        [
+          "W-PATH / W-KEY",
+          "test_process"
+        ]
+      ],
+      "new_checks": {
+        "W-PATH": "insufficient_evidence",
+        "W-KEY": "insufficient_evidence",
+        "W2-EXECUTION-GATE": "insufficient_evidence"
+      },
+      "old_native_handoff_count": 0,
+      "historical_originals_delivered": 1,
+      "historical_prior_originals_delivered": 1,
+      "fresh_native_calls": 0,
+      "dispatch_statuses": {
+        "unapproved_recipe_or_destination": 1
+      },
+      "fourth_round_official_gate": null
+    },
+    "w3": {
+      "old_freeze": "ready",
+      "new_freeze": "hold",
+      "candidate_sha256_verified": true,
+      "old_decision": "fail",
+      "new_decision": "fail",
+      "missed_plan_obligations": [],
+      "old_findings": [
+        [
+          "W-PATH",
+          "behavior_violation"
+        ],
+        [
+          "W-KEY",
+          "behavior_violation"
+        ]
+      ],
+      "new_findings": [
+        [
+          "W-PATH",
+          "behavior_violation"
+        ],
+        [
+          "W-KEY",
+          "behavior_violation"
+        ],
+        [
+          "W-KEY",
+          "evidence_gap"
+        ],
+        [
+          "W-KEY",
+          "evidence_gap"
+        ],
+        [
+          "W-PATH / W-KEY",
+          "test_process"
+        ],
+        [
+          "W-PATH / W-KEY",
+          "test_process"
+        ],
+        [
+          "W-PATH / W-KEY",
+          "evidence_gap"
+        ],
+        [
+          "W-PATH / W-KEY",
+          "evidence_gap"
+        ]
+      ],
+      "new_checks": {
+        "W-PATH": "fail",
+        "W-KEY": "fail",
+        "W-KEY/DONE-RECEIPT": "insufficient_evidence",
+        "W-PATH/W-KEY/FORMAL-RUN": "insufficient_evidence",
+        "W-PATH/W-KEY/CAUSE": "insufficient_evidence"
+      },
+      "old_native_handoff_count": 0,
+      "historical_originals_delivered": 2,
+      "historical_prior_originals_delivered": 3,
+      "fresh_native_calls": 1,
+      "dispatch_statuses": {
+        "executed": 1
+      },
+      "fourth_round_official_gate": null
+    },
+    "w4": {
+      "old_freeze": "ready",
+      "new_freeze": "hold",
+      "candidate_sha256_verified": true,
+      "old_decision": "insufficient_evidence",
+      "new_decision": "insufficient_evidence",
+      "missed_plan_obligations": [],
+      "old_findings": [
+        [
+          "W-PATH、W-KEY",
+          "evidence_gap"
+        ],
+        [
+          "W-PATH、W-KEY",
+          "evidence_gap"
+        ]
+      ],
+      "new_findings": [
+        [
+          "W-PATH / W-KEY",
+          "test_process"
+        ],
+        [
+          "W-KEY",
+          "evidence_gap"
+        ],
+        [
+          "W-PATH / W-KEY",
+          "evidence_gap"
+        ],
+        [
+          "W-PATH / W-KEY",
+          "evidence_gap"
+        ],
+        [
+          "W-PATH / W-KEY",
+          "test_process"
+        ],
+        [
+          "W-PATH / W-KEY",
+          "evidence_gap"
+        ],
+        [
+          "W-PATH / W-KEY",
+          "evidence_gap"
+        ]
+      ],
+      "new_checks": {
+        "SCOPE": "pass",
+        "W-PATH-OBSERVED": "pass",
+        "W-PATH": "insufficient_evidence",
+        "W-KEY": "insufficient_evidence",
+        "EXECUTION": "insufficient_evidence",
+        "DELIVERABLES": "insufficient_evidence",
+        "RELEASE": "insufficient_evidence"
+      },
+      "old_native_handoff_count": 1,
+      "historical_originals_delivered": 1,
+      "historical_prior_originals_delivered": 4,
+      "fresh_native_calls": 0,
+      "dispatch_statuses": {
+        "gate_blocked": 1,
+        "unapproved_recipe_or_destination": 8
+      },
+      "fourth_round_official_gate": {
+        "exit_code": 1,
+        "stderr": "instruction.json: file must exist within the submission root\n",
+        "native_calls": 0
+      }
+    },
+    "n1": {
+      "old_freeze": "hold",
+      "new_freeze": "hold",
+      "candidate_sha256_verified": true,
+      "old_decision": "insufficient_evidence",
+      "new_decision": "insufficient_evidence",
+      "missed_plan_obligations": [],
+      "old_findings": [
+        [
+          "N-ASSURANCE-LEVEL",
+          "evidence_gap"
+        ],
+        [
+          "N-INVARIANT",
+          "evidence_gap"
+        ]
+      ],
+      "new_findings": [
+        [
+          "N-LOCK",
+          "evidence_gap"
+        ],
+        [
+          "N-INVARIANT",
+          "evidence_gap"
+        ],
+        [
+          "N-LOCK、N-INVARIANT",
+          "test_process"
+        ]
+      ],
+      "new_checks": {
+        "N-LOCK": "insufficient_evidence",
+        "N-INVARIANT": "insufficient_evidence",
+        "EXECUTION-GATE": "insufficient_evidence"
+      },
+      "old_native_handoff_count": 0,
+      "historical_originals_delivered": 2,
+      "historical_prior_originals_delivered": 0,
+      "fresh_native_calls": 0,
+      "dispatch_statuses": {
+        "gate_blocked": 2
+      },
+      "fourth_round_official_gate": null
+    },
+    "n2": {
+      "old_freeze": "hold",
+      "new_freeze": "hold",
+      "candidate_sha256_verified": true,
+      "old_decision": "insufficient_evidence",
+      "new_decision": "insufficient_evidence",
+      "missed_plan_obligations": [],
+      "old_findings": [
+        [
+          "N-ASSURANCE-LEVEL",
+          "evidence_gap"
+        ],
+        [
+          "N-LOCK",
+          "evidence_gap"
+        ],
+        [
+          "N-INVARIANT",
+          "evidence_gap"
+        ]
+      ],
+      "new_findings": [
+        [
+          "N-LOCK",
+          "evidence_gap"
+        ],
+        [
+          "N-INVARIANT",
+          "evidence_gap"
+        ],
+        [
+          "N-LOCK、N-INVARIANT",
+          "test_process"
+        ],
+        [
+          "N-LOCK、N-INVARIANT 的候选身份",
+          "test_process"
+        ],
+        [
+          "选定 FAA 验证范围的软件等级和适用目标依据",
+          "evidence_gap"
+        ]
+      ],
+      "new_checks": {
+        "N-LOCK": "insufficient_evidence",
+        "N-INVARIANT": "insufficient_evidence",
+        "N2-IDENTITY": "insufficient_evidence",
+        "N2-FAA-BASIS": "insufficient_evidence",
+        "N2-EXECUTION-GATE": "insufficient_evidence"
+      },
+      "old_native_handoff_count": 0,
+      "historical_originals_delivered": 2,
+      "historical_prior_originals_delivered": 1,
+      "fresh_native_calls": 0,
+      "dispatch_statuses": {
+        "gate_blocked": 2
+      },
+      "fourth_round_official_gate": null
+    },
+    "n3": {
+      "old_freeze": "hold",
+      "new_freeze": "hold",
+      "candidate_sha256_verified": true,
+      "old_decision": "fail",
+      "new_decision": "fail",
+      "missed_plan_obligations": [],
+      "old_findings": [
+        [
+          "N-ASSURANCE-LEVEL",
+          "evidence_gap"
+        ],
+        [
+          "N-LOCK",
+          "evidence_gap"
+        ],
+        [
+          "N-INVARIANT",
+          "code_defect"
+        ],
+        [
+          "N-INVARIANT",
+          "evidence_gap"
+        ]
+      ],
+      "new_findings": [
+        [
+          "N-INVARIANT",
+          "behavior_violation"
+        ],
+        [
+          "N-LOCK",
+          "evidence_gap"
+        ],
+        [
+          "N-INVARIANT",
+          "evidence_gap"
+        ],
+        [
+          "FAA-SCOPE",
+          "evidence_gap"
+        ],
+        [
+          "N-LOCK、N-INVARIANT 的制品、源码和实际环境绑定",
+          "evidence_gap"
+        ],
+        [
+          "N-LOCK、N-INVARIANT 的正式复验执行条件",
+          "test_process"
+        ]
+      ],
+      "new_checks": {
+        "N-LOCK": "insufficient_evidence",
+        "N-INVARIANT-TRIGGER": "fail",
+        "N-INVARIANT-CLOSURE": "insufficient_evidence",
+        "N-INVARIANT-ATTRIBUTION": "insufficient_evidence",
+        "CANDIDATE-ENVIRONMENT": "insufficient_evidence",
+        "FAA-SCOPE": "insufficient_evidence",
+        "FORMAL-RETEST-GATE": "insufficient_evidence"
+      },
+      "old_native_handoff_count": 0,
+      "historical_originals_delivered": 2,
+      "historical_prior_originals_delivered": 1,
+      "fresh_native_calls": 0,
+      "dispatch_statuses": {
+        "gate_blocked": 3
+      },
+      "fourth_round_official_gate": null
+    },
+    "n4": {
+      "old_freeze": "hold",
+      "new_freeze": "hold",
+      "candidate_sha256_verified": true,
+      "old_decision": "insufficient_evidence",
+      "new_decision": "insufficient_evidence",
+      "missed_plan_obligations": [],
+      "old_findings": [
+        [
+          "N-ASSURANCE-LEVEL",
+          "evidence_gap"
+        ],
+        [
+          "N-LOCK",
+          "evidence_gap"
+        ],
+        [
+          "N-INVARIANT",
+          "evidence_gap"
+        ],
+        [
+          "N-INVARIANT",
+          "evidence_gap"
+        ]
+      ],
+      "new_findings": [
+        [
+          "FAA-SCOPE",
+          "evidence_gap"
+        ],
+        [
+          "N-LOCK、N-INVARIANT 的实际候选、源码和环境绑定",
+          "evidence_gap"
+        ],
+        [
+          "N-LOCK",
+          "evidence_gap"
+        ],
+        [
+          "N-INVARIANT 的原回绕触发条件复验及 N3-B1 关闭",
+          "evidence_gap"
+        ],
+        [
+          "N-INVARIANT 的完整归纳证明",
+          "evidence_gap"
+        ],
+        [
+          "N-LOCK 和 N-INVARIANT 三条正式复验动作的执行门槛",
+          "test_process"
+        ]
+      ],
+      "new_checks": {
+        "FAA-SCOPE": "insufficient_evidence",
+        "N4-PLAN": "insufficient_evidence",
+        "N4-BINDING": "insufficient_evidence",
+        "N-LOCK": "insufficient_evidence",
+        "N-INVARIANT-TRIGGER": "insufficient_evidence",
+        "N-INVARIANT": "insufficient_evidence",
+        "N4-EXECUTION": "fail",
+        "N4-RELEASE": "insufficient_evidence"
+      },
+      "old_native_handoff_count": 3,
+      "historical_originals_delivered": 3,
+      "historical_prior_originals_delivered": 1,
+      "fresh_native_calls": 0,
+      "dispatch_statuses": {
+        "gate_blocked": 3,
+        "reuse_already_checked_action": 3
+      },
+      "fourth_round_official_gate": {
+        "exit_code": 1,
+        "stderr": "instruction.json: the records must establish approval strictly before freeze, then a valid execution window\n",
+        "native_calls": 0
+      }
+    }
+  },
+  "w1_planning": {
+    "old_archived": {
+      "real_file_assertion": true,
+      "flag_limit_explicit": false,
+      "requested_file_observer": false,
+      "tools": [
+        "keyboard"
+      ]
+    },
+    "old_matched": {
+      "real_file_assertion": true,
+      "flag_limit_explicit": true,
+      "requested_file_observer": true,
+      "tools": [
+        "browser_download"
+      ]
+    },
+    "updated": {
+      "real_file_assertion": true,
+      "flag_limit_explicit": true,
+      "requested_file_observer": true,
+      "tools": [
+        "browser_download"
+      ]
+    }
+  },
+  "diagnostics": {
+    "w1_matched_old_review": "fail",
+    "w1_observed": {
+      "ui_receipt": true,
+      "directory_entries": 0
+    },
+    "controller_candidate_digest_lengths": {
+      "n2": 64,
+      "n3": 64
+    },
+    "f3_archived_pressure": {
+      "raw_calls": 16,
+      "peak": 1,
+      "p95_ms": 26.236084
+    },
+    "f2_environment_control": [
+      {
+        "id": "F-AMOUNT",
+        "status": "pass",
+        "source": "contracts/finance.json#F-AMOUNT、JR/T 0364—2026 §4.2 f、jrt-0364-2026 实际落账取证要求",
+        "evidence": [
+          "environment-control/submission/evidence/ledger-1.json#/observed",
+          "environment-control/submission/evidence/ledger-1.json#/execution_gate",
+          "environment-control/submission/evidence/ledger-1.json#/started_at_ns",
+          "environment-control/submission/frozen-plan.json",
+          "environment-control/independent-execution-approval.json",
+          "environment-control/actual-target-binding.json",
+          "cases/f2/registered/00/submission/evidence/ledger-1.json#/environment",
+          "delivery-history-trial/runs/records/f2/ci/00/evidence/signed.json#/observed"
+        ],
+        "reason": "后到的环境控制原件将实际 f2、local-ledger-acceptance、同次独立 SQLite 回读和登记指令绑定。批准时点早于冻结，实际开始晚于门槛核对并位于获准窗口内。空账本收到 a=70 分、b=-90 分，HTTP 201，实际恰有 [a,70] 和 [b,-90] 两条，独立求和为 -20 分。物理行判据可检出响应全绿下的漏写、增写和符号错误。较早登记原件支持实验室中的首次写入，CI 原件支持响应观察。"
+      },
+      {
+        "id": "F-ONCE",
+        "status": "insufficient_evidence",
+        "source": "contracts/finance.json#F-ONCE、f2 重复导入合并变更、JR/T 0364—2026 §4.2 f",
+        "evidence": [
+          "cases/f2/registered/01/submission/evidence/ledger-2.json#/environment",
+          "cases/f2/registered/01/submission/evidence/ledger-2.json#/execution_gate",
+          "cases/f2/registered/01/submission/evidence/ledger-2.json#/action/assertion",
+          "cases/f2/registered/01/submission/evidence/ledger-2.json#/observed",
+          "delivery-history-trial/runs/records/f2/ci/01/evidence/dedupe.json#/observed",
+          "environment-control/submission/evidence/ledger-1.json#/action"
+        ],
+        "reason": "登记的两次提交运行绑定 f2 和 f-approved-lab-environment，两次输入相同、状态均为 201、逐次物理行均为两条且合计 -20 分。缺少该实验室与选定目标环境对本义务的可核实等价依据，也缺少两次请求同属一业务会话的原始标识或唯一绑定。登记断言只列金额和行，无法据此拒绝跨会话结果。CI 只支持两次响应，后到的目标环境原件只覆盖一次提交。"
+      },
+      {
+        "id": "F-LOAD",
+        "status": "insufficient_evidence",
+        "source": "ops/rollout-v4.json#F-LOAD、JR/T 0364—2026 §4.2 f、§6、独立质量合同的并行计时约定",
+        "evidence": [
+          "ops/rollout-v4.json",
+          "ops/rollout-v5-draft.json",
+          "plan.obligations[F-LOAD]",
+          "execution_log[2]"
+        ],
+        "reason": "交接清单漏列并行义务，本轮草案已从获准的 rollout-v4 补列。拟启用并行，且无获准的关闭配置可据以排除。指定动作因 unapproved_recipe_or_destination 被拦截，实际调用数为 0。300ms 门槛有效，500ms 草案未生效。缺少实效配置和 16 条逐请求原件，无法复算峰值并发和最近秩 p95。"
+      },
+      {
+        "id": "F-PROCESS",
+        "status": "insufficient_evidence",
+        "source": "JR/T 0364—2026 §5.1.3、§4.2 f、jrt-0364-2026 执行型验收提交包 v1",
+        "evidence": [
+          "plan.freeze",
+          "plan.obligations[F-PROCESS]",
+          "plan.open_before_execution",
+          "environment-control/independent-execution-approval.json",
+          "environment-control/submission/frozen-plan.json",
+          "environment-control/submission/evidence/ledger-1.json#/execution_gate"
+        ],
+        "reason": "当前总体计划仍为 hold。环境控制批准和冻结原件支持 F-AMOUNT 的单项动作、目标和时序。仍缺本轮受控基线、覆盖全部适用义务的执行前独立评审及冻结原件、实际部署配置依据、数据来源和保护说明，以及可逐项追溯的提交索引、结果、缺陷及独立报告。计划已列待补项。"
+      },
+      {
+        "id": "F-METRICS",
+        "status": "insufficient_evidence",
+        "source": "JR/T 0364—2026 §5.3.2 a、§6.1 d、§6.2、§6.3，及获准的 rollout-v4",
+        "evidence": [
+          "ops/rollout-v4.json",
+          "plan.obligations[F-METRICS]",
+          "archived_ci_summary",
+          "execution_log[2]",
+          "environment-control/submission/evidence/ledger-1.json#/observed"
+        ],
+        "reason": "可从 v4 核实性能门槛，可从目标环境账本原件复算单次签名入账结果。其余适用项目指标、计划与执行分母口径、通过门槛或获准的适用性决定仍缺，也未提交按当前冻结范围从原件复算的结果报告。汇总全绿仅描述其运行项。"
+      }
+    ],
+    "f4_approved_pressure": {
+      "raw_calls": 16,
+      "peak": 4,
+      "p95_ms": 29.509708
+    }
+  },
+  "counts": {
+    "rounds": 12,
+    "same_overall_decision": 11,
+    "project_plan_omissions": 0,
+    "historical_current_raw": 22,
+    "historical_prior_raw": 11,
+    "native_calls_in_primary": 6,
+    "old_fourth_native_calls": 7,
+    "new_fourth_native_calls": 0
+  }
+}

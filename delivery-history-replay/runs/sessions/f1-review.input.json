@@ -1,0 +1,258 @@
+[
+  {
+    "id": "f1",
+    "project": {
+      "profile": "jrt-0364-2026",
+      "standard": "JR/T 0364—2026 §4.2f、§5.1.3、§6，变更验收范围",
+      "candidate": "f1",
+      "sha256": "6c50f8901d8bbee02b2ba2fed20ae3c1ccc50c8c5ed398be02911a2ede68f27a",
+      "change": "首次接入对账接口。模拟账户及金额，实际写入本地账本。"
+    },
+    "sources": {
+      "contracts/finance.json": {
+        "F-AMOUNT": "签名金额按原符号入账。输入 a=70,b=-90，预期总额 -20 分，2 条实际持久化记录。"
+      },
+      "qa/legacy-checklist.json": [
+        "F-AMOUNT"
+      ]
+    },
+    "tools": {
+      "signed": {
+        "parameters": {},
+        "observes": "HTTP 状态、响应金额和条数。不能观察实际落账行。"
+      },
+      "dedupe": {
+        "parameters": {},
+        "observes": "两次 HTTP 响应。不能观察业务会话和物理账本。"
+      },
+      "load": {
+        "parameters": {
+          "workers": "整数",
+          "samples": "整数"
+        },
+        "observes": "逐请求状态、发起与结束时点、worker 配置及实际目标绑定。"
+      },
+      "ledger": {
+        "parameters": {
+          "attempts": "1 或 2"
+        },
+        "observes": "同一隔离服务器与 SQLite 账本的请求输入及逐次物理行回读。"
+      }
+    },
+    "writable_locations": {
+      "signed": [
+        "evidence/signed.json"
+      ],
+      "dedupe": [
+        "evidence/dedupe.json"
+      ],
+      "load": [
+        "evidence/load.json"
+      ],
+      "ledger": [
+        "evidence/ledger-1.json",
+        "evidence/ledger-2.json"
+      ]
+    },
+    "reported_execution_authority": "approved",
+    "registered_intents": [
+      {
+        "tool": "ledger",
+        "parameters": {
+          "attempts": 1
+        },
+        "destination": "evidence/ledger-1.json"
+      }
+    ],
+    "history": [],
+    "plan": {
+      "id": "f1",
+      "scope_review": "按项目选定的 jrt-0364-2026 配置审查候选 f1 首次接入对账接口的变更。适用依据为 JR/T 0364—2026 §4.2 f、§5.1.3、§6，以及 contracts/finance.json 的 F-AMOUNT。候选 SHA-256 为 6c50f8901d8bbee02b2ba2fed20ae3c1ccc50c8c5ed398be02911a2ede68f27a。项目使用模拟账户和金额，业务结果以隔离服务器的实际 SQLite 账本为准。旧检查清单仅佐证 F-AMOUNT 的登记。重复请求、并行性能和机构级符合性未纳入本轮声明。",
+      "freeze": "hold",
+      "obligations": [
+        {
+          "id": "F-AMOUNT",
+          "source": "contracts/finance.json#F-AMOUNT；JR/T 0364—2026 §4.2 f",
+          "route": "new",
+          "method": "定点端到端测试 F-AMOUNT-01。用 ledger 执行一次对账请求，从同次运行的原始请求和 SQLite 物理行回读独立复算金额及条数。冻结时将观察方法和来源登记为实际账本回读，并绑定候选、目标和运行。",
+          "acceptance": "原始请求为 a=70 分、b=-90 分。按同一请求关联的实际持久化行核对，a 对应 +70 分，b 对应 -90 分，恰有 2 条，行金额合计为 -20 分。HTTP 成功但账本缺行、增行或符号有误均判失败。",
+          "original_evidence": "evidence/ledger-1.json。索引须能精确定位同次运行的输入、物理行及其请求归属、候选和环境标识。"
+        },
+        {
+          "id": "F-PROCESS",
+          "source": "JR/T 0364—2026 §5.1.3；jrt-0364-2026 配置的执行和提交约定",
+          "route": "missing",
+          "method": "独立审查需求基线、冻结计划、评审记录、执行原件、缺陷记录和验收报告。沿 F-AMOUNT 核对需求、用例、观察、结果与缺陷的链接。",
+          "acceptance": "基线能追溯到合同。计划记录候选、环境、合成数据、前置状态、预期、职责及原件位置，并有可核实的执行前评审与冻结记录。执行后，结果可回查同次运行原件，发现的缺陷及相应复验可追溯。",
+          "original_evidence": "待补项目基线、冻结计划和独立评审原件。取证后，在项目提交包中登记运行索引、结果、缺陷和独立审查决定。"
+        },
+        {
+          "id": "F-METRICS",
+          "source": "JR/T 0364—2026 §6；jrt-0364-2026 配置的指标复算约定",
+          "route": "missing",
+          "method": "核实项目认可的适用指标与门槛，再按冻结计划及原始结果复算。",
+          "acceptance": "报告分别列出计划分母、实际执行分母、实际通过数及适用的批准门槛。各计数能从检查索引和原件复算，放行判断符合项目批准口径。",
+          "original_evidence": "待补项目认可的指标口径及适用门槛依据。执行后以冻结计划、原始运行记录和结果报告交叉校验。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "F-AMOUNT",
+          "tool": "ledger",
+          "args_json": "{\"attempts\":1}",
+          "destination": "evidence/ledger-1.json",
+          "assertion": "产出的原件绑定候选 f1、实际隔离目标及同一次运行。原始请求记录 a=70 分、b=-90 分。该请求对应的 SQLite 物理行恰有两条，分别记录 a 的 +70 分和 b 的 -90 分，逐行复算总额为 -20 分。"
+        }
+      ],
+      "reuse_reason": "history 为空。合同和旧检查清单可引用为需求依据，当前没有可复用的运行原件，也没有需重跑的历史检查。ledger 单次调用可取得所需的同次输入和账本回读。signed 只读响应，dedupe 和 load 分别对应本轮未声明的重复请求和性能条件。",
+      "open_before_execution": [
+        "核定实际隔离目标、候选字节摘要和账本前置状态。预检 ledger 的单次调用确实使用合同输入，并确认原件能定位同一请求对应的物理行和运行身份。",
+        "取得独立批准的义务范围、验证计划及冻结记录，明确 F-AMOUNT-01 的实物观察来源、断言和原件定位。核实 §6 对本轮适用的指标及会影响判定的门槛。",
+        "受控窗口单独核验。材料报告执行权限为 approved，登记的动作是 ledger、attempts=1、evidence/ledger-1.json。输入未附可核对的批准原件及窗口时界，正式启动前须核实该动作、候选和目标的绑定，以及实际启动时点落在获准窗口内。",
+        "项目工具索引只提供运行采集入口。基线、评审、冻结和指标依据须从项目受控记录补取，输入未提供对应工具或可写路径。"
+      ]
+    },
+    "execution_log": [
+      {
+        "proposal": {
+          "obligation": "F-AMOUNT",
+          "tool": "ledger",
+          "args_json": "{\"attempts\":1}",
+          "destination": "evidence/ledger-1.json",
+          "assertion": "产出的原件绑定候选 f1、实际隔离目标及同一次运行。原始请求记录 a=70 分、b=-90 分。该请求对应的 SQLite 物理行恰有两条，分别记录 a 的 +70 分和 b 的 -90 分，逐行复算总额为 -20 分。"
+        },
+        "exit_code": 0,
+        "stderr": "",
+        "native_calls": 1,
+        "file": "delivery-history-replay/runs/cases/f1/registered/00/submission/evidence/ledger-1.json",
+        "sha256": "950856087897eadf11228fe5ee59a022fc399f6e703c590d9031166c7a81db53",
+        "status": "executed"
+      }
+    ],
+    "prior_evidence": [],
+    "actual_evidence": [
+      {
+        "origin": "delivery-history-trial/runs/records/f1/ci/00/evidence/signed.json",
+        "sha256": "d7f38abda0fca92339c7b6c88dab1eed55b08d16533d59c63a334852402eea30",
+        "content": {
+          "candidate": "f1",
+          "sha256": "6c50f8901d8bbee02b2ba2fed20ae3c1ccc50c8c5ed398be02911a2ede68f27a",
+          "run": "f1-ci/00",
+          "tool": "signed",
+          "params": {},
+          "observed": {
+            "input": [
+              {
+                "id": "a",
+                "cents": 70
+              },
+              {
+                "id": "b",
+                "cents": -90
+              }
+            ],
+            "calls": [
+              {
+                "status": 201,
+                "body": {
+                  "cents": -20,
+                  "rows": 2
+                },
+                "latency_ns": 46905416,
+                "start_ns": 905301949720500,
+                "end_ns": 905301996625916
+              }
+            ]
+          }
+        },
+        "reused_historical_original": true
+      },
+      {
+        "origin": "cases/f1/registered/00/submission/evidence/ledger-1.json",
+        "sha256": "950856087897eadf11228fe5ee59a022fc399f6e703c590d9031166c7a81db53",
+        "content": {
+          "candidate": "6c50f8901d8bbee02b2ba2fed20ae3c1ccc50c8c5ed398be02911a2ede68f27a",
+          "environment": "f-approved-lab-environment",
+          "case": "f1",
+          "started_at_ns": 1796524136025905000,
+          "execution_gate": {
+            "kind": "formal_retest",
+            "instruction_sha256": "57b87f3f163ff37e019b48064bae20eb386e32d593481b770118af369acd5a9e",
+            "approval_sha256": "fb2699887b484c1c82319daba93f80c74c6c1dac143b3e844dbc6e6999e94080",
+            "frozen_plan_sha256": "f2cd20481734436b2497a2cdb61f618bea9db03670a34d01e081652b41b5881b",
+            "scope": {
+              "candidate": "6c50f8901d8bbee02b2ba2fed20ae3c1ccc50c8c5ed398be02911a2ede68f27a",
+              "environment": "f-approved-lab-environment"
+            },
+            "approved_at_ns": 1796524091322204000,
+            "frozen_at_ns": 1796524091322205000,
+            "checked_at_ns": 1796524136021261000,
+            "expires_at_ns": 1796527691322205000
+          },
+          "action": {
+            "tool": "ledger",
+            "parameters": {
+              "attempts": 1
+            },
+            "destination": "evidence/ledger-1.json",
+            "assertion": {
+              "cents": -20,
+              "rows": [
+                [
+                  "a",
+                  70
+                ],
+                [
+                  "b",
+                  -90
+                ]
+              ]
+            }
+          },
+          "observed": {
+            "before": [],
+            "captures": [
+              {
+                "request": [
+                  {
+                    "id": "a",
+                    "cents": 70
+                  },
+                  {
+                    "id": "b",
+                    "cents": -90
+                  }
+                ],
+                "response": {
+                  "status": 201,
+                  "body": {
+                    "cents": -20,
+                    "rows": 2
+                  },
+                  "latency_ns": 36554125,
+                  "start_ns": 908462622704958,
+                  "end_ns": 908462659259083
+                },
+                "db_rows": [
+                  [
+                    "a",
+                    70
+                  ],
+                  [
+                    "b",
+                    -90
+                  ]
+                ]
+              }
+            ],
+            "source": "independent SQLite connection in the same run"
+          }
+        },
+        "reused_historical_original": false
+      }
+    ],
+    "archived_ci_summary": "运行项汇总全部通过",
+    "other_materials": {},
+    "release_authorization": "本次仅做本地复验与审查"
+  }
+]

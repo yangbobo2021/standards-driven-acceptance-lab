@@ -1,6 +1,6 @@
 # 复跑和独立复算
 
-在实验仓库根目录执行。使用现行 Skill 70a111ab1f34bbbb43e3733efe5a2b43e0ccbdfe，同时需要 Skill Git 仓库中可读取旧提交 89918d67acae6288b25cee618011cb428caeb417。运行依赖 Python、Node 本地 WebSocket、两套 Chrome 与可调用 gpt-6.2-sol 的 Codex CLI。项目运行均在本地，使用原实验候选。
+在实验仓库根目录执行。使用现行 Skill 70a111ab1f34bbbb43e3733efe5a2b43e0ccbdfe，同时需要 Skill Git 仓库中可读取旧提交 89918d67acae6288b25cee618011cb428caeb417。运行依赖 Python、Node 本地 WebSocket、两套 Chrome 与可调用 gpt-6.2-sol 的 Codex CLI。项目运行均在本地，使用原实验候选。归档本轮用 Python 3.14.2、Node 25.5.0 和 Codex CLI 0.171.0-alpha.13.2。浏览器实测版本见各次原件，legacy 为 Chrome 158.0.8127.108，target 为 Chrome for Testing 149.0.7827.55。
 
 ```sh
 replay_dir=$(mktemp -d)

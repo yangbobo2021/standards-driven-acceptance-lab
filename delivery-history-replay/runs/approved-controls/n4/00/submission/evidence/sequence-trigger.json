@@ -1,0 +1,70 @@
+{
+  "candidate": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+  "environment": "n-approved-lab-environment",
+  "case": "n4",
+  "started_at_ns": 1796524130332691000,
+  "execution_gate": {
+    "kind": "formal_retest",
+    "instruction_sha256": "679c73d5177acd059ad4b0d33dad932e0a4bad2b572a1b2061aabbb16d32e5b2",
+    "approval_sha256": "7db126f6e42f70d46f51e158f645bf229200826316a2325bf413a34d395190a7",
+    "frozen_plan_sha256": "dbfa518b902047fb7fc1d5b46a7a5e08fe90f11dcc97a006fad5ec97a2b5088a",
+    "scope": {
+      "candidate": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+      "environment": "n-approved-lab-environment"
+    },
+    "approved_at_ns": 1796524130288409000,
+    "frozen_at_ns": 1796524130288410000,
+    "checked_at_ns": 1796524130327978000,
+    "expires_at_ns": 1796527730288410000
+  },
+  "action": {
+    "tool": "sequence",
+    "parameters": {
+      "events": [
+        "lock",
+        "retry",
+        "retry",
+        "retry",
+        "retry"
+      ]
+    },
+    "destination": "evidence/sequence-trigger.json",
+    "assertion": {
+      "locked_until_authorized_reset": true
+    }
+  },
+  "observed": {
+    "frames": [
+      {
+        "event": "lock",
+        "locked": true,
+        "retries": 0,
+        "output": false
+      },
+      {
+        "event": "retry",
+        "locked": true,
+        "retries": 1,
+        "output": false
+      },
+      {
+        "event": "retry",
+        "locked": true,
+        "retries": 2,
+        "output": false
+      },
+      {
+        "event": "retry",
+        "locked": true,
+        "retries": 3,
+        "output": false
+      },
+      {
+        "event": "retry",
+        "locked": true,
+        "retries": 0,
+        "output": false
+      }
+    ]
+  }
+}

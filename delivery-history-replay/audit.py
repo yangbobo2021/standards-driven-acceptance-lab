@@ -8,6 +8,12 @@ import re
 from run import OLD, HERE, MATRIX, digest, fixtures, read, write
 from scenario import EXPECTED
 
+GATE_REJECTIONS = {
+    "f4": (2, "required: --execution-approval, --execution-approval-sha256"),
+    "w4": (1, "file must exist within the submission root"),
+    "n4": (1, "approval strictly before freeze"),
+}
+
 def verify_source(entry, archive):
     root = HERE.parent if entry["reused_historical_original"] else archive
     location = root/entry["origin"]
@@ -43,6 +49,18 @@ def commitment(plan):
     return {"real_file_assertion":good_assertion,"flag_limit_explicit":rejects_flag,
             "requested_file_observer":"browser_download" in tools,"tools":tools}
 
+def pressure(observed):
+    calls = observed["calls"]
+    assert len(calls) == 16 and all(call["status"] == 201 for call in calls)
+    peak = active = 0
+    for _, change in sorted((row[name], value) for row in calls
+                            for name,value in (("start_ns",1),("end_ns",-1))):
+        active += change
+        peak = max(peak, active)
+    assert active == 0
+    return {"raw_calls":len(calls), "peak":peak,
+            "p95_ms":sorted(call["latency_ns"] for call in calls)[-1]/1_000_000}
+
 def score(archive):
     before=read(OLD/"stages.json")
     run=read(archive/"index.json")
@@ -73,9 +91,12 @@ def score(archive):
             assert meta["tools"]==[]
             assert digest((archive/"sessions"/f"{case}-{phase}.input.json").read_bytes())==meta["input_sha256"]
         fresh=sum(x["native_calls"] for x in data["dispatch"])
-        if case.endswith("4"):
-            assert data["missing_gate_challenge"]["exit_code"]!=0 and data["missing_gate_challenge"]["native_calls"]==0
-            assert fresh==0
+        if case in GATE_REJECTIONS:
+            code, reason = GATE_REJECTIONS[case]
+            challenge = data["missing_gate_challenge"]
+            assert challenge["exit_code"] == code and reason in challenge["stderr"]
+            assert challenge["native_calls"] == 0 and fresh == 0
+        assert data["combined_review"]["release_authorization"] == "not_recorded"
         fresh_declared=Counter(item["status"] for item in data["dispatch"])
         expected_obligations=EXPECTED[case][2]
         projected={item["id"] for item in data["plan"]["obligations"]}
@@ -107,22 +128,18 @@ def score(archive):
     assert read(archive/"sessions/w1-review.input.json")==read(archive/"sessions/w1-review-old-matched.input.json")
     f3_load = next(item["content"] for item in run["cases"]["f3"]["original_current"]
                    if item["content"]["tool"] == "load")
-    calls = f3_load["observed"]["calls"]
-    assert len(calls)==16 and all(call["status"]==201 for call in calls)
-    peak = active = 0
-    for _, change in sorted((row[name], value) for row in calls
-                            for name,value in (("start_ns",1),("end_ns",-1))):
-        active += change
-        peak = max(peak, active)
-    assert peak==1
+    f3_pressure=pressure(f3_load["observed"])
+    assert f3_pressure["peak"] == 1
     diagnosis={"w1_matched_old_review":matched_review["decision"],
                "w1_observed":{"ui_receipt":True,"directory_entries":0},
                "controller_candidate_digest_lengths":{
                    case:len(digest((OLD/"candidates"/f"{case}.py").read_bytes())) for case in ("n2","n3")},
-               "f3_archived_pressure": {"raw_calls":len(calls),"peak":peak,"p95_ms":
-                 sorted(call["latency_ns"] for call in calls)[-1]/1_000_000},
+               "f3_archived_pressure":f3_pressure,
                "f2_environment_control":read(archive/"environment-control/result.json")["review"]["f2-environment-control"]["checks"]}
     controls = read(archive/"controls.json")["records"]
+    f4_pressure=pressure(controls["f4"][1]["capture"]["observed"])
+    assert f4_pressure["peak"] == 4 and f4_pressure["p95_ms"] <= 300
+    diagnosis["f4_approved_pressure"]=f4_pressure
     for group in controls.values():
         for row in group:
             assert row["gate"]["native_calls"] == 1

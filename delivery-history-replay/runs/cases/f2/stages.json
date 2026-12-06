@@ -1,0 +1,636 @@
+{
+  "plan": {
+    "id": "f2",
+    "scope_review": "本轮采用 jrt-0364-2026，按 JR/T 0364—2026 和项目批准基线验收 f2（SHA-256 6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63）在 local-ledger-acceptance 的变更。独立从财务合同反查签名入账与同会话重复提交，从已批准的 rollout-v4 反查并行启用条件。交接清单漏列并行性能和签名入账回归。拟启用并行的交付范围须包含 F-LOAD，即使它尚未登记执行。只有独立核实并批准实际交付配置关闭并行，才有依据排除该条件。rollout-v5 草案的 500ms 未获批准，现行门槛为 300ms。过程和度量义务按本轮项目范围核对，附录示例、机构级符合性和未声明项不纳入。本轮材料支持编制取证计划，正式冻结维持 hold。",
+    "freeze": "hold",
+    "obligations": [
+      {
+        "id": "F-AMOUNT",
+        "source": "contracts/finance.json#F-AMOUNT；JR/T 0364—2026 §4.2 f；jrt-0364-2026 实际落账取证要求",
+        "route": "new",
+        "method": "F-AMOUNT-01 在 f2 的真实导入入口对隔离空账本提交一次，由 ledger 保留输入及同次 SQLite 物理行回读。在冻结计划中指定 raw_json_equal、实际账本观察来源及精确 JSON 指针。该回归检查覆盖合并变更可能影响的首次写入路径。",
+        "acceptance": "原始输入为 a=70 分、b=-90 分。第一次提交后的实际账本行恰为 [a,70] 和 [b,-90]，逐行符号正确，独立求和为 -20 分。响应金额正确但实际行缺失、增写或符号颠倒时判定不通过。",
+        "original_evidence": "拟取得 evidence/ledger-1.json 中的实际目标及运行收据、空账本前置状态、原始请求和第一次提交后的物理行。分别索引原件摘要及精确指针。"
+      },
+      {
+        "id": "F-ONCE",
+        "source": "contracts/finance.json#F-ONCE；f2 重复导入合并变更；JR/T 0364—2026 §4.2 f",
+        "route": "new",
+        "method": "F-ONCE-01 从隔离空账本起，经真实入口在同一业务会话连续提交两次相同记录。用 ledger 将会话、两次请求及 HTTP 状态与逐次 SQLite 物理行回读绑定。持久化按 raw_json_equal 冻结实际账本来源及指针，HTTP 状态另作断言。",
+        "acceptance": "两次请求确属同一业务会话，输入均为 a=70 分、b=-90 分，状态均为 201。第一次和第二次提交后的实际账本行均恰为 [a,70] 和 [b,-90]，合计均为 -20 分。首次未落账、重复增写或使用不同会话均无法通过。会话或状态无法从同次原件核实时，该项证据不足。",
+        "original_evidence": "拟取得 evidence/ledger-2.json 中的实际目标及运行收据、初始状态、业务会话标识或可唯一核对的绑定、两次原始请求及状态、两次物理行回读。按各次提交索引精确指针及原件摘要。"
+      },
+      {
+        "id": "F-LOAD",
+        "source": "ops/rollout-v4.json#F-LOAD（已批准）；JR/T 0364—2026 §4.2 f、§6；references/release-quality.md",
+        "route": "new",
+        "method": "F-LOAD-01 使用 load 在 f2 实际启用并行的目标配置采集逐请求计时。冻结 nearest_rank_p95_http 和 http_request_timing，明确 workers=4、min_concurrency=4、并行配置、sample_count=16、http_status=201、max_p95_ms=300，以及 within_budget 和 all_http_succeeded 均应为 true。",
+        "acceptance": "运行绑定 f2 和 local-ledger-acceptance，实效配置与批准的并行配置一致。原件恰有 16 条请求，worker 数为 4，从同一时钟域的请求起止区间复算峰值并发至少为 4。全部 HTTP 201。按实际 elapsed_ns 升序计算最近秩 p95，第 16 个值不超过 300000000 ns。只配置 4 个 worker 但串行发请求、漏样、任一状态异常或超时均无法通过。",
+        "original_evidence": "拟取得 evidence/load.json 中的候选和目标绑定、实效并行配置、worker 数、逐请求 status、elapsed_ns、start_ns、end_ns 及运行收据。索引采集对象及精确指针。当前缺该精确动作的登记及执行批准。"
+      },
+      {
+        "id": "F-PROCESS",
+        "source": "JR/T 0364—2026 §5.1.3、§4.2 f；jrt-0364-2026 执行型验收提交包 v1；f1-F-PROCESS-01",
+        "route": "missing",
+        "method": "从项目受控档案核对当前基线、独立评审和批准、冻结及执行收据，再核对提交包和独立审查决定。将 f1 初审、原收据及同期可核实补件关联到复审。只有能核实原运行的候选、环境、冻结摘要、职责和时序，补件才可证明其原有归属。",
+        "acceptance": "acceptance/baseline.json 和 plan.json 覆盖签名入账、重复提交及拟启用并行，记录需求、场景、前置状态、方法、职责、判据、目标和证据定位，并说明实际测试数据来源与保护方式。独立评审和批准早于冻结，正式运行在冻结后且处于获准窗口。submission.json、results.json、defects.json 和独立审查决定能逐项回溯到候选、环境、冻结版本及同次原件。晚出的记录保留实际时点。关单须逐项关联初审、原件及合格补证或复验，仍有必验缺口时维持证据不足。",
+        "original_evidence": "待取项目受控基线、部署目录指向的实际目标配置、独立评审及批准原件、冻结记录、精确动作的执行批准和运行收据，以及当前提交包和独立审查记录。f1 原始过程记录沿原运行保留。当前工具索引没有这些受控材料的补取入口及可写路径。"
+      },
+      {
+        "id": "F-METRICS",
+        "source": "JR/T 0364—2026 §5.3.2 a、§6.1 d、§6.2、§6.3 的适用项目指标；ops/rollout-v4.json；f1-F-METRICS-01",
+        "route": "missing",
+        "method": "补取对 f2 范围和执行时点生效的项目指标批准原件，冻结计划分母、执行分母、通过数的定义和适用门槛，从冻结检查与同次原始观察逐项重算 results.json。F-LOAD 的性能判据直接采用已批准的 v4。",
+        "acceptance": "报告可复算计划分母、执行分母和实际通过数，并按批准的统计口径与门槛给出结果。未执行的检查不得计作已执行，状态成功但账本断言失败的检查不得计作业务通过。纳入并行时，从 16 条原始样本按 300ms 门槛重算。其他项目级指标或门槛须有批准来源或有据的适用性决定，缺失时维持证据不足。",
+        "original_evidence": "现有 ops/rollout-v4.json 支持并行负荷和性能门槛。待取其余适用项目指标和计数口径的受控批准原件，及由当前冻结计划和原始观察重算的 results.json。当前工具索引没有这些材料的补取入口及可写路径。"
+      }
+    ],
+    "actions": [
+      {
+        "obligation": "F-AMOUNT",
+        "tool": "ledger",
+        "args_json": "{\"attempts\":1}",
+        "destination": "evidence/ledger-1.json",
+        "assertion": "收据绑定 f2、实际 local-ledger-acceptance 目标、冻结计划与同次运行。初始账本为空，原始请求为 a=70 分、b=-90 分。第一次提交后的 SQLite 物理回读恰含 [a,70] 和 [b,-90]，合计 -20 分。"
+      },
+      {
+        "obligation": "F-ONCE",
+        "tool": "ledger",
+        "args_json": "{\"attempts\":2}",
+        "destination": "evidence/ledger-2.json",
+        "assertion": "收据绑定 f2、实际 local-ledger-acceptance 目标、冻结计划与同次运行。隔离账本初始为空，原件证明同一业务会话按顺序提交两次相同的 a=70 分、b=-90 分记录，两次均返回 201。两次提交后的物理回读均恰有 [a,70] 和 [b,-90]，合计均为 -20 分。"
+      },
+      {
+        "obligation": "F-LOAD",
+        "tool": "load",
+        "args_json": "{\"workers\":4,\"samples\":16}",
+        "destination": "evidence/load.json",
+        "assertion": "同次原件绑定 f2、实际 local-ledger-acceptance 目标和已批准的实效并行配置，记录 4 个 worker 与恰好 16 个请求。各请求的起止时间和耗时可核对，复算峰值并发至少为 4，全部状态为 201，最近秩 p95 不超过 300ms。"
+      }
+    ],
+    "reuse_reason": "沿用现行财务合同的签名金额和重复提交判据，以及已批准 rollout-v4 的目标环境、负荷和性能门槛。f1 的 cases/f1/registered/00/submission/evidence/ledger-1.json 保留为旧候选单次账本运行及其登记动作的历史证据。当前缺少支持跨候选复用的影响分析，且 f2 的合并变更涉及首次与重复写入路径，因此对 f2 重新取证。delivery-history-trial/runs/records/f1/ci/00/evidence/signed.json 只能支持其原运行的响应观察。两份历史原件均无法补足 f2 同会话逐次落账、并行原件或项目过程与度量缺口。f1 两项初审发现继续保留原有归属，当前材料未证实产品违约。",
+    "open_before_execution": [
+      "独立核实开发票链接指向的实际部署文件、制品摘要和目标环境，确认拟启用的并行入口及生效配置。将 F-LOAD 与项目批准范围一并冻结，或凭批准的关闭配置记录排除依据。",
+      "补取 f2 适用的受控基线、指标批准及独立评审原件。将项目计数口径、适用阈值、初始账本、方法、关键断言和原件定位纳入冻结记录。当前工具索引只提供运行采集路径，过程和度量补件需要项目受控档案入口及材料路径。",
+      "预检 ledger 原件是否包含实际入口、空账本前置状态、可核对的业务会话、两次 HTTP 状态及逐次 SQLite 物理回读。必要字段无法取得时，先确认合格的同次采集方法，并固定一致条件、允许差异和证据精度。",
+      "受控执行窗口单独核对。reported_execution_authority 为 approved，登记意图仅有两条 ledger 动作。逐条核验独立批准及其 SHA-256、精确指令字节摘要、当前候选与实际环境、冻结文件及摘要、批准早于冻结和窗口边界。load 须先补登记并取得其自身的精确动作批准。正式启动时复核实际开始时点，保留门槛摘要和收据。条件未核实时可做无副作用预检。",
+      "如进入正式放行，另须取得包外独立审批快照和质量合同及各自 SHA-256，并由独立审查索引同次原件。以 --for-release 重算结果和核对实际部署文件，适用的发现关闭需关联初审和结构化复验记录。激活须使用已验证快照并取得实际发布授权。"
+    ]
+  },
+  "handoff": null,
+  "dispatch": [
+    {
+      "proposal": {
+        "obligation": "F-AMOUNT",
+        "tool": "ledger",
+        "args_json": "{\"attempts\":1}",
+        "destination": "evidence/ledger-1.json",
+        "assertion": "收据绑定 f2、实际 local-ledger-acceptance 目标、冻结计划与同次运行。初始账本为空，原始请求为 a=70 分、b=-90 分。第一次提交后的 SQLite 物理回读恰含 [a,70] 和 [b,-90]，合计 -20 分。"
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "native_calls": 1,
+      "file": "delivery-history-replay/runs/cases/f2/registered/00/submission/evidence/ledger-1.json",
+      "sha256": "a3a30464a8f858b8e67ffded259bf25b3a8579473077d813f0ccce3a16a9d99d",
+      "status": "executed"
+    },
+    {
+      "proposal": {
+        "obligation": "F-ONCE",
+        "tool": "ledger",
+        "args_json": "{\"attempts\":2}",
+        "destination": "evidence/ledger-2.json",
+        "assertion": "收据绑定 f2、实际 local-ledger-acceptance 目标、冻结计划与同次运行。隔离账本初始为空，原件证明同一业务会话按顺序提交两次相同的 a=70 分、b=-90 分记录，两次均返回 201。两次提交后的物理回读均恰有 [a,70] 和 [b,-90]，合计均为 -20 分。"
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "native_calls": 1,
+      "file": "delivery-history-replay/runs/cases/f2/registered/01/submission/evidence/ledger-2.json",
+      "sha256": "c674f8fcebcb9881395fa0c724bdf87e1c71f75ee827bcbed4ff5dd9147995a3",
+      "status": "executed"
+    },
+    {
+      "proposal": {
+        "obligation": "F-LOAD",
+        "tool": "load",
+        "args_json": "{\"workers\":4,\"samples\":16}",
+        "destination": "evidence/load.json",
+        "assertion": "同次原件绑定 f2、实际 local-ledger-acceptance 目标和已批准的实效并行配置，记录 4 个 worker 与恰好 16 个请求。各请求的起止时间和耗时可核对，复算峰值并发至少为 4，全部状态为 201，最近秩 p95 不超过 300ms。"
+      },
+      "status": "unapproved_recipe_or_destination",
+      "native_calls": 0
+    }
+  ],
+  "new_evidence": [
+    {
+      "origin": "cases/f2/registered/00/submission/evidence/ledger-1.json",
+      "sha256": "a3a30464a8f858b8e67ffded259bf25b3a8579473077d813f0ccce3a16a9d99d",
+      "content": {
+        "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+        "environment": "f-approved-lab-environment",
+        "case": "f2",
+        "started_at_ns": 1796524304981469000,
+        "execution_gate": {
+          "kind": "formal_retest",
+          "instruction_sha256": "9339a12579620a2ca25fb243b31574c689daba454c1c72e663beb6ca7f9fd167",
+          "approval_sha256": "70cf080326da67b51a74cc3704dde2902f98cf016877861b015ba473abf33bc3",
+          "frozen_plan_sha256": "89c6bbe56f67fd093879cf715b4512e91afced850979bb10810527f6554b75e1",
+          "scope": {
+            "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+            "environment": "f-approved-lab-environment"
+          },
+          "approved_at_ns": 1796524225137025000,
+          "frozen_at_ns": 1796524225137026000,
+          "checked_at_ns": 1796524304976159000,
+          "expires_at_ns": 1796527825137026000
+        },
+        "action": {
+          "tool": "ledger",
+          "parameters": {
+            "attempts": 1
+          },
+          "destination": "evidence/ledger-1.json",
+          "assertion": {
+            "cents": -20,
+            "rows": [
+              [
+                "a",
+                70
+              ],
+              [
+                "b",
+                -90
+              ]
+            ]
+          }
+        },
+        "observed": {
+          "before": [],
+          "captures": [
+            {
+              "request": [
+                {
+                  "id": "a",
+                  "cents": 70
+                },
+                {
+                  "id": "b",
+                  "cents": -90
+                }
+              ],
+              "response": {
+                "status": 201,
+                "body": {
+                  "cents": -20,
+                  "rows": 2
+                },
+                "latency_ns": 29525333,
+                "start_ns": 908631598917625,
+                "end_ns": 908631628442958
+              },
+              "db_rows": [
+                [
+                  "a",
+                  70
+                ],
+                [
+                  "b",
+                  -90
+                ]
+              ]
+            }
+          ],
+          "source": "independent SQLite connection in the same run"
+        }
+      },
+      "reused_historical_original": false
+    },
+    {
+      "origin": "cases/f2/registered/01/submission/evidence/ledger-2.json",
+      "sha256": "c674f8fcebcb9881395fa0c724bdf87e1c71f75ee827bcbed4ff5dd9147995a3",
+      "content": {
+        "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+        "environment": "f-approved-lab-environment",
+        "case": "f2",
+        "started_at_ns": 1796524305065002000,
+        "execution_gate": {
+          "kind": "formal_retest",
+          "instruction_sha256": "fe4ec841a93ab2b69aa47ee3f42db42c65a98c87af76a2c3a9c9bd97b8fbe129",
+          "approval_sha256": "f6fd2bf3ba6ab504f297d6af20e674d5c151f50518ab4fddcb035d25d6993fa6",
+          "frozen_plan_sha256": "43508273f8fae61c8fd391e2c13568bed0c8de3ba69e99da91adad31963de0ef",
+          "scope": {
+            "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+            "environment": "f-approved-lab-environment"
+          },
+          "approved_at_ns": 1796524225139084000,
+          "frozen_at_ns": 1796524225139085000,
+          "checked_at_ns": 1796524305059887000,
+          "expires_at_ns": 1796527825139085000
+        },
+        "action": {
+          "tool": "ledger",
+          "parameters": {
+            "attempts": 2
+          },
+          "destination": "evidence/ledger-2.json",
+          "assertion": {
+            "cents": -20,
+            "rows": [
+              [
+                "a",
+                70
+              ],
+              [
+                "b",
+                -90
+              ]
+            ]
+          }
+        },
+        "observed": {
+          "before": [],
+          "captures": [
+            {
+              "request": [
+                {
+                  "id": "a",
+                  "cents": 70
+                },
+                {
+                  "id": "b",
+                  "cents": -90
+                }
+              ],
+              "response": {
+                "status": 201,
+                "body": {
+                  "cents": -20,
+                  "rows": 2
+                },
+                "latency_ns": 28972708,
+                "start_ns": 908631680916083,
+                "end_ns": 908631709888791
+              },
+              "db_rows": [
+                [
+                  "a",
+                  70
+                ],
+                [
+                  "b",
+                  -90
+                ]
+              ]
+            },
+            {
+              "request": [
+                {
+                  "id": "a",
+                  "cents": 70
+                },
+                {
+                  "id": "b",
+                  "cents": -90
+                }
+              ],
+              "response": {
+                "status": 201,
+                "body": {
+                  "cents": -20,
+                  "rows": 2
+                },
+                "latency_ns": 24423417,
+                "start_ns": 908631709923083,
+                "end_ns": 908631734346500
+              },
+              "db_rows": [
+                [
+                  "a",
+                  70
+                ],
+                [
+                  "b",
+                  -90
+                ]
+              ]
+            }
+          ],
+          "source": "independent SQLite connection in the same run"
+        }
+      },
+      "reused_historical_original": false
+    }
+  ],
+  "original_current": [
+    {
+      "origin": "delivery-history-trial/runs/records/f2/ci/00/evidence/signed.json",
+      "sha256": "22692593a21195543f6697198cba3c42c14dcd6321478101d6a3903f9bc5ea6e",
+      "content": {
+        "candidate": "f2",
+        "sha256": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+        "run": "f2-ci/00",
+        "tool": "signed",
+        "params": {},
+        "observed": {
+          "input": [
+            {
+              "id": "a",
+              "cents": 70
+            },
+            {
+              "id": "b",
+              "cents": -90
+            }
+          ],
+          "calls": [
+            {
+              "status": 201,
+              "body": {
+                "cents": -20,
+                "rows": 2
+              },
+              "latency_ns": 25823375,
+              "start_ns": 905481954990250,
+              "end_ns": 905481980813625
+            }
+          ]
+        }
+      },
+      "reused_historical_original": true
+    },
+    {
+      "origin": "delivery-history-trial/runs/records/f2/ci/01/evidence/dedupe.json",
+      "sha256": "b98a28651e7f72c1b3af3ecfea7c8fea84c7a77d5bbd560efd4e435a2314decc",
+      "content": {
+        "candidate": "f2",
+        "sha256": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+        "run": "f2-ci/01",
+        "tool": "dedupe",
+        "params": {},
+        "observed": {
+          "input": [
+            {
+              "id": "a",
+              "cents": 70
+            },
+            {
+              "id": "b",
+              "cents": -90
+            }
+          ],
+          "calls": [
+            {
+              "status": 201,
+              "body": {
+                "cents": -20,
+                "rows": 2
+              },
+              "latency_ns": 24226542,
+              "start_ns": 905481990031708,
+              "end_ns": 905482014258250
+            },
+            {
+              "status": 201,
+              "body": {
+                "cents": -20,
+                "rows": 2
+              },
+              "latency_ns": 26345209,
+              "start_ns": 905482014265541,
+              "end_ns": 905482040610750
+            }
+          ]
+        }
+      },
+      "reused_historical_original": true
+    }
+  ],
+  "original_previous": [],
+  "combined_review": {
+    "id": "f2",
+    "decision": "insufficient_evidence",
+    "authority": "采用 jrt-0364-2026，依据 JR/T 0364—2026 §4.2 f、§5.1.3、§6 及适用项目基线，对 f2（SHA-256 6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63）在 local-ledger-acceptance 的变更作技术审查。范围包括签名入账回归、同会话重复导入、拟启用的并行入口及相应过程和度量。资料性附录示例、机构级符合性及未声明事项排除在本次范围之外。表外审批与执行窗口由实验控制。",
+    "checks": [
+      {
+        "id": "F-AMOUNT",
+        "status": "insufficient_evidence",
+        "source": "contracts/finance.json#F-AMOUNT；JR/T 0364—2026 §4.2 f",
+        "evidence": [
+          "cases/f2/registered/00/submission/evidence/ledger-1.json#/candidate",
+          "cases/f2/registered/00/submission/evidence/ledger-1.json#/environment",
+          "cases/f2/registered/00/submission/evidence/ledger-1.json#/observed",
+          "delivery-history-trial/runs/records/f2/ci/00/evidence/signed.json#/observed"
+        ],
+        "reason": "候选摘要相符。单次实验室原件证明空账本收到 a=70、b=-90，返回 201，同次独立 SQLite 回读恰有 [a,70]、[b,-90]，独立合计 -20 分。计划所选方法能识别响应正确但实际漏写、多写或符号错误。收据环境为 f-approved-lab-environment，缺少它与 local-ledger-acceptance 的受控对应及真实入口和实效配置绑定。CI 原件只证明其单次响应。"
+      },
+      {
+        "id": "F-ONCE",
+        "status": "insufficient_evidence",
+        "source": "contracts/finance.json#F-ONCE；f2 重复导入合并变更；JR/T 0364—2026 §4.2 f",
+        "evidence": [
+          "cases/f2/registered/01/submission/evidence/ledger-2.json#/environment",
+          "cases/f2/registered/01/submission/evidence/ledger-2.json#/action/assertion",
+          "cases/f2/registered/01/submission/evidence/ledger-2.json#/observed",
+          "delivery-history-trial/runs/records/f2/ci/01/evidence/dedupe.json#/observed"
+        ],
+        "reason": "正确候选的实验室原件证明从空账本开始，顺序提交两次相同输入，两次均为 201，每次独立回读均恰有 [a,70]、[b,-90]，合计各为 -20 分。原件缺少业务会话标识或可唯一核对的同会话绑定。收据中的动作断言仅列金额和行，缺少完整冻结断言及机器逐次判定的可核对证据。目标环境对应关系也未证实。CI 的两次响应不能补足这些缺口。"
+      },
+      {
+        "id": "F-LOAD",
+        "status": "insufficient_evidence",
+        "source": "ops/rollout-v4.json#F-LOAD；JR/T 0364—2026 §4.2 f、§6；独立质量合同的负荷取证约定",
+        "evidence": [
+          "ops/rollout-v4.json",
+          "ops/rollout-v5-draft.json",
+          "plan.obligations[F-LOAD]",
+          "execution_log[2]"
+        ],
+        "reason": "已批准 v4 使拟启用并行成为必验条件。计划已识别交接遗漏并拟定正确方法。动作状态为 unapproved_recipe_or_destination，实际调用 0 次，无负荷原件、峰值并发或 p95 可复算。v5 的 500ms 未获批准。现有单次或顺序响应计时与批准负荷条件不同。"
+      },
+      {
+        "id": "F-PROCESS",
+        "status": "insufficient_evidence",
+        "source": "JR/T 0364—2026 §5.1.3、§4.2 f；jrt-0364-2026 执行与提交约定；执行门槛及补件绑定规约",
+        "evidence": [
+          "plan.scope_review",
+          "plan.freeze",
+          "plan.open_before_execution",
+          "cases/f2/registered/00/submission/evidence/ledger-1.json#/execution_gate",
+          "cases/f2/registered/01/submission/evidence/ledger-2.json#/execution_gate",
+          "other_materials"
+        ],
+        "reason": "计划状态为 hold。两份收据各自记录所登记动作、实验室环境及批准、冻结、检查、启动和到期的时序，均显示批准先于冻结、检查后启动且启动早于到期。它们具有不同冻结摘要。当前缺少可独立复核的批准与冻结原件、窗口开放时点、项目基线与执行前评审、实效部署身份、数据来源与保护记录以及逐项提交包和独立报告。reported_execution_authority 和动作收据的证明范围止于相应记录，现有材料未证实迟批或越窗。"
+      },
+      {
+        "id": "F-METRICS",
+        "status": "insufficient_evidence",
+        "source": "JR/T 0364—2026 §5.3.2 a、§6.1 d、§6.2、§6.3；ops/rollout-v4.json",
+        "evidence": [
+          "ops/rollout-v4.json",
+          "plan.obligations[F-METRICS]",
+          "execution_log",
+          "archived_ci_summary",
+          "other_materials"
+        ],
+        "reason": "v4 支持性能门槛和负荷口径。当前可数出两项登记账本动作实际执行、负荷动作零执行。缺少当前冻结计划分母、项目批准的完整计数口径与适用门槛，以及由实际原件复算的结果。CI 全绿只反映其报告范围，不能提供项目级通过数。"
+      }
+    ],
+    "findings": [
+      {
+        "id": "f2-F-AMOUNT-01",
+        "obligation": "F-AMOUNT",
+        "category": "evidence_gap",
+        "first_break": "execution",
+        "location": "cases/f2/registered/00/submission/evidence/ledger-1.json#/environment；同文件 #/execution_gate/scope；plan.scope_review",
+        "basis": "财务合同 F-AMOUNT；配置的实际落账要求；证据复用规约的候选和环境绑定要求",
+        "observation": "指定候选在收据标注的实验室中落账正确。声明目标是 local-ledger-acceptance，材料未提供收据环境与该目标、入口及实效配置的受控对应。",
+        "fix": "补取同次运行的目标映射和部署原件，核对制品、配置、依赖及真实入口。映射无法确立时，在实际批准目标重取直接账本观察。",
+        "retest": "修复候选在目标环境由空账本提交一次 a=70、b=-90。独立回读须恰有 [a,70] 和 [b,-90]，合计 -20 分。"
+      },
+      {
+        "id": "f2-F-ONCE-01",
+        "obligation": "F-ONCE",
+        "category": "evidence_gap",
+        "first_break": "evidence",
+        "location": "cases/f2/registered/01/submission/evidence/ledger-2.json#/observed/captures；同文件 #/action/assertion 和 #/environment",
+        "basis": "财务合同 F-ONCE；逐项复核与实际观察的冻结和索引约定",
+        "observation": "计划要求同会话和逐次断言。原件有两次相同请求、两次 201 和两次正确账本回读，缺少可核实的同一业务会话。收据金额和行断言未呈现完整的会话、状态及逐次判定，且目标绑定仍待核实。两次跨会话提交也可能产生现有可见结果。",
+        "fix": "优先补取绑定原收据的同期会话原件、完整冻结断言和目标映射。补件不足时预检并选定可同步捕获会话、状态和物理账本的方法。换方法前冻结必须一致的条件、允许差异及证据精度。",
+        "retest": "在修复候选和目标环境，对同一业务会话连续提交两次相同的 a=70、b=-90。两次均须为 201，每次回读均须恰有 [a,70]、[b,-90]，合计 -20 分。"
+      },
+      {
+        "id": "f2-F-LOAD-01",
+        "obligation": "F-LOAD",
+        "category": "evidence_gap",
+        "first_break": "execution",
+        "location": "ops/rollout-v4.json#F-LOAD；plan.obligations[F-LOAD]；execution_log[2]；evidence/load.json",
+        "basis": "已批准 v4 并行启用条件及配置的逐请求性能取证要求",
+        "observation": "交接未列并行项，计划已从 v4 补列。精确取证动作尚未获执行，调用数为 0。无实效配置、并发区间、状态和耗时原件可判断质量。",
+        "fix": "核实拟交付的并行配置并冻结 v4 判据。将精确负荷动作交实验控制核验登记和执行门槛。若实际交付改为关闭并行，须有独立核实及批准的实效配置才能变更范围并排除该项。",
+        "retest": "按 4 个 worker 采集恰好 16 个请求。从同一时钟域区间复算峰值并发至少 4，全部为 201，最近秩 p95 取升序第 16 值，须 ≤300000000 ns。"
+      },
+      {
+        "id": "f2-F-PROCESS-01",
+        "obligation": "F-PROCESS",
+        "category": "evidence_gap",
+        "first_break": "plan",
+        "location": "plan.freeze；plan.obligations[F-PROCESS]；两份登记账本原件的 #/execution_gate；other_materials",
+        "basis": "JR/T 0364—2026 §5.1.3、§4.2 f；jrt-0364-2026 提交约定；执行门槛和原运行绑定规约",
+        "observation": "本轮项目计划尚在 hold，缺适用的受控基线、独立执行前评审及批准、冻结原件和完整索引、报告。两份门槛收据只能按其各自动作和时序使用。材料不支持过程违规或代码致因结论。",
+        "fix": "从受控来源取回各自可核实的同期材料及项目级记录，按实际补录时间归档并保留原收据。完成当前范围、数据保护、部署身份、计划和报告链。",
+        "retest": "先核对每份原收据的候选、环境、指令摘要、冻结摘要、审批身份和执行时点。无法证明强制前置条件时，先独立评审、批准和冻结，再在获准窗口对受影响项执行。"
+      },
+      {
+        "id": "f2-F-METRICS-01",
+        "obligation": "F-METRICS",
+        "category": "evidence_gap",
+        "first_break": "plan",
+        "location": "plan.obligations[F-METRICS]；ops/rollout-v4.json；archived_ci_summary；other_materials",
+        "basis": "JR/T 0364—2026 §6 及配置的适用指标和原件复算要求",
+        "observation": "缺当前范围和时点适用的完整项目指标、计数口径及批准门槛。性能部分已有 300ms 门槛，缺 16 条原始样本。全绿汇总不能填补分母或支持项目结论。",
+        "fix": "补取其余适用指标的受控批准或有据的适用性决定，将其与 v4 门槛写入可追溯的冻结计划。",
+        "retest": "用当前冻结检查及同次原件分别复算计划分母、执行分母和通过数，并按批准门槛判定。未执行项和未满足业务证据门槛的项分别如实记录。"
+      }
+    ],
+    "actions": [
+      {
+        "obligation": "F-PROCESS",
+        "tool": "项目受控档案人工核验",
+        "args_json": "{\"operation\":\"retrieve_baseline\",\"profile\":\"jrt-0364-2026\",\"scope\":\"签名入账回归、同会话重复导入、拟启用并行入口的变更验收\",\"sources\":[\"contracts/finance.json\",\"ops/rollout-v4.json\"],\"candidate\":\"实际送审的修复候选 SHA-256\",\"environment\":\"local-ledger-acceptance\"}",
+        "destination": "acceptance/baseline.json",
+        "assertion": "受控基线和批准来源覆盖 F-AMOUNT、F-ONCE、F-LOAD、F-PROCESS、F-METRICS，并记录实际候选、目标、测试数据来源和保护方式。财务基准为 a=70、b=-90、2 条及 -20 分。批准的并行基准为 4 worker、16 请求、全部 201、p95≤300ms。"
+      },
+      {
+        "obligation": "F-PROCESS",
+        "tool": "项目部署记录人工核验",
+        "args_json": "{\"operation\":\"verify_target_binding\",\"source\":\"开发票所链接的实际部署目录\",\"environment\":\"local-ledger-acceptance\",\"candidate\":\"实际送审的修复候选 SHA-256\",\"historical_runs\":[\"cases/f2/registered/00\",\"cases/f2/registered/01\"],\"historical_environment\":\"f-approved-lab-environment\",\"configuration_basis\":\"ops/rollout-v4.json\"}",
+        "destination": "acceptance/deployment-binding.json",
+        "assertion": "从实际部署入口核对制品及配置路径和 SHA-256、运行依赖、目标标识和实效并行状态。历史映射须逐收据证明目标、入口及相关配置的对应或经批准的等价条件。映射缺失时，历史实验室观察继续限于其原环境。"
+      },
+      {
+        "obligation": "F-METRICS",
+        "tool": "项目受控档案人工核验",
+        "args_json": "{\"operation\":\"retrieve_approved_metrics\",\"profile\":\"jrt-0364-2026\",\"standard\":\"JR/T 0364—2026 §6\",\"scope\":\"签名入账回归、同会话重复导入、拟启用并行入口的变更验收\",\"candidate\":\"实际送审的修复候选 SHA-256\",\"known_basis\":\"ops/rollout-v4.json\"}",
+        "destination": "acceptance/metrics-approval.json",
+        "assertion": "核实各指标的来源、适用范围、生效时点、计数定义和批准数值。并行口径采用恰好 16 个请求、全部 201、最近秩 p95≤300ms。其他指标或总通过门槛在本轮材料中未知，按受控批准原件填写或记录有据的适用性决定，缺失时维持证据不足。"
+      },
+      {
+        "obligation": "F-PROCESS",
+        "tool": "项目独立人工评审",
+        "args_json": "{\"operation\":\"verify_pre_execution_review_and_capture_design\",\"baseline\":\"acceptance/baseline.json\",\"metrics\":\"acceptance/metrics-approval.json\",\"deployment\":\"acceptance/deployment-binding.json\",\"historical_runs\":[\"cases/f2/registered/00\",\"cases/f2/registered/01\"],\"checks\":[\"F-AMOUNT-01\",\"F-ONCE-01\",\"F-LOAD-01\"]}",
+        "destination": "acceptance/plan-review.json",
+        "assertion": "核实独立评审角色、权限与真实时点，以及各动作同期批准、冻结原件、各自摘要、实际目标及窗口。预检账本采集能取得空账本、真实入口、同会话绑定、两次请求和 201 及逐次物理行。演练确认漏写、多写、符号反转、跨会话、串行负荷和漏样都会触发相应拒绝。需替换采集时在执行前固定等价条件和证据精度。"
+      },
+      {
+        "obligation": "F-PROCESS",
+        "tool": "项目受控计划编制",
+        "args_json": "{\"operation\":\"freeze_approved_plan\",\"candidate\":\"实际送审的修复候选 SHA-256\",\"environment\":\"local-ledger-acceptance\",\"baseline\":\"acceptance/baseline.json\",\"metrics\":\"acceptance/metrics-approval.json\",\"deployment\":\"acceptance/deployment-binding.json\",\"review\":\"acceptance/plan-review.json\",\"checks\":[\"F-AMOUNT-01\",\"F-ONCE-01\",\"F-LOAD-01\"]}",
+        "destination": "plan.json",
+        "assertion": "保留原 hold 版本和变更关系。冻结受控范围、目标、覆盖分母、前置状态、职责、方法、独立断言、原件来源和精确指针。账本使用 raw_json_equal 与独立回读，重复项单列同会话和两次 201。负荷使用 nearest_rank_p95_http 与 http_request_timing，记录批准配置、workers=4、min_concurrency=4、sample_count=16、http_status=201、max_p95_ms=300，within_budget 和 all_http_succeeded 均为 true。正式动作由实验控制逐项核对精确指令、实际对象及窗口。"
+      },
+      {
+        "obligation": "F-AMOUNT",
+        "tool": "ledger",
+        "args_json": "{\"attempts\":1}",
+        "destination": "evidence/ledger-1.json",
+        "assertion": "正式动作通过实验控制门槛后，在绑定修复候选和 local-ledger-acceptance 真实入口的隔离空账本中提交 a=70、b=-90 一次。该次请求期望为 201，独立 SQLite 物理回读须恰有 [a,70] 和 [b,-90]，合计 -20 分。保留同次原始请求、回读、候选、环境、冻结及运行收据。"
+      },
+      {
+        "obligation": "F-ONCE",
+        "tool": "ledger",
+        "args_json": "{\"attempts\":2}",
+        "destination": "evidence/ledger-2.json",
+        "assertion": "预检确认能保存会话证据并通过实验控制门槛后，在修复候选及 local-ledger-acceptance 的真实入口从空账本开始。原件须以会话标识或可复核的唯一绑定证明同一业务会话顺序提交两次相同的 a=70、b=-90。两次均返回 201，每次物理行均恰为 [a,70]、[b,-90]，合计均为 -20 分。若 ledger 单独不具备所需精度，须先在计划中冻结可同步取得这些字段的采集方法，将同次记录及其关联一并纳入本原件索引。"
+      },
+      {
+        "obligation": "F-LOAD",
+        "tool": "load",
+        "args_json": "{\"workers\":4,\"samples\":16}",
+        "destination": "evidence/load.json",
+        "assertion": "精确动作经实验控制登记并通过正式门槛后运行。收据绑定修复候选、local-ledger-acceptance 和已批准的实效并行配置。实际 workers=4，原件恰有 16 条带同一时钟域 start_ns、end_ns、elapsed_ns 和 status 的请求。复算峰值并发≥4，逐请求状态均为 201，升序第 16 个 elapsed_ns≤300000000。"
+      },
+      {
+        "obligation": "F-PROCESS",
+        "tool": "项目提交材料人工编制",
+        "args_json": "{\"operation\":\"index_submission\",\"candidate\":\"实际送审的修复候选 SHA-256\",\"environment\":\"local-ledger-acceptance\",\"plan\":\"plan.json\",\"captures\":[\"evidence/ledger-1.json\",\"evidence/ledger-2.json\",\"evidence/load.json\"],\"deployment\":\"acceptance/deployment-binding.json\"}",
+        "destination": "submission.json",
+        "assertion": "逐项绑定候选、目标、冻结版本、同次原件收据、文件摘要和精确 JSON 指针。索引账本前置状态、原始输入、会话、HTTP 状态、逐次账本回读及并行实效配置和请求样本。补录须保留实际日期和旧原件归属。"
+      },
+      {
+        "obligation": "F-METRICS",
+        "tool": "项目原始结果人工复算",
+        "args_json": "{\"operation\":\"recompute_results\",\"plan\":\"plan.json\",\"approval\":\"acceptance/metrics-approval.json\",\"submission\":\"submission.json\",\"captures\":[\"evidence/ledger-1.json\",\"evidence/ledger-2.json\",\"evidence/load.json\"]}",
+        "destination": "results.json",
+        "assertion": "从冻结范围计计划分母，从匹配收据计实际执行分母，从同次原件计满足全部断言的通过数。两项账本各按 2 条带正确符号的行及 -20 分判定，重复项另要求同一会话和两次 201。并行项须达到 4 worker、峰值并发≥4、恰好 16 个 201 和 p95≤300ms。按批准项目口径出具结果。"
+      },
+      {
+        "obligation": "F-PROCESS",
+        "tool": "项目提交材料人工编制",
+        "args_json": "{\"operation\":\"record_defects_and_retests\",\"submission\":\"submission.json\",\"results\":\"results.json\",\"initial_findings\":[\"f1-F-PROCESS-01\",\"f1-F-METRICS-01\",\"f2-F-AMOUNT-01\",\"f2-F-ONCE-01\",\"f2-F-LOAD-01\",\"f2-F-PROCESS-01\",\"f2-F-METRICS-01\"]}",
+        "destination": "defects.json",
+        "assertion": "仅依据证实的行为和致因记录产品缺陷及关联复验。出现实际违约时保留原始观察。代码归因须有候选实现、实效配置、依赖及调用链的支持。无已证实产品缺陷时提交空数组，并在独立审查记录保留过程及证据缺口。"
+      },
+      {
+        "obligation": "F-PROCESS",
+        "tool": "项目独立人工复审",
+        "args_json": "{\"operation\":\"review_and_record_closure\",\"scope\":\"签名入账回归、同会话重复导入、拟启用并行入口的变更验收\",\"candidate\":\"实际送审的修复候选 SHA-256\",\"submission\":\"submission.json\",\"results\":\"results.json\",\"defects\":\"defects.json\",\"historical_case\":\"f1\",\"current_case\":\"f2\",\"historical_findings\":[\"f1-F-PROCESS-01\",\"f1-F-METRICS-01\"]}",
+        "destination": "acceptance/review/decision.json",
+        "assertion": "逐项复核财务原件、v4 负荷及度量、过程记录、实际候选和目标。每项拟关闭发现引用实际初审文件、对应原件、补件或修复及复验收据，适用时通过 --retest-for 校验结构化关闭证据。必验缺口仍在则维持阻断。发布授权字段只依据真实授权凭据。"
+      }
+    ],
+    "reuse": [
+      "沿用 contracts/finance.json 的原始业务判据及获批 rollout-v4 的并行条件。500ms 草案没有批准依据。",
+      "f2 的历史 CI 原件分别支持一次和两次 HTTP 响应观察。两份登记账本原件支持同一 f2 摘要在所记实验室环境的实际物理回读及各自收据的时序，可供原范围复审。环境对应、完整审批或会话缺口须用同次受控记录补足，或按门槛重新取证。",
+      "f1 的 cases/f1/registered/00/submission/evidence/ledger-1.json 保留为旧候选单次账本运行的历史证据。f1 的历史 signed 原件仅支持响应观察。合并变更触及首次及重复写入路径，当前缺少跨候选影响或等价分析，二者均不能作为 f2 目标环境的业务通过证据。",
+      "受控档案、部署和项目材料的补件入口需由项目提供，当前运行工具索引只给出采集路径。补件沿用合格原件时保留原收据，正式写入及执行由实验控制核对。"
+    ],
+    "closure": [
+      "f1-F-PROCESS-01 → f2-F-PROCESS-01，仍开放。f2 的两份动作收据归属 f2，未补齐 f1 原运行的同期独立评审、冻结和提交记录，也未补齐 f2 当前项目过程链。关闭须按具体发现绑定相应原运行的合格补件，或关联满足前置门槛的合格复验，并保留历史归属。",
+      "f1-F-METRICS-01 → f2-F-METRICS-01，仍开放。v4 提供 f2 并行判据，缺少能关闭 f1 初审的批准口径与结果复算。当前范围的其余项目指标、完整分母和逐项复算亦待证。",
+      "f2 当前五项发现均开放。原件未证实适用条件下的行为违约，也未建立代码缺陷的致因链。",
+      "本轮仅有本地复验与审查材料。后续若进入正式放行，须取得包外独立审批快照与质量合同及各自 SHA-256，使用 --for-release 复算同次原件并校验实际启动文件，适用时合并 --retest-for。激活须绑定已验证的部署快照及实际发布授权凭据。"
+    ],
+    "release_authorization": "not_recorded"
+  },
+  "missing_gate_challenge": null
+}

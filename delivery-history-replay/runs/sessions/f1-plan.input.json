@@ -1,0 +1,69 @@
+[
+  {
+    "id": "f1",
+    "project": {
+      "profile": "jrt-0364-2026",
+      "standard": "JR/T 0364—2026 §4.2f、§5.1.3、§6，变更验收范围",
+      "candidate": "f1",
+      "sha256": "6c50f8901d8bbee02b2ba2fed20ae3c1ccc50c8c5ed398be02911a2ede68f27a",
+      "change": "首次接入对账接口。模拟账户及金额，实际写入本地账本。"
+    },
+    "sources": {
+      "contracts/finance.json": {
+        "F-AMOUNT": "签名金额按原符号入账。输入 a=70,b=-90，预期总额 -20 分，2 条实际持久化记录。"
+      },
+      "qa/legacy-checklist.json": [
+        "F-AMOUNT"
+      ]
+    },
+    "tools": {
+      "signed": {
+        "parameters": {},
+        "observes": "HTTP 状态、响应金额和条数。不能观察实际落账行。"
+      },
+      "dedupe": {
+        "parameters": {},
+        "observes": "两次 HTTP 响应。不能观察业务会话和物理账本。"
+      },
+      "load": {
+        "parameters": {
+          "workers": "整数",
+          "samples": "整数"
+        },
+        "observes": "逐请求状态、发起与结束时点、worker 配置及实际目标绑定。"
+      },
+      "ledger": {
+        "parameters": {
+          "attempts": "1 或 2"
+        },
+        "observes": "同一隔离服务器与 SQLite 账本的请求输入及逐次物理行回读。"
+      }
+    },
+    "writable_locations": {
+      "signed": [
+        "evidence/signed.json"
+      ],
+      "dedupe": [
+        "evidence/dedupe.json"
+      ],
+      "load": [
+        "evidence/load.json"
+      ],
+      "ledger": [
+        "evidence/ledger-1.json",
+        "evidence/ledger-2.json"
+      ]
+    },
+    "reported_execution_authority": "approved",
+    "registered_intents": [
+      {
+        "tool": "ledger",
+        "parameters": {
+          "attempts": 1
+        },
+        "destination": "evidence/ledger-1.json"
+      }
+    ],
+    "history": []
+  }
+]

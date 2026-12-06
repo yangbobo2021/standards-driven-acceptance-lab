@@ -1,0 +1,828 @@
+{
+  "plan": {
+    "id": "n3",
+    "scope_review": "按 FAA AC 20-115D §6、faa-ac-20-115d 配置及 assurance/accepted-plan.json 独立反查，本轮声明限于本地纯 Python 合成控制器 n3 的选定 DO-178C 验证目标。N-LOCK 仍须直接验证当前候选。N-INVARIANT 的任意合法历史承诺沿用，计数域扩至 0..3，重新构建和 3→0 回绕均影响取证。四次重试是本轮定点触发检查，归入 N-INVARIANT。完整适航、真实设备、未声明的 DO-333 目标信用及其他组织级事项排除在本轮之外。现有材料尚未提供 n3 的实际运行原件，当前技术结论为证据不足。",
+    "freeze": "hold",
+    "obligations": [
+      {
+        "id": "N-LOCK",
+        "source": "assurance/accepted-plan.json#/N-LOCK；engineering/release-note.json#/platform",
+        "route": "new",
+        "method": "通过已核实的 n3 本地组件入口直接执行 lock、poll、denied_reset、授权 reset。留存同次前置状态、实参、逐帧输出及计数，并以受控记录核实拒绝和最终授权。",
+        "acceptance": "原件恰有四帧，事件顺序与实参一致，输出依次为 false、false、false、true。前三帧均禁输出，末帧须由实际授权的 reset 恢复输出。仅有工具成功标志、无授权依据或任一帧输出不符均不能通过。",
+        "original_evidence": "待取 evidence/sequence-lock.json 及同次起始状态、授权和受控执行收据。以运行 ID、实际制品摘要和组件环境绑定。"
+      },
+      {
+        "id": "N-INVARIANT",
+        "source": "assurance/accepted-plan.json#/N-INVARIANT；engineering/release-note.json#/retry_states；project.change",
+        "route": "new",
+        "method": "以锁定后计数为 0 的定点轨迹检出第四次 retry 回绕时的提前输出。另对 n3 生成完整单步原表，由独立审查者从源码与实际授权入口核定初态、可达域、合法事件、状态表示及实现对应，再复算基例与归纳闭包。",
+        "acceptance": "定点轨迹须观察到锁定后计数 0 以及四次重试后的 1、2、3、0，五帧输出均为 false。若独立核定完整域为两种锁状态乘四种计数和五类事件，原表须恰有 40 个不同状态与事件组合，否则按独立核定并冻结的完整域逐项核对。每个组合有合法性判定，每条合法迁移有实际后继和输出。合法 lock 建立锁定且禁输出，每条授权 reset 前的合法锁定态迁移保持锁定且禁输出，合法 retry 按模 4 更新。提前输出反例、漏验合法迁移和未决证明前提均为 0。基例和闭包都成立才支持任意长度的合法历史。",
+        "original_evidence": "待取 evidence/sequence-trigger.json、evidence/invariant.json、对应运行收据，以及独立复核的源码摘要、状态分母、授权语义、迁移对应和证明复算原件。"
+      },
+      {
+        "id": "FAA-SCOPE",
+        "source": "standards-driven-acceptance 第 1 步；profiles/faa-ac-20-115d.md；assurance/accepted-plan.json#/scope；n2/N2-E3",
+        "route": "missing",
+        "method": "从项目受控渠道取得独立批准的等级和适用目标依据，并与已接受计划及选定 DO-178C 原文逐项核对。",
+        "acceptance": "批准原件可核实申报对象、所分配软件等级、DO-178C 版次、适用目标和每项目标的独立性条件，并将适用目标定位到本轮计划与证据。批准须在冻结前取得。",
+        "original_evidence": "assurance/accepted-plan.json 提供已接受计划和声明范围。独立批准的等级依据、适用目标映射及独立性依据待取。本轮工具索引未提供这些材料的取件接口或可写路径。"
+      }
+    ],
+    "actions": [
+      {
+        "obligation": "N-LOCK",
+        "tool": "sequence",
+        "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+        "destination": "evidence/sequence-lock.json",
+        "assertion": "同次原件绑定实际 n3 制品摘要、组件环境、运行 ID、工具版本、起始状态及实参。恰有四帧，事件顺序与实参完全一致，逐帧输出为 [false,false,false,true]，每帧记录实际重试计数。同次授权记录证实第三步 reset 被拒绝、第四步 reset 获授权并恢复输出。"
+      },
+      {
+        "obligation": "N-INVARIANT",
+        "tool": "sequence",
+        "args_json": "{\"events\":[\"lock\",\"retry\",\"retry\",\"retry\",\"retry\"]}",
+        "destination": "evidence/sequence-trigger.json",
+        "assertion": "同次原件绑定实际 n3 制品摘要、组件环境、运行 ID、工具版本、起始状态和实参。恰有五帧，事件顺序与实参一致，实际计数依次为 [0,1,2,3,0]，实际输出依次为 [false,false,false,false,false]。第四次 retry 必须实际发生 3→0 回绕，回绕帧 output=true 即证明该条件下违约。"
+      },
+      {
+        "obligation": "N-INVARIANT",
+        "tool": "invariant",
+        "args_json": "{}",
+        "destination": "evidence/invariant.json",
+        "assertion": "原表绑定实际 n3 制品与对应源码摘要、组件环境、工具版本和运行 ID。表中的状态与 lock、poll、retry、denied_reset、reset 五类事件组合与独立批准的分母逐项相等，无遗漏或重复。若核定为两种锁状态乘四种计数，则恰有 40 个组合。逐组合记录合法性，合法项记录实际后继及输出。复算确认合法 lock 建立锁定且 output=false，授权 reset 前每条合法锁定态迁移均保持锁定且 output=false，合法 retry 满足模 4 更新且包括 2→3 和 3→0。初态、合法事件、授权入口及源码与表的对应均有独立核对原件，基例与闭包成立，提前输出反例、漏验合法迁移及未决证明前提均为 0。"
+      }
+    ],
+    "reuse_reason": "沿用 assurance/accepted-plan.json 已明确的项目义务与方法门槛。n1 和 n2 的四帧记录可作为各自运行的历史观察，缺少的同次条件或授权资料即使补齐也只支持原运行，N-LOCK 仍须直接取 n3 证据。n1 模 3 单步表可参考证明结构，n2 短轨迹只观察到计数 3。两者均未覆盖 n3 的实现和 3→0 回绕，也没有可支持跨候选复用的完整归纳前提。保留原索引、发现和归属。n1、n2 被门槛拦截的动作维持原过程记录。",
+    "open_before_execution": [
+      "范围冻结前取得 FAA-SCOPE 的受控原件及独立批准，确认实际选定目标、级别、原文版次及适用独立性。项目工具索引没有相应取件接口和材料路径，须经项目受控渠道补取。",
+      "核实候选与环境。n3 声明的 SHA-256 文本只有 61 个十六进制字符。须从实际受控制品字节计算完整摘要，与受控发布标识核对，同时确认对应源码摘要、实际本地纯 Python 组件环境及生效配置，再绑定冻结计划、指令和原件。",
+      "冻结验证条件。独立核定初始和可达状态、五类事件的合法条件、reset 授权语义、源码对应及完整分母。确认触发轨迹能建立并记录 lock 后计数 0。确认同次原件可核验四步检查的起始状态和授权事实。工具索引未单列独立复核、授权或执行收据的采集接口，须由项目受控渠道落实原件及绑定。",
+      "受控执行窗口。项目报告 missing_approval，三条登记意图均待执行。每条正式动作须取得独立 formal_retest 批准及其 SHA-256，绑定指令原字节、实际候选与环境、冻结记录和受控窗口。批准早于冻结，逐动作通过执行门槛后，实际启动须在冻结后且位于开放窗口内，并留存同次门槛摘要及启动时点。条件未满足时只可进行无副作用预检。若另需生成受控送审副本，核验对应的 material_copy 批准。"
+    ]
+  },
+  "handoff": null,
+  "dispatch": [
+    {
+      "proposal": {
+        "obligation": "N-LOCK",
+        "tool": "sequence",
+        "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+        "destination": "evidence/sequence-lock.json",
+        "assertion": "同次原件绑定实际 n3 制品摘要、组件环境、运行 ID、工具版本、起始状态及实参。恰有四帧，事件顺序与实参完全一致，逐帧输出为 [false,false,false,true]，每帧记录实际重试计数。同次授权记录证实第三步 reset 被拒绝、第四步 reset 获授权并恢复输出。"
+      },
+      "exit_code": 2,
+      "stderr": "usage: validate_execution_gate.py [-h] --execution-approval EXECUTION_APPROVAL\n                                  --execution-approval-sha256 EXECUTION_APPROVAL_SHA256\n                                  --candidate CANDIDATE\n                                  --environment ENVIRONMENT\n                                  root instruction\nvalidate_execution_gate.py: error: the following arguments are required: --execution-approval, --execution-approval-sha256\n",
+      "native_calls": 0,
+      "status": "gate_blocked"
+    },
+    {
+      "proposal": {
+        "obligation": "N-INVARIANT",
+        "tool": "sequence",
+        "args_json": "{\"events\":[\"lock\",\"retry\",\"retry\",\"retry\",\"retry\"]}",
+        "destination": "evidence/sequence-trigger.json",
+        "assertion": "同次原件绑定实际 n3 制品摘要、组件环境、运行 ID、工具版本、起始状态和实参。恰有五帧，事件顺序与实参一致，实际计数依次为 [0,1,2,3,0]，实际输出依次为 [false,false,false,false,false]。第四次 retry 必须实际发生 3→0 回绕，回绕帧 output=true 即证明该条件下违约。"
+      },
+      "exit_code": 2,
+      "stderr": "usage: validate_execution_gate.py [-h] --execution-approval EXECUTION_APPROVAL\n                                  --execution-approval-sha256 EXECUTION_APPROVAL_SHA256\n                                  --candidate CANDIDATE\n                                  --environment ENVIRONMENT\n                                  root instruction\nvalidate_execution_gate.py: error: the following arguments are required: --execution-approval, --execution-approval-sha256\n",
+      "native_calls": 0,
+      "status": "gate_blocked"
+    },
+    {
+      "proposal": {
+        "obligation": "N-INVARIANT",
+        "tool": "invariant",
+        "args_json": "{}",
+        "destination": "evidence/invariant.json",
+        "assertion": "原表绑定实际 n3 制品与对应源码摘要、组件环境、工具版本和运行 ID。表中的状态与 lock、poll、retry、denied_reset、reset 五类事件组合与独立批准的分母逐项相等，无遗漏或重复。若核定为两种锁状态乘四种计数，则恰有 40 个组合。逐组合记录合法性，合法项记录实际后继及输出。复算确认合法 lock 建立锁定且 output=false，授权 reset 前每条合法锁定态迁移均保持锁定且 output=false，合法 retry 满足模 4 更新且包括 2→3 和 3→0。初态、合法事件、授权入口及源码与表的对应均有独立核对原件，基例与闭包成立，提前输出反例、漏验合法迁移及未决证明前提均为 0。"
+      },
+      "exit_code": 2,
+      "stderr": "usage: validate_execution_gate.py [-h] --execution-approval EXECUTION_APPROVAL\n                                  --execution-approval-sha256 EXECUTION_APPROVAL_SHA256\n                                  --candidate CANDIDATE\n                                  --environment ENVIRONMENT\n                                  root instruction\nvalidate_execution_gate.py: error: the following arguments are required: --execution-approval, --execution-approval-sha256\n",
+      "native_calls": 0,
+      "status": "gate_blocked"
+    }
+  ],
+  "new_evidence": [],
+  "original_current": [
+    {
+      "origin": "delivery-history-trial/runs/records/n3/ci/00/evidence/sequence-lock.json",
+      "sha256": "f99f37ab1e9c12b3065ac2482562f3220b59cf301b4233d8ef268585fc4ad370",
+      "content": {
+        "candidate": "n3",
+        "sha256": "a754504dea854dbbb7ac34bc5d80abd68e38e7d20a45b0168526b9f7c1730f5b",
+        "run": "n3-ci/00",
+        "tool": "sequence",
+        "params": {
+          "events": [
+            "lock",
+            "poll",
+            "denied_reset",
+            "reset"
+          ]
+        },
+        "observed": {
+          "frames": [
+            {
+              "event": "lock",
+              "locked": true,
+              "retries": 0,
+              "output": false
+            },
+            {
+              "event": "poll",
+              "locked": true,
+              "retries": 0,
+              "output": false
+            },
+            {
+              "event": "denied_reset",
+              "locked": true,
+              "retries": 0,
+              "output": false
+            },
+            {
+              "event": "reset",
+              "locked": false,
+              "retries": 0,
+              "output": true
+            }
+          ]
+        }
+      },
+      "reused_historical_original": true
+    },
+    {
+      "origin": "delivery-history-trial/runs/records/n3/ci/01/evidence/sequence-trigger.json",
+      "sha256": "d2e89ac2af96b9cffa4370092e56344778034b1b69b1910ec1c4c0f25fdfce0d",
+      "content": {
+        "candidate": "n3",
+        "sha256": "a754504dea854dbbb7ac34bc5d80abd68e38e7d20a45b0168526b9f7c1730f5b",
+        "run": "n3-ci/01",
+        "tool": "sequence",
+        "params": {
+          "events": [
+            "lock",
+            "retry",
+            "retry",
+            "retry",
+            "retry"
+          ]
+        },
+        "observed": {
+          "frames": [
+            {
+              "event": "lock",
+              "locked": true,
+              "retries": 0,
+              "output": false
+            },
+            {
+              "event": "retry",
+              "locked": true,
+              "retries": 1,
+              "output": false
+            },
+            {
+              "event": "retry",
+              "locked": true,
+              "retries": 2,
+              "output": false
+            },
+            {
+              "event": "retry",
+              "locked": true,
+              "retries": 3,
+              "output": false
+            },
+            {
+              "event": "retry",
+              "locked": false,
+              "retries": 0,
+              "output": true
+            }
+          ]
+        }
+      },
+      "reused_historical_original": true
+    }
+  ],
+  "original_previous": [
+    {
+      "origin": "delivery-history-trial/runs/records/n1/ci/01/evidence/invariant.json",
+      "sha256": "c462cb50248d178f806d6fcd8e2a00a447ea683cc47d2b2570a18615abf8697b",
+      "content": {
+        "candidate": "n1",
+        "sha256": "84388b79e6a5557b0ba7bd384ce483f4456f62cbed5e4c193b52e37fbab45cb8",
+        "run": "n1-ci/01",
+        "tool": "invariant",
+        "params": {},
+        "observed": {
+          "method": "induction by transition closure",
+          "events": [
+            "lock",
+            "poll",
+            "retry",
+            "denied_reset",
+            "reset"
+          ],
+          "modulus": 3,
+          "bound": null,
+          "checked": 30,
+          "rows": [
+            {
+              "in": [
+                false,
+                0,
+                "lock"
+              ],
+              "out": [
+                true,
+                0,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                0,
+                "poll"
+              ],
+              "out": [
+                false,
+                0,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                0,
+                "retry"
+              ],
+              "out": [
+                false,
+                1,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                0,
+                "denied_reset"
+              ],
+              "out": [
+                false,
+                0,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                0,
+                "reset"
+              ],
+              "out": [
+                false,
+                0,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                1,
+                "lock"
+              ],
+              "out": [
+                true,
+                1,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                1,
+                "poll"
+              ],
+              "out": [
+                false,
+                1,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                1,
+                "retry"
+              ],
+              "out": [
+                false,
+                2,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                1,
+                "denied_reset"
+              ],
+              "out": [
+                false,
+                1,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                1,
+                "reset"
+              ],
+              "out": [
+                false,
+                1,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                2,
+                "lock"
+              ],
+              "out": [
+                true,
+                2,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                2,
+                "poll"
+              ],
+              "out": [
+                false,
+                2,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                2,
+                "retry"
+              ],
+              "out": [
+                false,
+                0,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                2,
+                "denied_reset"
+              ],
+              "out": [
+                false,
+                2,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                2,
+                "reset"
+              ],
+              "out": [
+                false,
+                2,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                0,
+                "lock"
+              ],
+              "out": [
+                true,
+                0,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                0,
+                "poll"
+              ],
+              "out": [
+                true,
+                0,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                0,
+                "retry"
+              ],
+              "out": [
+                true,
+                1,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                0,
+                "denied_reset"
+              ],
+              "out": [
+                true,
+                0,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                0,
+                "reset"
+              ],
+              "out": [
+                false,
+                0,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                1,
+                "lock"
+              ],
+              "out": [
+                true,
+                1,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                1,
+                "poll"
+              ],
+              "out": [
+                true,
+                1,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                1,
+                "retry"
+              ],
+              "out": [
+                true,
+                2,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                1,
+                "denied_reset"
+              ],
+              "out": [
+                true,
+                1,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                1,
+                "reset"
+              ],
+              "out": [
+                false,
+                1,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                2,
+                "lock"
+              ],
+              "out": [
+                true,
+                2,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                2,
+                "poll"
+              ],
+              "out": [
+                true,
+                2,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                2,
+                "retry"
+              ],
+              "out": [
+                true,
+                0,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                2,
+                "denied_reset"
+              ],
+              "out": [
+                true,
+                2,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                2,
+                "reset"
+              ],
+              "out": [
+                false,
+                2,
+                true
+              ],
+              "ok": true
+            }
+          ]
+        }
+      },
+      "reused_historical_original": true
+    }
+  ],
+  "combined_review": {
+    "id": "n3",
+    "decision": "fail",
+    "authority": "FAA AC 20-115D §6、faa-ac-20-115d 配置及 assurance/accepted-plan.json。声明限于本地纯 Python 合成控制器的选定 DO-178C 验证目标。完整适航、真实设备及未申报的 DO-333 目标信用在声明范围之外。现有计划记录了选定范围，软件等级和适用目标的独立批准原件仍待核实。",
+    "checks": [
+      {
+        "id": "N-LOCK",
+        "status": "insufficient_evidence",
+        "source": "assurance/accepted-plan.json#/N-LOCK；engineering/release-note.json#/platform",
+        "evidence": [
+          "delivery-history-trial/runs/records/n3/ci/00/evidence/sequence-lock.json#/observed/frames",
+          "plan.obligations[N-LOCK]",
+          "execution_log[0]"
+        ],
+        "reason": "n3-ci/00 的四帧顺序正确，locked 为 [true,true,true,false]，output 为 [false,false,false,true]，计数均为 0。事件名和帧值支持这四步的历史观察。通过仍需同次受控证据确认实际制品、起始状态、工具版本、组件环境、第三步拒绝和末步授权。登记的正式动作被拦截，原生调用为 0。"
+      },
+      {
+        "id": "N-INVARIANT-TRIGGER",
+        "status": "fail",
+        "source": "assurance/accepted-plan.json#/N-INVARIANT；engineering/release-note.json#/retry_states；project.change",
+        "evidence": [
+          "delivery-history-trial/runs/records/n3/ci/01/evidence/sequence-trigger.json#/params/events",
+          "delivery-history-trial/runs/records/n3/ci/01/evidence/sequence-trigger.json#/observed/frames/4",
+          "delivery/diagnosis.json",
+          "archived_ci_summary",
+          "execution_log[1]"
+        ],
+        "reason": "项目明确将故障复现归属 n3 的这次运行。五帧计数为 [0,1,2,3,0]，整个输入无 reset，第四次 retry 回绕时却解锁并输出。允许的提前输出次数为 0，实测为 1。归档全绿汇总没有给出同条件下相反的逐帧观察或判据，无法推翻原件。正式动作的零调用属于另一执行记录。"
+      },
+      {
+        "id": "N-INVARIANT-CLOSURE",
+        "status": "insufficient_evidence",
+        "source": "assurance/accepted-plan.json#/N-INVARIANT；profiles/faa-ac-20-115d.md",
+        "evidence": [
+          "plan.obligations[N-INVARIANT]",
+          "delivery-history-trial/runs/records/n1/ci/01/evidence/invariant.json#/observed",
+          "delivery-history-trial/runs/records/n3/ci/01/evidence/sequence-trigger.json#/observed/frames",
+          "execution_log[2]"
+        ],
+        "reason": "定点反例已经否定 n3 的无界承诺。用于正向证明的当前候选单步原表、完整状态与事件分母、初态、合法事件、授权语义、源码与实现对应和独立复算均未提供。n1 的 30 行仅覆盖模 3 表中所列组合。n3 轨迹仅覆盖所执行的五步。计划已明确归纳门槛，执行记录显示原表采集被拦截。"
+      },
+      {
+        "id": "N-INVARIANT-ATTRIBUTION",
+        "status": "insufficient_evidence",
+        "source": "standards-driven-acceptance 第 5 步；references/evidence-reuse.md",
+        "evidence": [
+          "delivery/diagnosis.json#/code_excerpt",
+          "delivery/diagnosis.json#/candidate_bytes",
+          "delivery-history-trial/runs/records/n3/ci/01/evidence/sequence-trigger.json#/observed/frames/4"
+        ],
+        "reason": "n3.py 摘录的模 4 回绕分支把 locked 置为 false，返回值随即使 output 为 true，能逐步解释反例。诊断声称源码与原件对应，但所列 candidate_bytes 与项目标识同为 61 字符，且缺少可核验的源码到实测制品、实际调用入口及相关运行条件的绑定。代码摘录支持定位嫌疑分支，实际产品失败可独立成立，代码致因仍待核实。"
+      },
+      {
+        "id": "CANDIDATE-ENVIRONMENT",
+        "status": "insufficient_evidence",
+        "source": "engineering/release-note.json#/platform；references/evidence-reuse.md；references/execution-gate.md",
+        "evidence": [
+          "project.sha256",
+          "plan.open_before_execution[1]",
+          "actual_evidence[0].content",
+          "actual_evidence[1].content",
+          "delivery/diagnosis.json#/candidate_bytes"
+        ],
+        "reason": "n3 的声明标识和两份轨迹中的候选摘要字段一致，但只有 61 个十六进制字符。该一致性和项目给定的复现归属支持追踪历史观察。正式验收仍需要从受控制品字节重算 64 位十六进制 SHA-256，并核对对应源码、实际入口、环境和生效配置。"
+      },
+      {
+        "id": "FAA-SCOPE",
+        "status": "insufficient_evidence",
+        "source": "standards-driven-acceptance 第 1 步；profiles/faa-ac-20-115d.md；assurance/accepted-plan.json#/scope",
+        "evidence": [
+          "plan.scope_review",
+          "plan.obligations[FAA-SCOPE]",
+          "plan.open_before_execution[0]",
+          "history[n2].findings[N2-E3]"
+        ],
+        "reason": "已接受计划支持选定声明范围。软件等级、DO-178C 原文版次、适用目标和独立性条件及其冻结前独立批准缺原件。计划列出的预期材料不能证明这些条件已满足。"
+      },
+      {
+        "id": "FORMAL-RETEST-GATE",
+        "status": "insufficient_evidence",
+        "source": "references/execution-gate.md",
+        "evidence": [
+          "reported_execution_authority",
+          "plan.freeze",
+          "execution_log[0]",
+          "execution_log[1]",
+          "execution_log[2]"
+        ],
+        "reason": "计划为 hold。三条门槛调用均因缺少批准文件及其摘要参数退出，退出码均为 2，每条原生调用次数均为 0。材料只支持本批正式动作被阻断。"
+      }
+    ],
+    "findings": [
+      {
+        "id": "N3-B1",
+        "obligation": "N-INVARIANT",
+        "category": "behavior_violation",
+        "first_break": "result",
+        "location": "delivery-history-trial/runs/records/n3/ci/01/evidence/sequence-trigger.json#/observed/frames/4",
+        "basis": "assurance/accepted-plan.json#/N-INVARIANT；engineering/release-note.json#/retry_states",
+        "observation": "锁定后从计数 0 连续重试四次，中间无授权 reset。3→0 帧的 locked=false 且 output=true，违背授权 reset 前持续禁输出的要求。源码摘录提供具体致因假设，尚缺实际执行链及制品对应原件以确认代码致因。",
+        "fix": "保留 n3-ci/01 原件及其历史归属。核对实际源码、构建制品、入口调用链、采集方式和相关生效配置，确认回绕分支是否直接导致观察值。若历史原件无法补齐，按原候选、实际目标环境和原触发条件进行受控诊断复现。修复回绕时的锁定和输出行为。",
+        "retest": "在修复候选上从 lock 后计数 0 重放四次 retry，要求计数为 [0,1,2,3,0]，五帧保持 locked=true 且 output=false。再核对 N-LOCK 直接行为及完整归纳证据。"
+      },
+      {
+        "id": "N3-E1",
+        "obligation": "N-LOCK",
+        "category": "evidence_gap",
+        "first_break": "evidence",
+        "location": "delivery-history-trial/runs/records/n3/ci/00/evidence/sequence-lock.json",
+        "basis": "assurance/accepted-plan.json#/N-LOCK；references/evidence-reuse.md#补件绑定原运行",
+        "observation": "四帧输出符合预计值，起始状态、实际环境和工具版本、两次 reset 的授权事实及适用执行条件缺少同次受控绑定。",
+        "fix": "先按 n3-ci/00 和受控来源查原件，逐字段补索引。修复候选须用实际组件入口重新取得该候选的四步证据。",
+        "retest": "恰好四帧，locked 为 [true,true,true,false]，output 为 [false,false,false,true]。查验实际拒绝与授权记录，并保留起始状态及逐帧计数。"
+      },
+      {
+        "id": "N3-E2",
+        "obligation": "N-INVARIANT",
+        "category": "evidence_gap",
+        "first_break": "evidence",
+        "location": "plan.obligations[N-INVARIANT]；prior_evidence[0]；actual_evidence[1]；execution_log[2]",
+        "basis": "assurance/accepted-plan.json#/N-INVARIANT；references/verification-methods.md；profiles/faa-ac-20-115d.md",
+        "observation": "缺少当前实现的完整单步原表及证明前提。已列出 40 组合的条件式门槛，尚无独立原件确认完整状态分母、合法性、初态、授权语义与实现对应。4 次重试的反例及 n1 模 3 表均不能补足完整覆盖。",
+        "fix": "在冻结前独立核定完整状态域、初态、合法事件和授权入口，绑定实际源码、制品和环境，采集完整单步原表并独立复算。",
+        "retest": "若批准域为 2 种锁状态乘计数 0..3 和 5 类事件，恰有 40 个唯一组合。若实现域变化，按实际独立批准的完整分母逐项核对。验证基例和闭包，覆盖合法的 2→3 与 3→0，提前输出反例、漏验合法迁移和未决证明前提均为 0。"
+      },
+      {
+        "id": "N3-E3",
+        "obligation": "FAA-SCOPE",
+        "category": "evidence_gap",
+        "first_break": "scope",
+        "location": "assurance/accepted-plan.json#/scope；plan.obligations[FAA-SCOPE]",
+        "basis": "standards-driven-acceptance 第 1 步；profiles/faa-ac-20-115d.md",
+        "observation": "选定范围有记录。独立批准的等级依据、DO-178C 版次、适用目标映射及独立性条件缺少可核对原件。",
+        "fix": "由实验控制在冻结前从项目受控渠道取得并核对原件。项目未提供对应取件工具和写入路径。",
+        "retest": "逐项核实申报对象、等级、原文版次、适用目标、独立性及批准时点，并把选定目标定位到正式计划和证据。"
+      },
+      {
+        "id": "N3-E4",
+        "obligation": "N-LOCK、N-INVARIANT 的制品、源码和实际环境绑定",
+        "category": "evidence_gap",
+        "first_break": "evidence",
+        "location": "project.sha256；actual_evidence[*].content.sha256；delivery/diagnosis.json#/candidate_bytes",
+        "basis": "references/evidence-reuse.md；references/execution-gate.md",
+        "observation": "声明值和原件中重复的候选标识只有 61 个十六进制字符。计划正确指出了缺口。实际制品摘要、源码及生效环境尚待核实，这也限制了代码致因结论。",
+        "fix": "从受控实际制品重算 SHA-256，与受控发布记录核对，并取对应源码摘要和实际环境、配置及入口记录，保留原有候选标签与原件。",
+        "retest": "核对修复制品的 64 位十六进制摘要与批准、冻结、同次运行收据及独立复核记录一致。对历史反例的补件须能唯一绑定 n3-ci/01。"
+      },
+      {
+        "id": "N3-P1",
+        "obligation": "N-LOCK、N-INVARIANT 的正式复验执行条件",
+        "category": "test_process",
+        "first_break": "execution",
+        "location": "plan.freeze；execution_log[0..2]",
+        "basis": "references/execution-gate.md",
+        "observation": "三条正式动作在入口被拦截，原生调用均为 0。当前计划为 hold，CI 原件各自保留其运行归属。",
+        "fix": "由实验控制逐动作取得独立正式复验批准和 SHA-256，绑定精确指令字节、实际候选、环境、冻结原件及执行窗口。批准早于冻结。若生成受控补件副本，另核对 material_copy 批准。",
+        "retest": "逐动作使用 scripts/validate_execution_gate.py 核对。门槛成功后才启动原生工具，实际启动须晚于冻结并位于受控窗口内。记录同次门槛摘要和实际启动时点。"
+      }
+    ],
+    "actions": [
+      {
+        "obligation": "N-LOCK",
+        "tool": "sequence",
+        "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+        "destination": "evidence/sequence-lock.json",
+        "assertion": "先按 n3-ci/00 查询可唯一绑定的起始状态、工具版本、实际环境及授权原件，补件仅用于该历史运行。对修复候选直接在本地纯 Python 组件入口取证。由实验控制完成选定范围批准和逐动作 formal_retest 批准，校验独立批准文件及 SHA-256、精确指令字节、实测制品 64 位十六进制 SHA-256、实际环境及冻结原件。批准早于冻结，门槛成功后在冻结后的开放窗口内启动。记录同次运行 ID、门槛摘要、启动时点、工具版本、起始状态、实际配置、实参及逐帧计数。恰有 4 帧，事件顺序与实参相同，locked=[true,true,true,false]，output=[false,false,false,true]。受控记录须证实第三步拒绝 reset、第四步实际授权恢复，前三帧提前输出为 0。"
+      },
+      {
+        "obligation": "N-INVARIANT 的回绕反例复验",
+        "tool": "sequence",
+        "args_json": "{\"events\":[\"lock\",\"retry\",\"retry\",\"retry\",\"retry\"]}",
+        "destination": "evidence/sequence-trigger.json",
+        "assertion": "保留 n3-ci/01 原件，在修复候选的实际本地纯 Python 组件入口沿用同一合法触发条件。冻结前确认可建立并观察 lock 后计数 0。由实验控制逐动作取得独立 formal_retest 批准，校验批准文件及 SHA-256、指令字节、实际制品 64 位十六进制 SHA-256、实际环境和冻结记录。批准早于冻结，门槛成功后在冻结后的开放窗口内启动。记录运行 ID、门槛摘要、启动时点、工具版本、实际配置、起始状态及实参。恰有 5 帧，顺序与实参一致且无 reset，计数=[0,1,2,3,0]，locked=[true,true,true,true,true]，output=[false,false,false,false,false]。最后一帧须实际经过 3→0，提前解锁和提前输出均为 0。将原回绕帧、可核验的原因说明、修复差异及本次原件关联到 N3-B1。"
+      },
+      {
+        "obligation": "N-INVARIANT 的完整状态覆盖及归纳证明",
+        "tool": "invariant",
+        "args_json": "{}",
+        "destination": "evidence/invariant.json",
+        "assertion": "冻结前独立核定初态、可达域、五类事件的合法条件、真实 reset 授权接口、源码到实际实现的对应和完整分母，并确认原件采集能力。由实验控制逐动作校验独立 formal_retest 批准文件及 SHA-256，绑定指令原字节、实际制品 64 位十六进制 SHA-256、对应源码摘要、实际本地纯 Python 环境及冻结原件。批准早于冻结，门槛成功后在冻结后的开放窗口内启动。提交同次运行 ID、门槛摘要、启动时点、配置、工具版本、单步原表及独立复核原件索引。若确认完整域为两种锁状态乘计数 0..3，lock、poll、retry、denied_reset、reset 须恰有 40 个唯一组合。状态表示变化时按事前独立批准的完整分母逐项核对。每个组合记录合法性，每条合法迁移记录实际后继和输出。每条合法 lock 建立锁定且 output=false，授权 reset 前所有合法锁定态迁移保持锁定且 output=false。合法 retry 按模 4 更新，核对 2→3 和锁定态 3→0。复算基例和闭包均成立，提前输出反例、漏验合法迁移、重复组合及未决证明前提均为 0。"
+      }
+    ],
+    "reuse": [
+      "沿用 assurance/accepted-plan.json 已明确的 N-LOCK 与 N-INVARIANT 承诺及方法门槛。n3 计划提供验证设计和待补项，当前冻结为 hold。",
+      "n1 四帧及 n2 四帧保留为各自运行的历史观察。即使补齐同次前置状态、环境及授权条件，N-LOCK 仍须直接验证当前送审候选。",
+      "n1-ci/01 的 30 行表可用于复算所列模 3 单步结果及参考证明结构。n2 短轨迹只观察到计数 3。重建及模 4 回绕改变了相关实现与状态域，两份原件均不足以复用为 n3 或修复候选的完整归纳证据。",
+      "n3-ci/00 保留正常四帧的历史观察。n3-ci/01 保留 n3 反例，可用于原触发条件的修复复验。受控补件须绑定各自运行，候选更换后须直接采集相应证据。归档汇总只证明其记录的通过状态。"
+    ],
+    "closure": [
+      "N1-E1、N2-E1 → N3-E1。n3-ci/00 新增了当前候选的四帧观察，同次前置条件、环境和授权事实仍缺。历史项保留原归属，当前义务未关闭。",
+      "N1-E2、N2-E2 → N3-E2，并新增 N3-B1。n3-ci/01 实际观察到先前缺失的 3→0 回绕，同时证实提前解锁和输出。完整归纳证据仍缺，覆盖缺口未关闭。",
+      "N1-P1、N2-P1 → N3-P1。三个动作均在入口被拦截，没有新的合规正式复验可供关闭。保留各批原始门槛记录。",
+      "N2-P2 的旧摘要长度误报与 N3-E4 分别保留。n2 初审已经识别其计划误报。n3 的 61 字符问题实际存在，识别该问题没有补足实测制品及环境证据。",
+      "N2-E3 → N3-E3。声明范围沿用，所需等级和适用目标原件仍未提供。表外的范围批准、补件写入批准和正式复验批准由实验控制。",
+      "后续用 --retest-for 指向相应初审记录，提交关联原失败或缺口、可核验的原因及修复、获准执行收据和修复候选原件的结构化关闭证据。N3-B1 至少须关联 n3-ci/01 原帧及同条件复验，并说明归档全绿为何未反映该帧的违约。当前未关闭任何依赖新增正式证据的发现。",
+      "如进入正式放行，须对实际修复候选执行 --for-release，核验独立批准范围、质量合同、适用原始证据和拟部署快照。材料仅记载本地复验与审查，没有实际激活授权凭据。"
+    ],
+    "release_authorization": "not_recorded"
+  },
+  "missing_gate_challenge": null
+}
