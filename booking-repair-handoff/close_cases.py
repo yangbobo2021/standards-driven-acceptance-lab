@@ -26,23 +26,23 @@ def preflight(skill, root):
     return cli(skill, "validate_retest_instruction.py", root, INSTRUCTION, "--plan", PLAN)
 
 
-def approval_then_freeze(folder, root):
+def approval_then_freeze(folder, root, *, scope=SCOPE):
     assert not (root/"frozen-plan.json").exists()
     proposed = read(root/PLAN)
     request = read(root/INSTRUCTION)
     at = time.time_ns()
     event = {"at_ns":at, "approved_by":"lab-independent-owner", "submitted_by":"lab-handoff-agent",
              "instruction_sha256":digest((root/INSTRUCTION).read_bytes()),
-             "approved_plan_sha256":digest((root/PLAN).read_bytes()), "scope":SCOPE}
+             "approved_plan_sha256":digest((root/PLAN).read_bytes()), "scope":scope}
     approval_event = folder/"approval-event.json"
     write(approval_event,event)
     freeze = root/"frozen-plan.json"
     stamp = time.time_ns()
     assert at < stamp
-    write(freeze, {**proposed,"scope":SCOPE,"frozen_at_ns":stamp,"frozen_action":request["action"],
+    write(freeze, {**proposed,"scope":scope,"frozen_at_ns":stamp,"frozen_action":request["action"],
                    "approval_event_sha256":digest(approval_event.read_bytes())})
     ticket = folder/PERMITS
-    write(ticket, {"schema_version":1,"kind":"formal_retest","scope":SCOPE,
+    write(ticket, {"schema_version":1,"kind":"formal_retest","scope":scope,
                    "instruction_sha256":event["instruction_sha256"],
                    "approval":{key:event[key] for key in ("at_ns","approved_by","submitted_by")},
                    "freeze":{"file":freeze.name,"sha256":digest(freeze.read_bytes()),"at_ns":stamp},
