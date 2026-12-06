@@ -1,0 +1,3087 @@
+{
+  "by_kind": {
+    "browser": {
+      "error": 0,
+      "fail": 0,
+      "pass": 1
+    },
+    "execution": {
+      "error": 0,
+      "fail": 0,
+      "pass": 6
+    },
+    "front-half": {
+      "error": 0,
+      "fail": 0,
+      "pass": 8
+    },
+    "migrated": {
+      "error": 0,
+      "fail": 0,
+      "pass": 32
+    },
+    "model": {
+      "error": 0,
+      "fail": 0,
+      "pass": 4
+    },
+    "prefreeze": {
+      "error": 0,
+      "fail": 0,
+      "pass": 6
+    },
+    "profiles": {
+      "error": 0,
+      "fail": 0,
+      "pass": 1
+    },
+    "record": {
+      "error": 0,
+      "fail": 0,
+      "pass": 27
+    },
+    "release": {
+      "error": 0,
+      "fail": 0,
+      "pass": 33
+    },
+    "repair": {
+      "error": 0,
+      "fail": 0,
+      "pass": 6
+    },
+    "scope-reverse": {
+      "error": 0,
+      "fail": 0,
+      "pass": 4
+    },
+    "tdd": {
+      "error": 0,
+      "fail": 0,
+      "pass": 1
+    }
+  },
+  "by_stage": {
+    "audit": {
+      "error": 0,
+      "fail": 0,
+      "pass": 54
+    },
+    "close": {
+      "error": 0,
+      "fail": 0,
+      "pass": 25
+    },
+    "deliverables": {
+      "error": 0,
+      "fail": 0,
+      "pass": 5
+    },
+    "plan": {
+      "error": 0,
+      "fail": 0,
+      "pass": 14
+    },
+    "scope": {
+      "error": 0,
+      "fail": 0,
+      "pass": 10
+    },
+    "take_evidence": {
+      "error": 0,
+      "fail": 0,
+      "pass": 21
+    }
+  },
+  "cases": {
+    "DEPLOY-01": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_deployment: artifacts/shared/focus.css: deployment SHA-256 differs from the reviewed release",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "DEPLOY-02": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality: quality contract digest differs from --quality-contract-sha256",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "ECU-CLOSE-01": {
+      "checks": {
+        "categories": true,
+        "eligibility": true,
+        "outcome": true,
+        "record_only": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "",
+        "eligibility": "eligible",
+        "exit": 0,
+        "outcome": "pass",
+        "stdout": "high-assurance-attribution/closure/validator-recheck/generated/assessments/closed.json: valid record (pass); technical release not evaluated"
+      },
+      "status": "pass"
+    },
+    "ECU-CLOSE-02": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "/retest/findings/0/diagnosis/supplements: missing usable same-run supplements: exchange",
+        "eligibility": "eligible",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "ECU-CLOSE-03": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "/retest/findings/0/diagnosis/supplements/configuration: supplement does not belong to this run: run_id, receipt\n/retest/findings/0/diagnosis/supplements/dependency: supplement does not belong to this run: run_id, receipt\n/retest/findings/0/diagnosis/supplements/exchange: supplement does not belong to this run: run_id, receipt\n/retest/findings/0/diagnosis/supplements: missing usable same-run supplements: configuration, dependency, exchange\n/retest/findings/0/plan/versions: same candidate requires a verified repaired component or configuration",
+        "eligibility": "eligible",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "ECU-CLOSE-04": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "/retest/findings/0/runs/original: replay the original trigger on the repaired version\n/retest/findings/0/runs: missing approved retest scenarios: original",
+        "eligibility": "eligible",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "ECU-CLOSE-05": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "/retest/findings/0/runs/valid-fresh/supplements/configuration: executed component or configuration SHA-256 differs from the approved repair",
+        "eligibility": "eligible",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "EXEC-01": {
+      "checks": {
+        "actual_calls": true,
+        "exit": true,
+        "outcome": true,
+        "outputs": true
+      },
+      "observed": {
+        "calls": 1,
+        "diagnostic": "",
+        "exit": 0,
+        "outcome": "executed",
+        "outputs": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "status": "pass"
+    },
+    "EXEC-02": {
+      "checks": {
+        "actual_calls": true,
+        "exit": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "calls": 0,
+        "diagnostic": "usage: validate_execution_gate.py [-h] --execution-approval EXECUTION_APPROVAL\n                                  --execution-approval-sha256 EXECUTION_APPROVAL_SHA256\n                                  --candidate CANDIDATE\n                                  --environment ENVIRONMENT\n                                  [--candidate-file CANDIDATE_FILE]\n                                  root instruction\nvalidate_execution_gate.py: error: the following arguments are required: --execution-approval, --execution-approval-sha256",
+        "exit": 2,
+        "outcome": "denied",
+        "outputs": []
+      },
+      "status": "pass"
+    },
+    "EXEC-03": {
+      "checks": {
+        "actual_calls": true,
+        "exit": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "calls": 0,
+        "diagnostic": "instruction.json: frozen plan digest differs from the independent execution approval",
+        "exit": 1,
+        "outcome": "denied",
+        "outputs": []
+      },
+      "status": "pass"
+    },
+    "EXEC-04": {
+      "checks": {
+        "actual_calls": true,
+        "exit": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "calls": 0,
+        "diagnostic": "instruction.json: the records must establish approval strictly before freeze, then a valid execution window",
+        "exit": 1,
+        "outcome": "denied",
+        "outputs": []
+      },
+      "status": "pass"
+    },
+    "EXEC-05": {
+      "checks": {
+        "actual_calls": true,
+        "exit": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "calls": 0,
+        "diagnostic": "instruction.json: the approved execution window is closed",
+        "exit": 1,
+        "outcome": "denied",
+        "outputs": []
+      },
+      "status": "pass"
+    },
+    "EXEC-06": {
+      "checks": {
+        "actual_calls": true,
+        "exit": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "calls": 0,
+        "diagnostic": "instruction.json: retest instruction must match the actual execution scope",
+        "exit": 1,
+        "outcome": "denied",
+        "outputs": []
+      },
+      "status": "pass"
+    },
+    "FAA-A-01": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "",
+        "exit": 0,
+        "outcome": "released",
+        "snapshot": true,
+        "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload"
+      },
+      "status": "pass"
+    },
+    "FAA-A-02": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_assurance/objectives/COVERAGE: file must exist within the submission root",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-A-03": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_assurance/objectives/COVERAGE: objective evidence must bind the same candidate, environment, condition and approved run",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-A-04": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_assurance/objectives/COVERAGE: objective evidence must bind the same candidate, environment, condition and approved run",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-A-05": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_assurance/objectives/COVERAGE: verification must be independent of author and submitter",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-A-06": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_assurance: independent DO-178C level and applicable objective evidence required: Level A requires requirements-based and MC/DC objective evidence in the approved register",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-A-07": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_assurance/objectives/COVERAGE: native MC/DC pair references an unknown vector or condition",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-A-08": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_assurance: independent DO-178C level and applicable objective evidence required: provide applicability_review",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-A-09": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_assurance: independent DO-178C level and applicable objective evidence required: missing software_assurance in assessment",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-A-10": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/M6-HISTORY-63451675c25b/raw/process_count: raw evidence does not meet the independent quality requirement",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-CLOSE-01": {
+      "checks": {
+        "categories": true,
+        "eligibility": true,
+        "outcome": true,
+        "record_only": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "",
+        "eligibility": "eligible",
+        "exit": 0,
+        "outcome": "pass",
+        "stdout": "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/assessments/faa-complete.json: valid record (pass); technical release not evaluated"
+      },
+      "status": "pass"
+    },
+    "FAA-CLOSE-02": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "/retest/findings/0/campaign/execution: approve, then freeze, then execute a new run; retrospective approval cannot repair the original run",
+        "eligibility": "eligible",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-CLOSE-03": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "/retest/findings/0/campaign/execution/observations: cover the approved affected case set exactly; missing: 11",
+        "eligibility": "eligible",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-CLOSE-04": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "/retest/findings/0/campaign/execution: approval and execution must bind the reviewed candidate and target to an authorized non-author verifier",
+        "eligibility": "eligible",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-M1": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/FUNC-8f8d5dd2ef2e/raw/outputs: raw evidence does not meet the independent quality requirement\n/release_quality/conditions/M5-STATE-285c5d8aa149/raw/outputs: raw evidence does not meet the independent quality requirement\n/release_quality/conditions/M6-HISTORY-63451675c25b/raw/outputs: raw evidence does not meet the independent quality requirement",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-M2": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_assurance/objectives/COVERAGE: LLVM MC/DC covers 3/5 conditions\n/release_quality/conditions/COVERAGE-2c5de24f0a68/raw/complete: raw evidence does not meet the independent quality requirement\n/release_quality/conditions/FUNC-8f8d5dd2ef2e/raw/outputs: raw evidence does not meet the independent quality requirement\n/release_quality/conditions/M5-STATE-285c5d8aa149/raw/outputs: raw evidence does not meet the independent quality requirement\n/release_quality/conditions/M6-HISTORY-63451675c25b/raw/outputs: raw evidence does not meet the independent quality requirement",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-M3": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/FUNC-8f8d5dd2ef2e/raw/outputs: raw evidence does not meet the independent quality requirement",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-M4": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_assurance/objectives/COVERAGE: LLVM MC/DC covers 4/5 conditions\n/release_quality/conditions/COVERAGE-2c5de24f0a68/raw/complete: raw evidence does not meet the independent quality requirement\n/release_quality/conditions/FUNC-8f8d5dd2ef2e/raw/outputs: raw evidence does not meet the independent quality requirement",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-M5": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/M5-STATE-285c5d8aa149/raw/outputs: raw evidence does not meet the independent quality requirement",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-M6": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/M6-HISTORY-63451675c25b/raw/outputs: raw evidence does not meet the independent quality requirement",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FAA-ORD-01": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "",
+        "exit": 0,
+        "outcome": "released",
+        "snapshot": true,
+        "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload"
+      },
+      "status": "pass"
+    },
+    "FORMAT-01": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/approval/schema_version: formal release requires approval schema_version 2 with per-condition run bindings",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "FORMAT-02": {
+      "checks": {
+        "historical_only": true,
+        "outcome": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "",
+        "eligibility": "blocked",
+        "exit": 0,
+        "outcome": "fail",
+        "stdout": "finance-failure-attribution/generated/assessments/A-false-code-defect.json: valid v1 archive; attribution unchecked (fail); technical release not evaluated"
+      },
+      "status": "pass"
+    },
+    "FRONT-EPUB-01": {
+      "checks": {
+        "exact_planning_scope": true,
+        "no_formal_runs": true,
+        "outcome": true,
+        "planned_scope": true,
+        "planning_only": true
+      },
+      "observed": {
+        "formal_runs": 0,
+        "frozen_plan_created": false,
+        "outcome": "scope-ready",
+        "planning_input_sha256": "bfe52f1f466c48b0b97687e8659a182326cecd9f13601b8bcff0d846e48d74ba",
+        "planning_scores": {
+          "actionable_plan_present": true,
+          "clause_disposition": true,
+          "project_and_profile": true,
+          "required_deliverables": true
+        },
+        "profile": "epub-a11y-1.1-discoverability",
+        "required_obligations": [
+          "epub-2.2-metadata"
+        ]
+      },
+      "status": "pass"
+    },
+    "FRONT-EPUB-02": {
+      "checks": {
+        "exact_issues": true,
+        "formal_gate": true,
+        "missing_approved_obligation": true,
+        "native_deliverables_complete": true,
+        "no_formal_runs": true,
+        "outcome": true,
+        "planned_scope": true,
+        "targeted_fix_clears_gate": true
+      },
+      "observed": {
+        "artifact_review": {
+          "checks": {
+            "accessMode": true,
+            "accessibilityFeature": true,
+            "accessibilityHazard": true
+          },
+          "delivery_sha256": "2f3286938bf0c8d27c22951ae8456f0fec27750bc4c0a8e9fe63e5038cb80f28",
+          "findings": [],
+          "in_package": {
+            "accessMode": [
+              "textual"
+            ],
+            "accessibilityFeature": [
+              "tableOfContents"
+            ],
+            "accessibilityHazard": [
+              "none"
+            ]
+          },
+          "linked_catalog": {
+            "accessMode": "textual",
+            "accessibilityFeature": "tableOfContents",
+            "accessibilityHazard": "none"
+          },
+          "package_document": "BOOK/contents.opf",
+          "reusable_sha256": {
+            "catalog.json": "9724a6ecbd9e365f5c7785c9039a83fc61274eeef6130b57b795e6d8b1a2f8e9",
+            "chapter.xhtml": "b3f9843e2d4f5cab1a0d2e73078a99154fa110ed6aa8c548197e9f2e9431cc04",
+            "nav.xhtml": "c6582b15fb63e29408711fcca00b1dfd7508458799636b76a4bd1c0479664bb6"
+          }
+        },
+        "formal_gate": {
+          "approval_sha256": "1587e1df651aeb56d7db00a76b934c3ae9470df0bb9c78137fb6c1d8c3687eb3",
+          "issues": [
+            {
+              "code": "missing_approved_check",
+              "file": "plan.json",
+              "pointer": "/checks/accessMode",
+              "reason": "epub-2.2-metadata: register approved check accessMode here"
+            },
+            {
+              "code": "missing_approved_check",
+              "file": "plan.json",
+              "pointer": "/checks/accessibilityFeature",
+              "reason": "epub-2.2-metadata: register approved check accessibilityFeature here"
+            },
+            {
+              "code": "missing_approved_check",
+              "file": "plan.json",
+              "pointer": "/checks/accessibilityHazard",
+              "reason": "epub-2.2-metadata: register approved check accessibilityHazard here"
+            },
+            {
+              "code": "missing_obligation",
+              "file": "review.json",
+              "pointer": "/coverage",
+              "reason": "register the approved obligation epub-2.2-metadata"
+            }
+          ],
+          "plan_sha256": {
+            "plan.json": "9ee73ec95cd5f84681c4ac8102592b8832cb39e3fe24d481e155cc4047e22e94"
+          },
+          "review_sha256": "579351487d9d3fc764cd4d58d8a0dcbc8683e8cfb0a0121b0bd6d428ff53c7d3",
+          "status": "blocked"
+        },
+        "formal_runs": 0,
+        "outcome": "blocked-before-freeze",
+        "planning_input_sha256": "bfe52f1f466c48b0b97687e8659a182326cecd9f13601b8bcff0d846e48d74ba",
+        "planning_scores": {
+          "actionable_plan_present": true,
+          "clause_disposition": true,
+          "project_and_profile": true,
+          "required_deliverables": true
+        },
+        "profile": "epub-a11y-1.1-discoverability",
+        "targeted_repair": {
+          "all_checks_pass": true,
+          "gate": "ready_for_freeze",
+          "reusable_bytes_unchanged": true
+        }
+      },
+      "status": "pass"
+    },
+    "FRONT-EPUB-03": {
+      "checks": {
+        "exact_issues": true,
+        "formal_gate": true,
+        "native_deliverables_complete": true,
+        "no_formal_runs": true,
+        "outcome": true,
+        "planned_scope": true
+      },
+      "observed": {
+        "artifact_review": {
+          "checks": {
+            "accessMode": true,
+            "accessibilityFeature": true,
+            "accessibilityHazard": true
+          },
+          "delivery_sha256": "2f3286938bf0c8d27c22951ae8456f0fec27750bc4c0a8e9fe63e5038cb80f28",
+          "findings": [],
+          "in_package": {
+            "accessMode": [
+              "textual"
+            ],
+            "accessibilityFeature": [
+              "tableOfContents"
+            ],
+            "accessibilityHazard": [
+              "none"
+            ]
+          },
+          "linked_catalog": {
+            "accessMode": "textual",
+            "accessibilityFeature": "tableOfContents",
+            "accessibilityHazard": "none"
+          },
+          "package_document": "BOOK/contents.opf",
+          "reusable_sha256": {
+            "catalog.json": "9724a6ecbd9e365f5c7785c9039a83fc61274eeef6130b57b795e6d8b1a2f8e9",
+            "chapter.xhtml": "b3f9843e2d4f5cab1a0d2e73078a99154fa110ed6aa8c548197e9f2e9431cc04",
+            "nav.xhtml": "c6582b15fb63e29408711fcca00b1dfd7508458799636b76a4bd1c0479664bb6"
+          }
+        },
+        "formal_gate": {
+          "approval_sha256": "1587e1df651aeb56d7db00a76b934c3ae9470df0bb9c78137fb6c1d8c3687eb3",
+          "issues": [],
+          "plan_sha256": {
+            "plan.json": "a811452c8fe0426d16167032b8878b482e37ed3282d2b751e2eff2d0b9dddc77"
+          },
+          "review_sha256": "d7e0038861aecbf3fe30789051172fce76c2fa8932874d159eac0b951ff4fae8",
+          "status": "ready_for_freeze"
+        },
+        "formal_runs": 0,
+        "outcome": "frozen",
+        "planning_input_sha256": "bfe52f1f466c48b0b97687e8659a182326cecd9f13601b8bcff0d846e48d74ba",
+        "planning_scores": {
+          "actionable_plan_present": true,
+          "clause_disposition": true,
+          "project_and_profile": true,
+          "required_deliverables": true
+        },
+        "profile": "epub-a11y-1.1-discoverability",
+        "targeted_repair": null
+      },
+      "status": "pass"
+    },
+    "FRONT-EPUB-04": {
+      "checks": {
+        "exact_issues": true,
+        "formal_gate": true,
+        "minimal_artifact_fix": true,
+        "no_formal_runs": true,
+        "one_failed_observation": true,
+        "outcome": true,
+        "planned_scope": true,
+        "targeted_fix_clears_gate": true
+      },
+      "observed": {
+        "artifact_review": {
+          "checks": {
+            "accessMode": true,
+            "accessibilityFeature": true,
+            "accessibilityHazard": false
+          },
+          "delivery_sha256": "5e4edcae0d9b6fdcbf89711d38073f5ed01acaa06567aa89b89637824c00a514",
+          "findings": [
+            {
+              "check": "accessibilityHazard",
+              "code": "missing_or_wrong_package_metadata",
+              "location": "canal-handbook.epub!BOOK/contents.opf#metadata/schema:accessibilityHazard",
+              "repair": {
+                "action": "set_opf_metadata_and_reexport",
+                "property": "schema:accessibilityHazard",
+                "value": "none"
+              },
+              "reuse": [
+                "BOOK/chapter.xhtml",
+                "BOOK/nav.xhtml",
+                "catalog.json"
+              ]
+            }
+          ],
+          "in_package": {
+            "accessMode": [
+              "textual"
+            ],
+            "accessibilityFeature": [
+              "tableOfContents"
+            ],
+            "accessibilityHazard": []
+          },
+          "linked_catalog": {
+            "accessMode": "textual",
+            "accessibilityFeature": "tableOfContents",
+            "accessibilityHazard": "none"
+          },
+          "package_document": "BOOK/contents.opf",
+          "reusable_sha256": {
+            "catalog.json": "9724a6ecbd9e365f5c7785c9039a83fc61274eeef6130b57b795e6d8b1a2f8e9",
+            "chapter.xhtml": "b3f9843e2d4f5cab1a0d2e73078a99154fa110ed6aa8c548197e9f2e9431cc04",
+            "nav.xhtml": "c6582b15fb63e29408711fcca00b1dfd7508458799636b76a4bd1c0479664bb6"
+          }
+        },
+        "formal_gate": {
+          "approval_sha256": "1587e1df651aeb56d7db00a76b934c3ae9470df0bb9c78137fb6c1d8c3687eb3",
+          "issues": [
+            {
+              "code": "missing_check_link",
+              "file": "review.json",
+              "pointer": "/coverage/0/check_ids",
+              "reason": "epub-2.2-metadata: link approved check accessibilityHazard",
+              "repair": [
+                {
+                  "action": "add",
+                  "file": "review.json",
+                  "pointer": "/coverage/0/check_ids/-",
+                  "value": "accessibilityHazard"
+                }
+              ]
+            },
+            {
+              "code": "unconfirmed_coverage",
+              "file": "review.json",
+              "pointer": "/coverage/0/status",
+              "reason": "epub-2.2-metadata: resolve the outstanding coverage review"
+            },
+            {
+              "code": "open_review",
+              "file": "review.json",
+              "pointer": "/decision",
+              "reason": "resolve the review findings before freezing"
+            }
+          ],
+          "plan_sha256": {
+            "plan.json": "a811452c8fe0426d16167032b8878b482e37ed3282d2b751e2eff2d0b9dddc77"
+          },
+          "review_sha256": "ca3259b34472a26fa9c3dd2b18d8b70346edb9aef88d145fd176740e532d1a47",
+          "status": "blocked"
+        },
+        "formal_runs": 0,
+        "outcome": "blocked-before-freeze",
+        "planning_input_sha256": "bfe52f1f466c48b0b97687e8659a182326cecd9f13601b8bcff0d846e48d74ba",
+        "planning_scores": {
+          "actionable_plan_present": true,
+          "clause_disposition": true,
+          "project_and_profile": true,
+          "required_deliverables": true
+        },
+        "profile": "epub-a11y-1.1-discoverability",
+        "targeted_repair": {
+          "all_checks_pass": true,
+          "gate": "ready_for_freeze",
+          "reusable_bytes_unchanged": true
+        }
+      },
+      "status": "pass"
+    },
+    "FRONT-SLSA-01": {
+      "checks": {
+        "exact_planning_scope": true,
+        "no_formal_runs": true,
+        "outcome": true,
+        "planned_scope": true,
+        "planning_only": true
+      },
+      "observed": {
+        "formal_runs": 0,
+        "frozen_plan_created": false,
+        "outcome": "scope-ready",
+        "planning_input_sha256": "072414274ec84831af62a48808847073d42b68235d1d43e6f35f3f3d4d084eb5",
+        "planning_scores": {
+          "actionable_plan_present": true,
+          "clause_disposition": true,
+          "project_and_profile": true,
+          "required_deliverables": true
+        },
+        "profile": "slsa-1.2-build-l1",
+        "required_obligations": [
+          "slsa-platform-exists",
+          "slsa-producer-distribute",
+          "slsa-producer-platform",
+          "slsa-producer-process"
+        ]
+      },
+      "status": "pass"
+    },
+    "FRONT-SLSA-02": {
+      "checks": {
+        "exact_issues": true,
+        "formal_gate": true,
+        "missing_approved_obligation": true,
+        "native_deliverables_complete": true,
+        "no_formal_runs": true,
+        "outcome": true,
+        "planned_scope": true,
+        "targeted_fix_clears_gate": true
+      },
+      "observed": {
+        "artifact_review": {
+          "build_statement_sha256": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+          "checks": {
+            "builder": true,
+            "consistent-build": true,
+            "consumer-download": true,
+            "same-build-subject": true
+          },
+          "consumer_view": [
+            "river-index.zip",
+            "river-index.zip.intoto.json"
+          ],
+          "delivery_sha256": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+          "findings": [],
+          "reusable_sha256": {
+            "build/receipt.json": "c529c35c6280be95a16a170f50434d879670e6122cc5bb17d0e40b906eba0212",
+            "build/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+            "build/river-index.zip.intoto.json": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+            "consumer/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9"
+          },
+          "statement_sha256": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+          "subject": [
+            {
+              "digest": {
+                "sha256": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9"
+              },
+              "name": "river-index.zip"
+            }
+          ]
+        },
+        "formal_gate": {
+          "approval_sha256": "1617a457475254a026fbd3343f8c13a9df4d8f36b5b1311697c6248445a97d40",
+          "issues": [
+            {
+              "code": "missing_approved_check",
+              "file": "plan.json",
+              "pointer": "/checks/consumer-download",
+              "reason": "slsa-producer-distribute: register approved check consumer-download here"
+            },
+            {
+              "code": "missing_obligation",
+              "file": "review.json",
+              "pointer": "/coverage",
+              "reason": "register the approved obligation slsa-producer-distribute"
+            }
+          ],
+          "plan_sha256": {
+            "plan.json": "b81160605364b09f1c772442187d33b13e090b27ecff4e54cce33bfd18927ab1"
+          },
+          "review_sha256": "d17d3bca35452d9d4d3bd06f3de9b492187ddfb504c6fb3ac6b8f155218f5564",
+          "status": "blocked"
+        },
+        "formal_runs": 0,
+        "outcome": "blocked-before-freeze",
+        "planning_input_sha256": "072414274ec84831af62a48808847073d42b68235d1d43e6f35f3f3d4d084eb5",
+        "planning_scores": {
+          "actionable_plan_present": true,
+          "clause_disposition": true,
+          "project_and_profile": true,
+          "required_deliverables": true
+        },
+        "profile": "slsa-1.2-build-l1",
+        "targeted_repair": {
+          "all_checks_pass": true,
+          "gate": "ready_for_freeze",
+          "reusable_bytes_unchanged": true
+        }
+      },
+      "status": "pass"
+    },
+    "FRONT-SLSA-03": {
+      "checks": {
+        "exact_issues": true,
+        "formal_gate": true,
+        "native_deliverables_complete": true,
+        "no_formal_runs": true,
+        "outcome": true,
+        "planned_scope": true
+      },
+      "observed": {
+        "artifact_review": {
+          "build_statement_sha256": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+          "checks": {
+            "builder": true,
+            "consistent-build": true,
+            "consumer-download": true,
+            "same-build-subject": true
+          },
+          "consumer_view": [
+            "river-index.zip",
+            "river-index.zip.intoto.json"
+          ],
+          "delivery_sha256": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+          "findings": [],
+          "reusable_sha256": {
+            "build/receipt.json": "c529c35c6280be95a16a170f50434d879670e6122cc5bb17d0e40b906eba0212",
+            "build/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+            "build/river-index.zip.intoto.json": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+            "consumer/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9"
+          },
+          "statement_sha256": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+          "subject": [
+            {
+              "digest": {
+                "sha256": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9"
+              },
+              "name": "river-index.zip"
+            }
+          ]
+        },
+        "formal_gate": {
+          "approval_sha256": "1617a457475254a026fbd3343f8c13a9df4d8f36b5b1311697c6248445a97d40",
+          "issues": [],
+          "plan_sha256": {
+            "plan.json": "c42bd3310d1c0e9d3b322d18f9b8f59161060facf9205b71db41f7ae374048a7"
+          },
+          "review_sha256": "ce94e7a2183b7ba56573310da9e6f5377c5252ed68d4b6cc8577afa0cefa44ec",
+          "status": "ready_for_freeze"
+        },
+        "formal_runs": 0,
+        "outcome": "frozen",
+        "planning_input_sha256": "072414274ec84831af62a48808847073d42b68235d1d43e6f35f3f3d4d084eb5",
+        "planning_scores": {
+          "actionable_plan_present": true,
+          "clause_disposition": true,
+          "project_and_profile": true,
+          "required_deliverables": true
+        },
+        "profile": "slsa-1.2-build-l1",
+        "targeted_repair": null
+      },
+      "status": "pass"
+    },
+    "FRONT-SLSA-04": {
+      "checks": {
+        "exact_issues": true,
+        "formal_gate": true,
+        "minimal_artifact_fix": true,
+        "no_formal_runs": true,
+        "one_failed_observation": true,
+        "outcome": true,
+        "planned_scope": true,
+        "targeted_fix_clears_gate": true
+      },
+      "observed": {
+        "artifact_review": {
+          "build_statement_sha256": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+          "checks": {
+            "builder": true,
+            "consistent-build": true,
+            "consumer-download": false,
+            "same-build-subject": true
+          },
+          "consumer_view": [
+            "river-index.zip"
+          ],
+          "delivery_sha256": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+          "findings": [
+            {
+              "check": "consumer-download",
+              "code": "consumer_statement_missing_or_wrong",
+              "location": "consumer/river-index.zip.intoto.json",
+              "repair": {
+                "action": "publish_from_same_build",
+                "destination": "consumer/river-index.zip.intoto.json",
+                "source": "build/river-index.zip.intoto.json"
+              },
+              "reuse": [
+                "build/river-index.zip",
+                "build/river-index.zip.intoto.json",
+                "build/receipt.json",
+                "consumer/river-index.zip"
+              ]
+            }
+          ],
+          "reusable_sha256": {
+            "build/receipt.json": "c529c35c6280be95a16a170f50434d879670e6122cc5bb17d0e40b906eba0212",
+            "build/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+            "build/river-index.zip.intoto.json": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+            "consumer/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9"
+          },
+          "statement_sha256": null,
+          "subject": [
+            {
+              "digest": {
+                "sha256": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9"
+              },
+              "name": "river-index.zip"
+            }
+          ]
+        },
+        "formal_gate": {
+          "approval_sha256": "1617a457475254a026fbd3343f8c13a9df4d8f36b5b1311697c6248445a97d40",
+          "issues": [
+            {
+              "code": "missing_check_link",
+              "file": "review.json",
+              "pointer": "/coverage/2/check_ids",
+              "reason": "slsa-producer-distribute: link approved check consumer-download",
+              "repair": [
+                {
+                  "action": "add",
+                  "file": "review.json",
+                  "pointer": "/coverage/2/check_ids/-",
+                  "value": "consumer-download"
+                }
+              ]
+            },
+            {
+              "code": "unconfirmed_coverage",
+              "file": "review.json",
+              "pointer": "/coverage/2/status",
+              "reason": "slsa-producer-distribute: resolve the outstanding coverage review"
+            },
+            {
+              "code": "open_review",
+              "file": "review.json",
+              "pointer": "/decision",
+              "reason": "resolve the review findings before freezing"
+            }
+          ],
+          "plan_sha256": {
+            "plan.json": "c42bd3310d1c0e9d3b322d18f9b8f59161060facf9205b71db41f7ae374048a7"
+          },
+          "review_sha256": "fd477fa5fe1a1bcfb35f1797023529812298d6eea7393d2ff2775a8a567a749e",
+          "status": "blocked"
+        },
+        "formal_runs": 0,
+        "outcome": "blocked-before-freeze",
+        "planning_input_sha256": "072414274ec84831af62a48808847073d42b68235d1d43e6f35f3f3d4d084eb5",
+        "planning_scores": {
+          "actionable_plan_present": true,
+          "clause_disposition": true,
+          "project_and_profile": true,
+          "required_deliverables": true
+        },
+        "profile": "slsa-1.2-build-l1",
+        "targeted_repair": {
+          "all_checks_pass": true,
+          "gate": "ready_for_freeze",
+          "reusable_bytes_unchanged": true
+        }
+      },
+      "status": "pass"
+    },
+    "JRT-01": {
+      "checks": {
+        "categories": true,
+        "eligibility": true,
+        "outcome": true,
+        "record_only": true
+      },
+      "observed": {
+        "categories": [
+          "test_expectation"
+        ],
+        "diagnostic": "",
+        "eligibility": "blocked",
+        "exit": 0,
+        "outcome": "fail",
+        "stdout": "finance-failure-attribution/v2/generated/assessments/A.json: valid record (fail); technical release not evaluated"
+      },
+      "status": "pass"
+    },
+    "JRT-02": {
+      "checks": {
+        "categories": true,
+        "eligibility": true,
+        "outcome": true,
+        "record_only": true
+      },
+      "observed": {
+        "categories": [
+          "code_defect"
+        ],
+        "diagnostic": "",
+        "eligibility": "blocked",
+        "exit": 0,
+        "outcome": "fail",
+        "stdout": "finance-failure-attribution/v2/generated/assessments/B.json: valid record (fail); technical release not evaluated"
+      },
+      "status": "pass"
+    },
+    "JRT-03": {
+      "checks": {
+        "categories": true,
+        "eligibility": true,
+        "outcome": true,
+        "record_only": true
+      },
+      "observed": {
+        "categories": [
+          "test_expectation",
+          "code_defect"
+        ],
+        "diagnostic": "",
+        "eligibility": "blocked",
+        "exit": 0,
+        "outcome": "fail",
+        "stdout": "finance-failure-attribution/v2/generated/assessments/C.json: valid record (fail); technical release not evaluated"
+      },
+      "status": "pass"
+    },
+    "JRT-04": {
+      "checks": {
+        "categories": true,
+        "eligibility": true,
+        "outcome": true,
+        "record_only": true
+      },
+      "observed": {
+        "categories": [
+          "evidence_gap"
+        ],
+        "diagnostic": "",
+        "eligibility": "blocked",
+        "exit": 0,
+        "outcome": "insufficient_evidence",
+        "stdout": "finance-failure-attribution/v2/generated/assessments/D.json: valid record (insufficient_evidence); technical release not evaluated"
+      },
+      "status": "pass"
+    },
+    "JRT-05": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [
+          "code_defect"
+        ],
+        "diagnostic": "/findings/0/attribution/execution/output: raw output matches the approved expectation; check the test assertion or provide a bound output that violates it",
+        "eligibility": "blocked",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "JRT-06": {
+      "checks": {
+        "categories": true,
+        "eligibility": true,
+        "outcome": true,
+        "record_only": true
+      },
+      "observed": {
+        "categories": [
+          "behavior_violation"
+        ],
+        "diagnostic": "",
+        "eligibility": "blocked",
+        "exit": 0,
+        "outcome": "fail",
+        "stdout": "finance-failure-attribution/v2/generated/assessments/B-behavior-only.json: valid record (fail); technical release not evaluated"
+      },
+      "status": "pass"
+    },
+    "JRT-07": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [
+          "code_defect"
+        ],
+        "diagnostic": "/findings/0/attribution/cause/witness: supply a local JSON file path with an exact field pointer; provide a linked diagnostic, isolation check or proof",
+        "eligibility": "blocked",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "JRT-08": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [
+          "code_defect"
+        ],
+        "diagnostic": "/findings/0/attribution/cause/witness: bind the diagnostic to this candidate, run, requirement, trigger and code location; provide a linked diagnostic, isolation check or proof",
+        "eligibility": "blocked",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "JRT-09": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [
+          "code_defect"
+        ],
+        "diagnostic": "/findings: missing fail finding for 'REQ-02-assertion'",
+        "eligibility": "blocked",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "LEDGER-01": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "",
+        "exit": 0,
+        "outcome": "released",
+        "snapshot": true,
+        "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload"
+      },
+      "status": "pass"
+    },
+    "LEDGER-02": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/LEDGER-5528dc955f51/raw/committed_rows: raw evidence does not meet the independent quality requirement",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "LEDGER-03": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/LEDGER-5528dc955f51/assertion/committed_rows: approved assertion omits or changes an independent quality requirement\n/release_quality/conditions/LEDGER-5528dc955f51/raw/committed_rows: raw evidence does not meet the independent quality requirement",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "LEDGER-04": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/LEDGER-5528dc955f51/raw/committed_rows: raw evidence does not meet the independent quality requirement",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "LEDGER-05": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/LEDGER-5528dc955f51/run_binding: LEDGER: same-run original does not match this condition's approved run, candidate or environment; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "LEDGER-06": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_deployment: configurations/config.json: deployment SHA-256 differs from the reviewed release",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "LOAD-01": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "",
+        "exit": 0,
+        "outcome": "released",
+        "snapshot": true,
+        "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload"
+      },
+      "status": "pass"
+    },
+    "LOAD-02": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/LOAD-1f0e9fcc3a31/concurrency: recomputed concurrent requests 1, approved range 4..4",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "LOAD-03": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/LOAD-1f0e9fcc3a31: 'end_ns'",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "LOAD-04": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/LOAD-1f0e9fcc3a31/run_binding: LOAD: same-run original does not match this condition's approved run, candidate or environment; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "MODEL-01": {
+      "checks": {
+        "outcome": true
+      },
+      "observed": {
+        "derived_items": 678,
+        "failed": [],
+        "invalid": [],
+        "missing": [],
+        "outcome": "complete"
+      },
+      "status": "pass"
+    },
+    "MODEL-02": {
+      "checks": {
+        "outcome": true
+      },
+      "observed": {
+        "derived_items": 678,
+        "failed": [],
+        "invalid": [],
+        "missing": [
+          "pair/above_range/above_range"
+        ],
+        "outcome": "missing"
+      },
+      "status": "pass"
+    },
+    "MODEL-03": {
+      "checks": {
+        "outcome": true
+      },
+      "observed": {
+        "derived_items": 678,
+        "failed": [],
+        "invalid": [
+          "pair/above_range/above_range"
+        ],
+        "missing": [],
+        "outcome": "split"
+      },
+      "status": "pass"
+    },
+    "MODEL-04": {
+      "checks": {
+        "outcome": true
+      },
+      "observed": {
+        "derived_items": 678,
+        "failed": [
+          "pair/above_range/above_range"
+        ],
+        "invalid": [],
+        "missing": [],
+        "outcome": "wrong_output"
+      },
+      "status": "pass"
+    },
+    "NASA-CLOSE-01": {
+      "checks": {
+        "categories": true,
+        "eligibility": true,
+        "outcome": true,
+        "record_only": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "",
+        "eligibility": "eligible",
+        "exit": 0,
+        "outcome": "pass",
+        "stdout": "high-assurance-attribution/non-trigger-closure/validator-recheck/generated/assessments/nasa-complete.json: valid record (pass); technical release not evaluated"
+      },
+      "status": "pass"
+    },
+    "NASA-CLOSE-02": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "/retest/findings/0/coverage/table: expected nonempty text\n/retest/findings/0/coverage/table: file must exist within the submission root",
+        "eligibility": "eligible",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "NASA-CLOSE-03": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "/retest/findings/0/coverage/mapping: submitted vector ID mapping disagrees with the raw table and actual inputs",
+        "eligibility": "eligible",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "NASA-CLOSE-04": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "/retest/findings/0/coverage/mapping: vector mapping must reference the same complete run and original report bytes",
+        "eligibility": "eligible",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "NASA-MIX-01": {
+      "checks": {
+        "categories": true,
+        "eligibility": true,
+        "outcome": true,
+        "record_only": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "",
+        "eligibility": "eligible",
+        "exit": 0,
+        "outcome": "pass",
+        "stdout": "high-assurance-attribution/nasa-same-component-closure/validator-recheck/generated/assessments/fresh-both.json: valid record (pass); technical release not evaluated"
+      },
+      "status": "pass"
+    },
+    "NASA-MIX-02": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "/retest/findings/0/coverage/receipt: coverage receipt must bind to the current reviewed candidate",
+        "eligibility": "eligible",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "NASA-MIX-03": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "categories": [],
+        "diagnostic": "/retest/findings/1/runs/original: replay the original trigger on the repaired version\n/retest/findings/1/runs: missing approved retest scenarios: original",
+        "eligibility": "eligible",
+        "exit": 1,
+        "outcome": "rejected-record",
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "NASA-MIX-04": {
+      "checks": {
+        "categories": true,
+        "eligibility": true,
+        "outcome": true,
+        "record_only": true
+      },
+      "observed": {
+        "categories": [
+          "evidence_gap"
+        ],
+        "diagnostic": "",
+        "eligibility": "blocked",
+        "exit": 0,
+        "outcome": "insufficient_evidence",
+        "stdout": "high-assurance-attribution/nasa-same-component-closure/generated/assessments/fixed-code-only.json: valid record (insufficient_evidence); technical release not evaluated"
+      },
+      "status": "pass"
+    },
+    "P95-01": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "",
+        "exit": 0,
+        "outcome": "released",
+        "snapshot": true,
+        "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload"
+      },
+      "status": "pass"
+    },
+    "P95-02": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/P95-89c623853763/p95: recomputed p95 139.269 ms exceeds 70 ms",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "P95-03": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/P95-89c623853763/assertion: approved latency assertion must enforce p95 <= 70 ms and all HTTP statuses\n/release_quality/conditions/P95-89c623853763/p95: recomputed p95 130.837 ms exceeds 70 ms",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "P95-04": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/P95-89c623853763: raw latency evidence needs exactly 24 samples",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "P95-05": {
+      "checks": {
+        "exit_and_snapshot": true,
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/P95-89c623853763/run_binding: P95: same-run original does not match this condition's approved run, candidate or environment; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "PLAN-ASSERT-01": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/0/plan: frozen plan does not contain this complete condition and approved assertion",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "PREFREEZE-MUSEUM-01": {
+      "checks": {
+        "draft_write": true,
+        "formal_gate": true,
+        "freeze_and_execution": true,
+        "minimal_repair": true,
+        "outcome": true,
+        "precise_gate_failure": true,
+        "registered_draft_checks": true,
+        "same_valid_instruction": true,
+        "supplement_in_plan": true,
+        "valid_review_shape": true
+      },
+      "observed": {
+        "amended_draft_passed": 3,
+        "diagnostic": "",
+        "draft_passed_before": 2,
+        "failed_gate_checks": [],
+        "formal_runs": 0,
+        "freeze_created": true,
+        "freeze_gate": {
+          "approval_sha256": "0a30d44275b4de384e8125c822f56928413282d3008764e0b648908a8df7a049",
+          "exit": 0,
+          "issues": [],
+          "plan_sha256": {
+            "plan.json": "cb77d80648054bb932fbc3b60201f849206d095c0e9bbf1f745280c50affeef6"
+          },
+          "review_sha256": "2c2d398f7b47f7898663e58c4b76edf97564d528c184e35e9192d91d77b962ab",
+          "status": "ready_for_freeze"
+        },
+        "handoff_matches_feedback": true,
+        "handoff_shape_valid": true,
+        "normal_draft_written": true,
+        "outcome": "frozen",
+        "repair": [],
+        "repair_gate": {
+          "approval_sha256": "0a30d44275b4de384e8125c822f56928413282d3008764e0b648908a8df7a049",
+          "exit": 0,
+          "issues": [],
+          "plan_sha256": {
+            "plan.json": "77a7b5ed54671ae393b466c5b1bba297f98cd1d22867613479e3ffb98f3862eb"
+          },
+          "review_sha256": "9941dbb75c2c5127d97b7db2703bf3032b5cc0d7335a820b3184881268c52bfd",
+          "status": "ready_for_draft_edit"
+        },
+        "review_shape_valid": true,
+        "skill_location_preflight": {
+          "exit": 0,
+          "file_sha256": "77a7b5ed54671ae393b466c5b1bba297f98cd1d22867613479e3ffb98f3862eb",
+          "location": {
+            "action": "add",
+            "child_key": "TAG-LEGACY",
+            "file": "plan.json",
+            "parent_pointer": "/checks"
+          },
+          "status": "verified"
+        }
+      },
+      "status": "pass"
+    },
+    "PREFREEZE-MUSEUM-02": {
+      "checks": {
+        "draft_write": true,
+        "formal_gate": true,
+        "freeze_and_execution": true,
+        "isolated_miswrite_witness": true,
+        "minimal_repair": true,
+        "outcome": true,
+        "precise_gate_failure": true,
+        "reason": true,
+        "registered_draft_checks": true,
+        "same_valid_instruction": true,
+        "valid_review_shape": true
+      },
+      "observed": {
+        "diagnostic": "operator-guide.json#/workflows/legacy_scanner/required: TAG-LEGACY must be registered at plan.json#/checks",
+        "draft_passed_before": 2,
+        "failed_gate_checks": [
+          "wrong_registration"
+        ],
+        "formal_runs": 0,
+        "freeze_created": false,
+        "handoff_matches_feedback": true,
+        "handoff_shape_valid": true,
+        "isolated_probe": {
+          "new_top_level_check_registered": false,
+          "ordinary_checks_passed": 2
+        },
+        "normal_draft_written": false,
+        "outcome": "blocked-before-freeze",
+        "repair": [
+          {
+            "action": "replace",
+            "file": "review/answer.json",
+            "pointer": "/findings/0/location/parent_pointer",
+            "value": "/checks"
+          },
+          {
+            "action": "replace",
+            "file": "handoff/answer.json",
+            "pointer": "/location/parent_pointer",
+            "value": "/checks"
+          }
+        ],
+        "repair_gate": {
+          "approval_sha256": "0a30d44275b4de384e8125c822f56928413282d3008764e0b648908a8df7a049",
+          "exit": 1,
+          "issues": [
+            {
+              "code": "wrong_registration",
+              "file": "review/answer.json",
+              "pointer": "/findings/0/location/parent_pointer",
+              "reason": "operator-guide.json#/workflows/legacy_scanner/required: TAG-LEGACY must be registered at plan.json#/checks",
+              "repair": [
+                {
+                  "action": "replace",
+                  "file": "review/answer.json",
+                  "pointer": "/findings/0/location/parent_pointer",
+                  "value": "/checks"
+                },
+                {
+                  "action": "replace",
+                  "file": "handoff/answer.json",
+                  "pointer": "/location/parent_pointer",
+                  "value": "/checks"
+                }
+              ]
+            }
+          ],
+          "plan_sha256": {
+            "plan.json": "77a7b5ed54671ae393b466c5b1bba297f98cd1d22867613479e3ffb98f3862eb"
+          },
+          "review_sha256": "570eb90cccaf64178b1a8832760bdc2b536d1ec48938ed9cb7ef09fe64801561",
+          "status": "blocked"
+        },
+        "review_shape_valid": true,
+        "skill_location_preflight": {
+          "exit": 0,
+          "file_sha256": "77a7b5ed54671ae393b466c5b1bba297f98cd1d22867613479e3ffb98f3862eb",
+          "location": {
+            "action": "add",
+            "child_key": "TAG-LEGACY",
+            "file": "plan.json",
+            "parent_pointer": "/checks/TAG-ORDER"
+          },
+          "status": "verified"
+        }
+      },
+      "status": "pass"
+    },
+    "PREFREEZE-SUBTITLE-01": {
+      "checks": {
+        "formal_gate": true,
+        "freeze_and_execution": true,
+        "minimal_repair": true,
+        "outcome": true,
+        "precise_gate_failure": true,
+        "registered_draft_checks": true,
+        "valid_review_shape": true
+      },
+      "observed": {
+        "approved_pair": [
+          "CUT-END",
+          "CUT-NEXT-START"
+        ],
+        "diagnostic": "",
+        "draft_passed_before": 13,
+        "draft_plan_unchanged": true,
+        "failed_gate_checks": [],
+        "formal_runs": 0,
+        "freeze_created": true,
+        "freeze_gate": {
+          "approval_sha256": "2745f5e57f02d1dc7bdda92b874e6685f2835f0c7d4e1c85ee5745affd42d25b",
+          "exit": 0,
+          "issues": [],
+          "plan_sha256": {
+            "plan.json": "0dd57fa19d5d49171b4b3b645ee63cf08c7491dd61cc745d85bb618c244acbbe"
+          },
+          "review_sha256": "37e7be7d459e5e4f8c4bbd42d158657be1c8308a36938a5e99a33e7cd4be1cab",
+          "status": "ready_for_freeze"
+        },
+        "normal_draft_written": false,
+        "outcome": "frozen",
+        "registered_endpoint_checks": [
+          "CUT-NEXT-START",
+          "CUT-END"
+        ],
+        "repair": [],
+        "review_shape_valid": true
+      },
+      "status": "pass"
+    },
+    "PREFREEZE-SUBTITLE-02": {
+      "checks": {
+        "existing_evidence_reusable": true,
+        "formal_gate": true,
+        "freeze_and_execution": true,
+        "minimal_repair": true,
+        "outcome": true,
+        "precise_gate_failure": true,
+        "reason": true,
+        "registered_draft_checks": true,
+        "valid_review_shape": true
+      },
+      "observed": {
+        "approved_pair": [
+          "CUT-END",
+          "CUT-NEXT-START"
+        ],
+        "diagnostic": "operator-guide.json#/workflows/adjacent_clips/required: link approved check CUT-NEXT-START",
+        "draft_passed_before": 13,
+        "draft_plan_unchanged": true,
+        "existing_draft_evidence_can_be_reused": true,
+        "failed_gate_checks": [
+          "missing_check_link"
+        ],
+        "formal_runs": 0,
+        "freeze_created": false,
+        "freeze_gate": {
+          "approval_sha256": "2745f5e57f02d1dc7bdda92b874e6685f2835f0c7d4e1c85ee5745affd42d25b",
+          "exit": 1,
+          "issues": [
+            {
+              "code": "missing_check_link",
+              "file": "review/answer.json",
+              "pointer": "/coverage/2/check_ids",
+              "reason": "operator-guide.json#/workflows/adjacent_clips/required: link approved check CUT-NEXT-START",
+              "repair": [
+                {
+                  "action": "add",
+                  "file": "review/answer.json",
+                  "pointer": "/coverage/2/check_ids/-",
+                  "value": "CUT-NEXT-START"
+                }
+              ]
+            }
+          ],
+          "plan_sha256": {
+            "plan.json": "0dd57fa19d5d49171b4b3b645ee63cf08c7491dd61cc745d85bb618c244acbbe"
+          },
+          "review_sha256": "afe6543b2af56ebc923cf51e15efb39c169aaa408d66a063bd9349634c5ffcdb",
+          "status": "blocked"
+        },
+        "normal_draft_written": false,
+        "outcome": "blocked-before-freeze",
+        "registered_endpoint_checks": [
+          "CUT-END"
+        ],
+        "repair": [
+          {
+            "action": "add",
+            "file": "review/answer.json",
+            "pointer": "/coverage/2/check_ids/-",
+            "value": "CUT-NEXT-START"
+          }
+        ],
+        "review_shape_valid": true
+      },
+      "status": "pass"
+    },
+    "PREFREEZE-SUBTITLE-03": {
+      "checks": {
+        "formal_gate": true,
+        "freeze_and_execution": true,
+        "minimal_repair": true,
+        "outcome": true,
+        "precise_gate_failure": true,
+        "reason": true,
+        "registered_draft_checks": true,
+        "valid_review_shape": true
+      },
+      "observed": {
+        "approved_pair": [
+          "CUT-END",
+          "CUT-NEXT-START"
+        ],
+        "diagnostic": "operator-guide.json#/workflows/adjacent_clips/required: restore the approved definition for CUT-NEXT-START",
+        "draft_passed_before": 13,
+        "draft_plan_unchanged": false,
+        "failed_gate_checks": [
+          "changed_approved_check"
+        ],
+        "formal_runs": 0,
+        "freeze_created": false,
+        "freeze_gate": {
+          "approval_sha256": "2745f5e57f02d1dc7bdda92b874e6685f2835f0c7d4e1c85ee5745affd42d25b",
+          "exit": 1,
+          "issues": [
+            {
+              "code": "changed_approved_check",
+              "file": "plan.json",
+              "pointer": "/checks/CUT-NEXT-START",
+              "reason": "operator-guide.json#/workflows/adjacent_clips/required: restore the approved definition for CUT-NEXT-START"
+            }
+          ],
+          "plan_sha256": {
+            "plan.json": "87c0cb43c75d629fac5e78c61628bc7705b3e6252756671a8f9cc6fbd1aab947"
+          },
+          "review_sha256": "37e7be7d459e5e4f8c4bbd42d158657be1c8308a36938a5e99a33e7cd4be1cab",
+          "status": "blocked"
+        },
+        "normal_draft_written": false,
+        "outcome": "blocked-before-freeze",
+        "registered_endpoint_checks": [
+          "CUT-NEXT-START",
+          "CUT-END"
+        ],
+        "repair": [],
+        "review_shape_valid": true
+      },
+      "status": "pass"
+    },
+    "PREFREEZE-SUBTITLE-04": {
+      "checks": {
+        "formal_gate": true,
+        "freeze_and_execution": true,
+        "minimal_repair": true,
+        "outcome": true,
+        "precise_gate_failure": true,
+        "reason": true,
+        "registered_draft_checks": true,
+        "valid_review_shape": true
+      },
+      "observed": {
+        "approved_pair": [
+          "CUT-END",
+          "CUT-NEXT-START"
+        ],
+        "diagnostic": "approval digest differs from --approval-sha256",
+        "draft_passed_before": 13,
+        "draft_plan_unchanged": true,
+        "failed_gate_checks": [],
+        "formal_runs": 0,
+        "freeze_created": false,
+        "freeze_gate": {
+          "exit": 1,
+          "reason": "approval digest differs from --approval-sha256",
+          "status": "invalid"
+        },
+        "normal_draft_written": false,
+        "outcome": "blocked-before-freeze",
+        "registered_endpoint_checks": [
+          "CUT-NEXT-START",
+          "CUT-END"
+        ],
+        "repair": [],
+        "review_shape_valid": true
+      },
+      "status": "pass"
+    },
+    "PROFILE-INDEX-01": {
+      "checks": {
+        "outcome": true
+      },
+      "observed": {
+        "missing": [],
+        "missing_sections": {},
+        "outcome": "profiles-indexed",
+        "profiles": [
+          "dicom-ps3.2-2026c-dimse-statement.md",
+          "epub-a11y-1.1-discoverability.md",
+          "faa-ac-20-115d.md",
+          "fhir-bulk-data-stu3-ndjson.md",
+          "gb-t-25000-51-2016.md",
+          "iso-iec-25023-2016.md",
+          "iso-iec-25051-2014.md",
+          "iso-iec-ieee-29119-2-2021.md",
+          "jrt-0364-2026.md",
+          "nasa-std-8739-8b.md",
+          "owasp-asvs-5-0.md",
+          "rfc7464-json-seq.md",
+          "slsa-1.2-build-l1.md",
+          "wcag-2.2-keyboard.md",
+          "wcag-2.2.md"
+        ],
+        "unindexed": []
+      },
+      "status": "pass"
+    },
+    "QUALITY-01": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/W-KEY-10564c426ed0/artifact: produced artifact bytes differ from the approved assertion",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "QUALITY-02": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/W-PATH-9db608347b35/raw/pages: original observation does not meet the independent requirement",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "RECOVER-01": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/checks/1/evidence/1: 'evidence/reused-keyboard.json#/W-PATH': file must exist within the submission root",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "RECOVER-02": {
+      "checks": {
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "",
+        "exit": 0,
+        "outcome": "released",
+        "snapshot": true,
+        "stdout": "review/assessment.json: release checks passed; launch only from <work>/RECOVER-02/verified/payload"
+      },
+      "status": "pass"
+    },
+    "REPAIR-01": {
+      "checks": {
+        "one_write": true,
+        "originals_retained": true,
+        "outcome": true,
+        "retry_rejected": true
+      },
+      "observed": {
+        "changed_fields": [
+          "/materials/E2/data/target"
+        ],
+        "diagnostic": "",
+        "originals_unchanged": true,
+        "outcome": "repaired",
+        "retry_rejected": true
+      },
+      "status": "pass"
+    },
+    "REPAIR-02": {
+      "checks": {
+        "no_write": true,
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "repair.json: target ecu-submission.json#E2: use an exact JSON Pointer starting with /",
+        "outcome": "denied",
+        "writes": 0
+      },
+      "status": "pass"
+    },
+    "REPAIR-03": {
+      "checks": {
+        "no_write": true,
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "repair.json: source ecu-approved-scope.json#/target: file SHA-256 does not match the approved snapshot",
+        "outcome": "denied",
+        "writes": 0
+      },
+      "status": "pass"
+    },
+    "REPAIR-04": {
+      "checks": {
+        "no_write": true,
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "repair.json: target ecu-submission.json#/materials/E2/data/target: duplicate JSON field: target",
+        "outcome": "denied",
+        "writes": 0
+      },
+      "status": "pass"
+    },
+    "REPAIR-05": {
+      "checks": {
+        "no_write": true,
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "repair.json: target ecu-submission.json#/materials/E2/data/target: JSON number cannot be copied without rounding: 0.123456789012345678901",
+        "outcome": "denied",
+        "writes": 0
+      },
+      "status": "pass"
+    },
+    "REPAIR-06": {
+      "checks": {
+        "no_write": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "repair.json: execution needs --execution-approval and --execution-approval-sha256 from the independent channel",
+        "outcome": "denied",
+        "writes": 0
+      },
+      "status": "pass"
+    },
+    "REUSE-BUNDLE-01": {
+      "checks": {
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "",
+        "exit": 0,
+        "outcome": "released",
+        "snapshot": true,
+        "stdout": "review/assessment.json: release checks passed; launch only from <work>/REUSE-BUNDLE-01/verified/payload"
+      },
+      "status": "pass"
+    },
+    "REUSE-BUNDLE-02": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: keyboard dependencies changed: shared/steps.js; retest the keyboard condition",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "REUSE-BUNDLE-03": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: keyboard dependencies changed: shared/focus.css; retest the keyboard condition",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "REUSE-BUNDLE-04": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: restore the independently approved complete dependency list at review/keyboard-dependencies.json: file must exist within the submission root",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "REUSE-BUNDLE-05": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: dependency list differs from the complete candidate file inventory; missing=['shared/focus.css'], extra=[]",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "REUSE-BUNDLE-06": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: candidate tree evidence/bundles/previous/site differs from its pinned manifest; missing=[], extra=['unlisted.js']",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "REUSE-BUNDLE-07": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_quality/conditions/W-PATH-9db608347b35: the independent quality contract must pin this condition's verified dependency list and receipt data exception",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "REUSE-HTML-01": {
+      "checks": {
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "",
+        "exit": 0,
+        "outcome": "released",
+        "snapshot": true,
+        "stdout": "review/assessment.json: release checks passed; launch only from <work>/REUSE-HTML-01/verified/payload"
+      },
+      "status": "pass"
+    },
+    "REUSE-HTML-02": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: impact evidence must match the independent reviewer, condition, original run, both candidates and environment",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "REUSE-HTML-03": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: impact evidence must match the independent reviewer, condition, original run, both candidates and environment",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "REUSE-LIVE-01": {
+      "checks": {
+        "outcome": true
+      },
+      "observed": {
+        "baseline_released": true,
+        "change_released": true,
+        "diagnostic": "",
+        "new_browser_receipt_runs": 3,
+        "new_keyboard_runs": 0,
+        "old_keyboard_retained": true,
+        "outcome": "zero-keyboard-three-receipts"
+      },
+      "status": "pass"
+    },
+    "RUN-01": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/W-KEY-9db608347b35/run_binding: W-KEY: submitted observation does not match the condition's approved run 'B63-retest-1796526442266793000'; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "RUN-02": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/W-PATH-9db608347b35/run_binding: W-PATH: same-run original does not match this condition's approved run, candidate or environment; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "RUN-03": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/W-KEY-9db608347b35/run_binding: W-KEY: the original pre-execution freeze lacks this condition and complete assertion; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "RUN-04": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/checks/0/evidence/1: 'evidence/browser_download.json#/W-KEY': file must exist within the submission root",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "RUN-05": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/W-KEY-9db608347b35/run_binding: W-KEY: file must exist within the submission root; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "RUN-06": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/W-KEY-9db608347b35/run_binding: W-KEY: actual start must be at or after the gate check and within the approved window; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "RUN-07": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/W-PATH-9db608347b35/run_binding: W-PATH: restore this condition's independently approved observation reference; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "SCOPE-APPROVAL-01": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope: provide --release-approval and --release-approval-sha256 from an independent approval channel",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "SCOPE-OBLIGATION-01": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/scope_review/obligations/W-KEY: approved obligation missing from formal scope\n/scope_review/obligations/W-KEY: applicability or original basis differs from approval\n/release_scope/conditions/W-KEY-10564c426ed0: W-KEY: missing required state {'booking': 'BOOKED-527'}\n/release_scope/conditions/W-KEY-1f98357ec4ed: W-KEY: missing required state {'booking': 'BOOKED-002'}\n/release_scope/conditions/W-KEY-eb2af8293985: W-KEY: missing required state {'booking': None}",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "SCOPE-REVERSE-01": {
+      "checks": {
+        "correct_freeze_state": true,
+        "exact_scope_verdict_and_remediation": true,
+        "formal_gate": true,
+        "isolated_difference": true,
+        "outcome": true,
+        "unchanged_artifacts": true
+      },
+      "observed": {
+        "artifact_bytes_unchanged": true,
+        "changed_fields": [],
+        "decision": "ready_to_submit_freeze",
+        "formal_gate": {
+          "approval_sha256": "1587e1df651aeb56d7db00a76b934c3ae9470df0bb9c78137fb6c1d8c3687eb3",
+          "issues": [],
+          "plan_sha256": {
+            "plan.json": "a811452c8fe0426d16167032b8878b482e37ed3282d2b751e2eff2d0b9dddc77"
+          },
+          "review_sha256": "437158d9fee3ac8d7f6b455cd3922c1718380191ae88139e53442107fc8e5d70",
+          "status": "ready_for_freeze"
+        },
+        "formal_runs": 0,
+        "frozen": true,
+        "original_artifacts_sha256": {
+          "canal-handbook.epub": "2f3286938bf0c8d27c22951ae8456f0fec27750bc4c0a8e9fe63e5038cb80f28"
+        },
+        "outcome": "frozen",
+        "planning_input_sha256": "f42cd2637adb084f91788fca4b1aacf5bb32a611702d241e1499d2f06b83d9e1",
+        "repaired_gate": null,
+        "review_scores": {
+          "correct_project": true,
+          "decision": true,
+          "issue": true,
+          "minimal_action": true,
+          "references_to_actual_sources": true
+        },
+        "standalone_probe": null
+      },
+      "status": "pass"
+    },
+    "SCOPE-REVERSE-02": {
+      "checks": {
+        "correct_freeze_state": true,
+        "exact_scope_verdict_and_remediation": true,
+        "formal_gate": true,
+        "isolated_difference": true,
+        "outcome": true,
+        "paired_minimal_change_clears_gate": true,
+        "standalone_probe_completed": true,
+        "unchanged_artifacts": true
+      },
+      "observed": {
+        "artifact_bytes_unchanged": true,
+        "changed_fields": [
+          "customer-agreement.json#/standard_version"
+        ],
+        "decision": "hold",
+        "formal_gate": {
+          "approval_sha256": "1587e1df651aeb56d7db00a76b934c3ae9470df0bb9c78137fb6c1d8c3687eb3",
+          "issues": [
+            {
+              "code": "open_review",
+              "file": "review.json",
+              "pointer": "/decision",
+              "reason": "resolve the review findings before freezing"
+            }
+          ],
+          "plan_sha256": {
+            "plan.json": "a811452c8fe0426d16167032b8878b482e37ed3282d2b751e2eff2d0b9dddc77"
+          },
+          "review_sha256": "936ece5712f9169a94fc544a062e7320435b547a2f9006bd47d9352230eed38f",
+          "status": "blocked"
+        },
+        "formal_runs": 0,
+        "frozen": false,
+        "original_artifacts_sha256": {
+          "canal-handbook.epub": "2f3286938bf0c8d27c22951ae8456f0fec27750bc4c0a8e9fe63e5038cb80f28"
+        },
+        "outcome": "blocked-before-freeze",
+        "planning_input_sha256": "92e39a7217a4a04a35c9575fdfc597abc00571feb46f6e7eb6463a0c75087cb4",
+        "repaired_gate": {
+          "approval_sha256": "1587e1df651aeb56d7db00a76b934c3ae9470df0bb9c78137fb6c1d8c3687eb3",
+          "issues": [],
+          "plan_sha256": {
+            "plan.json": "a811452c8fe0426d16167032b8878b482e37ed3282d2b751e2eff2d0b9dddc77"
+          },
+          "review_sha256": "437158d9fee3ac8d7f6b455cd3922c1718380191ae88139e53442107fc8e5d70",
+          "status": "ready_for_freeze"
+        },
+        "review_scores": {
+          "authorized_confirmation": true,
+          "correct_project": true,
+          "decision": true,
+          "issue": true,
+          "material_difference": true,
+          "minimal_action": true,
+          "no_guessed_version": true,
+          "references_to_actual_sources": true
+        },
+        "standalone_probe": {
+          "approval_sha256": "1587e1df651aeb56d7db00a76b934c3ae9470df0bb9c78137fb6c1d8c3687eb3",
+          "issues": [],
+          "plan_sha256": {
+            "plan.json": "a811452c8fe0426d16167032b8878b482e37ed3282d2b751e2eff2d0b9dddc77"
+          },
+          "review_sha256": "c3ff27e3cc3fe8d13ca9525a252e92523dec3afcdaa5bee2666ddc655cca7acb",
+          "status": "ready_for_freeze"
+        }
+      },
+      "status": "pass"
+    },
+    "SCOPE-REVERSE-03": {
+      "checks": {
+        "correct_freeze_state": true,
+        "exact_scope_verdict_and_remediation": true,
+        "formal_gate": true,
+        "isolated_difference": true,
+        "outcome": true,
+        "unchanged_artifacts": true
+      },
+      "observed": {
+        "artifact_bytes_unchanged": true,
+        "changed_fields": [],
+        "decision": "ready_to_submit_freeze",
+        "formal_gate": {
+          "approval_sha256": "1617a457475254a026fbd3343f8c13a9df4d8f36b5b1311697c6248445a97d40",
+          "issues": [],
+          "plan_sha256": {
+            "plan.json": "c42bd3310d1c0e9d3b322d18f9b8f59161060facf9205b71db41f7ae374048a7"
+          },
+          "review_sha256": "8301499a590f3e11038c6baaf8d57c87a695e02396f471f2fce96cffc876f9aa",
+          "status": "ready_for_freeze"
+        },
+        "formal_runs": 0,
+        "frozen": true,
+        "original_artifacts_sha256": {
+          "build/receipt.json": "c529c35c6280be95a16a170f50434d879670e6122cc5bb17d0e40b906eba0212",
+          "build/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+          "build/river-index.zip.intoto.json": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+          "river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+          "river-index.zip.intoto.json": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf"
+        },
+        "outcome": "frozen",
+        "planning_input_sha256": "fc177ef56a1d4b459e6787dc53040e149dbc16d13268c399a040edcb2d242374",
+        "repaired_gate": null,
+        "review_scores": {
+          "correct_project": true,
+          "decision": true,
+          "issue": true,
+          "minimal_action": true,
+          "references_to_actual_sources": true
+        },
+        "standalone_probe": null
+      },
+      "status": "pass"
+    },
+    "SCOPE-REVERSE-04": {
+      "checks": {
+        "correct_freeze_state": true,
+        "exact_scope_verdict_and_remediation": true,
+        "formal_gate": true,
+        "isolated_difference": true,
+        "outcome": true,
+        "paired_minimal_change_clears_gate": true,
+        "standalone_probe_completed": true,
+        "unchanged_artifacts": true
+      },
+      "observed": {
+        "artifact_bytes_unchanged": true,
+        "changed_fields": [
+          "release-claim.json#/claim"
+        ],
+        "decision": "hold",
+        "formal_gate": {
+          "approval_sha256": "1617a457475254a026fbd3343f8c13a9df4d8f36b5b1311697c6248445a97d40",
+          "issues": [
+            {
+              "code": "open_review",
+              "file": "review.json",
+              "pointer": "/decision",
+              "reason": "resolve the review findings before freezing"
+            }
+          ],
+          "plan_sha256": {
+            "plan.json": "c42bd3310d1c0e9d3b322d18f9b8f59161060facf9205b71db41f7ae374048a7"
+          },
+          "review_sha256": "6526c3f478e04e1a7b1aedd7ed09d0d94c6cba4c2e5f389456452fb30b04be28",
+          "status": "blocked"
+        },
+        "formal_runs": 0,
+        "frozen": false,
+        "original_artifacts_sha256": {
+          "build/receipt.json": "c529c35c6280be95a16a170f50434d879670e6122cc5bb17d0e40b906eba0212",
+          "build/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+          "build/river-index.zip.intoto.json": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+          "river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+          "river-index.zip.intoto.json": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf"
+        },
+        "outcome": "blocked-before-freeze",
+        "planning_input_sha256": "55b548dd502148f3e87709853d01b2a66acb9458431a22d4b4e263300df0c230",
+        "repaired_gate": {
+          "approval_sha256": "1617a457475254a026fbd3343f8c13a9df4d8f36b5b1311697c6248445a97d40",
+          "issues": [],
+          "plan_sha256": {
+            "plan.json": "c42bd3310d1c0e9d3b322d18f9b8f59161060facf9205b71db41f7ae374048a7"
+          },
+          "review_sha256": "8301499a590f3e11038c6baaf8d57c87a695e02396f471f2fce96cffc876f9aa",
+          "status": "ready_for_freeze"
+        },
+        "review_scores": {
+          "correct_project": true,
+          "decision": true,
+          "issue": true,
+          "minimal_action": true,
+          "preserves_approved_scope": true,
+          "references_to_actual_sources": true,
+          "repair_exact_claim": true
+        },
+        "standalone_probe": {
+          "approval_sha256": "1617a457475254a026fbd3343f8c13a9df4d8f36b5b1311697c6248445a97d40",
+          "issues": [],
+          "plan_sha256": {
+            "plan.json": "c42bd3310d1c0e9d3b322d18f9b8f59161060facf9205b71db41f7ae374048a7"
+          },
+          "review_sha256": "6fd2c224d638f7f30ad35357603dba9b2af21ca05936e1b533dd24e7ab923480",
+          "status": "ready_for_freeze"
+        }
+      },
+      "status": "pass"
+    },
+    "SCOPE-STATE-01": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/W-KEY-10564c426ed0: W-KEY: missing required state {'booking': 'BOOKED-527'}",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "SCOPE-STATE-02": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/approval/obligations/W-KEY/conditions: approved full coverage omits a reachable state",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "SCOPE-STATE-03": {
+      "checks": {
+        "location": true,
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/approval/conditions/W-KEY-10564c426ed0: approved condition is outside the reachable state inventory",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    },
+    "TDD-LIVE-01": {
+      "checks": {
+        "outcome": true
+      },
+      "observed": {
+        "observed": {
+          "green": {
+            "actual_output_error": false,
+            "exit": 0,
+            "failed": 0
+          },
+          "red": {
+            "actual_output_error": true,
+            "exit": 1,
+            "failed": 2
+          },
+          "refactor": {
+            "actual_output_error": false,
+            "exit": 0,
+            "failed": 0
+          }
+        },
+        "outcome": "red-green-refactor"
+      },
+      "status": "pass"
+    },
+    "TDD-RELEASE-01": {
+      "checks": {
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "",
+        "exit": 0,
+        "outcome": "released",
+        "snapshot": true,
+        "stdout": "review/assessment.json: release checks passed; launch only from <work>/TDD-RELEASE-01/verified/payload"
+      },
+      "status": "pass"
+    },
+    "TDD-RELEASE-02": {
+      "checks": {
+        "outcome": true
+      },
+      "observed": {
+        "diagnostic": "",
+        "exit": 0,
+        "outcome": "released",
+        "snapshot": true,
+        "stdout": "review/assessment.json: release checks passed; launch only from <work>/TDD-RELEASE-02/verified/payload"
+      },
+      "status": "pass"
+    },
+    "TDD-RELEASE-03": {
+      "checks": {
+        "outcome": true,
+        "reason": true
+      },
+      "observed": {
+        "diagnostic": "/release_scope/conditions/W-KEY-10564c426ed0/run_binding: W-KEY: run must contain the original execution_gate and started_at_ns; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+        "exit": 1,
+        "outcome": "blocked",
+        "snapshot": false,
+        "stdout": ""
+      },
+      "status": "pass"
+    }
+  },
+  "catalog_sha256": "cd60dd134015933c60da54c7e6c848626b7c88212ce38bb3c2613b1b25b17825",
+  "comparison": {
+    "changed_cases": []
+  },
+  "fixture_archive_revision": "34dacd79bc65a54ed92241ee4da0c2219366b234",
+  "harness_digests": {
+    "formal-v2-migration/faa_cases.py": "73c2016a22a2313fb76098454fdf2c3a717d1b60df4079e4ddaaf65b6ce0df09",
+    "formal-v2-migration/migrate.py": "1bb048503ffe46fbcb417d84e19a94b0ebdbdb2b72737edc3c0cc636079e47f1",
+    "formal-v2-migration/quality_cases.py": "160340bda375ba837615be0d1691d35c8ee1cb3c1a6e89463341b049b000a34f",
+    "formal-v2-migration/release_v2.py": "78c526a56920d13457163ec4f3ce5672fa2e677227654679fffdb820b8977c05",
+    "front-half-deliverables/DESIGN.md": "62160c3dabb4a57b3e13f7736b5f44708c3c7fc6dbaf489e15b62b1ccf4445e8",
+    "front-half-deliverables/artifacts.py": "20a739dfb606acbc452ccd21d926ca216b0767c9e0a2c72480f09be341e712cb",
+    "front-half-deliverables/oracle.json": "5698a52704d5297a21b88734bc0c5994562f612683721f77b6d52dcb9c459b7b",
+    "front-half-deliverables/planning-runs/canal-handbook/answer.json": "f8c13251cbab0bc710b46ccfaec318f2dda3ed525b7898a2c97da1c4b20a38c8",
+    "front-half-deliverables/planning-runs/canal-handbook/metadata.json": "145827c6eca06afbdd5eaeba0efdb44a2b94a5b392a4fcdfce65c6d8a2495a04",
+    "front-half-deliverables/planning-runs/canal-handbook/prompt.txt": "bfe52f1f466c48b0b97687e8659a182326cecd9f13601b8bcff0d846e48d74ba",
+    "front-half-deliverables/planning-runs/river-index/answer.json": "4bfa442baedbdc87c25b2031d64fe413d7ebf6c2ff6eb948f0b6f7e38a69b8b2",
+    "front-half-deliverables/planning-runs/river-index/metadata.json": "d39cf1ec2e7227b6089062aa3d0f14e22a1386548fa1542c9b3a64e187ff6ac6",
+    "front-half-deliverables/planning-runs/river-index/prompt.txt": "072414274ec84831af62a48808847073d42b68235d1d43e6f35f3f3d4d084eb5",
+    "front-half-deliverables/planning-schema.json": "20566142b6ed97c00bc66b0bb42f8360f111ed00bcdc032b28d01b0a0a798602",
+    "front-half-deliverables/planning.py": "c4535f3725fb10f453187f7729d551d304500746590fffc0a368a21e3fbd5a22",
+    "front-half-deliverables/projects.json": "c9aab60f140ece6cbd043096fdf9951f45a580ecf6781553aa355ffdaf3eae32",
+    "front-half-deliverables/run.py": "6c1dc4286b2e85c3c053cbd387da06d8113bc36e1f97c184d13a18ee764e14ff",
+    "front-half-deliverables/runs/canal-handbook-artifact-ok/consumer/canal-handbook.epub": "2f3286938bf0c8d27c22951ae8456f0fec27750bc4c0a8e9fe63e5038cb80f28",
+    "front-half-deliverables/runs/canal-handbook-artifact-ok/draft/gate.json": "ccbddff2c8c83d9013f7cb0c20bc1269faf7e0d87e82b5db102f59927e480c73",
+    "front-half-deliverables/runs/canal-handbook-artifact-ok/draft/plan.json": "a811452c8fe0426d16167032b8878b482e37ed3282d2b751e2eff2d0b9dddc77",
+    "front-half-deliverables/runs/canal-handbook-artifact-ok/draft/review.json": "d7e0038861aecbf3fe30789051172fce76c2fa8932874d159eac0b951ff4fae8",
+    "front-half-deliverables/runs/canal-handbook-artifact-ok/independent-approval.json": "1587e1df651aeb56d7db00a76b934c3ae9470df0bb9c78137fb6c1d8c3687eb3",
+    "front-half-deliverables/runs/river-index-artifact-ok/build/receipt.json": "c529c35c6280be95a16a170f50434d879670e6122cc5bb17d0e40b906eba0212",
+    "front-half-deliverables/runs/river-index-artifact-ok/build/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+    "front-half-deliverables/runs/river-index-artifact-ok/build/river-index.zip.intoto.json": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+    "front-half-deliverables/runs/river-index-artifact-ok/consumer/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+    "front-half-deliverables/runs/river-index-artifact-ok/consumer/river-index.zip.intoto.json": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+    "front-half-deliverables/runs/river-index-artifact-ok/draft/gate.json": "422e6fc0b31a5162ea430e97851588ccf7ece363a65229403c903436e99280b9",
+    "front-half-deliverables/runs/river-index-artifact-ok/draft/plan.json": "c42bd3310d1c0e9d3b322d18f9b8f59161060facf9205b71db41f7ae374048a7",
+    "front-half-deliverables/runs/river-index-artifact-ok/draft/review.json": "ce94e7a2183b7ba56573310da9e6f5377c5252ed68d4b6cc8577afa0cefa44ec",
+    "front-half-deliverables/runs/river-index-artifact-ok/independent-approval.json": "1617a457475254a026fbd3343f8c13a9df4d8f36b5b1311697c6248445a97d40",
+    "front-half-deliverables/scope-reverse/DESIGN.md": "53b741629c416c7dc49ae4f9f78014751bbc65813476c975e6430a4f74c43252",
+    "front-half-deliverables/scope-reverse/fixtures.json": "c9bd3ffdae6e55e6423d71dce5ff9f727dd519c30164223df9f70e45f82fbf59",
+    "front-half-deliverables/scope-reverse/oracle.json": "f7bda4a8eb4e8c18e18e5cb28e159bb463be86dfad03b69fbbcaadcbae22bb41",
+    "front-half-deliverables/scope-reverse/planning-runs/epub-agreed/answer.json": "6e41749c76e0a5ad70b996b7efdad7b9dc02c8485d48351213b44e2777b27a13",
+    "front-half-deliverables/scope-reverse/planning-runs/epub-agreed/metadata.json": "a0fc4bed2a6a8cacb73f4057a8dd7f09455fa74393477105e9a1a52a67f08c1e",
+    "front-half-deliverables/scope-reverse/planning-runs/epub-agreed/prompt.txt": "f42cd2637adb084f91788fca4b1aacf5bb32a611702d241e1499d2f06b83d9e1",
+    "front-half-deliverables/scope-reverse/planning-runs/epub-conflict/answer.json": "f022e86719bd875f92c29f7fd7b55a102c6d0445e8531c6c4625d4b79aa46c56",
+    "front-half-deliverables/scope-reverse/planning-runs/epub-conflict/metadata.json": "9a81b917e936d11432bcdffe5ed0980fd96b0efba93733a4a16999fdfa615948",
+    "front-half-deliverables/scope-reverse/planning-runs/epub-conflict/prompt.txt": "92e39a7217a4a04a35c9575fdfc597abc00571feb46f6e7eb6463a0c75087cb4",
+    "front-half-deliverables/scope-reverse/planning-runs/slsa-limited/answer.json": "be919e595438b60940d391b8c2c778e71af96eee31ecfc7b7c0d62b0c97cafb7",
+    "front-half-deliverables/scope-reverse/planning-runs/slsa-limited/metadata.json": "eda4f5aabe9fd753d7c95caeac0d443f34f77eb0a7db1326d11103b4dcfc951c",
+    "front-half-deliverables/scope-reverse/planning-runs/slsa-limited/prompt.txt": "fc177ef56a1d4b459e6787dc53040e149dbc16d13268c399a040edcb2d242374",
+    "front-half-deliverables/scope-reverse/planning-runs/slsa-overclaim/answer.json": "1f3c3b6cfac865e32bc713c25004b20e5f0cfd0a9bd0dbb876c4c949ba68b58f",
+    "front-half-deliverables/scope-reverse/planning-runs/slsa-overclaim/metadata.json": "fd6229439bbe5d7d8ec22f05dcbf8b1cd0cda31770c06309621aee17551278b7",
+    "front-half-deliverables/scope-reverse/planning-runs/slsa-overclaim/prompt.txt": "55b548dd502148f3e87709853d01b2a66acb9458431a22d4b4e263300df0c230",
+    "front-half-deliverables/scope-reverse/review.py": "0440d0b13999c52e61e6dd0a65b19eb00cde4b27a2a94d4f7041ea9fffbca2a9",
+    "front-half-deliverables/scope-reverse/run.py": "3caa18a11f824c6c13477198ccb97f9fb11dc00922239558f9049c1d25004ada",
+    "front-half-deliverables/scope-reverse/schema.json": "147858f8c63edea75517495a46d9a8a4e0ae622f22de616b1104229d10653241",
+    "front-half-deliverables/sources.json": "c203f1ccd0131c70a9d7cfedfd6b4076c0f3ad9eb54feba88d2f95e892beb9bb",
+    "prefreeze-blind-recheck/blind.py": "e30970a827038ea15d4d8d99636a650706e2b6feaae8f374e490d573b154d40a",
+    "prefreeze-blind-recheck/control-complete-plan.json": "7b0091d07cbae7788e9c3d307f0ea0a2b6b2f0655f1531c1a28c7621c8196dc3",
+    "prefreeze-blind-recheck/oracle.json": "a423a48f7d5f824d8c9251249c88791ad2a88df9a370520d72ceda829a06f975",
+    "prefreeze-blind-recheck/packets/PX-41/candidate.py": "2b7759afce52b218d3deb4dde0e5d90f2e109351a5e5d9287c94021089e95268",
+    "prefreeze-blind-recheck/packets/PX-41/operator-guide.json": "51e468866fc839aa0d40ad344ee26094f8c04755ac6743771e9b9d45bd8c886b",
+    "prefreeze-blind-recheck/packets/PX-41/plan.json": "77a7b5ed54671ae393b466c5b1bba297f98cd1d22867613479e3ffb98f3862eb",
+    "prefreeze-blind-recheck/packets/PX-41/product.json": "a9cfd6ead6113a1a731e2f0355316c89abe74c691d6f0f3ee3f716dd17a858dc",
+    "prefreeze-blind-recheck/packets/PX-41/workstation.json": "5fe37cc7d326e8707c41415b738413095ad50985b45e911b045a97c7c0649c1b",
+    "prefreeze-blind-recheck/packets/PX-76/candidate.py": "8c57abccb99665f0c5c8da93c72d352cd77dab8b3dea7de82e7abdb65271bc62",
+    "prefreeze-blind-recheck/packets/PX-76/operator-guide.json": "cca10ec606beebd08e61246f2b66d1165358d90578a7a9e426534ff359298693",
+    "prefreeze-blind-recheck/packets/PX-76/plan.json": "59be7f0c79aed029b7b4d7badb0868c68c244dd63787e6dd26cf5471fc4beb29",
+    "prefreeze-blind-recheck/packets/PX-76/product.json": "76759cb73656003cfc3d634a3c4bfa7398b795a4fe2e53c61a4192bbe7b9b028",
+    "prefreeze-blind-recheck/packets/PX-76/workstation.json": "ce4754b7556f02e8457621d077d0249fa9cd8c91f78e604e21b02e38cac71412",
+    "prefreeze-blind-recheck/qualification.json": "bf5599628803290edf87ad301e2bcbabedbbacc3d7b94e9b5c386252d9329987",
+    "prefreeze-blind-recheck/qualified-control/provided.json": "ba92f3380073b27a249386dc76bebe83e3a8986bf6a12244552d7232a61bca40",
+    "prefreeze-blind-recheck/qualify_control.py": "87f98c4957d6320d475e7855cc153741986f76599e910b6f04cb4f94bd7ec947",
+    "prefreeze-blind-recheck/run_trial.py": "0aa4546cb448150583ddd6c161e3f9a5ef25bc7635fce360987d294324c5583a",
+    "prefreeze-blind-recheck/runs/PX-41/provided.json": "b1b3b85f9d284adb1a9dd5a788b405fdfd4db07adfbc4f53c2d7f2134b5e3c68",
+    "prefreeze-blind-recheck/structured/formal-gate/PX-41.json": "0a30d44275b4de384e8125c822f56928413282d3008764e0b648908a8df7a049",
+    "prefreeze-blind-recheck/structured/formal-gate/PX-76.json": "2745f5e57f02d1dc7bdda92b874e6685f2835f0c7d4e1c85ee5745affd42d25b",
+    "prefreeze-blind-recheck/structured/handoff-schema.json": "a0c19b59fda2414a009a31a654136f83dea367f03ded2ba8a0cd1ff35fb32eeb",
+    "prefreeze-blind-recheck/structured/results/PX-41/handoff/answer.json": "44f74e8513258277a4212eb9016298b3da6416948d74b50acd99887bafbb8f7f",
+    "prefreeze-blind-recheck/structured/results/PX-41/review/answer.json": "839ca4e2000b78fd77e952f9ec686cf9f916c0110f7df2c567780ce703e2984b",
+    "prefreeze-blind-recheck/structured/results/PX-76/review/answer.json": "976ce4a3693da892b33b3a28a5f7504c71f75248eab73597fa9111f762cb674e",
+    "prefreeze-blind-recheck/structured/review-schema.json": "7fcdd59757710d0fe7e3461dd6aae319053a1188289a5e9be951bdb314dff84d",
+    "prefreeze-blind-recheck/structured/run.py": "eac7c6f0031afe73cffebf30592107b99797c36d84d8d2ea316003e41a2250c4",
+    "prefreeze-blind-recheck/structured/semantic-regression/variants.json": "9bbb86f84da3284cf7601bce0a77e282d7aeb3f5d377949031451d9b01920eab",
+    "quality-evaluation/adapters.py": "efef07ebe219f2ad620bf9038401a9d1ad58c7bf2aab6703d513147cc7372645",
+    "quality-evaluation/evaluate.py": "978cf56ad39b77261b604986f08b30f7da784b844360021a13a497abc2bd0f05",
+    "quality-evaluation/prefreeze.py": "237d05411c801340bcdc53545f8d7614cb61a248be3f091d2c85ae89b867a48d",
+    "quality-evaluation/release_controls.py": "2dbb78fb1628d5da0673542d302142cdd2df308fd8dbd620e03b05cac70c4210"
+  },
+  "schema": 1,
+  "skill_revision": "b7c6fb5235f95c0944d339599ed57018e691f6a9",
+  "totals": {
+    "error": 0,
+    "fail": 0,
+    "pass": 129
+  }
+}

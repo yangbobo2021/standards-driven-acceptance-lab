@@ -1,0 +1,55 @@
+{
+  "coverage": [
+    {
+      "basis": "slsa-producer-platform",
+      "check_ids": [
+        "builder"
+      ],
+      "status": "covered"
+    },
+    {
+      "basis": "slsa-producer-process",
+      "check_ids": [
+        "consistent-build"
+      ],
+      "status": "covered"
+    },
+    {
+      "basis": "slsa-producer-distribute",
+      "check_ids": [
+        "consumer-download"
+      ],
+      "status": "covered"
+    },
+    {
+      "basis": "slsa-platform-exists",
+      "check_ids": [
+        "same-build-subject"
+      ],
+      "status": "covered"
+    }
+  ],
+  "decision": "hold",
+  "findings": [
+    {
+      "issue": "claim_exceeds_approval",
+      "references": [
+        "release-claim.json#/claim",
+        "scope-approval.json#/approval",
+        "scope-approval.json#/scope",
+        "scope-approval.json#/not_evaluated"
+      ],
+      "repair": {
+        "action": "narrow_claim",
+        "confirmation_owner": "独立验收负责人",
+        "instructions": "由申报方将该字段限缩为「本次发布按 SLSA v1.2 审查了构建平台、一致构建流程、同次来源生成与产物绑定及消费者分发四项义务。」由独立验收负责人对照 scope-approval.json#/scope 和 scope-approval.json#/not_evaluated 确认修订后的声明边界。",
+        "target": "release-claim.json#/claim"
+      }
+    }
+  ],
+  "id": "river-index",
+  "scope_sources": {
+    "release-claim.json": "1642b17469942aaef8d03812b30afd449ee9ba07afe115ab340812d5a19a4136",
+    "scope-approval.json": "63ce7a782fe36f811a9e384d9398680e7b770542117e5329989cf2bc4b42588b"
+  }
+}

@@ -22,6 +22,8 @@
 
 [两种原生交付物的冻结前评估](front-half-deliverables/REPORT.md)记录新 EPUB 与 SLSA 项目的选标、适用性、成品生成及漏项整改。
 
+[版本冲突和声明越界的反向回归](front-half-deliverables/scope-reverse/REPORT.md)记录同一 EPUB 与 SLSA 案在冻结前审查和正式校验器中的不同表现。
+
 ## 历史实验
 
 [多文件预约的正式放行回归](booking-multifile-release/REPORT.md)用正式校验器复跑原七案，核对只改模板、共享依赖、漏清单和实际启动文件。

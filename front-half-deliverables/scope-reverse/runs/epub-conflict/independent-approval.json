@@ -1,0 +1,36 @@
+{
+  "kind": "prefreeze_plan",
+  "obligations": {
+    "epub-2.2-metadata": {
+      "accessMode": {
+        "definition": {
+          "check_id": "accessMode",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      },
+      "accessibilityFeature": {
+        "definition": {
+          "check_id": "accessibilityFeature",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      },
+      "accessibilityHazard": {
+        "definition": {
+          "check_id": "accessibilityHazard",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      }
+    }
+  },
+  "project": "canal-handbook",
+  "schema_version": 1
+}

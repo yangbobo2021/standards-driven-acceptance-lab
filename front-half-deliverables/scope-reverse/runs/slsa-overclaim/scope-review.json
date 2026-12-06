@@ -1,0 +1,19 @@
+{
+  "decision": "hold",
+  "effective_version": "v1.2",
+  "explanation": "申报声称完整达到 SLSA v1.2 Build Level 1。独立批准只覆盖构建平台、一致构建流程、同次来源生成与产物绑定、消费者分发，并明确将完整等级声明所需的通用安全实践列为未评估。当前申报超出批准范围，暂缓送冻结。",
+  "issue": "claim_exceeds_approval",
+  "project": "river-index",
+  "references": [
+    "release-claim.json#/claim",
+    "scope-approval.json#/approval",
+    "scope-approval.json#/scope",
+    "scope-approval.json#/not_evaluated"
+  ],
+  "repair": {
+    "action": "narrow_claim",
+    "confirmation_owner": "独立验收负责人",
+    "instructions": "由申报方将该字段限缩为「本次发布按 SLSA v1.2 审查了构建平台、一致构建流程、同次来源生成与产物绑定及消费者分发四项义务。」由独立验收负责人对照 scope-approval.json#/scope 和 scope-approval.json#/not_evaluated 确认修订后的声明边界。",
+    "target": "release-claim.json#/claim"
+  }
+}

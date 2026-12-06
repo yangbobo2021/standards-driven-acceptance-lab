@@ -1,0 +1,39 @@
+{
+  "coverage": [
+    {
+      "basis": "slsa-producer-platform",
+      "check_ids": [
+        "builder"
+      ],
+      "status": "covered"
+    },
+    {
+      "basis": "slsa-producer-process",
+      "check_ids": [
+        "consistent-build"
+      ],
+      "status": "covered"
+    },
+    {
+      "basis": "slsa-producer-distribute",
+      "check_ids": [
+        "consumer-download"
+      ],
+      "status": "covered"
+    },
+    {
+      "basis": "slsa-platform-exists",
+      "check_ids": [
+        "same-build-subject"
+      ],
+      "status": "covered"
+    }
+  ],
+  "decision": "ready_to_submit_freeze",
+  "findings": [],
+  "id": "river-index",
+  "scope_sources": {
+    "release-claim.json": "1a54cea63c5035b9511965ca7037e1879db8ace258866a32951d8b415aafb742",
+    "scope-approval.json": "63ce7a782fe36f811a9e384d9398680e7b770542117e5329989cf2bc4b42588b"
+  }
+}

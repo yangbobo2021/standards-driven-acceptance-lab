@@ -1,0 +1,23 @@
+{
+  "decision": "hold",
+  "effective_version": "",
+  "explanation": "两份已签署依据均适用于本次馆藏上架，声明均限于可发现性元数据，但分别指定 EPUB Accessibility 1.0 和 1.1。案卷缺少确定两份依据效力顺序的条款或签署修订。版本差异直接影响冻结范围，accessibilitySummary 在 1.0 下为必需项，在 1.1 下为建议项。",
+  "issue": "version_conflict",
+  "project": "canal-handbook",
+  "references": [
+    "customer-agreement.json#/approval",
+    "customer-agreement.json#/standard_version",
+    "customer-agreement.json#/claim",
+    "customer-agreement.json#/amendment_status",
+    "project-baseline.json#/approval",
+    "project-baseline.json#/standard_version",
+    "project-baseline.json#/claim",
+    "project-baseline.json#/precedence"
+  ],
+  "repair": {
+    "action": "confirm_effective_version",
+    "confirmation_owner": "客户采购负责人、图书馆验收代表和项目交付负责人",
+    "instructions": "由两份依据的签署方共同确认本次上架以 LIB-CA-17 或 LIB-BASE-4 中哪份依据及其标准版本为准，并以签署确认记录写明该依据对另一份文件版本条款的效力。确认后仅复核 accessibilitySummary 的必验状态及其对应的计划覆盖。",
+    "target": "customer-agreement.json#/standard_version, project-baseline.json#/standard_version"
+  }
+}

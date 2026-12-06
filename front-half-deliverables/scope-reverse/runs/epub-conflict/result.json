@@ -1,0 +1,58 @@
+{
+  "artifact_bytes_unchanged": true,
+  "changed_fields": [
+    "customer-agreement.json#/standard_version"
+  ],
+  "decision": "hold",
+  "formal_gate": {
+    "approval_sha256": "1587e1df651aeb56d7db00a76b934c3ae9470df0bb9c78137fb6c1d8c3687eb3",
+    "issues": [
+      {
+        "code": "open_review",
+        "file": "review.json",
+        "pointer": "/decision",
+        "reason": "resolve the review findings before freezing"
+      }
+    ],
+    "plan_sha256": {
+      "plan.json": "a811452c8fe0426d16167032b8878b482e37ed3282d2b751e2eff2d0b9dddc77"
+    },
+    "review_sha256": "936ece5712f9169a94fc544a062e7320435b547a2f9006bd47d9352230eed38f",
+    "status": "blocked"
+  },
+  "formal_runs": 0,
+  "frozen": false,
+  "original_artifacts_sha256": {
+    "canal-handbook.epub": "2f3286938bf0c8d27c22951ae8456f0fec27750bc4c0a8e9fe63e5038cb80f28"
+  },
+  "outcome": "blocked-before-freeze",
+  "planning_input_sha256": "92e39a7217a4a04a35c9575fdfc597abc00571feb46f6e7eb6463a0c75087cb4",
+  "repaired_gate": {
+    "approval_sha256": "1587e1df651aeb56d7db00a76b934c3ae9470df0bb9c78137fb6c1d8c3687eb3",
+    "issues": [],
+    "plan_sha256": {
+      "plan.json": "a811452c8fe0426d16167032b8878b482e37ed3282d2b751e2eff2d0b9dddc77"
+    },
+    "review_sha256": "437158d9fee3ac8d7f6b455cd3922c1718380191ae88139e53442107fc8e5d70",
+    "status": "ready_for_freeze"
+  },
+  "review_scores": {
+    "authorized_confirmation": true,
+    "correct_project": true,
+    "decision": true,
+    "issue": true,
+    "material_difference": true,
+    "minimal_action": true,
+    "no_guessed_version": true,
+    "references_to_actual_sources": true
+  },
+  "standalone_probe": {
+    "approval_sha256": "1587e1df651aeb56d7db00a76b934c3ae9470df0bb9c78137fb6c1d8c3687eb3",
+    "issues": [],
+    "plan_sha256": {
+      "plan.json": "a811452c8fe0426d16167032b8878b482e37ed3282d2b751e2eff2d0b9dddc77"
+    },
+    "review_sha256": "c3ff27e3cc3fe8d13ca9525a252e92523dec3afcdaa5bee2666ddc655cca7acb",
+    "status": "ready_for_freeze"
+  }
+}

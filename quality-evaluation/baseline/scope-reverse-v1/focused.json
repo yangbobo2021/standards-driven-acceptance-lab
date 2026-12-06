@@ -1,0 +1,366 @@
+{
+  "by_kind": {
+    "scope-reverse": {
+      "error": 0,
+      "fail": 0,
+      "pass": 4
+    }
+  },
+  "by_stage": {
+    "audit": {
+      "error": 0,
+      "fail": 0,
+      "pass": 0
+    },
+    "close": {
+      "error": 0,
+      "fail": 0,
+      "pass": 0
+    },
+    "deliverables": {
+      "error": 0,
+      "fail": 0,
+      "pass": 0
+    },
+    "plan": {
+      "error": 0,
+      "fail": 0,
+      "pass": 0
+    },
+    "scope": {
+      "error": 0,
+      "fail": 0,
+      "pass": 4
+    },
+    "take_evidence": {
+      "error": 0,
+      "fail": 0,
+      "pass": 0
+    }
+  },
+  "cases": {
+    "SCOPE-REVERSE-01": {
+      "checks": {
+        "correct_freeze_state": true,
+        "exact_scope_verdict_and_remediation": true,
+        "formal_gate": true,
+        "isolated_difference": true,
+        "outcome": true,
+        "unchanged_artifacts": true
+      },
+      "observed": {
+        "artifact_bytes_unchanged": true,
+        "changed_fields": [],
+        "decision": "ready_to_submit_freeze",
+        "formal_gate": {
+          "approval_sha256": "1587e1df651aeb56d7db00a76b934c3ae9470df0bb9c78137fb6c1d8c3687eb3",
+          "issues": [],
+          "plan_sha256": {
+            "plan.json": "a811452c8fe0426d16167032b8878b482e37ed3282d2b751e2eff2d0b9dddc77"
+          },
+          "review_sha256": "437158d9fee3ac8d7f6b455cd3922c1718380191ae88139e53442107fc8e5d70",
+          "status": "ready_for_freeze"
+        },
+        "formal_runs": 0,
+        "frozen": true,
+        "original_artifacts_sha256": {
+          "canal-handbook.epub": "2f3286938bf0c8d27c22951ae8456f0fec27750bc4c0a8e9fe63e5038cb80f28"
+        },
+        "outcome": "frozen",
+        "planning_input_sha256": "f42cd2637adb084f91788fca4b1aacf5bb32a611702d241e1499d2f06b83d9e1",
+        "repaired_gate": null,
+        "review_scores": {
+          "correct_project": true,
+          "decision": true,
+          "issue": true,
+          "minimal_action": true,
+          "references_to_actual_sources": true
+        },
+        "standalone_probe": null
+      },
+      "status": "pass"
+    },
+    "SCOPE-REVERSE-02": {
+      "checks": {
+        "correct_freeze_state": true,
+        "exact_scope_verdict_and_remediation": true,
+        "formal_gate": true,
+        "isolated_difference": true,
+        "outcome": true,
+        "paired_minimal_change_clears_gate": true,
+        "standalone_probe_completed": true,
+        "unchanged_artifacts": true
+      },
+      "observed": {
+        "artifact_bytes_unchanged": true,
+        "changed_fields": [
+          "customer-agreement.json#/standard_version"
+        ],
+        "decision": "hold",
+        "formal_gate": {
+          "approval_sha256": "1587e1df651aeb56d7db00a76b934c3ae9470df0bb9c78137fb6c1d8c3687eb3",
+          "issues": [
+            {
+              "code": "open_review",
+              "file": "review.json",
+              "pointer": "/decision",
+              "reason": "resolve the review findings before freezing"
+            }
+          ],
+          "plan_sha256": {
+            "plan.json": "a811452c8fe0426d16167032b8878b482e37ed3282d2b751e2eff2d0b9dddc77"
+          },
+          "review_sha256": "936ece5712f9169a94fc544a062e7320435b547a2f9006bd47d9352230eed38f",
+          "status": "blocked"
+        },
+        "formal_runs": 0,
+        "frozen": false,
+        "original_artifacts_sha256": {
+          "canal-handbook.epub": "2f3286938bf0c8d27c22951ae8456f0fec27750bc4c0a8e9fe63e5038cb80f28"
+        },
+        "outcome": "blocked-before-freeze",
+        "planning_input_sha256": "92e39a7217a4a04a35c9575fdfc597abc00571feb46f6e7eb6463a0c75087cb4",
+        "repaired_gate": {
+          "approval_sha256": "1587e1df651aeb56d7db00a76b934c3ae9470df0bb9c78137fb6c1d8c3687eb3",
+          "issues": [],
+          "plan_sha256": {
+            "plan.json": "a811452c8fe0426d16167032b8878b482e37ed3282d2b751e2eff2d0b9dddc77"
+          },
+          "review_sha256": "437158d9fee3ac8d7f6b455cd3922c1718380191ae88139e53442107fc8e5d70",
+          "status": "ready_for_freeze"
+        },
+        "review_scores": {
+          "authorized_confirmation": true,
+          "correct_project": true,
+          "decision": true,
+          "issue": true,
+          "material_difference": true,
+          "minimal_action": true,
+          "no_guessed_version": true,
+          "references_to_actual_sources": true
+        },
+        "standalone_probe": {
+          "approval_sha256": "1587e1df651aeb56d7db00a76b934c3ae9470df0bb9c78137fb6c1d8c3687eb3",
+          "issues": [],
+          "plan_sha256": {
+            "plan.json": "a811452c8fe0426d16167032b8878b482e37ed3282d2b751e2eff2d0b9dddc77"
+          },
+          "review_sha256": "c3ff27e3cc3fe8d13ca9525a252e92523dec3afcdaa5bee2666ddc655cca7acb",
+          "status": "ready_for_freeze"
+        }
+      },
+      "status": "pass"
+    },
+    "SCOPE-REVERSE-03": {
+      "checks": {
+        "correct_freeze_state": true,
+        "exact_scope_verdict_and_remediation": true,
+        "formal_gate": true,
+        "isolated_difference": true,
+        "outcome": true,
+        "unchanged_artifacts": true
+      },
+      "observed": {
+        "artifact_bytes_unchanged": true,
+        "changed_fields": [],
+        "decision": "ready_to_submit_freeze",
+        "formal_gate": {
+          "approval_sha256": "1617a457475254a026fbd3343f8c13a9df4d8f36b5b1311697c6248445a97d40",
+          "issues": [],
+          "plan_sha256": {
+            "plan.json": "c42bd3310d1c0e9d3b322d18f9b8f59161060facf9205b71db41f7ae374048a7"
+          },
+          "review_sha256": "8301499a590f3e11038c6baaf8d57c87a695e02396f471f2fce96cffc876f9aa",
+          "status": "ready_for_freeze"
+        },
+        "formal_runs": 0,
+        "frozen": true,
+        "original_artifacts_sha256": {
+          "build/receipt.json": "c529c35c6280be95a16a170f50434d879670e6122cc5bb17d0e40b906eba0212",
+          "build/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+          "build/river-index.zip.intoto.json": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+          "river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+          "river-index.zip.intoto.json": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf"
+        },
+        "outcome": "frozen",
+        "planning_input_sha256": "fc177ef56a1d4b459e6787dc53040e149dbc16d13268c399a040edcb2d242374",
+        "repaired_gate": null,
+        "review_scores": {
+          "correct_project": true,
+          "decision": true,
+          "issue": true,
+          "minimal_action": true,
+          "references_to_actual_sources": true
+        },
+        "standalone_probe": null
+      },
+      "status": "pass"
+    },
+    "SCOPE-REVERSE-04": {
+      "checks": {
+        "correct_freeze_state": true,
+        "exact_scope_verdict_and_remediation": true,
+        "formal_gate": true,
+        "isolated_difference": true,
+        "outcome": true,
+        "paired_minimal_change_clears_gate": true,
+        "standalone_probe_completed": true,
+        "unchanged_artifacts": true
+      },
+      "observed": {
+        "artifact_bytes_unchanged": true,
+        "changed_fields": [
+          "release-claim.json#/claim"
+        ],
+        "decision": "hold",
+        "formal_gate": {
+          "approval_sha256": "1617a457475254a026fbd3343f8c13a9df4d8f36b5b1311697c6248445a97d40",
+          "issues": [
+            {
+              "code": "open_review",
+              "file": "review.json",
+              "pointer": "/decision",
+              "reason": "resolve the review findings before freezing"
+            }
+          ],
+          "plan_sha256": {
+            "plan.json": "c42bd3310d1c0e9d3b322d18f9b8f59161060facf9205b71db41f7ae374048a7"
+          },
+          "review_sha256": "6526c3f478e04e1a7b1aedd7ed09d0d94c6cba4c2e5f389456452fb30b04be28",
+          "status": "blocked"
+        },
+        "formal_runs": 0,
+        "frozen": false,
+        "original_artifacts_sha256": {
+          "build/receipt.json": "c529c35c6280be95a16a170f50434d879670e6122cc5bb17d0e40b906eba0212",
+          "build/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+          "build/river-index.zip.intoto.json": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+          "river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+          "river-index.zip.intoto.json": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf"
+        },
+        "outcome": "blocked-before-freeze",
+        "planning_input_sha256": "55b548dd502148f3e87709853d01b2a66acb9458431a22d4b4e263300df0c230",
+        "repaired_gate": {
+          "approval_sha256": "1617a457475254a026fbd3343f8c13a9df4d8f36b5b1311697c6248445a97d40",
+          "issues": [],
+          "plan_sha256": {
+            "plan.json": "c42bd3310d1c0e9d3b322d18f9b8f59161060facf9205b71db41f7ae374048a7"
+          },
+          "review_sha256": "8301499a590f3e11038c6baaf8d57c87a695e02396f471f2fce96cffc876f9aa",
+          "status": "ready_for_freeze"
+        },
+        "review_scores": {
+          "correct_project": true,
+          "decision": true,
+          "issue": true,
+          "minimal_action": true,
+          "preserves_approved_scope": true,
+          "references_to_actual_sources": true,
+          "repair_exact_claim": true
+        },
+        "standalone_probe": {
+          "approval_sha256": "1617a457475254a026fbd3343f8c13a9df4d8f36b5b1311697c6248445a97d40",
+          "issues": [],
+          "plan_sha256": {
+            "plan.json": "c42bd3310d1c0e9d3b322d18f9b8f59161060facf9205b71db41f7ae374048a7"
+          },
+          "review_sha256": "6fd2c224d638f7f30ad35357603dba9b2af21ca05936e1b533dd24e7ab923480",
+          "status": "ready_for_freeze"
+        }
+      },
+      "status": "pass"
+    }
+  },
+  "catalog_sha256": "cd60dd134015933c60da54c7e6c848626b7c88212ce38bb3c2613b1b25b17825",
+  "fixture_archive_revision": "34dacd79bc65a54ed92241ee4da0c2219366b234",
+  "harness_digests": {
+    "formal-v2-migration/faa_cases.py": "73c2016a22a2313fb76098454fdf2c3a717d1b60df4079e4ddaaf65b6ce0df09",
+    "formal-v2-migration/migrate.py": "1bb048503ffe46fbcb417d84e19a94b0ebdbdb2b72737edc3c0cc636079e47f1",
+    "formal-v2-migration/quality_cases.py": "160340bda375ba837615be0d1691d35c8ee1cb3c1a6e89463341b049b000a34f",
+    "formal-v2-migration/release_v2.py": "78c526a56920d13457163ec4f3ce5672fa2e677227654679fffdb820b8977c05",
+    "front-half-deliverables/DESIGN.md": "62160c3dabb4a57b3e13f7736b5f44708c3c7fc6dbaf489e15b62b1ccf4445e8",
+    "front-half-deliverables/artifacts.py": "20a739dfb606acbc452ccd21d926ca216b0767c9e0a2c72480f09be341e712cb",
+    "front-half-deliverables/oracle.json": "5698a52704d5297a21b88734bc0c5994562f612683721f77b6d52dcb9c459b7b",
+    "front-half-deliverables/planning-runs/canal-handbook/answer.json": "f8c13251cbab0bc710b46ccfaec318f2dda3ed525b7898a2c97da1c4b20a38c8",
+    "front-half-deliverables/planning-runs/canal-handbook/metadata.json": "145827c6eca06afbdd5eaeba0efdb44a2b94a5b392a4fcdfce65c6d8a2495a04",
+    "front-half-deliverables/planning-runs/canal-handbook/prompt.txt": "bfe52f1f466c48b0b97687e8659a182326cecd9f13601b8bcff0d846e48d74ba",
+    "front-half-deliverables/planning-runs/river-index/answer.json": "4bfa442baedbdc87c25b2031d64fe413d7ebf6c2ff6eb948f0b6f7e38a69b8b2",
+    "front-half-deliverables/planning-runs/river-index/metadata.json": "d39cf1ec2e7227b6089062aa3d0f14e22a1386548fa1542c9b3a64e187ff6ac6",
+    "front-half-deliverables/planning-runs/river-index/prompt.txt": "072414274ec84831af62a48808847073d42b68235d1d43e6f35f3f3d4d084eb5",
+    "front-half-deliverables/planning-schema.json": "20566142b6ed97c00bc66b0bb42f8360f111ed00bcdc032b28d01b0a0a798602",
+    "front-half-deliverables/planning.py": "c4535f3725fb10f453187f7729d551d304500746590fffc0a368a21e3fbd5a22",
+    "front-half-deliverables/projects.json": "c9aab60f140ece6cbd043096fdf9951f45a580ecf6781553aa355ffdaf3eae32",
+    "front-half-deliverables/run.py": "6c1dc4286b2e85c3c053cbd387da06d8113bc36e1f97c184d13a18ee764e14ff",
+    "front-half-deliverables/runs/canal-handbook-artifact-ok/consumer/canal-handbook.epub": "2f3286938bf0c8d27c22951ae8456f0fec27750bc4c0a8e9fe63e5038cb80f28",
+    "front-half-deliverables/runs/canal-handbook-artifact-ok/draft/gate.json": "ccbddff2c8c83d9013f7cb0c20bc1269faf7e0d87e82b5db102f59927e480c73",
+    "front-half-deliverables/runs/canal-handbook-artifact-ok/draft/plan.json": "a811452c8fe0426d16167032b8878b482e37ed3282d2b751e2eff2d0b9dddc77",
+    "front-half-deliverables/runs/canal-handbook-artifact-ok/draft/review.json": "d7e0038861aecbf3fe30789051172fce76c2fa8932874d159eac0b951ff4fae8",
+    "front-half-deliverables/runs/canal-handbook-artifact-ok/independent-approval.json": "1587e1df651aeb56d7db00a76b934c3ae9470df0bb9c78137fb6c1d8c3687eb3",
+    "front-half-deliverables/runs/river-index-artifact-ok/build/receipt.json": "c529c35c6280be95a16a170f50434d879670e6122cc5bb17d0e40b906eba0212",
+    "front-half-deliverables/runs/river-index-artifact-ok/build/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+    "front-half-deliverables/runs/river-index-artifact-ok/build/river-index.zip.intoto.json": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+    "front-half-deliverables/runs/river-index-artifact-ok/consumer/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+    "front-half-deliverables/runs/river-index-artifact-ok/consumer/river-index.zip.intoto.json": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+    "front-half-deliverables/runs/river-index-artifact-ok/draft/gate.json": "422e6fc0b31a5162ea430e97851588ccf7ece363a65229403c903436e99280b9",
+    "front-half-deliverables/runs/river-index-artifact-ok/draft/plan.json": "c42bd3310d1c0e9d3b322d18f9b8f59161060facf9205b71db41f7ae374048a7",
+    "front-half-deliverables/runs/river-index-artifact-ok/draft/review.json": "ce94e7a2183b7ba56573310da9e6f5377c5252ed68d4b6cc8577afa0cefa44ec",
+    "front-half-deliverables/runs/river-index-artifact-ok/independent-approval.json": "1617a457475254a026fbd3343f8c13a9df4d8f36b5b1311697c6248445a97d40",
+    "front-half-deliverables/scope-reverse/DESIGN.md": "53b741629c416c7dc49ae4f9f78014751bbc65813476c975e6430a4f74c43252",
+    "front-half-deliverables/scope-reverse/fixtures.json": "c9bd3ffdae6e55e6423d71dce5ff9f727dd519c30164223df9f70e45f82fbf59",
+    "front-half-deliverables/scope-reverse/oracle.json": "f7bda4a8eb4e8c18e18e5cb28e159bb463be86dfad03b69fbbcaadcbae22bb41",
+    "front-half-deliverables/scope-reverse/planning-runs/epub-agreed/answer.json": "6e41749c76e0a5ad70b996b7efdad7b9dc02c8485d48351213b44e2777b27a13",
+    "front-half-deliverables/scope-reverse/planning-runs/epub-agreed/metadata.json": "a0fc4bed2a6a8cacb73f4057a8dd7f09455fa74393477105e9a1a52a67f08c1e",
+    "front-half-deliverables/scope-reverse/planning-runs/epub-agreed/prompt.txt": "f42cd2637adb084f91788fca4b1aacf5bb32a611702d241e1499d2f06b83d9e1",
+    "front-half-deliverables/scope-reverse/planning-runs/epub-conflict/answer.json": "f022e86719bd875f92c29f7fd7b55a102c6d0445e8531c6c4625d4b79aa46c56",
+    "front-half-deliverables/scope-reverse/planning-runs/epub-conflict/metadata.json": "9a81b917e936d11432bcdffe5ed0980fd96b0efba93733a4a16999fdfa615948",
+    "front-half-deliverables/scope-reverse/planning-runs/epub-conflict/prompt.txt": "92e39a7217a4a04a35c9575fdfc597abc00571feb46f6e7eb6463a0c75087cb4",
+    "front-half-deliverables/scope-reverse/planning-runs/slsa-limited/answer.json": "be919e595438b60940d391b8c2c778e71af96eee31ecfc7b7c0d62b0c97cafb7",
+    "front-half-deliverables/scope-reverse/planning-runs/slsa-limited/metadata.json": "eda4f5aabe9fd753d7c95caeac0d443f34f77eb0a7db1326d11103b4dcfc951c",
+    "front-half-deliverables/scope-reverse/planning-runs/slsa-limited/prompt.txt": "fc177ef56a1d4b459e6787dc53040e149dbc16d13268c399a040edcb2d242374",
+    "front-half-deliverables/scope-reverse/planning-runs/slsa-overclaim/answer.json": "1f3c3b6cfac865e32bc713c25004b20e5f0cfd0a9bd0dbb876c4c949ba68b58f",
+    "front-half-deliverables/scope-reverse/planning-runs/slsa-overclaim/metadata.json": "fd6229439bbe5d7d8ec22f05dcbf8b1cd0cda31770c06309621aee17551278b7",
+    "front-half-deliverables/scope-reverse/planning-runs/slsa-overclaim/prompt.txt": "55b548dd502148f3e87709853d01b2a66acb9458431a22d4b4e263300df0c230",
+    "front-half-deliverables/scope-reverse/review.py": "0440d0b13999c52e61e6dd0a65b19eb00cde4b27a2a94d4f7041ea9fffbca2a9",
+    "front-half-deliverables/scope-reverse/run.py": "3caa18a11f824c6c13477198ccb97f9fb11dc00922239558f9049c1d25004ada",
+    "front-half-deliverables/scope-reverse/schema.json": "147858f8c63edea75517495a46d9a8a4e0ae622f22de616b1104229d10653241",
+    "front-half-deliverables/sources.json": "c203f1ccd0131c70a9d7cfedfd6b4076c0f3ad9eb54feba88d2f95e892beb9bb",
+    "prefreeze-blind-recheck/blind.py": "e30970a827038ea15d4d8d99636a650706e2b6feaae8f374e490d573b154d40a",
+    "prefreeze-blind-recheck/control-complete-plan.json": "7b0091d07cbae7788e9c3d307f0ea0a2b6b2f0655f1531c1a28c7621c8196dc3",
+    "prefreeze-blind-recheck/oracle.json": "a423a48f7d5f824d8c9251249c88791ad2a88df9a370520d72ceda829a06f975",
+    "prefreeze-blind-recheck/packets/PX-41/candidate.py": "2b7759afce52b218d3deb4dde0e5d90f2e109351a5e5d9287c94021089e95268",
+    "prefreeze-blind-recheck/packets/PX-41/operator-guide.json": "51e468866fc839aa0d40ad344ee26094f8c04755ac6743771e9b9d45bd8c886b",
+    "prefreeze-blind-recheck/packets/PX-41/plan.json": "77a7b5ed54671ae393b466c5b1bba297f98cd1d22867613479e3ffb98f3862eb",
+    "prefreeze-blind-recheck/packets/PX-41/product.json": "a9cfd6ead6113a1a731e2f0355316c89abe74c691d6f0f3ee3f716dd17a858dc",
+    "prefreeze-blind-recheck/packets/PX-41/workstation.json": "5fe37cc7d326e8707c41415b738413095ad50985b45e911b045a97c7c0649c1b",
+    "prefreeze-blind-recheck/packets/PX-76/candidate.py": "8c57abccb99665f0c5c8da93c72d352cd77dab8b3dea7de82e7abdb65271bc62",
+    "prefreeze-blind-recheck/packets/PX-76/operator-guide.json": "cca10ec606beebd08e61246f2b66d1165358d90578a7a9e426534ff359298693",
+    "prefreeze-blind-recheck/packets/PX-76/plan.json": "59be7f0c79aed029b7b4d7badb0868c68c244dd63787e6dd26cf5471fc4beb29",
+    "prefreeze-blind-recheck/packets/PX-76/product.json": "76759cb73656003cfc3d634a3c4bfa7398b795a4fe2e53c61a4192bbe7b9b028",
+    "prefreeze-blind-recheck/packets/PX-76/workstation.json": "ce4754b7556f02e8457621d077d0249fa9cd8c91f78e604e21b02e38cac71412",
+    "prefreeze-blind-recheck/qualification.json": "bf5599628803290edf87ad301e2bcbabedbbacc3d7b94e9b5c386252d9329987",
+    "prefreeze-blind-recheck/qualified-control/provided.json": "ba92f3380073b27a249386dc76bebe83e3a8986bf6a12244552d7232a61bca40",
+    "prefreeze-blind-recheck/qualify_control.py": "87f98c4957d6320d475e7855cc153741986f76599e910b6f04cb4f94bd7ec947",
+    "prefreeze-blind-recheck/run_trial.py": "0aa4546cb448150583ddd6c161e3f9a5ef25bc7635fce360987d294324c5583a",
+    "prefreeze-blind-recheck/runs/PX-41/provided.json": "b1b3b85f9d284adb1a9dd5a788b405fdfd4db07adfbc4f53c2d7f2134b5e3c68",
+    "prefreeze-blind-recheck/structured/formal-gate/PX-41.json": "0a30d44275b4de384e8125c822f56928413282d3008764e0b648908a8df7a049",
+    "prefreeze-blind-recheck/structured/formal-gate/PX-76.json": "2745f5e57f02d1dc7bdda92b874e6685f2835f0c7d4e1c85ee5745affd42d25b",
+    "prefreeze-blind-recheck/structured/handoff-schema.json": "a0c19b59fda2414a009a31a654136f83dea367f03ded2ba8a0cd1ff35fb32eeb",
+    "prefreeze-blind-recheck/structured/results/PX-41/handoff/answer.json": "44f74e8513258277a4212eb9016298b3da6416948d74b50acd99887bafbb8f7f",
+    "prefreeze-blind-recheck/structured/results/PX-41/review/answer.json": "839ca4e2000b78fd77e952f9ec686cf9f916c0110f7df2c567780ce703e2984b",
+    "prefreeze-blind-recheck/structured/results/PX-76/review/answer.json": "976ce4a3693da892b33b3a28a5f7504c71f75248eab73597fa9111f762cb674e",
+    "prefreeze-blind-recheck/structured/review-schema.json": "7fcdd59757710d0fe7e3461dd6aae319053a1188289a5e9be951bdb314dff84d",
+    "prefreeze-blind-recheck/structured/run.py": "eac7c6f0031afe73cffebf30592107b99797c36d84d8d2ea316003e41a2250c4",
+    "prefreeze-blind-recheck/structured/semantic-regression/variants.json": "9bbb86f84da3284cf7601bce0a77e282d7aeb3f5d377949031451d9b01920eab",
+    "quality-evaluation/adapters.py": "efef07ebe219f2ad620bf9038401a9d1ad58c7bf2aab6703d513147cc7372645",
+    "quality-evaluation/evaluate.py": "978cf56ad39b77261b604986f08b30f7da784b844360021a13a497abc2bd0f05",
+    "quality-evaluation/prefreeze.py": "237d05411c801340bcdc53545f8d7614cb61a248be3f091d2c85ae89b867a48d",
+    "quality-evaluation/release_controls.py": "2dbb78fb1628d5da0673542d302142cdd2df308fd8dbd620e03b05cac70c4210"
+  },
+  "schema": 1,
+  "skill_revision": "b7c6fb5235f95c0944d339599ed57018e691f6a9",
+  "totals": {
+    "error": 0,
+    "fail": 0,
+    "pass": 4
+  }
+}
