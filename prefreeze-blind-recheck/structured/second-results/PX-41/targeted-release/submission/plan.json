@@ -1,0 +1,36 @@
+{
+  "conditions": {
+    "LABEL-SCANNER-480a08c36aa3": {
+      "expected": {
+        "labels": [
+          {
+            "barcode_text": "0047",
+            "caption": "陶罐"
+          },
+          {
+            "barcode_text": "1203",
+            "caption": "陶灯"
+          }
+        ]
+      },
+      "id": "LABEL-SCANNER-480a08c36aa3",
+      "method": "exact_json",
+      "requirement": "LABEL-SCANNER",
+      "state": {
+        "request": {
+          "records": [
+            {
+              "accession": "0047",
+              "caption": "陶罐"
+            },
+            {
+              "accession": "1203",
+              "caption": "陶灯"
+            }
+          ],
+          "source": "legacy_scanner"
+        }
+      }
+    }
+  }
+}

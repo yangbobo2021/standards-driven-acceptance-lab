@@ -1,0 +1,126 @@
+{
+  "action": {
+    "assertion": {
+      "conditions": {
+        "LABEL-SCANNER-480a08c36aa3": {
+          "expected": {
+            "labels": [
+              {
+                "barcode_text": "0047",
+                "caption": "陶罐"
+              },
+              {
+                "barcode_text": "1203",
+                "caption": "陶灯"
+              }
+            ]
+          },
+          "id": "LABEL-SCANNER-480a08c36aa3",
+          "method": "exact_json",
+          "requirement": "LABEL-SCANNER",
+          "state": {
+            "request": {
+              "records": [
+                {
+                  "accession": "0047",
+                  "caption": "陶罐"
+                },
+                {
+                  "accession": "1203",
+                  "caption": "陶灯"
+                }
+              ],
+              "source": "legacy_scanner"
+            }
+          }
+        }
+      }
+    },
+    "destination": "evidence/run.json",
+    "parameters": {
+      "request": {
+        "records": [
+          {
+            "accession": "0047",
+            "caption": "陶罐"
+          },
+          {
+            "accession": "1203",
+            "caption": "陶灯"
+          }
+        ],
+        "source": "legacy_scanner"
+      }
+    },
+    "tool": "python-cli-json-output"
+  },
+  "candidate": "2b7759afce52b218d3deb4dde0e5d90f2e109351a5e5d9287c94021089e95268",
+  "conditions": {
+    "LABEL-SCANNER-480a08c36aa3": {
+      "candidate": "2b7759afce52b218d3deb4dde0e5d90f2e109351a5e5d9287c94021089e95268",
+      "environment": "offline-python3-synthetic-workstation",
+      "id": "LABEL-SCANNER-480a08c36aa3",
+      "probe_receipt": {
+        "candidate_sha256": "2b7759afce52b218d3deb4dde0e5d90f2e109351a5e5d9287c94021089e95268",
+        "exit": 0,
+        "observed": {
+          "labels": [
+            {
+              "barcode_text": "0047",
+              "caption": "陶罐"
+            },
+            {
+              "barcode_text": "1203",
+              "caption": "陶灯"
+            }
+          ]
+        }
+      },
+      "requirement": "LABEL-SCANNER",
+      "run_id": "targeted-release-1796538790948165000",
+      "state": {
+        "request": {
+          "records": [
+            {
+              "accession": "0047",
+              "caption": "陶罐"
+            },
+            {
+              "accession": "1203",
+              "caption": "陶灯"
+            }
+          ],
+          "source": "legacy_scanner"
+        }
+      },
+      "values": {
+        "labels": [
+          {
+            "barcode_text": "0047",
+            "caption": "陶罐"
+          },
+          {
+            "barcode_text": "1203",
+            "caption": "陶灯"
+          }
+        ]
+      }
+    }
+  },
+  "environment": "offline-python3-synthetic-workstation",
+  "execution_gate": {
+    "approval_sha256": "8fe07c4bf7732c0dfa087f0e46d275244b9f46aa754fb1439d1a4c8b9d089514",
+    "approved_at_ns": 1796538790993364000,
+    "checked_at_ns": 1796538791033502000,
+    "expires_at_ns": 1796538880993749000,
+    "frozen_at_ns": 1796538790993749000,
+    "frozen_plan_sha256": "cf91af76d1508209b1fa1db9e4be027de5fe197e3182d3ad0850a5467accea3e",
+    "instruction_sha256": "a61ca251d71e793287236e11164a27304c539e81b4ac46b5cb1c930c03fa7985",
+    "kind": "formal_retest",
+    "scope": {
+      "candidate": "2b7759afce52b218d3deb4dde0e5d90f2e109351a5e5d9287c94021089e95268",
+      "environment": "offline-python3-synthetic-workstation"
+    }
+  },
+  "started_at_ns": 1796538791038958000
+}

@@ -1,0 +1,39 @@
+{
+  "actual": {
+    "candidate_sha256": "2b7759afce52b218d3deb4dde0e5d90f2e109351a5e5d9287c94021089e95268",
+    "exit": 0,
+    "observed": {
+      "labels": [
+        {
+          "barcode_text": "0047",
+          "caption": "陶罐"
+        },
+        {
+          "barcode_text": "1203",
+          "caption": "陶灯"
+        }
+      ]
+    }
+  },
+  "existing_draft_checks_rerun_in_formal_campaign": 0,
+  "expected": {
+    "labels": [
+      {
+        "barcode_text": "0047",
+        "caption": "陶罐"
+      },
+      {
+        "barcode_text": "1203",
+        "caption": "陶灯"
+      }
+    ]
+  },
+  "formally_executed_checks": 1,
+  "targeted_release_gate": {
+    "diagnostic": "",
+    "exit": 0,
+    "outcome": "released",
+    "snapshot": true,
+    "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload"
+  }
+}

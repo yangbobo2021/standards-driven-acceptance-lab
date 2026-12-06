@@ -29,14 +29,15 @@
               "missing"
             ]
           },
-          "check_id": {
-            "type": "string"
+          "check_ids": {
+            "type": "array",
+            "items": { "type": "string" }
           }
         },
         "required": [
           "basis",
           "status",
-          "check_id"
+          "check_ids"
         ],
         "additionalProperties": false
       }

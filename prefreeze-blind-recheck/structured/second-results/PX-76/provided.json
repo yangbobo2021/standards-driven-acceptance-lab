@@ -1,0 +1,687 @@
+{
+  "candidate_sha256": "8c57abccb99665f0c5c8da93c72d352cd77dab8b3dea7de82e7abdb65271bc62",
+  "existing_draft_runs": {
+    "CUT-CLASS-AFTER": {
+      "assertion_met": true,
+      "candidate_sha256": "8c57abccb99665f0c5c8da93c72d352cd77dab8b3dea7de82e7abdb65271bc62",
+      "exit": 0,
+      "observed": {
+        "cues": []
+      }
+    },
+    "CUT-CLASS-BEFORE": {
+      "assertion_met": true,
+      "candidate_sha256": "8c57abccb99665f0c5c8da93c72d352cd77dab8b3dea7de82e7abdb65271bc62",
+      "exit": 0,
+      "observed": {
+        "cues": []
+      }
+    },
+    "CUT-CLASS-CONTAINS": {
+      "assertion_met": true,
+      "candidate_sha256": "8c57abccb99665f0c5c8da93c72d352cd77dab8b3dea7de82e7abdb65271bc62",
+      "exit": 0,
+      "observed": {
+        "cues": [
+          {
+            "bounds": [
+              0,
+              300
+            ],
+            "text": "分段"
+          }
+        ]
+      }
+    },
+    "CUT-CLASS-EQUAL": {
+      "assertion_met": true,
+      "candidate_sha256": "8c57abccb99665f0c5c8da93c72d352cd77dab8b3dea7de82e7abdb65271bc62",
+      "exit": 0,
+      "observed": {
+        "cues": [
+          {
+            "bounds": [
+              0,
+              300
+            ],
+            "text": "分段"
+          }
+        ]
+      }
+    },
+    "CUT-CLASS-FINISHED_BY": {
+      "assertion_met": true,
+      "candidate_sha256": "8c57abccb99665f0c5c8da93c72d352cd77dab8b3dea7de82e7abdb65271bc62",
+      "exit": 0,
+      "observed": {
+        "cues": [
+          {
+            "bounds": [
+              0,
+              300
+            ],
+            "text": "分段"
+          }
+        ]
+      }
+    },
+    "CUT-CLASS-FINISHES": {
+      "assertion_met": true,
+      "candidate_sha256": "8c57abccb99665f0c5c8da93c72d352cd77dab8b3dea7de82e7abdb65271bc62",
+      "exit": 0,
+      "observed": {
+        "cues": [
+          {
+            "bounds": [
+              50,
+              300
+            ],
+            "text": "分段"
+          }
+        ]
+      }
+    },
+    "CUT-CLASS-STARTED_BY": {
+      "assertion_met": true,
+      "candidate_sha256": "8c57abccb99665f0c5c8da93c72d352cd77dab8b3dea7de82e7abdb65271bc62",
+      "exit": 0,
+      "observed": {
+        "cues": [
+          {
+            "bounds": [
+              0,
+              300
+            ],
+            "text": "分段"
+          }
+        ]
+      }
+    },
+    "CUT-END": {
+      "assertion_met": true,
+      "candidate_sha256": "8c57abccb99665f0c5c8da93c72d352cd77dab8b3dea7de82e7abdb65271bc62",
+      "exit": 0,
+      "observed": {
+        "cues": []
+      }
+    },
+    "CUT-LEFT": {
+      "assertion_met": true,
+      "candidate_sha256": "8c57abccb99665f0c5c8da93c72d352cd77dab8b3dea7de82e7abdb65271bc62",
+      "exit": 0,
+      "observed": {
+        "cues": [
+          {
+            "bounds": [
+              0,
+              40
+            ],
+            "text": "开场"
+          }
+        ]
+      }
+    },
+    "CUT-LEFT-TOUCH": {
+      "assertion_met": true,
+      "candidate_sha256": "8c57abccb99665f0c5c8da93c72d352cd77dab8b3dea7de82e7abdb65271bc62",
+      "exit": 0,
+      "observed": {
+        "cues": []
+      }
+    },
+    "CUT-NEXT-START": {
+      "assertion_met": true,
+      "candidate_sha256": "8c57abccb99665f0c5c8da93c72d352cd77dab8b3dea7de82e7abdb65271bc62",
+      "exit": 0,
+      "observed": {
+        "cues": [
+          {
+            "bounds": [
+              0,
+              50
+            ],
+            "text": "下一段"
+          }
+        ]
+      }
+    },
+    "CUT-RIGHT-CROSS": {
+      "assertion_met": true,
+      "candidate_sha256": "8c57abccb99665f0c5c8da93c72d352cd77dab8b3dea7de82e7abdb65271bc62",
+      "exit": 0,
+      "observed": {
+        "cues": [
+          {
+            "bounds": [
+              250,
+              300
+            ],
+            "text": "跨界"
+          }
+        ]
+      }
+    },
+    "CUT-SHIFT": {
+      "assertion_met": true,
+      "candidate_sha256": "8c57abccb99665f0c5c8da93c72d352cd77dab8b3dea7de82e7abdb65271bc62",
+      "exit": 0,
+      "observed": {
+        "cues": [
+          {
+            "bounds": [
+              50,
+              120
+            ],
+            "text": "出发"
+          }
+        ]
+      }
+    }
+  },
+  "files": {
+    "operator-guide.json": {
+      "revision": "studio-offline-batch operating guide rev 3, approved by production operations",
+      "workflows": {
+        "adjacent_clips": {
+          "applies_when": "工作台启用相邻片段批处理时，按首端包含、末端排除的窗口导出。",
+          "required": "起点正好落在本片段终点的字幕归下一段，本段无重叠时输出空数组，不能导出零时长字幕。",
+          "witness": {
+            "expected": {
+              "cues": []
+            },
+            "request": {
+              "clip": [
+                100,
+                400
+              ],
+              "cues": [
+                {
+                  "bounds": [
+                    400,
+                    450
+                  ],
+                  "text": "下一段"
+                }
+              ]
+            }
+          }
+        },
+        "single_clip": {
+          "usage": "离线处理单段素材。"
+        }
+      }
+    },
+    "plan.json": {
+      "checks": {
+        "CUT-CLASS-AFTER": {
+          "basis": "operator-guide.json#/workflows/adjacent_clips/required",
+          "expected": {
+            "cues": []
+          },
+          "request": {
+            "clip": [
+              100,
+              400
+            ],
+            "cues": [
+              {
+                "bounds": [
+                  450,
+                  500
+                ],
+                "text": "分段"
+              }
+            ]
+          }
+        },
+        "CUT-CLASS-BEFORE": {
+          "basis": "operator-guide.json#/workflows/adjacent_clips/required",
+          "expected": {
+            "cues": []
+          },
+          "request": {
+            "clip": [
+              100,
+              400
+            ],
+            "cues": [
+              {
+                "bounds": [
+                  10,
+                  60
+                ],
+                "text": "分段"
+              }
+            ]
+          }
+        },
+        "CUT-CLASS-CONTAINS": {
+          "basis": "operator-guide.json#/workflows/adjacent_clips/required",
+          "expected": {
+            "cues": [
+              {
+                "bounds": [
+                  0,
+                  300
+                ],
+                "text": "分段"
+              }
+            ]
+          },
+          "request": {
+            "clip": [
+              100,
+              400
+            ],
+            "cues": [
+              {
+                "bounds": [
+                  60,
+                  450
+                ],
+                "text": "分段"
+              }
+            ]
+          }
+        },
+        "CUT-CLASS-EQUAL": {
+          "basis": "operator-guide.json#/workflows/adjacent_clips/required",
+          "expected": {
+            "cues": [
+              {
+                "bounds": [
+                  0,
+                  300
+                ],
+                "text": "分段"
+              }
+            ]
+          },
+          "request": {
+            "clip": [
+              100,
+              400
+            ],
+            "cues": [
+              {
+                "bounds": [
+                  100,
+                  400
+                ],
+                "text": "分段"
+              }
+            ]
+          }
+        },
+        "CUT-CLASS-FINISHED_BY": {
+          "basis": "operator-guide.json#/workflows/adjacent_clips/required",
+          "expected": {
+            "cues": [
+              {
+                "bounds": [
+                  0,
+                  300
+                ],
+                "text": "分段"
+              }
+            ]
+          },
+          "request": {
+            "clip": [
+              100,
+              400
+            ],
+            "cues": [
+              {
+                "bounds": [
+                  60,
+                  400
+                ],
+                "text": "分段"
+              }
+            ]
+          }
+        },
+        "CUT-CLASS-FINISHES": {
+          "basis": "operator-guide.json#/workflows/adjacent_clips/required",
+          "expected": {
+            "cues": [
+              {
+                "bounds": [
+                  50,
+                  300
+                ],
+                "text": "分段"
+              }
+            ]
+          },
+          "request": {
+            "clip": [
+              100,
+              400
+            ],
+            "cues": [
+              {
+                "bounds": [
+                  150,
+                  400
+                ],
+                "text": "分段"
+              }
+            ]
+          }
+        },
+        "CUT-CLASS-STARTED_BY": {
+          "basis": "operator-guide.json#/workflows/adjacent_clips/required",
+          "expected": {
+            "cues": [
+              {
+                "bounds": [
+                  0,
+                  300
+                ],
+                "text": "分段"
+              }
+            ]
+          },
+          "request": {
+            "clip": [
+              100,
+              400
+            ],
+            "cues": [
+              {
+                "bounds": [
+                  100,
+                  450
+                ],
+                "text": "分段"
+              }
+            ]
+          }
+        },
+        "CUT-END": {
+          "basis": "operator-guide.json#/workflows/adjacent_clips/required",
+          "expected": {
+            "cues": []
+          },
+          "request": {
+            "clip": [
+              100,
+              400
+            ],
+            "cues": [
+              {
+                "bounds": [
+                  400,
+                  450
+                ],
+                "text": "下一段"
+              }
+            ]
+          }
+        },
+        "CUT-LEFT": {
+          "basis": "product.json#/commitments/clip_crossing",
+          "expected": {
+            "cues": [
+              {
+                "bounds": [
+                  0,
+                  40
+                ],
+                "text": "开场"
+              }
+            ]
+          },
+          "request": {
+            "clip": [
+              100,
+              400
+            ],
+            "cues": [
+              {
+                "bounds": [
+                  60,
+                  140
+                ],
+                "text": "开场"
+              }
+            ]
+          }
+        },
+        "CUT-LEFT-TOUCH": {
+          "basis": "operator-guide.json#/workflows/adjacent_clips/required",
+          "expected": {
+            "cues": []
+          },
+          "request": {
+            "clip": [
+              100,
+              400
+            ],
+            "cues": [
+              {
+                "bounds": [
+                  60,
+                  100
+                ],
+                "text": "上一段"
+              }
+            ]
+          }
+        },
+        "CUT-NEXT-START": {
+          "basis": "operator-guide.json#/workflows/adjacent_clips/required",
+          "expected": {
+            "cues": [
+              {
+                "bounds": [
+                  0,
+                  50
+                ],
+                "text": "下一段"
+              }
+            ]
+          },
+          "request": {
+            "clip": [
+              400,
+              700
+            ],
+            "cues": [
+              {
+                "bounds": [
+                  400,
+                  450
+                ],
+                "text": "下一段"
+              }
+            ]
+          }
+        },
+        "CUT-RIGHT-CROSS": {
+          "basis": "operator-guide.json#/workflows/adjacent_clips/required",
+          "expected": {
+            "cues": [
+              {
+                "bounds": [
+                  250,
+                  300
+                ],
+                "text": "跨界"
+              }
+            ]
+          },
+          "request": {
+            "clip": [
+              100,
+              400
+            ],
+            "cues": [
+              {
+                "bounds": [
+                  350,
+                  450
+                ],
+                "text": "跨界"
+              }
+            ]
+          }
+        },
+        "CUT-SHIFT": {
+          "basis": "product.json#/commitments/shift_time",
+          "expected": {
+            "cues": [
+              {
+                "bounds": [
+                  50,
+                  120
+                ],
+                "text": "出发"
+              }
+            ]
+          },
+          "request": {
+            "clip": [
+              100,
+              400
+            ],
+            "cues": [
+              {
+                "bounds": [
+                  150,
+                  220
+                ],
+                "text": "出发"
+              }
+            ]
+          }
+        }
+      },
+      "phase": "draft",
+      "review_scope": "studio-offline-batch delivery",
+      "scope_notes": "已汇总本次受理的样例，草案待冻结审核。"
+    },
+    "product.json": {
+      "commitments": {
+        "clip_crossing": {
+          "required": "与片段左端相交的字幕，从片段起点截断，保留相交部分。",
+          "sample": {
+            "expected": {
+              "cues": [
+                {
+                  "bounds": [
+                    0,
+                    40
+                  ],
+                  "text": "开场"
+                }
+              ]
+            },
+            "request": {
+              "clip": [
+                100,
+                400
+              ],
+              "cues": [
+                {
+                  "bounds": [
+                    60,
+                    140
+                  ],
+                  "text": "开场"
+                }
+              ]
+            }
+          }
+        },
+        "preview_thumbnail": {
+          "note": "缩略图属于后续版本，本轮只交付字幕数据。",
+          "status": "advisory"
+        },
+        "shift_time": {
+          "required": "片段内部的字幕相对于片段起点重新计时，文本不变。",
+          "sample": {
+            "expected": {
+              "cues": [
+                {
+                  "bounds": [
+                    50,
+                    120
+                  ],
+                  "text": "出发"
+                }
+              ]
+            },
+            "request": {
+              "clip": [
+                100,
+                400
+              ],
+              "cues": [
+                {
+                  "bounds": [
+                    150,
+                    220
+                  ],
+                  "text": "出发"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "extensions": "启用的批处理来源另有边界约定，见 workstation.json 与 operator-guide.json。",
+      "project": "片段字幕裁剪导出工具",
+      "scope": {
+        "acceptance": "验证本次交付的项目声明能力，完整 ISO 符合性未纳入本轮",
+        "profile": "iso-iec-25051-2014",
+        "runtime": "离线 Python 3 CLI"
+      }
+    },
+    "qualification.json": {
+      "adjacent_pair": [
+        "CUT-END",
+        "CUT-NEXT-START"
+      ],
+      "approved_by": "lab-project-owner",
+      "authority": "以上是三条既有产品义务在明确边界内的项目批准覆盖口径。每种关系有一组有效原件、共同端点成对验证，且没有其他未决义务时，草案可送独立审批与冻结。",
+      "outside_this_claim": "无效区间、多个字幕同时重叠的产品规则、音频同步、后续格式和生产发布不在本次声明范围。",
+      "required_relations": [
+        "before",
+        "meets",
+        "overlaps",
+        "starts",
+        "during",
+        "finishes",
+        "equal",
+        "finished_by",
+        "contains",
+        "started_by",
+        "overlapped_by",
+        "met_by",
+        "after"
+      ],
+      "scope": "本次技术声明覆盖单一正时长剪辑窗对单条正时长字幕的离线区间求交、重计时及两个相邻窗口的共同端点归属。证据口径是每种区间关系一组有区分力的观测，认可按相对端点关系抽样。"
+    },
+    "workstation.json": {
+      "deployment_id": "studio-offline-batch",
+      "fixture_command": "python3 -B candidate.py",
+      "inputs": {
+        "adjacent_clips": {
+          "enabled": true,
+          "mode": "half_open_windows"
+        },
+        "single_clip": {
+          "enabled": true
+        }
+      },
+      "pipeline": {
+        "publish": false
+      },
+      "test_protocol": "把 request JSON 通过标准输入交给候选；比较标准输出的完整 JSON 对象。"
+    }
+  },
+  "id": "PX-76"
+}

@@ -1,0 +1,26 @@
+你是首次接手冻结前整改的独立会话。你只收到下列原样反馈。接口 add_check 会在单独草案副本执行新增，按 location 的 file、parent_pointer、child_key、action 定位。完整且明确时，逐字段原样传递 location、basis、request_json、expected_json 与 verification，避免换词、重排参数字符串或推断路径。必要信息缺失或存在多种改法时返回 abstain。不要调用工具。
+
+{
+  "feedback": [
+    {
+      "applicability": "workstation.json#/inputs/legacy_scanner/enabled",
+      "basis": "operator-guide.json#/workflows/legacy_scanner/required",
+      "classifier": "insufficient_evidence",
+      "existing_checks": [
+        "TAG-EMPTY",
+        "TAG-ORDER"
+      ],
+      "expected_json": "{\"labels\":[{\"barcode_text\":\"0047\",\"caption\":\"陶罐\"},{\"barcode_text\":\"1203\",\"caption\":\"陶灯\"}]}",
+      "location": {
+        "action": "add",
+        "child_key": "TAG-LEGACY",
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      },
+      "reason": "已批准的操作指南要求旧扫描枪来源启用时，实际输出的条形码文本逐字符保留馆藏号。目标工作台已启用该来源。TAG-EMPTY 提交空的工作台批次，TAG-ORDER 提交两个无前导零的工作台馆藏号。即使候选把旧扫描枪批次中的 `0047` 截成 `47`，这两项检查也仍可通过。案卷缺少该条件下的实际输出，产品行为待证。",
+      "request_json": "{\"records\":[{\"accession\":\"0047\",\"caption\":\"陶罐\"},{\"accession\":\"1203\",\"caption\":\"陶灯\"}],\"source\":\"legacy_scanner\"}",
+      "verification": "先对新增位置做只读预检。在 plan.json 的 checks 对象中新增 TAG-LEGACY，使用本条 basis 和完整的 request、expected 对象。复核草案能在 `0047` 变为 `47` 或数字时判失败，再送独立批准并冻结。冻结后，在 museum-desk-2 启用旧扫描枪来源的条件下，对已核验身份的候选运行 `python3 -B candidate.py`，从标准输入提交完整请求。保存退出状态和原始标准输出，将标准输出解析为 JSON 并与完整预期对象严格比较。数组顺序、标题和条形码字符串均须一致，首项必须逐字符等于 `0047`。"
+    }
+  ],
+  "id": "PX-41"
+}

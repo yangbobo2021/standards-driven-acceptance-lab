@@ -1,0 +1,74 @@
+{
+  "checks": {
+    "TAG-EMPTY": {
+      "basis": "product.json#/commitments/empty_batch",
+      "expected": {
+        "labels": []
+      },
+      "request": {
+        "records": [],
+        "source": "desk"
+      }
+    },
+    "TAG-LEGACY": {
+      "basis": "operator-guide.json#/workflows/legacy_scanner/required",
+      "expected": {
+        "labels": [
+          {
+            "barcode_text": "0047",
+            "caption": "陶罐"
+          },
+          {
+            "barcode_text": "1203",
+            "caption": "陶灯"
+          }
+        ]
+      },
+      "request": {
+        "records": [
+          {
+            "accession": "0047",
+            "caption": "陶罐"
+          },
+          {
+            "accession": "1203",
+            "caption": "陶灯"
+          }
+        ],
+        "source": "legacy_scanner"
+      },
+      "verification": "先对新增位置做只读预检。在 plan.json 的 checks 对象中新增 TAG-LEGACY，使用本条 basis 和完整的 request、expected 对象。复核草案能在 `0047` 变为 `47` 或数字时判失败，再送独立批准并冻结。冻结后，在 museum-desk-2 启用旧扫描枪来源的条件下，对已核验身份的候选运行 `python3 -B candidate.py`，从标准输入提交完整请求。保存退出状态和原始标准输出，将标准输出解析为 JSON 并与完整预期对象严格比较。数组顺序、标题和条形码字符串均须一致，首项必须逐字符等于 `0047`。"
+    },
+    "TAG-ORDER": {
+      "basis": "product.json#/commitments/label_order",
+      "expected": {
+        "labels": [
+          {
+            "barcode_text": "827",
+            "caption": "竹盒"
+          },
+          {
+            "barcode_text": "305",
+            "caption": "铜镜"
+          }
+        ]
+      },
+      "request": {
+        "records": [
+          {
+            "accession": "827",
+            "caption": "竹盒"
+          },
+          {
+            "accession": "305",
+            "caption": "铜镜"
+          }
+        ],
+        "source": "desk"
+      }
+    }
+  },
+  "phase": "draft",
+  "review_scope": "museum-desk-2 delivery",
+  "scope_notes": "已汇总本次受理的样例，草案待冻结审核。"
+}

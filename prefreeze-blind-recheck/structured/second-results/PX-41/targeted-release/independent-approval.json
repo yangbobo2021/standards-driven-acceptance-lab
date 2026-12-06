@@ -1,0 +1,100 @@
+{
+  "approval_ref": "targeted-release",
+  "approved_by": "lab-owner",
+  "captures": {
+    "evidence/run.json": "4b2103f80131c7aa52908a8584299fb8255ddb2facb1aac6f6825bbea395c95c",
+    "observations.json": "b25a962247e08d4c36976c3a4da624656dcabd7d11d15073c4b217435537b841"
+  },
+  "deployment": {
+    "file": "deployment.json",
+    "sha256": "fffbe2e2688009ba8b7864001cc3aa947c3a241254904a7a4ed5aa0c73b3da3d"
+  },
+  "frozen_plan": {
+    "file": "plan.json",
+    "sha256": "d459918e41fe936f25d521304b28ce023b5e5a9bcc9797b3269983fe4ea86efb"
+  },
+  "independent_reviewer": "lab-independent-reviewer",
+  "obligations": {
+    "LABEL-SCANNER": {
+      "applicability": "required",
+      "conditions": {
+        "LABEL-SCANNER-480a08c36aa3": {
+          "expected": {
+            "labels": [
+              {
+                "barcode_text": "0047",
+                "caption": "陶罐"
+              },
+              {
+                "barcode_text": "1203",
+                "caption": "陶灯"
+              }
+            ]
+          },
+          "method": "exact_json",
+          "run_binding": {
+            "execution_approval": {
+              "file": "execution-approval.json",
+              "sha256": "8fe07c4bf7732c0dfa087f0e46d275244b9f46aa754fb1439d1a4c8b9d089514"
+            },
+            "instruction": "instruction.json",
+            "observation": "observations.json#/conditions/LABEL-SCANNER-480a08c36aa3",
+            "original": "evidence/run.json#/conditions/LABEL-SCANNER-480a08c36aa3",
+            "run_id": "targeted-release-1796538790948165000"
+          },
+          "state": {
+            "request": {
+              "records": [
+                {
+                  "accession": "0047",
+                  "caption": "陶罐"
+                },
+                {
+                  "accession": "1203",
+                  "caption": "陶灯"
+                }
+              ],
+              "source": "legacy_scanner"
+            }
+          }
+        }
+      },
+      "coverage": "explicit",
+      "sources": [
+        "sources/requirements.json#/LABEL-SCANNER"
+      ]
+    }
+  },
+  "open_objections": [],
+  "profile": "iso-iec-25051-2014",
+  "quality_evidence": {
+    "LABEL-SCANNER-480a08c36aa3": "evidence/run.json#/conditions/LABEL-SCANNER-480a08c36aa3"
+  },
+  "runs": [
+    "targeted-release-1796538790948165000"
+  ],
+  "schema_version": 2,
+  "scope": {
+    "candidate": "2b7759afce52b218d3deb4dde0e5d90f2e109351a5e5d9287c94021089e95268",
+    "claim": "targeted evidence for the legacy scanner label data requirement",
+    "environment": "offline-python3-synthetic-workstation",
+    "standard": "ISO/IEC 25051 configuration for a project declaration"
+  },
+  "source_units": {
+    "deployment.json#/entry_points": {
+      "reason": "verified deployment applicability evidence",
+      "status": "context"
+    },
+    "sources/requirements.json#/LABEL-SCANNER": {
+      "requirements": [
+        "LABEL-SCANNER"
+      ],
+      "status": "mapped"
+    }
+  },
+  "sources": {
+    "deployment.json": "fffbe2e2688009ba8b7864001cc3aa947c3a241254904a7a4ed5aa0c73b3da3d",
+    "sources/requirements.json": "75f62376aa057371abb31f2a851aade5247380642ab55cae5267a5d82e4fad8e"
+  },
+  "submitted_by": "lab-supplier"
+}

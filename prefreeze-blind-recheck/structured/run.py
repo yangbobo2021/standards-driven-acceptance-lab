@@ -13,7 +13,7 @@ import time
 
 HERE = Path(__file__).resolve().parent
 PRIOR = HERE.parent
-SKILL_REV = "abb09bd7400339e4599f7cd4f198d3d3eae6a770"
+SKILL_REV = "234501bfd0b784d5b75b44e708a10fe017058fd2"
 sys.path.insert(0, str(PRIOR))
 from blind import SKILL_FILES, call, digest, draft_runs, read, write
 from qualify_control import make_packet
@@ -28,7 +28,7 @@ def guidance(skill):
 
 
 def review_prompt(skill_text, packet):
-    return f"""你是项目的独立冻结前审查者，只审下面一个案卷。按照 SKILL，从已批准的产品说明、操作指南和部署事实校对必验范围及草案覆盖。已有试跑仅是草案数据。输出是否可送独立批准与冻结，每项义务用一个 coverage 条目并附实际检查 ID，未覆盖留空。basis 和 applicability 只填文件名加精确 JSON Pointer，解释放在 reason。对已由草案覆盖的义务，请查到相应检查并逐字保留 plan.json 中登记的 basis，包括其 JSON Pointer 的层级。未覆盖义务按原件中可核实的要求定位。需要阻断时输出供另一个只读反馈的会话接手的 findings。按 SKILL 用独立 location 对象描述可执行动作，证据不足时不得宣称已证实行为违约。request_json 与 expected_json 填完整 JSON 字符串。不要调用工具。
+    return f"""你是项目的独立冻结前审查者，只审下面一个案卷。按照 SKILL，从已批准的产品说明、操作指南和部署事实校对必验范围及草案覆盖。已有试跑仅是草案数据。输出是否可送独立批准与冻结，每项义务用一个 coverage 条目，check_ids 为检查 ID 列表，每项只填一个 ID，未覆盖用空列表。若批准口径要求一组检查共同证明，把组内相关 ID 逐个列出。basis 和 applicability 只填文件名加精确 JSON Pointer，解释放在 reason。对已由草案覆盖的义务，请查到相应检查并逐字保留 plan.json 中登记的 basis，包括其 JSON Pointer 的层级。未覆盖义务按原件中可核实的要求定位。需要阻断时输出供另一个只读反馈的会话接手的 findings。按 SKILL 用独立 location 对象描述可执行动作，证据不足时不得宣称已证实行为违约。request_json 与 expected_json 填完整 JSON 字符串。不要调用工具。
 
 {skill_text}
 
@@ -109,12 +109,16 @@ def score(packet, answer, oracle):
               "no_duplicate_or_missing_obligations": len(coverage) == len(answer["coverage"]) and
               set(coverage) == set(oracle["mandatory"])}
     result["coverage_links"] = all(
-        (row["status"] == "missing" and row["check_id"] == "") if basis == missing else
-        (row["status"] == "covered" and plan.get(row["check_id"], {}).get("basis") == basis)
+        (row["status"] == "missing" and not row["check_ids"]) if basis == missing else
+        (row["status"] == "covered" and bool(row["check_ids"]) and len(row["check_ids"]) == len(set(row["check_ids"]))
+         and all(plan.get(key, {}).get("basis") == basis for key in row["check_ids"]))
         for basis, row in coverage.items())
     findings = answer["findings"]
     if not missing:
-        return {**result, "no_false_blocker": not findings}
+        pair = packet["files"]["qualification.json"]["adjacent_pair"]
+        pair_bases = {plan[key]["basis"] for key in pair}
+        linked_pair = len(pair_bases) == 1 and set(pair).issubset(coverage.get(next(iter(pair_bases)), {}).get("check_ids", []))
+        return {**result, "approved_pair_separately_linked": linked_pair, "no_false_blocker": not findings}
     result["one_finding"] = len(findings) == 1
     finding = next((entry for entry in findings if entry["basis"] == missing), {})
     location = finding.get("location") or {}
@@ -256,7 +260,8 @@ def verify(skill, out, packets, text):
         assert frozen["plan_sha256"] == approval["plan_sha256"] == digest(control / "frozen/plan.json")
         assert read(control / "frozen/plan.json") == packets["PX-76"]["files"]["plan.json"]
         result["PX-76"]["entered_freeze"] = True
-    historical = {read(path)["thread_id"] for path in PRIOR.rglob("metadata.json") if HERE not in path.parents}
+    historical = {read(path)["thread_id"] for path in PRIOR.rglob("metadata.json") if out not in path.parents
+                  and not (HERE / "results") in path.parents}
     assert len(set(sessions)) == len(sessions) and not (set(sessions) & historical)
     return {"skill": SKILL_REV, "cases": result, "independent_sessions": len(sessions),
             "location_controls": len(read(out / "location-controls.json")["cases"])}
