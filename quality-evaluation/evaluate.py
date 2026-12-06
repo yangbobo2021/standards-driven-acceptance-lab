@@ -22,6 +22,7 @@ APPROVAL = "independent-approval.json"
 QUALITY = "quality.json"
 FRONT = LAB / "front-half-deliverables"
 SCOPE_REVERSE = FRONT / "scope-reverse"
+SCOPE_FORMAL = FRONT / "scope-formal-gate"
 ARCHIVE_REVISION = "34dacd79bc65a54ed92241ee4da0c2219366b234"
 STAGES = ("scope", "deliverables", "plan", "take_evidence", "audit", "close")
 ISOLATED = {"execution", "repair"}
@@ -165,7 +166,7 @@ class Evaluation:
             return self.cache[kind].run_case(self.skill, self.scratch / case["id"], case)
         if kind == "scope-reverse":
             if kind not in self.cache:
-                self.cache[kind] = adapters.load("scope_reverse_replay", SCOPE_REVERSE / "run.py")
+                self.cache[kind] = adapters.load("scope_formal_replay", SCOPE_FORMAL / "run.py")
             return self.cache[kind].run_case(self.skill, self.scratch / case["id"], case)
         if kind in ISOLATED:
             work = self.scratch / case["id"]
@@ -191,17 +192,23 @@ def grade(case, seen):
     checks = {"outcome": seen["outcome"] == case["expected"]}
     if case["kind"] == "scope-reverse":
         allowed = case["expected"] == "frozen"
+        result = seen["formal_gate"]
+        issues = result["issues"]
         checks.update(
-            exact_scope_verdict_and_remediation=all(seen["review_scores"].values()),
-            formal_gate=seen["formal_gate"]["status"] == ("ready_for_freeze" if allowed else "blocked"),
+            all_green_input=seen["all_green_review_unchanged"],
+            formal_gate=result["status"] == ("ready_for_freeze" if allowed else "blocked"),
+            scope_validation=result["scope_validation"] == ("verified" if allowed else "blocked"),
             correct_freeze_state=seen["frozen"] is allowed and seen["formal_runs"] == 0,
             unchanged_artifacts=seen["artifact_bytes_unchanged"],
-            isolated_difference=seen["changed_fields"] == case.get("changed_fields", []),
+            exact_scope_issues=[item["code"] for item in issues] == case.get("scope_issues", []),
         )
-        if not allowed:
-            checks["paired_minimal_change_clears_gate"] = seen["repaired_gate"]["status"] == "ready_for_freeze"
-            # Preserve the measured gap without requiring a false acceptance in future versions.
-            checks["standalone_probe_completed"] = seen["standalone_probe"]["status"] in ("ready_for_freeze", "blocked")
+        if allowed:
+            checks["scope_bytes_bound"] = set(result["scope_sha256"]) == set(case["scope_files"])
+        else:
+            checked = seen["repaired_gate"]
+            checks["paired_minimal_change_clears_gate"] = checked["status"] == "ready_for_freeze" and checked["scope_validation"] == "verified"
+            checks["minimal_fix"] = len(issues) == 1 and all(
+                issues[0].get(key) == value for key, value in case["issue_fields"].items())
         return checks
     if case["kind"] == "front-half":
         checks["planned_scope"] = all(seen["planning_scores"].values()) and seen["profile"] == case["profile"]
@@ -317,8 +324,8 @@ def evaluate(skill, cases):
     front_inputs = [FRONT / name for name in ("DESIGN.md", "projects.json", "sources.json", "oracle.json",
                                              "planning-schema.json", "planning.py", "artifacts.py", "run.py")]
     front_inputs.extend(sorted((FRONT / "planning-runs").glob("*/*")))
-    scope_inputs = [SCOPE_REVERSE / name for name in ("DESIGN.md", "fixtures.json", "oracle.json", "schema.json", "review.py", "run.py")]
-    scope_inputs.extend(sorted((SCOPE_REVERSE / "planning-runs").glob("*/*")))
+    scope_inputs = [SCOPE_REVERSE / name for name in ("fixtures.json", "review.py")]
+    scope_inputs.extend(SCOPE_FORMAL / name for name in ("DESIGN.md", "authority.json", "run.py"))
     for name in ("canal-handbook", "river-index"):
         source = FRONT / "runs" / f"{name}-artifact-ok"
         scope_inputs.extend(source / item for item in ("independent-approval.json", "draft/plan.json",

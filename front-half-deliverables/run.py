@@ -20,13 +20,15 @@ INPUTS = tuple(HERE / name for name in ("DESIGN.md", "projects.json", "sources.j
 SCENARIOS = ("scope-ok", "clause-omitted", "artifact-ok", "artifact-missing")
 
 
-def gate(skill, root, approval, review):
+def gate(skill, root, approval, review, *, require_scope=False):
     report = root / "review.json"
     write(report, review)
     approval_hash = digest(approval)
-    proc = subprocess.run([sys.executable, "-B", str(skill / "scripts/validate_prefreeze.py"), str(root), report.name,
-                           "--approval", str(approval), "--approval-sha256", approval_hash],
-                          text=True, capture_output=True, check=False, timeout=12)
+    command = [sys.executable, "-B", str(skill / "scripts/validate_prefreeze.py"), str(root), report.name,
+               "--approval", str(approval), "--approval-sha256", approval_hash]
+    if require_scope:
+        command.append("--require-scope")
+    proc = subprocess.run(command, text=True, capture_output=True, check=False, timeout=12)
     result = json.loads(proc.stdout)
     assert proc.returncode == (result["status"] != "ready_for_freeze")
     if proc.returncode == 0:

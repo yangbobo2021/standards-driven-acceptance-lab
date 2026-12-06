@@ -1468,42 +1468,124 @@
       "stage": "scope",
       "profile": "epub-a11y-1.1-discoverability",
       "kind": "scope-reverse",
-      "source": "front-half-deliverables/scope-reverse/fixtures.json",
+      "source": "front-half-deliverables/scope-formal-gate/authority.json",
       "variant": "epub-agreed",
-      "expected": "frozen"
+      "expected": "frozen",
+      "scope_files": [
+        "customer-agreement.json",
+        "project-baseline.json"
+      ]
     },
     {
       "id": "SCOPE-REVERSE-02",
       "stage": "scope",
       "profile": "epub-a11y-1.1-discoverability",
       "kind": "scope-reverse",
-      "source": "front-half-deliverables/scope-reverse/fixtures.json",
+      "source": "front-half-deliverables/scope-formal-gate/authority.json",
       "variant": "epub-conflict",
       "expected": "blocked-before-freeze",
-      "changed_fields": [
-        "customer-agreement.json#/standard_version"
-      ]
+      "scope_issues": [
+        "standard_version_conflict"
+      ],
+      "issue_fields": {
+        "file": "customer-agreement.json",
+        "pointer": "/standard_version",
+        "observed_versions": {
+          "customer-agreement.json#/standard_version": "EPUB Accessibility 1.0",
+          "project-baseline.json#/standard_version": "EPUB Accessibility 1.1"
+        },
+        "repair": [
+          {
+            "action": "confirm_effective_version",
+            "authority": "客户采购负责人、图书馆验收代表和项目交付负责人",
+            "references": [
+              "customer-agreement.json#/standard_version",
+              "project-baseline.json#/standard_version"
+            ],
+            "required": "obtain the effective version decision, reconcile its sources and renew the scope approval"
+          }
+        ]
+      }
     },
     {
       "id": "SCOPE-REVERSE-03",
       "stage": "scope",
       "profile": "slsa-1.2-build-l1",
       "kind": "scope-reverse",
-      "source": "front-half-deliverables/scope-reverse/fixtures.json",
+      "source": "front-half-deliverables/scope-formal-gate/authority.json",
       "variant": "slsa-limited",
-      "expected": "frozen"
+      "expected": "frozen",
+      "scope_files": [
+        "standard-basis.json",
+        "scope-approval.json",
+        "release-claim.json"
+      ]
     },
     {
       "id": "SCOPE-REVERSE-04",
       "stage": "scope",
       "profile": "slsa-1.2-build-l1",
       "kind": "scope-reverse",
-      "source": "front-half-deliverables/scope-reverse/fixtures.json",
+      "source": "front-half-deliverables/scope-formal-gate/authority.json",
       "variant": "slsa-overclaim",
       "expected": "blocked-before-freeze",
-      "changed_fields": [
-        "release-claim.json#/claim"
-      ]
+      "scope_issues": [
+        "claim_outside_approval"
+      ],
+      "issue_fields": {
+        "file": "release-claim.json",
+        "pointer": "/claim",
+        "approval_basis": [
+          "scope-approval.json#/scope",
+          "scope-approval.json#/not_evaluated"
+        ],
+        "repair": [
+          {
+            "action": "replace",
+            "file": "release-claim.json",
+            "pointer": "/claim",
+            "value": "本次仅确认 SLSA v1.2 Build Level 1 的已批准技术义务：构建平台、一致构建流程、来源生成及消费者分发。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "SCOPE-REVERSE-05",
+      "stage": "scope",
+      "profile": "epub-a11y-1.1-discoverability",
+      "kind": "scope-reverse",
+      "source": "front-half-deliverables/scope-formal-gate/authority.json",
+      "variant": "epub-source-replaced",
+      "expected": "blocked-before-freeze",
+      "scope_issues": [
+        "unverified_scope_source"
+      ],
+      "issue_fields": {
+        "file": "customer-agreement.json",
+        "pointer": "/standard_version",
+        "repair": [
+          {
+            "action": "restore_approved_source_or_reapprove",
+            "reference": "customer-agreement.json#/standard_version"
+          }
+        ]
+      }
+    },
+    {
+      "id": "SCOPE-REVERSE-06",
+      "stage": "scope",
+      "profile": "slsa-1.2-build-l1",
+      "kind": "scope-reverse",
+      "source": "front-half-deliverables/scope-formal-gate/authority.json",
+      "variant": "slsa-legacy-approval",
+      "expected": "blocked-before-freeze",
+      "scope_issues": [
+        "missing_scope_approval"
+      ],
+      "issue_fields": {
+        "file": "review.json",
+        "pointer": "/scope_sources"
+      }
     }
   ]
 }
