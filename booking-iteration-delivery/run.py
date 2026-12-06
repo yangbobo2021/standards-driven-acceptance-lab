@@ -17,7 +17,7 @@ from acceptance import APPROVAL, OBS, binding_fixture, capture, plan, prepare_re
 from develop import digest, read, write
 
 SKILL_REV = "c0af1a0cbecf094ffe6ab57ffc7fe188d29263e6"
-BASE_REV = "bdbab43607b53d7513d95abcfee9cf192a0df2"
+BASE_REV = "bdbab43607b53d7513d95cdabcfee9cf192a0df2"
 KEYBOARD = "keyboard-ci"
 STALE = "booking-527"
 OLD_LINE = b'  link.href = "data:text/plain," + encodeURIComponent(id);'
