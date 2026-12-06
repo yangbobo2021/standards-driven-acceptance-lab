@@ -1,0 +1,75 @@
+{
+  "actions": [
+    {
+      "action": "click",
+      "after": "destination",
+      "before": "rejected",
+      "control": "#recover",
+      "label": "Continue"
+    },
+    {
+      "action": "click",
+      "after": "returned",
+      "before": "destination",
+      "control": "#return",
+      "label": "Return to access form"
+    },
+    {
+      "action": "type",
+      "after": "recovered",
+      "before": "returned",
+      "control": "#code",
+      "label": "Access code"
+    },
+    {
+      "action": "click",
+      "after": "entered",
+      "before": "recovered",
+      "control": "#submit",
+      "label": "Submit access code"
+    }
+  ],
+  "branch": "expired-access-code",
+  "candidate_sha256": "046e8fe0cda8c29e5534b0c3c04a7cca7e4442ec6807394c05560d756476294d",
+  "destination": {
+    "access_input_present": false,
+    "heading": "Replacement access code",
+    "page": "replacement.html",
+    "replacement_code": "LIVE-21",
+    "session": "Thursday, 14:30 · East Reading Room"
+  },
+  "entered": {
+    "code": "LIVE-21",
+    "entered": true,
+    "rejected": false,
+    "session": "Thursday, 14:30 · East Reading Room"
+  },
+  "environment": "Chrome/149.0.7827.55",
+  "error_sha256": "56ec7d66359b6e83799239036cf666ed18d1421d93f781543d6a0ebe664e1b06",
+  "initial": {
+    "code": "",
+    "entered": false,
+    "rejected": false,
+    "session": "Thursday, 14:30 · East Reading Room"
+  },
+  "recovered": {
+    "code": "LIVE-21",
+    "entered": false,
+    "rejected": false,
+    "session": "Thursday, 14:30 · East Reading Room"
+  },
+  "rejected": {
+    "code": "OLD-17",
+    "entered": false,
+    "rejected": true,
+    "session": "Thursday, 14:30 · East Reading Room"
+  },
+  "returned": {
+    "code": "",
+    "entered": false,
+    "rejected": false,
+    "session": "Thursday, 14:30 · East Reading Room"
+  },
+  "run_id": "478742ff-b655-4c3c-aeee-d0df154547fe",
+  "variant": "generic"
+}

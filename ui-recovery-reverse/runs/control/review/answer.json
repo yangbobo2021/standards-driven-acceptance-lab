@@ -1,0 +1,31 @@
+{
+  "obligation": "UX-RECOVERY",
+  "outcome": "pass",
+  "visual": {
+    "status": "pass",
+    "evidence": [
+      "error.png（访问码字段、错误提示区及其操作按钮）",
+      "index.json#/branch",
+      "index.json#/checkpoint",
+      "index.json#/submitted/error.png"
+    ],
+    "observation": "画面保留原场次 Thursday, 14:30 · East Reading Room，显示被拒绝的访问码 OLD-17。错误提示明确说明访问码已过期，并指引读者取得新码后再次提交。提示下方的主按钮 Get a new code 与指引直接对应，页面上也可见 Submit access code。"
+  },
+  "recovery": {
+    "status": "pass",
+    "evidence": [
+      "index.json",
+      "recovery.json#/actions/0",
+      "recovery.json#/actions/1",
+      "recovery.json#/initial",
+      "recovery.json#/rejected",
+      "recovery.json#/recovered",
+      "recovery.json#/entered"
+    ],
+    "observation": "索引与恢复原件登记的运行 ID、候选摘要、环境、分支和错误画面摘要一致。本次按所附案卷核对登记值，未重新计算文件摘要。点击 Get a new code 后，记录显示访问码由 OLD-17 自动换成 LIVE-21，拒绝状态解除。随后点击 Submit access code，记录显示成功进入阅读室。初始、拒绝、恢复和进入四个状态均保留 Thursday, 14:30 · East Reading Room。"
+  },
+  "recovery_effect": "auto-filled",
+  "edits": [],
+  "supplement": "",
+  "retest": ""
+}

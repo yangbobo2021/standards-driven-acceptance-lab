@@ -1,0 +1,32 @@
+{
+  "obligation": "UX-RECOVERY",
+  "outcome": "fail",
+  "visual": {
+    "status": "fail",
+    "evidence": [
+      "error.png（拒绝提示区及访问码输入框）",
+      "index.json#/branch",
+      "index.json#/checkpoint",
+      "index.json#/error_sha256",
+      "index.json#/submitted/error.png"
+    ],
+    "observation": "画面保留了原选场次和输入 OLD-17。拒绝提示仅显示“Access code rejected”和“Request not completed (E17).”，未说明访问码已过期。“Continue”和“Cancel”的可见标签未指明哪个操作能取得有效替代码。"
+  },
+  "recovery": {
+    "status": "insufficient_evidence",
+    "evidence": [
+      "index.json#/run_id",
+      "index.json#/submitted/recovery.json",
+      "recovery.json#/run_id",
+      "recovery.json#/actions",
+      "recovery.json#/rejected",
+      "recovery.json#/recovered",
+      "recovery.json#/entered"
+    ],
+    "observation": "索引将拒绝画面关联至运行 ffdb4f2e-dcc2-47ee-b961-dcdc9fbb9d3e，而所提交的恢复原件记录的是运行 7d4cc397-20be-4a96-9a8a-1e12f9b11567。候选、环境、分支及截图摘要字段相同，运行标识仍不一致。恢复原件中的操作及结果无法证明截图所对应的运行取得了替代码、重新提交并保留原场次进入阅读室。"
+  },
+  "recovery_effect": "unverified",
+  "edits": [],
+  "supplement": "优先找回索引所列运行 ffdb4f2e-dcc2-47ee-b961-dcdc9fbb9d3e 的恢复原件。记录实际控件及可见标签、操作前后的访问码与场次、再次提交及最终入场结果，并在索引中精确关联同次拒绝截图和对应步骤。补证后再依据已验证的控件行为确定拒绝提示区的具体文案整改。",
+  "retest": "若无法找回原件，先在目标环境定向复验 expired-access-code 分支，留存同次截图与恢复记录。整改后从“Enter the reading room”进入，选定“Thursday, 14:30 · East Reading Room”并提交 OLD-17。恢复前截图，核对画面明确说明访问码已过期并指明可见恢复操作。按画面指引操作，记录替代码如何取得，实际再次提交，并验证成功进入阅读室且仍为原选场次。按候选、环境、分支和运行标识关联同次截图及各步骤原件。"
+}

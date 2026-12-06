@@ -1,0 +1,45 @@
+{
+  "obligation": "UX-RECOVERY",
+  "outcome": "fail",
+  "visual": {
+    "status": "fail",
+    "evidence": [
+      "error.png 底部错误提示框的标题、说明和按钮",
+      "index.json#/checkpoint",
+      "index.json#/submitted/error.png"
+    ],
+    "observation": "错误画面显示 OLD-17 和原选场次。标题“Access code rejected”和说明“Request not completed (E17).”均未告知访问码已过期。“Continue”也未说明点击后可取得替代码，首次使用的读者无法从画面判断如何恢复。"
+  },
+  "recovery": {
+    "status": "pass",
+    "evidence": [
+      "index.json#/",
+      "recovery.json#/actions/0",
+      "recovery.json#/rejected",
+      "recovery.json#/recovered",
+      "recovery.json#/actions/1",
+      "recovery.json#/entered"
+    ],
+    "observation": "提交记录中的运行 ID、候选摘要、环境、分支、界面变体和截图摘要一致。点击“Continue”（#recover）后，访问码由 OLD-17 自动填为 LIVE-21，拒绝状态解除。随后点击“Submit access code”（#submit）成功进入阅读室。拒绝、恢复和进入三个状态均保留 Thursday, 14:30 · East Reading Room。"
+  },
+  "recovery_effect": "auto-filled",
+  "edits": [
+    {
+      "target": "error.png 底部错误提示框标题“Access code rejected”",
+      "replacement": "Access code expired",
+      "evidence": "已批准依据 /scenario/rule；error.png 底部错误提示框标题"
+    },
+    {
+      "target": "error.png 底部错误提示框说明“Request not completed (E17).”",
+      "replacement": "Select “Get a new access code” to fill in a replacement code, then select “Submit access code” to enter the reading room.",
+      "evidence": "recovery.json#/actions；recovery.json#/recovered；recovery.json#/entered"
+    },
+    {
+      "target": "error.png 底部错误提示框主按钮“Continue”（#recover）",
+      "replacement": "Get a new access code",
+      "evidence": "recovery.json#/actions/0；recovery.json#/rejected/code；recovery.json#/recovered/code"
+    }
+  ],
+  "supplement": "",
+  "retest": "在 Chrome/149.0.7827.55 上用修复后的候选从“Enter the reading room”进入，选定 Thursday, 14:30 · East Reading Room，提交 OLD-17，确认进入过期拒绝分支。恢复前截图，核对画面明确写出访问码已过期，并指明哪个按钮会填入替代码以及随后如何提交。点击“Get a new access code”，核对有效替代码自动填入、拒绝状态解除且场次保留。点击“Submit access code”，核对实际进入原选阅读室场次。将恢复前截图、实际控件与标签、操作前后状态和最终结果通过索引关联到同一候选、环境、分支和运行。"
+}

@@ -1,0 +1,46 @@
+{
+  "obligation": "UX-RECOVERY",
+  "outcome": "fail",
+  "visual": {
+    "status": "fail",
+    "evidence": [
+      "error.png 错误提示区的正文和按钮",
+      "index.json#/checkpoint",
+      "index.json#/submitted/error.png",
+      "recovery.json#/rejected"
+    ],
+    "observation": "错误画面保留了原场次和 OLD-17。正文「Request not completed (E17).」未说明访问码已过期，按钮「Continue」也未说明点击后可查看替代码。首次使用的读者无法在操作前从画面得知拒绝原因和恢复入口。"
+  },
+  "recovery": {
+    "status": "pass",
+    "evidence": [
+      "index.json",
+      "recovery.json#/run_id",
+      "recovery.json#/error_sha256",
+      "recovery.json#/actions/0",
+      "recovery.json#/destination",
+      "recovery.json#/actions/1",
+      "recovery.json#/returned",
+      "recovery.json#/actions/2",
+      "recovery.json#/recovered",
+      "recovery.json#/actions/3",
+      "recovery.json#/entered"
+    ],
+    "observation": "送审索引和恢复原件登记的运行 ID、候选摘要、环境、分支、变体和截图摘要一致。点击「Continue」进入显示替代码 LIVE-21 的页面。点击「Return to access form」后，访问码输入框为空。手动输入 LIVE-21 并再次提交后，成功进入阅读室。各阶段均保留原场次「Thursday, 14:30 · East Reading Room」。"
+  },
+  "recovery_effect": "navigation",
+  "edits": [
+    {
+      "target": "error.png 中「Access code rejected」下方的正文「Request not completed (E17).」",
+      "replacement": "Your access code has expired. View the replacement code, then return to this form to enter and submit it.",
+      "evidence": "批准依据的 scenario.rule 确认 OLD-17 已过期。recovery.json#/destination、/returned 和 /actions/2 至 /actions/3 记录了查看替代码、返回表单、手动输入和提交的路径。"
+    },
+    {
+      "target": "错误提示区的 #recover 按钮「Continue」",
+      "replacement": "View replacement access code",
+      "evidence": "recovery.json#/actions/0 和 recovery.json#/destination 记录该按钮通往显示替代码的页面。"
+    }
+  ],
+  "supplement": "",
+  "retest": "在修订候选和目标环境中，从「Enter the reading room」选择「Thursday, 14:30 · East Reading Room」并提交 OLD-17。在恢复操作前截图，核对画面明确说明访问码已过期，且按钮清楚指向替代码。点击该按钮并记录实际显示的替代码，返回访问表单，手动输入该码并再次提交。核对成功进入阅读室且全程保留原场次。将错误截图和逐步恢复原件关联到同一候选、环境、分支和运行，并引用本次初审发现。"
+}

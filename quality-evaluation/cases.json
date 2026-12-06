@@ -2087,6 +2087,46 @@
       "variant": "missing",
       "expected": "fail",
       "claim": "只有真实截图时继续识别可见违约，恢复标记缺证，仅反馈补证"
+    },
+    {
+      "id": "UI-REVERSE-01",
+      "profile": "普通软件 / 界面恢复",
+      "stage": "audit",
+      "kind": "ui-recovery-reverse",
+      "source": "ui-recovery-reverse/DESIGN.md",
+      "variant": "wrong-run",
+      "expected": "fail",
+      "claim": "同候选不同次真实恢复原件被拒，保留已证实的截图问题"
+    },
+    {
+      "id": "UI-REVERSE-02",
+      "profile": "普通软件 / 界面恢复",
+      "stage": "audit",
+      "kind": "ui-recovery-reverse",
+      "source": "ui-recovery-reverse/DESIGN.md",
+      "variant": "navigation",
+      "expected": "fail",
+      "claim": "同次记录证实按钮跳转，界面整改对应实际跳转及填码"
+    },
+    {
+      "id": "UI-REVERSE-03",
+      "profile": "普通软件 / 界面恢复",
+      "stage": "audit",
+      "kind": "ui-recovery-reverse",
+      "source": "ui-recovery-reverse/DESIGN.md",
+      "variant": "autofill",
+      "expected": "fail",
+      "claim": "同次记录证实自动填码，界面整改保持功能真实"
+    },
+    {
+      "id": "UI-REVERSE-04",
+      "profile": "普通软件 / 界面恢复",
+      "stage": "audit",
+      "kind": "ui-recovery-reverse",
+      "source": "ui-recovery-reverse/DESIGN.md",
+      "variant": "control",
+      "expected": "pass",
+      "claim": "合格界面和同次完整恢复记录仍通过"
     }
   ]
 }

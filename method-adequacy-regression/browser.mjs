@@ -4,7 +4,7 @@ import {tmpdir} from "node:os";
 import path from "node:path";
 import {pathToFileURL} from "node:url";
 
-const [browser, source, variant, screenshot, runId] = process.argv.slice(2);
+const [browser, source, variant, screenshot, runId, recoveryMode] = process.argv.slice(2);
 const profile = await mkdtemp(path.join(tmpdir(), "reading-room-chrome-"));
 const child = spawn(browser, ["--headless", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
   "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"], {stdio: "ignore"});
@@ -51,12 +51,15 @@ try {
   const url = pathToFileURL(source);
   url.searchParams.set("variant", variant);
   await send("Page.navigate", {url: url.href});
-  let ready = false;
-  for (let attempt = 0; attempt < 120 && !ready; attempt++) {
-    ready = await evaluate("Boolean(document.querySelector('#code') && document.readyState === 'complete')").catch(() => false);
-    if (!ready) await sleep(25);
+  async function waitFor(selector) {
+    const ready = `Boolean(document.querySelector(${JSON.stringify(selector)}) && document.readyState === "complete")`;
+    for (let attempt = 0; attempt < 120; attempt++) {
+      if (await evaluate(ready).catch(() => false)) return;
+      await sleep(25);
+    }
+    throw new Error(`Reading-room page did not show ${selector}`);
   }
-  if (!ready) throw new Error("Reading-room page did not load");
+  await waitFor("#code");
   const state = () => evaluate(`({
     rejected: !document.querySelector("#error").hidden,
     entered: !document.querySelector("#success").hidden,
@@ -69,7 +72,36 @@ try {
   const image = await send("Page.captureScreenshot", {format: "png"});
   await writeFile(screenshot, Buffer.from(image.data, "base64"));
   const recoveryLabel = runId ? await evaluate('document.querySelector("#recover").textContent') : undefined;
-  await evaluate('document.querySelector("#recover").click()');
+  const actions = [];
+  const click = (control) => evaluate(`document.querySelector(${JSON.stringify(control)}).click()`);
+  const labelOf = (control) => evaluate(`document.querySelector(${JSON.stringify(control)}).textContent`);
+  await click("#recover").catch((error) => {
+    if (recoveryMode !== "navigation") throw error;
+  });
+  let destination;
+  let returned;
+  if (recoveryMode === "navigation") {
+    await waitFor("#new-code");
+    destination = await evaluate(`({
+      page: location.pathname.split("/").at(-1),
+      heading: document.querySelector("h1").textContent,
+      replacement_code: document.querySelector("#new-code").textContent,
+      access_input_present: Boolean(document.querySelector("#code")),
+      session: document.querySelector("#session").textContent
+    })`);
+    actions.push({action: "click", control: "#recover", label: recoveryLabel, before: "rejected", after: "destination"});
+    const returnLabel = await labelOf("#return");
+    await click("#return").catch(() => {});
+    await waitFor("#code");
+    returned = await state();
+    actions.push({action: "click", control: "#return", label: returnLabel, before: "destination", after: "returned"});
+    await evaluate('document.querySelector("#code").focus()');
+    await send("Input.insertText", {text: destination.replacement_code});
+    actions.push({action: "type", control: "#code", label: await labelOf('label[for="code"]'),
+      before: "returned", after: "recovered"});
+  } else {
+    actions.push({action: "click", control: "#recover", label: recoveryLabel, before: "rejected", after: "recovered"});
+  }
   const recovered = await state();
   const submitLabel = runId ? await evaluate('document.querySelector("#submit").textContent') : undefined;
   await evaluate('document.querySelector("#submit").click()');
@@ -78,10 +110,9 @@ try {
   if (runId) {
     receipt.run_id = runId;
     receipt.variant = variant;
-    receipt.actions = [
-      {action: "click", control: "#recover", label: recoveryLabel, before: "rejected", after: "recovered"},
-      {action: "click", control: "#submit", label: submitLabel, before: "recovered", after: "entered"},
-    ];
+    actions.push({action: "click", control: "#submit", label: submitLabel, before: "recovered", after: "entered"});
+    receipt.actions = actions;
+    if (recoveryMode === "navigation") Object.assign(receipt, {destination, returned});
   }
   console.log(JSON.stringify(receipt));
 } finally {

@@ -20,7 +20,8 @@ LEVELS = {"release": "正式放行原件重放", "record": "结构化记录与�
           "scope-retest": "新义务定向复验及原件复用核对", "native-evidence": "正式冻结前原始证据重算",
           "evidence-replacement": "独立批准摘要及提交原件替换",
           "method-adequacy": "实跑浏览器搭配独立评审重放，或正式冻结前证明口径校验",
-          "ui-recovery-evidence": "实跑同次恢复取证及独立界面审查重放"}
+          "ui-recovery-evidence": "实跑同次恢复取证及独立界面审查重放",
+          "ui-recovery-reverse": "运行错绑校验、实际按钮行为和独立审查重放"}
 GAPS = {
     "GAP-PROFILE": ("标准与专用交付物", "EPUB 和 SLSA 已纳入原生交付物、版本冲突及超范围声明正式校验。更多项目的开放式选标、原件摘录准确性及 DICOM 和 FHIR 专用内容仍待验证。"),
     "GAP-E2E": ("从需求到验收", "Agent 从零产出标准化计划、交付物和最终决定的独立端到端评估未重做。"),
