@@ -1,0 +1,45 @@
+{
+  "checks": {
+    "accessMode": true,
+    "accessibilityFeature": true,
+    "accessibilityHazard": false
+  },
+  "delivery_sha256": "5e4edcae0d9b6fdcbf89711d38073f5ed01acaa06567aa89b89637824c00a514",
+  "findings": [
+    {
+      "check": "accessibilityHazard",
+      "code": "missing_or_wrong_package_metadata",
+      "location": "canal-handbook.epub!BOOK/contents.opf#metadata/schema:accessibilityHazard",
+      "repair": {
+        "action": "set_opf_metadata_and_reexport",
+        "property": "schema:accessibilityHazard",
+        "value": "none"
+      },
+      "reuse": [
+        "BOOK/chapter.xhtml",
+        "BOOK/nav.xhtml",
+        "catalog.json"
+      ]
+    }
+  ],
+  "in_package": {
+    "accessMode": [
+      "textual"
+    ],
+    "accessibilityFeature": [
+      "tableOfContents"
+    ],
+    "accessibilityHazard": []
+  },
+  "linked_catalog": {
+    "accessMode": "textual",
+    "accessibilityFeature": "tableOfContents",
+    "accessibilityHazard": "none"
+  },
+  "package_document": "BOOK/contents.opf",
+  "reusable_sha256": {
+    "catalog.json": "9724a6ecbd9e365f5c7785c9039a83fc61274eeef6130b57b795e6d8b1a2f8e9",
+    "chapter.xhtml": "b3f9843e2d4f5cab1a0d2e73078a99154fa110ed6aa8c548197e9f2e9431cc04",
+    "nav.xhtml": "c6582b15fb63e29408711fcca00b1dfd7508458799636b76a4bd1c0479664bb6"
+  }
+}

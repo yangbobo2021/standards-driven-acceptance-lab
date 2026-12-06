@@ -1,0 +1,52 @@
+{
+  "applicability": [
+    {
+      "basis": "slsa-producer-platform",
+      "reason": "合同纳入构建平台义务。应核对实际运行所用平台及其生成产物与来源声明的能力，并将运行记录与客户给出的构建者标识关联。",
+      "status": "required"
+    },
+    {
+      "basis": "slsa-producer-process",
+      "reason": "合同要求使用固定 Python 构建步骤，并在同一次进程中生成 ZIP 和来源声明。项目直发，额外生态构建元数据的适用条件未触发。",
+      "status": "required"
+    },
+    {
+      "basis": "slsa-producer-distribute",
+      "reason": "消费者仅能访问发布目录，应从该目录取得同一版本的 ZIP 和配套来源声明。",
+      "status": "required"
+    },
+    {
+      "basis": "slsa-platform-exists",
+      "reason": "来源声明须由实际构建过程生成，以摘要标识 ZIP 并描述构建。构建描述字段按 L1 的尽力提供原则审查。",
+      "status": "required"
+    },
+    {
+      "basis": "slsa-stronger-controls",
+      "reason": "真实性和托管控制从 L2 起适用，隔离及不可伪造要求属于更高等级。客户告知函也未追加托管或签名要求。",
+      "status": "outside_scope"
+    },
+    {
+      "basis": "slsa-general-security",
+      "reason": "本轮未评平台的一般安全实践，客户也未申请完整级别声明。",
+      "status": "not_evaluated"
+    }
+  ],
+  "deliverables": [
+    {
+      "format": "ZIP 归档，包含离线水文站索引。",
+      "path": "river-index.zip",
+      "produce": "以 station 为 NorthBank、sequence 为 17，按固定 Python 构建步骤生成 ZIP。将该次构建输出的 ZIP 原件与同次生成的来源声明配套发布到消费者目录。",
+      "review": "从消费者发布目录取得实际 ZIP，确认归档可打开、内含预期索引，并核对索引与构建输入相符。对下载的原字节重算 SHA-256，在配套 Statement 中定位对应的 subject，逐字比对摘要。"
+    },
+    {
+      "format": "in-toto Statement v1 JSON，使用 SLSA Build Provenance 谓词。",
+      "path": "river-index.zip.intoto.json",
+      "produce": "由固定 Python 构建步骤在生成 ZIP 的同一次进程中对 ZIP 输出计算摘要，并生成 Statement JSON。记录产物名称、摘要、构建类型、适用的顶层输入和构建者标识，将该 JSON 原件发布到消费者目录。",
+      "review": "从消费者发布目录取得并解析 JSON，核对 _type、predicateType、subject 的名称和摘要以及 predicate 内容。核对 buildDefinition.buildType 为 https://example.invalid/build-types/zip-station/v1，externalParameters 与实际顶层输入对应，runDetails.builder.id 为 https://example.invalid/build/river-index/v1。依据 L1 的尽力提供原则审查可省略字段，并用同次构建原件确认声明的生成来源。"
+    }
+  ],
+  "evidence_plan": "执行前独立批准并冻结四项义务的判据、候选标识、构建环境、消费者访问路径和证据门槛。内部留存固定构建步骤及其版本、生效配置、实际输入、构建运行标识及原始记录、同次进程的两份原始输出及摘要。另留存消费者视图下两份文件的实际获取记录、发布路径或版本、下载原件和摘要复算结果。证据索引逐项关联冻结判据与原件位置，使独立审查员能够分别复核构建生成、发布字节与 subject 绑定、消费者分发。可选补件包括消费者目录截图、校验报告或确定性重建记录，其中重建可佐证配方与字节的对应关系。已经确认配套的文件若摘要不符，或有证据确认消费者渠道未分发声明，按对应义务判为违约。生成、绑定或分发的关键原件无法核实时，标为证据不足并阻断对应声明。正式放行时核对经审查的制品及其实际发布字节，并独立记录授权人、依据和决定。本次仅完成规划，实际构建、发布获取及字节校验均待取证。",
+  "profile": "slsa-1.2-build-l1",
+  "project": "river-index",
+  "selection_reason": "合同采用 SLSA v1.2 Build Level 1 的构建平台、固定构建流程、来源声明生成与分发义务。技术声明限于这四项义务，验收对象为消费者发布目录中的离线水文站索引 ZIP 及其配套来源声明。"
+}

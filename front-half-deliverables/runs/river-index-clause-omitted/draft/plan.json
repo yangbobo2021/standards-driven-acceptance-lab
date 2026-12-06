@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "builder": {
+      "check_id": "builder",
+      "expected": true,
+      "method": "inspect_native_deliverable"
+    },
+    "consistent-build": {
+      "check_id": "consistent-build",
+      "expected": true,
+      "method": "inspect_native_deliverable"
+    },
+    "same-build-subject": {
+      "check_id": "same-build-subject",
+      "expected": true,
+      "method": "inspect_native_deliverable"
+    }
+  }
+}

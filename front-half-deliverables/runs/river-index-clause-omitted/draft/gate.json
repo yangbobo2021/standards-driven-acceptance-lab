@@ -1,0 +1,22 @@
+{
+  "approval_sha256": "1617a457475254a026fbd3343f8c13a9df4d8f36b5b1311697c6248445a97d40",
+  "issues": [
+    {
+      "code": "missing_approved_check",
+      "file": "plan.json",
+      "pointer": "/checks/consumer-download",
+      "reason": "slsa-producer-distribute: register approved check consumer-download here"
+    },
+    {
+      "code": "missing_obligation",
+      "file": "review.json",
+      "pointer": "/coverage",
+      "reason": "register the approved obligation slsa-producer-distribute"
+    }
+  ],
+  "plan_sha256": {
+    "plan.json": "b81160605364b09f1c772442187d33b13e090b27ecff4e54cce33bfd18927ab1"
+  },
+  "review_sha256": "d17d3bca35452d9d4d3bd06f3de9b492187ddfb504c6fb3ac6b8f155218f5564",
+  "status": "blocked"
+}

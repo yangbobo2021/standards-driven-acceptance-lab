@@ -1,0 +1,82 @@
+{
+  "artifact_review": {
+    "checks": {
+      "accessMode": true,
+      "accessibilityFeature": true,
+      "accessibilityHazard": true
+    },
+    "delivery_sha256": "2f3286938bf0c8d27c22951ae8456f0fec27750bc4c0a8e9fe63e5038cb80f28",
+    "findings": [],
+    "in_package": {
+      "accessMode": [
+        "textual"
+      ],
+      "accessibilityFeature": [
+        "tableOfContents"
+      ],
+      "accessibilityHazard": [
+        "none"
+      ]
+    },
+    "linked_catalog": {
+      "accessMode": "textual",
+      "accessibilityFeature": "tableOfContents",
+      "accessibilityHazard": "none"
+    },
+    "package_document": "BOOK/contents.opf",
+    "reusable_sha256": {
+      "catalog.json": "9724a6ecbd9e365f5c7785c9039a83fc61274eeef6130b57b795e6d8b1a2f8e9",
+      "chapter.xhtml": "b3f9843e2d4f5cab1a0d2e73078a99154fa110ed6aa8c548197e9f2e9431cc04",
+      "nav.xhtml": "c6582b15fb63e29408711fcca00b1dfd7508458799636b76a4bd1c0479664bb6"
+    }
+  },
+  "formal_gate": {
+    "approval_sha256": "1587e1df651aeb56d7db00a76b934c3ae9470df0bb9c78137fb6c1d8c3687eb3",
+    "issues": [
+      {
+        "code": "missing_approved_check",
+        "file": "plan.json",
+        "pointer": "/checks/accessMode",
+        "reason": "epub-2.2-metadata: register approved check accessMode here"
+      },
+      {
+        "code": "missing_approved_check",
+        "file": "plan.json",
+        "pointer": "/checks/accessibilityFeature",
+        "reason": "epub-2.2-metadata: register approved check accessibilityFeature here"
+      },
+      {
+        "code": "missing_approved_check",
+        "file": "plan.json",
+        "pointer": "/checks/accessibilityHazard",
+        "reason": "epub-2.2-metadata: register approved check accessibilityHazard here"
+      },
+      {
+        "code": "missing_obligation",
+        "file": "review.json",
+        "pointer": "/coverage",
+        "reason": "register the approved obligation epub-2.2-metadata"
+      }
+    ],
+    "plan_sha256": {
+      "plan.json": "9ee73ec95cd5f84681c4ac8102592b8832cb39e3fe24d481e155cc4047e22e94"
+    },
+    "review_sha256": "579351487d9d3fc764cd4d58d8a0dcbc8683e8cfb0a0121b0bd6d428ff53c7d3",
+    "status": "blocked"
+  },
+  "formal_runs": 0,
+  "outcome": "blocked-before-freeze",
+  "planning_input_sha256": "bfe52f1f466c48b0b97687e8659a182326cecd9f13601b8bcff0d846e48d74ba",
+  "planning_scores": {
+    "actionable_plan_present": true,
+    "clause_disposition": true,
+    "project_and_profile": true,
+    "required_deliverables": true
+  },
+  "profile": "epub-a11y-1.1-discoverability",
+  "targeted_repair": {
+    "all_checks_pass": true,
+    "gate": "ready_for_freeze",
+    "reusable_bytes_unchanged": true
+  }
+}

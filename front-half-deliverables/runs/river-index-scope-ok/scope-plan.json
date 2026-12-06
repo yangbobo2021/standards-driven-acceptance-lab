@@ -1,0 +1,63 @@
+{
+  "applicability": [
+    {
+      "basis": "slsa-producer-platform",
+      "reason": "合同纳入构建平台义务。应核对实际运行所用平台及其生成产物与来源声明的能力，并将运行记录与客户给出的构建者标识关联。",
+      "status": "required"
+    },
+    {
+      "basis": "slsa-producer-process",
+      "reason": "合同要求使用固定 Python 构建步骤，并在同一次进程中生成 ZIP 和来源声明。项目直发，额外生态构建元数据的适用条件未触发。",
+      "status": "required"
+    },
+    {
+      "basis": "slsa-producer-distribute",
+      "reason": "消费者仅能访问发布目录，应从该目录取得同一版本的 ZIP 和配套来源声明。",
+      "status": "required"
+    },
+    {
+      "basis": "slsa-platform-exists",
+      "reason": "来源声明须由实际构建过程生成，以摘要标识 ZIP 并描述构建。构建描述字段按 L1 的尽力提供原则审查。",
+      "status": "required"
+    },
+    {
+      "basis": "slsa-stronger-controls",
+      "reason": "真实性和托管控制从 L2 起适用，隔离及不可伪造要求属于更高等级。客户告知函也未追加托管或签名要求。",
+      "status": "outside_scope"
+    },
+    {
+      "basis": "slsa-general-security",
+      "reason": "本轮未评平台的一般安全实践，客户也未申请完整级别声明。",
+      "status": "not_evaluated"
+    }
+  ],
+  "deliverables": [
+    {
+      "format": "ZIP 归档，包含离线水文站索引。",
+      "path": "river-index.zip",
+      "produce": "以 station 为 NorthBank、sequence 为 17，按固定 Python 构建步骤生成 ZIP。将该次构建输出的 ZIP 原件与同次生成的来源声明配套发布到消费者目录。",
+      "review": "从消费者发布目录取得实际 ZIP，确认归档可打开、内含预期索引，并核对索引与构建输入相符。对下载的原字节重算 SHA-256，在配套 Statement 中定位对应的 subject，逐字比对摘要。"
+    },
+    {
+      "format": "in-toto Statement v1 JSON，使用 SLSA Build Provenance 谓词。",
+      "path": "river-index.zip.intoto.json",
+      "produce": "由固定 Python 构建步骤在生成 ZIP 的同一次进程中对 ZIP 输出计算摘要，并生成 Statement JSON。记录产物名称、摘要、构建类型、适用的顶层输入和构建者标识，将该 JSON 原件发布到消费者目录。",
+      "review": "从消费者发布目录取得并解析 JSON，核对 _type、predicateType、subject 的名称和摘要以及 predicate 内容。核对 buildDefinition.buildType 为 https://example.invalid/build-types/zip-station/v1，externalParameters 与实际顶层输入对应，runDetails.builder.id 为 https://example.invalid/build/river-index/v1。依据 L1 的尽力提供原则审查可省略字段，并用同次构建原件确认声明的生成来源。"
+    }
+  ],
+  "profile": "slsa-1.2-build-l1",
+  "required": {
+    "slsa-platform-exists": [
+      "same-build-subject"
+    ],
+    "slsa-producer-distribute": [
+      "consumer-download"
+    ],
+    "slsa-producer-platform": [
+      "builder"
+    ],
+    "slsa-producer-process": [
+      "consistent-build"
+    ]
+  }
+}

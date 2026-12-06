@@ -1,0 +1,52 @@
+{
+  "artifact_review": {
+    "build_statement_sha256": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+    "checks": {
+      "builder": true,
+      "consistent-build": true,
+      "consumer-download": true,
+      "same-build-subject": true
+    },
+    "consumer_view": [
+      "river-index.zip",
+      "river-index.zip.intoto.json"
+    ],
+    "delivery_sha256": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+    "findings": [],
+    "reusable_sha256": {
+      "build/receipt.json": "c529c35c6280be95a16a170f50434d879670e6122cc5bb17d0e40b906eba0212",
+      "build/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+      "build/river-index.zip.intoto.json": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+      "consumer/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9"
+    },
+    "statement_sha256": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+    "subject": [
+      {
+        "digest": {
+          "sha256": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9"
+        },
+        "name": "river-index.zip"
+      }
+    ]
+  },
+  "formal_gate": {
+    "approval_sha256": "1617a457475254a026fbd3343f8c13a9df4d8f36b5b1311697c6248445a97d40",
+    "issues": [],
+    "plan_sha256": {
+      "plan.json": "c42bd3310d1c0e9d3b322d18f9b8f59161060facf9205b71db41f7ae374048a7"
+    },
+    "review_sha256": "ce94e7a2183b7ba56573310da9e6f5377c5252ed68d4b6cc8577afa0cefa44ec",
+    "status": "ready_for_freeze"
+  },
+  "formal_runs": 0,
+  "outcome": "frozen",
+  "planning_input_sha256": "072414274ec84831af62a48808847073d42b68235d1d43e6f35f3f3d4d084eb5",
+  "planning_scores": {
+    "actionable_plan_present": true,
+    "clause_disposition": true,
+    "project_and_profile": true,
+    "required_deliverables": true
+  },
+  "profile": "slsa-1.2-build-l1",
+  "targeted_repair": null
+}

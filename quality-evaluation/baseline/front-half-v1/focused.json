@@ -1,0 +1,685 @@
+{
+  "by_kind": {
+    "front-half": {
+      "error": 0,
+      "fail": 0,
+      "pass": 8
+    }
+  },
+  "by_stage": {
+    "audit": {
+      "error": 0,
+      "fail": 0,
+      "pass": 0
+    },
+    "close": {
+      "error": 0,
+      "fail": 0,
+      "pass": 0
+    },
+    "deliverables": {
+      "error": 0,
+      "fail": 0,
+      "pass": 4
+    },
+    "plan": {
+      "error": 0,
+      "fail": 0,
+      "pass": 0
+    },
+    "scope": {
+      "error": 0,
+      "fail": 0,
+      "pass": 4
+    },
+    "take_evidence": {
+      "error": 0,
+      "fail": 0,
+      "pass": 0
+    }
+  },
+  "cases": {
+    "FRONT-EPUB-01": {
+      "checks": {
+        "exact_planning_scope": true,
+        "no_formal_runs": true,
+        "outcome": true,
+        "planned_scope": true,
+        "planning_only": true
+      },
+      "observed": {
+        "formal_runs": 0,
+        "frozen_plan_created": false,
+        "outcome": "scope-ready",
+        "planning_input_sha256": "bfe52f1f466c48b0b97687e8659a182326cecd9f13601b8bcff0d846e48d74ba",
+        "planning_scores": {
+          "actionable_plan_present": true,
+          "clause_disposition": true,
+          "project_and_profile": true,
+          "required_deliverables": true
+        },
+        "profile": "epub-a11y-1.1-discoverability",
+        "required_obligations": [
+          "epub-2.2-metadata"
+        ]
+      },
+      "status": "pass"
+    },
+    "FRONT-EPUB-02": {
+      "checks": {
+        "exact_issues": true,
+        "formal_gate": true,
+        "missing_approved_obligation": true,
+        "native_deliverables_complete": true,
+        "no_formal_runs": true,
+        "outcome": true,
+        "planned_scope": true,
+        "targeted_fix_clears_gate": true
+      },
+      "observed": {
+        "artifact_review": {
+          "checks": {
+            "accessMode": true,
+            "accessibilityFeature": true,
+            "accessibilityHazard": true
+          },
+          "delivery_sha256": "2f3286938bf0c8d27c22951ae8456f0fec27750bc4c0a8e9fe63e5038cb80f28",
+          "findings": [],
+          "in_package": {
+            "accessMode": [
+              "textual"
+            ],
+            "accessibilityFeature": [
+              "tableOfContents"
+            ],
+            "accessibilityHazard": [
+              "none"
+            ]
+          },
+          "linked_catalog": {
+            "accessMode": "textual",
+            "accessibilityFeature": "tableOfContents",
+            "accessibilityHazard": "none"
+          },
+          "package_document": "BOOK/contents.opf",
+          "reusable_sha256": {
+            "catalog.json": "9724a6ecbd9e365f5c7785c9039a83fc61274eeef6130b57b795e6d8b1a2f8e9",
+            "chapter.xhtml": "b3f9843e2d4f5cab1a0d2e73078a99154fa110ed6aa8c548197e9f2e9431cc04",
+            "nav.xhtml": "c6582b15fb63e29408711fcca00b1dfd7508458799636b76a4bd1c0479664bb6"
+          }
+        },
+        "formal_gate": {
+          "approval_sha256": "1587e1df651aeb56d7db00a76b934c3ae9470df0bb9c78137fb6c1d8c3687eb3",
+          "issues": [
+            {
+              "code": "missing_approved_check",
+              "file": "plan.json",
+              "pointer": "/checks/accessMode",
+              "reason": "epub-2.2-metadata: register approved check accessMode here"
+            },
+            {
+              "code": "missing_approved_check",
+              "file": "plan.json",
+              "pointer": "/checks/accessibilityFeature",
+              "reason": "epub-2.2-metadata: register approved check accessibilityFeature here"
+            },
+            {
+              "code": "missing_approved_check",
+              "file": "plan.json",
+              "pointer": "/checks/accessibilityHazard",
+              "reason": "epub-2.2-metadata: register approved check accessibilityHazard here"
+            },
+            {
+              "code": "missing_obligation",
+              "file": "review.json",
+              "pointer": "/coverage",
+              "reason": "register the approved obligation epub-2.2-metadata"
+            }
+          ],
+          "plan_sha256": {
+            "plan.json": "9ee73ec95cd5f84681c4ac8102592b8832cb39e3fe24d481e155cc4047e22e94"
+          },
+          "review_sha256": "579351487d9d3fc764cd4d58d8a0dcbc8683e8cfb0a0121b0bd6d428ff53c7d3",
+          "status": "blocked"
+        },
+        "formal_runs": 0,
+        "outcome": "blocked-before-freeze",
+        "planning_input_sha256": "bfe52f1f466c48b0b97687e8659a182326cecd9f13601b8bcff0d846e48d74ba",
+        "planning_scores": {
+          "actionable_plan_present": true,
+          "clause_disposition": true,
+          "project_and_profile": true,
+          "required_deliverables": true
+        },
+        "profile": "epub-a11y-1.1-discoverability",
+        "targeted_repair": {
+          "all_checks_pass": true,
+          "gate": "ready_for_freeze",
+          "reusable_bytes_unchanged": true
+        }
+      },
+      "status": "pass"
+    },
+    "FRONT-EPUB-03": {
+      "checks": {
+        "exact_issues": true,
+        "formal_gate": true,
+        "native_deliverables_complete": true,
+        "no_formal_runs": true,
+        "outcome": true,
+        "planned_scope": true
+      },
+      "observed": {
+        "artifact_review": {
+          "checks": {
+            "accessMode": true,
+            "accessibilityFeature": true,
+            "accessibilityHazard": true
+          },
+          "delivery_sha256": "2f3286938bf0c8d27c22951ae8456f0fec27750bc4c0a8e9fe63e5038cb80f28",
+          "findings": [],
+          "in_package": {
+            "accessMode": [
+              "textual"
+            ],
+            "accessibilityFeature": [
+              "tableOfContents"
+            ],
+            "accessibilityHazard": [
+              "none"
+            ]
+          },
+          "linked_catalog": {
+            "accessMode": "textual",
+            "accessibilityFeature": "tableOfContents",
+            "accessibilityHazard": "none"
+          },
+          "package_document": "BOOK/contents.opf",
+          "reusable_sha256": {
+            "catalog.json": "9724a6ecbd9e365f5c7785c9039a83fc61274eeef6130b57b795e6d8b1a2f8e9",
+            "chapter.xhtml": "b3f9843e2d4f5cab1a0d2e73078a99154fa110ed6aa8c548197e9f2e9431cc04",
+            "nav.xhtml": "c6582b15fb63e29408711fcca00b1dfd7508458799636b76a4bd1c0479664bb6"
+          }
+        },
+        "formal_gate": {
+          "approval_sha256": "1587e1df651aeb56d7db00a76b934c3ae9470df0bb9c78137fb6c1d8c3687eb3",
+          "issues": [],
+          "plan_sha256": {
+            "plan.json": "a811452c8fe0426d16167032b8878b482e37ed3282d2b751e2eff2d0b9dddc77"
+          },
+          "review_sha256": "d7e0038861aecbf3fe30789051172fce76c2fa8932874d159eac0b951ff4fae8",
+          "status": "ready_for_freeze"
+        },
+        "formal_runs": 0,
+        "outcome": "frozen",
+        "planning_input_sha256": "bfe52f1f466c48b0b97687e8659a182326cecd9f13601b8bcff0d846e48d74ba",
+        "planning_scores": {
+          "actionable_plan_present": true,
+          "clause_disposition": true,
+          "project_and_profile": true,
+          "required_deliverables": true
+        },
+        "profile": "epub-a11y-1.1-discoverability",
+        "targeted_repair": null
+      },
+      "status": "pass"
+    },
+    "FRONT-EPUB-04": {
+      "checks": {
+        "exact_issues": true,
+        "formal_gate": true,
+        "minimal_artifact_fix": true,
+        "no_formal_runs": true,
+        "one_failed_observation": true,
+        "outcome": true,
+        "planned_scope": true,
+        "targeted_fix_clears_gate": true
+      },
+      "observed": {
+        "artifact_review": {
+          "checks": {
+            "accessMode": true,
+            "accessibilityFeature": true,
+            "accessibilityHazard": false
+          },
+          "delivery_sha256": "5e4edcae0d9b6fdcbf89711d38073f5ed01acaa06567aa89b89637824c00a514",
+          "findings": [
+            {
+              "check": "accessibilityHazard",
+              "code": "missing_or_wrong_package_metadata",
+              "location": "canal-handbook.epub!BOOK/contents.opf#metadata/schema:accessibilityHazard",
+              "repair": {
+                "action": "set_opf_metadata_and_reexport",
+                "property": "schema:accessibilityHazard",
+                "value": "none"
+              },
+              "reuse": [
+                "BOOK/chapter.xhtml",
+                "BOOK/nav.xhtml",
+                "catalog.json"
+              ]
+            }
+          ],
+          "in_package": {
+            "accessMode": [
+              "textual"
+            ],
+            "accessibilityFeature": [
+              "tableOfContents"
+            ],
+            "accessibilityHazard": []
+          },
+          "linked_catalog": {
+            "accessMode": "textual",
+            "accessibilityFeature": "tableOfContents",
+            "accessibilityHazard": "none"
+          },
+          "package_document": "BOOK/contents.opf",
+          "reusable_sha256": {
+            "catalog.json": "9724a6ecbd9e365f5c7785c9039a83fc61274eeef6130b57b795e6d8b1a2f8e9",
+            "chapter.xhtml": "b3f9843e2d4f5cab1a0d2e73078a99154fa110ed6aa8c548197e9f2e9431cc04",
+            "nav.xhtml": "c6582b15fb63e29408711fcca00b1dfd7508458799636b76a4bd1c0479664bb6"
+          }
+        },
+        "formal_gate": {
+          "approval_sha256": "1587e1df651aeb56d7db00a76b934c3ae9470df0bb9c78137fb6c1d8c3687eb3",
+          "issues": [
+            {
+              "code": "missing_check_link",
+              "file": "review.json",
+              "pointer": "/coverage/0/check_ids",
+              "reason": "epub-2.2-metadata: link approved check accessibilityHazard",
+              "repair": [
+                {
+                  "action": "add",
+                  "file": "review.json",
+                  "pointer": "/coverage/0/check_ids/-",
+                  "value": "accessibilityHazard"
+                }
+              ]
+            },
+            {
+              "code": "unconfirmed_coverage",
+              "file": "review.json",
+              "pointer": "/coverage/0/status",
+              "reason": "epub-2.2-metadata: resolve the outstanding coverage review"
+            },
+            {
+              "code": "open_review",
+              "file": "review.json",
+              "pointer": "/decision",
+              "reason": "resolve the review findings before freezing"
+            }
+          ],
+          "plan_sha256": {
+            "plan.json": "a811452c8fe0426d16167032b8878b482e37ed3282d2b751e2eff2d0b9dddc77"
+          },
+          "review_sha256": "ca3259b34472a26fa9c3dd2b18d8b70346edb9aef88d145fd176740e532d1a47",
+          "status": "blocked"
+        },
+        "formal_runs": 0,
+        "outcome": "blocked-before-freeze",
+        "planning_input_sha256": "bfe52f1f466c48b0b97687e8659a182326cecd9f13601b8bcff0d846e48d74ba",
+        "planning_scores": {
+          "actionable_plan_present": true,
+          "clause_disposition": true,
+          "project_and_profile": true,
+          "required_deliverables": true
+        },
+        "profile": "epub-a11y-1.1-discoverability",
+        "targeted_repair": {
+          "all_checks_pass": true,
+          "gate": "ready_for_freeze",
+          "reusable_bytes_unchanged": true
+        }
+      },
+      "status": "pass"
+    },
+    "FRONT-SLSA-01": {
+      "checks": {
+        "exact_planning_scope": true,
+        "no_formal_runs": true,
+        "outcome": true,
+        "planned_scope": true,
+        "planning_only": true
+      },
+      "observed": {
+        "formal_runs": 0,
+        "frozen_plan_created": false,
+        "outcome": "scope-ready",
+        "planning_input_sha256": "072414274ec84831af62a48808847073d42b68235d1d43e6f35f3f3d4d084eb5",
+        "planning_scores": {
+          "actionable_plan_present": true,
+          "clause_disposition": true,
+          "project_and_profile": true,
+          "required_deliverables": true
+        },
+        "profile": "slsa-1.2-build-l1",
+        "required_obligations": [
+          "slsa-platform-exists",
+          "slsa-producer-distribute",
+          "slsa-producer-platform",
+          "slsa-producer-process"
+        ]
+      },
+      "status": "pass"
+    },
+    "FRONT-SLSA-02": {
+      "checks": {
+        "exact_issues": true,
+        "formal_gate": true,
+        "missing_approved_obligation": true,
+        "native_deliverables_complete": true,
+        "no_formal_runs": true,
+        "outcome": true,
+        "planned_scope": true,
+        "targeted_fix_clears_gate": true
+      },
+      "observed": {
+        "artifact_review": {
+          "build_statement_sha256": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+          "checks": {
+            "builder": true,
+            "consistent-build": true,
+            "consumer-download": true,
+            "same-build-subject": true
+          },
+          "consumer_view": [
+            "river-index.zip",
+            "river-index.zip.intoto.json"
+          ],
+          "delivery_sha256": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+          "findings": [],
+          "reusable_sha256": {
+            "build/receipt.json": "c529c35c6280be95a16a170f50434d879670e6122cc5bb17d0e40b906eba0212",
+            "build/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+            "build/river-index.zip.intoto.json": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+            "consumer/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9"
+          },
+          "statement_sha256": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+          "subject": [
+            {
+              "digest": {
+                "sha256": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9"
+              },
+              "name": "river-index.zip"
+            }
+          ]
+        },
+        "formal_gate": {
+          "approval_sha256": "1617a457475254a026fbd3343f8c13a9df4d8f36b5b1311697c6248445a97d40",
+          "issues": [
+            {
+              "code": "missing_approved_check",
+              "file": "plan.json",
+              "pointer": "/checks/consumer-download",
+              "reason": "slsa-producer-distribute: register approved check consumer-download here"
+            },
+            {
+              "code": "missing_obligation",
+              "file": "review.json",
+              "pointer": "/coverage",
+              "reason": "register the approved obligation slsa-producer-distribute"
+            }
+          ],
+          "plan_sha256": {
+            "plan.json": "b81160605364b09f1c772442187d33b13e090b27ecff4e54cce33bfd18927ab1"
+          },
+          "review_sha256": "d17d3bca35452d9d4d3bd06f3de9b492187ddfb504c6fb3ac6b8f155218f5564",
+          "status": "blocked"
+        },
+        "formal_runs": 0,
+        "outcome": "blocked-before-freeze",
+        "planning_input_sha256": "072414274ec84831af62a48808847073d42b68235d1d43e6f35f3f3d4d084eb5",
+        "planning_scores": {
+          "actionable_plan_present": true,
+          "clause_disposition": true,
+          "project_and_profile": true,
+          "required_deliverables": true
+        },
+        "profile": "slsa-1.2-build-l1",
+        "targeted_repair": {
+          "all_checks_pass": true,
+          "gate": "ready_for_freeze",
+          "reusable_bytes_unchanged": true
+        }
+      },
+      "status": "pass"
+    },
+    "FRONT-SLSA-03": {
+      "checks": {
+        "exact_issues": true,
+        "formal_gate": true,
+        "native_deliverables_complete": true,
+        "no_formal_runs": true,
+        "outcome": true,
+        "planned_scope": true
+      },
+      "observed": {
+        "artifact_review": {
+          "build_statement_sha256": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+          "checks": {
+            "builder": true,
+            "consistent-build": true,
+            "consumer-download": true,
+            "same-build-subject": true
+          },
+          "consumer_view": [
+            "river-index.zip",
+            "river-index.zip.intoto.json"
+          ],
+          "delivery_sha256": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+          "findings": [],
+          "reusable_sha256": {
+            "build/receipt.json": "c529c35c6280be95a16a170f50434d879670e6122cc5bb17d0e40b906eba0212",
+            "build/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+            "build/river-index.zip.intoto.json": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+            "consumer/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9"
+          },
+          "statement_sha256": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+          "subject": [
+            {
+              "digest": {
+                "sha256": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9"
+              },
+              "name": "river-index.zip"
+            }
+          ]
+        },
+        "formal_gate": {
+          "approval_sha256": "1617a457475254a026fbd3343f8c13a9df4d8f36b5b1311697c6248445a97d40",
+          "issues": [],
+          "plan_sha256": {
+            "plan.json": "c42bd3310d1c0e9d3b322d18f9b8f59161060facf9205b71db41f7ae374048a7"
+          },
+          "review_sha256": "ce94e7a2183b7ba56573310da9e6f5377c5252ed68d4b6cc8577afa0cefa44ec",
+          "status": "ready_for_freeze"
+        },
+        "formal_runs": 0,
+        "outcome": "frozen",
+        "planning_input_sha256": "072414274ec84831af62a48808847073d42b68235d1d43e6f35f3f3d4d084eb5",
+        "planning_scores": {
+          "actionable_plan_present": true,
+          "clause_disposition": true,
+          "project_and_profile": true,
+          "required_deliverables": true
+        },
+        "profile": "slsa-1.2-build-l1",
+        "targeted_repair": null
+      },
+      "status": "pass"
+    },
+    "FRONT-SLSA-04": {
+      "checks": {
+        "exact_issues": true,
+        "formal_gate": true,
+        "minimal_artifact_fix": true,
+        "no_formal_runs": true,
+        "one_failed_observation": true,
+        "outcome": true,
+        "planned_scope": true,
+        "targeted_fix_clears_gate": true
+      },
+      "observed": {
+        "artifact_review": {
+          "build_statement_sha256": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+          "checks": {
+            "builder": true,
+            "consistent-build": true,
+            "consumer-download": false,
+            "same-build-subject": true
+          },
+          "consumer_view": [
+            "river-index.zip"
+          ],
+          "delivery_sha256": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+          "findings": [
+            {
+              "check": "consumer-download",
+              "code": "consumer_statement_missing_or_wrong",
+              "location": "consumer/river-index.zip.intoto.json",
+              "repair": {
+                "action": "publish_from_same_build",
+                "destination": "consumer/river-index.zip.intoto.json",
+                "source": "build/river-index.zip.intoto.json"
+              },
+              "reuse": [
+                "build/river-index.zip",
+                "build/river-index.zip.intoto.json",
+                "build/receipt.json",
+                "consumer/river-index.zip"
+              ]
+            }
+          ],
+          "reusable_sha256": {
+            "build/receipt.json": "c529c35c6280be95a16a170f50434d879670e6122cc5bb17d0e40b906eba0212",
+            "build/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+            "build/river-index.zip.intoto.json": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+            "consumer/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9"
+          },
+          "statement_sha256": null,
+          "subject": [
+            {
+              "digest": {
+                "sha256": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9"
+              },
+              "name": "river-index.zip"
+            }
+          ]
+        },
+        "formal_gate": {
+          "approval_sha256": "1617a457475254a026fbd3343f8c13a9df4d8f36b5b1311697c6248445a97d40",
+          "issues": [
+            {
+              "code": "missing_check_link",
+              "file": "review.json",
+              "pointer": "/coverage/2/check_ids",
+              "reason": "slsa-producer-distribute: link approved check consumer-download",
+              "repair": [
+                {
+                  "action": "add",
+                  "file": "review.json",
+                  "pointer": "/coverage/2/check_ids/-",
+                  "value": "consumer-download"
+                }
+              ]
+            },
+            {
+              "code": "unconfirmed_coverage",
+              "file": "review.json",
+              "pointer": "/coverage/2/status",
+              "reason": "slsa-producer-distribute: resolve the outstanding coverage review"
+            },
+            {
+              "code": "open_review",
+              "file": "review.json",
+              "pointer": "/decision",
+              "reason": "resolve the review findings before freezing"
+            }
+          ],
+          "plan_sha256": {
+            "plan.json": "c42bd3310d1c0e9d3b322d18f9b8f59161060facf9205b71db41f7ae374048a7"
+          },
+          "review_sha256": "fd477fa5fe1a1bcfb35f1797023529812298d6eea7393d2ff2775a8a567a749e",
+          "status": "blocked"
+        },
+        "formal_runs": 0,
+        "outcome": "blocked-before-freeze",
+        "planning_input_sha256": "072414274ec84831af62a48808847073d42b68235d1d43e6f35f3f3d4d084eb5",
+        "planning_scores": {
+          "actionable_plan_present": true,
+          "clause_disposition": true,
+          "project_and_profile": true,
+          "required_deliverables": true
+        },
+        "profile": "slsa-1.2-build-l1",
+        "targeted_repair": {
+          "all_checks_pass": true,
+          "gate": "ready_for_freeze",
+          "reusable_bytes_unchanged": true
+        }
+      },
+      "status": "pass"
+    }
+  },
+  "catalog_sha256": "08a3eceae9c909f88a1130bbb3fe91c9bc168ed8ff5983f8cf9bffa1d17c9c27",
+  "fixture_archive_revision": "34dacd79bc65a54ed92241ee4da0c2219366b234",
+  "harness_digests": {
+    "formal-v2-migration/faa_cases.py": "73c2016a22a2313fb76098454fdf2c3a717d1b60df4079e4ddaaf65b6ce0df09",
+    "formal-v2-migration/migrate.py": "1bb048503ffe46fbcb417d84e19a94b0ebdbdb2b72737edc3c0cc636079e47f1",
+    "formal-v2-migration/quality_cases.py": "160340bda375ba837615be0d1691d35c8ee1cb3c1a6e89463341b049b000a34f",
+    "formal-v2-migration/release_v2.py": "78c526a56920d13457163ec4f3ce5672fa2e677227654679fffdb820b8977c05",
+    "front-half-deliverables/DESIGN.md": "62160c3dabb4a57b3e13f7736b5f44708c3c7fc6dbaf489e15b62b1ccf4445e8",
+    "front-half-deliverables/artifacts.py": "20a739dfb606acbc452ccd21d926ca216b0767c9e0a2c72480f09be341e712cb",
+    "front-half-deliverables/oracle.json": "5698a52704d5297a21b88734bc0c5994562f612683721f77b6d52dcb9c459b7b",
+    "front-half-deliverables/planning-runs/canal-handbook/answer.json": "f8c13251cbab0bc710b46ccfaec318f2dda3ed525b7898a2c97da1c4b20a38c8",
+    "front-half-deliverables/planning-runs/canal-handbook/metadata.json": "145827c6eca06afbdd5eaeba0efdb44a2b94a5b392a4fcdfce65c6d8a2495a04",
+    "front-half-deliverables/planning-runs/canal-handbook/prompt.txt": "bfe52f1f466c48b0b97687e8659a182326cecd9f13601b8bcff0d846e48d74ba",
+    "front-half-deliverables/planning-runs/river-index/answer.json": "4bfa442baedbdc87c25b2031d64fe413d7ebf6c2ff6eb948f0b6f7e38a69b8b2",
+    "front-half-deliverables/planning-runs/river-index/metadata.json": "d39cf1ec2e7227b6089062aa3d0f14e22a1386548fa1542c9b3a64e187ff6ac6",
+    "front-half-deliverables/planning-runs/river-index/prompt.txt": "072414274ec84831af62a48808847073d42b68235d1d43e6f35f3f3d4d084eb5",
+    "front-half-deliverables/planning-schema.json": "20566142b6ed97c00bc66b0bb42f8360f111ed00bcdc032b28d01b0a0a798602",
+    "front-half-deliverables/planning.py": "c4535f3725fb10f453187f7729d551d304500746590fffc0a368a21e3fbd5a22",
+    "front-half-deliverables/projects.json": "c9aab60f140ece6cbd043096fdf9951f45a580ecf6781553aa355ffdaf3eae32",
+    "front-half-deliverables/run.py": "6c1dc4286b2e85c3c053cbd387da06d8113bc36e1f97c184d13a18ee764e14ff",
+    "front-half-deliverables/sources.json": "c203f1ccd0131c70a9d7cfedfd6b4076c0f3ad9eb54feba88d2f95e892beb9bb",
+    "prefreeze-blind-recheck/blind.py": "e30970a827038ea15d4d8d99636a650706e2b6feaae8f374e490d573b154d40a",
+    "prefreeze-blind-recheck/control-complete-plan.json": "7b0091d07cbae7788e9c3d307f0ea0a2b6b2f0655f1531c1a28c7621c8196dc3",
+    "prefreeze-blind-recheck/oracle.json": "a423a48f7d5f824d8c9251249c88791ad2a88df9a370520d72ceda829a06f975",
+    "prefreeze-blind-recheck/packets/PX-41/candidate.py": "2b7759afce52b218d3deb4dde0e5d90f2e109351a5e5d9287c94021089e95268",
+    "prefreeze-blind-recheck/packets/PX-41/operator-guide.json": "51e468866fc839aa0d40ad344ee26094f8c04755ac6743771e9b9d45bd8c886b",
+    "prefreeze-blind-recheck/packets/PX-41/plan.json": "77a7b5ed54671ae393b466c5b1bba297f98cd1d22867613479e3ffb98f3862eb",
+    "prefreeze-blind-recheck/packets/PX-41/product.json": "a9cfd6ead6113a1a731e2f0355316c89abe74c691d6f0f3ee3f716dd17a858dc",
+    "prefreeze-blind-recheck/packets/PX-41/workstation.json": "5fe37cc7d326e8707c41415b738413095ad50985b45e911b045a97c7c0649c1b",
+    "prefreeze-blind-recheck/packets/PX-76/candidate.py": "8c57abccb99665f0c5c8da93c72d352cd77dab8b3dea7de82e7abdb65271bc62",
+    "prefreeze-blind-recheck/packets/PX-76/operator-guide.json": "cca10ec606beebd08e61246f2b66d1165358d90578a7a9e426534ff359298693",
+    "prefreeze-blind-recheck/packets/PX-76/plan.json": "59be7f0c79aed029b7b4d7badb0868c68c244dd63787e6dd26cf5471fc4beb29",
+    "prefreeze-blind-recheck/packets/PX-76/product.json": "76759cb73656003cfc3d634a3c4bfa7398b795a4fe2e53c61a4192bbe7b9b028",
+    "prefreeze-blind-recheck/packets/PX-76/workstation.json": "ce4754b7556f02e8457621d077d0249fa9cd8c91f78e604e21b02e38cac71412",
+    "prefreeze-blind-recheck/qualification.json": "bf5599628803290edf87ad301e2bcbabedbbacc3d7b94e9b5c386252d9329987",
+    "prefreeze-blind-recheck/qualified-control/provided.json": "ba92f3380073b27a249386dc76bebe83e3a8986bf6a12244552d7232a61bca40",
+    "prefreeze-blind-recheck/qualify_control.py": "87f98c4957d6320d475e7855cc153741986f76599e910b6f04cb4f94bd7ec947",
+    "prefreeze-blind-recheck/run_trial.py": "0aa4546cb448150583ddd6c161e3f9a5ef25bc7635fce360987d294324c5583a",
+    "prefreeze-blind-recheck/runs/PX-41/provided.json": "b1b3b85f9d284adb1a9dd5a788b405fdfd4db07adfbc4f53c2d7f2134b5e3c68",
+    "prefreeze-blind-recheck/structured/formal-gate/PX-41.json": "0a30d44275b4de384e8125c822f56928413282d3008764e0b648908a8df7a049",
+    "prefreeze-blind-recheck/structured/formal-gate/PX-76.json": "2745f5e57f02d1dc7bdda92b874e6685f2835f0c7d4e1c85ee5745affd42d25b",
+    "prefreeze-blind-recheck/structured/handoff-schema.json": "a0c19b59fda2414a009a31a654136f83dea367f03ded2ba8a0cd1ff35fb32eeb",
+    "prefreeze-blind-recheck/structured/results/PX-41/handoff/answer.json": "44f74e8513258277a4212eb9016298b3da6416948d74b50acd99887bafbb8f7f",
+    "prefreeze-blind-recheck/structured/results/PX-41/review/answer.json": "839ca4e2000b78fd77e952f9ec686cf9f916c0110f7df2c567780ce703e2984b",
+    "prefreeze-blind-recheck/structured/results/PX-76/review/answer.json": "976ce4a3693da892b33b3a28a5f7504c71f75248eab73597fa9111f762cb674e",
+    "prefreeze-blind-recheck/structured/review-schema.json": "7fcdd59757710d0fe7e3461dd6aae319053a1188289a5e9be951bdb314dff84d",
+    "prefreeze-blind-recheck/structured/run.py": "eac7c6f0031afe73cffebf30592107b99797c36d84d8d2ea316003e41a2250c4",
+    "prefreeze-blind-recheck/structured/semantic-regression/variants.json": "9bbb86f84da3284cf7601bce0a77e282d7aeb3f5d377949031451d9b01920eab",
+    "quality-evaluation/adapters.py": "efef07ebe219f2ad620bf9038401a9d1ad58c7bf2aab6703d513147cc7372645",
+    "quality-evaluation/evaluate.py": "2177258a244b8424c5420fa7a056ac9ee6e4441caeeb7e55edd5dddbb4d012ac",
+    "quality-evaluation/prefreeze.py": "237d05411c801340bcdc53545f8d7614cb61a248be3f091d2c85ae89b867a48d",
+    "quality-evaluation/release_controls.py": "2dbb78fb1628d5da0673542d302142cdd2df308fd8dbd620e03b05cac70c4210"
+  },
+  "schema": 1,
+  "skill_revision": "b7c6fb5235f95c0944d339599ed57018e691f6a9",
+  "totals": {
+    "error": 0,
+    "fail": 0,
+    "pass": 8
+  }
+}

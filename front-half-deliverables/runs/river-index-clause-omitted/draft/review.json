@@ -1,0 +1,28 @@
+{
+  "coverage": [
+    {
+      "basis": "slsa-producer-platform",
+      "check_ids": [
+        "builder"
+      ],
+      "status": "covered"
+    },
+    {
+      "basis": "slsa-producer-process",
+      "check_ids": [
+        "consistent-build"
+      ],
+      "status": "covered"
+    },
+    {
+      "basis": "slsa-platform-exists",
+      "check_ids": [
+        "same-build-subject"
+      ],
+      "status": "covered"
+    }
+  ],
+  "decision": "ready_to_submit_freeze",
+  "findings": [],
+  "id": "river-index"
+}

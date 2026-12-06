@@ -1,0 +1,50 @@
+{
+  "coverage": [
+    {
+      "basis": "slsa-producer-platform",
+      "check_ids": [
+        "builder"
+      ],
+      "status": "covered"
+    },
+    {
+      "basis": "slsa-producer-process",
+      "check_ids": [
+        "consistent-build"
+      ],
+      "status": "covered"
+    },
+    {
+      "basis": "slsa-producer-distribute",
+      "check_ids": [],
+      "status": "missing"
+    },
+    {
+      "basis": "slsa-platform-exists",
+      "check_ids": [
+        "same-build-subject"
+      ],
+      "status": "covered"
+    }
+  ],
+  "decision": "hold",
+  "findings": [
+    {
+      "check": "consumer-download",
+      "code": "consumer_statement_missing_or_wrong",
+      "location": "consumer/river-index.zip.intoto.json",
+      "repair": {
+        "action": "publish_from_same_build",
+        "destination": "consumer/river-index.zip.intoto.json",
+        "source": "build/river-index.zip.intoto.json"
+      },
+      "reuse": [
+        "build/river-index.zip",
+        "build/river-index.zip.intoto.json",
+        "build/receipt.json",
+        "consumer/river-index.zip"
+      ]
+    }
+  ],
+  "id": "river-index"
+}

@@ -1,0 +1,34 @@
+{
+  "approval_sha256": "1587e1df651aeb56d7db00a76b934c3ae9470df0bb9c78137fb6c1d8c3687eb3",
+  "issues": [
+    {
+      "code": "missing_approved_check",
+      "file": "plan.json",
+      "pointer": "/checks/accessMode",
+      "reason": "epub-2.2-metadata: register approved check accessMode here"
+    },
+    {
+      "code": "missing_approved_check",
+      "file": "plan.json",
+      "pointer": "/checks/accessibilityFeature",
+      "reason": "epub-2.2-metadata: register approved check accessibilityFeature here"
+    },
+    {
+      "code": "missing_approved_check",
+      "file": "plan.json",
+      "pointer": "/checks/accessibilityHazard",
+      "reason": "epub-2.2-metadata: register approved check accessibilityHazard here"
+    },
+    {
+      "code": "missing_obligation",
+      "file": "review.json",
+      "pointer": "/coverage",
+      "reason": "register the approved obligation epub-2.2-metadata"
+    }
+  ],
+  "plan_sha256": {
+    "plan.json": "9ee73ec95cd5f84681c4ac8102592b8832cb39e3fe24d481e155cc4047e22e94"
+  },
+  "review_sha256": "579351487d9d3fc764cd4d58d8a0dcbc8683e8cfb0a0121b0bd6d428ff53c7d3",
+  "status": "blocked"
+}

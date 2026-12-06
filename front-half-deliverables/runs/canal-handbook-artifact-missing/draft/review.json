@@ -1,0 +1,31 @@
+{
+  "coverage": [
+    {
+      "basis": "epub-2.2-metadata",
+      "check_ids": [
+        "accessMode",
+        "accessibilityFeature"
+      ],
+      "status": "missing"
+    }
+  ],
+  "decision": "hold",
+  "findings": [
+    {
+      "check": "accessibilityHazard",
+      "code": "missing_or_wrong_package_metadata",
+      "location": "canal-handbook.epub!BOOK/contents.opf#metadata/schema:accessibilityHazard",
+      "repair": {
+        "action": "set_opf_metadata_and_reexport",
+        "property": "schema:accessibilityHazard",
+        "value": "none"
+      },
+      "reuse": [
+        "BOOK/chapter.xhtml",
+        "BOOK/nav.xhtml",
+        "catalog.json"
+      ]
+    }
+  ],
+  "id": "canal-handbook"
+}

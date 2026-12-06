@@ -1,0 +1,51 @@
+{
+  "kind": "prefreeze_plan",
+  "obligations": {
+    "slsa-platform-exists": {
+      "same-build-subject": {
+        "definition": {
+          "check_id": "same-build-subject",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      }
+    },
+    "slsa-producer-distribute": {
+      "consumer-download": {
+        "definition": {
+          "check_id": "consumer-download",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      }
+    },
+    "slsa-producer-platform": {
+      "builder": {
+        "definition": {
+          "check_id": "builder",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      }
+    },
+    "slsa-producer-process": {
+      "consistent-build": {
+        "definition": {
+          "check_id": "consistent-build",
+          "expected": true,
+          "method": "inspect_native_deliverable"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      }
+    }
+  },
+  "project": "river-index",
+  "schema_version": 1
+}

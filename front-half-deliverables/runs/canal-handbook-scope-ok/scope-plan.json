@@ -1,0 +1,40 @@
+{
+  "applicability": [
+    {
+      "basis": "epub-2.2-metadata",
+      "reason": "实际生效的 EPUB 包文档必须包含 accessMode、accessibilityFeature 和 accessibilityHazard，且字段值须与正文、目录、媒体及已知内容风险相符。",
+      "status": "required"
+    },
+    {
+      "basis": "epub-2.2-advice",
+      "reason": "标准建议提供 accessibilitySummary 和 accessModeSufficient。客户依据 OPS-7 决定本轮省略这两项，记录该决定即可。",
+      "status": "recommended"
+    },
+    {
+      "basis": "epub-2.3-links",
+      "reason": "渠道可提供或链接 catalog.json 作为补充书目记录。采用时保留链接和记录的位置，三项必需元数据仍须位于成品的实际包文档中。",
+      "status": "optional"
+    },
+    {
+      "basis": "epub-3-claim",
+      "reason": "客户明确将声明限定于可发现性元数据，未委托 §3 的出版物可访问性符合性评价。",
+      "status": "outside_scope"
+    }
+  ],
+  "deliverables": [
+    {
+      "format": "EPUB 3 原生 .epub ZIP 容器。包文档为 XML，预期内部路径为 BOOK/contents.opf。三项必需属性通过 OPF metadata 下的 EPUB 3 meta 元素表达。",
+      "path": "canal-handbook.epub",
+      "produce": "由出版人员根据正文、独立目录页、纯文字媒体构成和项目风险核对结果确定元数据值。在 EPUB 制作工具或 OPF 源文件中写入 schema:accessMode、schema:accessibilityFeature 和 schema:accessibilityHazard，再导出并通过约定的 EPUB 渠道发布 canal-handbook.epub。",
+      "review": "取得消费者渠道的成品或可验证等价的副本，从 META-INF/container.xml 定位生效的包文档并核对其路径。解析 OPF XML，确认三项属性均在其 metadata 中按 EPUB 3 正确表达，并逐项对照实际正文、目录至正文的链接、媒体内容和风险核对记录。确认字段缺失、位置错误或内容不符时判为失败。无法取得成品或确认来源时判为证据不足。"
+    }
+  ],
+  "profile": "epub-a11y-1.1-discoverability",
+  "required": {
+    "epub-2.2-metadata": [
+      "accessMode",
+      "accessibilityFeature",
+      "accessibilityHazard"
+    ]
+  }
+}

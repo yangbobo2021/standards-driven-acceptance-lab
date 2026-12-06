@@ -1,6 +1,6 @@
 # SKILL 质量评估套件
 
-这是用于后续版本回归的统一入口。用例评估正式放行、结构化记录校验、方法组件、真实执行及正式冻结前校验。冻结的用例目录有 117 条。 [当前基线](../prefreeze-blind-recheck/structured/formal-gate/REPORT.md) · [历史基线](REPORT.md)
+这是用于后续版本回归的统一入口。用例评估适用范围、专用交付物、正式放行、结构化记录校验、方法组件、真实执行及正式冻结前校验。冻结的用例目录有 125 条。 [当前基线](../front-half-deliverables/REPORT.md) · [117 案基线](../prefreeze-blind-recheck/structured/formal-gate/REPORT.md) · [历史基线](REPORT.md)
 
 - [用例目录与评分预期](cases.json) · [校验器削弱实验](../checker-mutation-recheck/REPORT.md)
 - [覆盖矩阵与尚未覆盖的职责](COVERAGE.md)

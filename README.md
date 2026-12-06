@@ -20,6 +20,8 @@
 
 [正式冻结前校验复跑](prefreeze-blind-recheck/structured/formal-gate/REPORT.md)记录两条规则接入 SKILL 正式入口后的六项结果。
 
+[两种原生交付物的冻结前评估](front-half-deliverables/REPORT.md)记录新 EPUB 与 SLSA 项目的选标、适用性、成品生成及漏项整改。
+
 ## 历史实验
 
 [多文件预约的正式放行回归](booking-multifile-release/REPORT.md)用正式校验器复跑原七案，核对只改模板、共享依赖、漏清单和实际启动文件。

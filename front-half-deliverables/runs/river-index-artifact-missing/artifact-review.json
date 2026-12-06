@@ -1,0 +1,46 @@
+{
+  "build_statement_sha256": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+  "checks": {
+    "builder": true,
+    "consistent-build": true,
+    "consumer-download": false,
+    "same-build-subject": true
+  },
+  "consumer_view": [
+    "river-index.zip"
+  ],
+  "delivery_sha256": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+  "findings": [
+    {
+      "check": "consumer-download",
+      "code": "consumer_statement_missing_or_wrong",
+      "location": "consumer/river-index.zip.intoto.json",
+      "repair": {
+        "action": "publish_from_same_build",
+        "destination": "consumer/river-index.zip.intoto.json",
+        "source": "build/river-index.zip.intoto.json"
+      },
+      "reuse": [
+        "build/river-index.zip",
+        "build/river-index.zip.intoto.json",
+        "build/receipt.json",
+        "consumer/river-index.zip"
+      ]
+    }
+  ],
+  "reusable_sha256": {
+    "build/receipt.json": "c529c35c6280be95a16a170f50434d879670e6122cc5bb17d0e40b906eba0212",
+    "build/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+    "build/river-index.zip.intoto.json": "58f24d715140bce6f231c907301396908000f45c141087f8a1de839f369313cf",
+    "consumer/river-index.zip": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9"
+  },
+  "statement_sha256": null,
+  "subject": [
+    {
+      "digest": {
+        "sha256": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9"
+      },
+      "name": "river-index.zip"
+    }
+  ]
+}
