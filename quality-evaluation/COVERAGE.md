@@ -6,8 +6,8 @@
 | --- | --- | --- | --- | --- |
 | 标准与适用范围 | WCAG 2.2 / 项目回执 | 正式放行原件重放 | 2 | SCOPE-OBLIGATION-01, SCOPE-APPROVAL-01 |
 | 专用交付物 | 主仓库配置目录 | 配置目录结构检查 | 1 | PROFILE-INDEX-01 |
-| 测试方法、计划及冻结 | ISO/IEC 25051 / 字幕裁剪 | 冻结前项目判据重放 | 2 | PREFREEZE-SUBTITLE-01, PREFREEZE-SUBTITLE-02 |
-| 测试方法、计划及冻结 | ISO/IEC 25051 / 馆藏标签 | 冻结前项目判据重放 | 2 | PREFREEZE-MUSEUM-01, PREFREEZE-MUSEUM-02 |
+| 测试方法、计划及冻结 | ISO/IEC 25051 / 字幕裁剪 | 正式冻结前校验 | 4 | PREFREEZE-SUBTITLE-01, PREFREEZE-SUBTITLE-02, PREFREEZE-SUBTITLE-03, PREFREEZE-SUBTITLE-04 |
+| 测试方法、计划及冻结 | ISO/IEC 25051 / 馆藏标签 | 正式冻结前校验 | 2 | PREFREEZE-MUSEUM-01, PREFREEZE-MUSEUM-02 |
 | 测试方法、计划及冻结 | WCAG 2.2 / 项目回执 | 正式放行原件重放 | 4 | SCOPE-STATE-01, PLAN-ASSERT-01, SCOPE-STATE-02, SCOPE-STATE-03 |
 | 测试方法、计划及冻结 | 通用 / 高保证状态模型 | 模型覆盖组件重算 | 4 | MODEL-01, MODEL-02, MODEL-03, MODEL-04 |
 | 执行、取证与复用 | WCAG 2.2 / 项目回执 | 实跑浏览器及正式放行 | 1 | REUSE-LIVE-01 |

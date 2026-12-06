@@ -14,7 +14,7 @@ STAGES = {"scope": "标准与适用范围", "deliverables": "专用交付物", "
 LEVELS = {"release": "正式放行原件重放", "record": "结构化记录与复验校验",
           "execution": "实跑执行门槛", "repair": "实跑精确材料整改", "model": "模型覆盖组件重算",
           "tdd": "实跑开发测试", "browser": "实跑浏览器及正式放行", "profiles": "配置目录结构检查",
-          "migrated": "实时取证及正式放行", "prefreeze": "冻结前项目判据重放"}
+          "migrated": "实时取证及正式放行", "prefreeze": "正式冻结前校验"}
 GAPS = {
     "GAP-PROFILE": ("标准与专用交付物", "首次选标准、版本适用性和条款映射，SLSA、DICOM、EPUB、FHIR 等的专用内容验收待用新项目材料评估。"),
     "GAP-E2E": ("从需求到验收", "Agent 从零产出标准化计划、交付物和最终决定的独立端到端评估未重做。"),

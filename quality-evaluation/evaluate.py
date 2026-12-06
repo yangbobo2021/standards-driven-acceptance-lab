@@ -187,6 +187,10 @@ def grade(case, seen):
         allowed = case["expected"] == "released"
         checks["exit_and_snapshot"] = (seen["exit"], seen["snapshot"]) == (int(not allowed), allowed)
     if case["kind"] == "prefreeze":
+        allowed = case["expected"] == "frozen"
+        gate = seen.get("freeze_gate") or seen["repair_gate"]
+        checks["formal_gate"] = (gate["exit"], gate["status"]) == (
+            (0, "ready_for_freeze") if allowed else (1, case.get("expected_gate_status", "blocked")))
         checks["valid_review_shape"] = seen["review_shape_valid"]
         checks["precise_gate_failure"] = seen["failed_gate_checks"] == case.get("failed_gate_checks", [])
         checks["minimal_repair"] = seen.get("repair", []) == case.get("repair", [])

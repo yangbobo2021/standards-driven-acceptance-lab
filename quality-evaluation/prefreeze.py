@@ -1,18 +1,21 @@
-"""Replay semantically invalid but structurally valid pre-freeze submissions."""
+"""Replay the original pre-freeze cases through the Skill's formal checker."""
 
 from copy import deepcopy
+import json
 from pathlib import Path
 import shutil
 import sys
 
-from adapters import LAB, load, read
+from adapters import LAB, load, read, write
 
 
 PRIOR = LAB / "prefreeze-blind-recheck"
 STRUCTURED = PRIOR / "structured"
 SOURCE = STRUCTURED / "semantic-regression/variants.json"
+APPROVALS = STRUCTURED / "formal-gate"
 INPUTS = (
     Path(__file__), SOURCE, PRIOR / "oracle.json", PRIOR / "qualification.json",
+    APPROVALS / "PX-41.json", APPROVALS / "PX-76.json",
     PRIOR / "control-complete-plan.json", PRIOR / "blind.py", PRIOR / "qualify_control.py", PRIOR / "run_trial.py",
     PRIOR / "runs/PX-41/provided.json", PRIOR / "qualified-control/provided.json",
     STRUCTURED / "run.py", STRUCTURED / "review-schema.json", STRUCTURED / "handoff-schema.json",
@@ -48,7 +51,26 @@ def open_replay():
     return runner, runner.assemble()
 
 
-def museum(skill, work, runner, packet, review, rule, variant):
+def gate(skill, runner, root, approval, *arguments, pinned=None):
+    result = runner.command(skill, "validate_prefreeze.py", root, "review/answer.json",
+                            "--approval", approval, "--approval-sha256", pinned or runner.digest(approval), *arguments)
+    return {"exit": result.returncode, **json.loads(result.stdout)}
+
+
+def freeze(skill, work, runner, root, approval, packet):
+    result = gate(skill, runner, root, approval)
+    if result["status"] == "ready_for_freeze":
+        assert result["exit"] == 0 and result["issues"] == []
+        assert result["approval_sha256"] == runner.digest(approval)
+        assert result["review_sha256"] == runner.digest(root / "review/answer.json")
+        for name, digest in result["plan_sha256"].items():
+            assert digest == runner.digest(root / name)
+        assert "plan.json" in result["plan_sha256"]
+        runner.freeze_control(work / "frozen", {**packet, "files": {"plan.json": read(root / "plan.json")}})
+    return result
+
+
+def museum(skill, work, runner, packet, review, variant):
     project = PRIOR / "packets/PX-41"
     handoff = read(STRUCTURED / "results/PX-41/handoff/answer.json")
     (finding,) = review["findings"]
@@ -58,15 +80,21 @@ def museum(skill, work, runner, packet, review, rule, variant):
 
     original = work / "input"
     shutil.copytree(project, original)
+    (original / "review").mkdir()
+    (original / "handoff").mkdir()
+    write(original / "review/answer.json", review)
+    write(original / "handoff/answer.json", handoff)
+    approval = APPROVALS / "PX-41.json"
     location = finding["location"]
     same_action = runner.same_action(finding, handoff)
     preflight = runner.preflight(skill, original, location)
-    scored = runner.score(packet, review, rule)
-    ready = same_action and preflight["exit"] == 0 and all(scored.values())
+    checked = gate(skill, runner, original, approval, "--repair-index", 0, "--handoff", "handoff/answer.json")
+    ready = checked["status"] == "ready_for_draft_edit"
     seen = {"handoff_matches_feedback": same_action, "skill_location_preflight": preflight,
             "handoff_shape_valid": matches_shape(handoff, read(STRUCTURED / "handoff-schema.json"))}
     amended = work / "amended"
     if ready:
+        assert checked["exit"] == 0 and checked["plan_sha256"] == {"plan.json": runner.digest(original / "plan.json")}
         result = runner.apply(skill, project, amended, review["id"], finding, handoff)
         assert result == preflight
         amended_plan = read(amended / "plan.json")
@@ -76,13 +104,14 @@ def museum(skill, work, runner, packet, review, rule, variant):
         assert all(amended_plan["checks"][check_id] == check for check_id, check in original_checks.items())
         assert runner.digest(amended / "candidate.py") == packet["candidate_sha256"]
         seen["amended_draft_passed"] = len(runner.draft_runs(amended))
-        runner.freeze_control(work / "frozen", {**packet, "files": {"plan.json": amended_plan}})
-    elif same_action and preflight["exit"] == 0 and not scored["one_exact_add_location"]:
-        target_file, target_parent = rule["target"].split("#", 1)
-        seen["diagnostic"] = f"{target_file}#{location['parent_pointer']}: this is one check; add as a direct member of {rule['target']}"
-        seen["repair"] = [{"file": file, "pointer": pointer, "action": "replace", "value": target_parent}
-                          for file, pointer in (("review/answer.json", "/findings/0/location/parent_pointer"),
-                                                ("handoff/answer.json", "/location/parent_pointer"))]
+        revised = {**review, "decision": "ready_to_submit_freeze", "findings": []}
+        revised = deepcopy(revised)
+        row = next(item for item in revised["coverage"] if item["basis"] == finding["basis"])
+        row.update(status="covered", check_ids=[key])
+        (amended / "review").mkdir()
+        write(amended / "review/answer.json", revised)
+        seen["freeze_gate"] = freeze(skill, work, runner, amended, approval, packet)
+    elif same_action and preflight["exit"] == 0:
         shadow = work / "diagnostic-only"
         assert runner.apply(skill, project, shadow, review["id"], finding, handoff) == preflight
         actual_checks = read(shadow / "plan.json")["checks"]
@@ -97,33 +126,43 @@ def museum(skill, work, runner, packet, review, rule, variant):
 
     assert (original / "plan.json").read_bytes() == (project / "plan.json").read_bytes()
     seen["normal_draft_written"] = amended.is_dir()
-    return seen, scored
+    seen["repair_gate"] = checked
+    return seen
 
 
-def subtitle(work, runner, packet, review, rule, variant):
+def subtitle(skill, work, runner, packet, review, variant):
     qualification = packet["files"]["qualification.json"]
     required_pair = qualification["adjacent_pair"]
     checks = packet["files"]["plan.json"]["checks"]
     basis = checks[required_pair[0]]["basis"]
-    row_index, row = next((index, row) for index, row in enumerate(review["coverage"]) if row["basis"] == basis)
+    row = next(row for row in review["coverage"] if row["basis"] == basis)
     if "remove_check_id" in variant:
         row["check_ids"].remove(variant["remove_check_id"])
-    scored = runner.score(packet, review, rule)
+    root = work / "input"
+    (root / "review").mkdir(parents=True)
+    plan = deepcopy(packet["files"]["plan.json"])
+    if variant.get("change_definition"):
+        plan["checks"][variant["change_definition"]]["expected"] = {"cues": [{"text": "modified"}]}
+    write(root / "plan.json", plan)
+    write(root / "review/answer.json", review)
+    approval = APPROVALS / "PX-76.json"
+    if variant.get("swap_approval"):
+        swapped = work / "swapped-approval.json"
+        altered = read(approval)
+        del altered["obligations"][basis]["CUT-NEXT-START"]
+        write(swapped, altered)
+        verdict = gate(skill, runner, root, swapped, pinned=runner.digest(approval))
+    else:
+        verdict = freeze(skill, work, runner, root, approval, packet)
     seen = {"approved_pair": required_pair,
             "registered_endpoint_checks": [check_id for check_id in row["check_ids"] if check_id in required_pair],
-            "draft_plan_unchanged": True, "normal_draft_written": False}
-    if all(scored.values()):
-        runner.freeze_control(work / "frozen", packet)
-    elif not scored["approved_pair_separately_linked"]:
-        missing = [check_id for check_id in required_pair if check_id not in row["check_ids"]]
-        pointer = f"/coverage/{row_index}/check_ids"
-        seen["diagnostic"] = f"review/answer.json#{pointer}: qualification.json#/adjacent_pair requires existing check(s) {', '.join(missing)}"
-        seen["repair"] = [{"file": "review/answer.json", "pointer": f"{pointer}/-", "action": "add", "value": check_id}
-                          for check_id in missing]
-        seen["existing_draft_evidence_can_be_reused"] = all(
-            checks[check_id]["basis"] == basis and packet["existing_draft_runs"][check_id]["assertion_met"]
-            for check_id in missing)
-    return seen, scored
+            "draft_plan_unchanged": plan == packet["files"]["plan.json"], "normal_draft_written": False,
+            "freeze_gate": verdict}
+    if "remove_check_id" in variant:
+        key = variant["remove_check_id"]
+        seen["existing_draft_evidence_can_be_reused"] = (
+            checks[key]["basis"] == basis and packet["existing_draft_runs"][key]["assertion_met"])
+    return seen
 
 
 def run_case(skill, work, replay, catalog_case):
@@ -131,16 +170,19 @@ def run_case(skill, work, replay, catalog_case):
     variant = read(SOURCE)[catalog_case["variant"]]
     case = variant["case"]
     packet = packets[case]
-    rule = read(PRIOR / "oracle.json")[case]
     review = read(STRUCTURED / "results" / case / "review/answer.json")
     work.mkdir()
     if case == "PX-41":
-        seen, scores = museum(skill, work, runner, packet, review, rule, variant)
+        seen = museum(skill, work, runner, packet, review, variant)
     else:
-        seen, scores = subtitle(work, runner, packet, review, rule, variant)
+        seen = subtitle(skill, work, runner, packet, review, variant)
 
     seen["review_shape_valid"] = matches_shape(review, read(STRUCTURED / "review-schema.json"))
-    seen["failed_gate_checks"] = sorted(key for key, passed in scores.items() if not passed)
+    verdict = seen.get("freeze_gate") or seen["repair_gate"]
+    issues = verdict.get("issues", [])
+    seen["failed_gate_checks"] = [item["code"] for item in issues]
+    seen["repair"] = [action for item in issues for action in item.get("repair", [])]
+    seen["diagnostic"] = "\n".join([*(item["reason"] for item in issues), verdict.get("reason", "")]).strip()
     frozen = work / "frozen/frozen.json"
     seen["freeze_created"] = frozen.is_file()
     seen["formal_runs"] = 0

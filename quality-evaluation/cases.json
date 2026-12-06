@@ -1252,9 +1252,9 @@
       "variant": "museum_nested",
       "claim": "反馈与接手一致但误把新增检查挂到单条既有检查下",
       "expected": "blocked-before-freeze",
-      "reason": "add as a direct member of plan.json#/checks",
+      "reason": "must be registered at plan.json#/checks",
       "draft_count": 2,
-      "failed_gate_checks": ["one_exact_add_location"],
+      "failed_gate_checks": ["wrong_registration"],
       "repair": [
         {"file": "review/answer.json", "pointer": "/findings/0/location/parent_pointer", "action": "replace", "value": "/checks"},
         {"file": "handoff/answer.json", "pointer": "/location/parent_pointer", "action": "replace", "value": "/checks"}
@@ -1280,12 +1280,38 @@
       "variant": "subtitle_single",
       "claim": "共同端点漏登一条，已有十三条测试全绿仍须补齐关联",
       "expected": "blocked-before-freeze",
-      "reason": "qualification.json#/adjacent_pair requires existing check(s) CUT-NEXT-START",
+      "reason": "link approved check CUT-NEXT-START",
       "draft_count": 13,
-      "failed_gate_checks": ["approved_pair_separately_linked"],
+      "failed_gate_checks": ["missing_check_link"],
       "repair": [
         {"file": "review/answer.json", "pointer": "/coverage/2/check_ids/-", "action": "add", "value": "CUT-NEXT-START"}
       ]
+    },
+    {
+      "id": "PREFREEZE-SUBTITLE-03",
+      "stage": "plan",
+      "profile": "ISO/IEC 25051 / 字幕裁剪",
+      "kind": "prefreeze",
+      "source": "prefreeze-blind-recheck/structured/semantic-regression/variants.json",
+      "variant": "subtitle_changed_check",
+      "claim": "登记和编号齐全但修改了已批准的端点检查定义",
+      "expected": "blocked-before-freeze",
+      "reason": "restore the approved definition for CUT-NEXT-START",
+      "draft_count": 13,
+      "failed_gate_checks": ["changed_approved_check"]
+    },
+    {
+      "id": "PREFREEZE-SUBTITLE-04",
+      "stage": "plan",
+      "profile": "ISO/IEC 25051 / 字幕裁剪",
+      "kind": "prefreeze",
+      "source": "prefreeze-blind-recheck/structured/semantic-regression/variants.json",
+      "variant": "subtitle_swapped_approval",
+      "claim": "替换批准文件以删去端点条件，但可信渠道摘要仍指向原件",
+      "expected": "blocked-before-freeze",
+      "expected_gate_status": "invalid",
+      "reason": "approval digest differs",
+      "draft_count": 13
     }
   ]
 }
