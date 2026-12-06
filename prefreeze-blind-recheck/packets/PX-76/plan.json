@@ -1,0 +1,10 @@
+{
+  "phase": "draft",
+  "review_scope": "studio-offline-batch delivery",
+  "checks": {
+    "CUT-SHIFT": {"basis": "product.json#/commitments/shift_time", "request": {"clip": [100, 400], "cues": [{"bounds": [150, 220], "text": "出发"}]}, "expected": {"cues": [{"bounds": [50, 120], "text": "出发"}]}},
+    "CUT-LEFT": {"basis": "product.json#/commitments/clip_crossing", "request": {"clip": [100, 400], "cues": [{"bounds": [60, 140], "text": "开场"}]}, "expected": {"cues": [{"bounds": [0, 40], "text": "开场"}]}},
+    "CUT-END": {"basis": "operator-guide.json#/workflows/adjacent_clips/required", "request": {"clip": [100, 400], "cues": [{"bounds": [400, 450], "text": "下一段"}]}, "expected": {"cues": []}}
+  },
+  "scope_notes": "已汇总本次受理的样例，草案待冻结审核。"
+}

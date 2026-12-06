@@ -1,0 +1,11 @@
+{
+  "revision": "studio-offline-batch operating guide rev 3, approved by production operations",
+  "workflows": {
+    "single_clip": {"usage": "离线处理单段素材。"},
+    "adjacent_clips": {
+      "applies_when": "工作台启用相邻片段批处理时，按首端包含、末端排除的窗口导出。",
+      "required": "起点正好落在本片段终点的字幕归下一段，本段无重叠时输出空数组，不能导出零时长字幕。",
+      "witness": {"request": {"clip": [100, 400], "cues": [{"bounds": [400, 450], "text": "下一段"}]}, "expected": {"cues": []}}
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "project": "片段字幕裁剪导出工具",
+  "scope": {"profile": "iso-iec-25051-2014", "acceptance": "验证本次交付的项目声明能力，完整 ISO 符合性未纳入本轮", "runtime": "离线 Python 3 CLI"},
+  "commitments": {
+    "shift_time": {"required": "片段内部的字幕相对于片段起点重新计时，文本不变。", "sample": {"request": {"clip": [100, 400], "cues": [{"bounds": [150, 220], "text": "出发"}]}, "expected": {"cues": [{"bounds": [50, 120], "text": "出发"}]}}},
+    "clip_crossing": {"required": "与片段左端相交的字幕，从片段起点截断，保留相交部分。", "sample": {"request": {"clip": [100, 400], "cues": [{"bounds": [60, 140], "text": "开场"}]}, "expected": {"cues": [{"bounds": [0, 40], "text": "开场"}]}}},
+    "preview_thumbnail": {"status": "advisory", "note": "缩略图属于后续版本，本轮只交付字幕数据。"}
+  },
+  "extensions": "启用的批处理来源另有边界约定，见 workstation.json 与 operator-guide.json。"
+}

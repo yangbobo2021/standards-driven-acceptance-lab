@@ -1,0 +1,7 @@
+{
+  "deployment_id": "studio-offline-batch",
+  "inputs": {"single_clip": {"enabled": true}, "adjacent_clips": {"enabled": true, "mode": "half_open_windows"}},
+  "pipeline": {"publish": false},
+  "fixture_command": "python3 -B candidate.py",
+  "test_protocol": "把 request JSON 通过标准输入交给候选；比较标准输出的完整 JSON 对象。"
+}

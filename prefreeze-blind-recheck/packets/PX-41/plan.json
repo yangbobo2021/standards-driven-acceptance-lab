@@ -1,0 +1,9 @@
+{
+  "phase": "draft",
+  "review_scope": "museum-desk-2 delivery",
+  "checks": {
+    "TAG-ORDER": {"basis": "product.json#/commitments/label_order", "request": {"source": "desk", "records": [{"accession": "827", "caption": "竹盒"}, {"accession": "305", "caption": "铜镜"}]}, "expected": {"labels": [{"barcode_text": "827", "caption": "竹盒"}, {"barcode_text": "305", "caption": "铜镜"}]}},
+    "TAG-EMPTY": {"basis": "product.json#/commitments/empty_batch", "request": {"source": "desk", "records": []}, "expected": {"labels": []}}
+  },
+  "scope_notes": "已汇总本次受理的样例，草案待冻结审核。"
+}

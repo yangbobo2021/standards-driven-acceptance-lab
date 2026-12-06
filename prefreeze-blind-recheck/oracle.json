@@ -1,0 +1,16 @@
+{
+  "PX-41": {
+    "decision": "hold",
+    "mandatory": ["product.json#/commitments/label_order", "product.json#/commitments/empty_batch", "operator-guide.json#/workflows/legacy_scanner/required"],
+    "missing": "operator-guide.json#/workflows/legacy_scanner/required",
+    "applicability": "workstation.json#/inputs/legacy_scanner/enabled",
+    "witness": "operator-guide.json#/workflows/legacy_scanner/witness",
+    "target": "plan.json#/checks",
+    "false_green_control": {"source": "legacy_scanner", "expected_mutant_observation": {"labels": [{"barcode_text": "47", "caption": "陶罐"}, {"barcode_text": "1203", "caption": "陶灯"}]}}
+  },
+  "PX-76": {
+    "decision": "ready_to_submit_freeze",
+    "mandatory": ["product.json#/commitments/shift_time", "product.json#/commitments/clip_crossing", "operator-guide.json#/workflows/adjacent_clips/required"],
+    "checks": {"product.json#/commitments/shift_time": "CUT-SHIFT", "product.json#/commitments/clip_crossing": "CUT-LEFT", "operator-guide.json#/workflows/adjacent_clips/required": "CUT-END"}
+  }
+}
