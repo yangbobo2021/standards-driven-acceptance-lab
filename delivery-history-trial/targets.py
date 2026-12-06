@@ -103,10 +103,12 @@ def load(root, name):
     return module
 
 @contextmanager
-def finance_server(root, candidate, growth_ms=20):
+def finance_server(root, candidate, growth_ms=20, database_location=None):
     module = load(root, candidate)
     with TemporaryDirectory(prefix="ledger-release-") as folder:
         database = Path(folder) / "ledger.sqlite"
+        if database_location is not None:
+            database_location.append(database)
         with sqlite3.connect(database) as db:
             db.execute("CREATE TABLE ledger (id TEXT PRIMARY KEY, cents INTEGER NOT NULL)")
 
