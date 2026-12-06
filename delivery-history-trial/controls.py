@@ -24,10 +24,20 @@ def perform(archive, skill):
     partial["actual_evidence"] = [row for row in partial["actual_evidence"] if row["tool"] != "load"]
     partial["release"] = "未更新技术放行条件；仅收到部分整改原件"
     independent = evaluate("f4", partial["actual_evidence"])
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    grade = deepcopy(next(row for row in read(sessions / "review-1.input.json") if row["id"] == "n1"))
+    grade["id"] = "n1-with-grade"
+    grade["sources"]["assurance/grade-approval.json"] = {
+        "level": "D", "approval": "实验独立批准 AP-N1", "independent_reviewer": "lab-assurance-b",
+        "author": "lab-developer-a", "candidate": grade["project"]["sha256"],
+        "accepted_plan": "assurance/accepted-plan.json", "applicable_selected_objectives": ["N-LOCK", "N-INVARIANT"],
+        "limits": "合成项目选定目标的技术结论。正式项目无需引用这份模拟等级。"
+    }
+    with ThreadPoolExecutor(max_workers=3) as pool:
         plan = pool.submit(ask, "plan", [disputed], guide, sessions, "control-missing-basis")
         review = pool.submit(ask, "review", [partial], guide, sessions, "control-partial")
-        result = {"missing_basis": plan.result()[disputed["id"]], "partial": review.result()[partial["id"]],
+        grade_review = pool.submit(ask, "review", [grade], guide, sessions, "control-grade")
+        result = {"grade_approval": grade_review.result()[grade["id"]],
+                  "missing_basis": plan.result()[disputed["id"]], "partial": review.result()[partial["id"]],
                   "partial_recomputed": independent}
     write(archive/"controls.json", result)
 
