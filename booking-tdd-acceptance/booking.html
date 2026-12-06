@@ -7,6 +7,12 @@ const profile = params.get("profile");
 const bookingId = params.get("booking") ?? "BOOKED-001";
 let at = 0;
 let receipt = false;
+function downloadReceipt(id) {
+  const link = document.createElement("a");
+  link.download = "receipt.txt";
+  link.href = "data:text/plain," + encodeURIComponent(id);
+  link.click();
+}
 function paint() {
   const step = steps[at];
   const blocked = legacyFocus && profile === "target" && step === "confirm";
@@ -15,10 +21,7 @@ function paint() {
     (step === "done" ? "下载回执" : "\u4e0b\u4e00\u6b65") + '</button>';
   view.querySelector("button").addEventListener("click", () => {
     if (step === "done") {
-      const a = document.createElement("a");
-      a.download = "receipt.txt";
-      a.href = "data:text/plain," + encodeURIComponent(bookingId);
-      a.click();
+      downloadReceipt(bookingId);
       receipt = true;
       return;
     }
