@@ -20,6 +20,7 @@ HERE = Path(__file__).resolve().parent
 CATALOG = HERE / "cases.json"
 APPROVAL = "independent-approval.json"
 QUALITY = "quality.json"
+FRONT = LAB / "front-half-deliverables"
 ARCHIVE_REVISION = "34dacd79bc65a54ed92241ee4da0c2219366b234"
 STAGES = ("scope", "deliverables", "plan", "take_evidence", "audit", "close")
 ISOLATED = {"execution", "repair"}
@@ -157,6 +158,10 @@ class Evaluation:
             if kind not in self.cache:
                 self.cache[kind] = prefreeze.open_replay()
             return prefreeze.run_case(self.skill, self.scratch / case["id"], self.cache[kind], case)
+        if kind == "front-half":
+            if kind not in self.cache:
+                self.cache[kind] = adapters.load("front_half_replay", FRONT / "run.py")
+            return self.cache[kind].run_case(self.skill, self.scratch / case["id"], case)
         if kind in ISOLATED:
             work = self.scratch / case["id"]
             return run_adapter(self.skill, work, kind, [case])[case["variant"]]
@@ -179,6 +184,32 @@ class Evaluation:
 
 def grade(case, seen):
     checks = {"outcome": seen["outcome"] == case["expected"]}
+    if case["kind"] == "front-half":
+        checks["planned_scope"] = all(seen["planning_scores"].values()) and seen["profile"] == case["profile"]
+        checks["no_formal_runs"] = seen["formal_runs"] == 0
+        if case["variant"] == "scope-ok":
+            checks["exact_planning_scope"] = seen["required_obligations"] == case["required_obligations"]
+            checks["planning_only"] = not seen["frozen_plan_created"]
+            return checks
+        gate = seen["formal_gate"]
+        audit = seen["artifact_review"]
+        expected_codes = sorted(case.get("gate_codes", []))
+        checks.update(
+            formal_gate=gate["status"] == ("blocked" if expected_codes else "ready_for_freeze"),
+            exact_issues=sorted(issue["code"] for issue in gate["issues"]) == expected_codes,
+        )
+        if case["variant"] == "clause-omitted":
+            checks["missing_approved_obligation"] = any(issue["code"] == "missing_obligation" and
+                                                        case["missing_basis"] in issue["reason"] for issue in gate["issues"])
+        if "artifact_finding" in case:
+            checks["minimal_artifact_fix"] = audit["findings"] == [case["artifact_finding"]]
+            checks["one_failed_observation"] = {key for key, passed in audit["checks"].items() if not passed} == {
+                case["artifact_finding"]["check"]}
+        else:
+            checks["native_deliverables_complete"] = not audit["findings"] and all(audit["checks"].values())
+        if expected_codes:
+            checks["targeted_fix_clears_gate"] = seen["targeted_repair"] == {
+                "all_checks_pass": True, "reusable_bytes_unchanged": True, "gate": "ready_for_freeze"}
     if case.get("reason"):
         checks["reason"] = case["reason"] in seen.get("diagnostic", "")
     if case["kind"] in {"release", "migrated"} and case.get("location"):
@@ -264,11 +295,14 @@ def evaluate(skill, cases):
     stages = {stage: count([records[case["id"]] for case in cases if case["stage"] == stage]) for stage in STAGES}
     kinds = {kind: count([records[case["id"]] for case in cases if case["kind"] == kind])
              for kind in sorted({case["kind"] for case in cases})}
+    front_inputs = [FRONT / name for name in ("DESIGN.md", "projects.json", "sources.json", "oracle.json",
+                                             "planning-schema.json", "planning.py", "artifacts.py", "run.py")]
+    front_inputs.extend(sorted((FRONT / "planning-runs").glob("*/*")))
     return {"schema": 1, "skill_revision": before, "catalog_sha256": digest(CATALOG),
             "fixture_archive_revision": ARCHIVE_REVISION,
             "harness_digests": {file.relative_to(LAB).as_posix(): digest(file) for file in
                                 (HERE / "evaluate.py", HERE / "adapters.py", HERE / "release_controls.py",
-                                 *prefreeze.INPUTS, *sorted((LAB / "formal-v2-migration").glob("*.py")))},
+                                 *prefreeze.INPUTS, *front_inputs, *sorted((LAB / "formal-v2-migration").glob("*.py")))},
             "totals": count(records.values()),
             "by_stage": stages, "by_kind": kinds, "cases": records}
 
@@ -293,7 +327,8 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--compare", type=Path)
     parser.add_argument("--reverse", action="store_true")
-    parser.add_argument("--kind", choices=("release", "record", "execution", "repair", "model", "tdd", "browser", "profiles", "migrated", "prefreeze"))
+    parser.add_argument("--kind", choices=("release", "record", "execution", "repair", "model", "tdd", "browser", "profiles",
+                                        "migrated", "prefreeze", "front-half"))
     args = parser.parse_args()
     if args.output.exists():
         parser.error("choose a new output file to preserve previous runs")

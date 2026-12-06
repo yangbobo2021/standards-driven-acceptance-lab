@@ -1,0 +1,36 @@
+{
+  "project": "canal-handbook",
+  "profile": "epub-a11y-1.1-discoverability",
+  "selection_reason": "客户确认采用 W3C 2024 年发布的 EPUB Accessibility 1.1。本轮声明范围限于 EPUB 交付渠道中成品的 §2.2–2.3 可发现性元数据。§3 合规和 WCAG 等级声明均在本轮范围之外，网页宣传页另行验收。",
+  "applicability": [
+    {
+      "basis": "epub-2.2-metadata",
+      "status": "required",
+      "reason": "实际生效的 EPUB 包文档必须包含 accessMode、accessibilityFeature 和 accessibilityHazard，且字段值须与正文、目录、媒体及已知内容风险相符。"
+    },
+    {
+      "basis": "epub-2.2-advice",
+      "status": "recommended",
+      "reason": "标准建议提供 accessibilitySummary 和 accessModeSufficient。客户依据 OPS-7 决定本轮省略这两项，记录该决定即可。"
+    },
+    {
+      "basis": "epub-2.3-links",
+      "status": "optional",
+      "reason": "渠道可提供或链接 catalog.json 作为补充书目记录。采用时保留链接和记录的位置，三项必需元数据仍须位于成品的实际包文档中。"
+    },
+    {
+      "basis": "epub-3-claim",
+      "status": "outside_scope",
+      "reason": "客户明确将声明限定于可发现性元数据，未委托 §3 的出版物可访问性符合性评价。"
+    }
+  ],
+  "deliverables": [
+    {
+      "path": "canal-handbook.epub",
+      "format": "EPUB 3 原生 .epub ZIP 容器。包文档为 XML，预期内部路径为 BOOK/contents.opf。三项必需属性通过 OPF metadata 下的 EPUB 3 meta 元素表达。",
+      "produce": "由出版人员根据正文、独立目录页、纯文字媒体构成和项目风险核对结果确定元数据值。在 EPUB 制作工具或 OPF 源文件中写入 schema:accessMode、schema:accessibilityFeature 和 schema:accessibilityHazard，再导出并通过约定的 EPUB 渠道发布 canal-handbook.epub。",
+      "review": "取得消费者渠道的成品或可验证等价的副本，从 META-INF/container.xml 定位生效的包文档并核对其路径。解析 OPF XML，确认三项属性均在其 metadata 中按 EPUB 3 正确表达，并逐项对照实际正文、目录至正文的链接、媒体内容和风险核对记录。确认字段缺失、位置错误或内容不符时判为失败。无法取得成品或确认来源时判为证据不足。"
+    }
+  ],
+  "evidence_plan": "本次仅规划。后续在 review/deliverables.md 或项目已有等价记录中登记标准版本、声明范围、发布渠道、候选标识和检查判据，并在取证前批准和冻结。送审时索引消费者渠道的取得记录、成品路径或摘要、实际 OPF 路径、三项属性的 XML 定位与解析结果，以及正文、目录链接、媒体和风险核对原件。若项目采用 SHA-256 标识候选，保留成品字节校验结果。记录 OPS-7 对两项建议字段的省略决定。若渠道提供 catalog.json，将其及采用时的 OPF 链接作为可选补件留存。独立审查核对证据与实际发布成品的对应关系，按内部路径及属性定位缺口，并记录放行人和放行依据。必验缺口关闭前阻断本轮可发现性声明的放行。"
+}

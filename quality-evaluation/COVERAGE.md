@@ -5,6 +5,10 @@
 | 阶段 | 标准或样例 | 验证层级 | 用例数 | 用例编号 |
 | --- | --- | --- | --- | --- |
 | 标准与适用范围 | WCAG 2.2 / 项目回执 | 正式放行原件重放 | 2 | SCOPE-OBLIGATION-01, SCOPE-APPROVAL-01 |
+| 标准与适用范围 | epub-a11y-1.1-discoverability | 规划答复重放、原生交付物实跑及冻结前校验 | 2 | FRONT-EPUB-01, FRONT-EPUB-02 |
+| 标准与适用范围 | slsa-1.2-build-l1 | 规划答复重放、原生交付物实跑及冻结前校验 | 2 | FRONT-SLSA-01, FRONT-SLSA-02 |
+| 专用交付物 | epub-a11y-1.1-discoverability | 规划答复重放、原生交付物实跑及冻结前校验 | 2 | FRONT-EPUB-03, FRONT-EPUB-04 |
+| 专用交付物 | slsa-1.2-build-l1 | 规划答复重放、原生交付物实跑及冻结前校验 | 2 | FRONT-SLSA-03, FRONT-SLSA-04 |
 | 专用交付物 | 主仓库配置目录 | 配置目录结构检查 | 1 | PROFILE-INDEX-01 |
 | 测试方法、计划及冻结 | ISO/IEC 25051 / 字幕裁剪 | 正式冻结前校验 | 4 | PREFREEZE-SUBTITLE-01, PREFREEZE-SUBTITLE-02, PREFREEZE-SUBTITLE-03, PREFREEZE-SUBTITLE-04 |
 | 测试方法、计划及冻结 | ISO/IEC 25051 / 馆藏标签 | 正式冻结前校验 | 2 | PREFREEZE-MUSEUM-01, PREFREEZE-MUSEUM-02 |
@@ -31,7 +35,7 @@
 
 | 缺口 | 能力 | 待评估内容 |
 | --- | --- | --- |
-| GAP-PROFILE | 标准与专用交付物 | 首次选标准、版本适用性和条款映射，SLSA、DICOM、EPUB、FHIR 等的专用内容验收待用新项目材料评估。 |
+| GAP-PROFILE | 标准与专用交付物 | EPUB、SLSA 已纳入两份新项目的规划及原生交付物回归。版本冲突、开放式选标、DICOM、FHIR 等的专用内容仍待补。 |
 | GAP-E2E | 从需求到验收 | Agent 从零产出标准化计划、交付物和最终决定的独立端到端评估未重做。 |
 | GAP-METHOD | 选法及换方法 | 给定证据缺口时选择形式化证明、性能实测或人工观察，求解超时后的换法，以及发现漏计划义务待复测。 |
 | GAP-REVIEW | 开放式证据审查 | 未登记的关键状态、矛盾原件和证据推导不足能否在新盲卷发现，整改说明能否让新接手者一次补对。 |
