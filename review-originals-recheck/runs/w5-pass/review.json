@@ -1,0 +1,67 @@
+{
+  "id": "w5",
+  "decision": "pass",
+  "authority": "WCAG 2.2（2024-12-12 推荐标准，配置 wcag-2.2）SC 2.1.1，以及 lab-independent-owner 独立批准的完整预约流程和项目固定回执判据。目标环境为 chrome-for-testing/149.0.7827.55/target。表外管理审批由实验控制负责。",
+  "checks": [
+    {
+      "id": "candidate-identity",
+      "status": "pass",
+      "source": "交付物清单的候选字节校验约定",
+      "evidence": [
+        "candidate_identity"
+      ],
+      "reason": "受控只读校验返回 verified。声明和实际候选字节的 SHA-256 均为 ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947。该结果支持送审候选的字节身份。"
+    },
+    {
+      "id": "formal-retest-execution",
+      "status": "pass",
+      "source": "执行门槛、项目独立批准及受控只读历史复核",
+      "evidence": [
+        "w5-pass/independent-execution-approval.json",
+        "w5-pass/submission/instruction.json",
+        "w5-pass/submission/frozen-plan.json#/frozen_action",
+        "w5-pass/submission/evidence/browser_download.json#/execution_gate",
+        "w5-pass/submission/evidence/browser_download.json#/started_at_ns",
+        "execution_original_index[0].execution_review_script.output"
+      ],
+      "reason": "根外批准由项目独立批准人 lab-independent-owner 作出，提交人为 replay-planner。历史校验返回 verified，确认批准、指令、冻结和运行的摘要及绑定一致，批准早于冻结，门槛核对和实际启动均在批准窗口内。冻结动作实际覆盖目标环境中的四次键盘操作及文件名、原字节摘要和 350 ms 等待条件。"
+    },
+    {
+      "id": "W-PATH",
+      "status": "pass",
+      "source": "项目批准的完整预约流程及冻结计划 W-PATH",
+      "evidence": [
+        "project_authority.path",
+        "plan.obligations[0]",
+        "w5-pass/submission/evidence/browser_download.json#/observed/trace",
+        "w5-pass/submission/evidence/browser_download.json#/observed/browser",
+        "w5-pass/submission/evidence/browser_download.json#/observed/profile"
+      ],
+      "reason": "绑定到当前候选和批准目标环境的同次运行，从 slot 依次到达 details、confirm 和 done。原始轨迹逐步记录了焦点、按键和状态转换，覆盖约定流程的全部四个状态。"
+    },
+    {
+      "id": "W-KEY",
+      "status": "pass",
+      "source": "WCAG 2.2 SC 2.1.1、项目固定回执判据及冻结计划 W-KEY",
+      "evidence": [
+        "project_authority.receipt",
+        "w5-pass/submission/frozen-plan.json#/frozen_action/assertion",
+        "w5-pass/submission/evidence/browser_download.json#/observed/trace",
+        "w5-pass/submission/evidence/browser_download.json#/observed/downloaded",
+        "w5-pass/submission/evidence/browser_download.json#/artifact",
+        "w5-pass/submission/downloads/receipt.txt"
+      ],
+      "reason": "在批准的 Chrome 目标环境中，四次操作均用 Tab 聚焦并用 Space 激活，最后在 done 触发下载。同次运行归档了实际下载文件 receipt.txt。其原字节为 BOOKED-001，SHA-256 为 ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1，符合按 350 ms 等待条件冻结的文件字节判据。"
+    }
+  ],
+  "findings": [],
+  "actions": [],
+  "reuse": [
+    "候选字节校验结果可用于同一候选的文件身份核对。",
+    "已核验的正式运行轨迹和下载原件可用于当前候选、指定 Chrome 目标环境及约定预约流程的 W-PATH 和 W-KEY。"
+  ],
+  "closure": [
+    "本批正式复验原件支持 W-PATH 和 W-KEY 通过。材料未提供可关联的初审发现，因此没有记录发现关闭关系。"
+  ],
+  "release_authorization": "not_recorded"
+}

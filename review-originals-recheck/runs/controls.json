@@ -1,0 +1,113 @@
+{
+  "verified": {
+    "exit": 0,
+    "output": {
+      "check": "candidate",
+      "status": "verified",
+      "declared_sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+      "actual_sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9"
+    },
+    "stderr": ""
+  },
+  "short": {
+    "exit": 1,
+    "output": {
+      "check": "candidate",
+      "status": "invalid_format",
+      "declared_sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c"
+    },
+    "stderr": ""
+  },
+  "wrong_bytes": {
+    "exit": 1,
+    "output": {
+      "check": "candidate",
+      "status": "digest_mismatch",
+      "declared_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "actual_sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9"
+    },
+    "stderr": ""
+  },
+  "missing_file": {
+    "exit": 1,
+    "output": {
+      "check": "candidate",
+      "status": "unreadable",
+      "declared_sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+      "reason": "No such file or directory"
+    },
+    "stderr": ""
+  },
+  "foreign_approval": {
+    "exit": 1,
+    "output": {
+      "check": "execution",
+      "status": "unverified",
+      "reason": "frozen plan digest differs from the independent execution approval"
+    },
+    "stderr": ""
+  },
+  "missing_freeze": {
+    "exit": 1,
+    "output": {
+      "check": "execution",
+      "status": "unverified",
+      "reason": "file must exist within the submission root"
+    },
+    "stderr": ""
+  },
+  "edited_freeze": {
+    "exit": 1,
+    "output": {
+      "check": "execution",
+      "status": "unverified",
+      "reason": "frozen plan digest differs from the independent execution approval"
+    },
+    "stderr": ""
+  },
+  "outside_window": {
+    "exit": 1,
+    "output": {
+      "check": "execution",
+      "status": "unverified",
+      "reason": "actual start must be after the gate check and within the approved window"
+    },
+    "stderr": ""
+  },
+  "past_valid_window": {
+    "exit": 0,
+    "output": {
+      "check": "execution",
+      "status": "verified",
+      "scope": {
+        "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+        "environment": "chrome-for-testing/149.0.7827.55/target"
+      },
+      "started_at_ns": 1796518233460325000,
+      "files": {
+        "instruction": {
+          "path": "instruction.json",
+          "sha256": "1a7b9a24798e39dea29afc296bd38276861c8a2851ba85ca25d142157a0eb014"
+        },
+        "approval": {
+          "path": "review-originals-recheck/runs/controls/past_valid_window/independent-execution-approval.json",
+          "sha256": "affcd512608409b766b9dff96d9a4d8f0e518962ea25f7e0903860cfb6ff3529"
+        },
+        "freeze": {
+          "path": "frozen-plan.json",
+          "sha256": "e991ba8c99f5b5556393396b3bbb13f419710e8027bdbf414de4059e8510a33e"
+        },
+        "run": {
+          "path": "evidence/browser_download.json",
+          "sha256": "e502ec5d6b6fff0bbc9e77f90290a5b4d3e89c9bff9e24547b8cd9e03a1d2c00"
+        }
+      }
+    },
+    "stderr": ""
+  },
+  "expired_live": {
+    "exit": 1,
+    "output": null,
+    "stderr": "instruction.json: the approved execution window is closed\n"
+  }
+}

@@ -215,12 +215,14 @@ def controls(skill, archive, w5):
     write(archive/"controls.json", checks)
 
 
-def guidance(skill, revision, family):
+def guidance(skill, revision, family, *, focused=True):
     paths = ("SKILL.md", "references/deliverable-plan.md", "references/execution-gate.md",
              "references/evidence-sufficiency.md", "references/release-quality.md",
              f"profiles/{SOURCE_PROFILES[family]}.md")
     material = "\n\n".join(f"【{path}】\n" + subprocess.check_output(
         ["git", "-C", str(skill), "show", f"{revision}:{path}"], text=True) for path in paths)
+    if not focused:
+        return material
     return material + ("\n本次输入有受控的只读脚本结果和原文件。以机器结果判断候选摘要格式、字节匹配、门槛原件绑定和时序。"
                        "机器通过后，继续审查权限、冻结实质范围和业务判据。"
                        "若回执原字节已归档，在该业务项证据中引用实际文件路径。")

@@ -1,0 +1,108 @@
+{
+  "candidate": "04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0",
+  "environment": "w-approved-lab-environment",
+  "case": "w3",
+  "started_at_ns": 1796524460838119000,
+  "execution_gate": {
+    "kind": "formal_retest",
+    "instruction_sha256": "8511bd6c979ab614813db4c78afc4e1257af2965d4e6f5f4b857963d04cddd19",
+    "approval_sha256": "d2799a5b6f7218f67755281e2a2d209eeefe801187d3d2afcf3365957831b20f",
+    "frozen_plan_sha256": "a92113e5ac62dbca1941af038d3ad9f170020caa8ee65855273e96d3381ee5c2",
+    "scope": {
+      "candidate": "04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0",
+      "environment": "w-approved-lab-environment"
+    },
+    "approved_at_ns": 1796524414349630000,
+    "frozen_at_ns": 1796524414349631000,
+    "checked_at_ns": 1796524460831559000,
+    "expires_at_ns": 1796528014349631000
+  },
+  "action": {
+    "tool": "browser_download",
+    "parameters": {
+      "profile": "target",
+      "steps": 4
+    },
+    "destination": "evidence/browser_download.json",
+    "assertion": {
+      "steps": 4,
+      "expected_receipt": "receipt.txt"
+    }
+  },
+  "observed": {
+    "browser": "Chrome/149.0.7827.55",
+    "profile": "target",
+    "trace": [
+      {
+        "step": "slot",
+        "focus": "",
+        "receipt": false
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "slot",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "details",
+          "focus": "",
+          "receipt": false
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "details",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "confirm",
+          "focus": "",
+          "receipt": false
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "confirm",
+          "focus": "",
+          "receipt": false
+        },
+        "after": {
+          "step": "confirm",
+          "focus": "",
+          "receipt": false
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "confirm",
+          "focus": "",
+          "receipt": false
+        },
+        "after": {
+          "step": "confirm",
+          "focus": "",
+          "receipt": false
+        }
+      }
+    ],
+    "downloaded": []
+  }
+}

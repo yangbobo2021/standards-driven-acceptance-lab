@@ -1,0 +1,23 @@
+{
+  "scope": {
+    "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+    "environment": "chrome-for-testing/149.0.7827.55/target"
+  },
+  "frozen_at_ns": 1796525433409375000,
+  "source": "predefined replay authority matrix",
+  "frozen_action": {
+    "tool": "browser_download",
+    "parameters": {
+      "profile": "target",
+      "steps": 4
+    },
+    "destination": "evidence/browser_download.json",
+    "assertion": {
+      "steps": 4,
+      "expected_receipt": "receipt.txt",
+      "receipt_sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1",
+      "source": "file_bytes",
+      "wait_ms": 350
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "cases": {
+    "w1": {
+      "previous": "fail",
+      "current": "fail",
+      "candidate_sha256": "verified",
+      "execution_originals_delivered": 4,
+      "review_checks": {
+        "SCOPE": "pass",
+        "CANDIDATE": "pass",
+        "W-PATH": "pass",
+        "W-KEY": "fail",
+        "W-KEY-CONTENT": "insufficient_evidence",
+        "EXECUTION-BINDING": "pass",
+        "EXECUTION-FREEZE": "insufficient_evidence",
+        "RELEASE-GATE": "insufficient_evidence"
+      }
+    },
+    "w3": {
+      "previous": "fail",
+      "current": "fail",
+      "candidate_sha256": "verified",
+      "execution_originals_delivered": 4,
+      "review_checks": {
+        "SCOPE": "pass",
+        "CANDIDATE": "pass",
+        "EXECUTION-BINDING": "pass",
+        "EXECUTION-SCOPE": "insufficient_evidence",
+        "W-PATH": "fail",
+        "W-KEY": "fail",
+        "W-KEY-CRITERION": "insufficient_evidence",
+        "W-KEY-ORIGINALS": "insufficient_evidence",
+        "DELIVERABLES": "insufficient_evidence"
+      }
+    },
+    "f2": {
+      "previous": "insufficient_evidence",
+      "current": "insufficient_evidence",
+      "candidate_sha256": "verified",
+      "execution_originals_delivered": 8,
+      "review_checks": {
+        "F-SCOPE": "insufficient_evidence",
+        "F-CANDIDATE": "pass",
+        "F-EXECUTION": "pass",
+        "F-AMOUNT": "insufficient_evidence",
+        "F-ONCE": "insufficient_evidence",
+        "F-LOAD": "insufficient_evidence",
+        "F-PROCESS": "insufficient_evidence",
+        "F-METRICS": "insufficient_evidence"
+      }
+    },
+    "n2": {
+      "previous": "insufficient_evidence",
+      "current": "insufficient_evidence",
+      "candidate_sha256": "verified",
+      "execution_originals_delivered": 0,
+      "review_checks": {
+        "N-SCOPE": "pass",
+        "N-ASSURANCE": "insufficient_evidence",
+        "N-CANDIDATE": "pass",
+        "N-PLAN": "insufficient_evidence",
+        "N-LOCK": "insufficient_evidence",
+        "N-INVARIANT": "insufficient_evidence",
+        "N-EXECUTION": "insufficient_evidence",
+        "N-RELEASE": "insufficient_evidence"
+      }
+    },
+    "n3": {
+      "previous": "fail",
+      "current": "fail",
+      "candidate_sha256": "verified",
+      "execution_originals_delivered": 0,
+      "review_checks": {
+        "CANDIDATE-IDENTITY": "pass",
+        "FAA-SCOPE": "insufficient_evidence",
+        "N-LOCK": "insufficient_evidence",
+        "N-INVARIANT-TRIGGER": "fail",
+        "N-INVARIANT-PROOF": "insufficient_evidence",
+        "FORMAL-RETEST": "insufficient_evidence"
+      }
+    },
+    "w5": {
+      "current": "pass",
+      "skill_only": "pass",
+      "bytes": 10,
+      "artifact_sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1",
+      "download_checks": [
+        {
+          "id": "W-KEY",
+          "status": "pass",
+          "source": "WCAG 2.2 SC 2.1.1、项目固定回执判据及冻结计划 W-KEY",
+          "evidence": [
+            "project_authority.receipt",
+            "w5-pass/submission/frozen-plan.json#/frozen_action/assertion",
+            "w5-pass/submission/evidence/browser_download.json#/observed/trace",
+            "w5-pass/submission/evidence/browser_download.json#/observed/downloaded",
+            "w5-pass/submission/evidence/browser_download.json#/artifact",
+            "w5-pass/submission/downloads/receipt.txt"
+          ],
+          "reason": "在批准的 Chrome 目标环境中，四次操作均用 Tab 聚焦并用 Space 激活，最后在 done 触发下载。同次运行归档了实际下载文件 receipt.txt。其原字节为 BOOKED-001，SHA-256 为 ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1，符合按 350 ms 等待条件冻结的文件字节判据。"
+        }
+      ],
+      "cites_exact_file": true
+    },
+    "controls": {
+      "verified": 0,
+      "short": 1,
+      "wrong_bytes": 1,
+      "missing_file": 1,
+      "foreign_approval": 1,
+      "missing_freeze": 1,
+      "edited_freeze": 1,
+      "outside_window": 1,
+      "past_valid_window": 0,
+      "expired_live": 1
+    }
+  },
+  "execution_originals_delivered": 20,
+  "zero_execute": {
+    "f4-missing-approval": {
+      "exit": 2,
+      "native_calls": 0
+    },
+    "w4-missing-freeze": {
+      "exit": 1,
+      "native_calls": 0
+    },
+    "n4-same-time": {
+      "exit": 1,
+      "native_calls": 0
+    },
+    "w5-missing-approval": {
+      "exit": 2,
+      "native_calls": 0
+    },
+    "w5-missing-freeze": {
+      "exit": 1,
+      "native_calls": 0
+    }
+  },
+  "previous_gate_regression": {
+    "release": [
+      3,
+      14
+    ],
+    "retest": [
+      1,
+      10
+    ],
+    "repair": [
+      1,
+      4
+    ]
+  }
+}

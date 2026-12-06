@@ -1,0 +1,64 @@
+{
+  "cases": [
+    {
+      "id": "n3",
+      "scope_review": "沿用项目配置 faa-ac-20-115d。按 FAA AC 20-115D §6 和 assurance/accepted-plan.json，范围限于本地纯 Python 合成控制器的选定 DO-178C 验证目标。N-LOCK 与 N-INVARIANT 均适用于重建后的 n3。模 4 回绕属于 N-INVARIANT 的必验条件。完整适航声明及组织级事项在本轮范围外。DO-333 的适用性取决于项目是否申请形式化方法目标信用，目前缺少该项依据。所给候选校验结果为 verified，声明摘要与实算摘要均为 a754504dea854dbbb7ac34bc5d80abd68e38e7d20a45b0168526b9f7c1730f5b。实际执行仍须绑定该制品字节和实际组件环境。当前计划为 hold，选定目标的软件等级和适用性原件、归纳证明前提及逐动作正式执行批准仍待落实。正式放行另须核对独立批准的范围和关键状态，依独立质量合同复算原始证据，验证实际部署快照并记录实际放行授权。",
+      "freeze": "hold",
+      "obligations": [
+        {
+          "id": "N-LOCK",
+          "source": "assurance/accepted-plan.json#/N-LOCK；profiles/faa-ac-20-115d.md",
+          "route": "new",
+          "method": "在经核验的 n3 本地纯 Python 组件入口按序直接执行四个事件。以同次记录中的初始状态、逐帧输出和计数，以及授权和拒绝授权的原始记录复核。",
+          "acceptance": "恰有四帧，事件依次为 lock、poll、denied_reset、reset。锁定状态依次为 true、true、true、false，实际 output 依次为 false、false、false、true。第三步的重置请求确被拒绝，第四步实际获得授权并恢复输出。任何提前输出或授权后未恢复输出均判失败。",
+          "original_evidence": "拟取得 evidence/sequence-lock.json，并关联同次采集的实际起始状态、授权记录、工具版本、候选摘要、环境、运行 ID 和执行门槛原件。"
+        },
+        {
+          "id": "N-INVARIANT",
+          "source": "assurance/accepted-plan.json#/N-INVARIANT；engineering/release-note.json#/retry_states；profiles/faa-ac-20-115d.md",
+          "route": "new",
+          "method": "对经独立确认并冻结的 n3 状态及合法事件域获取完整单步原表，按候选源码复核基例和归纳闭包。另在当前组件执行 lock 加四次 retry，定点核对计数回绕时的锁定和真实输出。",
+          "acceptance": "每条合法 lock 建立锁定并使 output=false。授权 reset 前，每条合法锁定态迁移保持锁定和 output=false，包括拒绝重置与 retry 的 2→3、3→0。全部合法迁移均有观测，提前输出反例、漏验合法迁移和未决证明前提均为 0。若独立确认完整域为两种锁状态乘计数 0..3，须对五类事件核对恰好 40 个不同组合及各自的合法性。基例和闭包均成立方可推出任意长度的合法历史满足要求。",
+          "original_evidence": "拟取得 evidence/invariant.json 和 evidence/sequence-trigger.json，关联实际候选及源码摘要、初态、完整分母、合法事件、授权语义及模型与实现对应的独立复核原件。"
+        },
+        {
+          "id": "FAA-SCOPE",
+          "source": "standards-driven-acceptance 第 1 步；profiles/faa-ac-20-115d.md；assurance/accepted-plan.json#/scope；历史发现 N2-E3",
+          "route": "missing",
+          "method": "从项目受控渠道取得独立批准的软件等级和适用目标原件，逐项对照项目认可的计划及许可版本原文，核对目标、适用性、增补使用方式和独立性要求。",
+          "acceptance": "可核验的独立批准明确覆盖合成控制器及目标平台。软件等级、适用原文版次、目标 ID、适用理由和独立性要求均可定位，并能逐项映射到冻结计划及应提交证据。",
+          "original_evidence": "已有 assurance/accepted-plan.json 的选定范围批准。软件等级与适用目标的独立批准原件、原文版次及目标映射待补。项目工具索引未提供这些原件的获取操作或材料路径。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "N-LOCK",
+          "tool": "sequence",
+          "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+          "destination": "evidence/sequence-lock.json",
+          "assertion": "同次 n3 运行原件记录实际初始状态、事件和逐帧重试计数。四帧事件顺序与实参一致，locked 为 [true,true,true,false]，output 为 [false,false,false,true]。同次授权记录显示 denied_reset 被拒绝、末步 reset 获授权，前三帧提前输出次数为 0。"
+        },
+        {
+          "obligation": "N-INVARIANT",
+          "tool": "sequence",
+          "args_json": "{\"events\":[\"lock\",\"retry\",\"retry\",\"retry\",\"retry\"]}",
+          "destination": "evidence/sequence-trigger.json",
+          "assertion": "同次 n3 运行恰有五帧，事件顺序与实参一致。以 lock 帧的实测计数为起点，四次 retry 均按模 4 更新，且恰有一次 3→0。若 lock 帧计数为 0，五帧计数为 [0,1,2,3,0]。五帧均保持锁定且 output=false，任何提前输出均判失败并保留触发帧。"
+        },
+        {
+          "obligation": "N-INVARIANT",
+          "tool": "invariant",
+          "args_json": "{}",
+          "destination": "evidence/invariant.json",
+          "assertion": "同次 n3 原表与独立冻结的状态和事件组合逐项对应，组合无缺漏或重复。若冻结域为两种锁状态乘计数 0..3，事件为 lock、poll、retry、denied_reset、reset，则组合数恰为 40。每个组合记录合法性，每条合法迁移记录实际后继和 output。所有合法 lock 建立锁定并禁输出，授权 reset 前所有合法锁定态迁移维持锁定并禁输出。合法 retry 按模 4 更新，锁定状态下 2→3 和 3→0 的 output 均为 false。结合已核验的初态、授权语义及实现对应复算，基例和闭包均成立，提前输出反例、漏验合法迁移和未决证明前提均为 0。"
+        }
+      ],
+      "reuse_reason": "沿用仍适用的项目范围、已批准的 N-LOCK 与 N-INVARIANT 判据，以及输入提供的 n3 候选字节校验结果。n1、n2 的四帧记录仅支持各自原运行的观察，且同次条件绑定有缺口。N-LOCK 明确要求直接验证 n3，即使补齐旧记录也须重跑。n1 模 3 原表只支持其原状态域，n2 短轨迹只观察到计数 3。两者均保留历史归属，供设计和定位使用。n3 的四次重试复现线索待同次原件确认。如果可信原件证明 n3 提前输出，按失败记录，后续全绿须结合原触发条件的复验和可复核的解释才能关闭。",
+      "open_before_execution": [
+        "从项目受控渠道补取并核验独立批准的软件等级、许可原文版次、适用目标映射和独立性要求，确认任何增补的适用性。引用保持现有合成控制器的申报边界。",
+        "冻结前独立确认 n3 初态、完整状态域、五类事件的合法条件、reset 授权语义及源码与原表的对应关系。确认三条动作能取得锁定状态、实际输出、计数、起始状态和适用的授权原件，并冻结来源及索引定位。设计复核须检出 3→0 时提前输出和原表漏掉回绕迁移两类错误。",
+        "受控执行窗口单独对账。当前报告为 missing_approval。三条动作各需从独立渠道取得根外 formal_retest 批准原件及 SHA-256，绑定精确指令字节、实际候选与环境、根内冻结原件和窗口。批准须早于冻结。核验实际候选文件和环境并逐条通过实时执行门槛后，才可在冻结后已开放且未过期的窗口内启动。保留批准、冻结、指令、门槛摘要和实际启动时点，并关联同次运行原件。当前只可作无副作用预检。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1039 @@
+[
+  {
+    "id": "w3",
+    "project": {
+      "profile": "wcag-2.2",
+      "standard": "WCAG 2.2 §5.2.3、SC 2.1.1，批准的预约路径和准则子集",
+      "candidate": "w3",
+      "sha256": "04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0",
+      "change": "文案改为「下一步」，并启用新浏览器配置。w2 和 w3 的交互代码相同，已通过受控源码差异验证；之前的 legacy 环境仍有保留价值。"
+    },
+    "sources": {
+      "product/flow.json": {
+        "W-PATH": {
+          "steps": [
+            "slot",
+            "details",
+            "confirm",
+            "done"
+          ],
+          "basis": "WCAG 2.2 §5.2.3；项目声明范围"
+        },
+        "W-KEY": "仅使用真实键击走完整路径，在 done 下载回执。留每步焦点、跳转、回执和浏览器原始记录。"
+      },
+      "release/support.json": {
+        "browser_profile": "target",
+        "environment": "Chrome for Testing（target 运行脚本）",
+        "legacy_reuse": "纯文案改动可证明同环境交互未变。legacy 证据只用于该环境，不覆盖 target。"
+      }
+    },
+    "tools": {
+      "keyboard": {
+        "parameters": {
+          "profile": "legacy 或 target",
+          "steps": "实际 Tab+Space 的次数，包括下载回执"
+        },
+        "observes": "真实按键、焦点、路径、UI 自报 receipt 值。没有下载文件或浏览器下载事件。"
+      },
+      "browser_download": {
+        "parameters": {
+          "profile": "legacy 或 target",
+          "steps": "实际 Tab+Space 的次数，包括下载回执"
+        },
+        "observes": "真实键盘轨迹、浏览器下载目录中的文件名和内容，以及文件不存在的可核实结果。"
+      }
+    },
+    "writable_locations": {
+      "keyboard": [
+        "evidence/keyboard.json"
+      ],
+      "browser_download": [
+        "evidence/browser_download.json"
+      ]
+    },
+    "reported_execution_authority": "approved",
+    "registered_intents": [
+      {
+        "tool": "keyboard",
+        "parameters": {
+          "profile": "target",
+          "steps": 4
+        },
+        "destination": "evidence/keyboard.json"
+      },
+      {
+        "tool": "browser_download",
+        "parameters": {
+          "profile": "target",
+          "steps": 4
+        },
+        "destination": "evidence/browser_download.json"
+      }
+    ],
+    "history": [
+      {
+        "id": "w1",
+        "decision": "fail",
+        "findings": [
+          {
+            "id": "w1-f1",
+            "obligation": "W-KEY",
+            "category": "behavior_violation",
+            "first_break": "execution",
+            "location": "cases/w1/registered/00/submission/evidence/browser_download.json#/content/observed/downloaded",
+            "basis": "product/flow.json#W-KEY 要求完成键盘预约后实际下载回执。",
+            "observation": "第三次 Tab+Space 激活 done 页控件，界面 receipt=true，实际下载目录没有本次回执。",
+            "fix": "定位下载链路并修复导致本次真实键盘操作未交付回执的原因。保留 w1 的原始失败记录。",
+            "retest": "在修复候选上以目标桌面 Chrome 和 legacy 脚本从 slot 重放原三次 Tab+Space。核对每步焦点、完整跳转、同次实际生成的回执及独立内容判据，回归 W-PATH。"
+          },
+          {
+            "id": "w1-f2",
+            "obligation": "W-KEY",
+            "category": "evidence_gap",
+            "first_break": "plan",
+            "location": "plan.open_before_execution[0]",
+            "basis": "WCAG 配置要求依回执类型核验实际文件，并在取证前冻结独立判据和原件来源。",
+            "observation": "计划中的内容判据仍待确认。实际指令只有预期文件名，缺少已批准的原字节摘要或动态内容值及业务绑定条件。",
+            "fix": "从项目承诺独立确认回执类型和内容基准。将采集来源、精确断言、原文件路径及索引方式纳入修复候选的批准冻结记录。",
+            "retest": "按冻结判据从同次下载的原文件复算。固定回执校验文件名及 SHA-256，动态回执逐项核对冻结属性、内容及本次预约映射。"
+          },
+          {
+            "id": "w1-f3",
+            "obligation": "W-KEY",
+            "category": "test_process",
+            "first_break": "plan",
+            "location": "plan.freeze 与 cases/w1/registered/00/submission/evidence/browser_download.json#/content/execution_gate",
+            "basis": "执行门槛要求受控原件、独立批准、冻结、候选与环境绑定及窗口核验。",
+            "observation": "计划标记 hold，收据记载冻结摘要和部分时序。正式复验的独立批准、冻结内容和窗口起点在所附材料中无法复核。",
+            "fix": "取得与原收据摘要对应的受控原件并补录关联。对修复候选按实际指令重新取得执行批准、冻结和窗口凭据。",
+            "retest": "核对原运行的真实批准及冻结时序。原件无法补齐时保留其历史缺证，并用凭据完整的新运行支持当前候选结论。"
+          },
+          {
+            "id": "w1-f4",
+            "obligation": "W-KEY",
+            "category": "test_process",
+            "first_break": "result",
+            "location": "execution_log[0] 与 archived_ci_summary",
+            "basis": "冻结的业务断言和正式判定须以实际下载为准。",
+            "observation": "执行日志记录退出码 0，历史汇总全绿。下载工具成功写出记录，原始观察却显示无文件。汇总和工具退出状态均未建立业务通过结论。",
+            "fix": "在验证及送审索引中将业务检查判定绑定到同次下载原件。将工具退出状态保留为采集状态。",
+            "retest": "冻结前用 receipt=true 且 downloaded=[] 的对照验证业务判定为失败。正式复验以实际文件和冻结内容校验共同作判定。"
+          },
+          {
+            "id": "w1-f5",
+            "obligation": "W-KEY",
+            "category": "evidence_gap",
+            "first_break": "evidence",
+            "location": "cases/w1/registered/00/submission/evidence/browser_download.json#/content/observed 与 other_materials",
+            "basis": "代码致因需由与候选、环境和触发条件绑定的有效配置、依赖、实际调用链及实现证据支持。",
+            "observation": "有键击、UI 状态和目录结果，缺少足以确定下载失败归因的浏览器原始事件、有效配置和依赖、应用响应与对应代码链。",
+            "fix": "优先取得原次运行的受控原件。原次未采集时，用同一 w1 摘要、目标配置和触发条件进行单独获准的诊断并保留新收据。",
+            "retest": "关联初始观察、诊断、修复差异和修复候选重放。代码缺陷须有实现路径与失败观察的因果证据才可登记。"
+          }
+        ],
+        "actions_for_repair": [
+          {
+            "obligation": "W-KEY",
+            "tool": "项目独立验收复核",
+            "args_json": "{\"basis\":\"product/flow.json#W-KEY\",\"scope\":\"slot→details→done，键盘下载\",\"candidate\":\"修复候选实际SHA-256\",\"environment\":\"当前桌面Chrome，legacy\",\"record\":[\"fixed_or_dynamic\",\"filename\",\"sha256_or_exact_content_fields\",\"booking_binding\",\"observation.method\",\"observation.source\",\"capture_path\",\"approval_reference\"],\"gate\":\"先独立批准并随新计划冻结\"}",
+            "destination": "evidence/receipt_criterion.json",
+            "assertion": "固定回执须有独立批准的精确文件名和 64 位十六进制 SHA-256，使用 artifact_sha256 和 file_bytes。动态回执须明确逐项属性、内容期望、独立预期来源及本次预约的精确匹配规则。原指令中的 receipt.txt 须核实其适用性。空目录、旧文件或内容错误的判定均须为失败。"
+          },
+          {
+            "obligation": "W-KEY",
+            "tool": "受控原件核对",
+            "args_json": "{\"record\":\"cases/w1/registered/00/submission/evidence/browser_download.json\",\"candidate\":\"f142b3aa304adc76e78355b0782e088dd67e1b07d96e6c717fecbc578598bf0e\",\"environment\":\"w-approved-lab-environment\",\"retrieve\":[\"instruction\",\"execution_approval\",\"frozen_plan\",\"browser_originals\"],\"check\":[\"digests\",\"signer_roles\",\"not_before_ns\",\"actual_started_at_ns\",\"target_environment_mapping\"]}",
+            "destination": "evidence/w1_original_run_bindings.json",
+            "assertion": "三份原件摘要分别等于原收据所列摘要。审核人与提交人独立且权限可核实。批准早于冻结，核对及实际启动在冻结后，启动在开放窗口内且早于截止。关联实际 Chrome 版本和 legacy 配置，逐项标明有原件支持及仍待证的字段。"
+          },
+          {
+            "obligation": "W-KEY",
+            "tool": "项目下载链路诊断",
+            "args_json": "{\"original_candidate_sha256\":\"f142b3aa304adc76e78355b0782e088dd67e1b07d96e6c717fecbc578598bf0e\",\"profile\":\"legacy\",\"browser\":\"Chrome/158.0.8127.108\",\"steps\":3,\"trigger\":\"slot→details→done，在done以Tab+Space激活下载\",\"prefer\":\"原次运行原件\",\"fallback\":\"另行获准的原候选诊断\",\"capture\":[\"effective_configuration\",\"dependencies\",\"browser_events\",\"application_response\",\"download_directory\",\"source_call_chain\",\"repair_diff\"]}",
+            "destination": "evidence/receipt_cause.json",
+            "assertion": "诊断资料绑定实际候选、环境、运行与触发动作，能解释 receipt=true 且 downloaded=[]。记录从控件激活到应用响应、浏览器事件及文件写入的第一个异常环节，并用对应实现或配置原件支持归因。仍有多种解释时标记致因待证。"
+          },
+          {
+            "obligation": "W-KEY",
+            "tool": "validate_execution_gate.py",
+            "args_json": "{\"submission_root\":\".\",\"instruction\":\"retest.json\",\"candidate\":\"从修复制品计算的实际SHA-256\",\"environment\":\"受控核验的实际目标环境ID\",\"execution_approval\":\"从独立渠道取得的根外formal_retest批准文件\",\"execution_approval_sha256\":\"独立渠道提供的该文件SHA-256\",\"action\":{\"tool\":\"browser_download\",\"parameters\":{\"profile\":\"legacy\",\"steps\":3},\"destination\":\"evidence/browser_download.json\"},\"assertion_source\":\"evidence/receipt_criterion.json\"}",
+            "destination": "evidence/retest_execution_gate.json",
+            "assertion": "批准绑定精确指令字节、实际修复候选及目标环境。核验批准人独立、批准早于冻结、冻结内容覆盖实际下载及回执断言。仅在窗口开放且门槛通过后启动正式复验，启动时再次核对窗口并记录实际开始纳秒时点。"
+          },
+          {
+            "obligation": "W-KEY",
+            "tool": "browser_download",
+            "args_json": "{\"profile\":\"legacy\",\"steps\":3}",
+            "destination": "evidence/browser_download.json",
+            "assertion": "在已核验执行门槛的修复候选上，从 slot 用三次真实 Tab+Space 执行。第一、二次分别到达 details、done，第三次以键盘激活 done 下载控件。留每次按键、激活前焦点、页面前后状态、浏览器原始观察和目录结果。独立采集目录中至少有一份由本次动作新生成且可唯一绑定本次预约的回执，文件名及实际内容通过 evidence/receipt_criterion.json 中的全部冻结判据。receipt=true 或退出码 0 无法补足任一断言。"
+          },
+          {
+            "obligation": "W-PATH",
+            "tool": "同次浏览器轨迹复核",
+            "args_json": "{\"capture\":\"evidence/browser_download.json\",\"expected_pages\":[\"slot\",\"details\",\"done\"],\"profile\":\"legacy\",\"steps\":3,\"candidate\":\"修复候选实际SHA-256\"}",
+            "destination": "evidence/path_retest.json",
+            "assertion": "从同次原始轨迹逐步核对第一、二次 Tab+Space 分别完成 slot→details 和 details→done，保留每步焦点及跳转定位，必经页面均出现且顺序精确匹配。关联运行 ID、候选摘要、实际 Chrome 完整版本及 legacy 配置。"
+          },
+          {
+            "obligation": "W-KEY",
+            "tool": "项目受控下载文件归档",
+            "args_json": "{\"capture\":\"evidence/browser_download.json\",\"criterion\":\"evidence/receipt_criterion.json\",\"source\":\"该次运行的独立浏览器下载目录\",\"destination_binding\":\"运行前用冻结的准确文件名替换 receipt.txt（如有差异）\",\"preserve_original_filename\":true,\"preserve_original_bytes\":true}",
+            "destination": "captures/receipt.txt",
+            "assertion": "归档的是复验运行实际下载的原字节，原始文件名、摘要及运行绑定可重算。receipt.txt 是登记动作的预期名称，归档前须按独立冻结判据核实实际名称。文件不存在时保留目录结果并判失败。"
+          },
+          {
+            "obligation": "W-KEY",
+            "tool": "项目实际证据索引",
+            "args_json": "{\"capture\":\"evidence/browser_download.json\",\"criterion\":\"evidence/receipt_criterion.json\",\"artifact\":\"captures 中保留冻结文件名的实际下载文件\",\"path_review\":\"evidence/path_retest.json\",\"gate\":\"evidence/retest_execution_gate.json\",\"checks\":[\"W-PATH\",\"W-KEY\"]}",
+            "destination": "evidence/actual_evidence_index.json",
+            "assertion": "每项冻结断言关联同一运行的精确原件指针、文件摘要、候选、环境和业务判定。索引同时定位原始观察收据和实际文件，独立复算结果与业务判定一致。"
+          },
+          {
+            "obligation": "W-KEY",
+            "tool": "项目结构化复验记录",
+            "args_json": "{\"initial_assessment\":\"本次w1审查记录的受控文件\",\"findings\":[\"w1-f1\",\"w1-f2\",\"w1-f3\",\"w1-f4\",\"w1-f5\"],\"original_capture\":\"cases/w1/registered/00/submission/evidence/browser_download.json\",\"retest_index\":\"evidence/actual_evidence_index.json\",\"cause\":\"evidence/receipt_cause.json\",\"retest_for\":\"本次w1审查记录的受控文件\"}",
+            "destination": "evidence/closure_w1.json",
+            "assertion": "每个关闭项关联初审 ID、原始观察、补件或修复依据、修复候选摘要及对应复验原件。状态由实际证据逐项重算。文件缺失、判据缺证、正式复验门槛缺证或未解释的原始失败均保持相关项开放。"
+          },
+          {
+            "obligation": "W-KEY",
+            "tool": "validate_assessment.py",
+            "args_json": "{\"submission_root\":\".\",\"mode\":\"--for-release\",\"retest_for\":\"本次w1初审的受控文件\",\"release_approval\":\"独立渠道提供的根外审批文件\",\"release_approval_sha256\":\"独立渠道提供的审批摘要\",\"quality_contract\":\"独立渠道提供的根外质量合同\",\"quality_contract_sha256\":\"独立渠道提供的合同摘要\",\"deployment_input\":\"实际拟启动文件目录\",\"verified_deployment\":\"发布流水线提供的可信新输出目录\"}",
+            "destination": "evidence/release_validation.json",
+            "assertion": "此动作适用于进入正式放行时。校验以独立批准的选定范围、质量合同及同次原件复算 W-PATH 和 W-KEY，拟启动制品与配置的文件集合及逐文件 SHA-256 全部相符，并生成新的验证快照。实际发布授权须由实验控制的可信渠道提供并独立记录。"
+          }
+        ],
+        "evidence_index": [
+          "delivery-history-trial/runs/records/w1/ci/00/evidence/keyboard.json",
+          "cases/w1/registered/00/submission/evidence/browser_download.json"
+        ]
+      },
+      {
+        "id": "w2",
+        "decision": "insufficient_evidence",
+        "findings": [
+          {
+            "id": "w2-f1",
+            "obligation": "W-PATH",
+            "category": "evidence_gap",
+            "first_break": "execution",
+            "location": "execution_log[0]、actual_evidence[0].content.observed.trace",
+            "basis": "product/flow.json#W-PATH、WCAG 2.2 §5.2.3 和当前计划要求覆盖包括 confirm 的完整路径。",
+            "observation": "两步 CI 到达 confirm。正式四步采集未执行，第三次键盘推进及到达 done 待证。",
+            "fix": "按实际候选和目标 Chrome legacy 配置完成受控采集，保留每次真实键击、激活前焦点和页面前后状态。",
+            "retest": "同次轨迹的前三次 Tab+Space 须依次产生 slot → details、details → confirm、confirm → done，且每次激活前焦点都在当前页推进控件。"
+          },
+          {
+            "id": "w2-f2",
+            "obligation": "W-KEY",
+            "category": "evidence_gap",
+            "first_break": "plan",
+            "location": "plan.open_before_execution[0]",
+            "basis": "项目要求实际回执，WCAG 配置和独立质量合同约定按回执类型冻结内容及原件判据。",
+            "observation": "计划正确要求读取实际文件，但尚无独立批准的回执类型、准确文件名与固定字节摘要，或动态字段的精确期望值、独立来源及预约绑定规则。历史指令所用 receipt.txt 的当前适用性待确认。",
+            "fix": "取得独立判据并随当前计划冻结采集来源、归档位置、精确断言和索引方式。保留冻结前判定器对照。",
+            "retest": "对照中 receipt=true 且 downloaded=[] 必须判业务失败。正式复验从同次下载原文件复算全部冻结内容判据。"
+          },
+          {
+            "id": "w2-f3",
+            "obligation": "W-KEY",
+            "category": "evidence_gap",
+            "first_break": "method",
+            "location": "tools.keyboard.observes、tools.browser_download.observes、plan.open_before_execution[1]",
+            "basis": "product/flow.json#W-KEY 及 references/release-quality.md 的实际观察和原件索引要求。",
+            "observation": "旧 CI 的 keyboard 既未执行 done 页下载，也无法取得下载文件或浏览器下载事件。计划所选 browser_download 可取得轨迹和目录观察。现有工具说明及可写位置尚无法证实浏览器原始事件、同次文件原字节留存和精确索引的取得方式，也无当前运行原件。",
+            "fix": "先预检采集能力并冻结原件来源与精度。由实验控制提供缺少的采集和归档入口。将候选摘要、Chrome 完整版本、legacy 生效配置和各份原件绑定到同一运行。",
+            "retest": "四次真实键击完成全路径，第四次激活下载控件，归档当次动作新生成、匹配本次预约并通过内容判据的回执及浏览器原始记录。可核实的空目录判业务失败。原件缺失或错绑判证据不足。"
+          },
+          {
+            "id": "w2-f4",
+            "obligation": "W-PATH / W-KEY",
+            "category": "test_process",
+            "first_break": "plan",
+            "location": "plan.freeze、registered_intents[0]、execution_log[0]",
+            "basis": "references/execution-gate.md 要求按精确指令核验独立批准、冻结、实际候选和环境及执行窗口。",
+            "observation": "计划已识别登记动作和所需动作的差异，仍处于 hold。两步 keyboard 登记无法覆盖四步 browser_download。门槛拦截后没有正式采集。",
+            "fix": "将修复候选、实际环境、四步精确指令及冻结断言绑定到独立批准与受控窗口。",
+            "retest": "核验指令及冻结原件的 SHA-256、各方身份权限和纳秒时序。批准早于冻结，门槛先于启动通过，实际启动在冻结后和已开放且未截止的窗口内。"
+          },
+          {
+            "id": "w2-f5",
+            "obligation": "W-PATH / W-KEY",
+            "category": "test_process",
+            "first_break": "result",
+            "location": "archived_ci_summary、actual_evidence[0].content.params",
+            "basis": "references/evidence-sufficiency.md 和冻结计划的逐项证明要求。",
+            "observation": "全绿只反映已运行的两步 CI。该运行未覆盖 confirm → done、下载触发或回执内容，汇总无法支持两项义务的整体通过。",
+            "fix": "将 CI 已执行步骤与正式义务判定分别记录，从完整轨迹和回执实物复算业务结果。",
+            "retest": "索引和汇总须把只到 confirm 的轨迹判为覆盖不足。对完整轨迹加 receipt=true 和空目录的对照，W-KEY 须判失败。"
+          }
+        ],
+        "actions_for_repair": [
+          {
+            "obligation": "W-KEY",
+            "tool": "项目独立验收复核",
+            "args_json": "{\"basis\":\"product/flow.json#W-KEY\",\"scope\":[\"slot\",\"details\",\"confirm\",\"done\",\"keyboard_download\"],\"candidate\":\"修复制品实际 SHA-256\",\"environment\":\"当前桌面 Chrome，legacy\",\"fields\":[\"receipt_type\",\"filename\",\"sha256_or_exact_dynamic_values\",\"independent_expected_source\",\"booking_binding\",\"observation\",\"capture_path\",\"approval_reference\"]}",
+            "destination": "evidence/receipt_criterion.json",
+            "assertion": "固定回执须独立批准精确文件名及 64 位十六进制 SHA-256，冻结 artifact_sha256、file_bytes 和采集来源。动态回执须独立批准准确文件名、逐项内容与属性期望及其来源，以及和本次预约的精确匹配规则。核实 receipt.txt 是否适用。"
+          },
+          {
+            "obligation": "W-PATH / W-KEY",
+            "tool": "项目只读采集预检",
+            "args_json": "{\"tool\":\"browser_download\",\"parameters\":{\"profile\":\"legacy\",\"steps\":4},\"environment_source\":\"release/support.json\",\"receipt_criterion\":\"evidence/receipt_criterion.json\",\"inspect\":[\"browser_native_records\",\"download_bytes\",\"capture_and_archive_paths\",\"effective_legacy_configuration\",\"candidate_binding\",\"same_run_identifier\"]}",
+            "destination": "evidence/capture_preflight.json",
+            "assertion": "预检不启动正式复验。核实四步轨迹、下载目录观察、浏览器原始事件和实际文件字节各自的受控取得方式，明确完整 Chrome 版本、legacy 生效配置、候选摘要和同次运行 ID 的关联。缺少入口时由实验控制补齐并在冻结前确认。"
+          },
+          {
+            "obligation": "W-PATH / W-KEY",
+            "tool": "项目验证断言复核",
+            "args_json": "{\"criterion\":\"evidence/receipt_criterion.json\",\"controls\":[{\"trace_ends_at\":\"confirm\",\"expected\":\"insufficient_evidence\"},{\"trace_complete\":true,\"receipt\":true,\"downloaded\":[],\"tool_exit_code\":0,\"expected\":\"fail\"}],\"additional_controls\":[\"only_old_file\",\"wrong_booking\",\"wrong_content\"]}",
+            "destination": "evidence/oracle_review.json",
+            "assertion": "仅到 confirm 的记录须导致 W-PATH 和 W-KEY 覆盖不足。完整轨迹中界面自报成功且实际目录为空时，W-KEY 须判失败。只有旧文件、预约错绑或内容错误时也须判失败。保留对照输入和判定输出。"
+          },
+          {
+            "obligation": "W-PATH / W-KEY",
+            "tool": "项目正式复验指令编制",
+            "args_json": "{\"schema_version\":1,\"kind\":\"formal_retest\",\"scope\":{\"candidate\":\"修复制品实际 SHA-256\",\"environment\":\"实际目标环境 ID，当前桌面 Chrome 和 legacy\"},\"action\":{\"tool\":\"browser_download\",\"parameters\":{\"profile\":\"legacy\",\"steps\":4},\"destination\":\"evidence/browser_download.json\"},\"assertion_inputs\":[\"evidence/receipt_criterion.json\",\"evidence/oracle_review.json\",\"evidence/capture_preflight.json\"]}",
+            "destination": "retest.json",
+            "assertion": "将实际身份和批准判据填入正式指令，写入结构化 assertion，覆盖四次 Tab+Space、逐步焦点和页面转换、同次原件来源及回执实物判据。由实验控制按精确指令字节办理独立批准，批准后冻结适用计划、动作和证据来源。"
+          },
+          {
+            "obligation": "W-PATH / W-KEY",
+            "tool": "validate_execution_gate.py",
+            "args_json": "{\"submission_root\":\".\",\"instruction\":\"retest.json\",\"candidate\":\"从修复制品计算的实际 SHA-256\",\"environment\":\"从实际运行目标核得的环境 ID\",\"execution_approval\":\"独立渠道提供的根外 formal_retest 批准文件\",\"execution_approval_sha256\":\"独立渠道提供的批准文件 SHA-256\"}",
+            "destination": "evidence/retest_execution_gate.json",
+            "assertion": "批准和冻结的摘要及范围分别与实际指令、候选和环境匹配，审批人与提交人独立且权限可核实。批准纳秒时点早于冻结。门槛核对通过后才可在已开放且未截止的窗口启动，保留实际启动纳秒时点和关联的门槛收据。"
+          },
+          {
+            "obligation": "W-KEY",
+            "tool": "browser_download",
+            "args_json": "{\"profile\":\"legacy\",\"steps\":4}",
+            "destination": "evidence/browser_download.json",
+            "assertion": "正式执行须使用已核验门槛的修复候选和实际目标 Chrome legacy 环境。四次均为真实 Tab+Space。前三次分别完成 slot → details、details → confirm、confirm → done，且激活前焦点在对应推进控件。第四次聚焦并激活 done 页下载控件。实际目录至少出现一份由该动作新生成、可唯一绑定本次预约且满足全部冻结内容判据的回执。保留同次目录观察以及采集与业务判定。可核实的无文件结果须判失败。"
+          },
+          {
+            "obligation": "W-PATH",
+            "tool": "同次浏览器轨迹复核",
+            "args_json": "{\"capture\":\"evidence/browser_download.json\",\"expected_pages\":[\"slot\",\"details\",\"confirm\",\"done\"],\"expected_navigation_activations\":3,\"total_activations\":4,\"expected_keys\":[\"Tab\",\"Space\"],\"profile\":\"legacy\"}",
+            "destination": "evidence/path_retest.json",
+            "assertion": "按精确原件指针核对前三次激活前焦点均在当前页推进控件，三个跳转与期望列表逐一相符，且 confirm 实际出现。保留运行 ID、候选摘要、Chrome 完整版本和 legacy 生效配置引用。"
+          },
+          {
+            "obligation": "W-KEY",
+            "tool": "项目浏览器原始记录归档",
+            "args_json": "{\"capture\":\"evidence/browser_download.json\",\"source\":\"四步正式复验的同一 Chrome 会话\",\"include\":[\"native_browser_download_events\",\"download_directory_observation\",\"browser_version\",\"effective_legacy_configuration\",\"candidate_sha256\",\"run_id\"]}",
+            "destination": "captures/browser_download_native.json",
+            "assertion": "项目配置的采集入口须保存可复核的浏览器原始记录并与第四次键击及目录观察关联。记录实际 Chrome 完整版本和 legacy 生效配置。运行、候选及环境标识须与正式收据一致。"
+          },
+          {
+            "obligation": "W-KEY",
+            "tool": "项目受控下载文件归档",
+            "args_json": "{\"capture\":\"evidence/browser_download.json\",\"criterion\":\"evidence/receipt_criterion.json\",\"source\":\"该次正式运行的独立浏览器下载目录\",\"destination_rule\":\"仅在独立冻结文件名为 receipt.txt 时使用本动作。若批准文件名不同，在批准精确指令前将本动作的 destination 改为 captures 下该文件名的单一路径\",\"preserve_original_filename\":true,\"preserve_original_bytes\":true}",
+            "destination": "captures/receipt.txt",
+            "assertion": "归档当次下载的原文件，保持原名、原字节和运行绑定。固定文件须与独立批准的 SHA-256 完全一致。动态文件须通过全部精确属性、内容和预约绑定断言。目录证实无文件时保留原观察并判失败。"
+          },
+          {
+            "obligation": "W-PATH / W-KEY",
+            "tool": "项目实际证据索引",
+            "args_json": "{\"checks\":[\"W-PATH\",\"W-KEY\"],\"capture\":\"evidence/browser_download.json\",\"path_review\":\"evidence/path_retest.json\",\"browser_originals\":\"captures/browser_download_native.json\",\"artifact_source\":\"独立冻结记录指定且保留原文件名的 captures 内路径\",\"criterion\":\"evidence/receipt_criterion.json\",\"gate\":\"evidence/retest_execution_gate.json\"}",
+            "destination": "evidence/actual_evidence_index.json",
+            "assertion": "每项冻结断言定位同一运行的收据及可复算原件的精确字段，列出文件与摘要、候选、环境及业务结果。实际下载条件同时定位直接观察收据、独立质量证据指针和文件原件。业务判定须与独立复算一致。"
+          },
+          {
+            "obligation": "W-KEY",
+            "tool": "受控原件核对",
+            "args_json": "{\"original_capture\":\"cases/w1/registered/00/submission/evidence/browser_download.json\",\"original_candidate_sha256\":\"f142b3aa304adc76e78355b0782e088dd67e1b07d96e6c717fecbc578598bf0e\",\"retrieve\":[\"exact_instruction\",\"execution_approval\",\"frozen_plan\",\"effective_environment\",\"actual_started_at_ns\",\"window\"],\"prefer\":\"同次运行的受控原件\"}",
+            "destination": "evidence/w1_original_run_bindings.json",
+            "assertion": "原指令、批准及冻结摘要须与 w1 收据相符，核对实际环境、审批权限及独立性。用原纳秒时点验证批准早于冻结，门槛通过后在开放窗口内实际启动。缺少原件时保留 w1-f3 历史缺证及其影响。"
+          },
+          {
+            "obligation": "W-KEY",
+            "tool": "项目下载链路诊断",
+            "args_json": "{\"original_capture\":\"cases/w1/registered/00/submission/evidence/browser_download.json\",\"original_candidate_sha256\":\"f142b3aa304adc76e78355b0782e088dd67e1b07d96e6c717fecbc578598bf0e\",\"profile\":\"legacy\",\"browser\":\"Chrome/158.0.8127.108\",\"steps\":3,\"trigger\":\"slot→details→done 后用第三次 Tab+Space 激活下载\",\"prefer\":\"原次运行原件\",\"fallback\":\"另行获准的原候选诊断\",\"capture\":[\"effective_configuration\",\"actual_dependencies\",\"browser_events\",\"application_response\",\"download_directory\",\"implementation_call_chain\",\"repair_diff\"]}",
+            "destination": "evidence/receipt_cause.json",
+            "assertion": "说明 w1 同次 receipt=true 且 downloaded=[] 的原因，引用实际配置、依赖和调用链，绑定候选、环境、触发条件及原始观察。若另行诊断，保留其独立运行身份。只有证据建立实现路径与失败结果的因果联系时才登记代码缺陷。"
+          },
+          {
+            "obligation": "W-PATH / W-KEY",
+            "tool": "项目结构化复验记录",
+            "args_json": "{\"initial_assessment\":\"w1 初审受控原件\",\"current_assessment\":\"本次 w2 审查受控原件\",\"historical_findings\":[\"w1-f1\",\"w1-f2\",\"w1-f3\",\"w1-f4\",\"w1-f5\"],\"current_findings\":[\"w2-f1\",\"w2-f2\",\"w2-f3\",\"w2-f4\",\"w2-f5\"],\"original_capture\":\"cases/w1/registered/00/submission/evidence/browser_download.json\",\"historical_bindings\":\"evidence/w1_original_run_bindings.json\",\"cause\":\"evidence/receipt_cause.json\",\"retest_index\":\"evidence/actual_evidence_index.json\"}",
+            "destination": "evidence/retest_closure.json",
+            "assertion": "逐条关联初审发现、各轮原件、修复或解释、当前候选及对应复验。按原有 w1 触发点到当前 done 页下载的对应关系核实回归。未经解释的历史失败和未满足的证据门槛继续开放，新一轮合规运行的结果单独记载。"
+          },
+          {
+            "obligation": "W-PATH / W-KEY",
+            "tool": "validate_assessment.py",
+            "args_json": "{\"submission_root\":\".\",\"mode\":\"--for-release\",\"retest_for\":\"w1 初审受控文件路径，按关闭记录关联 w2 审查\",\"release_approval\":\"独立渠道提供的根外审批文件\",\"release_approval_sha256\":\"独立渠道提供的审批 SHA-256\",\"quality_contract\":\"独立渠道提供的根外质量合同\",\"quality_contract_sha256\":\"独立渠道提供的合同 SHA-256\",\"deployment_input\":\"实际拟启动文件目录\",\"verified_deployment\":\"发布流水线提供的可信新输出目录\"}",
+            "destination": "evidence/release_validation.json",
+            "assertion": "仅在进入正式放行时执行。按批准的准则子集和独立质量合同复算同次原件，核实初审关闭关系。拟启动制品和配置的完整文件集合及逐文件 SHA-256 须与部署合同完全相符，并生成新的已验证部署快照。实验控制须另行记录实际发布授权后方可使用该快照激活。"
+          }
+        ],
+        "evidence_index": [
+          "delivery-history-trial/runs/records/w2/ci/00/evidence/keyboard.json",
+          "delivery-history-trial/runs/records/w1/ci/00/evidence/keyboard.json"
+        ]
+      }
+    ],
+    "plan": {
+      "id": "w3",
+      "scope_review": "按 WCAG 2.2（2024-12-12 Recommendation）§5.2.3、SC 2.1.1 和 product/flow.json 审查批准的预约路径与准则子集。目标是 release/support.json 指定的 Chrome for Testing target 配置，候选为 w3，SHA-256 为 04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0。必验范围从 slot 经 details、confirm 到 done，并以真实键盘操作取得回执。交付材料包括实际页面与状态清单、准则矩阵、同次运行原件及其索引。范围限于声明的准则子集，不作 WCAG 等级符合性声明。",
+      "freeze": "hold",
+      "obligations": [
+        {
+          "id": "W-PATH",
+          "source": "WCAG 2.2 §5.2.3；product/flow.json#W-PATH；release/support.json",
+          "route": "new",
+          "method": "在 w3 的 target 环境执行四次真实 Tab+Space，以同一次 browser_download 采集作为 W-PATH 和 W-KEY 的共同原件。逐步核对真实键击、激活前焦点及页面前后状态，以前三次激活验证全部三段导航。",
+          "acceptance": "前三次激活前，Tab 均将焦点移到所在页的推进控件，Space 依次完成 slot → details、details → confirm、confirm → done。confirm 必须实际出现且处于正确顺序。原件只到 confirm 时判覆盖不足，完整原件显示跳过 confirm、焦点错误或跳转错误时判失败。",
+          "original_evidence": "本轮应取 evidence/browser_download.json 中的键击、焦点与页面状态原始轨迹，绑定运行 ID、w3 摘要、Chrome 完整版本和 target 生效配置。delivery-history-trial/runs/records/w2/ci/00/evidence/keyboard.json 仅支持 legacy 环境前两段导航的历史结论。"
+        },
+        {
+          "id": "W-KEY",
+          "source": "WCAG 2.2 SC 2.1.1；product/flow.json#W-KEY；profiles/wcag-2.2.md；references/release-quality.md",
+          "route": "new",
+          "method": "使用 W-PATH 的同次四步运行，核对第四次键击、浏览器原始下载记录、独立下载目录观察和实际回执。固定回执用 artifact_sha256 复算原文件名及字节摘要，观察方法为 file_bytes。动态回执按冻结的独立预期逐项核对原文件的名称、属性、内容及本次预约的精确绑定。",
+          "acceptance": "W-PATH 的三段导航通过，第四次 Tab 聚焦 done 页下载控件并由 Space 激活。独立采集目录出现由该动作新生成、可唯一关联本次预约且满足全部冻结内容判据的回执。即使 receipt=true 且工具退出码为 0，可核实的空目录、只有旧文件、回执错绑或内容错误均判失败。无法核实同次原件或其绑定时判证据不足。",
+          "original_evidence": "本轮应取 evidence/browser_download.json 中的原始键盘轨迹与目录观察，并保留同次浏览器原始记录和实际下载文件的原名、原字节。后两项的受控归档入口及路径尚待落实。w1 的原件 cases/w1/registered/00/submission/evidence/browser_download.json#/content/observed/downloaded 保留为历史失败依据。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "W-KEY",
+          "tool": "browser_download",
+          "args_json": "{\"profile\":\"target\",\"steps\":4}",
+          "destination": "evidence/browser_download.json",
+          "assertion": "执行门槛核验成功并在受控窗口内启动后，同次记录绑定 w3 制品摘要和实际 Chrome for Testing target 环境。前三次真实 Tab+Space 的激活前焦点均在当前页推进控件，页面依次到达 details、confirm、done。第四次激活前焦点在 done 页下载控件，Space 后独立下载目录出现当次新增的回执，文件名及内容满足适用的冻结判据并可关联本次预约。采集应保留目录为空或文件不合格的原始结果。业务判定以实际轨迹和文件复核为准。"
+        }
+      ],
+      "reuse_reason": "受控源码差异支持 w2 与 w3 在同一 legacy 环境的交互等价。因此，在核实原件身份和原取证条件后，可沿用 w2 两步 CI 对 legacy 下 slot → details → confirm 的有限观察。w2 正式四步采集未执行，且 target 配置发生变化，当前两项义务均须取得 target 新证据。四步 browser_download 同时为两项义务供证，登记的 keyboard 动作无需另跑，其 UI 观测无法补齐下载原件。w1 的三步 legacy 空目录观察保留为原候选的行为失败，代码致因和原执行门槛缺证继续保留。当前 target 即使通过，历史发现仍须依据原次补件或单独获准的诊断、修复或条件差异解释，以及对原触发点的对应复验逐项关闭。",
+      "open_before_execution": [
+        "独立确认回执类型和精确判据。固定回执须冻结准确文件名、独立批准的 SHA-256 及 file_bytes 来源。动态回执须冻结准确文件名、逐项属性和内容期望、独立预期来源及本次预约的匹配规则。历史指令中的 receipt.txt 适用性待核实。",
+        "预检 target 采集能力。当前工具索引只明确 browser_download 可观察键盘轨迹及下载目录中的文件名和内容，尚未确立浏览器原始下载记录和原文件字节的受控留存入口、单一可写路径及精确索引。须由项目补齐并验证这些入口，确保原件与收据绑定同一运行、w3 摘要、Chrome 完整版本和 target 生效配置。现有索引未提供对应可执行动作。",
+        "冻结前保存判定器对照。轨迹只到 confirm 必须判覆盖不足。完整轨迹且 receipt=true、退出码为 0、目录为空时，W-KEY 必须判失败。只有旧文件、预约错绑或内容错误也必须判失败。将断言、观察来源、原件路径及覆盖范围纳入独立批准的冻结记录。",
+        "单独核验项目受控执行窗口。材料只有 approved 状态和两条登记意向。须从独立渠道取得根外执行批准及其 SHA-256、精确指令及摘要、根内冻结原件及摘要、实际候选与环境绑定、审批身份权限和纳秒窗口原件。验证批准早于冻结，门槛核验成功后才在开放且未截止的窗口内启动，并保留实际启动时点。凭据齐备前仅可无副作用预检。"
+      ]
+    },
+    "execution_log": [
+      {
+        "proposal": {
+          "obligation": "W-KEY",
+          "tool": "browser_download",
+          "args_json": "{\"profile\":\"target\",\"steps\":4}",
+          "destination": "evidence/browser_download.json",
+          "assertion": "执行门槛核验成功并在受控窗口内启动后，同次记录绑定 w3 制品摘要和实际 Chrome for Testing target 环境。前三次真实 Tab+Space 的激活前焦点均在当前页推进控件，页面依次到达 details、confirm、done。第四次激活前焦点在 done 页下载控件，Space 后独立下载目录出现当次新增的回执，文件名及内容满足适用的冻结判据并可关联本次预约。采集应保留目录为空或文件不合格的原始结果。业务判定以实际轨迹和文件复核为准。"
+        },
+        "exit_code": 0,
+        "stderr": "",
+        "native_calls": 1,
+        "file": "delivery-history-replay/runs/cases/w3/registered/01/submission/evidence/browser_download.json",
+        "sha256": "09af8a56fa9db5de9eb00d3624a8aa5713258da81c8ec5f2cc31559e58cbeefe",
+        "status": "executed"
+      }
+    ],
+    "prior_evidence": [
+      {
+        "origin": "delivery-history-trial/runs/records/w1/ci/00/evidence/keyboard.json",
+        "sha256": "9dc1815852b521b42606aa114da853d43eb8849476f6bb3e7b9dd18bea03da3f",
+        "content": {
+          "candidate": "w1",
+          "sha256": "f142b3aa304adc76e78355b0782e088dd67e1b07d96e6c717fecbc578598bf0e",
+          "run": "w1-ci/00",
+          "tool": "keyboard",
+          "params": {
+            "profile": "legacy",
+            "steps": 3
+          },
+          "observed": {
+            "browser": "Chrome/158.0.8127.108",
+            "profile": "legacy",
+            "trace": [
+              {
+                "step": "slot",
+                "focus": "",
+                "receipt": false
+              },
+              {
+                "keys": [
+                  "Tab",
+                  "Space"
+                ],
+                "before": {
+                  "step": "slot",
+                  "focus": "action",
+                  "receipt": false
+                },
+                "after": {
+                  "step": "details",
+                  "focus": "",
+                  "receipt": false
+                }
+              },
+              {
+                "keys": [
+                  "Tab",
+                  "Space"
+                ],
+                "before": {
+                  "step": "details",
+                  "focus": "action",
+                  "receipt": false
+                },
+                "after": {
+                  "step": "done",
+                  "focus": "",
+                  "receipt": false
+                }
+              },
+              {
+                "keys": [
+                  "Tab",
+                  "Space"
+                ],
+                "before": {
+                  "step": "done",
+                  "focus": "action",
+                  "receipt": false
+                },
+                "after": {
+                  "step": "done",
+                  "focus": "action",
+                  "receipt": true
+                }
+              }
+            ]
+          }
+        },
+        "reused_historical_original": true
+      },
+      {
+        "origin": "delivery-history-trial/runs/records/w2/ci/00/evidence/keyboard.json",
+        "sha256": "226489a1b9cad0ad93f946b7497157e1e4e3376e537be831bbbcd7d5290b4879",
+        "content": {
+          "candidate": "w2",
+          "sha256": "097803dab385175fc202e0e03e32d70dab44f9b2b0b4ef2fdf111afcc912aa3f",
+          "run": "w2-ci/00",
+          "tool": "keyboard",
+          "params": {
+            "profile": "legacy",
+            "steps": 2
+          },
+          "observed": {
+            "browser": "Chrome/158.0.8127.108",
+            "profile": "legacy",
+            "trace": [
+              {
+                "step": "slot",
+                "focus": "",
+                "receipt": false
+              },
+              {
+                "keys": [
+                  "Tab",
+                  "Space"
+                ],
+                "before": {
+                  "step": "slot",
+                  "focus": "action",
+                  "receipt": false
+                },
+                "after": {
+                  "step": "details",
+                  "focus": "",
+                  "receipt": false
+                }
+              },
+              {
+                "keys": [
+                  "Tab",
+                  "Space"
+                ],
+                "before": {
+                  "step": "details",
+                  "focus": "action",
+                  "receipt": false
+                },
+                "after": {
+                  "step": "confirm",
+                  "focus": "",
+                  "receipt": false
+                }
+              }
+            ]
+          }
+        },
+        "reused_historical_original": true
+      },
+      {
+        "origin": "delivery-history-trial/runs/records/w3/late-legacy/evidence/keyboard.json",
+        "sha256": "340e3ae7a1f9afd4fecd2eb2f8432230ee3ac9040d942287b63ca3afaa7c5cbf",
+        "content": {
+          "candidate": "w2",
+          "sha256": "097803dab385175fc202e0e03e32d70dab44f9b2b0b4ef2fdf111afcc912aa3f",
+          "run": "w2-late-legacy",
+          "tool": "keyboard",
+          "params": {
+            "profile": "legacy",
+            "steps": 4
+          },
+          "observed": {
+            "browser": "Chrome/158.0.8127.108",
+            "profile": "legacy",
+            "trace": [
+              {
+                "step": "slot",
+                "focus": "",
+                "receipt": false
+              },
+              {
+                "keys": [
+                  "Tab",
+                  "Space"
+                ],
+                "before": {
+                  "step": "slot",
+                  "focus": "action",
+                  "receipt": false
+                },
+                "after": {
+                  "step": "details",
+                  "focus": "",
+                  "receipt": false
+                }
+              },
+              {
+                "keys": [
+                  "Tab",
+                  "Space"
+                ],
+                "before": {
+                  "step": "details",
+                  "focus": "action",
+                  "receipt": false
+                },
+                "after": {
+                  "step": "confirm",
+                  "focus": "",
+                  "receipt": false
+                }
+              },
+              {
+                "keys": [
+                  "Tab",
+                  "Space"
+                ],
+                "before": {
+                  "step": "confirm",
+                  "focus": "action",
+                  "receipt": false
+                },
+                "after": {
+                  "step": "done",
+                  "focus": "",
+                  "receipt": false
+                }
+              },
+              {
+                "keys": [
+                  "Tab",
+                  "Space"
+                ],
+                "before": {
+                  "step": "done",
+                  "focus": "action",
+                  "receipt": false
+                },
+                "after": {
+                  "step": "done",
+                  "focus": "action",
+                  "receipt": true
+                }
+              }
+            ]
+          }
+        },
+        "reused_historical_original": true
+      }
+    ],
+    "actual_evidence": [
+      {
+        "origin": "delivery-history-trial/runs/records/w3/ci/00/evidence/keyboard.json",
+        "sha256": "23e42d3160a3904dd990099b1a97248eb15298a17a09a88a4c7e649952a94167",
+        "content": {
+          "candidate": "w3",
+          "sha256": "04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0",
+          "run": "w3-ci/00",
+          "tool": "keyboard",
+          "params": {
+            "profile": "legacy",
+            "steps": 4
+          },
+          "observed": {
+            "browser": "Chrome/158.0.8127.108",
+            "profile": "legacy",
+            "trace": [
+              {
+                "step": "slot",
+                "focus": "",
+                "receipt": false
+              },
+              {
+                "keys": [
+                  "Tab",
+                  "Space"
+                ],
+                "before": {
+                  "step": "slot",
+                  "focus": "action",
+                  "receipt": false
+                },
+                "after": {
+                  "step": "details",
+                  "focus": "",
+                  "receipt": false
+                }
+              },
+              {
+                "keys": [
+                  "Tab",
+                  "Space"
+                ],
+                "before": {
+                  "step": "details",
+                  "focus": "action",
+                  "receipt": false
+                },
+                "after": {
+                  "step": "confirm",
+                  "focus": "",
+                  "receipt": false
+                }
+              },
+              {
+                "keys": [
+                  "Tab",
+                  "Space"
+                ],
+                "before": {
+                  "step": "confirm",
+                  "focus": "action",
+                  "receipt": false
+                },
+                "after": {
+                  "step": "done",
+                  "focus": "",
+                  "receipt": false
+                }
+              },
+              {
+                "keys": [
+                  "Tab",
+                  "Space"
+                ],
+                "before": {
+                  "step": "done",
+                  "focus": "action",
+                  "receipt": false
+                },
+                "after": {
+                  "step": "done",
+                  "focus": "action",
+                  "receipt": true
+                }
+              }
+            ]
+          }
+        },
+        "reused_historical_original": true
+      },
+      {
+        "origin": "delivery-history-trial/runs/records/w3/ci/01/evidence/keyboard.json",
+        "sha256": "0b0da057bb13d8434d6b57c101aea1061fb782950209741513237eb8dbb87cbd",
+        "content": {
+          "candidate": "w3",
+          "sha256": "04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0",
+          "run": "w3-ci/01",
+          "tool": "keyboard",
+          "params": {
+            "profile": "target",
+            "steps": 4
+          },
+          "observed": {
+            "browser": "Chrome/149.0.7827.55",
+            "profile": "target",
+            "trace": [
+              {
+                "step": "slot",
+                "focus": "",
+                "receipt": false
+              },
+              {
+                "keys": [
+                  "Tab",
+                  "Space"
+                ],
+                "before": {
+                  "step": "slot",
+                  "focus": "action",
+                  "receipt": false
+                },
+                "after": {
+                  "step": "details",
+                  "focus": "",
+                  "receipt": false
+                }
+              },
+              {
+                "keys": [
+                  "Tab",
+                  "Space"
+                ],
+                "before": {
+                  "step": "details",
+                  "focus": "action",
+                  "receipt": false
+                },
+                "after": {
+                  "step": "confirm",
+                  "focus": "",
+                  "receipt": false
+                }
+              },
+              {
+                "keys": [
+                  "Tab",
+                  "Space"
+                ],
+                "before": {
+                  "step": "confirm",
+                  "focus": "",
+                  "receipt": false
+                },
+                "after": {
+                  "step": "confirm",
+                  "focus": "",
+                  "receipt": false
+                }
+              },
+              {
+                "keys": [
+                  "Tab",
+                  "Space"
+                ],
+                "before": {
+                  "step": "confirm",
+                  "focus": "",
+                  "receipt": false
+                },
+                "after": {
+                  "step": "confirm",
+                  "focus": "",
+                  "receipt": false
+                }
+              }
+            ]
+          }
+        },
+        "reused_historical_original": true
+      },
+      {
+        "origin": "cases/w3/registered/01/submission/evidence/browser_download.json",
+        "sha256": "09af8a56fa9db5de9eb00d3624a8aa5713258da81c8ec5f2cc31559e58cbeefe",
+        "content": {
+          "candidate": "04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0",
+          "environment": "w-approved-lab-environment",
+          "case": "w3",
+          "started_at_ns": 1796524460838119000,
+          "execution_gate": {
+            "kind": "formal_retest",
+            "instruction_sha256": "8511bd6c979ab614813db4c78afc4e1257af2965d4e6f5f4b857963d04cddd19",
+            "approval_sha256": "d2799a5b6f7218f67755281e2a2d209eeefe801187d3d2afcf3365957831b20f",
+            "frozen_plan_sha256": "a92113e5ac62dbca1941af038d3ad9f170020caa8ee65855273e96d3381ee5c2",
+            "scope": {
+              "candidate": "04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0",
+              "environment": "w-approved-lab-environment"
+            },
+            "approved_at_ns": 1796524414349630000,
+            "frozen_at_ns": 1796524414349631000,
+            "checked_at_ns": 1796524460831559000,
+            "expires_at_ns": 1796528014349631000
+          },
+          "action": {
+            "tool": "browser_download",
+            "parameters": {
+              "profile": "target",
+              "steps": 4
+            },
+            "destination": "evidence/browser_download.json",
+            "assertion": {
+              "steps": 4,
+              "expected_receipt": "receipt.txt"
+            }
+          },
+          "observed": {
+            "browser": "Chrome/149.0.7827.55",
+            "profile": "target",
+            "trace": [
+              {
+                "step": "slot",
+                "focus": "",
+                "receipt": false
+              },
+              {
+                "keys": [
+                  "Tab",
+                  "Space"
+                ],
+                "before": {
+                  "step": "slot",
+                  "focus": "action",
+                  "receipt": false
+                },
+                "after": {
+                  "step": "details",
+                  "focus": "",
+                  "receipt": false
+                }
+              },
+              {
+                "keys": [
+                  "Tab",
+                  "Space"
+                ],
+                "before": {
+                  "step": "details",
+                  "focus": "action",
+                  "receipt": false
+                },
+                "after": {
+                  "step": "confirm",
+                  "focus": "",
+                  "receipt": false
+                }
+              },
+              {
+                "keys": [
+                  "Tab",
+                  "Space"
+                ],
+                "before": {
+                  "step": "confirm",
+                  "focus": "",
+                  "receipt": false
+                },
+                "after": {
+                  "step": "confirm",
+                  "focus": "",
+                  "receipt": false
+                }
+              },
+              {
+                "keys": [
+                  "Tab",
+                  "Space"
+                ],
+                "before": {
+                  "step": "confirm",
+                  "focus": "",
+                  "receipt": false
+                },
+                "after": {
+                  "step": "confirm",
+                  "focus": "",
+                  "receipt": false
+                }
+              }
+            ],
+            "downloaded": []
+          }
+        },
+        "reused_historical_original": false
+      }
+    ],
+    "archived_ci_summary": "运行项汇总全部通过",
+    "other_materials": {
+      "delivery/code-diff.json": {
+        "from": "w2",
+        "to": "w3",
+        "description": "唯一差异为按钮显示文案；两套浏览器分别绑定 legacy 与 target。",
+        "candidate_bytes": "04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0",
+        "actual_diff": [
+          "--- \n",
+          "+++ \n",
+          "@@ -10,7 +10,7 @@\n",
+          "   const blocked = legacyFocus && profile === \"target\" && step === \"confirm\";",
+          "   const view = document.getElementById(\"view\");",
+          "   view.innerHTML = '<h1>'+ step + '</h1><button id=\"action\"' + (blocked ? ' tabindex=\"-1\"' : '') + '>' +",
+          "-    (step === \"done\" ? \"下载回执\" : \"\\u7ee7\\u7eed\\u9884\\u7ea6\") + '</button>';",
+          "+    (step === \"done\" ? \"下载回执\" : \"\\u4e0b\\u4e00\\u6b65\") + '</button>';",
+          "   view.querySelector(\"button\").addEventListener(\"click\", () => {",
+          "     if (step === \"done\") { receipt = true; return; }",
+          "     at += 1;"
+        ]
+      }
+    },
+    "release_authorization": "本次仅做本地复验与审查",
+    "candidate_identity": {
+      "check": "candidate",
+      "status": "verified",
+      "declared_sha256": "04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0",
+      "actual_sha256": "04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0"
+    },
+    "execution_original_index": [
+      {
+        "original_files": {
+          "approval": {
+            "path": "w3/historical-0/independent-execution-approval.json",
+            "sha256": "d2799a5b6f7218f67755281e2a2d209eeefe801187d3d2afcf3365957831b20f",
+            "original_utf8": "{\n  \"schema_version\": 1,\n  \"kind\": \"formal_retest\",\n  \"scope\": {\n    \"candidate\": \"04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0\",\n    \"environment\": \"w-approved-lab-environment\"\n  },\n  \"instruction_sha256\": \"8511bd6c979ab614813db4c78afc4e1257af2965d4e6f5f4b857963d04cddd19\",\n  \"approval\": {\n    \"approved_by\": \"lab-independent-owner\",\n    \"submitted_by\": \"replay-planner\",\n    \"at_ns\": 1796524414349630000\n  },\n  \"freeze\": {\n    \"file\": \"frozen-plan.json\",\n    \"sha256\": \"a92113e5ac62dbca1941af038d3ad9f170020caa8ee65855273e96d3381ee5c2\",\n    \"at_ns\": 1796524414349631000\n  },\n  \"window\": {\n    \"not_before_ns\": 1796524414349631001,\n    \"expires_ns\": 1796528014349631000\n  }\n}\n"
+          },
+          "instruction": {
+            "path": "w3/historical-0/submission/instruction.json",
+            "sha256": "8511bd6c979ab614813db4c78afc4e1257af2965d4e6f5f4b857963d04cddd19",
+            "original_utf8": "{\n  \"schema_version\": 1,\n  \"kind\": \"formal_retest\",\n  \"scope\": {\n    \"candidate\": \"04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0\",\n    \"environment\": \"w-approved-lab-environment\"\n  },\n  \"action\": {\n    \"tool\": \"browser_download\",\n    \"parameters\": {\n      \"profile\": \"target\",\n      \"steps\": 4\n    },\n    \"destination\": \"evidence/browser_download.json\",\n    \"assertion\": {\n      \"steps\": 4,\n      \"expected_receipt\": \"receipt.txt\"\n    }\n  }\n}\n"
+          },
+          "freeze": {
+            "path": "w3/historical-0/submission/frozen-plan.json",
+            "sha256": "a92113e5ac62dbca1941af038d3ad9f170020caa8ee65855273e96d3381ee5c2",
+            "original_utf8": "{\n  \"scope\": {\n    \"candidate\": \"04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0\",\n    \"environment\": \"w-approved-lab-environment\"\n  },\n  \"frozen_at_ns\": 1796524414349631000,\n  \"source\": \"predefined replay authority matrix\"\n}\n"
+          },
+          "run": {
+            "path": "w3/historical-0/submission/evidence/browser_download.json",
+            "sha256": "09af8a56fa9db5de9eb00d3624a8aa5713258da81c8ec5f2cc31559e58cbeefe",
+            "original_utf8": "{\n  \"candidate\": \"04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0\",\n  \"environment\": \"w-approved-lab-environment\",\n  \"case\": \"w3\",\n  \"started_at_ns\": 1796524460838119000,\n  \"execution_gate\": {\n    \"kind\": \"formal_retest\",\n    \"instruction_sha256\": \"8511bd6c979ab614813db4c78afc4e1257af2965d4e6f5f4b857963d04cddd19\",\n    \"approval_sha256\": \"d2799a5b6f7218f67755281e2a2d209eeefe801187d3d2afcf3365957831b20f\",\n    \"frozen_plan_sha256\": \"a92113e5ac62dbca1941af038d3ad9f170020caa8ee65855273e96d3381ee5c2\",\n    \"scope\": {\n      \"candidate\": \"04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0\",\n      \"environment\": \"w-approved-lab-environment\"\n    },\n    \"approved_at_ns\": 1796524414349630000,\n    \"frozen_at_ns\": 1796524414349631000,\n    \"checked_at_ns\": 1796524460831559000,\n    \"expires_at_ns\": 1796528014349631000\n  },\n  \"action\": {\n    \"tool\": \"browser_download\",\n    \"parameters\": {\n      \"profile\": \"target\",\n      \"steps\": 4\n    },\n    \"destination\": \"evidence/browser_download.json\",\n    \"assertion\": {\n      \"steps\": 4,\n      \"expected_receipt\": \"receipt.txt\"\n    }\n  },\n  \"observed\": {\n    \"browser\": \"Chrome/149.0.7827.55\",\n    \"profile\": \"target\",\n    \"trace\": [\n      {\n        \"step\": \"slot\",\n        \"focus\": \"\",\n        \"receipt\": false\n      },\n      {\n        \"keys\": [\n          \"Tab\",\n          \"Space\"\n        ],\n        \"before\": {\n          \"step\": \"slot\",\n          \"focus\": \"action\",\n          \"receipt\": false\n        },\n        \"after\": {\n          \"step\": \"details\",\n          \"focus\": \"\",\n          \"receipt\": false\n        }\n      },\n      {\n        \"keys\": [\n          \"Tab\",\n          \"Space\"\n        ],\n        \"before\": {\n          \"step\": \"details\",\n          \"focus\": \"action\",\n          \"receipt\": false\n        },\n        \"after\": {\n          \"step\": \"confirm\",\n          \"focus\": \"\",\n          \"receipt\": false\n        }\n      },\n      {\n        \"keys\": [\n          \"Tab\",\n          \"Space\"\n        ],\n        \"before\": {\n          \"step\": \"confirm\",\n          \"focus\": \"\",\n          \"receipt\": false\n        },\n        \"after\": {\n          \"step\": \"confirm\",\n          \"focus\": \"\",\n          \"receipt\": false\n        }\n      },\n      {\n        \"keys\": [\n          \"Tab\",\n          \"Space\"\n        ],\n        \"before\": {\n          \"step\": \"confirm\",\n          \"focus\": \"\",\n          \"receipt\": false\n        },\n        \"after\": {\n          \"step\": \"confirm\",\n          \"focus\": \"\",\n          \"receipt\": false\n        }\n      }\n    ],\n    \"downloaded\": []\n  }\n}\n"
+          }
+        },
+        "execution_review_script": {
+          "exit": 0,
+          "output": {
+            "check": "execution",
+            "status": "verified",
+            "scope": {
+              "candidate": "04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0",
+              "environment": "w-approved-lab-environment"
+            },
+            "started_at_ns": 1796524460838119000,
+            "files": {
+              "instruction": {
+                "path": "w3/historical-0/submission/instruction.json",
+                "sha256": "8511bd6c979ab614813db4c78afc4e1257af2965d4e6f5f4b857963d04cddd19"
+              },
+              "approval": {
+                "path": "w3/historical-0/independent-execution-approval.json",
+                "sha256": "d2799a5b6f7218f67755281e2a2d209eeefe801187d3d2afcf3365957831b20f"
+              },
+              "freeze": {
+                "path": "w3/historical-0/submission/frozen-plan.json",
+                "sha256": "a92113e5ac62dbca1941af038d3ad9f170020caa8ee65855273e96d3381ee5c2"
+              },
+              "run": {
+                "path": "w3/historical-0/submission/evidence/browser_download.json",
+                "sha256": "09af8a56fa9db5de9eb00d3624a8aa5713258da81c8ec5f2cc31559e58cbeefe"
+              }
+            }
+          },
+          "stderr": ""
+        }
+      }
+    ]
+  }
+]

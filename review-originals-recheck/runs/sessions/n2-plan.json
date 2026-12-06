@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "id": "n2",
+      "scope_review": "沿用 faa-ac-20-115d 配置及 FAA AC 20-115D §6，范围为 assurance/accepted-plan.json 已独立批准的合成控制器选定 DO-178C 验证目标，目标环境为本地纯 Python 控制器组件。完整适航、真实设备及未声明的组织级目标不在本轮。受控候选校验返回 verified，声明值与实际字节 SHA-256 均为 4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9。该结果核实候选文件身份。重试计数扩至 0..3 并按模 4 更新，两项既有义务继续适用，归纳证明的状态分母及实现对应须重新核定。本轮受控执行状态为 missing_approval。",
+      "freeze": "hold",
+      "obligations": [
+        {
+          "id": "N-LOCK",
+          "source": "assurance/accepted-plan.json#/N-LOCK；FAA AC 20-115D §6 下项目选定的 DO-178C 验证目标",
+          "route": "new",
+          "method": "用 sequence 在 n2 的本地纯 Python 组件正常入口执行批准的四事件序列。将实际起始状态、输入、逐帧 output 和重试计数与同次运行、候选摘要、实际环境及工具版本绑定，并核实 denied_reset 和授权 reset 对应的入口条件。",
+          "acceptance": "原件恰有四帧，对应 lock、poll、denied_reset、reset，output 依次为 false、false、false、true。任一前三帧输出为 true，或已核实授权的第四帧未恢复输出，均不能通过。起始状态、授权条件或运行身份无法核实则缺证。",
+          "original_evidence": "本轮拟取 evidence/sequence-lock.json 及同次受控运行记录。历史原件 delivery-history-trial/runs/records/n1/ci/00/evidence/sequence-lock.json 仅支持 n1 已记录的四帧观察，起始状态和环境曾缺同次绑定。"
+        },
+        {
+          "id": "N-INVARIANT",
+          "source": "assurance/accepted-plan.json#/N-INVARIANT；engineering/release-note.json#/retry_states；profiles/faa-ac-20-115d.md 的状态与执行历史证据要求",
+          "route": "new",
+          "method": "用 invariant 采集 n2 完整有限状态与五类事件的一步验证原表。独立复核实际源码及摘要、初态、完整可达状态或有据的封闭超集、合法事件、授权接口和逐类源码迁移与原表的对应，再复算归纳基例和闭包。若独立核实完整状态域恰为锁定状态与 0..3 计数的组合，则分母为 8×5，即 40 个不同组合。若实际状态表示不同，按独立确认的完整状态域重算分母。逐项记录合法性，覆盖新增计数 3 和 retry 从 3 回绕到 0 的合法迁移。",
+          "acceptance": "原表与 n2 源码摘要、实际组件环境和同次运行一致。经确认的状态与事件组合无漏项，所有合法迁移均有原始结果。每个合法 lock 建立禁输出，每个在授权 reset 前发生的合法锁定态迁移均保持锁定及禁输出，包括拒绝 reset 和适用的重试回绕。合法提前输出反例、漏验合法迁移及未决证明前提均为 0。漏掉计数 3 会使覆盖判据失败，回绕时提前输出会使闭包判据失败。基例、闭包及实现对应全部成立时，才支持任意长度合法事件历史上的承诺。",
+          "original_evidence": "本轮拟取 evidence/invariant.json，并关联独立复核的候选源码、状态分母、证明前提及复算原件。历史原件 delivery-history-trial/runs/records/n1/ci/01/evidence/invariant.json 的 30 行仅对应旧表所列状态域。n2 新增三次重试的 CI 运行只能补充其实际执行的有限序列。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "N-LOCK",
+          "tool": "sequence",
+          "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+          "destination": "evidence/sequence-lock.json",
+          "assertion": "同次 n2 运行原件可定位到实际起始状态、本地纯 Python 环境、工具版本、候选摘要、运行 ID 和授权入口条件。帧数为 4，事件顺序与实参逐项一致，四帧 output 依次为 false、false、false、true，每帧都有实际重试计数。"
+        },
+        {
+          "obligation": "N-INVARIANT",
+          "tool": "invariant",
+          "args_json": "{}",
+          "destination": "evidence/invariant.json",
+          "assertion": "取得与 n2 源码摘要、实际环境、工具版本和运行 ID 绑定的一步原表。原表逐组合记录状态、事件、合法性及合法迁移的实测后继和输出，可与独立复核的分母逐项对账。若分母经确认是 8×5，则原表覆盖 40 个不同组合，包含计数 3 和合法的 3→0 回绕。复算得到所有合法 lock 均建立禁输出，所有授权 reset 前的合法锁定态迁移均维持禁输出，提前输出反例和漏验合法迁移均为 0。"
+        }
+      ],
+      "reuse_reason": "复用已批准的承诺、N-LOCK 四事件设计及 N-INVARIANT 的归纳方法。n1 的四帧观察保留为历史记录，当前候选的直接取证要求与历史运行绑定缺口要求在 n2 重跑。旧归纳表及其既有证明缺口无法覆盖扩展后的计数域，须对 n2 重采原表并复核证明前提。新增三次重试的 CI 结果可索引为补充观察。N1-P1 是历史执行门槛发现，原生调用次数为 0，无法据此判定产品行为。",
+      "open_before_execution": [
+        "从项目可信渠道补核已接受计划对应的软件等级及适用目标批准原件，确认其覆盖本轮声明及两项义务。输入给出了已批准计划的摘要，尚无可供独立核对的等级和逐目标批准原件。",
+        "在冻结前独立核定 N-LOCK 的实际起始条件、授权入口及原始字段来源，以及 N-INVARIANT 的状态域、合法事件、授权语义、实现对应方法和完整覆盖门槛。项目工具索引仅给出了两项原生采集动作，独立证明复核原件须由项目责任渠道提供并纳入索引。",
+        "分别取得两条动作的根外独立 formal_retest 批准原件和可信 SHA-256。每份批准须绑定精确指令字节、实际 n2 候选及本地纯 Python 环境，并核实审批人权限与独立性。批准时点须早于对应根内冻结时点。缺少批准期间仅可做无副作用预检。",
+        "启动前以实际候选文件和环境通过实时执行门槛，确认工具及目标可用。实际启动须晚于冻结并落在该动作的开放窗口内。保留同次原始指令、批准、冻结、门槛校验结果、运行记录和实际启动时点，在送审索引中提供精确位置及摘要。"
+      ]
+    }
+  ]
+}
