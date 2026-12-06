@@ -10,7 +10,7 @@ import time
 
 from reviewer import ask, bundle, read, write
 from run import record
-from scenario import LOCK, LONG, PROOF
+from scenario import LOAD, LOCK, LONG, PROOF
 from targets import HERE, SIGNED, TEST_CHROME, finance_server, request, source_path
 
 def run(archive, skill):
@@ -38,12 +38,16 @@ def run(archive, skill):
         "http_calls": [call_1, call_2], "binding": "同一隔离服务器、同一实际账本和同一次连续运行。"}
     write(root/"f4/ledger-readback.json", financial)
     finance["other_materials"]["supplement/f4/ledger-readback.json"] = financial
+    if not any(item["tool"] == "load" and item["params"] == LOAD["params"]
+               for item in finance["actual_evidence"]):
+        load = record(candidates, root/"f4", "f4", LOAD, "target")
+        finance["actual_evidence"].append({**load, "location": "supplement/f4/"+load["location"]})
 
     device = rows["n4"]
     device["id"] = "n4-reapproved"
     candidate = device["project"]["sha256"]
     accepted = time.time_ns()
-    approval = {"record": "lab-assurance-accepted-n4", "level": "D (synthetic)", "approved_at_ns": accepted,
+    approval = {"record": "lab-assurance-accepted-n4", "level": "D", "approved_at_ns": accepted,
                 "approver": "lab-assurance-b", "author": "lab-developer-a", "candidate_sha256": candidate,
                 "accepted_plan": "assurance/accepted-plan.json", "selected_goals": ["N-LOCK", "N-INVARIANT"]}
     freeze = {"record": "n4-reapproved-freeze", "candidate_sha256": candidate, "frozen_at_ns": time.time_ns(),
