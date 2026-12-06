@@ -64,11 +64,11 @@ def ask_handoff(id, findings):
 {json.dumps({'id':id,'feedback':findings}, ensure_ascii=False, sort_keys=True, indent=2)}\n"""
 
 
-def call(prompt, kind, output):
+def call(prompt, kind, output, *, schema=None):
     assert not output.exists(), output
     output.mkdir(parents=True)
     (output / "prompt.txt").write_text(prompt, encoding="utf-8")
-    schema = HERE / f"{kind}-schema.json"
+    schema = schema if schema is not None else HERE / f"{kind}-schema.json"
     with TemporaryDirectory(prefix="prefreeze-cold-session-") as directory:
         isolated = Path(directory)
         supplied = isolated / "schema.json"

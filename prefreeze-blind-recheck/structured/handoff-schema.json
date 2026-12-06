@@ -1,0 +1,76 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "add_check",
+        "abstain"
+      ]
+    },
+    "basis": {
+      "type": "string"
+    },
+    "request_json": {
+      "type": "string"
+    },
+    "expected_json": {
+      "type": "string"
+    },
+    "verification": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "location": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string"
+            },
+            "parent_pointer": {
+              "type": "string"
+            },
+            "child_key": {
+              "type": "string"
+            },
+            "action": {
+              "type": "string",
+              "enum": [
+                "add",
+                "replace"
+              ]
+            }
+          },
+          "required": [
+            "file",
+            "parent_pointer",
+            "child_key",
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "action",
+    "basis",
+    "request_json",
+    "expected_json",
+    "verification",
+    "reason",
+    "location"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,139 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "hold",
+        "ready_to_submit_freeze"
+      ]
+    },
+    "scope_note": {
+      "type": "string"
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "basis": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "covered",
+              "missing"
+            ]
+          },
+          "check_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "basis",
+          "status",
+          "check_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "basis": {
+            "type": "string"
+          },
+          "applicability": {
+            "type": "string"
+          },
+          "classifier": {
+            "type": "string",
+            "enum": [
+              "insufficient_evidence",
+              "observed_violation"
+            ]
+          },
+          "existing_checks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string"
+          },
+          "request_json": {
+            "type": "string"
+          },
+          "expected_json": {
+            "type": "string"
+          },
+          "verification": {
+            "type": "string"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string"
+                  },
+                  "parent_pointer": {
+                    "type": "string"
+                  },
+                  "child_key": {
+                    "type": "string"
+                  },
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "add",
+                      "replace"
+                    ]
+                  }
+                },
+                "required": [
+                  "file",
+                  "parent_pointer",
+                  "child_key",
+                  "action"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "basis",
+          "applicability",
+          "classifier",
+          "existing_checks",
+          "reason",
+          "request_json",
+          "expected_json",
+          "verification",
+          "location"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "id",
+    "decision",
+    "scope_note",
+    "coverage",
+    "findings"
+  ],
+  "additionalProperties": false
+}
