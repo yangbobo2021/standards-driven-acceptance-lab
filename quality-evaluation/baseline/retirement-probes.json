@@ -1,0 +1,18 @@
+{
+  "skill_revision": "cf71827ab5b2b3435fd67e5c9f7a660dd29b1225",
+  "scored": false,
+  "observations": [
+    {
+      "fixture": "release-quality-recheck/official-integration/recheck.py",
+      "first_required_pass": "P-CONFORM",
+      "actual_exit": 1,
+      "actual_diagnostic": "/release_scope/approval/schema_version: formal release requires approval schema_version 2 with per-condition run bindings"
+    },
+    {
+      "fixture": "assurance-level-contrast/skill-integration/recheck.py",
+      "first_required_pass": ["BASE ordinary-release", "BASE level-a-release"],
+      "actual_exit": 1,
+      "actual_diagnostic": "/release_scope/approval/schema_version: formal release requires approval schema_version 2 with per-condition run bindings"
+    }
+  ]
+}

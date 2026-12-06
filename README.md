@@ -4,6 +4,12 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+## 当前质量评估
+
+[SKILL 质量评估套件](quality-evaluation/README.md)提供当前基线、覆盖矩阵和统一运行入口。历史实验的保留、合并和退役缘由列在[历史索引](quality-evaluation/archive-index.json)。
+
+## 历史实验
+
 [多文件预约的正式放行回归](booking-multifile-release/REPORT.md)用正式校验器复跑原七案，核对只改模板、共享依赖、漏清单和实际启动文件。
 
 [多文件预约的证据复用对照](booking-multifile-reuse/REPORT.md)比较原样的正式校验与实验验证器，实测只改模板、改共享依赖及缺完整清单。
@@ -94,7 +100,7 @@
 
 [六阶段回归充分性复核](regression-sufficiency/REPORT.md)用 27 处逐条削弱的规则检验既有和补充用例各自能发现哪些退步。
 
-[交付验收回归套件 v1](regression-suite/v1/README.md)归档阶段职责、场景输入、预期判定、修正对照和稳定性评分工具。
+[交付验收回归套件 v1 历史档案](regression-suite/v1/README.md)归档早期阶段职责、场景输入、预期判定和稳定性评分工具。
 
 [六个验收阶段的故障注入](stage-fault-injection/REPORT.md)区分 Skill 已有校验、实验用确定性脚本和需要解释原件的判断。
 

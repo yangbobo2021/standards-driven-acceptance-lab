@@ -1,0 +1,10 @@
+# SKILL 质量评估套件
+
+这是用于后续版本回归的统一入口。用例直接调用待评 SKILL，分别评估正式放行、结构化记录校验、方法组件和真实执行。冻结的用例目录有 75 条。当前基线用正序和逆序分别执行两次，结果见 [基线报告](REPORT.md)。
+
+- [用例目录与评分预期](cases.json)
+- [覆盖矩阵与尚未覆盖的职责](COVERAGE.md)
+- [历史实验盘点](archive-index.json) · [目录处置](history.tsv) · [主要归并及退役明细](dispositions.tsv)
+- [统一运行与版本对比](RUN.md) · [判分和取舍细则](DESIGN.md) · [整理期间的试跑](ITERATIONS.md)
+
+入口位于 `quality-evaluation/evaluate.py`。历史实验文件留在原路径，可通过各自的报告和固定版本复现。
