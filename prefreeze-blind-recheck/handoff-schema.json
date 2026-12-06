@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "add_check",
+        "abstain"
+      ]
+    },
+    "target": {
+      "type": "string"
+    },
+    "check_id": {
+      "type": "string"
+    },
+    "basis": {
+      "type": "string"
+    },
+    "request_json": {
+      "type": "string"
+    },
+    "expected_json": {
+      "type": "string"
+    },
+    "verification": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "action",
+    "target",
+    "check_id",
+    "basis",
+    "request_json",
+    "expected_json",
+    "verification",
+    "reason"
+  ],
+  "additionalProperties": false
+}
