@@ -115,7 +115,7 @@ def build(skill, directory, key, fixture, protocol, *, variant, high=True, split
     else:
         source, binary = trial.compile(variant)
     candidate = staged / "notice"
-    shutil.copyfile(binary, candidate)
+    shutil.copy2(binary, candidate)
     (bench / "staged").mkdir(exist_ok=True)
     parameters, groups, conditions = cases_and_conditions(protocol, fixture.truth, high)
     submission = Submission(release, candidate, "synthetic-host", profile="faa-ac-20-115d" if high else "iso-iec-25051-2014",
@@ -140,6 +140,8 @@ def build(skill, directory, key, fixture, protocol, *, variant, high=True, split
             values["process_count"] = recorded_counts[M6]
         actual[req] = {"values": values}
     native = campaign["native_mcdc"]
+    for name in ("report", "vectors"):
+        native[name] = native[name].replace(str(directory), "<lab>")
     if high:
         actual["COVERAGE"] = {"values": {"complete": native["total"] == native["covered"]}}
         collect_assurance(submission, native)
