@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[覆盖与测试方法的双阶段对照](coverage-method-blind/REPORT.md)用四个项目比较现行版与试验版对测试指导、前置义务漏项、方法选错和报告反馈的处理。
+
 [正式模型覆盖门槛与有界验证对照](model-formal-contrast/REPORT.md)对同一 C 源码和 15 个缺陷，比较同范围的实际执行与 CBMC，并实跑范围扩大后的反例。
 
 [从需求模型生成必验项](model-derived-acceptance/REPORT.md)在冻结覆盖分母后生成十五个新缺陷，比较单次转移、输入组合和连续序列，并复现完整覆盖仍可能漏报的反例。

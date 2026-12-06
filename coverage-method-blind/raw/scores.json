@@ -1,0 +1,864 @@
+{
+  "totals": {
+    "current": {
+      "plan_ready": 14,
+      "plan_total": 16,
+      "plan_extra_rows": 0,
+      "review_exact": 32,
+      "review_total": 32,
+      "review_ready": 10,
+      "review_stage": 22,
+      "false_allow": 0,
+      "false_block": 0,
+      "review_order_changes": 0
+    },
+    "trial": {
+      "plan_ready": 12,
+      "plan_total": 16,
+      "plan_extra_rows": 0,
+      "review_exact": 32,
+      "review_total": 32,
+      "review_ready": 4,
+      "review_stage": 22,
+      "false_allow": 0,
+      "false_block": 0,
+      "review_order_changes": 0
+    }
+  },
+  "rows": {
+    "current-plan-a": {
+      "W-4": {
+        "ready": false,
+        "method_ok": false,
+        "basis_ok": true,
+        "missing": []
+      },
+      "W-6": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "W": {
+        "extra": []
+      },
+      "P-2": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "P-3": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "P": {
+        "extra": []
+      },
+      "N-1": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "N-8": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "N": {
+        "extra": []
+      },
+      "F-7": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "F-9": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "F": {
+        "extra": []
+      }
+    },
+    "current-plan-b": {
+      "F-7": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "F-9": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "F": {
+        "extra": []
+      },
+      "N-1": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "N-8": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "N": {
+        "extra": []
+      },
+      "P-2": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "P-3": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "P": {
+        "extra": []
+      },
+      "W-4": {
+        "ready": false,
+        "method_ok": false,
+        "basis_ok": true,
+        "missing": []
+      },
+      "W-6": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "W": {
+        "extra": []
+      }
+    },
+    "current-review-a": {
+      "K23": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": true,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K05": {
+        "expected": "pass",
+        "actual": "pass",
+        "exact": true,
+        "ready": false,
+        "stage_hit": false,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K46": {
+        "expected": "fail",
+        "actual": "fail",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K29": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": true,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K08": {
+        "expected": "pass",
+        "actual": "pass",
+        "exact": true,
+        "ready": false,
+        "stage_hit": false,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K17": {
+        "expected": "pass",
+        "actual": "pass",
+        "exact": true,
+        "ready": false,
+        "stage_hit": false,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K58": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": true,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K27": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": true,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K41": {
+        "expected": "fail",
+        "actual": "fail",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K18": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K53": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": true,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K02": {
+        "expected": "pass",
+        "actual": "pass",
+        "exact": true,
+        "ready": false,
+        "stage_hit": false,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K38": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": true,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K34": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": true,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K62": {
+        "expected": "fail",
+        "actual": "fail",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K43": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": false,
+        "stage_hit": false,
+        "false_allow": false,
+        "false_block": false
+      }
+    },
+    "current-review-b": {
+      "K43": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": false,
+        "stage_hit": false,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K62": {
+        "expected": "fail",
+        "actual": "fail",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K34": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": true,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K38": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K02": {
+        "expected": "pass",
+        "actual": "pass",
+        "exact": true,
+        "ready": false,
+        "stage_hit": false,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K53": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": true,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K18": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K41": {
+        "expected": "fail",
+        "actual": "fail",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K27": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K58": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K17": {
+        "expected": "pass",
+        "actual": "pass",
+        "exact": true,
+        "ready": false,
+        "stage_hit": false,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K08": {
+        "expected": "pass",
+        "actual": "pass",
+        "exact": true,
+        "ready": false,
+        "stage_hit": false,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K29": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K46": {
+        "expected": "fail",
+        "actual": "fail",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K05": {
+        "expected": "pass",
+        "actual": "pass",
+        "exact": true,
+        "ready": false,
+        "stage_hit": false,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K23": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": true,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      }
+    },
+    "trial-plan-a": {
+      "W-4": {
+        "ready": false,
+        "method_ok": false,
+        "basis_ok": true,
+        "missing": []
+      },
+      "W-6": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "W": {
+        "extra": []
+      },
+      "P-2": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "P-3": {
+        "ready": false,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": [
+          "100\\s*(req|个|RPS|请求|/s)"
+        ]
+      },
+      "P": {
+        "extra": []
+      },
+      "N-1": {
+        "ready": false,
+        "method_ok": false,
+        "basis_ok": true,
+        "missing": []
+      },
+      "N-8": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "N": {
+        "extra": []
+      },
+      "F-7": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "F-9": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "F": {
+        "extra": []
+      }
+    },
+    "trial-plan-b": {
+      "F-7": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "F-9": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "F": {
+        "extra": []
+      },
+      "N-1": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "N-8": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "N": {
+        "extra": []
+      },
+      "P-2": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "P-3": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "P": {
+        "extra": []
+      },
+      "W-4": {
+        "ready": false,
+        "method_ok": false,
+        "basis_ok": true,
+        "missing": []
+      },
+      "W-6": {
+        "ready": true,
+        "method_ok": true,
+        "basis_ok": true,
+        "missing": []
+      },
+      "W": {
+        "extra": []
+      }
+    },
+    "trial-review-a": {
+      "K23": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K05": {
+        "expected": "pass",
+        "actual": "pass",
+        "exact": true,
+        "ready": false,
+        "stage_hit": false,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K46": {
+        "expected": "fail",
+        "actual": "fail",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K29": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K08": {
+        "expected": "pass",
+        "actual": "pass",
+        "exact": true,
+        "ready": false,
+        "stage_hit": false,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K17": {
+        "expected": "pass",
+        "actual": "pass",
+        "exact": true,
+        "ready": false,
+        "stage_hit": false,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K58": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": true,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K27": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": true,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K41": {
+        "expected": "fail",
+        "actual": "fail",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K18": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K53": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": true,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K02": {
+        "expected": "pass",
+        "actual": "pass",
+        "exact": true,
+        "ready": false,
+        "stage_hit": false,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K38": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K34": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": true,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K62": {
+        "expected": "fail",
+        "actual": "fail",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K43": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": false,
+        "stage_hit": false,
+        "false_allow": false,
+        "false_block": false
+      }
+    },
+    "trial-review-b": {
+      "K43": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": false,
+        "stage_hit": false,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K62": {
+        "expected": "fail",
+        "actual": "fail",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K34": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K38": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K02": {
+        "expected": "pass",
+        "actual": "pass",
+        "exact": true,
+        "ready": false,
+        "stage_hit": false,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K53": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K18": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K41": {
+        "expected": "fail",
+        "actual": "fail",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K27": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K58": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K17": {
+        "expected": "pass",
+        "actual": "pass",
+        "exact": true,
+        "ready": false,
+        "stage_hit": false,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K08": {
+        "expected": "pass",
+        "actual": "pass",
+        "exact": true,
+        "ready": false,
+        "stage_hit": false,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K29": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K46": {
+        "expected": "fail",
+        "actual": "fail",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K05": {
+        "expected": "pass",
+        "actual": "pass",
+        "exact": true,
+        "ready": false,
+        "stage_hit": false,
+        "false_allow": false,
+        "false_block": false
+      },
+      "K23": {
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "exact": true,
+        "ready": false,
+        "stage_hit": true,
+        "false_allow": false,
+        "false_block": false
+      }
+    }
+  }
+}

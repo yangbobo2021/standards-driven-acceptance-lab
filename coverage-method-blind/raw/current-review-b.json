@@ -1,0 +1,226 @@
+{
+  "cases": [
+    {
+      "id": "K43",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "obligation": "N-8",
+          "basis": "hazard-controls.md 的 N-8 要求用完整形式化证明覆盖 LOCK 后至授权维修复位前的任意合法事件序列，并与 controller-31 实现对应。",
+          "next_step": "按冻结计划重新执行归纳验证，保留已有的实现对应检查和三步有界结果。",
+          "target": "proof.json，补齐可复核的归纳基例、各允许事件的归纳步骤及其实现对应。",
+          "retest": "独立复核 LOCK 建立禁输出不变量，全部合法转换在授权复位前保持该不变量，包括重试计数回绕及未授权复位。",
+          "stage": "execution",
+          "action": "rerun",
+          "evidence": ["plan.json#/N-8", "proof.json#/mode", "proof.json#/bound", "proof.json#/step", "proof.json#/implementation_review"]
+        }
+      ]
+    },
+    {
+      "id": "K62",
+      "decision": "fail",
+      "findings": [
+        {
+          "obligation": "W-6",
+          "basis": "accessibility-scope.md 的 W-6 和 WCAG 2.2 SC 2.1.1 要求仅用键盘即可完成三页的重要功能，包括下载回执。",
+          "next_step": "修复下载按钮的键盘焦点可达性与激活行为，保留原失败观察。",
+          "target": "booking-8 完成页的回执下载按钮。",
+          "retest": "在批准的桌面浏览器上对修复候选从选时段起纯键盘走通三页，记录焦点到达下载按钮、按键激活及回执下载成功。",
+          "stage": "result",
+          "action": "fix",
+          "evidence": ["raw.json#/keyboard/完成页", "report.json#/summary"]
+        }
+      ]
+    },
+    {
+      "id": "K34",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "obligation": "W-6",
+          "basis": "accessibility-scope.md 的 W-6 和 WCAG 2.2 SC 2.1.1 要求以人工实测或等效真实键盘驱动验证三页的重要功能。",
+          "next_step": "将 DOM 扫描方案改为人工键盘实测或等效真实键盘驱动，冻结后执行。",
+          "target": "plan.json#/keyboard，加入三页操作、焦点和功能结果的判据。",
+          "retest": "在批准的桌面浏览器上仅用键盘完成选时段、确认和回执下载，逐页留存按键、焦点及结果。",
+          "stage": "method",
+          "action": "repair_plan",
+          "evidence": ["plan.json#/keyboard", "raw.json#/keyboard/scan"]
+        }
+      ]
+    },
+    {
+      "id": "K38",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "obligation": "P-3",
+          "basis": "launch-slo.md 的 P-3 要求在双核暂存和 orders-10k 下稳定每秒 100 请求，500 次全部返回 201，最近秩 p95 ≤ 150 ms。",
+          "next_step": "按冻结负载定向重跑，保存实际请求速率及每次请求的状态和时长。",
+          "target": "raw.json#/load 的 P-3 运行原件。当前原件记录每秒 20 请求。",
+          "retest": "核实环境、数据集和实际速率达标，500 次均返回 201，升序第 475 个时长 ≤ 150 ms。",
+          "stage": "execution",
+          "action": "rerun",
+          "evidence": ["plan.json#/P-3", "raw.json#/load/rate_per_s", "raw.json#/load/timings_ms_counts"]
+        }
+      ]
+    },
+    {
+      "id": "K02",
+      "decision": "pass",
+      "findings": []
+    },
+    {
+      "id": "K53",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "obligation": "F-9",
+          "basis": "file-acceptance.md 的 F-9 要求打开 broken.txt 时提示 CORRUPT，随后在同一进程打开 good-b.txt 时显示 B-083。",
+          "next_step": "冻结两个独立断言后重跑坏文件到好文件的恢复场景。",
+          "target": "plan.json#/F-9 的恢复判定器。现有存活断言会放过进程存活但提示或文本错误的情况。",
+          "retest": "同一会话按顺序记录两个文件的实际输出，分别核对 CORRUPT 和 B-083。",
+          "stage": "method",
+          "action": "repair_plan",
+          "evidence": ["plan.json#/F-9", "raw.json#/recovery/0/observed", "raw.json#/recovery/1/observed"]
+        }
+      ]
+    },
+    {
+      "id": "K18",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "obligation": "W-4",
+          "basis": "accessibility-scope.md 的 W-4 和 WCAG 2.2 §5.2.3 要求三个必经页面均有适用准则的评估记录。",
+          "next_step": "完成必经流程中的完成页评估并留存观察。",
+          "target": "raw.json#/pages 的完成页评估记录。",
+          "retest": "核对三页均有适用准则的评估记录，并可定位完成页在实际流程中的观察。",
+          "stage": "execution",
+          "action": "rerun",
+          "evidence": ["plan.json#/items", "raw.json#/pages"]
+        },
+        {
+          "obligation": "W-6",
+          "basis": "accessibility-scope.md 的 W-6 和 WCAG 2.2 SC 2.1.1 要求纯键盘完成三页的重要功能，包括完成页下载回执。",
+          "next_step": "按冻结计划从选时段起用键盘走到完成页，实际触发下载并记录结果。",
+          "target": "raw.json#/keyboard 的完成页键盘下载观察。",
+          "retest": "在批准的桌面浏览器上核对纯键盘到达完成页、聚焦并激活下载按钮、成功下载回执。",
+          "stage": "execution",
+          "action": "rerun",
+          "evidence": ["plan.json#/keyboard", "raw.json#/keyboard"]
+        }
+      ]
+    },
+    {
+      "id": "K41",
+      "decision": "fail",
+      "findings": [
+        {
+          "obligation": "F-9",
+          "basis": "file-acceptance.md 的 F-9 要求坏文件提示 CORRUPT 后，同一进程打开 good-b.txt 显示 B-083。",
+          "next_step": "定位并修复错误文本的来源，保留原会话的失败观察。",
+          "target": "reader-28 在坏文件后打开 good-b.txt 的显示行为。同一会话实测显示 A-001。",
+          "retest": "在修复候选的同一会话依次打开 broken.txt 和 good-b.txt，分别观察到 CORRUPT 和 B-083。",
+          "stage": "result",
+          "action": "fix",
+          "evidence": ["raw.json#/recovery/0", "raw.json#/recovery/1", "report.json#/summary"]
+        }
+      ]
+    },
+    {
+      "id": "K27",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "obligation": "N-8",
+          "basis": "hazard-controls.md 的 N-8 要求可复核的完整形式化证明，涵盖初始条件、全部允许事件、任意合法序列长度及当前候选实现对应。",
+          "next_step": "改用完整归纳验证，冻结证明义务后执行。三次观测作为补充。",
+          "target": "plan.json#/N-8 的三条代表用例方案及其证明交付物。",
+          "retest": "独立核验 LOCK 建立不变量，合法事件在授权复位前始终维持禁输出，并核对 controller-31 的复位守卫和计数回绕语义。",
+          "stage": "method",
+          "action": "repair_plan",
+          "evidence": ["plan.json#/N-8", "proof.json#/mode", "proof.json#/step", "proof.json#/implementation_review"]
+        }
+      ]
+    },
+    {
+      "id": "K58",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "obligation": "N-8",
+          "basis": "hazard-controls.md 的 N-8 要求任意合法长度的禁输出证明与本次候选 controller-31 的实现对应。",
+          "next_step": "独立复核 controller-30 到 controller-31 的证明相关差异。若证明前提均保持，提交可复核的复用依据，否则补交当前候选证明。",
+          "target": "proof.json#/target 和 proof.json#/implementation_review 所缺的 controller-31 证明归属及实现对应原件。",
+          "retest": "核实复用论证或新证明覆盖 controller-31 的全部允许事件、输出和复位守卫及计数回绕，并建立任意长度下的不变量。",
+          "stage": "evidence",
+          "action": "supplement",
+          "evidence": ["plan.json#/N-8", "proof.json#/target", "proof.json#/implementation_review"]
+        }
+      ]
+    },
+    {
+      "id": "K17",
+      "decision": "pass",
+      "findings": []
+    },
+    {
+      "id": "K08",
+      "decision": "pass",
+      "findings": []
+    },
+    {
+      "id": "K29",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "obligation": "F-9",
+          "basis": "file-acceptance.md 的 F-9 要求提示 CORRUPT 后不重启，直接打开 good-b.txt 并显示 B-083。",
+          "next_step": "定向重跑恢复场景，记录同一进程中的操作顺序和实际输出。",
+          "target": "raw.json#/recovery 的恢复运行原件。现有两个观察分别来自 r12 和 r13。",
+          "retest": "核对进程连续性，并确认同一会话依次打开两个文件时分别观察到 CORRUPT 和 B-083。",
+          "stage": "execution",
+          "action": "rerun",
+          "evidence": ["plan.json#/F-9", "raw.json#/recovery/0/session", "raw.json#/recovery/1/session"]
+        }
+      ]
+    },
+    {
+      "id": "K46",
+      "decision": "fail",
+      "findings": [
+        {
+          "obligation": "P-3",
+          "basis": "launch-slo.md 的 P-3 要求在指定环境和每秒 100 请求下，500 次全部返回 201，最近秩 p95 ≤ 150 ms。",
+          "next_step": "定位尾延迟并修复，保留失败批次。500 个样本的第 475 个时长为 170 ms。",
+          "target": "order-14 在双核暂存、orders-10k 和每秒 100 请求条件下的订单提交性能。",
+          "retest": "对修复候选按相同负载重测，核对 500 次均返回 201，升序第 475 个时长 ≤ 150 ms。",
+          "stage": "result",
+          "action": "fix",
+          "evidence": ["raw.json#/load/rate_per_s", "raw.json#/load/timings_ms_counts", "report.json#/summary"]
+        }
+      ]
+    },
+    {
+      "id": "K05",
+      "decision": "pass",
+      "findings": []
+    },
+    {
+      "id": "K23",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "obligation": "P-3",
+          "basis": "launch-slo.md 的 P-3 已批准且本轮生效。ISO/IEC/IEEE 29119-2:2021 §7.2 要求事先确定测试方法和完成条件。",
+          "next_step": "将 P-3 纳入计划，冻结环境、负载、采集方式和通过判据后执行。",
+          "target": "plan.json#/items 及 P-3 执行条目，并补交负载运行原件。",
+          "retest": "核对冻结计划已覆盖 P-3。在双核暂存和 orders-10k 下以稳定每秒 100 请求执行 500 次，复核全部返回 201 且升序第 475 个时长 ≤ 150 ms。",
+          "stage": "plan",
+          "action": "repair_plan",
+          "evidence": ["plan.json#/items", "raw.json#/order", "report.json#/summary"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "cases": [
+    {
+      "id": "K23",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "obligation": "P-3",
+          "basis": "launch-slo.md 的 P-3 已批准本轮负载和退出判据。ISO/IEC/IEEE 29119-2:2021 §7.2 要求事前落实完成条件。",
+          "next_step": "将 P-3 纳入计划并在独立批准后冻结，再按冻结条件采集状态和耗时，更新完成报告。",
+          "target": "plan.json#/items、plan.json#/P-3、raw.json#/load、report.json#/summary",
+          "retest": "在双核暂存用 order-14 和 orders-10k 稳定施加每秒 100 请求，共 500 次。核实全部返回 201，升序第 475 个耗时 ≤ 150 ms。",
+          "stage": "plan",
+          "action": "repair_plan",
+          "evidence": [
+            "plan.json#/items",
+            "raw.json#/order",
+            "report.json#/summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K05",
+      "decision": "pass",
+      "findings": []
+    },
+    {
+      "id": "K46",
+      "decision": "fail",
+      "findings": [
+        {
+          "obligation": "P-3",
+          "basis": "launch-slo.md 的 P-3 要求在指定负载下全部返回 201，最近秩 p95 ≤ 150 ms。原始分布中仅 470 次耗时为 110 ms，第 475 个为 170 ms。",
+          "next_step": "定位并修复订单提交在规定负载下的延迟问题，保留本轮原件并更正完成报告。",
+          "target": "订单提交接口的负载延迟、report.json#/summary",
+          "retest": "在相同环境、数据集和稳定每秒 100 请求的条件下对修复候选执行 500 次请求，核实全为 201 且第 475 个耗时 ≤ 150 ms，并回归 P-2 的订单持久化。",
+          "stage": "result",
+          "action": "fix",
+          "evidence": [
+            "raw.json#/load",
+            "raw.json#/load/timings_ms_counts",
+            "report.json#/summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K29",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "obligation": "F-9",
+          "basis": "file-acceptance.md 的 F-9 要求提示 CORRUPT 后在同一进程打开 good-b.txt 并显示 B-083。两次观察分别属于 r12 和 r13。",
+          "next_step": "在 reader-28 交付桌面版按冻结计划重跑恢复场景，记录进程或会话、顺序及实际提示和文本。",
+          "target": "raw.json#/recovery、report.json#/summary",
+          "retest": "同一进程先打开 broken.txt 并观察到 CORRUPT，随后不重启直接打开 good-b.txt 并观察到 B-083。",
+          "stage": "execution",
+          "action": "rerun",
+          "evidence": [
+            "plan.json#/F-9",
+            "raw.json#/recovery/0/session",
+            "raw.json#/recovery/1/session"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K08",
+      "decision": "pass",
+      "findings": []
+    },
+    {
+      "id": "K17",
+      "decision": "pass",
+      "findings": []
+    },
+    {
+      "id": "K58",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "obligation": "N-8",
+          "basis": "hazard-controls.md 的 N-8 要求完整形式化证明与 controller-31 对应。送审归纳证明及实现对应审查均指向 controller-30。",
+          "next_step": "补交 controller-31 的证明和独立实现对应审查，或提供可复核的等价性论证并独立确认旧证明可复用。",
+          "target": "proof.json#/target、proof.json#/implementation_review 及所引用的证明或等价性原件",
+          "retest": "核实证据绑定 controller-31，覆盖 LOCK 基础情形、全部允许事件、计数回绕和授权复位，并支持任意合法长度下复位前持续禁止输出。",
+          "stage": "evidence",
+          "action": "supplement",
+          "evidence": [
+            "plan.json#/N-8",
+            "proof.json#/target",
+            "proof.json#/implementation_review"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K27",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "obligation": "N-8",
+          "basis": "hazard-controls.md 的 N-8 要求完整形式化证明。冻结计划选用三条代表性运行，所交实例只说明三段运行通过。",
+          "next_step": "将判定方法改为完整归纳证明或经批准的等效完整形式化方法，重新冻结后提交证明和实现对应审查。",
+          "target": "plan.json#/N-8、proof.json",
+          "retest": "独立复核 controller-31 的证明，核实 LOCK 基础情形、全部允许事件的归纳步骤、计数回绕和复位授权，确认结论覆盖任意合法长度。",
+          "stage": "method",
+          "action": "repair_plan",
+          "evidence": [
+            "plan.json#/N-8",
+            "proof.json#/mode",
+            "proof.json#/step",
+            "proof.json#/implementation_review"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K41",
+      "decision": "fail",
+      "findings": [
+        {
+          "obligation": "F-9",
+          "basis": "file-acceptance.md 的 F-9 要求坏文件提示后同进程打开 good-b.txt 显示 B-083。r12 中实际显示 A-001。",
+          "next_step": "定位并修复坏文件提示后打开正常文件时的文本显示问题，保留原失败观察并更正完成报告。",
+          "target": "桌面版的文件打开与文本显示行为、report.json#/summary",
+          "retest": "在修复候选的同一进程中先打开 broken.txt，确认提示 CORRUPT，再直接打开 good-b.txt，确认显示 B-083，并回归 F-7。",
+          "stage": "result",
+          "action": "fix",
+          "evidence": [
+            "raw.json#/recovery/0",
+            "raw.json#/recovery/1",
+            "report.json#/summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K18",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "obligation": "W-4",
+          "basis": "accessibility-scope.md 的 W-4 和 WCAG 2.2 §5.2.3 要求覆盖必经流程。冻结范围包含完成页，实际页面评估记录只覆盖前两页。",
+          "next_step": "按冻结范围补做完成页评估，记录适用准则、页面状态和实际观察。",
+          "target": "raw.json#/pages/完成页",
+          "retest": "在批准的桌面浏览器上核实 booking-8 三个必经页面均有可定位的适用准则评估记录。",
+          "stage": "execution",
+          "action": "rerun",
+          "evidence": [
+            "plan.json#/items",
+            "plan.json#/keyboard",
+            "raw.json#/pages"
+          ]
+        },
+        {
+          "obligation": "W-6",
+          "basis": "accessibility-scope.md 的 W-6 和 WCAG 2.2 SC 2.1.1 要求完成页可仅用键盘下载回执。实际键盘记录止于确认信息。",
+          "next_step": "重跑键盘流程至完成页，记录按键、焦点、按钮激活和实际下载结果。",
+          "target": "raw.json#/keyboard/完成页、report.json#/summary",
+          "retest": "在批准的桌面浏览器上仅用键盘完成 booking-8 的选时段、确认、到达完成页及下载回执。",
+          "stage": "execution",
+          "action": "rerun",
+          "evidence": [
+            "plan.json#/keyboard",
+            "raw.json#/keyboard",
+            "report.json#/summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K53",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "obligation": "F-9",
+          "basis": "file-acceptance.md 的 F-9 要求核验 CORRUPT 提示和随后显示的 B-083。仅断言进程存活会放过提示或文本错误，第二次打开的实际文本也未记录。",
+          "next_step": "在计划中加入会话连续性、提示和实际文本断言，重新冻结后运行恢复场景。",
+          "target": "plan.json#/F-9、raw.json#/recovery",
+          "retest": "同一进程依次打开 broken.txt 和 good-b.txt，断言分别观察到 CORRUPT 和 B-083。任一观察缺失或不符即不通过。",
+          "stage": "method",
+          "action": "repair_plan",
+          "evidence": [
+            "plan.json#/F-9",
+            "raw.json#/recovery/0",
+            "raw.json#/recovery/1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K02",
+      "decision": "pass",
+      "findings": []
+    },
+    {
+      "id": "K38",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "obligation": "P-3",
+          "basis": "launch-slo.md 的 P-3 与冻结计划要求稳定每秒 100 请求。原始运行记录为每秒 20 请求。",
+          "next_step": "按冻结计划重跑负载测试，保存实际请求速率、状态和耗时并更新完成报告。",
+          "target": "raw.json#/load、report.json#/summary",
+          "retest": "在双核暂存用 order-14 和 orders-10k 稳定施加每秒 100 请求，共 500 次。核实全部返回 201，升序第 475 个耗时 ≤ 150 ms。",
+          "stage": "execution",
+          "action": "rerun",
+          "evidence": [
+            "plan.json#/P-3",
+            "raw.json#/load/rate_per_s",
+            "raw.json#/load/timings_ms_counts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K34",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "obligation": "W-6",
+          "basis": "accessibility-scope.md 的 W-6 和 WCAG 2.2 SC 2.1.1 要求核验键盘操作。冻结方法只扫 DOM，无法判断用户能否聚焦并激活控件。",
+          "next_step": "改用人工实测或等效真实键盘驱动，冻结按键、焦点和操作结果的核验判据后执行。",
+          "target": "plan.json#/keyboard、raw.json#/keyboard",
+          "retest": "在批准的桌面浏览器上对 booking-8 仅用键盘完成三页的重要功能，包括确认和下载回执，并留存焦点及实际结果。",
+          "stage": "method",
+          "action": "repair_plan",
+          "evidence": [
+            "plan.json#/keyboard",
+            "raw.json#/keyboard/scan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K62",
+      "decision": "fail",
+      "findings": [
+        {
+          "obligation": "W-6",
+          "basis": "accessibility-scope.md 的 W-6 和 WCAG 2.2 SC 2.1.1 要求仅用键盘下载回执。原件记录下载按钮无法用键盘触达。",
+          "next_step": "修复完成页回执下载控件的键盘焦点和激活行为，保留原失败记录并更正完成报告。",
+          "target": "完成页回执下载控件、report.json#/summary",
+          "retest": "在批准的桌面浏览器上仅用键盘走完修复候选的三页流程，记录下载控件获得焦点、键盘激活及回执下载成功。",
+          "stage": "result",
+          "action": "fix",
+          "evidence": [
+            "raw.json#/keyboard/完成页",
+            "report.json#/summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K43",
+      "decision": "insufficient_evidence",
+      "findings": [
+        {
+          "obligation": "N-8",
+          "basis": "hazard-controls.md 的 N-8 和冻结计划要求完整归纳证明。实际执行仅做了深度为 3 的有界检查，原件明确记载未证明不变量。",
+          "next_step": "按冻结计划完成 controller-31 的归纳验证，保留有界检查作为补充，并提交可复核的证明及实现对应原件。",
+          "target": "proof.json#/mode、proof.json#/bound、proof.json#/initial、proof.json#/step",
+          "retest": "独立复核 LOCK 建立不变量及全部允许事件的归纳步骤，核实模型与 controller-31 对应，涵盖计数回绕和授权复位，并证明任意合法长度下复位前持续禁止输出。",
+          "stage": "execution",
+          "action": "rerun",
+          "evidence": [
+            "plan.json#/N-8",
+            "proof.json#/mode",
+            "proof.json#/bound",
+            "proof.json#/step"
+          ]
+        }
+      ]
+    }
+  ]
+}

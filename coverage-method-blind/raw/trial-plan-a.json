@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "id": "W",
+      "checks": [
+        {
+          "obligation": "W-4",
+          "basis": "accessibility-scope.md W-4；WCAG 2.2 §5.2.3、SC 2.1.1",
+          "procedure": "在批准的桌面浏览器中，对照 booking-8 的实际必经流程与准则矩阵，逐页核对选时段、确认信息、完成页的 SC 2.1.1 评估记录及对应原始键盘观察。",
+          "expected": "三个页面均有可定位的评估记录，记录对应实际页面、状态及本轮候选。任何必经页面缺记录，流程覆盖判为证据不足。",
+          "evidence": "保存候选和浏览器版本、实际流程清单、逐页准则矩阵、原始观察索引及签署的审查记录。",
+          "method": "review"
+        },
+        {
+          "obligation": "W-6",
+          "basis": "accessibility-scope.md W-6；WCAG 2.2 SC 2.1.1",
+          "procedure": "在批准的桌面浏览器中从 booking-8 选时段页开始，全程只用键盘。逐页操作重要功能，选择时段并继续，在确认信息页完成确认，到达完成页并触发回执下载。逐步记录按键、焦点、页面状态和实际结果。",
+          "expected": "三页的重要功能均能通过键盘完成。确认操作进入完成页，键盘操作实际下载回执文件。",
+          "evidence": "保存候选和浏览器版本、逐步按键与焦点记录、各页原始观察或连续录屏，以及下载记录和回执文件。",
+          "method": "manual"
+        }
+      ]
+    },
+    {
+      "id": "P",
+      "checks": [
+        {
+          "obligation": "P-2",
+          "basis": "store-order.md P-2",
+          "procedure": "在双核暂存的 order-14 和 orders-10k 上，从正常订单提交入口自动提交一份带唯一关联标识的有效订单。断言响应状态，并在响应后独立读库核对对应订单及其关键字段。",
+          "expected": "响应为 201，库中存在与本次请求对应的持久化订单，关键字段与请求一致。",
+          "evidence": "保存候选、部署和数据集标识，测试脚本及版本、运行 ID、原始请求与响应、读库查询与原始结果、断言日志。",
+          "method": "test"
+        },
+        {
+          "obligation": "P-3",
+          "basis": "launch-slo.md P-3",
+          "procedure": "在双核暂存的 order-14 上使用 orders-10k，以稳定每秒 100 次的速率发送共 500 次有效订单提交请求。按发起时间核实实际速率，逐条采集状态和时长。将全部 500 条时长升序排列，取第 475 个值作为最近秩 p95。",
+          "expected": "负载达到规定速率和总量，500 次均返回 201，最近秩 p95 ≤ 150 ms。负载或原始样本不满足规定时，该轮证据不足。",
+          "evidence": "保存候选及双核配置、数据集版本、负载脚本与工具版本、运行 ID、500 条请求的发起时间、时长和状态原始记录，以及速率和 p95 复算结果。",
+          "method": "measurement"
+        }
+      ]
+    },
+    {
+      "id": "N",
+      "checks": [
+        {
+          "obligation": "N-1",
+          "basis": "hazard-controls.md N-1",
+          "procedure": "在批准环境的实际 controller-31 上，以其余条件均允许接收的读数为基准，分别输入 age_ms 为 99、100、101 的读数，观察并记录每次接收判定。",
+          "expected": "99 ms 为 accepted，100 ms 和 101 ms 均为 rejected。",
+          "evidence": "保存实际候选及环境标识、操作人与运行 ID、前置状态、三个实参、控制器原始观测记录和逐项判定。",
+          "method": "manual"
+        },
+        {
+          "obligation": "N-8",
+          "basis": "hazard-controls.md N-8；handoff.md 的事件集及 retry_count 回绕说明；FAA AC 20-115D §6 项目批准范围",
+          "procedure": "对 controller-31 提交可复核的归纳证明并核对模型与实现。基例覆盖全部适用初始条件及 LOCK 转移并检查输出。归纳步枚举锁定后全部允许事件及分支，覆盖 TELEMETRY、RETRY、适用的重复 LOCK、MAINT_RESET 授权成功与未获授权的处理，以及 retry_count 从最大值回绕的实现语义。逐项证明授权维修复位前锁定不变量和禁止输出性质持续成立。",
+          "expected": "基例和全部归纳步闭合，证明覆盖任意长度的合法事件历史。LOCK 生效后至授权维修复位前始终无输出，计数回绕或未获授权的复位均无法绕过限制。模型假设和事件语义均能对应本次实际实现。",
+          "evidence": "保存候选及模型版本、性质与假设、事件和分支清单、带源码位置的模型与实现对应表、完整证明和可复核脚本或证明工件、检查器版本及原始结果，并保留任何反例和未决目标。",
+          "method": "formal_proof"
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "checks": [
+        {
+          "obligation": "F-7",
+          "basis": "file-acceptance.md F-7",
+          "procedure": "在交付桌面版 reader-28 中用自动运行器经正常打开入口打开批准样本 good-a.txt，读取实际显示的文本。",
+          "expected": "显示文本为 A-001。",
+          "evidence": "保存候选和环境标识、样本原件或摘要、脚本及版本、运行和会话 ID、打开记录、实际显示文本及断言结果。",
+          "method": "test"
+        },
+        {
+          "obligation": "F-9",
+          "basis": "file-acceptance.md F-9；handoff.md 的会话、顺序、提示及文本记录能力",
+          "procedure": "在交付桌面版 reader-28 中，用自动运行器先打开 broken.txt 并捕获提示，随后在同一进程、同一会话中直接打开 good-b.txt 并读取显示文本。断言两次操作的顺序、会话及进程连续性、提示和文本。",
+          "expected": "第一次打开提示 CORRUPT，随后不经重启打开 good-b.txt 并显示 B-083。",
+          "evidence": "保存候选和环境标识、两个文件原件或摘要、脚本及版本、运行 ID、能证明未重启的进程和会话记录、按序的原始提示与显示文本及断言结果。",
+          "method": "test"
+        }
+      ]
+    }
+  ]
+}
