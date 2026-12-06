@@ -7,10 +7,18 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from reviewer import write
-from targets import CHROME, HERE
+from targets import CHROME, HERE, TEST_CHROME
 
-def run(archive):
-    source = (archive/"candidates/w1.html").read_bytes()
+def run(archive, case):
+    source = (archive/"candidates"/f"{case}.html").read_bytes()
+    if case == "w4":
+        current = (archive/"candidates"/"w4.html").resolve()
+        command = ["node", str(HERE/"probe.mjs"), str(TEST_CHROME), str(current), "target", "4", "observe-download"]
+        observation = json.loads(subprocess.check_output(command, text=True))
+        assert observation["trace"][-1]["after"]["receipt"] is True and observation["downloaded"] == []
+        write(archive/"records/w4/diagnostic/physical-download.json",
+              {"candidate": "w4", "sha256": sha256(source).hexdigest(), **observation})
+        return
     fixed = source.decode().replace("if (step === \"done\") { receipt = true; return; }",
         """if (step === "done") {
       const a = document.createElement("a");
@@ -36,4 +44,6 @@ def run(archive):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("archive", type=Path)
-    run(cli.parse_args().archive)
+    cli.add_argument("--case", choices=("w1", "w4"), default="w1")
+    args = cli.parse_args()
+    run(args.archive, args.case)
