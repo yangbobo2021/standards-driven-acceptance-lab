@@ -7,6 +7,8 @@ replay_dir=$(mktemp -d)
 skill=/absolute/path/to/standards-driven-acceptance
 python3 -B delivery-history-replay/run.py "$skill" "$replay_dir"
 python3 -B delivery-history-replay/controls.py "$skill" "$replay_dir"
+python3 -B delivery-history-replay/diagnostics.py "$skill" "$replay_dir" matched-w1
+python3 -B delivery-history-replay/diagnostics.py "$skill" "$replay_dir" environment
 python3 -B delivery-history-replay/audit.py "$replay_dir"
 ```
 

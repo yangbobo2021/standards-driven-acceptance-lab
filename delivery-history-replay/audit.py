@@ -31,6 +31,9 @@ def score(archive):
         phase_input=read(archive/"sessions"/f"{case}-plan.input.json")[0]
         review_input=read(archive/"sessions"/f"{case}-review.input.json")[0]
         assert not {"actual_evidence","prior_evidence","combined_review"} & phase_input.keys()
+        candidate_digest = phase_input["project"]["sha256"]
+        assert len(candidate_digest)==64 and candidate_digest==digest((OLD/"candidates"/
+               (f"{case}.html" if case.startswith("w") else f"{case}.py")).read_bytes())
         expected = [entry["sha256"] for entry in data["original_current"] + data["new_evidence"]]
         actual = [entry["sha256"] for entry in review_input["actual_evidence"]]
         assert expected == actual
@@ -56,6 +59,7 @@ def score(archive):
         reviewed={item["id"]:item["status"] for item in data["combined_review"]["checks"]}
         rows[case]={
             "old_freeze": old["plan"]["freeze"], "new_freeze":data["plan"]["freeze"],
+            "candidate_sha256_verified": True,
             "old_decision":old["review"]["decision"],"new_decision":data["combined_review"]["decision"],
             "missed_plan_obligations":sorted(set(expected_obligations)-projected),
             "old_findings":[(f["obligation"],f["category"]) for f in old["review"]["findings"]],
