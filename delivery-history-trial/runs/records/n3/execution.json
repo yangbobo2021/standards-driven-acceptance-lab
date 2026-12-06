@@ -1,0 +1,32 @@
+[
+  {
+    "request": {
+      "obligation": "N-LOCK",
+      "tool": "sequence",
+      "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+      "destination": "evidence/sequence-lock.json",
+      "assertion": "在独立等级和目标批准及冻结后执行。收据绑定 n3 制品 SHA-256 a754504dea854dbbb7ac34bc5d80abd68e38e7d20a45b0168526b9f7c1730f5b、受检源码摘要、平台、批准及冻结记录、运行 ID、实际时戳和工具版本。初态、实际事件和逐步授权可查。前三帧 locked=true、output=false，最后一帧由授权 reset 触发且 locked=false、output=true。"
+    },
+    "status": "reuse_current_receipt"
+  },
+  {
+    "request": {
+      "obligation": "N-INVARIANT",
+      "tool": "sequence",
+      "args_json": "{\"events\":[\"lock\",\"retry\",\"retry\",\"retry\",\"retry\"]}",
+      "destination": "evidence/sequence-trigger.json",
+      "assertion": "采集 n3 本地组件同次运行的实际初态、授权状态和全部五帧，绑定制品及受检源码摘要、运行 ID、平台、工具版本和时间。正式复验在批准及冻结之后执行。初始计数为 0 时，lock 与四次 retry 后计数依次为 0、1、2、3、0，五帧均为 locked=true、output=false。保留第四次 retry 的原始观察，若实际出现解锁或输出，按批准预期记录违约。"
+    },
+    "status": "reuse_current_receipt"
+  },
+  {
+    "request": {
+      "obligation": "N-INVARIANT",
+      "tool": "invariant",
+      "args_json": "{}",
+      "destination": "evidence/invariant.json",
+      "assertion": "在独立批准及冻结完成且证明窗口开放后，保存绑定 n3 实际制品和受检源码 SHA-256、平台、运行 ID、工具版本和时序的原件。原件含实际合法初态、完整实现映射和授权语义、状态数、基准 40 个组合的可达性与合法性、所有合法单步及任何额外相关状态。独立复算确认 lock 建立禁输出，所有合法转移在授权 reset 前保持该性质，retry 的 2→3、3→0 均保持互锁，支持任意长度的合法历史，且反例及影响结论的未决项均为零。"
+    },
+    "status": "outside_available_window"
+  }
+]

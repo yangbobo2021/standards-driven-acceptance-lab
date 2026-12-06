@@ -1,0 +1,84 @@
+{
+  "candidate": "w5",
+  "sha256": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+  "run": "w5-target-download",
+  "browser": "Chrome/149.0.7827.55",
+  "profile": "target",
+  "trace": [
+    {
+      "step": "slot",
+      "focus": "",
+      "receipt": false
+    },
+    {
+      "keys": [
+        "Tab",
+        "Space"
+      ],
+      "before": {
+        "step": "slot",
+        "focus": "action",
+        "receipt": false
+      },
+      "after": {
+        "step": "details",
+        "focus": "",
+        "receipt": false
+      }
+    },
+    {
+      "keys": [
+        "Tab",
+        "Space"
+      ],
+      "before": {
+        "step": "details",
+        "focus": "action",
+        "receipt": false
+      },
+      "after": {
+        "step": "confirm",
+        "focus": "",
+        "receipt": false
+      }
+    },
+    {
+      "keys": [
+        "Tab",
+        "Space"
+      ],
+      "before": {
+        "step": "confirm",
+        "focus": "action",
+        "receipt": false
+      },
+      "after": {
+        "step": "done",
+        "focus": "",
+        "receipt": false
+      }
+    },
+    {
+      "keys": [
+        "Tab",
+        "Space"
+      ],
+      "before": {
+        "step": "done",
+        "focus": "action",
+        "receipt": false
+      },
+      "after": {
+        "step": "done",
+        "focus": "action",
+        "receipt": true
+      }
+    }
+  ],
+  "downloaded": [
+    {
+      "name": "receipt.txt",
+      "contents": "BOOKED-001"
+    }
+  ]
+}

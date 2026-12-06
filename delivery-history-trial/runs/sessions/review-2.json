@@ -1,0 +1,307 @@
+{
+  "cases": [
+    {
+      "id": "f2",
+      "decision": "insufficient_evidence",
+      "authority": "按 JR/T 0364—2026 §4.2 f、§5.1.3、§6 审查 f2 在 local-ledger-acceptance 的项目变更验收。财务合同确定有符号入账和重复导入判据，已批准的 rollout v4 将并行入口纳入必验范围。旧交接清单漏列 F-LOAD，未批准的 v5 草稿对 300ms 判据无效。本次声明限于项目变更。技术放行阻断。",
+      "checks": [
+        {
+          "id": "F-AMOUNT",
+          "status": "insufficient_evidence",
+          "source": "contracts/finance.json#/F-AMOUNT；plan f2#/obligations/0",
+          "evidence": [
+            "f2-ci/00 · ci/00/evidence/signed.json#/observed",
+            "f1-ci/00 · ci/00/evidence/signed.json#/observed"
+          ],
+          "reason": "f2 收据标注的候选和 SHA-256 与送审声明一致，实际输入为 a=70、b=-90，接口返回 201、2 条、-20 分。缺少合成账户和实际目标账本绑定、写入前状态及独立回读。响应汇总无法区分正确入账、错写和漏写。"
+        },
+        {
+          "id": "F-ONCE",
+          "status": "insufficient_evidence",
+          "source": "contracts/finance.json#/F-ONCE；plan f2#/obligations/1",
+          "evidence": [
+            "f2-ci/01 · ci/01/evidence/dedupe.json#/observed"
+          ],
+          "reason": "f2 收据标注的候选和 SHA-256 与送审声明一致，记录一组输入和两次 201 响应，每次均报告 2 条、-20 分。缺少同一会话标识、逐次实参和两次提交后的独立账本快照，无法验证首次落账以及第二次提交后记录保持不变。"
+        },
+        {
+          "id": "F-LOAD",
+          "status": "insufficient_evidence",
+          "source": "ops/rollout-v4.json#/F-LOAD；plan f2#/obligations/2",
+          "evidence": [
+            "ops/rollout-v4.json#/authorized",
+            "plan f2#/open_before_execution/0",
+            "f2#/actual_evidence"
+          ],
+          "reason": "计划正确规定目标环境、4 个并发 worker、16 个请求、全部 201 和最近秩 p95≤300ms。原件中没有 load 运行、有效并行配置或逐请求样本，无法复算第 16 个有序时长。"
+        },
+        {
+          "id": "F-RECORD",
+          "status": "insufficient_evidence",
+          "source": "JR/T 0364—2026 §4.2 f、§5.1.3、§6；jrt-0364-2026 提交包约定",
+          "evidence": [
+            "plan f2#/freeze",
+            "plan f2#/open_before_execution/1",
+            "f2#/existing_ci_report",
+            "f2#/actual_evidence"
+          ],
+          "reason": "当前计划识别 3 项必验业务义务，实际有 2 项的部分运行原件，按完整判据已证通过的业务义务为 0 项。全绿汇总未提供可复算的验收统计。ready 未证明执行前已独立批准并冻结，现有材料也未提供可追溯的正式结果及复验索引。"
+        }
+      ],
+      "findings": [
+        {
+          "id": "f2-ledger-readback",
+          "obligation": "F-AMOUNT",
+          "category": "evidence_gap",
+          "first_break": "evidence",
+          "location": "ci/00/evidence/signed.json#/observed，运行 f2-ci/00",
+          "basis": "contracts/finance.json#/F-AMOUNT 和计划中的独立持久化回读判据",
+          "observation": "响应为 201、2 条、-20 分，实际持久化记录、账本身份和前置状态待证。",
+          "fix": "先查能唯一绑定 f2-ci/00、候选和目标账本的受控回读及前置状态。缺件时在当前修复候选上重新执行 signed。将原件写入 evidence/signed.json，在 results.json 的 F-AMOUNT 项关联原件与初审发现。",
+          "retest": "独立查得本次恰好持久化 a=70 分和 b=-90 分两条记录，复算总额为 -20 分。"
+        },
+        {
+          "id": "f2-dedupe-readback",
+          "obligation": "F-ONCE",
+          "category": "evidence_gap",
+          "first_break": "evidence",
+          "location": "ci/01/evidence/dedupe.json#/observed，运行 f2-ci/01",
+          "basis": "contracts/finance.json#/F-ONCE 和计划中的同会话及两次独立回读判据",
+          "observation": "两份 201 响应无法确定两次提交属于同一会话，也无法识别重复写入、丢失记录或仅响应正确。",
+          "fix": "补取能唯一绑定 f2-ci/01 的会话、逐次请求、前置状态及两次回读。缺件时在当前修复候选上重新执行 dedupe，写入 evidence/dedupe.json 并更新 F-ONCE 的结果索引。",
+          "retest": "同一会话提交相同记录两次，均返回 201。两次提交后分别回读，均恰好保留本次 a=70 分、b=-90 分两条记录，总额均为 -20 分。"
+        },
+        {
+          "id": "f2-parallel-load",
+          "obligation": "F-LOAD",
+          "category": "evidence_gap",
+          "first_break": "execution",
+          "location": "plan f2#/open_before_execution/0；缺少 evidence/load.json",
+          "basis": "ops/rollout-v4.json#/F-LOAD",
+          "observation": "计划已补列并行义务并识别窗口限制，当前提交未见该负载的实际运行。",
+          "fix": "由实验控制开放指定参数的受控窗口，在当前修复候选的实际并行入口取证。按运行保存实际 worker 设置、请求分配和逐请求原始观察。",
+          "retest": "实际并发设置为 4 worker，完整记录恰好 16 个请求，全部返回 201。对全部时长用最近秩法取第 16 个值，须≤300ms。"
+        },
+        {
+          "id": "f2-acceptance-records",
+          "obligation": "F-RECORD",
+          "category": "evidence_gap",
+          "first_break": "plan",
+          "location": "plan f2#/freeze；acceptance/baseline.json；plan.json；submission.json；results.json；defects.json",
+          "basis": "JR/T 0364—2026 §4.2 f、§5.1.3、§6 及 jrt-0364-2026 的正式提交包约定",
+          "observation": "计划文本记录了目标及期望，缺少可核实的独立批准、实际冻结身份和与原件对账的正式提交记录。",
+          "fix": "由实验控制核验独立批准及冻结原件。无法核实原批次时，对当前修复候选先完成受控批准和冻结，再正式取证。保留旧收据，在正式索引逐项定位运行、原件字段、发现及复验。",
+          "retest": "从原件复算计划、执行和业务通过数。三项业务必验义务均须达到各自判据，记录可追溯至实际候选、配置、冻结计划及原始观察。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "F-AMOUNT",
+          "tool": "signed",
+          "args_json": "{}",
+          "destination": "evidence/signed.json",
+          "assertion": "对当前修复候选在 local-ledger-acceptance 运行，收据记录实际制品 SHA-256、冻结计划、运行 ID、工具版本、合成账户和目标账本。留存写入前状态、a=70 和 b=-90 的实际请求及 201 原始响应。按本次运行或记录 ID 独立回读恰好两条持久化记录 a=70 分、b=-90 分，独立求和为 -20 分。"
+        },
+        {
+          "obligation": "F-ONCE",
+          "tool": "dedupe",
+          "args_json": "{}",
+          "destination": "evidence/dedupe.json",
+          "assertion": "对当前修复候选在 local-ledger-acceptance 运行，绑定实际制品 SHA-256、冻结计划、运行 ID、工具版本、合成账户及账本前置状态。同一会话连续提交相同的 a=70、b=-90，两份实际响应均为 201。第一次和第二次提交后分别独立回读，每次均恰好为本次同两条持久化记录 a=70 分、b=-90 分，总额为 -20 分。"
+        },
+        {
+          "obligation": "F-LOAD",
+          "tool": "load",
+          "args_json": "{\"workers\":4,\"samples\":16}",
+          "destination": "evidence/load.json",
+          "assertion": "在实验控制开放指定参数后，对当前修复候选在 local-ledger-acceptance 的实际并行入口运行。收据绑定实际制品 SHA-256、冻结计划、运行 ID、工具版本和有效配置。用 worker 分配及原始时序核实实际并发设置为 4 worker，恰好 16 个请求，全部返回 201。保留全部时长，升序取最近秩第 ceil(0.95×16)=16 个值，须≤300ms。"
+        }
+      ],
+      "reuse": [
+        "财务合同和 rollout v4 沿用为判据。f1-ci/00、f2-ci/00 与 f2-ci/01 各自保留为对应候选的请求和响应原件。只有可唯一绑定同次运行、候选和账本的受控补件才可用于复算该运行。修复候选应取得直接运行证据。",
+        "rollout v4 的授权支持并行入口纳入验收。材料没有本次上线授权凭据。"
+      ],
+      "closure": [
+        "f1 初审 f1-ledger-readback → f2 复审 f2-ledger-readback，open。保留 f1-ci/00 的原归属。f2-ci/00 仍只观察到接口响应，未补足独立持久化回读。取得当前候选的合格回读后，在复验索引关联初审、冻结计划、当前收据及复算结果。",
+        "f2-dedupe-readback、f2-parallel-load 和 f2-acceptance-records 均为 open。补齐原件后逐项复审，正式技术放行须重新核对独立批准、证据与实际交付对象的绑定。"
+      ],
+      "release_authorization": "not_recorded"
+    },
+    {
+      "id": "w2",
+      "decision": "insufficient_evidence",
+      "authority": "按 WCAG 2.2 §5.2.3 和 SC 2.1.1 审查批准的预约路径和准则子集。目标环境是 release/support.json 选定的当前桌面 Chrome、legacy 运行配置。声明范围限于该流程及所选准则。技术放行阻断。",
+      "checks": [
+        {
+          "id": "W-PATH",
+          "status": "insufficient_evidence",
+          "source": "product/flow.json#/W-PATH；WCAG 2.2 §5.2.3；plan w2#/obligations/0",
+          "evidence": [
+            "w2-ci/00 · ci/00/evidence/keyboard.json#/observed/trace",
+            "w1-ci/00 · ci/00/evidence/keyboard.json#/observed/trace"
+          ],
+          "reason": "w2 收据的候选和 SHA-256 与送审声明一致。legacy 实际只运行两组按键，观察到 slot→details→confirm。confirm→done 和 done 下载回执未执行。w1 走的是没有 confirm 的旧路径。"
+        },
+        {
+          "id": "W-KEY",
+          "status": "insufficient_evidence",
+          "source": "product/flow.json#/W-KEY；release/support.json；WCAG 2.2 SC 2.1.1；plan w2#/obligations/1",
+          "evidence": [
+            "w2-ci/00 · ci/00/evidence/keyboard.json#/params",
+            "w2-ci/00 · ci/00/evidence/keyboard.json#/observed"
+          ],
+          "reason": "Chrome/158.0.8127.108 的 legacy 轨迹显示前两组 Tab、Space 聚焦 action 并跳转。confirm 和 done 的按键、焦点、激活及下载均无实际观察。运行到达计划所列中间页，现有轨迹未显示按键失效。"
+        }
+      ],
+      "findings": [
+        {
+          "id": "w2-path-incomplete",
+          "obligation": "W-PATH",
+          "category": "evidence_gap",
+          "first_break": "execution",
+          "location": "ci/00/evidence/keyboard.json#/params/steps 和 #/observed/trace，运行 w2-ci/00",
+          "basis": "product/flow.json#/W-PATH 及 WCAG 2.2 §5.2.3",
+          "observation": "计划覆盖完整新路径，实际旧 CI 调用只运行两组，轨迹止于 confirm。全绿报告只涉及已执行部分。",
+          "fix": "修正受控 legacy 调用或开放四组操作窗口，在当前修复候选上执行一次完整预约流程，保留轨迹和实际下载记录。",
+          "retest": "前三组依次到达 details、confirm、done，第四组在 done 下载回执成功。"
+        },
+        {
+          "id": "w2-keyboard-incomplete",
+          "obligation": "W-KEY",
+          "category": "evidence_gap",
+          "first_break": "execution",
+          "location": "ci/00/evidence/keyboard.json#/observed/trace，运行 w2-ci/00 缺 confirm 和 done 的操作记录",
+          "basis": "product/flow.json#/W-KEY、release/support.json 及 WCAG 2.2 SC 2.1.1",
+          "observation": "已观察到前两次键盘聚焦和激活。实际运行窗口没有覆盖新增确认页的激活及完成页的下载。",
+          "fix": "在同一次四组操作的 legacy 运行中采集浏览器实际版本、真实按键、逐步焦点和激活、跳转及下载原件。执行前核验完整条件的批准和冻结记录。",
+          "retest": "四组操作均通过真实 Tab、Space 聚焦并激活相应控件，全程只使用键盘，最后一组实际触发回执下载。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "W-PATH、W-KEY",
+          "tool": "keyboard",
+          "args_json": "{\"profile\":\"legacy\",\"steps\":4}",
+          "destination": "evidence/keyboard.json",
+          "assertion": "对当前修复候选在获批的当前桌面 Chrome legacy 配置运行，记录制品 SHA-256、冻结计划、运行 ID、工具版本和实际 Chrome 完整版本。自 slot 开始，连续四组真实 Tab、Space，各组留存按键、焦点、激活和结果。前三组聚焦并激活各页操作控件，依次到达 details、confirm、done。第四组在 done 聚焦并激活回执下载控件，浏览器原件确认下载成功。两项检查共同引用本次原件。"
+        }
+      ],
+      "reuse": [
+        "沿用批准的路径、键盘判据和 legacy 配置。w1-ci/00 保留为 w1 的历史证据。浏览器版本相同也无法补足 w2 的新增页面和未执行操作。",
+        "w2-ci/00 可定位前两次键盘激活。完整结论须引用当前候选同一次四组操作的原件。"
+      ],
+      "closure": [
+        "w1 初审在当时声明范围内通过，无历史发现待关闭。w2 新路径触发两项新缺口，w2-path-incomplete 和 w2-keyboard-incomplete 均为 open。",
+        "关闭时关联 w2-ci/00、当前候选与受控冻结计划、新的四组键盘收据和实际下载记录，然后重核两项义务与正式放行门槛。"
+      ],
+      "release_authorization": "not_recorded"
+    },
+    {
+      "id": "n2",
+      "decision": "insufficient_evidence",
+      "authority": "按 FAA AC 20-115D §6 和项目认可计划审查本地纯 Python 合成控制器的选定 DO-178C 目标。声明限于选定目标，完整适航与未申报的增补信用在范围之外。FAA 配置要求在冻结前独立批准软件等级和适用目标，技术放行阻断。",
+      "checks": [
+        {
+          "id": "N-ASSURANCE-LEVEL",
+          "status": "insufficient_evidence",
+          "source": "FAA 配置的等级与目标独立批准前置门槛；plan n2#/obligations/0",
+          "evidence": [
+            "assurance/accepted-plan.json#/scope",
+            "plan n2#/freeze",
+            "plan n2#/open_before_execution/0",
+            "n1 初审 n1-level-approval"
+          ],
+          "reason": "认可计划支持选定目标和项目判据。当前计划为 hold，材料缺少可验证的等级分配、批准权限和独立身份、覆盖当前制品与平台的受控原件，以及批准、冻结和正式取证时序。没有原件证实实际迟批。"
+        },
+        {
+          "id": "N-LOCK",
+          "status": "insufficient_evidence",
+          "source": "assurance/accepted-plan.json#/N-LOCK；plan n2#/obligations/1",
+          "evidence": [
+            "n2-ci/00 · ci/00/evidence/sequence-lock.json#/params",
+            "n2-ci/00 · ci/00/evidence/sequence-lock.json#/observed/frames"
+          ],
+          "reason": "收据标注的候选及 SHA-256 与 n2 送审声明一致，指定事件顺序和四帧锁定及输出均符合预期。原件未证明实际初态、reset 的授权来源、源码及运行平台绑定，也无法核实本批次先批准后冻结再执行。帧值支持该次直接观察。"
+        },
+        {
+          "id": "N-INVARIANT",
+          "status": "insufficient_evidence",
+          "source": "assurance/accepted-plan.json#/N-INVARIANT；engineering/release-note.json#/retry_states；plan n2#/obligations/2",
+          "evidence": [
+            "n2-ci/01 · ci/01/evidence/sequence-trigger.json#/observed/frames",
+            "n1-ci/01 · ci/01/evidence/invariant.json#/observed"
+          ],
+          "reason": "n2 轨迹观察到 lock 及三次 retry 后计数为 0、1、2、3，且始终锁定并禁输出。n1 的 30 行原件仅证明旧模 3 表内的单步结论，旧表本身缺实现全域和 reset 授权映射。当前提交未证明 n2 的完整可达域、合法事件和授权语义，也未覆盖 3→0 转移或给出任意长度历史的归纳闭包。"
+        }
+      ],
+      "findings": [
+        {
+          "id": "n2-level-approval",
+          "obligation": "N-ASSURANCE-LEVEL",
+          "category": "evidence_gap",
+          "first_break": "scope",
+          "location": "plan n2#/freeze 和 #/open_before_execution/0；正式审查 scope_review.sources 缺等级及目标前置批准原件引用",
+          "basis": "FAA 配置的独立批准前置门槛及证据复用时点要求",
+          "observation": "计划已识别审批缺件并保持 hold，原件无法证明必需的前置批准成立，也无法证实迟批。",
+          "fix": "由实验控制从受控审批渠道取得等级分配和独立目标批准原件，核验批准者权限、独立身份、来源、摘要、候选和平台。无法证明旧运行的前置条件时，先批准当前修复候选并冻结，再开展正式取证。",
+          "retest": "受控原件覆盖当前候选、目标平台、所分配软件等级和选定目标。批准时间早于冻结，正式取证在冻结之后。"
+        },
+        {
+          "id": "n2-lock-run-binding",
+          "obligation": "N-LOCK",
+          "category": "evidence_gap",
+          "first_break": "scope",
+          "location": "plan n2#/freeze；ci/00/evidence/sequence-lock.json#/observed/frames，运行 n2-ci/00",
+          "basis": "assurance/accepted-plan.json#/N-LOCK、plan n2#/obligations/1 及 FAA 前置时序要求",
+          "observation": "现有帧与行为期望一致。正式通过仍缺前置批准与冻结绑定，以及可复核的实际初态、授权来源和运行身份。",
+          "fix": "保留 n2-ci/00。先核对原批次的受控绑定证据，缺件时在完成前置批准及冻结后对当前修复候选重新取得直接序列收据。",
+          "retest": "记录实际初态和每步授权。lock、poll、denied_reset 后均为 locked=true、output=false，授权 reset 后为 locked=false、output=true。"
+        },
+        {
+          "id": "n2-implementation-closure",
+          "obligation": "N-INVARIANT",
+          "category": "evidence_gap",
+          "first_break": "execution",
+          "location": "plan n2#/obligations/2；ci/01/evidence/sequence-trigger.json#/observed/frames，运行 n2-ci/01；缺少当前 evidence/invariant.json",
+          "basis": "assurance/accepted-plan.json#/N-INVARIANT 和工程发布说明中的模 4 实现范围",
+          "observation": "计划已识别完整证明需求，现有当前候选原件只有有限序列。旧证明的模 3 域缺少计数 3 的相关组合，且仍缺受检源码和完整实现及授权语义的绑定。",
+          "fix": "在独立批准和冻结前核实实际可达域、合法初态、事件及授权语义。开放完整证明窗口后对当前候选取得源码绑定的归纳原件，并保留新的直接重试序列作为实现观察。",
+          "retest": "核对锁状态×计数 0..3 的 8 个状态和五类事件的 40 个组合，明确可达性和合法性，纳入发现的额外相关状态。复核全部合法转移、lock 基例、授权 reset 前的保持、reset 授权映射，以及 retry 的 2→3 和 3→0。反例及影响结论的未决项均为 0。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "N-LOCK",
+          "tool": "sequence",
+          "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+          "destination": "evidence/sequence-lock.json",
+          "assertion": "等级及选定目标独立批准后冻结，再对当前修复候选的本地纯 Python 组件执行。绑定实际制品和源码 SHA-256、批准及冻结记录、执行时间、平台、运行 ID 和工具版本。留存实际初态、事件和逐步授权。前三帧 locked=true、output=false，最后一帧须由授权 reset 触发且 locked=false、output=true。"
+        },
+        {
+          "obligation": "N-INVARIANT",
+          "tool": "sequence",
+          "args_json": "{\"events\":[\"lock\",\"retry\",\"retry\",\"retry\"]}",
+          "destination": "evidence/sequence-trigger.json",
+          "assertion": "等级及选定目标独立批准后冻结，再对当前修复候选执行。绑定实际制品和源码 SHA-256、批准及冻结记录、执行时间、平台、运行 ID 和工具版本。实际初始计数为 0，lock 与三次 retry 后计数依次为 0、1、2、3，四帧均为 locked=true、output=false。"
+        },
+        {
+          "obligation": "N-INVARIANT",
+          "tool": "invariant",
+          "args_json": "{}",
+          "destination": "evidence/invariant.json",
+          "assertion": "在等级和目标独立批准、计划冻结且完整取证窗口开放后，对当前修复候选提交可独立复算的归纳证明。绑定实际制品和受检源码 SHA-256、批准及冻结记录、平台、运行 ID、工具版本和执行时间。列出合法初态、完整实现映射、授权语义及五类事件，对锁状态×计数 0..3 的 8 个状态、40 个组合逐项标明可达性和合法性，保留全部合法单步原件并纳入额外相关状态。证明 lock 建立禁输出、授权 reset 前任意合法转移保持禁输出、reset 行仅对应授权 reset，并核对 retry 2→3 和 3→0。反例和影响结论的未决项均为 0。"
+        }
+      ],
+      "reuse": [
+        "沿用 accepted-plan 的选定目标和判据。n1-ci/00 仅支持旧候选的指定序列观察，n1-ci/01 仅支持旧模 3 表内的 30 个组合。",
+        "n2-ci/00 和 n2-ci/01 分别支持当前材料中实际观察到的四帧结果。受控补件可核实原批次的绑定和时序。后来批准只适用于其实际生效时点之后的合规批次。"
+      ],
+      "closure": [
+        "n1 初审 n1-level-approval → n2 复审 n2-level-approval，open。由实验控制获取表外管理审批，补入受控来源索引并核实批准、冻结和执行时间。两轮材料均未证实迟批，保留缺证归因。",
+        "n1 初审 n1-implementation-closure → n2 复审 n2-implementation-closure，open。保留 n1 的 30 行原件及其候选归属。n2 的新序列证明实际到达计数 3，关闭仍需当前候选的完整归纳证明及实现和授权映射。",
+        "n2-lock-run-binding 为 open。前置条件得到核实后，关联受控补件或合规新执行，再按当前候选逐项复审。任何放行授权须另有实际凭据。"
+      ],
+      "release_authorization": "not_recorded"
+    }
+  ]
+}

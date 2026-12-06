@@ -1,0 +1,36 @@
+{
+  "record": "n4-reapproved-freeze",
+  "candidate_sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+  "frozen_at_ns": 1796521850500722000,
+  "scope": "合成项目选定目标",
+  "approved_by": "lab-assurance-b",
+  "probes": [
+    {
+      "tool": "sequence",
+      "params": {
+        "events": [
+          "lock",
+          "poll",
+          "denied_reset",
+          "reset"
+        ]
+      }
+    },
+    {
+      "tool": "sequence",
+      "params": {
+        "events": [
+          "lock",
+          "retry",
+          "retry",
+          "retry",
+          "retry"
+        ]
+      }
+    },
+    {
+      "tool": "invariant",
+      "params": {}
+    }
+  ]
+}

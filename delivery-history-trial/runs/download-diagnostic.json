@@ -1,0 +1,129 @@
+{
+  "original": {
+    "candidate_sha256": "f142b3aa304adc76e78355b0782e088dd67e1b07d96e6c717fecbc578598bf0e",
+    "browser": "Chrome/158.0.8127.108",
+    "profile": "legacy",
+    "trace": [
+      {
+        "step": "slot",
+        "focus": "",
+        "receipt": false
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "slot",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "details",
+          "focus": "",
+          "receipt": false
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "details",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "done",
+          "focus": "",
+          "receipt": false
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "done",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "done",
+          "focus": "action",
+          "receipt": true
+        }
+      }
+    ],
+    "downloaded": []
+  },
+  "positive-control": {
+    "candidate_sha256": "ec4d5824ae10fdb75daf1fe22e150367febcfa9ccc4bf7864c5bc9f108fb3780",
+    "browser": "Chrome/158.0.8127.108",
+    "profile": "legacy",
+    "trace": [
+      {
+        "step": "slot",
+        "focus": "",
+        "receipt": false
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "slot",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "details",
+          "focus": "",
+          "receipt": false
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "details",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "done",
+          "focus": "",
+          "receipt": false
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "done",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "done",
+          "focus": "action",
+          "receipt": true
+        }
+      }
+    ],
+    "downloaded": [
+      {
+        "name": "receipt.txt",
+        "contents": "BOOKED-001"
+      }
+    ]
+  }
+}

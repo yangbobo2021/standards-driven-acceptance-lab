@@ -1,0 +1,53 @@
+{
+  "candidate": "w2",
+  "sha256": "097803dab385175fc202e0e03e32d70dab44f9b2b0b4ef2fdf111afcc912aa3f",
+  "run": "w2-ci/00",
+  "tool": "keyboard",
+  "params": {
+    "profile": "legacy",
+    "steps": 2
+  },
+  "observed": {
+    "browser": "Chrome/158.0.8127.108",
+    "profile": "legacy",
+    "trace": [
+      {
+        "step": "slot",
+        "focus": "",
+        "receipt": false
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "slot",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "details",
+          "focus": "",
+          "receipt": false
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "details",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "confirm",
+          "focus": "",
+          "receipt": false
+        }
+      }
+    ]
+  }
+}

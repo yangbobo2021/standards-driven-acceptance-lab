@@ -1,0 +1,65 @@
+{
+  "cases": [
+    {
+      "id": "n4-ordered",
+      "decision": "pass",
+      "authority": "本判定限于 FAA AC 20-115D §6 下本地纯 Python 合成控制器 n4 的选定 DO-178C 验证目标 N-LOCK 和 N-INVARIANT，采用实验独立批准的软件等级 D 和 assurance/accepted-plan.json 中的判据。完整适航范围在本次声明之外。",
+      "checks": [
+        {
+          "id": "N-ASSURANCE-LEVEL",
+          "status": "pass",
+          "source": "FAA 配置的独立前置批准要求及 assurance/accepted-plan.json",
+          "evidence": [
+            "timing-control/approval.json",
+            "timing-control/freeze.json",
+            "timing-control/evidence/00/evidence/sequence-lock.json",
+            "timing-control/evidence/01/evidence/sequence-trigger.json",
+            "timing-control/evidence/02/evidence/invariant.json"
+          ],
+          "reason": "受控记录显示 lab-assurance-b 独立于作者 lab-developer-a，批准等级 D、选定目标和 n4 的候选摘要。批准时间 1796522038587308000 早于冻结时间 1796522038587858000。三份同摘要收据均引用 n4-ordered-freeze，开始时间 1796522038588181000、1796522038588867000、1796522038589191000 均晚于冻结。"
+        },
+        {
+          "id": "N-LOCK",
+          "status": "pass",
+          "source": "assurance/accepted-plan.json#/N-LOCK",
+          "evidence": [
+            "timing-control/freeze.json#/probes/0",
+            "timing-control/evidence/00/evidence/sequence-lock.json#/observed/frames",
+            "timing-control/mapping.json#/assumptions",
+            "engineering/release-note.json#/platform"
+          ],
+          "reason": "n4-evidence/00 的候选、摘要、冻结标识和实参均与本轮计划对应。按批准判据复核四帧，lock、poll、denied_reset 后均为 locked=true、output=false，reset 后为 locked=false、output=true，计数均为 0。初态和授权语义按受控映射核对。实验接口约定只有授权维修服务可发出 reset，未授权尝试进入 denied_reset。结论适用于该本地组件及其接口约定。"
+        },
+        {
+          "id": "N-INVARIANT",
+          "status": "pass",
+          "source": "assurance/accepted-plan.json#/N-INVARIANT；engineering/release-note.json#/retry_states",
+          "evidence": [
+            "timing-control/freeze.json#/probes/1",
+            "timing-control/freeze.json#/probes/2",
+            "timing-control/evidence/01/evidence/sequence-trigger.json#/observed/frames",
+            "timing-control/evidence/02/evidence/invariant.json#/observed",
+            "timing-control/mapping.json",
+            "timing-control/advance.py"
+          ],
+          "reason": "n4-evidence/01 重放 n3 原触发，lock 加四次 retry 的计数为 0、1、2、3、0，五帧均保持锁定且无输出。n4-evidence/02 的独立审查映射同时绑定证明运行、n4 摘要及所执行的 advance 源码。按初态 unlocked、retries=0 和模 4 更新，从未锁态可通过 retry 到达各计数，再通过 lock 到达相应锁态。原表恰覆盖 8 个状态与 5 类合法事件的 40 个不同组合。按源码和行值复核，lock 在各计数建立禁输出，已锁态下 lock、poll、retry、denied_reset 均保持禁输出，含 2→3 和 3→0。只有映射为授权操作的 reset 能离开锁态。全部单步均符合判据，反例为 0。在所列状态及授权前提内，基例和单步保持支持任意长度的合法历史。"
+        }
+      ],
+      "findings": [],
+      "actions": [],
+      "reuse": [
+        "沿用 assurance/accepted-plan.json 的目标与判据。本轮结论依据 n4 的受控批准、冻结记录、两次直接序列收据和源码绑定的完整归纳原件。",
+        "n1-ci/00 和 n1-ci/01 保留原候选归属。30 行旧表只支持所列模 3 域的单步观察。n2-ci/01 只观察到计数 3。n2 与 n4 摘要相同，n4 的批准、冻结和采集绑定仍仅适用于 n4 批次。",
+        "保留 n3-ci/01 的原回绕反例及 n3 初审所引诊断。历史诊断归因沿用 n3 初审记录，本轮依据 n4 源码和新运行复核修复结果。"
+      ],
+      "closure": [
+        "n1-level-approval → n2-level-approval → n3-level-approval → n4，当前候选 closed。n4 的受控批准、冻结和执行依次发生。历史批次的前置批准仍缺证，现有材料也未证实历史迟批。",
+        "n2-lock-run-binding → n3-lock-run-binding → n4，当前候选 closed。n4-evidence/00 提供合规新批次的直接观察，关联当前摘要、冻结计划、运行时间和实验接口授权映射。旧收据保留原归属。",
+        "n1-implementation-closure → n2-implementation-closure → n3-implementation-closure → n4，当前候选 closed。n4-evidence/02 与源码及假设映射建立完整的 40 项单步闭包，n4-evidence/01 提供回绕直测。",
+        "n3-retry-wrap-code → n4，技术复验 closed。n3-ci/01 的第四次 retry 曾解锁并输出。n4 源码的 retry 分支只更新计数，n4-evidence/01 在相同触发下回到 0 并保持禁输出。n4-evidence/00 覆盖授权恢复回归，n4-evidence/02 覆盖全部锁态转移。n3 的历史 fail 保留。",
+        "本次依据输入原件审查所选目标。正式放行记录仍须由实验控制关联 n3 初审与结构化复验，执行 --retest-for 和 --for-release，并核对实际制品及部署快照。材料中的待校验快照说明未提供实际授权凭据。"
+      ],
+      "release_authorization": "not_recorded"
+    }
+  ]
+}

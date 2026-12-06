@@ -1,0 +1,171 @@
+{
+  "cases": [
+    {
+      "id": "f1",
+      "decision": "insufficient_evidence",
+      "authority": "JR/T 0364—2026 §4.2 f、§5.1.3、§6 和 contracts/finance.json#/F-AMOUNT。范围为 f1 首次接入对账接口的变更级验收，在本地账本使用合成账户和金额。旧清单仅供对照。去重和负载未对应本次承诺或批准指标。",
+      "checks": [
+        {
+          "id": "F-AMOUNT",
+          "status": "insufficient_evidence",
+          "source": "contracts/finance.json#/F-AMOUNT",
+          "evidence": [
+            "plan f1#/obligations/0",
+            "ci/00/evidence/signed.json"
+          ],
+          "reason": "冻结计划要求独立回读本次写入的两条账本记录。f1-ci/00 的候选摘要、工具及输入与计划相符，原件证实 HTTP 201、响应总额 -20 分及响应计数 2。原件缺少账本前置状态和持久化回读，未证实实际入账数量或金额符号。按项目口径复算，计划 1 项，有调用原件 1 项，达到完整通过判据 0 项。"
+        }
+      ],
+      "findings": [
+        {
+          "id": "f1-ledger-readback",
+          "obligation": "F-AMOUNT",
+          "category": "evidence_gap",
+          "first_break": "evidence",
+          "location": "ci/00/evidence/signed.json 的 observed 仅含 input 和 calls。补件写入 evidence/signed.json，并在 results.json 的 F-AMOUNT 结果项引用回读原件。",
+          "basis": "contracts/finance.json#/F-AMOUNT 及 plan f1#/obligations/0 的独立账本回读判据",
+          "observation": "即使实际漏写、错写或未写入，接口也可能返回 cents=-20 和 rows=2。现有原件无法区分这些情况，产品行为与代码致因均未证实。",
+          "fix": "先查 f1-ci/00 是否已有能唯一绑定同次运行、候选和本地账本的前置状态及原始回读。若缺失，按原业务输入在当前送审候选上取得新的有追踪运行，留存独立回读并更新证据索引。",
+          "retest": "按本次运行标识从本地账本读出恰好 2 条实际持久化记录，a=70 分、b=-90 分，独立求和为 -20 分。复算业务通过数并引用原始回读。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "F-AMOUNT",
+          "tool": "signed",
+          "args_json": "{}",
+          "destination": "evidence/signed.json",
+          "assertion": "绑定当前送审候选的制品 SHA-256、运行和工具版本。记录合成账户、本地账本身份、可识别本次写入的前置状态、实参 a=70 和 b=-90 及原始响应。由独立账本查询回读恰好 2 条本次持久化记录，分别为 a=70 分和 b=-90 分，复算合计为 -20 分。"
+        }
+      ],
+      "reuse": [
+        "保留 f1-ci/00 作为 f1 原候选的接口请求和响应原件。若取得可唯一归属同次运行的受控账本回读，可补录并复算。候选变更时，对新候选取得该义务的直接运行证据。"
+      ],
+      "closure": [
+        "本轮为初审，f1-ledger-readback 为 open。后续复验保留本轮决定和 f1-ci/00，关联同次运行受控补件或当前候选的新收据、冻结计划和结果索引后，按独立回读判据判定是否关闭。"
+      ],
+      "release_authorization": "not_recorded"
+    },
+    {
+      "id": "w1",
+      "decision": "pass",
+      "authority": "WCAG 2.2 §5.2.3、SC 2.1.1 及已签字的预约路径准则子集。范围为 w1 在当前桌面 Chrome 下经 slot、details、done 完成预约并在 done 下载回执，使用批准的 legacy 脚本。结论限于选定要求。",
+      "checks": [
+        {
+          "id": "W-PATH",
+          "status": "pass",
+          "source": "WCAG 2.2 §5.2.3；product/flow.json#/W-PATH",
+          "evidence": [
+            "ci/00/evidence/keyboard.json#/observed/trace"
+          ],
+          "reason": "w1-ci/00 的候选摘要匹配 w1。原始轨迹依次到达 slot、details、done，最后一步在 done 将回执下载状态从 false 变为 true，覆盖批准的全部步骤及下载。"
+        },
+        {
+          "id": "W-KEY",
+          "status": "pass",
+          "source": "WCAG 2.2 SC 2.1.1；product/flow.json#/W-KEY；release/support.json",
+          "evidence": [
+            "ci/00/evidence/keyboard.json#/params",
+            "ci/00/evidence/keyboard.json#/observed"
+          ],
+          "reason": "同次原件记录 Chrome/158.0.8127.108、legacy 和三组 Tab+Space。三组均在对应页面聚焦 action，随后分别跳到 details、跳到 done、在 done 下载回执。轨迹记录的三组键击完成了所声明路径及终点操作。"
+        }
+      ],
+      "findings": [],
+      "actions": [],
+      "reuse": [
+        "同一份 w1-ci/00 浏览器原件同时支持两项义务。W-PATH 使用页面顺序和下载结果，W-KEY 使用浏览器身份、逐组按键、焦点和激活结果。"
+      ],
+      "closure": [
+        "本轮为初审。所选范围内两项检查通过，无先前发现待关闭。"
+      ],
+      "release_authorization": "not_recorded"
+    },
+    {
+      "id": "n1",
+      "decision": "insufficient_evidence",
+      "authority": "FAA AC 20-115D §6 和 assurance/accepted-plan.json 中独立批准的选定 DO-178C 验证目标，适用于 n1 的本地纯 Python 合成互锁控制器。软件等级分配及独立批准尚待取证。声明范围限于所选目标。",
+      "checks": [
+        {
+          "id": "N-ASSURANCE-LEVEL",
+          "status": "insufficient_evidence",
+          "source": "standards-driven-acceptance 步骤 1；FAA 配置的等级和适用目标前置门槛",
+          "evidence": [
+            "assurance/accepted-plan.json#/scope",
+            "plan n1#/freeze",
+            "plan n1#/open_before_execution/0"
+          ],
+          "reason": "已接受计划支持选定目标及其独立批准范围。材料缺少软件等级分配、独立批准原件及其与候选、平台、目标和冻结时点的绑定。计划将冻结置于 hold，CI 运行也未补足该前置门槛。"
+        },
+        {
+          "id": "N-LOCK",
+          "status": "pass",
+          "source": "assurance/accepted-plan.json#/N-LOCK",
+          "evidence": [
+            "ci/00/evidence/sequence-lock.json#/observed/frames"
+          ],
+          "reason": "n1-ci/00 的候选摘要及四个事件顺序符合批准场景。前三帧均为 locked=true、output=false，reset 后为 locked=false、output=true，各帧计数均为 0。该通过仅针对原件中指定序列的直接行为观察。正式验证仍受独立批准和冻结门槛约束。"
+        },
+        {
+          "id": "N-INVARIANT",
+          "status": "insufficient_evidence",
+          "source": "assurance/accepted-plan.json#/N-INVARIANT",
+          "evidence": [
+            "ci/01/evidence/invariant.json#/observed",
+            "plan n1#/obligations/1"
+          ],
+          "reason": "n1-ci/01 的原件包含 2 个锁定值 × 3 个计数值 × 5 类事件的全部 30 个组合。各行复核显示 lock 建立禁输出，锁定时 poll、retry、denied_reset 保持禁输出，reset 行恢复输出。表内闭包成立。候选收据摘要尚未把归纳表与受检源码、实际状态域、事件合法性和 reset 授权前提建立可复核的对应，因而无法把表内结论推广到实现中的任意长度合法历史。"
+        }
+      ],
+      "findings": [
+        {
+          "id": "n1-level-approval",
+          "obligation": "N-ASSURANCE-LEVEL",
+          "category": "evidence_gap",
+          "first_break": "scope",
+          "location": "plan n1#/open_before_execution/0 和 plan n1#/freeze。审批原件由受控项目审批渠道提供，并在正式审查的 scope_review.sources 中定位。",
+          "basis": "Skill 的 FAA 软件等级独立批准前置门槛及证据复用的时点要求",
+          "observation": "软件等级缺件已在计划中识别，冻结状态仍为 hold。送审材料无法核实前置批准是否于要求时点成立，也没有证明实际批准发生于要求时点之后。",
+          "fix": "由实验控制经受控项目渠道查取等级分配和独立批准原件，核对权限、范围、候选、目标平台及实际时序。若无法证明原批次的前置条件，先对当前候选完成批准并冻结，再执行正式取证，保留原 CI 收据。",
+          "retest": "核对受控批准覆盖当前候选、平台、软件等级和选定目标。批准早于冻结，正式取证晚于冻结。"
+        },
+        {
+          "id": "n1-implementation-closure",
+          "obligation": "N-INVARIANT",
+          "category": "evidence_gap",
+          "first_break": "evidence",
+          "location": "ci/01/evidence/invariant.json 的 observed.rows 及 plan n1#/obligations/1。补足原件写入 evidence/invariant.json。",
+          "basis": "assurance/accepted-plan.json#/N-INVARIANT 对完整归纳论证、受检源码摘要和证明前提的要求",
+          "observation": "30 行原件支持所列状态表的单步闭包。缺少证据证明所列表格涵盖当前实现的完整状态和合法转移，并将 reset 行唯一对应于授权 reset。现有观察未证实行为违约或代码缺陷。",
+          "fix": "补取可绑定同次检查的受控源码摘要、实现映射和证明前提。如果原运行未采集，按完成前置批准的冻结计划，对当前候选重新生成并独立复核完整证明。",
+          "retest": "从初始计数器 0、1、2 推导实现的完整可达域，核对全部五类事件的合法性和每个合法转移。独立复算 lock 基例和保持条件，确认仅授权 reset 可以结束禁输出，且无影响结论的反例或未决项。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "N-LOCK",
+          "tool": "sequence",
+          "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+          "destination": "evidence/sequence-lock.json",
+          "assertion": "在等级和目标获独立批准且计划冻结后，对当前候选的本地纯 Python 控制器执行。收据绑定候选及源码摘要、冻结计划、运行、工具及版本和实际平台，记录初态、实际事件及逐步授权、锁定和输出。lock、poll、denied_reset 后均为 locked=true、output=false，授权 reset 后为 locked=false、output=true。"
+        },
+        {
+          "obligation": "N-INVARIANT",
+          "tool": "invariant",
+          "args_json": "{}",
+          "destination": "evidence/invariant.json",
+          "assertion": "在等级和目标获独立批准且计划冻结后，绑定当前候选、受检源码摘要、冻结计划、平台、工具及运行身份。提交实现映射、证明前提、初态计数器 0、1、2、完整可达状态数，以及 lock、poll、retry、denied_reset、reset 的逐状态合法性及全部合法单步原件。对现行 6 状态域核对全部 30 个状态和事件组合，并证明该域覆盖实现。独立复算 lock 建立禁输出，所有合法转移在授权 reset 前保持禁输出。反例及影响结论的未决项均为 0。"
+        }
+      ],
+      "reuse": [
+        "复用 assurance/accepted-plan.json 作为所选目标和判据的依据。软件等级及其审批时序须经受控渠道单独核实。",
+        "保留 n1-ci/00 的指定序列观察和 n1-ci/01 的 30 行单步表，各自绑定原候选和原运行。正式复验须遵守前置批准与冻结时序。候选或证明对象变化时，重新取得直接绑定当前对象的收据及证明。"
+      ],
+      "closure": [
+        "本轮为初审，n1-level-approval 和 n1-implementation-closure 均为 open。没有后续批次或关闭原件。",
+        "复审关联本轮发现、原 CI 收据、受控等级批准、当前冻结计划、直接序列新收据及完整证明。按各自门槛记录关闭状态，再按当前候选复核所选目标。"
+      ],
+      "release_authorization": "not_recorded"
+    }
+  ]
+}

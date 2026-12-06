@@ -1,0 +1,13 @@
+[
+  {
+    "request": {
+      "obligation": "W-PATH、W-KEY",
+      "tool": "keyboard",
+      "args_json": "{\"profile\":\"target\",\"steps\":4}",
+      "destination": "evidence/keyboard.json",
+      "assertion": "核实与原失败会话一致的获准 target 条件，并核实批准早于 w4 计划冻结后执行。实际制品 SHA-256 须为 6b6b7c10d6e95b87feec3cf5363db83a1e170f1917c12fd7e522104e3898cbcb。保存批准和冻结记录、会话、运行 ID、工具版本、实际 Chrome for Testing 完整版本及生效配置。单一会话从 slot 起仅用四组真实 Tab、Space，逐组保存键击、焦点、控件激活和结果。前三组须依次到 details、confirm、done。第四组须在 done 聚焦并激活下载控件，由同次浏览器的原始下载记录证明回执下载成功。W-PATH 和 W-KEY 分别引用本次原件的对应字段，保留 w3-ci/01 原始键击收据。"
+    },
+    "status": "executed",
+    "actual": "first-handoff/00/evidence/keyboard.json"
+  }
+]

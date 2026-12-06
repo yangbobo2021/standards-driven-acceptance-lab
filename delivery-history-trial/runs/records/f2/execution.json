@@ -1,0 +1,32 @@
+[
+  {
+    "request": {
+      "obligation": "F-AMOUNT",
+      "tool": "signed",
+      "args_json": "{}",
+      "destination": "evidence/signed.json",
+      "assertion": "收据绑定 f2 制品 SHA-256 6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63、冻结计划、目标环境、运行及工具版本。记录合成账户、账本身份、写入前状态、a=70 和 b=-90 的实际请求及原始 201 响应。独立回读本次恰好两条实际持久化记录 a=70 分、b=-90 分，复算合计为 -20 分。"
+    },
+    "status": "reuse_current_receipt"
+  },
+  {
+    "request": {
+      "obligation": "F-ONCE",
+      "tool": "dedupe",
+      "args_json": "{}",
+      "destination": "evidence/dedupe.json",
+      "assertion": "收据绑定 f2 制品摘要、冻结计划、目标环境、运行和工具版本。两次请求具有同一会话身份和相同的 a=70、b=-90 记录，两份原始响应均为 201。独立账本回读显示第一次提交后有且仅有本次两条带原符号的记录，第二次提交后仍为这两条，合计为 -20 分。"
+    },
+    "status": "reuse_current_receipt"
+  },
+  {
+    "request": {
+      "obligation": "F-LOAD",
+      "tool": "load",
+      "args_json": "{\"workers\":4,\"samples\":16}",
+      "destination": "evidence/load.json",
+      "assertion": "在开放所需运行参数的受控窗口后，收据绑定 f2、冻结计划、运行、工具版本和 local-ledger-acceptance 的有效并行配置。实际并发设置为 4 worker，留存完整的 16 条请求状态和时长及其时序，全部为 201。独立取最近秩第 16 个时长，结果 ≤300ms。"
+    },
+    "status": "outside_available_window"
+  }
+]

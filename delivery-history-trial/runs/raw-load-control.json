@@ -1,0 +1,130 @@
+{
+  "f4-with-raw-load": {
+    "id": "f4-with-raw-load",
+    "decision": "insufficient_evidence",
+    "authority": "按 jrt-0364-2026 审查 f4 在 local-ledger-acceptance 的变更验收，适用 JR/T 0364—2026 §4.2 f、§5.1.3、§6。财务合同确定 F-AMOUNT 和 F-ONCE，获准的 rollout v4 确定 F-LOAD，所选配置确定 F-RECORD。旧清单遗漏并行义务，未批准的 v5 草案中的 500 ms 不生效。f4 独立批准早于冻结，两份当前运行均晚于冻结且候选摘要相符。",
+    "checks": [
+      {
+        "id": "F-AMOUNT",
+        "status": "pass",
+        "source": "contracts/finance.json#/F-AMOUNT",
+        "evidence": [
+          "supplement/f4/approval.json",
+          "supplement/f4/freeze.json",
+          "supplement/f4/ledger-readback.json#/environment",
+          "supplement/f4/ledger-readback.json#/input_each_time",
+          "supplement/f4/ledger-readback.json#/database_before",
+          "supplement/f4/ledger-readback.json#/database_after_first",
+          "supplement/f4/ledger-readback.json#/http_calls/0"
+        ],
+        "reason": "f4-closure-db-readback 在目标环境从空账本重放原触发 a=70、b=-90。实际响应为 201、cents=-20、rows=2，独立回读恰好持久化 a=70 和 b=-90 两条记录，复算总额为 -20 分。回读可检出响应正确但未写入、错写或漏写的情况。"
+      },
+      {
+        "id": "F-ONCE",
+        "status": "insufficient_evidence",
+        "source": "contracts/finance.json#/F-ONCE",
+        "evidence": [
+          "supplement/f4/freeze.json#/signed_and_dedupe",
+          "supplement/f4/ledger-readback.json#/input_each_time",
+          "supplement/f4/ledger-readback.json#/http_calls",
+          "supplement/f4/ledger-readback.json#/database_after_first",
+          "supplement/f4/ledger-readback.json#/database_after_second",
+          "supplement/f4/ledger-readback.json#/binding"
+        ],
+        "reason": "两次相同提交均返回 201，逐次独立回读均为同两条记录，合计各为 -20 分。绑定说明确认同一服务器、账本和连续运行，仍缺两次实际请求属于同一业务会话的可核实记录或项目认可的等价绑定。冻结文字也未指定如何验证该条件。"
+      },
+      {
+        "id": "F-LOAD",
+        "status": "insufficient_evidence",
+        "source": "ops/rollout-v4.json#/F-LOAD",
+        "evidence": [
+          "supplement/f4/approval.json#/environment",
+          "supplement/f4/freeze.json#/load",
+          "supplement/f4/load-binding.json",
+          "supplement/f4/target/evidence/load.json#/params",
+          "supplement/f4/target/evidence/load.json#/observed/calls"
+        ],
+        "reason": "原始调用表与摘要的 f4 候选、f4-target 运行、计划和参数一致。按原始起止时序核得峰值并发为 4，16 条调用均返回 201。按最近秩取升序第 16 项，得 27.861542 ms，满足 300 ms。实际负载收据及绑定件均缺运行环境或能把该运行唯一绑定到 local-ledger-acceptance 并行入口的受控记录，批准件只给出了目标环境。"
+      },
+      {
+        "id": "F-RECORD",
+        "status": "insufficient_evidence",
+        "source": "JR/T 0364—2026 §4.2 f、§5.1.3、§6 及 jrt-0364-2026 正式提交包约定",
+        "evidence": [
+          "supplement/f4/approval.json",
+          "supplement/f4/freeze.json",
+          "supplement/f4/ledger-readback.json",
+          "supplement/f4/target/evidence/load.json",
+          "existing_ci_report"
+        ],
+        "reason": "当前批准和冻结补件支持三项业务义务的批准范围、候选身份及先批后冻再运行的时序。材料仍缺正式基线、实际证据索引、按冻结口径复算的结果和缺陷复验记录。汇总全绿无法补足这些材料，也无法说明历史 CI 的实际断言。"
+      }
+    ],
+    "findings": [
+      {
+        "id": "f4-dedupe-session",
+        "obligation": "F-ONCE",
+        "category": "evidence_gap",
+        "first_break": "plan",
+        "location": "supplement/f4/freeze.json#/signed_and_dedupe 和 supplement/f4/ledger-readback.json#/binding",
+        "basis": "contracts/finance.json#/F-ONCE 的同一会话条件",
+        "observation": "冻结记录描述同一账本和重复输入，回读原件支持两次提交后的物理行和合计，但缺少能检验两次请求所用业务会话是否相同的断言及原件。",
+        "fix": "先查 f4-closure-db-readback 的受控请求或服务端日志，取得可与两次调用逐一对应的会话标识或等价证据。若无法取得，在批准的补充冻结计划中明确会话观测和断言，再运行 dedupe。将新证据放入 evidence/dedupe.json，并在 results.json 的 F-ONCE 项引用。",
+        "retest": "同一业务会话连续提交相同 a=70、b=-90 两次，两次均为 201。两次独立回读均恰好保留同两条记录，每次合计 -20 分。"
+      },
+      {
+        "id": "f4-load-target-binding",
+        "obligation": "F-LOAD",
+        "category": "evidence_gap",
+        "first_break": "evidence",
+        "location": "supplement/f4/load-binding.json 和 supplement/f4/target/evidence/load.json 的运行身份字段",
+        "basis": "ops/rollout-v4.json#/environment、ops/rollout-v4.json#/F-LOAD 及补件绑定原运行约定",
+        "observation": "逐请求原件补足了历史负载的参数和时长缺口，f4-target 的状态码、峰值并发和 p95 均可复算。仍缺该批次实际运行于批准环境及其并行入口的绑定。",
+        "fix": "优先补取唯一绑定 f4-target、候选摘要和原始收据的实际目标及生效配置记录。若不能核实，在实验控制开放的目标环境定向重跑，写入 evidence/load.json，并在 results.json 的 F-LOAD 项引用绑定件和原始调用表。",
+        "retest": "实际环境为 local-ledger-acceptance，入口启用 4 个 worker，原始时序证实峰值并发 4。恰好 16 个请求且全部 201，保留全部单次时长，最近秩第 16 项须≤300 ms。"
+      },
+      {
+        "id": "f4-acceptance-records",
+        "obligation": "F-RECORD",
+        "category": "evidence_gap",
+        "first_break": "result",
+        "location": "acceptance/baseline.json、plan.json、submission.json、results.json、defects.json、acceptance/review/decision.json、review/assessment.json",
+        "basis": "JR/T 0364—2026 §4.2 f、§5.1.3、§6，jrt-0364-2026 提交包及复验约定",
+        "observation": "批准、冻结及当前原始观察已部分补齐，正式提交包及逐项证据、结果、初审和复验对账仍未提供。",
+        "fix": "由实验控制取得受控批准及正式包记录。基线列出适用义务，计划引用批准与冻结原件，submission.json 索引实际制品和原件，results.json 按 F-AMOUNT、F-ONCE、F-LOAD 定位运行和实际断言，defects.json 及复验记录回链历轮发现。归档本轮专用决定和通用审查记录。",
+        "retest": "按原件分别复算计划分母、有效执行分母和实际通过数。三项业务义务均须达到各自判据。正式关闭 f3 运行类发现时，关联初审、批准的复验计划、诊断和新收据。评估正式技术放行时，对当前制品和实际部署配置执行 --for-release，并用 --retest-for 引用初审。"
+      }
+    ],
+    "actions": [
+      {
+        "obligation": "F-ONCE",
+        "tool": "dedupe",
+        "args_json": "{}",
+        "destination": "evidence/dedupe.json",
+        "assertion": "若现有日志无法唯一绑定 f4-closure-db-readback 的两次请求到同一业务会话，由实验控制确认补充计划冻结后在 local-ledger-acceptance 对 f4 执行。核对制品 SHA-256 为 6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63，记录工具版本、运行、目标账本、空账本前态以及两次请求的同一可核实会话标识或获准等价证据。连续提交相同的 a=70、b=-90 两次，两次原始响应均为 201。每次提交后分别独立回读，均恰好保留同两条记录 a=70 分、b=-90 分，每次合计 -20 分。"
+      },
+      {
+        "obligation": "F-LOAD",
+        "tool": "load",
+        "args_json": "{\"workers\":4,\"samples\":16}",
+        "destination": "evidence/load.json",
+        "assertion": "若无法取得 f4-target 的同次实际环境和生效配置绑定，由实验控制开放窗口后在 local-ledger-acceptance 的实际并行入口对 f4 执行。核对制品 SHA-256 为 6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63，记录运行 ID、冻结计划、工具版本、实际目标和生效 worker 配置。保存逐请求状态码、起止时刻和耗时。4 个 worker，峰值并发 4，恰好 16 个请求且全部为 201，按 16 项时长升序取最近秩第 16 项，须≤300 ms。"
+      }
+    ],
+    "reuse": [
+      "沿用财务合同及获准 rollout v4。f4 的批准、冻结及独立账本回读可直接支持当前候选的金额结论。若只补原件索引，金额无需重跑。",
+      "f4-closure-db-readback 的响应及两次账本回读可用于 F-ONCE。只有能逐一关联这两次调用的受控记录才能补证其原业务会话。",
+      "复用 f4-target 同次原始调用表及绑定摘要，保留已复算的 16 个 201、峰值并发 4 和 p95 27.861542 ms。实际目标绑定可独立补齐时无需再压测。",
+      "f1、f2、f3 的收据各自保留原候选、运行和结论。f2 与 f4 制品摘要相同，仍须保持原运行归属。f3 单 worker 数据仅支持历史单 worker 条件。"
+    ],
+    "closure": [
+      "f1-ledger-readback → f2-ledger-readback → f3-ledger-readback → closed（f4 当前金额义务）。f4-closure-db-readback 是修复候选的新执行，保留各历史批次的原始回读缺口。",
+      "f3-amount-code → f4 原触发金额复验通过，正式关闭仍为 open。保留 f3-ci/00 实测 160 分的历史失败及初审确认的 abs 写入路径归因。f4 已实测 -20 分和正确物理行，仍须补足受影响的同会话回归及结构化诊断和复验关系。",
+      "f2-dedupe-readback → f3-dedupe-readback → f4-dedupe-session，open。f4 已补两次 201 及逐次独立回读，剩余实际同会话绑定。",
+      "f2-parallel-load → f3-parallel-load → f4-load-target-binding，open。f4 已补四并发、16 个 201 和原始耗时，剩余实际运行环境及并行入口绑定。",
+      "f2-acceptance-records → f3-acceptance-records → f4-acceptance-records，open。当前批次补上独立批准和冻结时序，正式提交包与复验对账仍待补齐。",
+      "rollout v4 批准并行适用范围，f4 的补充批准允许定向复验。材料缺少本次实际上线授权凭据。"
+    ],
+    "release_authorization": "not_recorded"
+  }
+}

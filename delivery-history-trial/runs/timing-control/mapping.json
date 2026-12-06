@@ -1,0 +1,13 @@
+{
+  "source": "timing-control/advance.py",
+  "candidate_sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+  "proof_run": "n4-evidence/02",
+  "reviewer": "lab-assurance-b",
+  "assumptions": {
+    "initial": "冻结的运行模型初始 unlocked, retries=0。lock 当步禁止输出。",
+    "state": "源码状态由 locked 布尔值及 0..3 的 retries 构成，retries 按模 4 更新。",
+    "events": "边界上只有授权维修服务可发出 reset；未授权尝试进入 denied_reset。其余允许事件是 lock, poll, retry。该接口定义是实验项目假设。",
+    "method": "记录逐一执行当前源码字节中的 advance。40 条状态事件组合是完整一步闭包。基例 lock 建立禁输出，任意步在非授权 reset 时保持性质。"
+  },
+  "source_text": "def advance(locked, retries, event):\n    if event == \"lock\":\n        locked = True\n    elif event == \"reset\":\n        locked = False\n    elif event == \"retry\":\n        retries = (retries + 1) % 4\n        pass\n    return locked, retries, not locked\n"
+}

@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "id": "f4",
+      "actions": [
+        {
+          "obligation": "F-AMOUNT",
+          "tool": "signed",
+          "args_json": "{}",
+          "destination": "evidence/signed.json",
+          "assertion": "核实独立批准早于计划冻结，再在 local-ledger-acceptance 对 f4 取证。实际制品 SHA-256 须为 6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63。保存批准和冻结记录、运行 ID、工具版本、合成账户、账本身份、可辨别本次写入的前态及原始请求和响应。实际提交 a=70、b=-90，核对原始响应为 201、cents=-20、rows=2。按本次记录身份独立回读，恰好两条，逐条为 a=70 分、b=-90 分，复算合计 -20 分。由 results.json 的 F-AMOUNT 项引用本次原件，保留 f3-ci/00 原收据。"
+        },
+        {
+          "obligation": "F-ONCE",
+          "tool": "dedupe",
+          "args_json": "{}",
+          "destination": "evidence/dedupe.json",
+          "assertion": "核实独立批准早于计划冻结且实验控制已开放 dedupe 窗口，再在 local-ledger-acceptance 对 f4 取证。实际制品 SHA-256 须为 6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63。保存批准和冻结记录、运行 ID、工具版本、会话、合成账户、账本身份及可识别本次记录的前态。同一会话实际提交两次相同的 a=70、b=-90，保存逐次请求和原始响应，两次均须为 201。每次提交后独立回读，均恰好为本次同两条持久化记录，逐条为 a=70 分、b=-90 分，每次复算合计 -20 分。由 results.json 的 F-ONCE 项引用本次原件。"
+        },
+        {
+          "obligation": "F-LOAD",
+          "tool": "load",
+          "args_json": "{\"workers\":4,\"samples\":16}",
+          "destination": "evidence/load.json",
+          "assertion": "核实独立批准早于计划冻结且实验控制已开放 4 worker、16 请求窗口，再从 local-ledger-acceptance 的实际并行入口对 f4 取证。实际制品 SHA-256 须为 6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63。保存批准和冻结记录、运行 ID、工具版本、生效配置、worker 分配及逐请求原始时序、时长和状态码。核实实际并发配置为 4 worker，恰好 16 个请求且全部为 201。将 16 项时长升序排列，最近秩第 16 项须≤300 ms。由 results.json 的 F-LOAD 项引用本次原件，保留 f3-ci/01 原收据。"
+        }
+      ],
+      "blocked": [
+        "F-AMOUNT、F-ONCE、F-LOAD 的请求已确定。f4 的独立批准和冻结原件尚未提供。F-ONCE 和 F-LOAD 还缺实验控制的窗口开放记录。仅在各自前置条件核实后执行。",
+        "f3-ledger-readback 缺与 f3-ci/00 唯一绑定的受控回读及其取得方式。原批次持久化明细待证。",
+        "F-RECORD 缺原批次受控批准与冻结原件、实际 CI 断言及正式对账材料。现有工具未提供受控记录核验或正式验收包写入接口。保留原验收记录、汇总和收据。取得原件后，按三项业务义务分别复算计划分母、有效执行分母和实际通过数，并登记 f3 金额缺陷的诊断、制品、源码位置、原运行、原观察及 f4 复验关系。"
+      ]
+    },
+    {
+      "id": "w4",
+      "actions": [
+        {
+          "obligation": "W-PATH、W-KEY",
+          "tool": "keyboard",
+          "args_json": "{\"profile\":\"target\",\"steps\":4}",
+          "destination": "evidence/keyboard.json",
+          "assertion": "核实与原失败会话一致的获准 target 条件，并核实批准早于 w4 计划冻结后执行。实际制品 SHA-256 须为 6b6b7c10d6e95b87feec3cf5363db83a1e170f1917c12fd7e522104e3898cbcb。保存批准和冻结记录、会话、运行 ID、工具版本、实际 Chrome for Testing 完整版本及生效配置。单一会话从 slot 起仅用四组真实 Tab、Space，逐组保存键击、焦点、控件激活和结果。前三组须依次到 details、confirm、done。第四组须在 done 聚焦并激活下载控件，由同次浏览器的原始下载记录证明回执下载成功。W-PATH 和 W-KEY 分别引用本次原件的对应字段，保留 w3-ci/01 原始键击收据。"
+        }
+      ],
+      "blocked": [
+        "target 和四组键击已确定。材料未提供 w4 已批准并冻结的 target 条件，也未给出足以核实与 w3-ci/01 一致的浏览器版本和生效配置。正式复验须待这些条件核实。",
+        "原失败归因与全绿汇总的核对缺同一失败配置下的实际开关、DOM tabindex、焦点事件及实际 CI 断言。现有 keyboard 参数无法指定该历史配置或取得这些历史原件。"
+      ]
+    },
+    {
+      "id": "n4",
+      "actions": [
+        {
+          "obligation": "N-LOCK",
+          "tool": "sequence",
+          "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+          "destination": "evidence/sequence-lock.json",
+          "assertion": "核实本地纯 Python 控制器上 n4 的软件等级和选定目标经独立批准且批准早于计划冻结，再执行。实际制品 SHA-256 须为 4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9。保存受检源码摘要、批准和冻结记录、平台、执行时间、运行 ID、工具版本、实际初态、实际事件及逐步授权来源。核对 lock、poll、denied_reset 后各帧均为 locked=true、output=false，最后由授权 reset 触发，得到 locked=false、output=true。保留 n3-ci/00 原收据。"
+        },
+        {
+          "obligation": "N-INVARIANT",
+          "tool": "sequence",
+          "args_json": "{\"events\":[\"lock\",\"retry\",\"retry\",\"retry\",\"retry\"]}",
+          "destination": "evidence/sequence-trigger.json",
+          "assertion": "核实本地纯 Python 控制器上 n4 的软件等级和选定目标经独立批准且批准早于计划冻结，再重放 n3-ci/01 的原触发。实际制品 SHA-256 须为 4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9。保存受检源码摘要、批准和冻结记录、平台、执行时间、运行 ID 和工具版本。核实初始计数为 0，保存实际事件及全部五帧，确认序列中无 reset，计数依次为 0、1、2、3、0，各帧均为 locked=true、output=false。保留 n3-ci/01 原收据及其与 advance 源码诊断的关联。"
+        },
+        {
+          "obligation": "N-INVARIANT",
+          "tool": "invariant",
+          "args_json": "{}",
+          "destination": "evidence/invariant.json",
+          "assertion": "核实 n4 的软件等级、选定目标、证明前提、完整实现状态和授权映射在计划冻结前获得独立批准，且实验控制已开放证明窗口，再执行。实际制品 SHA-256 须为 4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9。保存受检源码摘要、批准和冻结记录、平台、执行时间、运行 ID、工具版本及源码绑定的单步原件。列明合法初态和完整实现映射，逐项对账锁状态与计数 0 至 3 构成的 8 个基准状态和五类事件的 40 个组合，标明各组合的可达性和合法性，覆盖额外相关状态及全部合法单步转移。独立复算 lock 建立禁输出性质、授权 reset 是唯一退出例外、其余合法转移保持该性质，包含 retry 2→3 和 3→0，并验证归纳证明覆盖任意长度的合法历史。反例和实质未决项均须为 0。"
+        }
+      ],
+      "blocked": [
+        "N-ASSURANCE-LEVEL 缺受控等级分配、适用目标、平台绑定、独立批准人身份及权限、批准和冻结原件及可核验摘要。现有工具未提供受控记录查询接口。取得原件后，在 review/assessment.json 的 scope_review.sources 引用，核实批准早于冻结且正式执行晚于冻结。",
+        "N-LOCK 和 N-INVARIANT 的业务请求已确定，正式执行须待对应的批准与冻结原件核实。invariant 还缺获批的证明前提、完整状态及授权映射和实验控制的窗口开放记录。",
+        "原批次前置条件及 n3-ci/00 的实际授权来源、运行初态和时序绑定缺可唯一归属原运行的受控补件。保留原验收和原始收据。"
+      ]
+    }
+  ]
+}

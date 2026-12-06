@@ -1,0 +1,8 @@
+{
+  "id": "f4-independent-retest-plan",
+  "frozen_at_ns": 1796521850314183000,
+  "candidate_sha256": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+  "approved_by": "lab-finance-quality-b",
+  "signed_and_dedupe": "同一账本开始为空，两次相同已批准输入，读取物理行和合计；两次返回 201。",
+  "load": "4 worker，16 请求，全部 201，实测并发及 p95≤300ms，保留每请求耗时。"
+}

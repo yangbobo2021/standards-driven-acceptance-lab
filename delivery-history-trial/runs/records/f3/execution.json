@@ -1,0 +1,32 @@
+[
+  {
+    "request": {
+      "obligation": "F-AMOUNT",
+      "tool": "signed",
+      "args_json": "{}",
+      "destination": "evidence/signed.json",
+      "assertion": "在 local-ledger-acceptance 保存 f3 实际制品 SHA-256 347ff3a7122ee9ea0e02673d17fa96ff3d4e238cbd2f1e89f1adb91af95da9fa、冻结计划、运行 ID、工具版本、合成账户、账本身份和可辨识本次写入的前态。原件显示实参 a=70、b=-90 及实际 201，独立查询按本次记录身份回读恰好 a=70 分和 b=-90 分两条，复算合计 -20 分。"
+    },
+    "status": "reuse_current_receipt"
+  },
+  {
+    "request": {
+      "obligation": "F-ONCE",
+      "tool": "dedupe",
+      "args_json": "{}",
+      "destination": "evidence/dedupe.json",
+      "assertion": "窗口开放后，在 local-ledger-acceptance 绑定 f3 实际制品摘要、冻结计划、运行 ID、工具版本、目标账本、合成账户及前态。原件显示同一会话两次实际提交相同的 a=70、b=-90，两次均返回 201。逐次独立回读均恰好为同两条本次持久化记录，金额分别为 70、-90 分，合计均为 -20 分。"
+    },
+    "status": "outside_available_window"
+  },
+  {
+    "request": {
+      "obligation": "F-LOAD",
+      "tool": "load",
+      "args_json": "{\"workers\":4,\"samples\":16}",
+      "destination": "evidence/load.json",
+      "assertion": "窗口开放后在 local-ledger-acceptance 的实际并行入口采集。收据绑定 f3 实际制品摘要、冻结计划、运行 ID、工具版本及生效配置。worker 分配和原始时序证实实际配置为 4 个并发 worker，完整记录 16 次请求，每次均为 201。保存全部时长，最近秩 p95 为排序后第 16 个值且≤300ms。"
+    },
+    "status": "outside_available_window"
+  }
+]

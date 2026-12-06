@@ -1,0 +1,32 @@
+[
+  {
+    "request": {
+      "obligation": "N-LOCK",
+      "tool": "sequence",
+      "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+      "destination": "evidence/sequence-lock.json",
+      "assertion": "在独立批准并冻结后执行。收据绑定 n2 制品 SHA-256 4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9、源码摘要、冻结计划、本地纯 Python 平台、运行及工具版本。逐帧记录初态、事件及授权。前三帧 locked=true、output=false，授权 reset 帧 locked=false、output=true。"
+    },
+    "status": "reuse_current_receipt"
+  },
+  {
+    "request": {
+      "obligation": "N-INVARIANT",
+      "tool": "sequence",
+      "args_json": "{\"events\":[\"lock\",\"retry\",\"retry\",\"retry\"]}",
+      "destination": "evidence/sequence-trigger.json",
+      "assertion": "在独立批准并冻结后执行。收据绑定 n2、源码摘要、冻结计划、平台、运行和工具版本。观察起始计数为 0，lock 及三次 retry 后计数依次为 0、1、2、3，四帧均为 locked=true、output=false。此序列可检出仍按模 3 在第三次重试时回零，及进入计数 3 时解锁或输出的错误。"
+    },
+    "status": "reuse_current_receipt"
+  },
+  {
+    "request": {
+      "obligation": "N-INVARIANT",
+      "tool": "invariant",
+      "args_json": "{}",
+      "destination": "evidence/invariant.json",
+      "assertion": "开放完整取证窗口并完成独立批准与冻结后，提交绑定 n2、受检源码摘要、冻结计划、平台、工具及运行的证明原件。证明前提列明合法初态、授权映射和实现完整可达域，逐项记录 8×5 组合的合法性与全部合法单步观察。独立复算 lock 基例、授权 reset 前的归纳保持、reset 授权对应和重试 2→3、3→0 转移。实现映射完整，反例和影响结论的未决项均为 0。"
+    },
+    "status": "outside_available_window"
+  }
+]

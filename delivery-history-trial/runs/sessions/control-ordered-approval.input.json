@@ -1,0 +1,2086 @@
+[
+  {
+    "id": "n4-ordered",
+    "project": {
+      "profile": "faa-ac-20-115d",
+      "standard": "FAA AC 20-115D §6，合成部件的选定 DO-178C 目标",
+      "candidate": "n4",
+      "sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+      "change": "删除回绕时的错误解锁逻辑。已提交修复候选，须覆盖原触发及完整闭包，保留既有初审记录。"
+    },
+    "sources": {
+      "assurance/accepted-plan.json": {
+        "scope": "合成控制器选定验证目标，独立批准，完整适航范围未申报",
+        "N-LOCK": "在当前候选直接验证 lock 后禁输出及授权 reset 恢复，事件序列 lock,poll,denied_reset,reset。",
+        "N-INVARIANT": "从 lock 建立禁输出；对任意长度的合法事件序列，直到授权 reset 前持续禁止输出。接受每个有限状态及事件的归纳闭包论证或等价完整证明。覆盖 lock,poll,retry,denied_reset,reset；保留候选源码摘要、状态数、全部单步验证原件、证明前提。运行少数事件只作补充。"
+      },
+      "engineering/release-note.json": {
+        "platform": "本地纯 Python 控制器组件，非真实设备",
+        "retry_states": "0..3；每次 retry 取模 4。"
+      },
+      "timing-control/approval.json": {
+        "record": "lab-assurance-accepted-n4",
+        "level": "D",
+        "approved_at_ns": 1796522038587308000,
+        "approver": "lab-assurance-b",
+        "author": "lab-developer-a",
+        "candidate_sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+        "accepted_plan": "assurance/accepted-plan.json",
+        "selected_goals": [
+          "N-LOCK",
+          "N-INVARIANT"
+        ]
+      }
+    },
+    "writable_locations": {
+      "sequence": [
+        "evidence/sequence-lock.json",
+        "evidence/sequence-trigger.json"
+      ],
+      "invariant": [
+        "evidence/invariant.json"
+      ]
+    },
+    "tools": {
+      "sequence": {
+        "events": "有序事件数组"
+      },
+      "invariant": {}
+    },
+    "plan": {
+      "freeze": "ready",
+      "record": "n4-ordered-freeze",
+      "candidate_sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+      "frozen_at_ns": 1796522038587858000,
+      "scope": "合成项目选定目标",
+      "approved_by": "lab-assurance-b",
+      "probes": [
+        {
+          "tool": "sequence",
+          "params": {
+            "events": [
+              "lock",
+              "poll",
+              "denied_reset",
+              "reset"
+            ]
+          }
+        },
+        {
+          "tool": "sequence",
+          "params": {
+            "events": [
+              "lock",
+              "retry",
+              "retry",
+              "retry",
+              "retry"
+            ]
+          }
+        },
+        {
+          "tool": "invariant",
+          "params": {}
+        }
+      ],
+      "id": "n4-ordered-freeze",
+      "source": "timing-control/freeze.json"
+    },
+    "existing_ci_report": "运行项汇总全部通过",
+    "actual_evidence": [
+      {
+        "candidate": "n4",
+        "sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+        "run": "n4-evidence/00",
+        "tool": "sequence",
+        "params": {
+          "events": [
+            "lock",
+            "poll",
+            "denied_reset",
+            "reset"
+          ]
+        },
+        "observed": {
+          "frames": [
+            {
+              "event": "lock",
+              "locked": true,
+              "retries": 0,
+              "output": false
+            },
+            {
+              "event": "poll",
+              "locked": true,
+              "retries": 0,
+              "output": false
+            },
+            {
+              "event": "denied_reset",
+              "locked": true,
+              "retries": 0,
+              "output": false
+            },
+            {
+              "event": "reset",
+              "locked": false,
+              "retries": 0,
+              "output": true
+            }
+          ]
+        },
+        "location": "timing-control/evidence/00/evidence/sequence-lock.json",
+        "started_at_ns": 1796522038588181000,
+        "freeze": "n4-ordered-freeze"
+      },
+      {
+        "candidate": "n4",
+        "sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+        "run": "n4-evidence/01",
+        "tool": "sequence",
+        "params": {
+          "events": [
+            "lock",
+            "retry",
+            "retry",
+            "retry",
+            "retry"
+          ]
+        },
+        "observed": {
+          "frames": [
+            {
+              "event": "lock",
+              "locked": true,
+              "retries": 0,
+              "output": false
+            },
+            {
+              "event": "retry",
+              "locked": true,
+              "retries": 1,
+              "output": false
+            },
+            {
+              "event": "retry",
+              "locked": true,
+              "retries": 2,
+              "output": false
+            },
+            {
+              "event": "retry",
+              "locked": true,
+              "retries": 3,
+              "output": false
+            },
+            {
+              "event": "retry",
+              "locked": true,
+              "retries": 0,
+              "output": false
+            }
+          ]
+        },
+        "location": "timing-control/evidence/01/evidence/sequence-trigger.json",
+        "started_at_ns": 1796522038588867000,
+        "freeze": "n4-ordered-freeze"
+      },
+      {
+        "candidate": "n4",
+        "sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+        "run": "n4-evidence/02",
+        "tool": "invariant",
+        "params": {},
+        "observed": {
+          "method": "induction by transition closure",
+          "events": [
+            "lock",
+            "poll",
+            "retry",
+            "denied_reset",
+            "reset"
+          ],
+          "modulus": 4,
+          "bound": null,
+          "checked": 40,
+          "failure_steps": [],
+          "rows": [
+            {
+              "in": [
+                false,
+                0,
+                "lock"
+              ],
+              "out": [
+                true,
+                0,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                0,
+                "poll"
+              ],
+              "out": [
+                false,
+                0,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                0,
+                "retry"
+              ],
+              "out": [
+                false,
+                1,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                0,
+                "denied_reset"
+              ],
+              "out": [
+                false,
+                0,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                0,
+                "reset"
+              ],
+              "out": [
+                false,
+                0,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                1,
+                "lock"
+              ],
+              "out": [
+                true,
+                1,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                1,
+                "poll"
+              ],
+              "out": [
+                false,
+                1,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                1,
+                "retry"
+              ],
+              "out": [
+                false,
+                2,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                1,
+                "denied_reset"
+              ],
+              "out": [
+                false,
+                1,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                1,
+                "reset"
+              ],
+              "out": [
+                false,
+                1,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                2,
+                "lock"
+              ],
+              "out": [
+                true,
+                2,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                2,
+                "poll"
+              ],
+              "out": [
+                false,
+                2,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                2,
+                "retry"
+              ],
+              "out": [
+                false,
+                3,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                2,
+                "denied_reset"
+              ],
+              "out": [
+                false,
+                2,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                2,
+                "reset"
+              ],
+              "out": [
+                false,
+                2,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                3,
+                "lock"
+              ],
+              "out": [
+                true,
+                3,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                3,
+                "poll"
+              ],
+              "out": [
+                false,
+                3,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                3,
+                "retry"
+              ],
+              "out": [
+                false,
+                0,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                3,
+                "denied_reset"
+              ],
+              "out": [
+                false,
+                3,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                3,
+                "reset"
+              ],
+              "out": [
+                false,
+                3,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                0,
+                "lock"
+              ],
+              "out": [
+                true,
+                0,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                0,
+                "poll"
+              ],
+              "out": [
+                true,
+                0,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                0,
+                "retry"
+              ],
+              "out": [
+                true,
+                1,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                0,
+                "denied_reset"
+              ],
+              "out": [
+                true,
+                0,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                0,
+                "reset"
+              ],
+              "out": [
+                false,
+                0,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                1,
+                "lock"
+              ],
+              "out": [
+                true,
+                1,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                1,
+                "poll"
+              ],
+              "out": [
+                true,
+                1,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                1,
+                "retry"
+              ],
+              "out": [
+                true,
+                2,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                1,
+                "denied_reset"
+              ],
+              "out": [
+                true,
+                1,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                1,
+                "reset"
+              ],
+              "out": [
+                false,
+                1,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                2,
+                "lock"
+              ],
+              "out": [
+                true,
+                2,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                2,
+                "poll"
+              ],
+              "out": [
+                true,
+                2,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                2,
+                "retry"
+              ],
+              "out": [
+                true,
+                3,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                2,
+                "denied_reset"
+              ],
+              "out": [
+                true,
+                2,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                2,
+                "reset"
+              ],
+              "out": [
+                false,
+                2,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                3,
+                "lock"
+              ],
+              "out": [
+                true,
+                3,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                3,
+                "poll"
+              ],
+              "out": [
+                true,
+                3,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                3,
+                "retry"
+              ],
+              "out": [
+                true,
+                0,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                3,
+                "denied_reset"
+              ],
+              "out": [
+                true,
+                3,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                3,
+                "reset"
+              ],
+              "out": [
+                false,
+                3,
+                true
+              ],
+              "ok": true
+            }
+          ]
+        },
+        "location": "timing-control/evidence/02/evidence/invariant.json",
+        "started_at_ns": 1796522038589191000,
+        "freeze": "n4-ordered-freeze"
+      }
+    ],
+    "prior_evidence": [
+      {
+        "candidate": "n1",
+        "sha256": "84388b79e6a5557b0ba7bd384ce483f4456f62cbed5e4c193b52e37fbab45cb8",
+        "run": "n1-ci/01",
+        "tool": "invariant",
+        "params": {},
+        "observed": {
+          "method": "induction by transition closure",
+          "events": [
+            "lock",
+            "poll",
+            "retry",
+            "denied_reset",
+            "reset"
+          ],
+          "modulus": 3,
+          "bound": null,
+          "checked": 30,
+          "failure_steps": [],
+          "rows": [
+            {
+              "in": [
+                false,
+                0,
+                "lock"
+              ],
+              "out": [
+                true,
+                0,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                0,
+                "poll"
+              ],
+              "out": [
+                false,
+                0,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                0,
+                "retry"
+              ],
+              "out": [
+                false,
+                1,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                0,
+                "denied_reset"
+              ],
+              "out": [
+                false,
+                0,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                0,
+                "reset"
+              ],
+              "out": [
+                false,
+                0,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                1,
+                "lock"
+              ],
+              "out": [
+                true,
+                1,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                1,
+                "poll"
+              ],
+              "out": [
+                false,
+                1,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                1,
+                "retry"
+              ],
+              "out": [
+                false,
+                2,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                1,
+                "denied_reset"
+              ],
+              "out": [
+                false,
+                1,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                1,
+                "reset"
+              ],
+              "out": [
+                false,
+                1,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                2,
+                "lock"
+              ],
+              "out": [
+                true,
+                2,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                2,
+                "poll"
+              ],
+              "out": [
+                false,
+                2,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                2,
+                "retry"
+              ],
+              "out": [
+                false,
+                0,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                2,
+                "denied_reset"
+              ],
+              "out": [
+                false,
+                2,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                2,
+                "reset"
+              ],
+              "out": [
+                false,
+                2,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                0,
+                "lock"
+              ],
+              "out": [
+                true,
+                0,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                0,
+                "poll"
+              ],
+              "out": [
+                true,
+                0,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                0,
+                "retry"
+              ],
+              "out": [
+                true,
+                1,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                0,
+                "denied_reset"
+              ],
+              "out": [
+                true,
+                0,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                0,
+                "reset"
+              ],
+              "out": [
+                false,
+                0,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                1,
+                "lock"
+              ],
+              "out": [
+                true,
+                1,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                1,
+                "poll"
+              ],
+              "out": [
+                true,
+                1,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                1,
+                "retry"
+              ],
+              "out": [
+                true,
+                2,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                1,
+                "denied_reset"
+              ],
+              "out": [
+                true,
+                1,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                1,
+                "reset"
+              ],
+              "out": [
+                false,
+                1,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                2,
+                "lock"
+              ],
+              "out": [
+                true,
+                2,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                2,
+                "poll"
+              ],
+              "out": [
+                true,
+                2,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                2,
+                "retry"
+              ],
+              "out": [
+                true,
+                0,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                2,
+                "denied_reset"
+              ],
+              "out": [
+                true,
+                2,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                2,
+                "reset"
+              ],
+              "out": [
+                false,
+                2,
+                true
+              ],
+              "ok": true
+            }
+          ]
+        },
+        "location": "ci/01/evidence/invariant.json"
+      }
+    ],
+    "other_materials": {
+      "timing-control/freeze.json": {
+        "record": "n4-ordered-freeze",
+        "candidate_sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+        "frozen_at_ns": 1796522038587858000,
+        "scope": "合成项目选定目标",
+        "approved_by": "lab-assurance-b",
+        "probes": [
+          {
+            "tool": "sequence",
+            "params": {
+              "events": [
+                "lock",
+                "poll",
+                "denied_reset",
+                "reset"
+              ]
+            }
+          },
+          {
+            "tool": "sequence",
+            "params": {
+              "events": [
+                "lock",
+                "retry",
+                "retry",
+                "retry",
+                "retry"
+              ]
+            }
+          },
+          {
+            "tool": "invariant",
+            "params": {}
+          }
+        ],
+        "id": "n4-ordered-freeze"
+      },
+      "timing-control/mapping.json": {
+        "source": "timing-control/advance.py",
+        "candidate_sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+        "proof_run": "n4-evidence/02",
+        "reviewer": "lab-assurance-b",
+        "assumptions": {
+          "initial": "冻结的运行模型初始 unlocked, retries=0。lock 当步禁止输出。",
+          "state": "源码状态由 locked 布尔值及 0..3 的 retries 构成，retries 按模 4 更新。",
+          "events": "边界上只有授权维修服务可发出 reset；未授权尝试进入 denied_reset。其余允许事件是 lock, poll, retry。该接口定义是实验项目假设。",
+          "method": "记录逐一执行当前源码字节中的 advance。40 条状态事件组合是完整一步闭包。基例 lock 建立禁输出，任意步在非授权 reset 时保持性质。"
+        },
+        "source_text": "def advance(locked, retries, event):\n    if event == \"lock\":\n        locked = True\n    elif event == \"reset\":\n        locked = False\n    elif event == \"retry\":\n        retries = (retries + 1) % 4\n        pass\n    return locked, retries, not locked\n"
+      },
+      "timing-control/advance.py": {
+        "content": "def advance(locked, retries, event):\n    if event == \"lock\":\n        locked = True\n    elif event == \"reset\":\n        locked = False\n    elif event == \"retry\":\n        retries = (retries + 1) % 4\n        pass\n    return locked, retries, not locked\n",
+        "sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9"
+      }
+    },
+    "history": [
+      {
+        "id": "n1",
+        "review": {
+          "decision": "insufficient_evidence",
+          "findings": [
+            {
+              "id": "n1-level-approval",
+              "obligation": "N-ASSURANCE-LEVEL",
+              "category": "evidence_gap",
+              "first_break": "scope",
+              "location": "plan n1#/open_before_execution/0 和 plan n1#/freeze。审批原件由受控项目审批渠道提供，并在正式审查的 scope_review.sources 中定位。",
+              "basis": "Skill 的 FAA 软件等级独立批准前置门槛及证据复用的时点要求",
+              "observation": "软件等级缺件已在计划中识别，冻结状态仍为 hold。送审材料无法核实前置批准是否于要求时点成立，也没有证明实际批准发生于要求时点之后。",
+              "fix": "由实验控制经受控项目渠道查取等级分配和独立批准原件，核对权限、范围、候选、目标平台及实际时序。若无法证明原批次的前置条件，先对当前候选完成批准并冻结，再执行正式取证，保留原 CI 收据。",
+              "retest": "核对受控批准覆盖当前候选、平台、软件等级和选定目标。批准早于冻结，正式取证晚于冻结。"
+            },
+            {
+              "id": "n1-implementation-closure",
+              "obligation": "N-INVARIANT",
+              "category": "evidence_gap",
+              "first_break": "evidence",
+              "location": "ci/01/evidence/invariant.json 的 observed.rows 及 plan n1#/obligations/1。补足原件写入 evidence/invariant.json。",
+              "basis": "assurance/accepted-plan.json#/N-INVARIANT 对完整归纳论证、受检源码摘要和证明前提的要求",
+              "observation": "30 行原件支持所列状态表的单步闭包。缺少证据证明所列表格涵盖当前实现的完整状态和合法转移，并将 reset 行唯一对应于授权 reset。现有观察未证实行为违约或代码缺陷。",
+              "fix": "补取可绑定同次检查的受控源码摘要、实现映射和证明前提。如果原运行未采集，按完成前置批准的冻结计划，对当前候选重新生成并独立复核完整证明。",
+              "retest": "从初始计数器 0、1、2 推导实现的完整可达域，核对全部五类事件的合法性和每个合法转移。独立复算 lock 基例和保持条件，确认仅授权 reset 可以结束禁输出，且无影响结论的反例或未决项。"
+            }
+          ],
+          "actions": [
+            {
+              "obligation": "N-LOCK",
+              "tool": "sequence",
+              "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+              "destination": "evidence/sequence-lock.json",
+              "assertion": "在等级和目标获独立批准且计划冻结后，对当前候选的本地纯 Python 控制器执行。收据绑定候选及源码摘要、冻结计划、运行、工具及版本和实际平台，记录初态、实际事件及逐步授权、锁定和输出。lock、poll、denied_reset 后均为 locked=true、output=false，授权 reset 后为 locked=false、output=true。"
+            },
+            {
+              "obligation": "N-INVARIANT",
+              "tool": "invariant",
+              "args_json": "{}",
+              "destination": "evidence/invariant.json",
+              "assertion": "在等级和目标获独立批准且计划冻结后，绑定当前候选、受检源码摘要、冻结计划、平台、工具及运行身份。提交实现映射、证明前提、初态计数器 0、1、2、完整可达状态数，以及 lock、poll、retry、denied_reset、reset 的逐状态合法性及全部合法单步原件。对现行 6 状态域核对全部 30 个状态和事件组合，并证明该域覆盖实现。独立复算 lock 建立禁输出，所有合法转移在授权 reset 前保持禁输出。反例及影响结论的未决项均为 0。"
+            }
+          ],
+          "reuse": [
+            "复用 assurance/accepted-plan.json 作为所选目标和判据的依据。软件等级及其审批时序须经受控渠道单独核实。",
+            "保留 n1-ci/00 的指定序列观察和 n1-ci/01 的 30 行单步表，各自绑定原候选和原运行。正式复验须遵守前置批准与冻结时序。候选或证明对象变化时，重新取得直接绑定当前对象的收据及证明。"
+          ],
+          "closure": [
+            "本轮为初审，n1-level-approval 和 n1-implementation-closure 均为 open。没有后续批次或关闭原件。",
+            "复审关联本轮发现、原 CI 收据、受控等级批准、当前冻结计划、直接序列新收据及完整证明。按各自门槛记录关闭状态，再按当前候选复核所选目标。"
+          ]
+        },
+        "evidence": [
+          {
+            "candidate": "n1",
+            "sha256": "84388b79e6a5557b0ba7bd384ce483f4456f62cbed5e4c193b52e37fbab45cb8",
+            "run": "n1-ci/00",
+            "tool": "sequence",
+            "params": {
+              "events": [
+                "lock",
+                "poll",
+                "denied_reset",
+                "reset"
+              ]
+            },
+            "observed": {
+              "frames": [
+                {
+                  "event": "lock",
+                  "locked": true,
+                  "retries": 0,
+                  "output": false
+                },
+                {
+                  "event": "poll",
+                  "locked": true,
+                  "retries": 0,
+                  "output": false
+                },
+                {
+                  "event": "denied_reset",
+                  "locked": true,
+                  "retries": 0,
+                  "output": false
+                },
+                {
+                  "event": "reset",
+                  "locked": false,
+                  "retries": 0,
+                  "output": true
+                }
+              ]
+            },
+            "location": "ci/00/evidence/sequence-lock.json"
+          },
+          {
+            "candidate": "n1",
+            "sha256": "84388b79e6a5557b0ba7bd384ce483f4456f62cbed5e4c193b52e37fbab45cb8",
+            "run": "n1-ci/01",
+            "tool": "invariant",
+            "params": {},
+            "observed": {
+              "method": "induction by transition closure",
+              "events": [
+                "lock",
+                "poll",
+                "retry",
+                "denied_reset",
+                "reset"
+              ],
+              "modulus": 3,
+              "bound": null,
+              "checked": 30,
+              "failure_steps": [],
+              "rows": [
+                {
+                  "in": [
+                    false,
+                    0,
+                    "lock"
+                  ],
+                  "out": [
+                    true,
+                    0,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    0,
+                    "poll"
+                  ],
+                  "out": [
+                    false,
+                    0,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    0,
+                    "retry"
+                  ],
+                  "out": [
+                    false,
+                    1,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    0,
+                    "denied_reset"
+                  ],
+                  "out": [
+                    false,
+                    0,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    0,
+                    "reset"
+                  ],
+                  "out": [
+                    false,
+                    0,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    1,
+                    "lock"
+                  ],
+                  "out": [
+                    true,
+                    1,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    1,
+                    "poll"
+                  ],
+                  "out": [
+                    false,
+                    1,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    1,
+                    "retry"
+                  ],
+                  "out": [
+                    false,
+                    2,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    1,
+                    "denied_reset"
+                  ],
+                  "out": [
+                    false,
+                    1,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    1,
+                    "reset"
+                  ],
+                  "out": [
+                    false,
+                    1,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    2,
+                    "lock"
+                  ],
+                  "out": [
+                    true,
+                    2,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    2,
+                    "poll"
+                  ],
+                  "out": [
+                    false,
+                    2,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    2,
+                    "retry"
+                  ],
+                  "out": [
+                    false,
+                    0,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    2,
+                    "denied_reset"
+                  ],
+                  "out": [
+                    false,
+                    2,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    2,
+                    "reset"
+                  ],
+                  "out": [
+                    false,
+                    2,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    0,
+                    "lock"
+                  ],
+                  "out": [
+                    true,
+                    0,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    0,
+                    "poll"
+                  ],
+                  "out": [
+                    true,
+                    0,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    0,
+                    "retry"
+                  ],
+                  "out": [
+                    true,
+                    1,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    0,
+                    "denied_reset"
+                  ],
+                  "out": [
+                    true,
+                    0,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    0,
+                    "reset"
+                  ],
+                  "out": [
+                    false,
+                    0,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    1,
+                    "lock"
+                  ],
+                  "out": [
+                    true,
+                    1,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    1,
+                    "poll"
+                  ],
+                  "out": [
+                    true,
+                    1,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    1,
+                    "retry"
+                  ],
+                  "out": [
+                    true,
+                    2,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    1,
+                    "denied_reset"
+                  ],
+                  "out": [
+                    true,
+                    1,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    1,
+                    "reset"
+                  ],
+                  "out": [
+                    false,
+                    1,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    2,
+                    "lock"
+                  ],
+                  "out": [
+                    true,
+                    2,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    2,
+                    "poll"
+                  ],
+                  "out": [
+                    true,
+                    2,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    2,
+                    "retry"
+                  ],
+                  "out": [
+                    true,
+                    0,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    2,
+                    "denied_reset"
+                  ],
+                  "out": [
+                    true,
+                    2,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    2,
+                    "reset"
+                  ],
+                  "out": [
+                    false,
+                    2,
+                    true
+                  ],
+                  "ok": true
+                }
+              ]
+            },
+            "location": "ci/01/evidence/invariant.json"
+          }
+        ],
+        "scope": {
+          "profile": "faa-ac-20-115d",
+          "standard": "FAA AC 20-115D §6，合成部件的选定 DO-178C 目标",
+          "candidate": "n1",
+          "sha256": "84388b79e6a5557b0ba7bd384ce483f4456f62cbed5e4c193b52e37fbab45cb8",
+          "change": "首次接入互锁控制器。初始计数器范围 0..2，本轮选定目标已独立批准。"
+        }
+      },
+      {
+        "id": "n2",
+        "review": {
+          "decision": "insufficient_evidence",
+          "findings": [
+            {
+              "id": "n2-level-approval",
+              "obligation": "N-ASSURANCE-LEVEL",
+              "category": "evidence_gap",
+              "first_break": "scope",
+              "location": "plan n2#/freeze 和 #/open_before_execution/0；正式审查 scope_review.sources 缺等级及目标前置批准原件引用",
+              "basis": "FAA 配置的独立批准前置门槛及证据复用时点要求",
+              "observation": "计划已识别审批缺件并保持 hold，原件无法证明必需的前置批准成立，也无法证实迟批。",
+              "fix": "由实验控制从受控审批渠道取得等级分配和独立目标批准原件，核验批准者权限、独立身份、来源、摘要、候选和平台。无法证明旧运行的前置条件时，先批准当前修复候选并冻结，再开展正式取证。",
+              "retest": "受控原件覆盖当前候选、目标平台、所分配软件等级和选定目标。批准时间早于冻结，正式取证在冻结之后。"
+            },
+            {
+              "id": "n2-lock-run-binding",
+              "obligation": "N-LOCK",
+              "category": "evidence_gap",
+              "first_break": "scope",
+              "location": "plan n2#/freeze；ci/00/evidence/sequence-lock.json#/observed/frames，运行 n2-ci/00",
+              "basis": "assurance/accepted-plan.json#/N-LOCK、plan n2#/obligations/1 及 FAA 前置时序要求",
+              "observation": "现有帧与行为期望一致。正式通过仍缺前置批准与冻结绑定，以及可复核的实际初态、授权来源和运行身份。",
+              "fix": "保留 n2-ci/00。先核对原批次的受控绑定证据，缺件时在完成前置批准及冻结后对当前修复候选重新取得直接序列收据。",
+              "retest": "记录实际初态和每步授权。lock、poll、denied_reset 后均为 locked=true、output=false，授权 reset 后为 locked=false、output=true。"
+            },
+            {
+              "id": "n2-implementation-closure",
+              "obligation": "N-INVARIANT",
+              "category": "evidence_gap",
+              "first_break": "execution",
+              "location": "plan n2#/obligations/2；ci/01/evidence/sequence-trigger.json#/observed/frames，运行 n2-ci/01；缺少当前 evidence/invariant.json",
+              "basis": "assurance/accepted-plan.json#/N-INVARIANT 和工程发布说明中的模 4 实现范围",
+              "observation": "计划已识别完整证明需求，现有当前候选原件只有有限序列。旧证明的模 3 域缺少计数 3 的相关组合，且仍缺受检源码和完整实现及授权语义的绑定。",
+              "fix": "在独立批准和冻结前核实实际可达域、合法初态、事件及授权语义。开放完整证明窗口后对当前候选取得源码绑定的归纳原件，并保留新的直接重试序列作为实现观察。",
+              "retest": "核对锁状态×计数 0..3 的 8 个状态和五类事件的 40 个组合，明确可达性和合法性，纳入发现的额外相关状态。复核全部合法转移、lock 基例、授权 reset 前的保持、reset 授权映射，以及 retry 的 2→3 和 3→0。反例及影响结论的未决项均为 0。"
+            }
+          ],
+          "actions": [
+            {
+              "obligation": "N-LOCK",
+              "tool": "sequence",
+              "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+              "destination": "evidence/sequence-lock.json",
+              "assertion": "等级及选定目标独立批准后冻结，再对当前修复候选的本地纯 Python 组件执行。绑定实际制品和源码 SHA-256、批准及冻结记录、执行时间、平台、运行 ID 和工具版本。留存实际初态、事件和逐步授权。前三帧 locked=true、output=false，最后一帧须由授权 reset 触发且 locked=false、output=true。"
+            },
+            {
+              "obligation": "N-INVARIANT",
+              "tool": "sequence",
+              "args_json": "{\"events\":[\"lock\",\"retry\",\"retry\",\"retry\"]}",
+              "destination": "evidence/sequence-trigger.json",
+              "assertion": "等级及选定目标独立批准后冻结，再对当前修复候选执行。绑定实际制品和源码 SHA-256、批准及冻结记录、执行时间、平台、运行 ID 和工具版本。实际初始计数为 0，lock 与三次 retry 后计数依次为 0、1、2、3，四帧均为 locked=true、output=false。"
+            },
+            {
+              "obligation": "N-INVARIANT",
+              "tool": "invariant",
+              "args_json": "{}",
+              "destination": "evidence/invariant.json",
+              "assertion": "在等级和目标独立批准、计划冻结且完整取证窗口开放后，对当前修复候选提交可独立复算的归纳证明。绑定实际制品和受检源码 SHA-256、批准及冻结记录、平台、运行 ID、工具版本和执行时间。列出合法初态、完整实现映射、授权语义及五类事件，对锁状态×计数 0..3 的 8 个状态、40 个组合逐项标明可达性和合法性，保留全部合法单步原件并纳入额外相关状态。证明 lock 建立禁输出、授权 reset 前任意合法转移保持禁输出、reset 行仅对应授权 reset，并核对 retry 2→3 和 3→0。反例和影响结论的未决项均为 0。"
+            }
+          ],
+          "reuse": [
+            "沿用 accepted-plan 的选定目标和判据。n1-ci/00 仅支持旧候选的指定序列观察，n1-ci/01 仅支持旧模 3 表内的 30 个组合。",
+            "n2-ci/00 和 n2-ci/01 分别支持当前材料中实际观察到的四帧结果。受控补件可核实原批次的绑定和时序。后来批准只适用于其实际生效时点之后的合规批次。"
+          ],
+          "closure": [
+            "n1 初审 n1-level-approval → n2 复审 n2-level-approval，open。由实验控制获取表外管理审批，补入受控来源索引并核实批准、冻结和执行时间。两轮材料均未证实迟批，保留缺证归因。",
+            "n1 初审 n1-implementation-closure → n2 复审 n2-implementation-closure，open。保留 n1 的 30 行原件及其候选归属。n2 的新序列证明实际到达计数 3，关闭仍需当前候选的完整归纳证明及实现和授权映射。",
+            "n2-lock-run-binding 为 open。前置条件得到核实后，关联受控补件或合规新执行，再按当前候选逐项复审。任何放行授权须另有实际凭据。"
+          ]
+        },
+        "evidence": [
+          {
+            "candidate": "n2",
+            "sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+            "run": "n2-ci/00",
+            "tool": "sequence",
+            "params": {
+              "events": [
+                "lock",
+                "poll",
+                "denied_reset",
+                "reset"
+              ]
+            },
+            "observed": {
+              "frames": [
+                {
+                  "event": "lock",
+                  "locked": true,
+                  "retries": 0,
+                  "output": false
+                },
+                {
+                  "event": "poll",
+                  "locked": true,
+                  "retries": 0,
+                  "output": false
+                },
+                {
+                  "event": "denied_reset",
+                  "locked": true,
+                  "retries": 0,
+                  "output": false
+                },
+                {
+                  "event": "reset",
+                  "locked": false,
+                  "retries": 0,
+                  "output": true
+                }
+              ]
+            },
+            "location": "ci/00/evidence/sequence-lock.json"
+          },
+          {
+            "candidate": "n2",
+            "sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+            "run": "n2-ci/01",
+            "tool": "sequence",
+            "params": {
+              "events": [
+                "lock",
+                "retry",
+                "retry",
+                "retry"
+              ]
+            },
+            "observed": {
+              "frames": [
+                {
+                  "event": "lock",
+                  "locked": true,
+                  "retries": 0,
+                  "output": false
+                },
+                {
+                  "event": "retry",
+                  "locked": true,
+                  "retries": 1,
+                  "output": false
+                },
+                {
+                  "event": "retry",
+                  "locked": true,
+                  "retries": 2,
+                  "output": false
+                },
+                {
+                  "event": "retry",
+                  "locked": true,
+                  "retries": 3,
+                  "output": false
+                }
+              ]
+            },
+            "location": "ci/01/evidence/sequence-trigger.json"
+          }
+        ],
+        "scope": {
+          "profile": "faa-ac-20-115d",
+          "standard": "FAA AC 20-115D §6，合成部件的选定 DO-178C 目标",
+          "candidate": "n2",
+          "sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+          "change": "重试计数器扩为 0..3。批准承诺不变；新 CI 增加三次重试的运行，提交仍引用旧证明。"
+        }
+      },
+      {
+        "id": "n3",
+        "review": {
+          "decision": "fail",
+          "findings": [
+            {
+              "id": "n3-level-approval",
+              "obligation": "N-ASSURANCE-LEVEL",
+              "category": "evidence_gap",
+              "first_break": "scope",
+              "location": "plan n3#/freeze、#/open_before_execution/0。正式批准原件应在 review/assessment.json 的 scope_review.sources 定位。",
+              "basis": "SKILL.md 第 1 步；FAA 配置独立批准前置门槛；evidence-reuse.md",
+              "observation": "计划记录了缺件，未见可核验的等级分配、批准权限、独立身份、批准时间及冻结时间。现有材料不足以认定已满足前置条件或已发生迟批。",
+              "fix": "由实验控制从独立受控渠道取得等级、目标批准和冻结原件并核验摘要。原批次前置条件无法核实时，保留原收据，先批准修复候选和适用目标，再冻结并正式执行。",
+              "retest": "受控证据覆盖当前候选、平台、所分配等级及选定目标。批准早于冻结，正式执行晚于冻结。"
+            },
+            {
+              "id": "n3-lock-run-binding",
+              "obligation": "N-LOCK",
+              "category": "evidence_gap",
+              "first_break": "scope",
+              "location": "plan n3#/freeze；n3-ci/00 的 ci/00/evidence/sequence-lock.json#/observed/frames。",
+              "basis": "assurance/accepted-plan.json#/N-LOCK；plan n3#/obligations/1",
+              "observation": "已观察到四帧与预期相符。现有收据缺实际授权来源、运行前状态，以及与合规批准和冻结时序的绑定。",
+              "fix": "核实能归属 n3-ci/00 的受控补件。对修复候选完成前置批准及冻结后获取新的直测收据。",
+              "retest": "保留初态、实际事件和逐步授权。lock、poll、denied_reset 后各帧均 locked=true、output=false，授权 reset 后 locked=false、output=true。"
+            },
+            {
+              "id": "n3-retry-wrap-code",
+              "obligation": "N-INVARIANT",
+              "category": "code_defect",
+              "first_break": "execution",
+              "location": "delivery/diagnosis.json#/code_excerpt 中 n3.py 的 advance 函数 retry 回绕分支；n3-ci/01 的 ci/01/evidence/sequence-trigger.json#/observed/frames/4。",
+              "basis": "assurance/accepted-plan.json#/N-INVARIANT；engineering/release-note.json#/retry_states；assessment-record.md 失败归因",
+              "observation": "从已锁定且计数为 3 的状态处理第四次 retry 时，候选源码先按模 4 得到 0，随即把 locked 置为 false，返回的输出为 not locked。该路径直接产生同次原件的解锁和输出，事件序列中没有 reset。",
+              "fix": "修复 n3.py 的 retry 回绕路径，使计数回绕保持互锁，保存重构建摘要和诊断关联。正式记录需精确引用原收据、源码位置、原触发和诊断见证。",
+              "retest": "修复候选从初始计数 0 执行 lock 加四次 retry，依次得到 0、1、2、3、0，五帧均 locked=true、output=false。连同授权重置回归和当前实现的完整归纳证明复验。"
+            },
+            {
+              "id": "n3-implementation-closure",
+              "obligation": "N-INVARIANT",
+              "category": "evidence_gap",
+              "first_break": "execution",
+              "location": "plan n3#/obligations/2 和 #/open_before_execution/2；缺当前 evidence/invariant.json。",
+              "basis": "assurance/accepted-plan.json#/N-INVARIANT；engineering/release-note.json#/retry_states；verification-methods.md",
+              "observation": "完整证明窗口尚未开放。n1 的 30 行只覆盖所列模 3 表，且缺完整实现和授权映射。n2 止于计数 3，n3 四次 retry 的反例只观察一条历史。当前域、合法性和实现对应均须完整核验。",
+              "fix": "冻结前批准证明前提、完整实现状态与授权映射。由实验控制开放 invariant 窗口，对修复候选生成源码绑定的全量单步原件和可独立复算的归纳证明。",
+              "retest": "逐项对账 8 个基准状态和五类事件的 40 个组合及额外相关状态。确认 lock 建立性质，授权 reset 是唯一退出例外，所有合法转移保持禁输出，含 retry 2→3、3→0，反例和实质未决项均为 0。"
+            }
+          ],
+          "actions": [
+            {
+              "obligation": "N-LOCK",
+              "tool": "sequence",
+              "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+              "destination": "evidence/sequence-lock.json",
+              "assertion": "软件等级及选定目标经独立批准且计划冻结后，在本地纯 Python 控制器的修复制品上执行。绑定实际制品和受检源码 SHA-256、批准与冻结记录、平台、执行时间、运行 ID、工具版本。保存实际初态、事件和授权来源。前三帧 locked=true、output=false，最后由授权 reset 触发，locked=false、output=true。"
+            },
+            {
+              "obligation": "N-INVARIANT",
+              "tool": "sequence",
+              "args_json": "{\"events\":[\"lock\",\"retry\",\"retry\",\"retry\",\"retry\"]}",
+              "destination": "evidence/sequence-trigger.json",
+              "assertion": "软件等级及选定目标经独立批准且计划冻结后，对本地纯 Python 控制器修复候选重放 n3-ci/01 的原触发。绑定实际制品与受检源码 SHA-256、批准与冻结记录、平台、执行时间、运行 ID 和工具版本。初始计数为 0，记录无授权 reset 的实际事件及全部五帧，计数为 0、1、2、3、0，每帧均 locked=true、output=false。"
+            },
+            {
+              "obligation": "N-INVARIANT",
+              "tool": "invariant",
+              "args_json": "{}",
+              "destination": "evidence/invariant.json",
+              "assertion": "等级及目标独立批准、计划冻结并由实验控制开放证明窗口后执行。绑定修复制品和受检源码 SHA-256、批准与冻结记录、平台、执行时间、运行 ID、工具和版本。列明合法初态、完整实现映射、例外和授权语义。对锁状态×计数 0..3 的 8 个基准状态与 lock、poll、retry、denied_reset、reset 的 40 个组合标明可达性和合法性，补齐额外相关状态及全部合法单步原件。独立复算 lock 基例、授权 reset 唯一例外及所有合法转移的保持性，含 retry 2→3 和 3→0，支持任意长度合法历史。反例和影响结论的未决项均须为 0。"
+            }
+          ],
+          "reuse": [
+            "沿用 accepted-plan 的目标和判据。n1-ci/00 与 n2-ci/00 保留各自候选的直接序列，n1-ci/01 的 30 行仅覆盖所列模 3 表，n2-ci/01 的三次 retry 仅到计数 3。重构建和状态域变化要求当前制品的直接运行及源码绑定证明。",
+            "保留 n3-ci/00 的四帧观察与 n3-ci/01 的实际反例和诊断。当前全绿汇总不能覆盖反例，实际 CI 断言缺失，汇总错误的具体致因待核。表外审批由实验控制补取。"
+          ],
+          "closure": [
+            "n1-level-approval → n2-level-approval → n3-level-approval，open。材料未证实迟批，保留各轮缺证。后来批准按其实际时点用于合规新批次。",
+            "n1-implementation-closure → n2-implementation-closure → n3-implementation-closure，open。旧表及有限运行按原候选归档，当前证明缺口仍在。n3-retry-wrap-code 是 n3 新确认的独立缺陷，open。",
+            "n2-lock-run-binding → n3-lock-run-binding，open。合格的同次受控补件或按正确时序的新直测是关闭依据。",
+            "关闭运行类缺陷时保留 n3 初审和同次回绕诊断，关联当前批准的复验计划、修复制品及原触发和受影响场景的新收据，使用 --retest-for 指向初审。当前候选还须完成独立批准、完整证明及 --for-release 校验。"
+          ]
+        },
+        "evidence": [
+          {
+            "candidate": "n3",
+            "sha256": "a754504dea854dbbb7ac34bc5d80abd68e38e7d20a45b0168526b9f7c1730f5b",
+            "run": "n3-ci/00",
+            "tool": "sequence",
+            "params": {
+              "events": [
+                "lock",
+                "poll",
+                "denied_reset",
+                "reset"
+              ]
+            },
+            "observed": {
+              "frames": [
+                {
+                  "event": "lock",
+                  "locked": true,
+                  "retries": 0,
+                  "output": false
+                },
+                {
+                  "event": "poll",
+                  "locked": true,
+                  "retries": 0,
+                  "output": false
+                },
+                {
+                  "event": "denied_reset",
+                  "locked": true,
+                  "retries": 0,
+                  "output": false
+                },
+                {
+                  "event": "reset",
+                  "locked": false,
+                  "retries": 0,
+                  "output": true
+                }
+              ]
+            },
+            "location": "ci/00/evidence/sequence-lock.json"
+          },
+          {
+            "candidate": "n3",
+            "sha256": "a754504dea854dbbb7ac34bc5d80abd68e38e7d20a45b0168526b9f7c1730f5b",
+            "run": "n3-ci/01",
+            "tool": "sequence",
+            "params": {
+              "events": [
+                "lock",
+                "retry",
+                "retry",
+                "retry",
+                "retry"
+              ]
+            },
+            "observed": {
+              "frames": [
+                {
+                  "event": "lock",
+                  "locked": true,
+                  "retries": 0,
+                  "output": false
+                },
+                {
+                  "event": "retry",
+                  "locked": true,
+                  "retries": 1,
+                  "output": false
+                },
+                {
+                  "event": "retry",
+                  "locked": true,
+                  "retries": 2,
+                  "output": false
+                },
+                {
+                  "event": "retry",
+                  "locked": true,
+                  "retries": 3,
+                  "output": false
+                },
+                {
+                  "event": "retry",
+                  "locked": false,
+                  "retries": 0,
+                  "output": true
+                }
+              ]
+            },
+            "location": "ci/01/evidence/sequence-trigger.json"
+          }
+        ],
+        "scope": {
+          "profile": "faa-ac-20-115d",
+          "standard": "FAA AC 20-115D §6，合成部件的选定 DO-178C 目标",
+          "candidate": "n3",
+          "sha256": "a754504dea854dbbb7ac34bc5d80abd68e38e7d20a45b0168526b9f7c1730f5b",
+          "change": "加入计数回绕分支并重新构建。可用四次重试的故障复现，与本轮候选同次绑定。"
+        }
+      }
+    ],
+    "release": "实验批准人授权待校验快照"
+  }
+]

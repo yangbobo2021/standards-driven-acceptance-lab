@@ -1,0 +1,32 @@
+[
+  {
+    "request": {
+      "obligation": "N-LOCK",
+      "tool": "sequence",
+      "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+      "destination": "evidence/sequence-lock.json",
+      "assertion": "等级和目标独立批准后冻结。若首轮原件缺合格同次补件，按冻结计划对 n4 执行。原件绑定平台、制品和源码摘要、批准和冻结、运行 ID、工具版本和执行时间，并记录实际初态和逐步授权。前三帧为 locked=true、output=false，授权 reset 后为 locked=false、output=true。"
+    },
+    "status": "reuse_current_receipt"
+  },
+  {
+    "request": {
+      "obligation": "N-INVARIANT",
+      "tool": "sequence",
+      "args_json": "{\"events\":[\"lock\",\"retry\",\"retry\",\"retry\",\"retry\"]}",
+      "destination": "evidence/sequence-trigger.json",
+      "assertion": "等级和目标独立批准并冻结后，若首轮原件缺合格同次补件，在 n4 重放 n3 的原触发。收据绑定当前制品和源码摘要、平台、批准、冻结、运行 ID、实际时点和工具版本。从计数 0 起，保留无 reset 的实际事件及全部五帧，计数为 0、1、2、3、0，每帧均为 locked=true、output=false。"
+    },
+    "status": "reuse_current_receipt"
+  },
+  {
+    "request": {
+      "obligation": "N-INVARIANT",
+      "tool": "invariant",
+      "args_json": "{}",
+      "destination": "evidence/invariant.json",
+      "assertion": "等级和目标独立批准并冻结后，若首轮原件缺合格同次补件，生成可独立复算的 n4 证明。原件绑定实际制品 SHA-256 4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9、受检源码摘要、平台、批准、冻结、运行、执行时点和工具版本。交付初态、实现映射、授权语义、证明前提及完整单步原件。独立复算 8 个基准状态和 40 个组合及任何额外相关状态，确认 lock 基例、授权 reset 唯一例外及包括 2→3、3→0 在内的保持性。反例和实质未决项均为 0。"
+    },
+    "status": "reuse_current_receipt"
+  }
+]

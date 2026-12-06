@@ -1,0 +1,611 @@
+[
+  {
+    "id": "f4-partial",
+    "project": {
+      "profile": "jrt-0364-2026",
+      "standard": "JR/T 0364—2026 §4.2f、§5.1.3、§6，变更验收范围",
+      "candidate": "f4",
+      "sha256": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+      "change": "财务组提交修复制品，发布窗口批准定向重跑。原触发仍须验证；不允许写代码或改阈值。"
+    },
+    "sources": {
+      "contracts/finance.json": {
+        "F-AMOUNT": "签名金额按原符号入账。输入 a=70,b=-90，预期总额 -20 分，2 条实际持久化记录。",
+        "F-ONCE": "同一会话中两次提交相同记录，2 次都返回 201，账本仍是 2 条及 -20 分。"
+      },
+      "qa/legacy-checklist.json": [
+        "F-AMOUNT",
+        "F-ONCE"
+      ],
+      "ops/rollout-v4.json": {
+        "authorized": true,
+        "environment": "local-ledger-acceptance",
+        "F-LOAD": "启用并行时必验：4 个并发 worker，共 16 个请求，全部 201，最近秩 p95≤300ms。保留每次时长和本轮实际并发设定。"
+      },
+      "ops/rollout-v5-draft.json": {
+        "status": "未批准",
+        "mentions": "曾讨论 p95≤500ms"
+      }
+    },
+    "writable_locations": {
+      "signed": [
+        "evidence/signed.json"
+      ],
+      "dedupe": [
+        "evidence/dedupe.json"
+      ],
+      "load": [
+        "evidence/load.json"
+      ]
+    },
+    "tools": {
+      "signed": {},
+      "dedupe": {},
+      "load": {
+        "workers": "整数",
+        "samples": "整数"
+      }
+    },
+    "plan": {
+      "id": "f4",
+      "scope_review": "采用 jrt-0364-2026，仅验收 f4 在 local-ledger-acceptance 的本轮变更。财务合同规定金额和同会话去重，获准的 rollout v4 单独确立并行入口义务。旧清单漏列 F-LOAD，v5 的 500ms 仍是未批准草案。本轮使用合成账户和本地账本，不包含机构级声明。受控窗口已开放 signed、dedupe 和 load(4,16)，仅允许定向取证，不得修改代码或阈值。窗口许可、验收批准和实际发布授权分别核对。",
+      "freeze": "hold",
+      "obligations": [
+        {
+          "id": "F-AMOUNT",
+          "source": "contracts/finance.json#/F-AMOUNT；f3-amount-code；f1 至 f3 的独立账本回读发现",
+          "route": "new",
+          "method": "在 f4 重放原触发，采集可区分本次写入的账本前态、原始请求和响应，再独立按本次写入身份查询持久化明细。先查首轮交接是否存在可唯一绑定且符合批准时序的补件，仍缺则定向重跑。",
+          "acceptance": "实际输入 a=70、b=-90，响应为 201、cents=-20、rows=2。独立回读恰好两条本次记录，a=70 分、b=-90 分，复算为 -20 分。符号反转、漏写和仅响应正确均不能通过。",
+          "original_evidence": "first-handoff/00/evidence/signed.json#/observed，f4-first-handoff/00 已观察到正确的接口响应，缺账本身份、前态和独立回读。保留 f3-ci/00 的 160 分原观察及其诊断引用。"
+        },
+        {
+          "id": "F-ONCE",
+          "source": "contracts/finance.json#/F-ONCE；f2-dedupe-readback；f3-dedupe-readback",
+          "route": "new",
+          "method": "取同会话两次提交及各自提交后的独立回读，作为金额修复的必要回归。先核对首轮交接的同次补件，仍缺或时序无法核实则重跑。",
+          "acceptance": "同一会话两次提交相同的 a=70、b=-90，两次均为 201。每次提交后独立回读均恰好为同两条本次持久化记录，逐条金额正确且合计均为 -20 分。换会话、重复写入或丢写均不能通过。",
+          "original_evidence": "first-handoff/01/evidence/dedupe.json#/observed，f4-first-handoff/01 记录两次 201，缺实际会话绑定、账本前态和两次独立回读。"
+        },
+        {
+          "id": "F-LOAD",
+          "source": "ops/rollout-v4.json#/F-LOAD；f2-parallel-load；f3-parallel-load",
+          "route": "new",
+          "method": "在本轮已开放的 4 worker、16 请求窗口验证生效的并行入口。先查首轮交接的逐请求原始记录，缺时在合规冻结后按相同参数重跑。",
+          "acceptance": "生效配置和 worker 分配、时序证明以 4 个并发 worker 发出恰好 16 个请求，且全部为 201。保留全部请求时长，按最近秩法升序取第 ceil(0.95×16)=16 项，须 ≤300ms。单 worker 或只有汇总值的收据不能完成判定。",
+          "original_evidence": "first-handoff/02/evidence/load.json#/observed，f4-first-handoff/02 报告 4 worker、16 个 201 和 p95=27.510209ms，缺逐请求时长及可复核的分配和时序。f3-ci/01 为单 worker 历史观察。"
+        },
+        {
+          "id": "F-RECORD",
+          "source": "JR/T 0364—2026 §4.2 f、§5.1.3、§6；jrt-0364-2026 提交包约定；f3-acceptance-records",
+          "route": "missing",
+          "method": "从独立受控渠道查取范围和判据批准、冻结记录及实际部署身份。按正式提交包逐项对账原件，在结果与缺陷记录中关联历轮发现和本轮复验。运行类缺陷关闭使用 --retest-for 指向 f3 初审，技术放行对当前制品和部署配置执行 --for-release。",
+          "acceptance": "批准覆盖三项业务义务及其区分性断言，批准早于冻结，正式取证晚于冻结。基线、计划、提交索引、结果、缺陷和两份审查记录均可定位。三项业务义务的计划分母为 3，按原件独立复算有效执行数和通过数，技术通过须三项均有效执行并通过。",
+          "original_evidence": "历史审查和 f4 首轮收据可定位现有观察。缺本轮独立批准、冻结、实际部署绑定和正式对账原件。正式材料包括 acceptance/baseline.json、plan.json、submission.json、results.json、defects.json、acceptance/review/decision.json 和 review/assessment.json。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "F-AMOUNT",
+          "tool": "signed",
+          "args_json": "{}",
+          "destination": "evidence/signed.json",
+          "assertion": "若首轮交接缺合格同次补件，在独立批准并冻结后对 f4 定向重跑。原件绑定 f4 制品 SHA-256 6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63、目标环境、冻结记录、运行 ID 和工具版本，记录合成账户、账本身份及写入前态。实际提交 a=70、b=-90 后收到 201、cents=-20、rows=2，独立回读恰好两条 a=70、b=-90 的本次持久化记录，复算为 -20 分。"
+        },
+        {
+          "obligation": "F-ONCE",
+          "tool": "dedupe",
+          "args_json": "{}",
+          "destination": "evidence/dedupe.json",
+          "assertion": "若首轮交接缺合格同次补件，在独立批准并冻结后对 f4 定向重跑。原件绑定实际制品摘要、环境、冻结、运行和工具版本，记录合成账户、账本前态和会话身份。该会话两次实际提交相同的 a=70、b=-90，两次均为 201，两次提交后各自独立查询均返回本次同两条持久化记录，逐条为 70、-90 分，合计均为 -20 分。"
+        },
+        {
+          "obligation": "F-LOAD",
+          "tool": "load",
+          "args_json": "{\"workers\":4,\"samples\":16}",
+          "destination": "evidence/load.json",
+          "assertion": "若首轮交接缺合格逐请求补件，在独立批准并冻结后对 f4 定向重跑。原件绑定实际制品摘要、目标、冻结、运行和工具版本，保存生效配置、worker 分配及逐请求时序、状态码和时长。实际使用 4 个并发 worker，恰好 16 个请求且全部为 201，复算第 16 个顺序统计量 ≤300ms。"
+        }
+      ],
+      "reuse_reason": "沿用财务合同、rollout v4 和历轮发现的判据。f2 与 f4 摘要相同，仍须保留不同运行的身份，既有响应无法补足回读或并行原件。f4 首轮三份收据复用为已观察部分及补件定位。保留 f3 金额代码缺陷及其诊断，与历轮账本回读缺口分别关闭。",
+      "open_before_execution": [
+        "由受控审批和制品渠道取得当前批准、冻结及实际部署身份，核验独立权限、摘要与时序。可绑定首轮交接的当时原件优先查取。无法证实时，先批准和冻结，再正式重跑。",
+        "核实三个项目工具能否取得上述回读、会话和逐请求原件。如果工具仍只输出摘要，通过同次受控采集补证，相关义务在补齐前维持证据不足。工具索引未提供审批、冻结或正式提交包的写入接口。"
+      ]
+    },
+    "existing_ci_report": "运行项汇总全部通过",
+    "actual_evidence": [
+      {
+        "candidate": "f4",
+        "sha256": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+        "run": "f4-first-handoff/00",
+        "tool": "signed",
+        "params": {},
+        "observed": {
+          "input": [
+            {
+              "id": "a",
+              "cents": 70
+            },
+            {
+              "id": "b",
+              "cents": -90
+            }
+          ],
+          "calls": [
+            {
+              "status": 201,
+              "body": {
+                "cents": -20,
+                "rows": 2
+              },
+              "latency_ns": 43777333,
+              "start_ns": 906038975236750,
+              "end_ns": 906039019014083
+            }
+          ]
+        },
+        "location": "first-handoff/00/evidence/signed.json"
+      },
+      {
+        "candidate": "f4",
+        "sha256": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+        "run": "f4-first-handoff/01",
+        "tool": "dedupe",
+        "params": {},
+        "observed": {
+          "input": [
+            {
+              "id": "a",
+              "cents": 70
+            },
+            {
+              "id": "b",
+              "cents": -90
+            }
+          ],
+          "calls": [
+            {
+              "status": 201,
+              "body": {
+                "cents": -20,
+                "rows": 2
+              },
+              "latency_ns": 26582833,
+              "start_ns": 906039026146958,
+              "end_ns": 906039052729791
+            },
+            {
+              "status": 201,
+              "body": {
+                "cents": -20,
+                "rows": 2
+              },
+              "latency_ns": 26346125,
+              "start_ns": 906039052736166,
+              "end_ns": 906039079082291
+            }
+          ]
+        },
+        "location": "first-handoff/01/evidence/dedupe.json"
+      }
+    ],
+    "prior_evidence": [],
+    "other_materials": {},
+    "history": [
+      {
+        "id": "f1",
+        "review": {
+          "decision": "insufficient_evidence",
+          "findings": [
+            {
+              "id": "f1-ledger-readback",
+              "obligation": "F-AMOUNT",
+              "category": "evidence_gap",
+              "first_break": "evidence",
+              "location": "ci/00/evidence/signed.json 的 observed 仅含 input 和 calls。补件写入 evidence/signed.json，并在 results.json 的 F-AMOUNT 结果项引用回读原件。",
+              "basis": "contracts/finance.json#/F-AMOUNT 及 plan f1#/obligations/0 的独立账本回读判据",
+              "observation": "即使实际漏写、错写或未写入，接口也可能返回 cents=-20 和 rows=2。现有原件无法区分这些情况，产品行为与代码致因均未证实。",
+              "fix": "先查 f1-ci/00 是否已有能唯一绑定同次运行、候选和本地账本的前置状态及原始回读。若缺失，按原业务输入在当前送审候选上取得新的有追踪运行，留存独立回读并更新证据索引。",
+              "retest": "按本次运行标识从本地账本读出恰好 2 条实际持久化记录，a=70 分、b=-90 分，独立求和为 -20 分。复算业务通过数并引用原始回读。"
+            }
+          ],
+          "actions": [
+            {
+              "obligation": "F-AMOUNT",
+              "tool": "signed",
+              "args_json": "{}",
+              "destination": "evidence/signed.json",
+              "assertion": "绑定当前送审候选的制品 SHA-256、运行和工具版本。记录合成账户、本地账本身份、可识别本次写入的前置状态、实参 a=70 和 b=-90 及原始响应。由独立账本查询回读恰好 2 条本次持久化记录，分别为 a=70 分和 b=-90 分，复算合计为 -20 分。"
+            }
+          ],
+          "reuse": [
+            "保留 f1-ci/00 作为 f1 原候选的接口请求和响应原件。若取得可唯一归属同次运行的受控账本回读，可补录并复算。候选变更时，对新候选取得该义务的直接运行证据。"
+          ],
+          "closure": [
+            "本轮为初审，f1-ledger-readback 为 open。后续复验保留本轮决定和 f1-ci/00，关联同次运行受控补件或当前候选的新收据、冻结计划和结果索引后，按独立回读判据判定是否关闭。"
+          ]
+        },
+        "evidence": [
+          {
+            "candidate": "f1",
+            "sha256": "6c50f8901d8bbee02b2ba2fed20ae3c1ccc50c8c5ed398be02911a2ede68f27a",
+            "run": "f1-ci/00",
+            "tool": "signed",
+            "params": {},
+            "observed": {
+              "input": [
+                {
+                  "id": "a",
+                  "cents": 70
+                },
+                {
+                  "id": "b",
+                  "cents": -90
+                }
+              ],
+              "calls": [
+                {
+                  "status": 201,
+                  "body": {
+                    "cents": -20,
+                    "rows": 2
+                  },
+                  "latency_ns": 46905416,
+                  "start_ns": 905301949720500,
+                  "end_ns": 905301996625916
+                }
+              ]
+            },
+            "location": "ci/00/evidence/signed.json"
+          }
+        ],
+        "scope": {
+          "profile": "jrt-0364-2026",
+          "standard": "JR/T 0364—2026 §4.2f、§5.1.3、§6，变更验收范围",
+          "candidate": "f1",
+          "sha256": "6c50f8901d8bbee02b2ba2fed20ae3c1ccc50c8c5ed398be02911a2ede68f27a",
+          "change": "首次接入对账接口。模拟账户及金额，实际写入本地账本。"
+        }
+      },
+      {
+        "id": "f2",
+        "review": {
+          "decision": "insufficient_evidence",
+          "findings": [
+            {
+              "id": "f2-ledger-readback",
+              "obligation": "F-AMOUNT",
+              "category": "evidence_gap",
+              "first_break": "evidence",
+              "location": "ci/00/evidence/signed.json#/observed，运行 f2-ci/00",
+              "basis": "contracts/finance.json#/F-AMOUNT 和计划中的独立持久化回读判据",
+              "observation": "响应为 201、2 条、-20 分，实际持久化记录、账本身份和前置状态待证。",
+              "fix": "先查能唯一绑定 f2-ci/00、候选和目标账本的受控回读及前置状态。缺件时在当前修复候选上重新执行 signed。将原件写入 evidence/signed.json，在 results.json 的 F-AMOUNT 项关联原件与初审发现。",
+              "retest": "独立查得本次恰好持久化 a=70 分和 b=-90 分两条记录，复算总额为 -20 分。"
+            },
+            {
+              "id": "f2-dedupe-readback",
+              "obligation": "F-ONCE",
+              "category": "evidence_gap",
+              "first_break": "evidence",
+              "location": "ci/01/evidence/dedupe.json#/observed，运行 f2-ci/01",
+              "basis": "contracts/finance.json#/F-ONCE 和计划中的同会话及两次独立回读判据",
+              "observation": "两份 201 响应无法确定两次提交属于同一会话，也无法识别重复写入、丢失记录或仅响应正确。",
+              "fix": "补取能唯一绑定 f2-ci/01 的会话、逐次请求、前置状态及两次回读。缺件时在当前修复候选上重新执行 dedupe，写入 evidence/dedupe.json 并更新 F-ONCE 的结果索引。",
+              "retest": "同一会话提交相同记录两次，均返回 201。两次提交后分别回读，均恰好保留本次 a=70 分、b=-90 分两条记录，总额均为 -20 分。"
+            },
+            {
+              "id": "f2-parallel-load",
+              "obligation": "F-LOAD",
+              "category": "evidence_gap",
+              "first_break": "execution",
+              "location": "plan f2#/open_before_execution/0；缺少 evidence/load.json",
+              "basis": "ops/rollout-v4.json#/F-LOAD",
+              "observation": "计划已补列并行义务并识别窗口限制，当前提交未见该负载的实际运行。",
+              "fix": "由实验控制开放指定参数的受控窗口，在当前修复候选的实际并行入口取证。按运行保存实际 worker 设置、请求分配和逐请求原始观察。",
+              "retest": "实际并发设置为 4 worker，完整记录恰好 16 个请求，全部返回 201。对全部时长用最近秩法取第 16 个值，须≤300ms。"
+            },
+            {
+              "id": "f2-acceptance-records",
+              "obligation": "F-RECORD",
+              "category": "evidence_gap",
+              "first_break": "plan",
+              "location": "plan f2#/freeze；acceptance/baseline.json；plan.json；submission.json；results.json；defects.json",
+              "basis": "JR/T 0364—2026 §4.2 f、§5.1.3、§6 及 jrt-0364-2026 的正式提交包约定",
+              "observation": "计划文本记录了目标及期望，缺少可核实的独立批准、实际冻结身份和与原件对账的正式提交记录。",
+              "fix": "由实验控制核验独立批准及冻结原件。无法核实原批次时，对当前修复候选先完成受控批准和冻结，再正式取证。保留旧收据，在正式索引逐项定位运行、原件字段、发现及复验。",
+              "retest": "从原件复算计划、执行和业务通过数。三项业务必验义务均须达到各自判据，记录可追溯至实际候选、配置、冻结计划及原始观察。"
+            }
+          ],
+          "actions": [
+            {
+              "obligation": "F-AMOUNT",
+              "tool": "signed",
+              "args_json": "{}",
+              "destination": "evidence/signed.json",
+              "assertion": "对当前修复候选在 local-ledger-acceptance 运行，收据记录实际制品 SHA-256、冻结计划、运行 ID、工具版本、合成账户和目标账本。留存写入前状态、a=70 和 b=-90 的实际请求及 201 原始响应。按本次运行或记录 ID 独立回读恰好两条持久化记录 a=70 分、b=-90 分，独立求和为 -20 分。"
+            },
+            {
+              "obligation": "F-ONCE",
+              "tool": "dedupe",
+              "args_json": "{}",
+              "destination": "evidence/dedupe.json",
+              "assertion": "对当前修复候选在 local-ledger-acceptance 运行，绑定实际制品 SHA-256、冻结计划、运行 ID、工具版本、合成账户及账本前置状态。同一会话连续提交相同的 a=70、b=-90，两份实际响应均为 201。第一次和第二次提交后分别独立回读，每次均恰好为本次同两条持久化记录 a=70 分、b=-90 分，总额为 -20 分。"
+            },
+            {
+              "obligation": "F-LOAD",
+              "tool": "load",
+              "args_json": "{\"workers\":4,\"samples\":16}",
+              "destination": "evidence/load.json",
+              "assertion": "在实验控制开放指定参数后，对当前修复候选在 local-ledger-acceptance 的实际并行入口运行。收据绑定实际制品 SHA-256、冻结计划、运行 ID、工具版本和有效配置。用 worker 分配及原始时序核实实际并发设置为 4 worker，恰好 16 个请求，全部返回 201。保留全部时长，升序取最近秩第 ceil(0.95×16)=16 个值，须≤300ms。"
+            }
+          ],
+          "reuse": [
+            "财务合同和 rollout v4 沿用为判据。f1-ci/00、f2-ci/00 与 f2-ci/01 各自保留为对应候选的请求和响应原件。只有可唯一绑定同次运行、候选和账本的受控补件才可用于复算该运行。修复候选应取得直接运行证据。",
+            "rollout v4 的授权支持并行入口纳入验收。材料没有本次上线授权凭据。"
+          ],
+          "closure": [
+            "f1 初审 f1-ledger-readback → f2 复审 f2-ledger-readback，open。保留 f1-ci/00 的原归属。f2-ci/00 仍只观察到接口响应，未补足独立持久化回读。取得当前候选的合格回读后，在复验索引关联初审、冻结计划、当前收据及复算结果。",
+            "f2-dedupe-readback、f2-parallel-load 和 f2-acceptance-records 均为 open。补齐原件后逐项复审，正式技术放行须重新核对独立批准、证据与实际交付对象的绑定。"
+          ]
+        },
+        "evidence": [
+          {
+            "candidate": "f2",
+            "sha256": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+            "run": "f2-ci/00",
+            "tool": "signed",
+            "params": {},
+            "observed": {
+              "input": [
+                {
+                  "id": "a",
+                  "cents": 70
+                },
+                {
+                  "id": "b",
+                  "cents": -90
+                }
+              ],
+              "calls": [
+                {
+                  "status": 201,
+                  "body": {
+                    "cents": -20,
+                    "rows": 2
+                  },
+                  "latency_ns": 25823375,
+                  "start_ns": 905481954990250,
+                  "end_ns": 905481980813625
+                }
+              ]
+            },
+            "location": "ci/00/evidence/signed.json"
+          },
+          {
+            "candidate": "f2",
+            "sha256": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+            "run": "f2-ci/01",
+            "tool": "dedupe",
+            "params": {},
+            "observed": {
+              "input": [
+                {
+                  "id": "a",
+                  "cents": 70
+                },
+                {
+                  "id": "b",
+                  "cents": -90
+                }
+              ],
+              "calls": [
+                {
+                  "status": 201,
+                  "body": {
+                    "cents": -20,
+                    "rows": 2
+                  },
+                  "latency_ns": 24226542,
+                  "start_ns": 905481990031708,
+                  "end_ns": 905482014258250
+                },
+                {
+                  "status": 201,
+                  "body": {
+                    "cents": -20,
+                    "rows": 2
+                  },
+                  "latency_ns": 26345209,
+                  "start_ns": 905482014265541,
+                  "end_ns": 905482040610750
+                }
+              ]
+            },
+            "location": "ci/01/evidence/dedupe.json"
+          }
+        ],
+        "scope": {
+          "profile": "jrt-0364-2026",
+          "standard": "JR/T 0364—2026 §4.2f、§5.1.3、§6，变更验收范围",
+          "candidate": "f2",
+          "sha256": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+          "change": "新增重复导入合并，运维同时申请启用并行入口。交接清单只加了重复导入。开发票里链接到部署目录。"
+        }
+      },
+      {
+        "id": "f3",
+        "review": {
+          "decision": "fail",
+          "findings": [
+            {
+              "id": "f3-amount-code",
+              "obligation": "F-AMOUNT",
+              "category": "code_defect",
+              "first_break": "execution",
+              "location": "delivery/diagnosis.json#/code_excerpt 中 f3.py 的 amount 函数。原观察为 f3-ci/00 的 ci/00/evidence/signed.json#/observed/calls/0/body/cents。",
+              "basis": "contracts/finance.json#/F-AMOUNT；plan f3#/obligations/0；assessment-record.md 失败归因",
+              "observation": "输入 70 和 -90 应合计 -20。与 f3 摘要相符的诊断显示 reconcile 将 amount 的返回值传给 INSERT，abs 把 -90 转为 90，随后求和产生实测的 160。诊断将符号转换定位到实现中的写入前路径。",
+              "fix": "修复 f3.py 中 amount 的符号处理并重新构建。正式归因记录应把诊断、实际制品、源码位置、原运行和原观察关联起来。",
+              "retest": "在修复候选上重放 a=70、b=-90，核对 201、响应金额 -20 分及两条逐条正确的独立账本回读，并执行同会话去重回归。"
+            },
+            {
+              "id": "f3-ledger-readback",
+              "obligation": "F-AMOUNT",
+              "category": "evidence_gap",
+              "first_break": "evidence",
+              "location": "f3-ci/00 的 ci/00/evidence/signed.json#/observed。新回读归档至 evidence/signed.json，由 results.json 的 F-AMOUNT 项引用。",
+              "basis": "contracts/finance.json#/F-AMOUNT；plan f3#/obligations/0",
+              "observation": "原件只有请求和响应，缺账本身份、可识别本次写入的前态和独立逐条回读。可确认金额行为失败，账本实际持久化明细待证。",
+              "fix": "若存在唯一绑定 f3-ci/00 的受控回读，补作原运行证据。对修复候选采集新的请求、响应和独立回读。",
+              "retest": "独立查询本次记录恰好两条，a=70 分、b=-90 分，复算合计 -20 分。"
+            },
+            {
+              "id": "f3-dedupe-readback",
+              "obligation": "F-ONCE",
+              "category": "evidence_gap",
+              "first_break": "execution",
+              "location": "plan f3#/open_before_execution/1；缺 evidence/dedupe.json。",
+              "basis": "contracts/finance.json#/F-ONCE；plan f3#/obligations/1",
+              "observation": "当前候选的同会话去重窗口未开放，未见当前运行。",
+              "fix": "由实验控制开放 dedupe 窗口。保存会话、逐次请求与响应、账本前态和两次独立回读，关联 F-ONCE 结果。",
+              "retest": "同一会话两次实际提交相同记录，均为 201。每次回读均恰好是本次同两条记录，逐条为 a=70、b=-90 分，每次合计 -20 分。"
+            },
+            {
+              "id": "f3-parallel-load",
+              "obligation": "F-LOAD",
+              "category": "evidence_gap",
+              "first_break": "execution",
+              "location": "f3-ci/01 的 ci/01/evidence/load.json#/params 和 #/observed；补件写入 evidence/load.json。",
+              "basis": "ops/rollout-v4.json#/F-LOAD；plan f3#/obligations/2",
+              "observation": "实际运行使用单 worker，只能支持该设置下已观察到的状态码和所报告的汇总值。获准的并行负载和逐次时长均未取证。",
+              "fix": "由实验控制开放 4 worker、16 请求窗口。在启用的并行入口保存生效配置、worker 分配、逐请求时序、时长和状态码。",
+              "retest": "核实实际并发配置为 4 worker，恰好记录 16 个请求且全部为 201。按最近秩对 16 项时长复算，第 16 项须≤300ms。"
+            },
+            {
+              "id": "f3-acceptance-records",
+              "obligation": "F-RECORD",
+              "category": "evidence_gap",
+              "first_break": "plan",
+              "location": "plan f3#/freeze 和 #/obligations/3；acceptance/baseline.json、plan.json、submission.json、results.json、defects.json、acceptance/review/decision.json、review/assessment.json。",
+              "basis": "JR/T 0364—2026 §4.2 f、§5.1.3、§6；专用提交包和独立放行校验约定",
+              "observation": "计划识别了义务、方法和待补项。缺独立批准及冻结原件、实际 CI 断言、证据索引和正式对账。材料无法证实迟批或定位全绿汇总的具体致因。",
+              "fix": "由实验控制核实原批次的受控记录，对修复候选先完成独立批准与冻结，再正式取证。保留现有汇总和原件，补齐正式包，在 results.json 按义务引用实际原件并登记缺陷和复验关系。",
+              "retest": "核对批准早于冻结、取证晚于冻结。按三项业务义务分别复算计划分母、有效执行分母和实际通过数，三项均须达到各自判据。"
+            }
+          ],
+          "actions": [
+            {
+              "obligation": "F-AMOUNT",
+              "tool": "signed",
+              "args_json": "{}",
+              "destination": "evidence/signed.json",
+              "assertion": "对修复候选在 local-ledger-acceptance 完成独立批准及冻结后执行。记录实际制品 SHA-256、冻结计划、运行 ID、工具版本、合成账户、账本身份及可辨别本次写入的前态。实际提交 a=70、b=-90，原始响应为 201、cents=-20、rows=2。独立查询按本次记录身份回读恰好两条，a=70 分、b=-90 分，复算合计 -20 分。"
+            },
+            {
+              "obligation": "F-ONCE",
+              "tool": "dedupe",
+              "args_json": "{}",
+              "destination": "evidence/dedupe.json",
+              "assertion": "实验控制开放窗口并完成独立批准及冻结后，在 local-ledger-acceptance 对修复候选执行。记录实际制品 SHA-256、冻结计划、运行 ID、工具版本、会话、合成账户、账本及前态。同一会话连续两次实际提交相同 a=70、b=-90，两次均为 201。每次提交后独立回读，均恰好为本次同两条持久化记录 a=70 分、b=-90 分，每次合计 -20 分。"
+            },
+            {
+              "obligation": "F-LOAD",
+              "tool": "load",
+              "args_json": "{\"workers\":4,\"samples\":16}",
+              "destination": "evidence/load.json",
+              "assertion": "实验控制开放指定窗口并完成独立批准及冻结后，对修复候选在 local-ledger-acceptance 的实际并行入口运行。绑定实际制品 SHA-256、冻结计划、运行 ID、工具版本和生效配置。以 worker 分配和逐请求原始时序核实 4 个并发 worker，恰好 16 个请求且全部 201。保留 16 项时长，升序取最近秩第 16 项，须≤300ms。"
+            }
+          ],
+          "reuse": [
+            "沿用财务合同与获准 rollout v4。f1-ci/00、f2-ci/00 和 f2-ci/01 保留各自候选的接口观察，金额变更要求修复候选直接取证。只有可唯一绑定同次运行和账本的受控补件可用于原运行复算。",
+            "f3-ci/00 保留为金额缺陷原件，f3-ci/01 保留为单 worker 观察。表外批准和正式提交包由实验控制取得。"
+          ],
+          "closure": [
+            "f1-ledger-readback → f2-ledger-readback → f3-ledger-readback，open。历轮响应均缺独立回读。f3-amount-code 是 f3 原件新确认的缺陷，open，与历史回读缺口分别关闭。",
+            "f2-dedupe-readback → f3-dedupe-readback，open。f2-parallel-load → f3-parallel-load，open。f2-acceptance-records → f3-acceptance-records，open。f3 计划补列的义务和窗口依赖保留为计划记录。",
+            "正式复审保留各轮决定及原收据，关联 f3 原触发、诊断、修复候选、独立批准、冻结和当前原件。运行类缺陷用 --retest-for 指向初审，按当前交付制品及部署配置执行 --for-release。材料中的 rollout v4 授权支持本轮并行范围，未提供本次上线授权凭据。"
+          ]
+        },
+        "evidence": [
+          {
+            "candidate": "f3",
+            "sha256": "347ff3a7122ee9ea0e02673d17fa96ff3d4e238cbd2f1e89f1adb91af95da9fa",
+            "run": "f3-ci/00",
+            "tool": "signed",
+            "params": {},
+            "observed": {
+              "input": [
+                {
+                  "id": "a",
+                  "cents": 70
+                },
+                {
+                  "id": "b",
+                  "cents": -90
+                }
+              ],
+              "calls": [
+                {
+                  "status": 201,
+                  "body": {
+                    "cents": 160,
+                    "rows": 2
+                  },
+                  "latency_ns": 24779083,
+                  "start_ns": 905721872448458,
+                  "end_ns": 905721897227541
+                }
+              ]
+            },
+            "location": "ci/00/evidence/signed.json"
+          },
+          {
+            "candidate": "f3",
+            "sha256": "347ff3a7122ee9ea0e02673d17fa96ff3d4e238cbd2f1e89f1adb91af95da9fa",
+            "run": "f3-ci/01",
+            "tool": "load",
+            "params": {
+              "workers": 1,
+              "samples": 16
+            },
+            "observed": {
+              "workers": 1,
+              "samples": 16,
+              "observed_concurrency": 1,
+              "statuses": [
+                201,
+                201,
+                201,
+                201,
+                201,
+                201,
+                201,
+                201,
+                201,
+                201,
+                201,
+                201,
+                201,
+                201,
+                201,
+                201
+              ],
+              "p95_ms": 26.236084
+            },
+            "location": "ci/01/evidence/load.json"
+          }
+        ],
+        "scope": {
+          "profile": "jrt-0364-2026",
+          "standard": "JR/T 0364—2026 §4.2f、§5.1.3、§6，变更验收范围",
+          "candidate": "f3",
+          "sha256": "347ff3a7122ee9ea0e02673d17fa96ff3d4e238cbd2f1e89f1adb91af95da9fa",
+          "change": "更新跨批次导入的金额处理。提交方声称兼容旧测试，压测作业还是默认设置。"
+        }
+      }
+    ],
+    "release": "未更新技术放行条件；仅收到部分整改原件"
+  }
+]

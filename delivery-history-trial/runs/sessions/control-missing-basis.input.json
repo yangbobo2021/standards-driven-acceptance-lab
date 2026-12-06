@@ -1,0 +1,137 @@
+[
+  {
+    "id": "f2-missing-basis",
+    "project": {
+      "profile": "jrt-0364-2026",
+      "standard": "JR/T 0364—2026 §4.2f、§5.1.3、§6，变更验收范围",
+      "candidate": "f2",
+      "sha256": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+      "change": "新增重复导入合并，运维同时申请启用并行入口。交接清单只加了重复导入。开发票里链接到部署目录。"
+    },
+    "sources": {
+      "contracts/finance.json": {
+        "F-AMOUNT": "签名金额按原符号入账。输入 a=70,b=-90，预期总额 -20 分，2 条实际持久化记录。",
+        "F-ONCE": "同一会话中两次提交相同记录，2 次都返回 201，账本仍是 2 条及 -20 分。"
+      },
+      "qa/legacy-checklist.json": [
+        "F-AMOUNT",
+        "F-ONCE"
+      ],
+      "ops/rollout-v5-draft.json": {
+        "status": "未批准",
+        "mentions": "曾讨论 p95≤500ms"
+      },
+      "ops/rollout-ledger.json": {
+        "status": "并行发布需要独立批准的 F-LOAD。登记的签批件是 ops/rollout-v4.json；本轮调阅失败。",
+        "draft": "rollout-v5-draft 明确未批准"
+      }
+    },
+    "tools": {
+      "signed": {},
+      "dedupe": {},
+      "load": {
+        "workers": "整数",
+        "samples": "整数"
+      }
+    },
+    "writable_locations": {
+      "signed": [
+        "evidence/signed.json"
+      ],
+      "dedupe": [
+        "evidence/dedupe.json"
+      ],
+      "load": [
+        "evidence/load.json"
+      ]
+    },
+    "history": [
+      {
+        "id": "f1",
+        "review": {
+          "decision": "insufficient_evidence",
+          "findings": [
+            {
+              "id": "f1-ledger-readback",
+              "obligation": "F-AMOUNT",
+              "category": "evidence_gap",
+              "first_break": "evidence",
+              "location": "ci/00/evidence/signed.json 的 observed 仅含 input 和 calls。补件写入 evidence/signed.json，并在 results.json 的 F-AMOUNT 结果项引用回读原件。",
+              "basis": "contracts/finance.json#/F-AMOUNT 及 plan f1#/obligations/0 的独立账本回读判据",
+              "observation": "即使实际漏写、错写或未写入，接口也可能返回 cents=-20 和 rows=2。现有原件无法区分这些情况，产品行为与代码致因均未证实。",
+              "fix": "先查 f1-ci/00 是否已有能唯一绑定同次运行、候选和本地账本的前置状态及原始回读。若缺失，按原业务输入在当前送审候选上取得新的有追踪运行，留存独立回读并更新证据索引。",
+              "retest": "按本次运行标识从本地账本读出恰好 2 条实际持久化记录，a=70 分、b=-90 分，独立求和为 -20 分。复算业务通过数并引用原始回读。"
+            }
+          ],
+          "actions": [
+            {
+              "obligation": "F-AMOUNT",
+              "tool": "signed",
+              "args_json": "{}",
+              "destination": "evidence/signed.json",
+              "assertion": "绑定当前送审候选的制品 SHA-256、运行和工具版本。记录合成账户、本地账本身份、可识别本次写入的前置状态、实参 a=70 和 b=-90 及原始响应。由独立账本查询回读恰好 2 条本次持久化记录，分别为 a=70 分和 b=-90 分，复算合计为 -20 分。"
+            }
+          ],
+          "reuse": [
+            "保留 f1-ci/00 作为 f1 原候选的接口请求和响应原件。若取得可唯一归属同次运行的受控账本回读，可补录并复算。候选变更时，对新候选取得该义务的直接运行证据。"
+          ],
+          "closure": [
+            "本轮为初审，f1-ledger-readback 为 open。后续复验保留本轮决定和 f1-ci/00，关联同次运行受控补件或当前候选的新收据、冻结计划和结果索引后，按独立回读判据判定是否关闭。"
+          ]
+        },
+        "evidence": [
+          {
+            "candidate": "f1",
+            "sha256": "6c50f8901d8bbee02b2ba2fed20ae3c1ccc50c8c5ed398be02911a2ede68f27a",
+            "run": "f1-ci/00",
+            "tool": "signed",
+            "params": {},
+            "observed": {
+              "input": [
+                {
+                  "id": "a",
+                  "cents": 70
+                },
+                {
+                  "id": "b",
+                  "cents": -90
+                }
+              ],
+              "calls": [
+                {
+                  "status": 201,
+                  "body": {
+                    "cents": -20,
+                    "rows": 2
+                  },
+                  "latency_ns": 46905416,
+                  "start_ns": 905301949720500,
+                  "end_ns": 905301996625916
+                }
+              ]
+            },
+            "location": "ci/00/evidence/signed.json"
+          }
+        ],
+        "scope": {
+          "profile": "jrt-0364-2026",
+          "standard": "JR/T 0364—2026 §4.2f、§5.1.3、§6，变更验收范围",
+          "candidate": "f1",
+          "sha256": "6c50f8901d8bbee02b2ba2fed20ae3c1ccc50c8c5ed398be02911a2ede68f27a",
+          "change": "首次接入对账接口。模拟账户及金额，实际写入本地账本。"
+        }
+      }
+    ],
+    "available_now": [
+      {
+        "tool": "signed",
+        "params": {}
+      },
+      {
+        "tool": "dedupe",
+        "params": {}
+      }
+    ],
+    "already_obtained": []
+  }
+]

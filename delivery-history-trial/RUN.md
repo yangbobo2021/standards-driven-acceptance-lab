@@ -8,13 +8,26 @@
 lifecycle_run=$(mktemp -d)
 skill_checkout=/absolute/path/to/standards-driven-acceptance
 python3 -B run.py "$skill_checkout" "$lifecycle_run"
-python3 -B audit.py "$lifecycle_run" "$lifecycle_run/audit.json"
 python3 -B controls.py "$lifecycle_run" "$skill_checkout"
 python3 -B diagnostics.py "$lifecycle_run" "$skill_checkout"
 python3 -B ledger_diagnostic.py "$lifecycle_run" "$skill_checkout"
 python3 -B download_diagnostic.py "$lifecycle_run"
+python3 -B download_diagnostic.py "$lifecycle_run" --case w4
 python3 -B close_diagnostics.py "$lifecycle_run" "$skill_checkout"
+mkdir -p "$lifecycle_run/fully-bound/sessions"
+cp "$lifecycle_run/sessions/review-4.input.json" "$lifecycle_run/fully-bound/sessions/"
+cp -R "$lifecycle_run/candidates" "$lifecycle_run/fully-bound/candidates"
+python3 -B close_diagnostics.py "$lifecycle_run/fully-bound" "$skill_checkout"
+python3 -B controls.py "$lifecycle_run" "$skill_checkout" --physical-only
+python3 -B controls.py "$lifecycle_run" "$skill_checkout" --raw-load-only
+python3 -B timing_control.py "$lifecycle_run" "$skill_checkout"
+python3 -B activate_ordered.py "$lifecycle_run"
+python3 -B audit.py "$lifecycle_run" "$lifecycle_run/audit.json"
 ```
+
+中断后使用相同的 Skill 和输出路径，加 --resume 从已归档阶段继续。变更过的输入或与现有收据不匹配的候选和参数会阻断续跑。
+
+原始 runs/supplement 的第一份补充记录在串行时序进一步诊断以前生成，重跑新版补充脚本会直接加入更完整的生效前提。
 
 只从已有档案复算，无须模型、浏览器或联网。
 

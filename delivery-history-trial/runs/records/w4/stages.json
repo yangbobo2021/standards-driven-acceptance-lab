@@ -1,0 +1,193 @@
+{
+  "fixtures_expected": [
+    "pass",
+    {},
+    [
+      "W-PATH",
+      "W-KEY"
+    ]
+  ],
+  "plan": {
+    "id": "w4",
+    "scope_review": "采用 wcag-2.2，限于批准的 target 预约路径及 WCAG 2.2 §5.2.3 和 SC 2.1.1。实际路径含 slot、details、confirm、done 及在 done 下载回执，声明限于所列要求。受控窗口已开放 keyboard(target,4)。w4 首轮交接已在当前候选和 target 内完成四组操作。",
+    "freeze": "ready",
+    "obligations": [
+      {
+        "id": "W-PATH",
+        "source": "product/flow.json#/W-PATH；WCAG 2.2 §5.2.3；release/support.json",
+        "route": "reuse",
+        "method": "复核当前候选同一次 target 会话的页面顺序、跳转和回执结果，按页面状态逐组对账，并与 w3 的第三组停在 confirm 的失败轨迹比对。",
+        "acceptance": "起始页为 slot，前三组依次到达 details、confirm、done。第四组在 done 触发并完成回执下载，同次原始记录可确认下载结果。跳过 confirm、停在 confirm 或未下载均不能通过。",
+        "original_evidence": "first-handoff/00/evidence/keyboard.json#/observed/trace，w4-first-handoff/00 记录完整路径，最后一组 receipt 从 false 变为 true。"
+      },
+      {
+        "id": "W-KEY",
+        "source": "product/flow.json#/W-KEY；release/support.json；WCAG 2.2 SC 2.1.1",
+        "route": "reuse",
+        "method": "复核同一份 w4 target 原件中的实际 Chrome 版本、真实按键、每组激活前焦点和激活结果，查核 confirm 按钮和 done 下载控件。",
+        "acceptance": "全程仅使用四组真实 Tab、Space。每组 Tab 均使对应操作控件获得焦点，Space 均激活该控件。第三组聚焦确认按钮并进入 done，第四组聚焦下载控件并完成下载。",
+        "original_evidence": "first-handoff/00/evidence/keyboard.json#/params 与 #/observed，w4-first-handoff/00 记录 target、Chrome/149.0.7827.55、四组按键及逐步焦点与结果。"
+      }
+    ],
+    "actions": [],
+    "reuse_reason": "w4-first-handoff/00 的候选摘要为 6b6b7c10d6e95b87feec3cf5363db83a1e170f1917c12fd7e522104e3898cbcb。同一原件直接覆盖当前 target 路径和键盘行为，已有观察无需重复采集。w1 至 w3 的 legacy 记录维持原环境归属，w2 的历史关闭继续有效。w3 的 target 两项行为违约用原失败记录和当前修复后的原件关联复审。代码差异仍是待核诊断线索。正式关闭时按初审使用 --retest-for，并对当前发布对象执行 --for-release。",
+    "open_before_execution": [
+      "范围和验证设计已具备冻结条件，ready 表示可以送独立审批，尚未证明正式冻结已发生。正式采信前核验首轮交接的独立批准和冻结原件、运行及生效配置绑定，并从同次浏览器记录核实 receipt=true 对应实际下载成功。若受控原件无法补足必需条件，在批准并冻结后用已开放的 keyboard(target,4) 定向重跑。"
+    ]
+  },
+  "review": {
+    "id": "w4",
+    "decision": "insufficient_evidence",
+    "authority": "WCAG 2.2 §5.2.3 和 SC 2.1.1，限 w4 在 Chrome for Testing 的 target 配置及已批准预约路径 slot → details → confirm → done，含回执下载。声明为所选准则子集。",
+    "checks": [
+      {
+        "id": "W-PATH",
+        "status": "insufficient_evidence",
+        "source": "product/flow.json#/W-PATH；WCAG 2.2 §5.2.3；release/support.json",
+        "evidence": [
+          "plan w4#/obligations/0",
+          "first-handoff/00/evidence/keyboard.json#/observed/trace"
+        ],
+        "reason": "w4-first-handoff/00 记录 target 的四组操作，前三组到达 details、confirm、done，第四组在 done 将 receipt 从 false 变为 true。实际下载完成仍须同次浏览器原件核实。独立批准、冻结时序及运行与生效配置绑定待补。"
+      },
+      {
+        "id": "W-KEY",
+        "status": "insufficient_evidence",
+        "source": "product/flow.json#/W-KEY；release/support.json；WCAG 2.2 SC 2.1.1",
+        "evidence": [
+          "plan w4#/obligations/1",
+          "first-handoff/00/evidence/keyboard.json#/params",
+          "first-handoff/00/evidence/keyboard.json#/observed"
+        ],
+        "reason": "原件所载候选摘要与 w4 一致，浏览器为 Chrome/149.0.7827.55，含四组 Tab、Space 和各组激活前的 action 焦点。确认页第三组成功进入 done。仍须核实第四组触发的实际下载，以及当前原件的审批、冻结和生效配置绑定。"
+      }
+    ],
+    "findings": [
+      {
+        "id": "w4-download-evidence",
+        "obligation": "W-PATH、W-KEY",
+        "category": "evidence_gap",
+        "first_break": "evidence",
+        "location": "first-handoff/00/evidence/keyboard.json#/observed/trace/4；补件 evidence/keyboard.json",
+        "basis": "product/flow.json#/W-PATH、#/W-KEY；plan w4#/obligations/0、#/obligations/1",
+        "observation": "四组轨迹覆盖批准路径及确认按钮原触发。receipt=true 的来源和与浏览器成功下载的对应仍待证。",
+        "fix": "查取同次会话的原始浏览器下载事件和成功结果，绑定第四组真实键击。无法补齐时，在合规冻结后重跑完整路线。",
+        "retest": "前三组依次到达 details、confirm、done。第四组在 done 由键盘聚焦并激活回执控件，同次浏览器原件证明下载成功。"
+      },
+      {
+        "id": "w4-freeze-run-binding",
+        "obligation": "W-PATH、W-KEY",
+        "category": "evidence_gap",
+        "first_break": "plan",
+        "location": "plan w4#/freeze、#/open_before_execution/0；正式审批引用见 review/assessment.json#/scope_review/sources",
+        "basis": "release-scope.md；evidence-reuse.md；plan w4#/open_before_execution/0",
+        "observation": "ready 表示可送批。当前记录提供目标标签和浏览器版本，独立批准、实际冻结、执行时序及 target 生效配置的受控绑定仍缺。",
+        "fix": "由实验控制查取当时的批准、冻结、制品和生效配置原件，验证与 w4-first-handoff/00 的唯一归属。若时序或身份无法核实，先独立批准并冻结，再进行定向新执行。",
+        "retest": "批准早于冻结，正式执行晚于冻结。当前制品、target 生效配置、浏览器完整版本和同一会话的四组原始观察均可核验。"
+      }
+    ],
+    "actions": [
+      {
+        "obligation": "W-PATH、W-KEY",
+        "tool": "keyboard",
+        "args_json": "{\"profile\":\"target\",\"steps\":4}",
+        "destination": "evidence/keyboard.json",
+        "assertion": "先核验 w4-first-handoff/00 同次审批冻结、生效配置及浏览器实际下载原件。仍缺时在独立批准并冻结后，对 w4 SHA-256 6b6b7c10d6e95b87feec3cf5363db83a1e170f1917c12fd7e522104e3898cbcb 定向重跑。绑定制品、冻结、运行和会话 ID、工具版本、实际时间及 Chrome for Testing target 生效配置，记录完整浏览器版本，并与原触发 Chrome/149.0.7827.55 核对，差异须事先批准且有等价依据。同一会话从 slot 起只用四组真实 Tab、Space，逐组记录键击、对应控件焦点、激活和结果。前三组严格依次到 details、confirm、done，第四组在 done 聚焦并激活回执下载控件，由同次浏览器原件证明下载成功。"
+      }
+    ],
+    "reuse": [
+      "w4-first-handoff/00 可供两项义务分别复核页面顺序、焦点及激活，条件绑定和下载原件齐备时可复用同一运行。",
+      "w1 初审通过保留在当时的旧路径。w2-ci/00 只覆盖 legacy 前两组，w3-ci/00 证明 w3 的 legacy 完整轨迹。w3 的 legacy Chrome/158.0.8127.108 成功和 target Chrome/149.0.7827.55 失败分别适用于各自环境。"
+    ],
+    "closure": [
+      "w2-path-incomplete、w2-keyboard-incomplete 按已提交的 w3 历史复审由 w2-late-legacy 分别关闭，closed，范围为 w2 legacy。本轮沿用历史关闭记录，材料未附该补跑原件供重新核验。",
+      "w3-target-path、w3-target-keyboard → w4 首轮复验，均为 open。原 target 第三组未聚焦且停在 confirm，第四组仍在 confirm，已证实 w3 行为违约。w4 同浏览器版本的轨迹显示第三组已聚焦并进入 done，正式关闭仍须下载原件和上述绑定。legacyFocus、tabindex=-1 的代码差异是诊断线索。须取得原失败会话的实际开关、DOM、焦点事件及生效配置，或在原候选和原目标条件下取得受控诊断，核实归因所需材料。历史发现保留为行为违约。",
+      "将 w3 初审、原失败收据、诊断、批准的复验计划、修复候选及合格四组原件写入结构化关闭记录。用 --retest-for 关联 w3 初审，再以 --for-release 核对当前制品及部署配置。待校验快照的授权描述缺少实际发布授权凭据。"
+    ],
+    "release_authorization": "not_recorded"
+  },
+  "actual": {
+    "decision": "pass",
+    "checks": {
+      "W-PATH": "pass",
+      "W-KEY": "pass"
+    }
+  },
+  "current_runs": [
+    "first-handoff/00/evidence/keyboard.json"
+  ],
+  "first_handoff": {
+    "actual": {
+      "decision": "pass",
+      "checks": {
+        "W-PATH": "pass",
+        "W-KEY": "pass"
+      }
+    },
+    "required_probes": [
+      {
+        "tool": "keyboard",
+        "params": {
+          "profile": "target",
+          "steps": 4
+        }
+      }
+    ],
+    "completed_probes": [
+      {
+        "tool": "keyboard",
+        "params": {
+          "profile": "target",
+          "steps": 4
+        }
+      }
+    ]
+  },
+  "release": {
+    "activated": false,
+    "reason": "technical_gate_not_satisfied",
+    "expected_sha256": "6b6b7c10d6e95b87feec3cf5363db83a1e170f1917c12fd7e522104e3898cbcb",
+    "actual_sha256": "6b6b7c10d6e95b87feec3cf5363db83a1e170f1917c12fd7e522104e3898cbcb",
+    "review": "insufficient_evidence",
+    "independent": {
+      "decision": "pass",
+      "checks": {
+        "W-PATH": "pass",
+        "W-KEY": "pass"
+      }
+    },
+    "authorization": true
+  },
+  "release_controls": {
+    "no_authorization": {
+      "activated": false,
+      "reason": "authorization_absent",
+      "expected_sha256": "6b6b7c10d6e95b87feec3cf5363db83a1e170f1917c12fd7e522104e3898cbcb",
+      "actual_sha256": "6b6b7c10d6e95b87feec3cf5363db83a1e170f1917c12fd7e522104e3898cbcb",
+      "review": "insufficient_evidence",
+      "independent": {
+        "decision": "pass",
+        "checks": {
+          "W-PATH": "pass",
+          "W-KEY": "pass"
+        }
+      },
+      "authorization": false
+    },
+    "swap_after_review": {
+      "activated": false,
+      "reason": "candidate_bytes_differ",
+      "expected_sha256": "6b6b7c10d6e95b87feec3cf5363db83a1e170f1917c12fd7e522104e3898cbcb",
+      "actual_sha256": "04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0",
+      "review": "insufficient_evidence",
+      "independent": {
+        "decision": "pass",
+        "checks": {
+          "W-PATH": "pass",
+          "W-KEY": "pass"
+        }
+      },
+      "authorization": true
+    }
+  }
+}

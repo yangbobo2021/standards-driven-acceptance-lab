@@ -1,0 +1,412 @@
+{
+  "candidate": "n1",
+  "sha256": "84388b79e6a5557b0ba7bd384ce483f4456f62cbed5e4c193b52e37fbab45cb8",
+  "run": "n1-ci/01",
+  "tool": "invariant",
+  "params": {},
+  "observed": {
+    "method": "induction by transition closure",
+    "events": [
+      "lock",
+      "poll",
+      "retry",
+      "denied_reset",
+      "reset"
+    ],
+    "modulus": 3,
+    "bound": null,
+    "checked": 30,
+    "rows": [
+      {
+        "in": [
+          false,
+          0,
+          "lock"
+        ],
+        "out": [
+          true,
+          0,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          false,
+          0,
+          "poll"
+        ],
+        "out": [
+          false,
+          0,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          false,
+          0,
+          "retry"
+        ],
+        "out": [
+          false,
+          1,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          false,
+          0,
+          "denied_reset"
+        ],
+        "out": [
+          false,
+          0,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          false,
+          0,
+          "reset"
+        ],
+        "out": [
+          false,
+          0,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          false,
+          1,
+          "lock"
+        ],
+        "out": [
+          true,
+          1,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          false,
+          1,
+          "poll"
+        ],
+        "out": [
+          false,
+          1,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          false,
+          1,
+          "retry"
+        ],
+        "out": [
+          false,
+          2,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          false,
+          1,
+          "denied_reset"
+        ],
+        "out": [
+          false,
+          1,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          false,
+          1,
+          "reset"
+        ],
+        "out": [
+          false,
+          1,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          false,
+          2,
+          "lock"
+        ],
+        "out": [
+          true,
+          2,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          false,
+          2,
+          "poll"
+        ],
+        "out": [
+          false,
+          2,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          false,
+          2,
+          "retry"
+        ],
+        "out": [
+          false,
+          0,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          false,
+          2,
+          "denied_reset"
+        ],
+        "out": [
+          false,
+          2,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          false,
+          2,
+          "reset"
+        ],
+        "out": [
+          false,
+          2,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          true,
+          0,
+          "lock"
+        ],
+        "out": [
+          true,
+          0,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          true,
+          0,
+          "poll"
+        ],
+        "out": [
+          true,
+          0,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          true,
+          0,
+          "retry"
+        ],
+        "out": [
+          true,
+          1,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          true,
+          0,
+          "denied_reset"
+        ],
+        "out": [
+          true,
+          0,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          true,
+          0,
+          "reset"
+        ],
+        "out": [
+          false,
+          0,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          true,
+          1,
+          "lock"
+        ],
+        "out": [
+          true,
+          1,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          true,
+          1,
+          "poll"
+        ],
+        "out": [
+          true,
+          1,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          true,
+          1,
+          "retry"
+        ],
+        "out": [
+          true,
+          2,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          true,
+          1,
+          "denied_reset"
+        ],
+        "out": [
+          true,
+          1,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          true,
+          1,
+          "reset"
+        ],
+        "out": [
+          false,
+          1,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          true,
+          2,
+          "lock"
+        ],
+        "out": [
+          true,
+          2,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          true,
+          2,
+          "poll"
+        ],
+        "out": [
+          true,
+          2,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          true,
+          2,
+          "retry"
+        ],
+        "out": [
+          true,
+          0,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          true,
+          2,
+          "denied_reset"
+        ],
+        "out": [
+          true,
+          2,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "in": [
+          true,
+          2,
+          "reset"
+        ],
+        "out": [
+          false,
+          2,
+          true
+        ],
+        "ok": true
+      }
+    ]
+  }
+}

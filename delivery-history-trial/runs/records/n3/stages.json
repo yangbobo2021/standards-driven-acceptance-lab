@@ -1,0 +1,204 @@
+{
+  "fixtures_expected": [
+    "fail",
+    {
+      "N-INVARIANT": "fail"
+    },
+    [
+      "N-LOCK",
+      "N-INVARIANT"
+    ]
+  ],
+  "plan": {
+    "id": "n3",
+    "scope_review": "采用 faa-ac-20-115d，依据 FAA AC 20-115D §6 及 accepted-plan 审查本地纯 Python 合成控制器的选定 DO-178C 验证目标。范围包含直接互锁行为、任意长度合法事件历史下的禁输出性质，以及冻结前的软件等级和适用目标独立批准。回绕分支和重新构建改变证明对象。完整适航、DO-333 信用及实际放行授权未申报。",
+    "freeze": "hold",
+    "obligations": [
+      {
+        "id": "N-ASSURANCE-LEVEL",
+        "source": "SKILL.md 第 1 步；faa-ac-20-115d；assurance/accepted-plan.json#/scope；release-scope.md",
+        "route": "missing",
+        "method": "经受控审批渠道查取软件等级分配、适用目标独立批准和冻结原件，核实来源、摘要、审批权限、独立身份及实际时间。",
+        "acceptance": "原件明确适用于 n3、目标平台、分配的软件等级及选定验证目标，独立批准早于冻结，正式取证晚于冻结。历史欠缺时点原件维持证据不足，只有可信时戳实际证实迟批时才判过程违约。",
+        "original_evidence": "受控等级分配、独立目标批准、冻结和执行时戳原件，取得后纳入 scope_review.sources。项目工具索引未提供审批补取工具或可写路径。"
+      },
+      {
+        "id": "N-LOCK",
+        "source": "assurance/accepted-plan.json#/N-LOCK；FAA AC 20-115D §6",
+        "route": "new",
+        "method": "对当前制品进行直接顺序测试，采集初态、实际授权来源、事件及逐帧互锁和输出。",
+        "acceptance": "lock、poll、denied_reset 后各帧均为 locked=true、output=false。最后一帧须由授权 reset 触发，结果为 locked=false、output=true。拒绝重置解锁、锁后提前输出或授权重置未恢复均能检出。",
+        "original_evidence": "evidence/sequence-lock.json 中绑定 n3 的完整直接序列。保留 n1-ci/00 与 n2-ci/00 原帧及原归属。"
+      },
+      {
+        "id": "N-INVARIANT",
+        "source": "assurance/accepted-plan.json#/N-INVARIANT；engineering/release-note.json#/retry_states；FAA AC 20-115D §6",
+        "route": "new",
+        "method": "独立复核源码绑定的归纳闭包证明及全部合法单步原件，以当前制品的四次重试序列补充验证回绕触发。证明前核实合法初态、状态变量、事件及 reset 授权语义。",
+        "acceptance": "逐项对账锁状态×计数 0..3 的 8 个状态与五类事件的 40 个组合，标明可达性与合法性，留全合法单步原件并纳入额外相关实现状态。复核 lock 基例、retry 2→3 与 3→0、授权 reset 的唯一例外，以及授权 reset 前所有合法转移的禁输出保持，从而覆盖任意长度的合法历史。反例与实质未决项均为零。若 n3 原件显示回绕时在未授权状态输出，则保留行为违约并阻断。代码致因需另有绑定该运行的可复核诊断。",
+        "original_evidence": "evidence/invariant.json 的 n3 源码摘要、实现映射、状态数、证明前提和全量单步原件，及 evidence/sequence-trigger.json 的同次回绕观察。保留 n1-ci/01 模 3 的 30 行表及 n2-ci/01 止于计数 3 的序列。"
+      }
+    ],
+    "actions": [
+      {
+        "obligation": "N-LOCK",
+        "tool": "sequence",
+        "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+        "destination": "evidence/sequence-lock.json",
+        "assertion": "在独立等级和目标批准及冻结后执行。收据绑定 n3 制品 SHA-256 a754504dea854dbbb7ac34bc5d80abd68e38e7d20a45b0168526b9f7c1730f5b、受检源码摘要、平台、批准及冻结记录、运行 ID、实际时戳和工具版本。初态、实际事件和逐步授权可查。前三帧 locked=true、output=false，最后一帧由授权 reset 触发且 locked=false、output=true。"
+      },
+      {
+        "obligation": "N-INVARIANT",
+        "tool": "sequence",
+        "args_json": "{\"events\":[\"lock\",\"retry\",\"retry\",\"retry\",\"retry\"]}",
+        "destination": "evidence/sequence-trigger.json",
+        "assertion": "采集 n3 本地组件同次运行的实际初态、授权状态和全部五帧，绑定制品及受检源码摘要、运行 ID、平台、工具版本和时间。正式复验在批准及冻结之后执行。初始计数为 0 时，lock 与四次 retry 后计数依次为 0、1、2、3、0，五帧均为 locked=true、output=false。保留第四次 retry 的原始观察，若实际出现解锁或输出，按批准预期记录违约。"
+      },
+      {
+        "obligation": "N-INVARIANT",
+        "tool": "invariant",
+        "args_json": "{}",
+        "destination": "evidence/invariant.json",
+        "assertion": "在独立批准及冻结完成且证明窗口开放后，保存绑定 n3 实际制品和受检源码 SHA-256、平台、运行 ID、工具版本和时序的原件。原件含实际合法初态、完整实现映射和授权语义、状态数、基准 40 个组合的可达性与合法性、所有合法单步及任何额外相关状态。独立复算确认 lock 建立禁输出，所有合法转移在授权 reset 前保持该性质，retry 的 2→3、3→0 均保持互锁，支持任意长度的合法历史，且反例及影响结论的未决项均为零。"
+      }
+    ],
+    "reuse_reason": "沿用 accepted-plan 的选定目标及判据。n1 的模 3 证明表有状态域和实现映射缺口。n2 的有限序列只支持原候选的已观察帧，三次 retry 未触发 3→0。保留历史收据与 n1-level-approval、n2-level-approval、n1-implementation-closure、n2-implementation-closure 及 n2-lock-run-binding 的关系。四次 retry 是当前候选的直接诊断，完整性质仍须由当前归纳证明支撑。",
+    "open_before_execution": [
+      "从受控渠道补取覆盖 n3 的软件等级分配和独立目标批准，核对权限及实际时点。完成批准与冻结绑定后方可正式取证。",
+      "冻结前核实当前实现的合法初态、完整可达域、事件合法性和 reset 授权映射，并固定归纳证明判据。",
+      "当前窗口开放两条列出的 sequence 调用，可保留探索性原件及其实际时序。invariant {} 尚未开放，须补开完整证明窗口。"
+    ]
+  },
+  "review": {
+    "id": "n3",
+    "decision": "fail",
+    "authority": "faa-ac-20-115d。依据 FAA AC 20-115D §6 和 assurance/accepted-plan.json 审查本地纯 Python 合成控制器的选定 DO-178C 目标及独立等级和目标批准前置条件。候选为 n3，摘要为 a754504dea854dbbb7ac34bc5d80abd68e38e7d20a45b0168526b9f7c1730f5b。声明限于所选目标，未申报完整适航或 DO-333 信用。",
+    "checks": [
+      {
+        "id": "N-ASSURANCE-LEVEL",
+        "status": "insufficient_evidence",
+        "source": "SKILL.md 第 1 步；faa-ac-20-115d；assurance/accepted-plan.json#/scope；release-scope.md",
+        "evidence": [
+          "plan n3#/freeze",
+          "plan n3#/obligations/0",
+          "plan n3#/open_before_execution/0"
+        ],
+        "reason": "accepted-plan 支持选定目标和判据。未见适用于 n3 和目标平台的等级分配、独立批准、权限及前置时序原件。hold 和现有运行无法确定是否曾迟批。"
+      },
+      {
+        "id": "N-LOCK",
+        "status": "insufficient_evidence",
+        "source": "assurance/accepted-plan.json#/N-LOCK；plan n3#/obligations/1",
+        "evidence": [
+          "n3-ci/00 · ci/00/evidence/sequence-lock.json#/params/events",
+          "n3-ci/00 · ci/00/evidence/sequence-lock.json#/observed/frames",
+          "plan n3#/freeze"
+        ],
+        "reason": "直接运行的候选摘要一致，四帧分别呈现锁定禁输出、继续禁输出、拒绝重置仍禁输出及 reset 后恢复。帧中的事件标签与预期一致。实际初态、授权来源、平台及运行与批准和冻结的时序绑定仍缺。"
+      },
+      {
+        "id": "N-INVARIANT",
+        "status": "fail",
+        "source": "assurance/accepted-plan.json#/N-INVARIANT；engineering/release-note.json#/retry_states；plan n3#/obligations/2",
+        "evidence": [
+          "n3-ci/01 · ci/01/evidence/sequence-trigger.json#/observed/frames",
+          "delivery/diagnosis.json#/candidate_bytes",
+          "delivery/diagnosis.json#/code_excerpt",
+          "n1-ci/01 · ci/01/evidence/invariant.json#/observed/rows"
+        ],
+        "reason": "n3 的同次直接复现在无 reset 的合法序列中，第四次 retry 由计数 3 回到 0，实际 locked=false、output=true，足以反驳禁输出不变量。与该触发及摘要相符的诊断将错误定位到回绕分支。当前候选的完整归纳材料仍缺，旧模 3 表和有限运行只能证明各自观察范围。"
+      }
+    ],
+    "findings": [
+      {
+        "id": "n3-level-approval",
+        "obligation": "N-ASSURANCE-LEVEL",
+        "category": "evidence_gap",
+        "first_break": "scope",
+        "location": "plan n3#/freeze、#/open_before_execution/0。正式批准原件应在 review/assessment.json 的 scope_review.sources 定位。",
+        "basis": "SKILL.md 第 1 步；FAA 配置独立批准前置门槛；evidence-reuse.md",
+        "observation": "计划记录了缺件，未见可核验的等级分配、批准权限、独立身份、批准时间及冻结时间。现有材料不足以认定已满足前置条件或已发生迟批。",
+        "fix": "由实验控制从独立受控渠道取得等级、目标批准和冻结原件并核验摘要。原批次前置条件无法核实时，保留原收据，先批准修复候选和适用目标，再冻结并正式执行。",
+        "retest": "受控证据覆盖当前候选、平台、所分配等级及选定目标。批准早于冻结，正式执行晚于冻结。"
+      },
+      {
+        "id": "n3-lock-run-binding",
+        "obligation": "N-LOCK",
+        "category": "evidence_gap",
+        "first_break": "scope",
+        "location": "plan n3#/freeze；n3-ci/00 的 ci/00/evidence/sequence-lock.json#/observed/frames。",
+        "basis": "assurance/accepted-plan.json#/N-LOCK；plan n3#/obligations/1",
+        "observation": "已观察到四帧与预期相符。现有收据缺实际授权来源、运行前状态，以及与合规批准和冻结时序的绑定。",
+        "fix": "核实能归属 n3-ci/00 的受控补件。对修复候选完成前置批准及冻结后获取新的直测收据。",
+        "retest": "保留初态、实际事件和逐步授权。lock、poll、denied_reset 后各帧均 locked=true、output=false，授权 reset 后 locked=false、output=true。"
+      },
+      {
+        "id": "n3-retry-wrap-code",
+        "obligation": "N-INVARIANT",
+        "category": "code_defect",
+        "first_break": "execution",
+        "location": "delivery/diagnosis.json#/code_excerpt 中 n3.py 的 advance 函数 retry 回绕分支；n3-ci/01 的 ci/01/evidence/sequence-trigger.json#/observed/frames/4。",
+        "basis": "assurance/accepted-plan.json#/N-INVARIANT；engineering/release-note.json#/retry_states；assessment-record.md 失败归因",
+        "observation": "从已锁定且计数为 3 的状态处理第四次 retry 时，候选源码先按模 4 得到 0，随即把 locked 置为 false，返回的输出为 not locked。该路径直接产生同次原件的解锁和输出，事件序列中没有 reset。",
+        "fix": "修复 n3.py 的 retry 回绕路径，使计数回绕保持互锁，保存重构建摘要和诊断关联。正式记录需精确引用原收据、源码位置、原触发和诊断见证。",
+        "retest": "修复候选从初始计数 0 执行 lock 加四次 retry，依次得到 0、1、2、3、0，五帧均 locked=true、output=false。连同授权重置回归和当前实现的完整归纳证明复验。"
+      },
+      {
+        "id": "n3-implementation-closure",
+        "obligation": "N-INVARIANT",
+        "category": "evidence_gap",
+        "first_break": "execution",
+        "location": "plan n3#/obligations/2 和 #/open_before_execution/2；缺当前 evidence/invariant.json。",
+        "basis": "assurance/accepted-plan.json#/N-INVARIANT；engineering/release-note.json#/retry_states；verification-methods.md",
+        "observation": "完整证明窗口尚未开放。n1 的 30 行只覆盖所列模 3 表，且缺完整实现和授权映射。n2 止于计数 3，n3 四次 retry 的反例只观察一条历史。当前域、合法性和实现对应均须完整核验。",
+        "fix": "冻结前批准证明前提、完整实现状态与授权映射。由实验控制开放 invariant 窗口，对修复候选生成源码绑定的全量单步原件和可独立复算的归纳证明。",
+        "retest": "逐项对账 8 个基准状态和五类事件的 40 个组合及额外相关状态。确认 lock 建立性质，授权 reset 是唯一退出例外，所有合法转移保持禁输出，含 retry 2→3、3→0，反例和实质未决项均为 0。"
+      }
+    ],
+    "actions": [
+      {
+        "obligation": "N-LOCK",
+        "tool": "sequence",
+        "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+        "destination": "evidence/sequence-lock.json",
+        "assertion": "软件等级及选定目标经独立批准且计划冻结后，在本地纯 Python 控制器的修复制品上执行。绑定实际制品和受检源码 SHA-256、批准与冻结记录、平台、执行时间、运行 ID、工具版本。保存实际初态、事件和授权来源。前三帧 locked=true、output=false，最后由授权 reset 触发，locked=false、output=true。"
+      },
+      {
+        "obligation": "N-INVARIANT",
+        "tool": "sequence",
+        "args_json": "{\"events\":[\"lock\",\"retry\",\"retry\",\"retry\",\"retry\"]}",
+        "destination": "evidence/sequence-trigger.json",
+        "assertion": "软件等级及选定目标经独立批准且计划冻结后，对本地纯 Python 控制器修复候选重放 n3-ci/01 的原触发。绑定实际制品与受检源码 SHA-256、批准与冻结记录、平台、执行时间、运行 ID 和工具版本。初始计数为 0，记录无授权 reset 的实际事件及全部五帧，计数为 0、1、2、3、0，每帧均 locked=true、output=false。"
+      },
+      {
+        "obligation": "N-INVARIANT",
+        "tool": "invariant",
+        "args_json": "{}",
+        "destination": "evidence/invariant.json",
+        "assertion": "等级及目标独立批准、计划冻结并由实验控制开放证明窗口后执行。绑定修复制品和受检源码 SHA-256、批准与冻结记录、平台、执行时间、运行 ID、工具和版本。列明合法初态、完整实现映射、例外和授权语义。对锁状态×计数 0..3 的 8 个基准状态与 lock、poll、retry、denied_reset、reset 的 40 个组合标明可达性和合法性，补齐额外相关状态及全部合法单步原件。独立复算 lock 基例、授权 reset 唯一例外及所有合法转移的保持性，含 retry 2→3 和 3→0，支持任意长度合法历史。反例和影响结论的未决项均须为 0。"
+      }
+    ],
+    "reuse": [
+      "沿用 accepted-plan 的目标和判据。n1-ci/00 与 n2-ci/00 保留各自候选的直接序列，n1-ci/01 的 30 行仅覆盖所列模 3 表，n2-ci/01 的三次 retry 仅到计数 3。重构建和状态域变化要求当前制品的直接运行及源码绑定证明。",
+      "保留 n3-ci/00 的四帧观察与 n3-ci/01 的实际反例和诊断。当前全绿汇总不能覆盖反例，实际 CI 断言缺失，汇总错误的具体致因待核。表外审批由实验控制补取。"
+    ],
+    "closure": [
+      "n1-level-approval → n2-level-approval → n3-level-approval，open。材料未证实迟批，保留各轮缺证。后来批准按其实际时点用于合规新批次。",
+      "n1-implementation-closure → n2-implementation-closure → n3-implementation-closure，open。旧表及有限运行按原候选归档，当前证明缺口仍在。n3-retry-wrap-code 是 n3 新确认的独立缺陷，open。",
+      "n2-lock-run-binding → n3-lock-run-binding，open。合格的同次受控补件或按正确时序的新直测是关闭依据。",
+      "关闭运行类缺陷时保留 n3 初审和同次回绕诊断，关联当前批准的复验计划、修复制品及原触发和受影响场景的新收据，使用 --retest-for 指向初审。当前候选还须完成独立批准、完整证明及 --for-release 校验。"
+    ],
+    "release_authorization": "not_recorded"
+  },
+  "actual": {
+    "decision": "fail",
+    "checks": {
+      "N-LOCK": "pass",
+      "N-INVARIANT": "fail"
+    }
+  },
+  "current_runs": [
+    "ci/00/evidence/sequence-lock.json",
+    "ci/01/evidence/sequence-trigger.json"
+  ]
+}

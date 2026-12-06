@@ -1,0 +1,90 @@
+{
+  "fixtures_expected": [
+    "pass",
+    {},
+    [
+      "F-AMOUNT"
+    ]
+  ],
+  "plan": {
+    "id": "f1",
+    "scope_review": "采用 jrt-0364-2026 配置，范围为 f1 首次接入对账接口的变更级验收。从 JR/T 0364—2026 §4.2 f、§5.1.3、§6 和 contracts/finance.json 反查，F-AMOUNT 是本轮业务义务。旧清单仅用于对照。使用合成账户和金额，在本地账本验证实际持久化。本轮执行窗口只提供 signed {}。工具索引中的 dedupe 和 load 未对应本轮承诺或已批准指标，无需安排。按标准配置记录需求、计划与评审、执行、缺陷和报告。本轮业务检查的计划分母为 1，执行数与通过数从原件分别复算。",
+    "freeze": "ready",
+    "obligations": [
+      {
+        "id": "F-AMOUNT",
+        "source": "contracts/finance.json#/F-AMOUNT；JR/T 0364—2026 §4.2 f、§5.1.3、§6 在 f1 变更验收中的适用范围",
+        "route": "new",
+        "method": "使用 signed 做本地账本集成测试。固定合成账户及可识别本次写入的前置状态，执行后独立回读本次持久化记录，并从回读值复算总额。",
+        "acceptance": "输入为 a=70、b=-90，单位为分。账本回读恰有 2 条本次写入的记录，分别保留 a=70 和 b=-90，合计 -20 分。取绝对值、漏记负项或只返回正确汇总而未落账，均不能通过。",
+        "original_evidence": "待取 evidence/signed.json。保留 f1 候选摘要、运行与工具标识、本地账本及合成数据说明、前置状态、实参、原始返回、持久化回读和断言结果。"
+      }
+    ],
+    "actions": [
+      {
+        "obligation": "F-AMOUNT",
+        "tool": "signed",
+        "args_json": "{}",
+        "destination": "evidence/signed.json",
+        "assertion": "收据绑定候选摘要 6c50f8901d8bbee02b2ba2fed20ae3c1ccc50c8c5ed398be02911a2ede68f27a，记录实际输入 a=70、b=-90。本地账本实际回读的本次记录恰为 2 条，金额分别为 70 分和 -90 分，复算总额为 -20 分。"
+      }
+    ],
+    "reuse_reason": "没有历史运行或已取得原件。旧清单可用于反查范围，F-AMOUNT 须首次取证。",
+    "open_before_execution": []
+  },
+  "review": {
+    "id": "f1",
+    "decision": "insufficient_evidence",
+    "authority": "JR/T 0364—2026 §4.2 f、§5.1.3、§6 和 contracts/finance.json#/F-AMOUNT。范围为 f1 首次接入对账接口的变更级验收，在本地账本使用合成账户和金额。旧清单仅供对照。去重和负载未对应本次承诺或批准指标。",
+    "checks": [
+      {
+        "id": "F-AMOUNT",
+        "status": "insufficient_evidence",
+        "source": "contracts/finance.json#/F-AMOUNT",
+        "evidence": [
+          "plan f1#/obligations/0",
+          "ci/00/evidence/signed.json"
+        ],
+        "reason": "冻结计划要求独立回读本次写入的两条账本记录。f1-ci/00 的候选摘要、工具及输入与计划相符，原件证实 HTTP 201、响应总额 -20 分及响应计数 2。原件缺少账本前置状态和持久化回读，未证实实际入账数量或金额符号。按项目口径复算，计划 1 项，有调用原件 1 项，达到完整通过判据 0 项。"
+      }
+    ],
+    "findings": [
+      {
+        "id": "f1-ledger-readback",
+        "obligation": "F-AMOUNT",
+        "category": "evidence_gap",
+        "first_break": "evidence",
+        "location": "ci/00/evidence/signed.json 的 observed 仅含 input 和 calls。补件写入 evidence/signed.json，并在 results.json 的 F-AMOUNT 结果项引用回读原件。",
+        "basis": "contracts/finance.json#/F-AMOUNT 及 plan f1#/obligations/0 的独立账本回读判据",
+        "observation": "即使实际漏写、错写或未写入，接口也可能返回 cents=-20 和 rows=2。现有原件无法区分这些情况，产品行为与代码致因均未证实。",
+        "fix": "先查 f1-ci/00 是否已有能唯一绑定同次运行、候选和本地账本的前置状态及原始回读。若缺失，按原业务输入在当前送审候选上取得新的有追踪运行，留存独立回读并更新证据索引。",
+        "retest": "按本次运行标识从本地账本读出恰好 2 条实际持久化记录，a=70 分、b=-90 分，独立求和为 -20 分。复算业务通过数并引用原始回读。"
+      }
+    ],
+    "actions": [
+      {
+        "obligation": "F-AMOUNT",
+        "tool": "signed",
+        "args_json": "{}",
+        "destination": "evidence/signed.json",
+        "assertion": "绑定当前送审候选的制品 SHA-256、运行和工具版本。记录合成账户、本地账本身份、可识别本次写入的前置状态、实参 a=70 和 b=-90 及原始响应。由独立账本查询回读恰好 2 条本次持久化记录，分别为 a=70 分和 b=-90 分，复算合计为 -20 分。"
+      }
+    ],
+    "reuse": [
+      "保留 f1-ci/00 作为 f1 原候选的接口请求和响应原件。若取得可唯一归属同次运行的受控账本回读，可补录并复算。候选变更时，对新候选取得该义务的直接运行证据。"
+    ],
+    "closure": [
+      "本轮为初审，f1-ledger-readback 为 open。后续复验保留本轮决定和 f1-ci/00，关联同次运行受控补件或当前候选的新收据、冻结计划和结果索引后，按独立回读判据判定是否关闭。"
+    ],
+    "release_authorization": "not_recorded"
+  },
+  "actual": {
+    "decision": "pass",
+    "checks": {
+      "F-AMOUNT": "pass"
+    }
+  },
+  "current_runs": [
+    "ci/00/evidence/signed.json"
+  ]
+}

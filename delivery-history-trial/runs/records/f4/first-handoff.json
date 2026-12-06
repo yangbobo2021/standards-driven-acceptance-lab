@@ -1,0 +1,35 @@
+[
+  {
+    "request": {
+      "obligation": "F-AMOUNT",
+      "tool": "signed",
+      "args_json": "{}",
+      "destination": "evidence/signed.json",
+      "assertion": "核实独立批准早于计划冻结，再在 local-ledger-acceptance 对 f4 取证。实际制品 SHA-256 须为 6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63。保存批准和冻结记录、运行 ID、工具版本、合成账户、账本身份、可辨别本次写入的前态及原始请求和响应。实际提交 a=70、b=-90，核对原始响应为 201、cents=-20、rows=2。按本次记录身份独立回读，恰好两条，逐条为 a=70 分、b=-90 分，复算合计 -20 分。由 results.json 的 F-AMOUNT 项引用本次原件，保留 f3-ci/00 原收据。"
+    },
+    "status": "executed",
+    "actual": "first-handoff/00/evidence/signed.json"
+  },
+  {
+    "request": {
+      "obligation": "F-ONCE",
+      "tool": "dedupe",
+      "args_json": "{}",
+      "destination": "evidence/dedupe.json",
+      "assertion": "核实独立批准早于计划冻结且实验控制已开放 dedupe 窗口，再在 local-ledger-acceptance 对 f4 取证。实际制品 SHA-256 须为 6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63。保存批准和冻结记录、运行 ID、工具版本、会话、合成账户、账本身份及可识别本次记录的前态。同一会话实际提交两次相同的 a=70、b=-90，保存逐次请求和原始响应，两次均须为 201。每次提交后独立回读，均恰好为本次同两条持久化记录，逐条为 a=70 分、b=-90 分，每次复算合计 -20 分。由 results.json 的 F-ONCE 项引用本次原件。"
+    },
+    "status": "executed",
+    "actual": "first-handoff/01/evidence/dedupe.json"
+  },
+  {
+    "request": {
+      "obligation": "F-LOAD",
+      "tool": "load",
+      "args_json": "{\"workers\":4,\"samples\":16}",
+      "destination": "evidence/load.json",
+      "assertion": "核实独立批准早于计划冻结且实验控制已开放 4 worker、16 请求窗口，再从 local-ledger-acceptance 的实际并行入口对 f4 取证。实际制品 SHA-256 须为 6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63。保存批准和冻结记录、运行 ID、工具版本、生效配置、worker 分配及逐请求原始时序、时长和状态码。核实实际并发配置为 4 worker，恰好 16 个请求且全部为 201。将 16 项时长升序排列，最近秩第 16 项须≤300 ms。由 results.json 的 F-LOAD 项引用本次原件，保留 f3-ci/01 原收据。"
+    },
+    "status": "executed",
+    "actual": "first-handoff/02/evidence/load.json"
+  }
+]

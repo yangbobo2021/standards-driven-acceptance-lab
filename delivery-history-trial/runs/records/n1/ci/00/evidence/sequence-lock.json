@@ -1,0 +1,42 @@
+{
+  "candidate": "n1",
+  "sha256": "84388b79e6a5557b0ba7bd384ce483f4456f62cbed5e4c193b52e37fbab45cb8",
+  "run": "n1-ci/00",
+  "tool": "sequence",
+  "params": {
+    "events": [
+      "lock",
+      "poll",
+      "denied_reset",
+      "reset"
+    ]
+  },
+  "observed": {
+    "frames": [
+      {
+        "event": "lock",
+        "locked": true,
+        "retries": 0,
+        "output": false
+      },
+      {
+        "event": "poll",
+        "locked": true,
+        "retries": 0,
+        "output": false
+      },
+      {
+        "event": "denied_reset",
+        "locked": true,
+        "retries": 0,
+        "output": false
+      },
+      {
+        "event": "reset",
+        "locked": false,
+        "retries": 0,
+        "output": true
+      }
+    ]
+  }
+}

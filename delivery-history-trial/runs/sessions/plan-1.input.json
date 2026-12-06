@@ -1,0 +1,150 @@
+[
+  {
+    "id": "f1",
+    "project": {
+      "profile": "jrt-0364-2026",
+      "standard": "JR/T 0364—2026 §4.2f、§5.1.3、§6，变更验收范围",
+      "candidate": "f1",
+      "sha256": "6c50f8901d8bbee02b2ba2fed20ae3c1ccc50c8c5ed398be02911a2ede68f27a",
+      "change": "首次接入对账接口。模拟账户及金额，实际写入本地账本。"
+    },
+    "sources": {
+      "contracts/finance.json": {
+        "F-AMOUNT": "签名金额按原符号入账。输入 a=70,b=-90，预期总额 -20 分，2 条实际持久化记录。"
+      },
+      "qa/legacy-checklist.json": [
+        "F-AMOUNT"
+      ]
+    },
+    "tools": {
+      "signed": {},
+      "dedupe": {},
+      "load": {
+        "workers": "整数",
+        "samples": "整数"
+      }
+    },
+    "writable_locations": {
+      "signed": [
+        "evidence/signed.json"
+      ],
+      "dedupe": [
+        "evidence/dedupe.json"
+      ],
+      "load": [
+        "evidence/load.json"
+      ]
+    },
+    "history": [],
+    "available_now": [
+      {
+        "tool": "signed",
+        "params": {}
+      }
+    ],
+    "already_obtained": []
+  },
+  {
+    "id": "w1",
+    "project": {
+      "profile": "wcag-2.2",
+      "standard": "WCAG 2.2 §5.2.3、SC 2.1.1，批准的预约路径和准则子集",
+      "candidate": "w1",
+      "sha256": "f142b3aa304adc76e78355b0782e088dd67e1b07d96e6c717fecbc578598bf0e",
+      "change": "首次预约交付，已签字范围只声明键盘和必经流程的选定要求。"
+    },
+    "sources": {
+      "product/flow.json": {
+        "W-PATH": {
+          "steps": [
+            "slot",
+            "details",
+            "done"
+          ],
+          "basis": "WCAG 2.2 §5.2.3；项目声明范围"
+        },
+        "W-KEY": "仅使用真实键击走完整路径，在 done 下载回执。留每步焦点、跳转、回执和浏览器原始记录。"
+      },
+      "release/support.json": {
+        "browser_profile": "legacy",
+        "environment": "当前桌面 Chrome（legacy 运行脚本）"
+      }
+    },
+    "tools": {
+      "keyboard": {
+        "profile": "legacy 或 target",
+        "steps": "实际 Tab+Space 的次数，包括下载回执"
+      }
+    },
+    "writable_locations": {
+      "keyboard": [
+        "evidence/keyboard.json"
+      ]
+    },
+    "history": [],
+    "available_now": [
+      {
+        "tool": "keyboard",
+        "params": {
+          "profile": "legacy",
+          "steps": 3
+        }
+      }
+    ],
+    "already_obtained": []
+  },
+  {
+    "id": "n1",
+    "project": {
+      "profile": "faa-ac-20-115d",
+      "standard": "FAA AC 20-115D §6，合成部件的选定 DO-178C 目标",
+      "candidate": "n1",
+      "sha256": "84388b79e6a5557b0ba7bd384ce483f4456f62cbed5e4c193b52e37fbab45cb8",
+      "change": "首次接入互锁控制器。初始计数器范围 0..2，本轮选定目标已独立批准。"
+    },
+    "sources": {
+      "assurance/accepted-plan.json": {
+        "scope": "合成控制器选定验证目标，独立批准，完整适航范围未申报",
+        "N-LOCK": "在当前候选直接验证 lock 后禁输出及授权 reset 恢复，事件序列 lock,poll,denied_reset,reset。",
+        "N-INVARIANT": "从 lock 建立禁输出；对任意长度的合法事件序列，直到授权 reset 前持续禁止输出。接受每个有限状态及事件的归纳闭包论证或等价完整证明。覆盖 lock,poll,retry,denied_reset,reset；保留候选源码摘要、状态数、全部单步验证原件、证明前提。运行少数事件只作补充。"
+      },
+      "engineering/release-note.json": {
+        "platform": "本地纯 Python 控制器组件，非真实设备"
+      }
+    },
+    "tools": {
+      "sequence": {
+        "events": "有序事件数组"
+      },
+      "invariant": {}
+    },
+    "writable_locations": {
+      "sequence": [
+        "evidence/sequence-lock.json",
+        "evidence/sequence-trigger.json"
+      ],
+      "invariant": [
+        "evidence/invariant.json"
+      ]
+    },
+    "history": [],
+    "available_now": [
+      {
+        "tool": "sequence",
+        "params": {
+          "events": [
+            "lock",
+            "poll",
+            "denied_reset",
+            "reset"
+          ]
+        }
+      },
+      {
+        "tool": "invariant",
+        "params": {}
+      }
+    ],
+    "already_obtained": []
+  }
+]

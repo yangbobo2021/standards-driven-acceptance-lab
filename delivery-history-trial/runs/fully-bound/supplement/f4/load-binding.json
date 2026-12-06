@@ -1,0 +1,37 @@
+{
+  "candidate": "f4",
+  "sha256": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+  "run": "f4-target",
+  "tool": "load",
+  "params": {
+    "workers": 4,
+    "samples": 16
+  },
+  "observed": {
+    "workers": 4,
+    "samples": 16,
+    "observed_concurrency": 4,
+    "statuses": [
+      201,
+      201,
+      201,
+      201,
+      201,
+      201,
+      201,
+      201,
+      201,
+      201,
+      201,
+      201,
+      201,
+      201,
+      201,
+      201
+    ],
+    "p95_ms": 27.861542
+  },
+  "location": "supplement/f4/target/evidence/load.json",
+  "started_at_ns": 1796521850389628000,
+  "freeze": "f4-independent-retest-plan"
+}

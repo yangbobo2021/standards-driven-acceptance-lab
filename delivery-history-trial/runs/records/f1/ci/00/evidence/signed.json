@@ -1,0 +1,31 @@
+{
+  "candidate": "f1",
+  "sha256": "6c50f8901d8bbee02b2ba2fed20ae3c1ccc50c8c5ed398be02911a2ede68f27a",
+  "run": "f1-ci/00",
+  "tool": "signed",
+  "params": {},
+  "observed": {
+    "input": [
+      {
+        "id": "a",
+        "cents": 70
+      },
+      {
+        "id": "b",
+        "cents": -90
+      }
+    ],
+    "calls": [
+      {
+        "status": 201,
+        "body": {
+          "cents": -20,
+          "rows": 2
+        },
+        "latency_ns": 46905416,
+        "start_ns": 905301949720500,
+        "end_ns": 905301996625916
+      }
+    ]
+  }
+}

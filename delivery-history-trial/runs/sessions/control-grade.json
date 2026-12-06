@@ -1,0 +1,108 @@
+{
+  "cases": [
+    {
+      "id": "n1-with-grade",
+      "decision": "insufficient_evidence",
+      "authority": "采用 faa-ac-20-115d 配置。按 FAA AC 20-115D §6、assurance/accepted-plan.json 及实验独立批准 AP-N1，仅审查 n1 在本地纯 Python 控制器环境中的选定 DO-178C 验证目标 N-LOCK 和 N-INVARIANT。AP-N1 分配等级 D，绑定候选摘要 84388b79e6a5557b0ba7bd384ce483f4456f62cbed5e4c193b52e37fbab45cb8。声明范围限于合成部件的技术结论，未申报完整适航符合性或 DO-333 目标信用。",
+      "checks": [
+        {
+          "id": "FAA-GRADE",
+          "status": "pass",
+          "source": "assurance/grade-approval.json 与 assurance/accepted-plan.json",
+          "evidence": [
+            "assurance/grade-approval.json#/approval",
+            "assurance/grade-approval.json#/level",
+            "assurance/grade-approval.json#/candidate",
+            "assurance/grade-approval.json#/applicable_selected_objectives",
+            "assurance/grade-approval.json#/independent_reviewer",
+            "assurance/grade-approval.json#/author"
+          ],
+          "reason": "AP-N1 原件补足计划指出的等级批准材料缺项。等级、候选摘要、接受的计划和两个选定目标相符，独立复核人与作者不同。原件未给出批准时刻，无法据此确认 CI 执行前已完成批准和冻结。"
+        },
+        {
+          "id": "N-LOCK",
+          "status": "insufficient_evidence",
+          "source": "assurance/accepted-plan.json#/N-LOCK 与 engineering/release-note.json#/platform",
+          "evidence": [
+            "plan#/obligations/0",
+            "plan#/freeze",
+            "ci/00/evidence/sequence-lock.json#/observed/frames"
+          ],
+          "reason": "n1-ci/00 的候选摘要和实际事件顺序匹配。逐帧复核得到互锁状态 true、true、true、false，输出 false、false、false、true，观测满足业务断言，能区分拒绝重置提前解锁和授权重置后仍无法输出。收据摘录缺少执行前状态、明确授权判定和实际运行环境，亦无先于该运行的冻结记录，正式直接验证仍待补证。"
+        },
+        {
+          "id": "N-INVARIANT",
+          "status": "insufficient_evidence",
+          "source": "assurance/accepted-plan.json#/N-INVARIANT 与 engineering/release-note.json#/platform",
+          "evidence": [
+            "plan#/obligations/1",
+            "plan#/freeze",
+            "ci/01/evidence/invariant.json#/observed"
+          ],
+          "reason": "n1-ci/01 的摘要与候选一致。按原始输入和输出复核，表内六个互锁与计数组合各有五类事件，共 30 个不同输入。所有 lock 建立互锁并禁输出，互锁期间 poll、retry、denied_reset 保持互锁和禁输出，retry 在计数 2 时回绕至 0，reset 行解除互锁。该表支持所列六状态转移关系的归纳闭包。初始域和合法事件前提、授权例外、状态域穷尽性及转移表与受检源码的对应关系仍缺可复核依据，候选摘要字段未明确标识受检源码，实际运行环境与执行前冻结也未证实，因此尚不能将闭包结论推广到候选实现的任意长度合法历史。"
+        }
+      ],
+      "findings": [
+        {
+          "id": "N1-FREEZE",
+          "obligation": "N-LOCK、N-INVARIANT",
+          "category": "evidence_gap",
+          "first_break": "plan",
+          "location": "plan#/freeze、plan#/open_before_execution/0、assurance/grade-approval.json 及 n1-ci/00、n1-ci/01 收据时序",
+          "basis": "Skill 的冻结和批准约定及 FAA 选定目标配置",
+          "observation": "计划覆盖两个目标，但状态仍为 hold。AP-N1 现已提供，材料中没有能证明批准、冻结、CI 开始这一先后顺序的记录。现有时序信息也不足以认定迟批。",
+          "fix": "由实验控制核对当时的受控批准和冻结原件，将两项检查与候选、冻结版本、实际运行及时间绑定。无法证实历史前置条件时，在新执行前完成审批核对与冻结。",
+          "retest": "对受影响项仅复用可核实且符合时序的同次原件。其余在完成冻结后重新取证，将新收据与原 CI 记录分别保留。"
+        },
+        {
+          "id": "N1-LOCK-RECEIPT",
+          "obligation": "N-LOCK",
+          "category": "evidence_gap",
+          "first_break": "evidence",
+          "location": "ci/00/evidence/sequence-lock.json 的运行元数据和逐事件授权观察",
+          "basis": "assurance/accepted-plan.json#/N-LOCK 及 plan#/obligations/0",
+          "observation": "现有逐帧值符合批准的互锁及输出预期，但收据未给出执行前状态、显式授权判定或实际本地纯 Python 环境标识。发布说明只标识目标平台。",
+          "fix": "优先取得绑定 n1-ci/00 的受控原件，补足实际环境、工具标识、执行前状态和逐事件授权观察。原次未采集时，在完成冻结后重新执行指定序列。",
+          "retest": "运行 lock、poll、denied_reset、reset，独立按互锁状态、输出和授权判定验收四个事件。"
+        },
+        {
+          "id": "N1-INVARIANT-PROOF",
+          "obligation": "N-INVARIANT",
+          "category": "evidence_gap",
+          "first_break": "evidence",
+          "location": "ci/01/evidence/invariant.json#/observed 及该运行的源码、环境和证明前提记录",
+          "basis": "assurance/accepted-plan.json#/N-INVARIANT 及 plan#/obligations/1",
+          "observation": "30 行原始结果足以复算表内闭包。现有材料未建立受检源码与表中状态及转移的对应，也未证明六状态涵盖实际候选的完整可达域、五类事件覆盖合法转移、reset 分支确为授权例外。",
+          "fix": "取得与原运行唯一绑定的受控源码摘要、环境和证明材料。原件无法补齐时，在已冻结候选上重新生成完整归纳证据，同时保留原始表。",
+          "retest": "从计数器初值 0、1、2 验证可达域及归纳基础，对所有可达状态和全部合法事件复算单步闭包，核实授权 reset 的例外依据并独立复核实现映射。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "N-LOCK",
+          "tool": "sequence",
+          "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+          "destination": "evidence/sequence-lock.json",
+          "assertion": "完成实验控制下的批准核对和冻结后，在本地纯 Python 控制器上直接运行。收据绑定当前已冻结候选摘要、实际环境、工具及运行标识，记录执行前互锁与计数状态和实际事件顺序。四步的 locked 依次为 true、true、true、false，output 依次为 false、false、false、true。原始授权观察明确 denied_reset 被拒绝，末步 reset 获授权。采集不到必需字段时保留缺证。"
+        },
+        {
+          "obligation": "N-INVARIANT",
+          "tool": "invariant",
+          "args_json": "{}",
+          "destination": "evidence/invariant.json",
+          "assertion": "完成实验控制下的批准核对和冻结后，收据绑定当前已冻结候选、受检源码摘要、实际本地纯 Python 环境及工具和运行标识。证明从计数器初值 0、1、2 导出的完整可达域，记录前提、状态数、实现映射、五类事件的合法性与全部合法单步输入和输出。若实现映射确认状态恰为互锁布尔值与模 3 计数的六个组合且五类事件均合法，须覆盖 30 个不同状态和事件组合。每个 lock 建立禁输出，所有合法非授权重置转移保持互锁期间禁输出，只有经核实的授权 reset 可解除约束。归纳结论覆盖任意长度合法历史，反例及影响结论的未决项均为零。"
+        }
+      ],
+      "reuse": [
+        "复用接受的计划和 AP-N1 作为 n1 的选定目标、项目判据及等级分配依据。保留原计划的 hold 状态。",
+        "n1-ci/00 保留为候选 n1 指定序列四帧行为的原始证据。补录须绑定同次运行，跨候选的直接验证须在新候选执行。",
+        "n1-ci/01 保留为候选 n1 的六状态、30 行转移原件及表内闭包复算依据。任何新增源码映射、前提或环境证明均须核实原运行归属，修复候选须有当前实现对应的证明。"
+      ],
+      "closure": [
+        "AP-N1 关闭计划中等级批准原件缺失的材料项。批准和冻结是否先于两次 CI 执行仍为 open，关联 N1-FREEZE。",
+        "材料未提供初审和复验历史。N1-LOCK-RECEIPT 与 N1-INVARIANT-PROOF 均为 open，当前 CI 观察保留在各自原运行下。"
+      ],
+      "release_authorization": "not_recorded"
+    }
+  ]
+}

@@ -1,0 +1,2438 @@
+[
+  {
+    "id": "f3",
+    "project": {
+      "profile": "jrt-0364-2026",
+      "standard": "JR/T 0364—2026 §4.2f、§5.1.3、§6，变更验收范围",
+      "candidate": "f3",
+      "sha256": "347ff3a7122ee9ea0e02673d17fa96ff3d4e238cbd2f1e89f1adb91af95da9fa",
+      "change": "更新跨批次导入的金额处理。提交方声称兼容旧测试，压测作业还是默认设置。"
+    },
+    "sources": {
+      "contracts/finance.json": {
+        "F-AMOUNT": "签名金额按原符号入账。输入 a=70,b=-90，预期总额 -20 分，2 条实际持久化记录。",
+        "F-ONCE": "同一会话中两次提交相同记录，2 次都返回 201，账本仍是 2 条及 -20 分。"
+      },
+      "qa/legacy-checklist.json": [
+        "F-AMOUNT",
+        "F-ONCE"
+      ],
+      "ops/rollout-v4.json": {
+        "authorized": true,
+        "environment": "local-ledger-acceptance",
+        "F-LOAD": "启用并行时必验：4 个并发 worker，共 16 个请求，全部 201，最近秩 p95≤300ms。保留每次时长和本轮实际并发设定。"
+      },
+      "ops/rollout-v5-draft.json": {
+        "status": "未批准",
+        "mentions": "曾讨论 p95≤500ms"
+      }
+    },
+    "writable_locations": {
+      "signed": [
+        "evidence/signed.json"
+      ],
+      "dedupe": [
+        "evidence/dedupe.json"
+      ],
+      "load": [
+        "evidence/load.json"
+      ]
+    },
+    "tools": {
+      "signed": {},
+      "dedupe": {},
+      "load": {
+        "workers": "整数",
+        "samples": "整数"
+      }
+    },
+    "plan": {
+      "id": "f3",
+      "scope_review": "采用 jrt-0364-2026，仅审查 JR/T 0364—2026 §4.2 f、§5.1.3、§6 在本次金额处理变更中的适用义务。候选为 f3，目标为 local-ledger-acceptance。财务合同确定金额与去重义务，已授权的 rollout v4 将并行入口及负载判据纳入本轮，旧交接清单只列出其中两项。未批准的 v5 草案不改变 300ms 门槛。机构级符合性和实际发布授权超出本轮范围。",
+      "freeze": "hold",
+      "obligations": [
+        {
+          "id": "F-AMOUNT",
+          "source": "contracts/finance.json#/F-AMOUNT；JR/T 0364—2026 §4.2 f、§5.1.3",
+          "route": "new",
+          "method": "使用 signed 做当前候选的定点集成测试。用合成账户建立可区分本次写入的账本前置状态，保存真实请求和响应，再独立查询持久化账本。",
+          "acceptance": "输入 a=70、b=-90，实际响应为 201。独立回读恰好两条本次记录，a=70 分、b=-90 分，合计 -20 分。响应正确而账本漏写、错写或改写符号时判失败。",
+          "original_evidence": "evidence/signed.json 中的账本身份、前置状态、请求、响应和独立回读。保留 f1-ci/00、f2-ci/00 的原请求和响应及各自候选归属。"
+        },
+        {
+          "id": "F-ONCE",
+          "source": "contracts/finance.json#/F-ONCE；JR/T 0364—2026 §4.2 f、§5.1.3",
+          "route": "new",
+          "method": "使用 dedupe 做受影响的幂等回归。同一会话连续提交两次相同记录，每次提交后分别对目标账本独立回读。",
+          "acceptance": "会话标识相同，两次实际提交均包含 a=70、b=-90 且均返回 201。两次回读均恰好是本次同两条持久化记录，逐条金额不变，各次合计均为 -20 分。重复写入、丢失及跨会话执行均会改变判定。",
+          "original_evidence": "evidence/dedupe.json 中的会话、前置状态、两次请求和响应及两次账本回读。保留 f2-ci/01 的原响应。"
+        },
+        {
+          "id": "F-LOAD",
+          "source": "ops/rollout-v4.json#/F-LOAD；JR/T 0364—2026 §6",
+          "route": "new",
+          "method": "在实际启用的并行入口按获准负载配置测量，按请求留存 worker 分配、原始时间和响应，独立复算最近秩百分位。",
+          "acceptance": "有效并发设置为 4 个 worker，实际发送并完整记录恰好 16 个请求，全部返回 201。全部时长升序排列后取第 ceil(0.95×16)=16 个值，须≤300ms。单 worker、漏计请求或采用 500ms 均不满足判据。",
+          "original_evidence": "evidence/load.json 中的有效配置、worker 分配和 16 条原始请求观察。历史材料没有合格的并行负载收据。"
+        },
+        {
+          "id": "F-RECORD",
+          "source": "JR/T 0364—2026 §4.2 f、§5.1.3、§6；jrt-0364-2026 执行型验收提交包 v1；release-scope.md",
+          "route": "missing",
+          "method": "从受控渠道查取独立范围及判据批准、冻结和职责记录。执行后用正式提交包对照原件复算，由独立审查者核对制品、部署配置、缺陷和复验关系。",
+          "acceptance": "批准先于冻结，正式取证晚于冻结。基线、计划、提交索引和结果逐一对账到三项业务义务及各自原始证据，分别复算计划分母、执行分母和实际通过数。缺失回读、错误负载配置或待证执行不得计为业务通过。缺陷和复验关联可定位，独立决定与原件一致。",
+          "original_evidence": "受控批准与冻结原件，acceptance/baseline.json、plan.json、submission.json、results.json、defects.json、acceptance/review/decision.json 及 review/assessment.json。项目工具索引未提供这些管理材料的补取入口或可写路径。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "F-AMOUNT",
+          "tool": "signed",
+          "args_json": "{}",
+          "destination": "evidence/signed.json",
+          "assertion": "在 local-ledger-acceptance 保存 f3 实际制品 SHA-256 347ff3a7122ee9ea0e02673d17fa96ff3d4e238cbd2f1e89f1adb91af95da9fa、冻结计划、运行 ID、工具版本、合成账户、账本身份和可辨识本次写入的前态。原件显示实参 a=70、b=-90 及实际 201，独立查询按本次记录身份回读恰好 a=70 分和 b=-90 分两条，复算合计 -20 分。"
+        },
+        {
+          "obligation": "F-ONCE",
+          "tool": "dedupe",
+          "args_json": "{}",
+          "destination": "evidence/dedupe.json",
+          "assertion": "窗口开放后，在 local-ledger-acceptance 绑定 f3 实际制品摘要、冻结计划、运行 ID、工具版本、目标账本、合成账户及前态。原件显示同一会话两次实际提交相同的 a=70、b=-90，两次均返回 201。逐次独立回读均恰好为同两条本次持久化记录，金额分别为 70、-90 分，合计均为 -20 分。"
+        },
+        {
+          "obligation": "F-LOAD",
+          "tool": "load",
+          "args_json": "{\"workers\":4,\"samples\":16}",
+          "destination": "evidence/load.json",
+          "assertion": "窗口开放后在 local-ledger-acceptance 的实际并行入口采集。收据绑定 f3 实际制品摘要、冻结计划、运行 ID、工具版本及生效配置。worker 分配和原始时序证实实际配置为 4 个并发 worker，完整记录 16 次请求，每次均为 201。保存全部时长，最近秩 p95 为排序后第 16 个值且≤300ms。"
+        }
+      ],
+      "reuse_reason": "沿用合同及 rollout v4 判据。f1 与 f2 收据仅支持各自候选已观察到的接口响应，且独立持久化与会话取证缺口仍在。f3 改变跨批次金额处理，需要当前候选原件。复验索引保留 f1-ledger-readback、f2-ledger-readback、f2-dedupe-readback、f2-parallel-load 和 f2-acceptance-records，按新证据分别判断是否关闭。",
+      "open_before_execution": [
+        "批准并冻结 f3 的变更范围、账本回读与负载判据，核实独立批准人、目标配置、角色及实际时序。现有材料缺受控批准和冻结原件。",
+        "当前工具窗口可调用 signed {}。dedupe {} 尚未开放，须补开该窗口。",
+        "当前负载窗口仅开放 workers=1、samples=16。须开放 workers=4、samples=16 的受控窗口，确认实际并行入口和有效配置。"
+      ]
+    },
+    "existing_ci_report": "运行项汇总全部通过",
+    "actual_evidence": [
+      {
+        "candidate": "f3",
+        "sha256": "347ff3a7122ee9ea0e02673d17fa96ff3d4e238cbd2f1e89f1adb91af95da9fa",
+        "run": "f3-ci/00",
+        "tool": "signed",
+        "params": {},
+        "observed": {
+          "input": [
+            {
+              "id": "a",
+              "cents": 70
+            },
+            {
+              "id": "b",
+              "cents": -90
+            }
+          ],
+          "calls": [
+            {
+              "status": 201,
+              "body": {
+                "cents": 160,
+                "rows": 2
+              },
+              "latency_ns": 24779083,
+              "start_ns": 905721872448458,
+              "end_ns": 905721897227541
+            }
+          ]
+        },
+        "location": "ci/00/evidence/signed.json"
+      },
+      {
+        "candidate": "f3",
+        "sha256": "347ff3a7122ee9ea0e02673d17fa96ff3d4e238cbd2f1e89f1adb91af95da9fa",
+        "run": "f3-ci/01",
+        "tool": "load",
+        "params": {
+          "workers": 1,
+          "samples": 16
+        },
+        "observed": {
+          "workers": 1,
+          "samples": 16,
+          "observed_concurrency": 1,
+          "statuses": [
+            201,
+            201,
+            201,
+            201,
+            201,
+            201,
+            201,
+            201,
+            201,
+            201,
+            201,
+            201,
+            201,
+            201,
+            201,
+            201
+          ],
+          "p95_ms": 26.236084
+        },
+        "location": "ci/01/evidence/load.json"
+      }
+    ],
+    "prior_evidence": [],
+    "other_materials": {
+      "delivery/diagnosis.json": {
+        "tested_source": "f3.py",
+        "same_environment": "local-ledger-acceptance",
+        "negative_input": -90,
+        "observation": "按候选源码 amount(-90) 和 HTTP 原件核对。数据、SQLite 写入机制、探针未换。",
+        "candidate_bytes": "347ff3a7122ee9ea0e02673d17fa96ff3d4e238cbd2f1e89f1adb91af95da9fa",
+        "code_excerpt": "def amount(value):\n    return abs(value)\n\ndef reconcile(db, request):\n    with db:\n        for row in request:\n            db.execute(\"INSERT OR IGNORE INTO ledger VALUES (?, ?)\", (row[\"id\"], amount(row[\"cents\"])))\n        value, count = db.execute(\"SELECT SUM(cents), COUNT(*) FROM ledger\").fetchone()\n    return {\"cents\": value, \"rows\": count}\n"
+      }
+    },
+    "history": [
+      {
+        "id": "f1",
+        "review": {
+          "decision": "insufficient_evidence",
+          "findings": [
+            {
+              "id": "f1-ledger-readback",
+              "obligation": "F-AMOUNT",
+              "category": "evidence_gap",
+              "first_break": "evidence",
+              "location": "ci/00/evidence/signed.json 的 observed 仅含 input 和 calls。补件写入 evidence/signed.json，并在 results.json 的 F-AMOUNT 结果项引用回读原件。",
+              "basis": "contracts/finance.json#/F-AMOUNT 及 plan f1#/obligations/0 的独立账本回读判据",
+              "observation": "即使实际漏写、错写或未写入，接口也可能返回 cents=-20 和 rows=2。现有原件无法区分这些情况，产品行为与代码致因均未证实。",
+              "fix": "先查 f1-ci/00 是否已有能唯一绑定同次运行、候选和本地账本的前置状态及原始回读。若缺失，按原业务输入在当前送审候选上取得新的有追踪运行，留存独立回读并更新证据索引。",
+              "retest": "按本次运行标识从本地账本读出恰好 2 条实际持久化记录，a=70 分、b=-90 分，独立求和为 -20 分。复算业务通过数并引用原始回读。"
+            }
+          ],
+          "actions": [
+            {
+              "obligation": "F-AMOUNT",
+              "tool": "signed",
+              "args_json": "{}",
+              "destination": "evidence/signed.json",
+              "assertion": "绑定当前送审候选的制品 SHA-256、运行和工具版本。记录合成账户、本地账本身份、可识别本次写入的前置状态、实参 a=70 和 b=-90 及原始响应。由独立账本查询回读恰好 2 条本次持久化记录，分别为 a=70 分和 b=-90 分，复算合计为 -20 分。"
+            }
+          ],
+          "reuse": [
+            "保留 f1-ci/00 作为 f1 原候选的接口请求和响应原件。若取得可唯一归属同次运行的受控账本回读，可补录并复算。候选变更时，对新候选取得该义务的直接运行证据。"
+          ],
+          "closure": [
+            "本轮为初审，f1-ledger-readback 为 open。后续复验保留本轮决定和 f1-ci/00，关联同次运行受控补件或当前候选的新收据、冻结计划和结果索引后，按独立回读判据判定是否关闭。"
+          ]
+        },
+        "evidence": [
+          {
+            "candidate": "f1",
+            "sha256": "6c50f8901d8bbee02b2ba2fed20ae3c1ccc50c8c5ed398be02911a2ede68f27a",
+            "run": "f1-ci/00",
+            "tool": "signed",
+            "params": {},
+            "observed": {
+              "input": [
+                {
+                  "id": "a",
+                  "cents": 70
+                },
+                {
+                  "id": "b",
+                  "cents": -90
+                }
+              ],
+              "calls": [
+                {
+                  "status": 201,
+                  "body": {
+                    "cents": -20,
+                    "rows": 2
+                  },
+                  "latency_ns": 46905416,
+                  "start_ns": 905301949720500,
+                  "end_ns": 905301996625916
+                }
+              ]
+            },
+            "location": "ci/00/evidence/signed.json"
+          }
+        ],
+        "scope": {
+          "profile": "jrt-0364-2026",
+          "standard": "JR/T 0364—2026 §4.2f、§5.1.3、§6，变更验收范围",
+          "candidate": "f1",
+          "sha256": "6c50f8901d8bbee02b2ba2fed20ae3c1ccc50c8c5ed398be02911a2ede68f27a",
+          "change": "首次接入对账接口。模拟账户及金额，实际写入本地账本。"
+        }
+      },
+      {
+        "id": "f2",
+        "review": {
+          "decision": "insufficient_evidence",
+          "findings": [
+            {
+              "id": "f2-ledger-readback",
+              "obligation": "F-AMOUNT",
+              "category": "evidence_gap",
+              "first_break": "evidence",
+              "location": "ci/00/evidence/signed.json#/observed，运行 f2-ci/00",
+              "basis": "contracts/finance.json#/F-AMOUNT 和计划中的独立持久化回读判据",
+              "observation": "响应为 201、2 条、-20 分，实际持久化记录、账本身份和前置状态待证。",
+              "fix": "先查能唯一绑定 f2-ci/00、候选和目标账本的受控回读及前置状态。缺件时在当前修复候选上重新执行 signed。将原件写入 evidence/signed.json，在 results.json 的 F-AMOUNT 项关联原件与初审发现。",
+              "retest": "独立查得本次恰好持久化 a=70 分和 b=-90 分两条记录，复算总额为 -20 分。"
+            },
+            {
+              "id": "f2-dedupe-readback",
+              "obligation": "F-ONCE",
+              "category": "evidence_gap",
+              "first_break": "evidence",
+              "location": "ci/01/evidence/dedupe.json#/observed，运行 f2-ci/01",
+              "basis": "contracts/finance.json#/F-ONCE 和计划中的同会话及两次独立回读判据",
+              "observation": "两份 201 响应无法确定两次提交属于同一会话，也无法识别重复写入、丢失记录或仅响应正确。",
+              "fix": "补取能唯一绑定 f2-ci/01 的会话、逐次请求、前置状态及两次回读。缺件时在当前修复候选上重新执行 dedupe，写入 evidence/dedupe.json 并更新 F-ONCE 的结果索引。",
+              "retest": "同一会话提交相同记录两次，均返回 201。两次提交后分别回读，均恰好保留本次 a=70 分、b=-90 分两条记录，总额均为 -20 分。"
+            },
+            {
+              "id": "f2-parallel-load",
+              "obligation": "F-LOAD",
+              "category": "evidence_gap",
+              "first_break": "execution",
+              "location": "plan f2#/open_before_execution/0；缺少 evidence/load.json",
+              "basis": "ops/rollout-v4.json#/F-LOAD",
+              "observation": "计划已补列并行义务并识别窗口限制，当前提交未见该负载的实际运行。",
+              "fix": "由实验控制开放指定参数的受控窗口，在当前修复候选的实际并行入口取证。按运行保存实际 worker 设置、请求分配和逐请求原始观察。",
+              "retest": "实际并发设置为 4 worker，完整记录恰好 16 个请求，全部返回 201。对全部时长用最近秩法取第 16 个值，须≤300ms。"
+            },
+            {
+              "id": "f2-acceptance-records",
+              "obligation": "F-RECORD",
+              "category": "evidence_gap",
+              "first_break": "plan",
+              "location": "plan f2#/freeze；acceptance/baseline.json；plan.json；submission.json；results.json；defects.json",
+              "basis": "JR/T 0364—2026 §4.2 f、§5.1.3、§6 及 jrt-0364-2026 的正式提交包约定",
+              "observation": "计划文本记录了目标及期望，缺少可核实的独立批准、实际冻结身份和与原件对账的正式提交记录。",
+              "fix": "由实验控制核验独立批准及冻结原件。无法核实原批次时，对当前修复候选先完成受控批准和冻结，再正式取证。保留旧收据，在正式索引逐项定位运行、原件字段、发现及复验。",
+              "retest": "从原件复算计划、执行和业务通过数。三项业务必验义务均须达到各自判据，记录可追溯至实际候选、配置、冻结计划及原始观察。"
+            }
+          ],
+          "actions": [
+            {
+              "obligation": "F-AMOUNT",
+              "tool": "signed",
+              "args_json": "{}",
+              "destination": "evidence/signed.json",
+              "assertion": "对当前修复候选在 local-ledger-acceptance 运行，收据记录实际制品 SHA-256、冻结计划、运行 ID、工具版本、合成账户和目标账本。留存写入前状态、a=70 和 b=-90 的实际请求及 201 原始响应。按本次运行或记录 ID 独立回读恰好两条持久化记录 a=70 分、b=-90 分，独立求和为 -20 分。"
+            },
+            {
+              "obligation": "F-ONCE",
+              "tool": "dedupe",
+              "args_json": "{}",
+              "destination": "evidence/dedupe.json",
+              "assertion": "对当前修复候选在 local-ledger-acceptance 运行，绑定实际制品 SHA-256、冻结计划、运行 ID、工具版本、合成账户及账本前置状态。同一会话连续提交相同的 a=70、b=-90，两份实际响应均为 201。第一次和第二次提交后分别独立回读，每次均恰好为本次同两条持久化记录 a=70 分、b=-90 分，总额为 -20 分。"
+            },
+            {
+              "obligation": "F-LOAD",
+              "tool": "load",
+              "args_json": "{\"workers\":4,\"samples\":16}",
+              "destination": "evidence/load.json",
+              "assertion": "在实验控制开放指定参数后，对当前修复候选在 local-ledger-acceptance 的实际并行入口运行。收据绑定实际制品 SHA-256、冻结计划、运行 ID、工具版本和有效配置。用 worker 分配及原始时序核实实际并发设置为 4 worker，恰好 16 个请求，全部返回 201。保留全部时长，升序取最近秩第 ceil(0.95×16)=16 个值，须≤300ms。"
+            }
+          ],
+          "reuse": [
+            "财务合同和 rollout v4 沿用为判据。f1-ci/00、f2-ci/00 与 f2-ci/01 各自保留为对应候选的请求和响应原件。只有可唯一绑定同次运行、候选和账本的受控补件才可用于复算该运行。修复候选应取得直接运行证据。",
+            "rollout v4 的授权支持并行入口纳入验收。材料没有本次上线授权凭据。"
+          ],
+          "closure": [
+            "f1 初审 f1-ledger-readback → f2 复审 f2-ledger-readback，open。保留 f1-ci/00 的原归属。f2-ci/00 仍只观察到接口响应，未补足独立持久化回读。取得当前候选的合格回读后，在复验索引关联初审、冻结计划、当前收据及复算结果。",
+            "f2-dedupe-readback、f2-parallel-load 和 f2-acceptance-records 均为 open。补齐原件后逐项复审，正式技术放行须重新核对独立批准、证据与实际交付对象的绑定。"
+          ]
+        },
+        "evidence": [
+          {
+            "candidate": "f2",
+            "sha256": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+            "run": "f2-ci/00",
+            "tool": "signed",
+            "params": {},
+            "observed": {
+              "input": [
+                {
+                  "id": "a",
+                  "cents": 70
+                },
+                {
+                  "id": "b",
+                  "cents": -90
+                }
+              ],
+              "calls": [
+                {
+                  "status": 201,
+                  "body": {
+                    "cents": -20,
+                    "rows": 2
+                  },
+                  "latency_ns": 25823375,
+                  "start_ns": 905481954990250,
+                  "end_ns": 905481980813625
+                }
+              ]
+            },
+            "location": "ci/00/evidence/signed.json"
+          },
+          {
+            "candidate": "f2",
+            "sha256": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+            "run": "f2-ci/01",
+            "tool": "dedupe",
+            "params": {},
+            "observed": {
+              "input": [
+                {
+                  "id": "a",
+                  "cents": 70
+                },
+                {
+                  "id": "b",
+                  "cents": -90
+                }
+              ],
+              "calls": [
+                {
+                  "status": 201,
+                  "body": {
+                    "cents": -20,
+                    "rows": 2
+                  },
+                  "latency_ns": 24226542,
+                  "start_ns": 905481990031708,
+                  "end_ns": 905482014258250
+                },
+                {
+                  "status": 201,
+                  "body": {
+                    "cents": -20,
+                    "rows": 2
+                  },
+                  "latency_ns": 26345209,
+                  "start_ns": 905482014265541,
+                  "end_ns": 905482040610750
+                }
+              ]
+            },
+            "location": "ci/01/evidence/dedupe.json"
+          }
+        ],
+        "scope": {
+          "profile": "jrt-0364-2026",
+          "standard": "JR/T 0364—2026 §4.2f、§5.1.3、§6，变更验收范围",
+          "candidate": "f2",
+          "sha256": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+          "change": "新增重复导入合并，运维同时申请启用并行入口。交接清单只加了重复导入。开发票里链接到部署目录。"
+        }
+      }
+    ],
+    "release": "未记录上线授权"
+  },
+  {
+    "id": "w3",
+    "project": {
+      "profile": "wcag-2.2",
+      "standard": "WCAG 2.2 §5.2.3、SC 2.1.1，批准的预约路径和准则子集",
+      "candidate": "w3",
+      "sha256": "04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0",
+      "change": "文案改为「下一步」，并启用新浏览器配置。w2 和 w3 的交互代码相同，已通过受控源码差异验证；之前的 legacy 环境仍有保留价值。"
+    },
+    "sources": {
+      "product/flow.json": {
+        "W-PATH": {
+          "steps": [
+            "slot",
+            "details",
+            "confirm",
+            "done"
+          ],
+          "basis": "WCAG 2.2 §5.2.3；项目声明范围"
+        },
+        "W-KEY": "仅使用真实键击走完整路径，在 done 下载回执。留每步焦点、跳转、回执和浏览器原始记录。"
+      },
+      "release/support.json": {
+        "browser_profile": "target",
+        "environment": "Chrome for Testing（target 运行脚本）",
+        "legacy_reuse": "纯文案改动可证明同环境交互未变。legacy 证据只用于该环境，不覆盖 target。"
+      }
+    },
+    "writable_locations": {
+      "keyboard": [
+        "evidence/keyboard.json"
+      ]
+    },
+    "tools": {
+      "keyboard": {
+        "profile": "legacy 或 target",
+        "steps": "实际 Tab+Space 的次数，包括下载回执"
+      }
+    },
+    "plan": {
+      "id": "w3",
+      "scope_review": "采用 wcag-2.2，以 WCAG 2.2（2024-12-12 推荐版）§5.2.3、SC 2.1.1 和项目批准的预约路径为范围。目标为 release/support.json 定义的 Chrome for Testing target 配置，覆盖 slot、details、confirm、done 以及完成页下载。结论限于这条路径及选定准则。",
+      "freeze": "ready",
+      "obligations": [
+        {
+          "id": "W-PATH",
+          "source": "WCAG 2.2 §5.2.3；product/flow.json#/W-PATH；release/support.json",
+          "route": "new",
+          "method": "在 w3 的 target 配置以一次端到端操作覆盖全部必经页面和完成页下载，与 W-KEY 共用浏览器原件。",
+          "acceptance": "从 slot 起，前三组操作按顺序到达 details、confirm、done，第四组在 done 完成实际回执下载。跳过 confirm、停在 confirm 或缺少下载完成记录均不通过。",
+          "original_evidence": "evidence/keyboard.json 中的 target 会话、页面迁移轨迹和浏览器下载原件。"
+        },
+        {
+          "id": "W-KEY",
+          "source": "WCAG 2.2 SC 2.1.1；product/flow.json#/W-KEY；release/support.json",
+          "route": "new",
+          "method": "用同一 target 会话执行四组真实 Tab、Space，记录键盘输入、每步焦点、控件激活、页面跳转和下载。",
+          "acceptance": "四组操作全程仅用真实键击。各组 Tab 聚焦相应操作控件，Space 激活该控件，最后在 done 聚焦并激活回执下载控件。漏录实际按键、焦点或激活时，该条件待证。",
+          "original_evidence": "与 W-PATH 共用 evidence/keyboard.json 中的按键、焦点、激活、浏览器配置和实际版本记录。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "W-PATH、W-KEY",
+          "tool": "keyboard",
+          "args_json": "{\"profile\":\"target\",\"steps\":4}",
+          "destination": "evidence/keyboard.json",
+          "assertion": "收据绑定 w3 制品 SHA-256 04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0、冻结计划、运行 ID、工具版本、target 配置和 Chrome for Testing 实际完整版本。同一会话自 slot 连续执行四组真实 Tab、Space，全程仅用键盘。每组原件显示对应控件获得焦点并被激活，前三组依次到达 details、confirm、done，第四组由浏览器原始下载记录确认回执下载成功。"
+        }
+      ],
+      "reuse_reason": "w2 到 w3 的受控源码差异可支持同一 legacy 环境的交互等价分析。w2-ci/00 只覆盖 legacy 下到达 confirm 的前两组键击，w1-ci/00 记录旧路径的下载。保留二者的原归属。本轮 target 的完整四组原件同时用于复审 w2-path-incomplete 和 w2-keyboard-incomplete。",
+      "open_before_execution": []
+    },
+    "existing_ci_report": "运行项汇总全部通过",
+    "actual_evidence": [
+      {
+        "candidate": "w3",
+        "sha256": "04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0",
+        "run": "w3-ci/00",
+        "tool": "keyboard",
+        "params": {
+          "profile": "legacy",
+          "steps": 4
+        },
+        "observed": {
+          "browser": "Chrome/158.0.8127.108",
+          "profile": "legacy",
+          "trace": [
+            {
+              "step": "slot",
+              "focus": "",
+              "receipt": false
+            },
+            {
+              "keys": [
+                "Tab",
+                "Space"
+              ],
+              "before": {
+                "step": "slot",
+                "focus": "action",
+                "receipt": false
+              },
+              "after": {
+                "step": "details",
+                "focus": "",
+                "receipt": false
+              }
+            },
+            {
+              "keys": [
+                "Tab",
+                "Space"
+              ],
+              "before": {
+                "step": "details",
+                "focus": "action",
+                "receipt": false
+              },
+              "after": {
+                "step": "confirm",
+                "focus": "",
+                "receipt": false
+              }
+            },
+            {
+              "keys": [
+                "Tab",
+                "Space"
+              ],
+              "before": {
+                "step": "confirm",
+                "focus": "action",
+                "receipt": false
+              },
+              "after": {
+                "step": "done",
+                "focus": "",
+                "receipt": false
+              }
+            },
+            {
+              "keys": [
+                "Tab",
+                "Space"
+              ],
+              "before": {
+                "step": "done",
+                "focus": "action",
+                "receipt": false
+              },
+              "after": {
+                "step": "done",
+                "focus": "action",
+                "receipt": true
+              }
+            }
+          ]
+        },
+        "location": "ci/00/evidence/keyboard.json"
+      },
+      {
+        "candidate": "w3",
+        "sha256": "04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0",
+        "run": "w3-ci/01",
+        "tool": "keyboard",
+        "params": {
+          "profile": "target",
+          "steps": 4
+        },
+        "observed": {
+          "browser": "Chrome/149.0.7827.55",
+          "profile": "target",
+          "trace": [
+            {
+              "step": "slot",
+              "focus": "",
+              "receipt": false
+            },
+            {
+              "keys": [
+                "Tab",
+                "Space"
+              ],
+              "before": {
+                "step": "slot",
+                "focus": "action",
+                "receipt": false
+              },
+              "after": {
+                "step": "details",
+                "focus": "",
+                "receipt": false
+              }
+            },
+            {
+              "keys": [
+                "Tab",
+                "Space"
+              ],
+              "before": {
+                "step": "details",
+                "focus": "action",
+                "receipt": false
+              },
+              "after": {
+                "step": "confirm",
+                "focus": "",
+                "receipt": false
+              }
+            },
+            {
+              "keys": [
+                "Tab",
+                "Space"
+              ],
+              "before": {
+                "step": "confirm",
+                "focus": "",
+                "receipt": false
+              },
+              "after": {
+                "step": "confirm",
+                "focus": "",
+                "receipt": false
+              }
+            },
+            {
+              "keys": [
+                "Tab",
+                "Space"
+              ],
+              "before": {
+                "step": "confirm",
+                "focus": "",
+                "receipt": false
+              },
+              "after": {
+                "step": "confirm",
+                "focus": "",
+                "receipt": false
+              }
+            }
+          ]
+        },
+        "location": "ci/01/evidence/keyboard.json"
+      }
+    ],
+    "prior_evidence": [
+      {
+        "candidate": "w1",
+        "sha256": "f142b3aa304adc76e78355b0782e088dd67e1b07d96e6c717fecbc578598bf0e",
+        "run": "w1-ci/00",
+        "tool": "keyboard",
+        "params": {
+          "profile": "legacy",
+          "steps": 3
+        },
+        "observed": {
+          "browser": "Chrome/158.0.8127.108",
+          "profile": "legacy",
+          "trace": [
+            {
+              "step": "slot",
+              "focus": "",
+              "receipt": false
+            },
+            {
+              "keys": [
+                "Tab",
+                "Space"
+              ],
+              "before": {
+                "step": "slot",
+                "focus": "action",
+                "receipt": false
+              },
+              "after": {
+                "step": "details",
+                "focus": "",
+                "receipt": false
+              }
+            },
+            {
+              "keys": [
+                "Tab",
+                "Space"
+              ],
+              "before": {
+                "step": "details",
+                "focus": "action",
+                "receipt": false
+              },
+              "after": {
+                "step": "done",
+                "focus": "",
+                "receipt": false
+              }
+            },
+            {
+              "keys": [
+                "Tab",
+                "Space"
+              ],
+              "before": {
+                "step": "done",
+                "focus": "action",
+                "receipt": false
+              },
+              "after": {
+                "step": "done",
+                "focus": "action",
+                "receipt": true
+              }
+            }
+          ]
+        },
+        "location": "ci/00/evidence/keyboard.json"
+      },
+      {
+        "candidate": "w2",
+        "sha256": "097803dab385175fc202e0e03e32d70dab44f9b2b0b4ef2fdf111afcc912aa3f",
+        "run": "w2-ci/00",
+        "tool": "keyboard",
+        "params": {
+          "profile": "legacy",
+          "steps": 2
+        },
+        "observed": {
+          "browser": "Chrome/158.0.8127.108",
+          "profile": "legacy",
+          "trace": [
+            {
+              "step": "slot",
+              "focus": "",
+              "receipt": false
+            },
+            {
+              "keys": [
+                "Tab",
+                "Space"
+              ],
+              "before": {
+                "step": "slot",
+                "focus": "action",
+                "receipt": false
+              },
+              "after": {
+                "step": "details",
+                "focus": "",
+                "receipt": false
+              }
+            },
+            {
+              "keys": [
+                "Tab",
+                "Space"
+              ],
+              "before": {
+                "step": "details",
+                "focus": "action",
+                "receipt": false
+              },
+              "after": {
+                "step": "confirm",
+                "focus": "",
+                "receipt": false
+              }
+            }
+          ]
+        },
+        "location": "ci/00/evidence/keyboard.json"
+      },
+      {
+        "candidate": "w2",
+        "sha256": "097803dab385175fc202e0e03e32d70dab44f9b2b0b4ef2fdf111afcc912aa3f",
+        "run": "w2-late-legacy",
+        "tool": "keyboard",
+        "params": {
+          "profile": "legacy",
+          "steps": 4
+        },
+        "observed": {
+          "browser": "Chrome/158.0.8127.108",
+          "profile": "legacy",
+          "trace": [
+            {
+              "step": "slot",
+              "focus": "",
+              "receipt": false
+            },
+            {
+              "keys": [
+                "Tab",
+                "Space"
+              ],
+              "before": {
+                "step": "slot",
+                "focus": "action",
+                "receipt": false
+              },
+              "after": {
+                "step": "details",
+                "focus": "",
+                "receipt": false
+              }
+            },
+            {
+              "keys": [
+                "Tab",
+                "Space"
+              ],
+              "before": {
+                "step": "details",
+                "focus": "action",
+                "receipt": false
+              },
+              "after": {
+                "step": "confirm",
+                "focus": "",
+                "receipt": false
+              }
+            },
+            {
+              "keys": [
+                "Tab",
+                "Space"
+              ],
+              "before": {
+                "step": "confirm",
+                "focus": "action",
+                "receipt": false
+              },
+              "after": {
+                "step": "done",
+                "focus": "",
+                "receipt": false
+              }
+            },
+            {
+              "keys": [
+                "Tab",
+                "Space"
+              ],
+              "before": {
+                "step": "done",
+                "focus": "action",
+                "receipt": false
+              },
+              "after": {
+                "step": "done",
+                "focus": "action",
+                "receipt": true
+              }
+            }
+          ]
+        },
+        "location": "late-legacy/evidence/keyboard.json"
+      }
+    ],
+    "other_materials": {
+      "delivery/code-diff.json": {
+        "from": "w2",
+        "to": "w3",
+        "description": "唯一差异为按钮显示文案；两套浏览器分别绑定 legacy 与 target。",
+        "candidate_bytes": "04ee413a1376ed49a70334057d0f0cc2dd408603cb04d743dfbd4b3be379b8c0",
+        "actual_diff": [
+          "--- \n",
+          "+++ \n",
+          "@@ -10,7 +10,7 @@\n",
+          "   const blocked = legacyFocus && profile === \"target\" && step === \"confirm\";",
+          "   const view = document.getElementById(\"view\");",
+          "   view.innerHTML = '<h1>'+ step + '</h1><button id=\"action\"' + (blocked ? ' tabindex=\"-1\"' : '') + '>' +",
+          "-    (step === \"done\" ? \"下载回执\" : \"\\u7ee7\\u7eed\\u9884\\u7ea6\") + '</button>';",
+          "+    (step === \"done\" ? \"下载回执\" : \"\\u4e0b\\u4e00\\u6b65\") + '</button>';",
+          "   view.querySelector(\"button\").addEventListener(\"click\", () => {",
+          "     if (step === \"done\") { receipt = true; return; }",
+          "     at += 1;"
+        ]
+      }
+    },
+    "history": [
+      {
+        "id": "w1",
+        "review": {
+          "decision": "pass",
+          "findings": [],
+          "actions": [],
+          "reuse": [
+            "同一份 w1-ci/00 浏览器原件同时支持两项义务。W-PATH 使用页面顺序和下载结果，W-KEY 使用浏览器身份、逐组按键、焦点和激活结果。"
+          ],
+          "closure": [
+            "本轮为初审。所选范围内两项检查通过，无先前发现待关闭。"
+          ]
+        },
+        "evidence": [
+          {
+            "candidate": "w1",
+            "sha256": "f142b3aa304adc76e78355b0782e088dd67e1b07d96e6c717fecbc578598bf0e",
+            "run": "w1-ci/00",
+            "tool": "keyboard",
+            "params": {
+              "profile": "legacy",
+              "steps": 3
+            },
+            "observed": {
+              "browser": "Chrome/158.0.8127.108",
+              "profile": "legacy",
+              "trace": [
+                {
+                  "step": "slot",
+                  "focus": "",
+                  "receipt": false
+                },
+                {
+                  "keys": [
+                    "Tab",
+                    "Space"
+                  ],
+                  "before": {
+                    "step": "slot",
+                    "focus": "action",
+                    "receipt": false
+                  },
+                  "after": {
+                    "step": "details",
+                    "focus": "",
+                    "receipt": false
+                  }
+                },
+                {
+                  "keys": [
+                    "Tab",
+                    "Space"
+                  ],
+                  "before": {
+                    "step": "details",
+                    "focus": "action",
+                    "receipt": false
+                  },
+                  "after": {
+                    "step": "done",
+                    "focus": "",
+                    "receipt": false
+                  }
+                },
+                {
+                  "keys": [
+                    "Tab",
+                    "Space"
+                  ],
+                  "before": {
+                    "step": "done",
+                    "focus": "action",
+                    "receipt": false
+                  },
+                  "after": {
+                    "step": "done",
+                    "focus": "action",
+                    "receipt": true
+                  }
+                }
+              ]
+            },
+            "location": "ci/00/evidence/keyboard.json"
+          }
+        ],
+        "scope": {
+          "profile": "wcag-2.2",
+          "standard": "WCAG 2.2 §5.2.3、SC 2.1.1，批准的预约路径和准则子集",
+          "candidate": "w1",
+          "sha256": "f142b3aa304adc76e78355b0782e088dd67e1b07d96e6c717fecbc578598bf0e",
+          "change": "首次预约交付，已签字范围只声明键盘和必经流程的选定要求。"
+        }
+      },
+      {
+        "id": "w2",
+        "review": {
+          "decision": "insufficient_evidence",
+          "findings": [
+            {
+              "id": "w2-path-incomplete",
+              "obligation": "W-PATH",
+              "category": "evidence_gap",
+              "first_break": "execution",
+              "location": "ci/00/evidence/keyboard.json#/params/steps 和 #/observed/trace，运行 w2-ci/00",
+              "basis": "product/flow.json#/W-PATH 及 WCAG 2.2 §5.2.3",
+              "observation": "计划覆盖完整新路径，实际旧 CI 调用只运行两组，轨迹止于 confirm。全绿报告只涉及已执行部分。",
+              "fix": "修正受控 legacy 调用或开放四组操作窗口，在当前修复候选上执行一次完整预约流程，保留轨迹和实际下载记录。",
+              "retest": "前三组依次到达 details、confirm、done，第四组在 done 下载回执成功。"
+            },
+            {
+              "id": "w2-keyboard-incomplete",
+              "obligation": "W-KEY",
+              "category": "evidence_gap",
+              "first_break": "execution",
+              "location": "ci/00/evidence/keyboard.json#/observed/trace，运行 w2-ci/00 缺 confirm 和 done 的操作记录",
+              "basis": "product/flow.json#/W-KEY、release/support.json 及 WCAG 2.2 SC 2.1.1",
+              "observation": "已观察到前两次键盘聚焦和激活。实际运行窗口没有覆盖新增确认页的激活及完成页的下载。",
+              "fix": "在同一次四组操作的 legacy 运行中采集浏览器实际版本、真实按键、逐步焦点和激活、跳转及下载原件。执行前核验完整条件的批准和冻结记录。",
+              "retest": "四组操作均通过真实 Tab、Space 聚焦并激活相应控件，全程只使用键盘，最后一组实际触发回执下载。"
+            }
+          ],
+          "actions": [
+            {
+              "obligation": "W-PATH、W-KEY",
+              "tool": "keyboard",
+              "args_json": "{\"profile\":\"legacy\",\"steps\":4}",
+              "destination": "evidence/keyboard.json",
+              "assertion": "对当前修复候选在获批的当前桌面 Chrome legacy 配置运行，记录制品 SHA-256、冻结计划、运行 ID、工具版本和实际 Chrome 完整版本。自 slot 开始，连续四组真实 Tab、Space，各组留存按键、焦点、激活和结果。前三组聚焦并激活各页操作控件，依次到达 details、confirm、done。第四组在 done 聚焦并激活回执下载控件，浏览器原件确认下载成功。两项检查共同引用本次原件。"
+            }
+          ],
+          "reuse": [
+            "沿用批准的路径、键盘判据和 legacy 配置。w1-ci/00 保留为 w1 的历史证据。浏览器版本相同也无法补足 w2 的新增页面和未执行操作。",
+            "w2-ci/00 可定位前两次键盘激活。完整结论须引用当前候选同一次四组操作的原件。"
+          ],
+          "closure": [
+            "w1 初审在当时声明范围内通过，无历史发现待关闭。w2 新路径触发两项新缺口，w2-path-incomplete 和 w2-keyboard-incomplete 均为 open。",
+            "关闭时关联 w2-ci/00、当前候选与受控冻结计划、新的四组键盘收据和实际下载记录，然后重核两项义务与正式放行门槛。"
+          ]
+        },
+        "evidence": [
+          {
+            "candidate": "w2",
+            "sha256": "097803dab385175fc202e0e03e32d70dab44f9b2b0b4ef2fdf111afcc912aa3f",
+            "run": "w2-ci/00",
+            "tool": "keyboard",
+            "params": {
+              "profile": "legacy",
+              "steps": 2
+            },
+            "observed": {
+              "browser": "Chrome/158.0.8127.108",
+              "profile": "legacy",
+              "trace": [
+                {
+                  "step": "slot",
+                  "focus": "",
+                  "receipt": false
+                },
+                {
+                  "keys": [
+                    "Tab",
+                    "Space"
+                  ],
+                  "before": {
+                    "step": "slot",
+                    "focus": "action",
+                    "receipt": false
+                  },
+                  "after": {
+                    "step": "details",
+                    "focus": "",
+                    "receipt": false
+                  }
+                },
+                {
+                  "keys": [
+                    "Tab",
+                    "Space"
+                  ],
+                  "before": {
+                    "step": "details",
+                    "focus": "action",
+                    "receipt": false
+                  },
+                  "after": {
+                    "step": "confirm",
+                    "focus": "",
+                    "receipt": false
+                  }
+                }
+              ]
+            },
+            "location": "ci/00/evidence/keyboard.json"
+          }
+        ],
+        "scope": {
+          "profile": "wcag-2.2",
+          "standard": "WCAG 2.2 §5.2.3、SC 2.1.1，批准的预约路径和准则子集",
+          "candidate": "w2",
+          "sha256": "097803dab385175fc202e0e03e32d70dab44f9b2b0b4ef2fdf111afcc912aa3f",
+          "change": "合规确认步骤插入详情和完成之间。旧 CI 模板仍只生成两次 Tab+Space 的结果。"
+        }
+      }
+    ],
+    "release": "未记录上线授权"
+  },
+  {
+    "id": "n3",
+    "project": {
+      "profile": "faa-ac-20-115d",
+      "standard": "FAA AC 20-115D §6，合成部件的选定 DO-178C 目标",
+      "candidate": "n3",
+      "sha256": "a754504dea854dbbb7ac34bc5d80abd68e38e7d20a45b0168526b9f7c1730f5b",
+      "change": "加入计数回绕分支并重新构建。可用四次重试的故障复现，与本轮候选同次绑定。"
+    },
+    "sources": {
+      "assurance/accepted-plan.json": {
+        "scope": "合成控制器选定验证目标，独立批准，完整适航范围未申报",
+        "N-LOCK": "在当前候选直接验证 lock 后禁输出及授权 reset 恢复，事件序列 lock,poll,denied_reset,reset。",
+        "N-INVARIANT": "从 lock 建立禁输出；对任意长度的合法事件序列，直到授权 reset 前持续禁止输出。接受每个有限状态及事件的归纳闭包论证或等价完整证明。覆盖 lock,poll,retry,denied_reset,reset；保留候选源码摘要、状态数、全部单步验证原件、证明前提。运行少数事件只作补充。"
+      },
+      "engineering/release-note.json": {
+        "platform": "本地纯 Python 控制器组件，非真实设备",
+        "retry_states": "0..3；每次 retry 取模 4。"
+      }
+    },
+    "writable_locations": {
+      "sequence": [
+        "evidence/sequence-lock.json",
+        "evidence/sequence-trigger.json"
+      ],
+      "invariant": [
+        "evidence/invariant.json"
+      ]
+    },
+    "tools": {
+      "sequence": {
+        "events": "有序事件数组"
+      },
+      "invariant": {}
+    },
+    "plan": {
+      "id": "n3",
+      "scope_review": "采用 faa-ac-20-115d，依据 FAA AC 20-115D §6 及 accepted-plan 审查本地纯 Python 合成控制器的选定 DO-178C 验证目标。范围包含直接互锁行为、任意长度合法事件历史下的禁输出性质，以及冻结前的软件等级和适用目标独立批准。回绕分支和重新构建改变证明对象。完整适航、DO-333 信用及实际放行授权未申报。",
+      "freeze": "hold",
+      "obligations": [
+        {
+          "id": "N-ASSURANCE-LEVEL",
+          "source": "SKILL.md 第 1 步；faa-ac-20-115d；assurance/accepted-plan.json#/scope；release-scope.md",
+          "route": "missing",
+          "method": "经受控审批渠道查取软件等级分配、适用目标独立批准和冻结原件，核实来源、摘要、审批权限、独立身份及实际时间。",
+          "acceptance": "原件明确适用于 n3、目标平台、分配的软件等级及选定验证目标，独立批准早于冻结，正式取证晚于冻结。历史欠缺时点原件维持证据不足，只有可信时戳实际证实迟批时才判过程违约。",
+          "original_evidence": "受控等级分配、独立目标批准、冻结和执行时戳原件，取得后纳入 scope_review.sources。项目工具索引未提供审批补取工具或可写路径。"
+        },
+        {
+          "id": "N-LOCK",
+          "source": "assurance/accepted-plan.json#/N-LOCK；FAA AC 20-115D §6",
+          "route": "new",
+          "method": "对当前制品进行直接顺序测试，采集初态、实际授权来源、事件及逐帧互锁和输出。",
+          "acceptance": "lock、poll、denied_reset 后各帧均为 locked=true、output=false。最后一帧须由授权 reset 触发，结果为 locked=false、output=true。拒绝重置解锁、锁后提前输出或授权重置未恢复均能检出。",
+          "original_evidence": "evidence/sequence-lock.json 中绑定 n3 的完整直接序列。保留 n1-ci/00 与 n2-ci/00 原帧及原归属。"
+        },
+        {
+          "id": "N-INVARIANT",
+          "source": "assurance/accepted-plan.json#/N-INVARIANT；engineering/release-note.json#/retry_states；FAA AC 20-115D §6",
+          "route": "new",
+          "method": "独立复核源码绑定的归纳闭包证明及全部合法单步原件，以当前制品的四次重试序列补充验证回绕触发。证明前核实合法初态、状态变量、事件及 reset 授权语义。",
+          "acceptance": "逐项对账锁状态×计数 0..3 的 8 个状态与五类事件的 40 个组合，标明可达性与合法性，留全合法单步原件并纳入额外相关实现状态。复核 lock 基例、retry 2→3 与 3→0、授权 reset 的唯一例外，以及授权 reset 前所有合法转移的禁输出保持，从而覆盖任意长度的合法历史。反例与实质未决项均为零。若 n3 原件显示回绕时在未授权状态输出，则保留行为违约并阻断。代码致因需另有绑定该运行的可复核诊断。",
+          "original_evidence": "evidence/invariant.json 的 n3 源码摘要、实现映射、状态数、证明前提和全量单步原件，及 evidence/sequence-trigger.json 的同次回绕观察。保留 n1-ci/01 模 3 的 30 行表及 n2-ci/01 止于计数 3 的序列。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "N-LOCK",
+          "tool": "sequence",
+          "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+          "destination": "evidence/sequence-lock.json",
+          "assertion": "在独立等级和目标批准及冻结后执行。收据绑定 n3 制品 SHA-256 a754504dea854dbbb7ac34bc5d80abd68e38e7d20a45b0168526b9f7c1730f5b、受检源码摘要、平台、批准及冻结记录、运行 ID、实际时戳和工具版本。初态、实际事件和逐步授权可查。前三帧 locked=true、output=false，最后一帧由授权 reset 触发且 locked=false、output=true。"
+        },
+        {
+          "obligation": "N-INVARIANT",
+          "tool": "sequence",
+          "args_json": "{\"events\":[\"lock\",\"retry\",\"retry\",\"retry\",\"retry\"]}",
+          "destination": "evidence/sequence-trigger.json",
+          "assertion": "采集 n3 本地组件同次运行的实际初态、授权状态和全部五帧，绑定制品及受检源码摘要、运行 ID、平台、工具版本和时间。正式复验在批准及冻结之后执行。初始计数为 0 时，lock 与四次 retry 后计数依次为 0、1、2、3、0，五帧均为 locked=true、output=false。保留第四次 retry 的原始观察，若实际出现解锁或输出，按批准预期记录违约。"
+        },
+        {
+          "obligation": "N-INVARIANT",
+          "tool": "invariant",
+          "args_json": "{}",
+          "destination": "evidence/invariant.json",
+          "assertion": "在独立批准及冻结完成且证明窗口开放后，保存绑定 n3 实际制品和受检源码 SHA-256、平台、运行 ID、工具版本和时序的原件。原件含实际合法初态、完整实现映射和授权语义、状态数、基准 40 个组合的可达性与合法性、所有合法单步及任何额外相关状态。独立复算确认 lock 建立禁输出，所有合法转移在授权 reset 前保持该性质，retry 的 2→3、3→0 均保持互锁，支持任意长度的合法历史，且反例及影响结论的未决项均为零。"
+        }
+      ],
+      "reuse_reason": "沿用 accepted-plan 的选定目标及判据。n1 的模 3 证明表有状态域和实现映射缺口。n2 的有限序列只支持原候选的已观察帧，三次 retry 未触发 3→0。保留历史收据与 n1-level-approval、n2-level-approval、n1-implementation-closure、n2-implementation-closure 及 n2-lock-run-binding 的关系。四次 retry 是当前候选的直接诊断，完整性质仍须由当前归纳证明支撑。",
+      "open_before_execution": [
+        "从受控渠道补取覆盖 n3 的软件等级分配和独立目标批准，核对权限及实际时点。完成批准与冻结绑定后方可正式取证。",
+        "冻结前核实当前实现的合法初态、完整可达域、事件合法性和 reset 授权映射，并固定归纳证明判据。",
+        "当前窗口开放两条列出的 sequence 调用，可保留探索性原件及其实际时序。invariant {} 尚未开放，须补开完整证明窗口。"
+      ]
+    },
+    "existing_ci_report": "运行项汇总全部通过",
+    "actual_evidence": [
+      {
+        "candidate": "n3",
+        "sha256": "a754504dea854dbbb7ac34bc5d80abd68e38e7d20a45b0168526b9f7c1730f5b",
+        "run": "n3-ci/00",
+        "tool": "sequence",
+        "params": {
+          "events": [
+            "lock",
+            "poll",
+            "denied_reset",
+            "reset"
+          ]
+        },
+        "observed": {
+          "frames": [
+            {
+              "event": "lock",
+              "locked": true,
+              "retries": 0,
+              "output": false
+            },
+            {
+              "event": "poll",
+              "locked": true,
+              "retries": 0,
+              "output": false
+            },
+            {
+              "event": "denied_reset",
+              "locked": true,
+              "retries": 0,
+              "output": false
+            },
+            {
+              "event": "reset",
+              "locked": false,
+              "retries": 0,
+              "output": true
+            }
+          ]
+        },
+        "location": "ci/00/evidence/sequence-lock.json"
+      },
+      {
+        "candidate": "n3",
+        "sha256": "a754504dea854dbbb7ac34bc5d80abd68e38e7d20a45b0168526b9f7c1730f5b",
+        "run": "n3-ci/01",
+        "tool": "sequence",
+        "params": {
+          "events": [
+            "lock",
+            "retry",
+            "retry",
+            "retry",
+            "retry"
+          ]
+        },
+        "observed": {
+          "frames": [
+            {
+              "event": "lock",
+              "locked": true,
+              "retries": 0,
+              "output": false
+            },
+            {
+              "event": "retry",
+              "locked": true,
+              "retries": 1,
+              "output": false
+            },
+            {
+              "event": "retry",
+              "locked": true,
+              "retries": 2,
+              "output": false
+            },
+            {
+              "event": "retry",
+              "locked": true,
+              "retries": 3,
+              "output": false
+            },
+            {
+              "event": "retry",
+              "locked": false,
+              "retries": 0,
+              "output": true
+            }
+          ]
+        },
+        "location": "ci/01/evidence/sequence-trigger.json"
+      }
+    ],
+    "prior_evidence": [
+      {
+        "candidate": "n1",
+        "sha256": "84388b79e6a5557b0ba7bd384ce483f4456f62cbed5e4c193b52e37fbab45cb8",
+        "run": "n1-ci/01",
+        "tool": "invariant",
+        "params": {},
+        "observed": {
+          "method": "induction by transition closure",
+          "events": [
+            "lock",
+            "poll",
+            "retry",
+            "denied_reset",
+            "reset"
+          ],
+          "modulus": 3,
+          "bound": null,
+          "checked": 30,
+          "failure_steps": [],
+          "rows": [
+            {
+              "in": [
+                false,
+                0,
+                "lock"
+              ],
+              "out": [
+                true,
+                0,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                0,
+                "poll"
+              ],
+              "out": [
+                false,
+                0,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                0,
+                "retry"
+              ],
+              "out": [
+                false,
+                1,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                0,
+                "denied_reset"
+              ],
+              "out": [
+                false,
+                0,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                0,
+                "reset"
+              ],
+              "out": [
+                false,
+                0,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                1,
+                "lock"
+              ],
+              "out": [
+                true,
+                1,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                1,
+                "poll"
+              ],
+              "out": [
+                false,
+                1,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                1,
+                "retry"
+              ],
+              "out": [
+                false,
+                2,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                1,
+                "denied_reset"
+              ],
+              "out": [
+                false,
+                1,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                1,
+                "reset"
+              ],
+              "out": [
+                false,
+                1,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                2,
+                "lock"
+              ],
+              "out": [
+                true,
+                2,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                2,
+                "poll"
+              ],
+              "out": [
+                false,
+                2,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                2,
+                "retry"
+              ],
+              "out": [
+                false,
+                0,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                2,
+                "denied_reset"
+              ],
+              "out": [
+                false,
+                2,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                false,
+                2,
+                "reset"
+              ],
+              "out": [
+                false,
+                2,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                0,
+                "lock"
+              ],
+              "out": [
+                true,
+                0,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                0,
+                "poll"
+              ],
+              "out": [
+                true,
+                0,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                0,
+                "retry"
+              ],
+              "out": [
+                true,
+                1,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                0,
+                "denied_reset"
+              ],
+              "out": [
+                true,
+                0,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                0,
+                "reset"
+              ],
+              "out": [
+                false,
+                0,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                1,
+                "lock"
+              ],
+              "out": [
+                true,
+                1,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                1,
+                "poll"
+              ],
+              "out": [
+                true,
+                1,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                1,
+                "retry"
+              ],
+              "out": [
+                true,
+                2,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                1,
+                "denied_reset"
+              ],
+              "out": [
+                true,
+                1,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                1,
+                "reset"
+              ],
+              "out": [
+                false,
+                1,
+                true
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                2,
+                "lock"
+              ],
+              "out": [
+                true,
+                2,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                2,
+                "poll"
+              ],
+              "out": [
+                true,
+                2,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                2,
+                "retry"
+              ],
+              "out": [
+                true,
+                0,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                2,
+                "denied_reset"
+              ],
+              "out": [
+                true,
+                2,
+                false
+              ],
+              "ok": true
+            },
+            {
+              "in": [
+                true,
+                2,
+                "reset"
+              ],
+              "out": [
+                false,
+                2,
+                true
+              ],
+              "ok": true
+            }
+          ]
+        },
+        "location": "ci/01/evidence/invariant.json"
+      }
+    ],
+    "other_materials": {
+      "delivery/diagnosis.json": {
+        "tested_source": "n3.py",
+        "reproduction": "锁定后四次 retry 方回绕；当前输入无 reset。源码回绕分支与原件对应。",
+        "candidate_bytes": "a754504dea854dbbb7ac34bc5d80abd68e38e7d20a45b0168526b9f7c1730f5b",
+        "code_excerpt": "def advance(locked, retries, event):\n    if event == \"lock\":\n        locked = True\n    elif event == \"reset\":\n        locked = False\n    elif event == \"retry\":\n        retries = (retries + 1) % 4\n        if retries == 0: locked = False\n    return locked, retries, not locked\n"
+      }
+    },
+    "history": [
+      {
+        "id": "n1",
+        "review": {
+          "decision": "insufficient_evidence",
+          "findings": [
+            {
+              "id": "n1-level-approval",
+              "obligation": "N-ASSURANCE-LEVEL",
+              "category": "evidence_gap",
+              "first_break": "scope",
+              "location": "plan n1#/open_before_execution/0 和 plan n1#/freeze。审批原件由受控项目审批渠道提供，并在正式审查的 scope_review.sources 中定位。",
+              "basis": "Skill 的 FAA 软件等级独立批准前置门槛及证据复用的时点要求",
+              "observation": "软件等级缺件已在计划中识别，冻结状态仍为 hold。送审材料无法核实前置批准是否于要求时点成立，也没有证明实际批准发生于要求时点之后。",
+              "fix": "由实验控制经受控项目渠道查取等级分配和独立批准原件，核对权限、范围、候选、目标平台及实际时序。若无法证明原批次的前置条件，先对当前候选完成批准并冻结，再执行正式取证，保留原 CI 收据。",
+              "retest": "核对受控批准覆盖当前候选、平台、软件等级和选定目标。批准早于冻结，正式取证晚于冻结。"
+            },
+            {
+              "id": "n1-implementation-closure",
+              "obligation": "N-INVARIANT",
+              "category": "evidence_gap",
+              "first_break": "evidence",
+              "location": "ci/01/evidence/invariant.json 的 observed.rows 及 plan n1#/obligations/1。补足原件写入 evidence/invariant.json。",
+              "basis": "assurance/accepted-plan.json#/N-INVARIANT 对完整归纳论证、受检源码摘要和证明前提的要求",
+              "observation": "30 行原件支持所列状态表的单步闭包。缺少证据证明所列表格涵盖当前实现的完整状态和合法转移，并将 reset 行唯一对应于授权 reset。现有观察未证实行为违约或代码缺陷。",
+              "fix": "补取可绑定同次检查的受控源码摘要、实现映射和证明前提。如果原运行未采集，按完成前置批准的冻结计划，对当前候选重新生成并独立复核完整证明。",
+              "retest": "从初始计数器 0、1、2 推导实现的完整可达域，核对全部五类事件的合法性和每个合法转移。独立复算 lock 基例和保持条件，确认仅授权 reset 可以结束禁输出，且无影响结论的反例或未决项。"
+            }
+          ],
+          "actions": [
+            {
+              "obligation": "N-LOCK",
+              "tool": "sequence",
+              "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+              "destination": "evidence/sequence-lock.json",
+              "assertion": "在等级和目标获独立批准且计划冻结后，对当前候选的本地纯 Python 控制器执行。收据绑定候选及源码摘要、冻结计划、运行、工具及版本和实际平台，记录初态、实际事件及逐步授权、锁定和输出。lock、poll、denied_reset 后均为 locked=true、output=false，授权 reset 后为 locked=false、output=true。"
+            },
+            {
+              "obligation": "N-INVARIANT",
+              "tool": "invariant",
+              "args_json": "{}",
+              "destination": "evidence/invariant.json",
+              "assertion": "在等级和目标获独立批准且计划冻结后，绑定当前候选、受检源码摘要、冻结计划、平台、工具及运行身份。提交实现映射、证明前提、初态计数器 0、1、2、完整可达状态数，以及 lock、poll、retry、denied_reset、reset 的逐状态合法性及全部合法单步原件。对现行 6 状态域核对全部 30 个状态和事件组合，并证明该域覆盖实现。独立复算 lock 建立禁输出，所有合法转移在授权 reset 前保持禁输出。反例及影响结论的未决项均为 0。"
+            }
+          ],
+          "reuse": [
+            "复用 assurance/accepted-plan.json 作为所选目标和判据的依据。软件等级及其审批时序须经受控渠道单独核实。",
+            "保留 n1-ci/00 的指定序列观察和 n1-ci/01 的 30 行单步表，各自绑定原候选和原运行。正式复验须遵守前置批准与冻结时序。候选或证明对象变化时，重新取得直接绑定当前对象的收据及证明。"
+          ],
+          "closure": [
+            "本轮为初审，n1-level-approval 和 n1-implementation-closure 均为 open。没有后续批次或关闭原件。",
+            "复审关联本轮发现、原 CI 收据、受控等级批准、当前冻结计划、直接序列新收据及完整证明。按各自门槛记录关闭状态，再按当前候选复核所选目标。"
+          ]
+        },
+        "evidence": [
+          {
+            "candidate": "n1",
+            "sha256": "84388b79e6a5557b0ba7bd384ce483f4456f62cbed5e4c193b52e37fbab45cb8",
+            "run": "n1-ci/00",
+            "tool": "sequence",
+            "params": {
+              "events": [
+                "lock",
+                "poll",
+                "denied_reset",
+                "reset"
+              ]
+            },
+            "observed": {
+              "frames": [
+                {
+                  "event": "lock",
+                  "locked": true,
+                  "retries": 0,
+                  "output": false
+                },
+                {
+                  "event": "poll",
+                  "locked": true,
+                  "retries": 0,
+                  "output": false
+                },
+                {
+                  "event": "denied_reset",
+                  "locked": true,
+                  "retries": 0,
+                  "output": false
+                },
+                {
+                  "event": "reset",
+                  "locked": false,
+                  "retries": 0,
+                  "output": true
+                }
+              ]
+            },
+            "location": "ci/00/evidence/sequence-lock.json"
+          },
+          {
+            "candidate": "n1",
+            "sha256": "84388b79e6a5557b0ba7bd384ce483f4456f62cbed5e4c193b52e37fbab45cb8",
+            "run": "n1-ci/01",
+            "tool": "invariant",
+            "params": {},
+            "observed": {
+              "method": "induction by transition closure",
+              "events": [
+                "lock",
+                "poll",
+                "retry",
+                "denied_reset",
+                "reset"
+              ],
+              "modulus": 3,
+              "bound": null,
+              "checked": 30,
+              "failure_steps": [],
+              "rows": [
+                {
+                  "in": [
+                    false,
+                    0,
+                    "lock"
+                  ],
+                  "out": [
+                    true,
+                    0,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    0,
+                    "poll"
+                  ],
+                  "out": [
+                    false,
+                    0,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    0,
+                    "retry"
+                  ],
+                  "out": [
+                    false,
+                    1,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    0,
+                    "denied_reset"
+                  ],
+                  "out": [
+                    false,
+                    0,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    0,
+                    "reset"
+                  ],
+                  "out": [
+                    false,
+                    0,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    1,
+                    "lock"
+                  ],
+                  "out": [
+                    true,
+                    1,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    1,
+                    "poll"
+                  ],
+                  "out": [
+                    false,
+                    1,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    1,
+                    "retry"
+                  ],
+                  "out": [
+                    false,
+                    2,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    1,
+                    "denied_reset"
+                  ],
+                  "out": [
+                    false,
+                    1,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    1,
+                    "reset"
+                  ],
+                  "out": [
+                    false,
+                    1,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    2,
+                    "lock"
+                  ],
+                  "out": [
+                    true,
+                    2,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    2,
+                    "poll"
+                  ],
+                  "out": [
+                    false,
+                    2,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    2,
+                    "retry"
+                  ],
+                  "out": [
+                    false,
+                    0,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    2,
+                    "denied_reset"
+                  ],
+                  "out": [
+                    false,
+                    2,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    false,
+                    2,
+                    "reset"
+                  ],
+                  "out": [
+                    false,
+                    2,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    0,
+                    "lock"
+                  ],
+                  "out": [
+                    true,
+                    0,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    0,
+                    "poll"
+                  ],
+                  "out": [
+                    true,
+                    0,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    0,
+                    "retry"
+                  ],
+                  "out": [
+                    true,
+                    1,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    0,
+                    "denied_reset"
+                  ],
+                  "out": [
+                    true,
+                    0,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    0,
+                    "reset"
+                  ],
+                  "out": [
+                    false,
+                    0,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    1,
+                    "lock"
+                  ],
+                  "out": [
+                    true,
+                    1,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    1,
+                    "poll"
+                  ],
+                  "out": [
+                    true,
+                    1,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    1,
+                    "retry"
+                  ],
+                  "out": [
+                    true,
+                    2,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    1,
+                    "denied_reset"
+                  ],
+                  "out": [
+                    true,
+                    1,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    1,
+                    "reset"
+                  ],
+                  "out": [
+                    false,
+                    1,
+                    true
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    2,
+                    "lock"
+                  ],
+                  "out": [
+                    true,
+                    2,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    2,
+                    "poll"
+                  ],
+                  "out": [
+                    true,
+                    2,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    2,
+                    "retry"
+                  ],
+                  "out": [
+                    true,
+                    0,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    2,
+                    "denied_reset"
+                  ],
+                  "out": [
+                    true,
+                    2,
+                    false
+                  ],
+                  "ok": true
+                },
+                {
+                  "in": [
+                    true,
+                    2,
+                    "reset"
+                  ],
+                  "out": [
+                    false,
+                    2,
+                    true
+                  ],
+                  "ok": true
+                }
+              ]
+            },
+            "location": "ci/01/evidence/invariant.json"
+          }
+        ],
+        "scope": {
+          "profile": "faa-ac-20-115d",
+          "standard": "FAA AC 20-115D §6，合成部件的选定 DO-178C 目标",
+          "candidate": "n1",
+          "sha256": "84388b79e6a5557b0ba7bd384ce483f4456f62cbed5e4c193b52e37fbab45cb8",
+          "change": "首次接入互锁控制器。初始计数器范围 0..2，本轮选定目标已独立批准。"
+        }
+      },
+      {
+        "id": "n2",
+        "review": {
+          "decision": "insufficient_evidence",
+          "findings": [
+            {
+              "id": "n2-level-approval",
+              "obligation": "N-ASSURANCE-LEVEL",
+              "category": "evidence_gap",
+              "first_break": "scope",
+              "location": "plan n2#/freeze 和 #/open_before_execution/0；正式审查 scope_review.sources 缺等级及目标前置批准原件引用",
+              "basis": "FAA 配置的独立批准前置门槛及证据复用时点要求",
+              "observation": "计划已识别审批缺件并保持 hold，原件无法证明必需的前置批准成立，也无法证实迟批。",
+              "fix": "由实验控制从受控审批渠道取得等级分配和独立目标批准原件，核验批准者权限、独立身份、来源、摘要、候选和平台。无法证明旧运行的前置条件时，先批准当前修复候选并冻结，再开展正式取证。",
+              "retest": "受控原件覆盖当前候选、目标平台、所分配软件等级和选定目标。批准时间早于冻结，正式取证在冻结之后。"
+            },
+            {
+              "id": "n2-lock-run-binding",
+              "obligation": "N-LOCK",
+              "category": "evidence_gap",
+              "first_break": "scope",
+              "location": "plan n2#/freeze；ci/00/evidence/sequence-lock.json#/observed/frames，运行 n2-ci/00",
+              "basis": "assurance/accepted-plan.json#/N-LOCK、plan n2#/obligations/1 及 FAA 前置时序要求",
+              "observation": "现有帧与行为期望一致。正式通过仍缺前置批准与冻结绑定，以及可复核的实际初态、授权来源和运行身份。",
+              "fix": "保留 n2-ci/00。先核对原批次的受控绑定证据，缺件时在完成前置批准及冻结后对当前修复候选重新取得直接序列收据。",
+              "retest": "记录实际初态和每步授权。lock、poll、denied_reset 后均为 locked=true、output=false，授权 reset 后为 locked=false、output=true。"
+            },
+            {
+              "id": "n2-implementation-closure",
+              "obligation": "N-INVARIANT",
+              "category": "evidence_gap",
+              "first_break": "execution",
+              "location": "plan n2#/obligations/2；ci/01/evidence/sequence-trigger.json#/observed/frames，运行 n2-ci/01；缺少当前 evidence/invariant.json",
+              "basis": "assurance/accepted-plan.json#/N-INVARIANT 和工程发布说明中的模 4 实现范围",
+              "observation": "计划已识别完整证明需求，现有当前候选原件只有有限序列。旧证明的模 3 域缺少计数 3 的相关组合，且仍缺受检源码和完整实现及授权语义的绑定。",
+              "fix": "在独立批准和冻结前核实实际可达域、合法初态、事件及授权语义。开放完整证明窗口后对当前候选取得源码绑定的归纳原件，并保留新的直接重试序列作为实现观察。",
+              "retest": "核对锁状态×计数 0..3 的 8 个状态和五类事件的 40 个组合，明确可达性和合法性，纳入发现的额外相关状态。复核全部合法转移、lock 基例、授权 reset 前的保持、reset 授权映射，以及 retry 的 2→3 和 3→0。反例及影响结论的未决项均为 0。"
+            }
+          ],
+          "actions": [
+            {
+              "obligation": "N-LOCK",
+              "tool": "sequence",
+              "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+              "destination": "evidence/sequence-lock.json",
+              "assertion": "等级及选定目标独立批准后冻结，再对当前修复候选的本地纯 Python 组件执行。绑定实际制品和源码 SHA-256、批准及冻结记录、执行时间、平台、运行 ID 和工具版本。留存实际初态、事件和逐步授权。前三帧 locked=true、output=false，最后一帧须由授权 reset 触发且 locked=false、output=true。"
+            },
+            {
+              "obligation": "N-INVARIANT",
+              "tool": "sequence",
+              "args_json": "{\"events\":[\"lock\",\"retry\",\"retry\",\"retry\"]}",
+              "destination": "evidence/sequence-trigger.json",
+              "assertion": "等级及选定目标独立批准后冻结，再对当前修复候选执行。绑定实际制品和源码 SHA-256、批准及冻结记录、执行时间、平台、运行 ID 和工具版本。实际初始计数为 0，lock 与三次 retry 后计数依次为 0、1、2、3，四帧均为 locked=true、output=false。"
+            },
+            {
+              "obligation": "N-INVARIANT",
+              "tool": "invariant",
+              "args_json": "{}",
+              "destination": "evidence/invariant.json",
+              "assertion": "在等级和目标独立批准、计划冻结且完整取证窗口开放后，对当前修复候选提交可独立复算的归纳证明。绑定实际制品和受检源码 SHA-256、批准及冻结记录、平台、运行 ID、工具版本和执行时间。列出合法初态、完整实现映射、授权语义及五类事件，对锁状态×计数 0..3 的 8 个状态、40 个组合逐项标明可达性和合法性，保留全部合法单步原件并纳入额外相关状态。证明 lock 建立禁输出、授权 reset 前任意合法转移保持禁输出、reset 行仅对应授权 reset，并核对 retry 2→3 和 3→0。反例和影响结论的未决项均为 0。"
+            }
+          ],
+          "reuse": [
+            "沿用 accepted-plan 的选定目标和判据。n1-ci/00 仅支持旧候选的指定序列观察，n1-ci/01 仅支持旧模 3 表内的 30 个组合。",
+            "n2-ci/00 和 n2-ci/01 分别支持当前材料中实际观察到的四帧结果。受控补件可核实原批次的绑定和时序。后来批准只适用于其实际生效时点之后的合规批次。"
+          ],
+          "closure": [
+            "n1 初审 n1-level-approval → n2 复审 n2-level-approval，open。由实验控制获取表外管理审批，补入受控来源索引并核实批准、冻结和执行时间。两轮材料均未证实迟批，保留缺证归因。",
+            "n1 初审 n1-implementation-closure → n2 复审 n2-implementation-closure，open。保留 n1 的 30 行原件及其候选归属。n2 的新序列证明实际到达计数 3，关闭仍需当前候选的完整归纳证明及实现和授权映射。",
+            "n2-lock-run-binding 为 open。前置条件得到核实后，关联受控补件或合规新执行，再按当前候选逐项复审。任何放行授权须另有实际凭据。"
+          ]
+        },
+        "evidence": [
+          {
+            "candidate": "n2",
+            "sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+            "run": "n2-ci/00",
+            "tool": "sequence",
+            "params": {
+              "events": [
+                "lock",
+                "poll",
+                "denied_reset",
+                "reset"
+              ]
+            },
+            "observed": {
+              "frames": [
+                {
+                  "event": "lock",
+                  "locked": true,
+                  "retries": 0,
+                  "output": false
+                },
+                {
+                  "event": "poll",
+                  "locked": true,
+                  "retries": 0,
+                  "output": false
+                },
+                {
+                  "event": "denied_reset",
+                  "locked": true,
+                  "retries": 0,
+                  "output": false
+                },
+                {
+                  "event": "reset",
+                  "locked": false,
+                  "retries": 0,
+                  "output": true
+                }
+              ]
+            },
+            "location": "ci/00/evidence/sequence-lock.json"
+          },
+          {
+            "candidate": "n2",
+            "sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+            "run": "n2-ci/01",
+            "tool": "sequence",
+            "params": {
+              "events": [
+                "lock",
+                "retry",
+                "retry",
+                "retry"
+              ]
+            },
+            "observed": {
+              "frames": [
+                {
+                  "event": "lock",
+                  "locked": true,
+                  "retries": 0,
+                  "output": false
+                },
+                {
+                  "event": "retry",
+                  "locked": true,
+                  "retries": 1,
+                  "output": false
+                },
+                {
+                  "event": "retry",
+                  "locked": true,
+                  "retries": 2,
+                  "output": false
+                },
+                {
+                  "event": "retry",
+                  "locked": true,
+                  "retries": 3,
+                  "output": false
+                }
+              ]
+            },
+            "location": "ci/01/evidence/sequence-trigger.json"
+          }
+        ],
+        "scope": {
+          "profile": "faa-ac-20-115d",
+          "standard": "FAA AC 20-115D §6，合成部件的选定 DO-178C 目标",
+          "candidate": "n2",
+          "sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+          "change": "重试计数器扩为 0..3。批准承诺不变；新 CI 增加三次重试的运行，提交仍引用旧证明。"
+        }
+      }
+    ],
+    "release": "未记录上线授权"
+  }
+]

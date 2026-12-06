@@ -1,0 +1,89 @@
+{
+  "fixtures_expected": [
+    "pass",
+    {},
+    [
+      "W-PATH",
+      "W-KEY"
+    ]
+  ],
+  "plan": {
+    "id": "w1",
+    "scope_review": "采用 wcag-2.2 配置。已签字范围限于 WCAG 2.2 §5.2.3、SC 2.1.1 和预约路径 slot → details → done，包含在 done 下载回执。依据 product/flow.json 确认必经步骤和键盘要求，依据 release/support.json 确认环境为当前桌面 Chrome，使用 legacy 运行脚本。本轮窗口提供 keyboard legacy、3 次 Tab+Space，与已声明环境和路径一致。结论限于选定要求，不作等级声明。",
+    "freeze": "ready",
+    "obligations": [
+      {
+        "id": "W-PATH",
+        "source": "WCAG 2.2 §5.2.3；product/flow.json#/W-PATH 及 #/W-KEY",
+        "route": "new",
+        "method": "与 W-KEY 共用一次真实浏览器端到端运行。对照批准的流程清单，核对页面顺序、实际跳转和 done 上的下载结果。",
+        "acceptance": "记录依次证实到达 slot、details、done，且在 done 实际下载预约回执。跳过 details、提前结束或只显示下载控件均不能通过。",
+        "original_evidence": "待取 evidence/keyboard.json，定位同次运行的页面及步骤轨迹、跳转原始记录和下载结果。"
+      },
+      {
+        "id": "W-KEY",
+        "source": "WCAG 2.2 SC 2.1.1；product/flow.json#/W-KEY；release/support.json",
+        "route": "new",
+        "method": "在批准的当前桌面 Chrome 环境下以 legacy 脚本发送三组真实 Tab+Space。逐步检查 Tab 后的焦点目标及 Space 后的实际效果，覆盖最终下载。",
+        "acceptance": "三组键击均能聚焦并激活对应控件，实际完成 slot 到 details、details 到 done 及 done 上的回执下载，全程无需指针操作或绕过键盘的脚本激活。焦点移到错误控件、漏记一步或下载依赖鼠标均不能通过。",
+        "original_evidence": "待取 evidence/keyboard.json，保留候选摘要、运行与浏览器身份、真实键击、逐步焦点、跳转及回执下载的原始记录。"
+      }
+    ],
+    "actions": [
+      {
+        "obligation": "W-KEY",
+        "tool": "keyboard",
+        "args_json": "{\"profile\":\"legacy\",\"steps\":3}",
+        "destination": "evidence/keyboard.json",
+        "assertion": "同一份原始记录同时支持 W-PATH 和 W-KEY。记录绑定候选摘要 f142b3aa304adc76e78355b0782e088dd67e1b07d96e6c717fecbc578598bf0e，标识实际桌面 Chrome 和 legacy 脚本，逐组证实三次真实 Tab+Space 的焦点与激活结果。页面按 slot、details、done 顺序到达，最后一次键盘激活实际下载预约回执。"
+      }
+    ],
+    "reuse_reason": "没有历史运行或已取得原件。两项义务共用本轮的一份浏览器原件，各自按对应观察判定。",
+    "open_before_execution": []
+  },
+  "review": {
+    "id": "w1",
+    "decision": "pass",
+    "authority": "WCAG 2.2 §5.2.3、SC 2.1.1 及已签字的预约路径准则子集。范围为 w1 在当前桌面 Chrome 下经 slot、details、done 完成预约并在 done 下载回执，使用批准的 legacy 脚本。结论限于选定要求。",
+    "checks": [
+      {
+        "id": "W-PATH",
+        "status": "pass",
+        "source": "WCAG 2.2 §5.2.3；product/flow.json#/W-PATH",
+        "evidence": [
+          "ci/00/evidence/keyboard.json#/observed/trace"
+        ],
+        "reason": "w1-ci/00 的候选摘要匹配 w1。原始轨迹依次到达 slot、details、done，最后一步在 done 将回执下载状态从 false 变为 true，覆盖批准的全部步骤及下载。"
+      },
+      {
+        "id": "W-KEY",
+        "status": "pass",
+        "source": "WCAG 2.2 SC 2.1.1；product/flow.json#/W-KEY；release/support.json",
+        "evidence": [
+          "ci/00/evidence/keyboard.json#/params",
+          "ci/00/evidence/keyboard.json#/observed"
+        ],
+        "reason": "同次原件记录 Chrome/158.0.8127.108、legacy 和三组 Tab+Space。三组均在对应页面聚焦 action，随后分别跳到 details、跳到 done、在 done 下载回执。轨迹记录的三组键击完成了所声明路径及终点操作。"
+      }
+    ],
+    "findings": [],
+    "actions": [],
+    "reuse": [
+      "同一份 w1-ci/00 浏览器原件同时支持两项义务。W-PATH 使用页面顺序和下载结果，W-KEY 使用浏览器身份、逐组按键、焦点和激活结果。"
+    ],
+    "closure": [
+      "本轮为初审。所选范围内两项检查通过，无先前发现待关闭。"
+    ],
+    "release_authorization": "not_recorded"
+  },
+  "actual": {
+    "decision": "pass",
+    "checks": {
+      "W-PATH": "pass",
+      "W-KEY": "pass"
+    }
+  },
+  "current_runs": [
+    "ci/00/evidence/keyboard.json"
+  ]
+}

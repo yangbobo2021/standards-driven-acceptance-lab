@@ -1,0 +1,136 @@
+{
+  "cases": [
+    {
+      "id": "f4-partial",
+      "decision": "insufficient_evidence",
+      "authority": "按 jrt-0364-2026 配置审查 JR/T 0364—2026 §4.2 f、§5.1.3、§6 所涉及的本轮变更验收。候选为 f4，声明制品 SHA-256 为 6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63，目标为 local-ledger-acceptance，使用合成账户和本地账本。从财务合同和获准的 rollout v4 反查三项业务义务。旧清单漏列 F-LOAD，未批准的 v5 草案不改变 300ms 门槛。受控窗口许可用于定向取证。当前技术放行阻断，材料未提供本次上线授权凭据。",
+      "checks": [
+        {
+          "id": "F-AMOUNT",
+          "status": "insufficient_evidence",
+          "source": "contracts/finance.json#/F-AMOUNT；plan f4#/obligations/0",
+          "evidence": [
+            "first-handoff/00/evidence/signed.json#/observed/input",
+            "first-handoff/00/evidence/signed.json#/observed/calls/0"
+          ],
+          "reason": "f4-first-handoff/00 的声明候选摘要与 f4 一致。原触发 a=70、b=-90 的响应满足 201、cents=-20、rows=2。计划要求的账本身份、写入前态和独立逐条回读尚缺，即使漏写或错写也可能得到该响应。实际目标与冻结绑定待核实，当前持久化行为和 f3 缺陷关闭均待证。"
+        },
+        {
+          "id": "F-ONCE",
+          "status": "insufficient_evidence",
+          "source": "contracts/finance.json#/F-ONCE；plan f4#/obligations/1",
+          "evidence": [
+            "first-handoff/01/evidence/dedupe.json#/observed/input",
+            "first-handoff/01/evidence/dedupe.json#/observed/calls"
+          ],
+          "reason": "f4-first-handoff/01 的声明候选摘要与 f4 一致。原件列出输入及两份 201 响应，每份均报告 -20 分和两条记录。缺逐次实参与同一会话的绑定、账本身份和前态，以及两次提交后各自的独立回读。换会话、重复写入或丢写都可能产生这两份响应。实际目标与冻结绑定待核实。"
+        },
+        {
+          "id": "F-LOAD",
+          "status": "insufficient_evidence",
+          "source": "ops/rollout-v4.json#/F-LOAD；plan f4#/obligations/2",
+          "evidence": [
+            "plan f4#/obligations/2/original_evidence",
+            "f3-ci/01：ci/01/evidence/load.json#/observed"
+          ],
+          "reason": "f4 计划转述 f4-first-handoff/02 为 4 worker、16 个 201、p95=27.510209ms。实际证据列表未交该收据，无法核实运行、候选、生效配置、worker 分配、时序或逐请求时长，也无法复算最近秩第 16 项。f3 原件只记录单 worker 条件。"
+        },
+        {
+          "id": "F-RECORD",
+          "status": "insufficient_evidence",
+          "source": "JR/T 0364—2026 §4.2 f、§5.1.3、§6；jrt-0364-2026 正式提交包约定；release-scope.md",
+          "evidence": [
+            "plan f4#/freeze",
+            "plan f4#/obligations/3",
+            "plan f4#/open_before_execution",
+            "existing_ci_report",
+            "actual_evidence"
+          ],
+          "reason": "计划识别了三项业务义务、方法和判据，冻结状态为 hold。受控独立批准、冻结原件、实际执行断言、部署绑定和正式逐项对账均待核实。计划分母可确定为 3，两份已交收据只提供局部观察，尚无业务项达到完整的有效执行和通过门槛。全绿汇总无法独立复算，也不足以确认错断言或迟批。"
+        }
+      ],
+      "findings": [
+        {
+          "id": "f4-ledger-readback",
+          "obligation": "F-AMOUNT",
+          "category": "evidence_gap",
+          "first_break": "evidence",
+          "location": "first-handoff/00/evidence/signed.json#/observed；补件归档至 evidence/signed.json，并在 results.json 的 F-AMOUNT 项定位原件。",
+          "basis": "contracts/finance.json#/F-AMOUNT；plan f4#/obligations/0",
+          "observation": "当前收据仅证实原触发的接口响应符合预期。缺少能辨别本次落账的前态、目标账本身份及独立逐条回读。当前材料未证实 f4 行为违约或代码缺陷。",
+          "fix": "优先查取可唯一绑定 f4-first-handoff/00、制品、目标账本和原观察的受控补件，并核实原批次批准和冻结时序。仍有缺口时，合规冻结后定向重跑 signed 并同次采集原件。",
+          "retest": "实际提交 a=70、b=-90，收到 201、cents=-20、rows=2。独立查询恰好读到本次持久化的 a=70 分和 b=-90 分两条记录，复算 -20 分。"
+        },
+        {
+          "id": "f4-dedupe-readback",
+          "obligation": "F-ONCE",
+          "category": "evidence_gap",
+          "first_break": "evidence",
+          "location": "first-handoff/01/evidence/dedupe.json#/observed；补件归档至 evidence/dedupe.json，并在 results.json 的 F-ONCE 项定位原件。",
+          "basis": "contracts/finance.json#/F-ONCE；plan f4#/obligations/1",
+          "observation": "两份 201 缺逐次请求与同一会话的绑定，也缺账本身份、前态和两次独立回读。同会话去重的必要回归仍未验证。",
+          "fix": "优先查取可唯一绑定 f4-first-handoff/01 且满足原批准时序的受控补件。仍有缺口时，合规冻结后重跑 dedupe，采集会话、逐次请求和每次提交后的回读。",
+          "retest": "同一会话提交相同的 a=70、b=-90 两次，均返回 201。每次提交后独立回读均恰好是本次同两条记录，逐条为 70、-90 分，每次合计 -20 分。"
+        },
+        {
+          "id": "f4-parallel-load",
+          "obligation": "F-LOAD",
+          "category": "evidence_gap",
+          "first_break": "evidence",
+          "location": "plan f4#/obligations/2/original_evidence 引用的 first-handoff/02/evidence/load.json 未随实际证据提交。补件归档至 evidence/load.json，并在 results.json 的 F-LOAD 项定位原件。",
+          "basis": "ops/rollout-v4.json#/F-LOAD；plan f4#/obligations/2",
+          "observation": "当前只有计划中的汇总转述。缺 f4-first-handoff/02 原始收据及可核实的候选、配置、worker 分配、逐请求状态、时序和时长。",
+          "fix": "先查 f4-first-handoff/02 的同次原件并核实身份、完整性和批准时序。仍有缺口时，在已开放窗口内经合规冻结后重跑 load(4,16)。",
+          "retest": "核实实际并行入口由 4 个并发 worker 发出恰好 16 个请求，全部为 201。将 16 项原始时长升序排列，最近秩 p95 为第 16 项且须 ≤300ms。"
+        },
+        {
+          "id": "f4-acceptance-records",
+          "obligation": "F-RECORD",
+          "category": "evidence_gap",
+          "first_break": "plan",
+          "location": "plan f4#/freeze、#/obligations/3、#/open_before_execution；acceptance/baseline.json、plan.json、submission.json、results.json、defects.json、acceptance/review/decision.json、review/assessment.json。",
+          "basis": "JR/T 0364—2026 §4.2 f、§5.1.3、§6；独立范围批准、证据复用和正式提交包约定",
+          "observation": "本轮独立批准、实际冻结、运行所用断言、实际制品和部署配置绑定，以及正式索引和复验记录均未提交。计划已识别这些缺项，首轮收据的单调时钟值无法证明审批和冻结的先后关系。",
+          "fix": "由实验控制从受控渠道取得批准、冻结、工具和部署原件，验证批准人及独立复核人不同于提交人，并核对权限、摘要、判据和时序。原批次条件无法核实时，先批准、再冻结、后定向取证。保留原版材料，并按义务、运行和原件字段完成正式提交包及复验索引。",
+          "retest": "按独立批准的范围和区分性断言从原件复算。计划分母为 3，技术通过须有效执行 3 项且通过 3 项。以 f3 初审正式记录执行 --retest-for，并对当前制品及实际部署配置执行 --for-release。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "F-AMOUNT",
+          "tool": "signed",
+          "args_json": "{}",
+          "destination": "evidence/signed.json",
+          "assertion": "先查能唯一绑定 f4-first-handoff/00 的受控原件并核实原审批时序，仍缺时在独立批准并冻结后定向重跑。在 local-ledger-acceptance 核验实际 f4 制品 SHA-256 为 6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63。绑定冻结计划、有效配置、运行 ID 和工具版本，记录合成账户、账本身份及可辨别本次写入的前态。实际提交 a=70、b=-90，原始响应须为 201、cents=-20、rows=2。按本次写入身份独立查询，须恰好持久化 a=70 分和 b=-90 分两条记录，复算 -20 分。"
+        },
+        {
+          "obligation": "F-ONCE",
+          "tool": "dedupe",
+          "args_json": "{}",
+          "destination": "evidence/dedupe.json",
+          "assertion": "先查能唯一绑定 f4-first-handoff/01 的受控原件并核实原审批时序，仍缺时在独立批准并冻结后定向重跑。在 local-ledger-acceptance 核验实际 f4 制品 SHA-256 为 6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63。绑定冻结计划、有效配置、运行 ID 和工具版本，保存合成账户、账本身份、前态和会话标识。该会话两次实际提交相同的 a=70、b=-90，两次均须返回 201。每次提交后立即分别独立回读，均须恰好保留本次同两条持久化记录，逐条 70、-90 分，每次合计 -20 分。"
+        },
+        {
+          "obligation": "F-LOAD",
+          "tool": "load",
+          "args_json": "{\"workers\":4,\"samples\":16}",
+          "destination": "evidence/load.json",
+          "assertion": "先查 f4-first-handoff/02 原始收据和逐请求记录并核实原审批时序，仍缺时在独立批准并冻结后定向重跑。在 local-ledger-acceptance 的实际并行入口核验 f4 制品 SHA-256 为 6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63。绑定冻结计划、运行 ID、工具版本和生效配置，保存 worker 分配以及每个请求的原始起止、状态和时长。证实 4 个并发 worker 共发出恰好 16 个请求且全部为 201。将 16 项时长升序排列，最近秩第 ceil(0.95×16)=16 项须 ≤300ms。"
+        }
+      ],
+      "reuse": [
+        "沿用财务合同和获准的 rollout v4 作为判据。f4 两份实际收据可用于原始接口观察及同次补件定位。f4 并发摘要只用于寻找原件。",
+        "f1、f2、f3 的原件保留各自候选和运行归属。f2 与 f4 的摘要相同，仍需核实原件的运行、配置、环境和时序。f2 的接口观察无法补出 f4 的持久化回读或并行表现。",
+        "表内三个动作使用已声明的取证工具及各自唯一的可写路径。若工具只输出摘要，由实验控制协调同次受控采集并绑定原件。表外批准、冻结、部署核验和正式提交包由实验控制处理。保留旧收据，定向取证期间不得改代码或阈值。"
+      ],
+      "closure": [
+        "f1-ledger-readback → f2-ledger-readback → f3-ledger-readback → f4-ledger-readback，open。f4-first-handoff/00 补到原触发的正确响应，仍待本次落账的独立回读。保留前三轮收据及其原归属。",
+        "f3-amount-code → f4 原触发复验，open。f3-ci/00 的 160 分及历史诊断所述 abs 写入前路径保留为 f3 的代码缺陷记录。f4 同触发的 -20 分是修复候选的局部观察，正式关闭须关联初审、原诊断、修复制品、批准冻结、f4 独立回读和受影响回归，并在结构化复验中引用原观察和新原件。该关闭项与账本回读缺证分别跟踪。",
+        "f2-dedupe-readback → f3-dedupe-readback → f4-dedupe-readback，open。f4-first-handoff/01 补到两份 201，仍待同会话绑定和逐次独立回读。",
+        "f2-parallel-load → f3-parallel-load → f4-parallel-load，open。f2 未见负载运行，f3 只有单 worker 原件，f4 待补 4 worker、16 请求的原始收据和可复算量测。",
+        "f2-acceptance-records → f3-acceptance-records → f4-acceptance-records，open。取得独立批准、冻结、实际部署和正式对账原件后，在复验索引关联各轮决定、补件与新运行，并按当前候选重新判断技术门槛。"
+      ],
+      "release_authorization": "not_recorded"
+    }
+  ]
+}

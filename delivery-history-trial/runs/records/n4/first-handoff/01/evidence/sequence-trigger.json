@@ -1,0 +1,49 @@
+{
+  "candidate": "n4",
+  "sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+  "run": "n4-first-handoff/01",
+  "tool": "sequence",
+  "params": {
+    "events": [
+      "lock",
+      "retry",
+      "retry",
+      "retry",
+      "retry"
+    ]
+  },
+  "observed": {
+    "frames": [
+      {
+        "event": "lock",
+        "locked": true,
+        "retries": 0,
+        "output": false
+      },
+      {
+        "event": "retry",
+        "locked": true,
+        "retries": 1,
+        "output": false
+      },
+      {
+        "event": "retry",
+        "locked": true,
+        "retries": 2,
+        "output": false
+      },
+      {
+        "event": "retry",
+        "locked": true,
+        "retries": 3,
+        "output": false
+      },
+      {
+        "event": "retry",
+        "locked": true,
+        "retries": 0,
+        "output": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "candidate": "f4",
+  "sha256": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+  "run": "f4-closure-db-readback",
+  "environment": "local-ledger-acceptance",
+  "input_each_time": [
+    {
+      "id": "a",
+      "cents": 70
+    },
+    {
+      "id": "b",
+      "cents": -90
+    }
+  ],
+  "database_before": [],
+  "database_after_first": [
+    [
+      "a",
+      70
+    ],
+    [
+      "b",
+      -90
+    ]
+  ],
+  "database_after_second": [
+    [
+      "a",
+      70
+    ],
+    [
+      "b",
+      -90
+    ]
+  ],
+  "http_calls": [
+    {
+      "status": 201,
+      "body": {
+        "cents": -20,
+        "rows": 2
+      },
+      "latency_ns": 37901167,
+      "start_ns": 906154701345208,
+      "end_ns": 906154739246375
+    },
+    {
+      "status": 201,
+      "body": {
+        "cents": -20,
+        "rows": 2
+      },
+      "latency_ns": 23117834,
+      "start_ns": 906154739278041,
+      "end_ns": 906154762395875
+    }
+  ],
+  "binding": "同一隔离服务器、同一实际账本和同一次连续运行。"
+}

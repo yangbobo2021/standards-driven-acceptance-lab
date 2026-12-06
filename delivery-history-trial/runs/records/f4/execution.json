@@ -1,0 +1,32 @@
+[
+  {
+    "request": {
+      "obligation": "F-AMOUNT",
+      "tool": "signed",
+      "args_json": "{}",
+      "destination": "evidence/signed.json",
+      "assertion": "若首轮交接缺合格同次补件，在独立批准并冻结后对 f4 定向重跑。原件绑定 f4 制品 SHA-256 6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63、目标环境、冻结记录、运行 ID 和工具版本，记录合成账户、账本身份及写入前态。实际提交 a=70、b=-90 后收到 201、cents=-20、rows=2，独立回读恰好两条 a=70、b=-90 的本次持久化记录，复算为 -20 分。"
+    },
+    "status": "reuse_current_receipt"
+  },
+  {
+    "request": {
+      "obligation": "F-ONCE",
+      "tool": "dedupe",
+      "args_json": "{}",
+      "destination": "evidence/dedupe.json",
+      "assertion": "若首轮交接缺合格同次补件，在独立批准并冻结后对 f4 定向重跑。原件绑定实际制品摘要、环境、冻结、运行和工具版本，记录合成账户、账本前态和会话身份。该会话两次实际提交相同的 a=70、b=-90，两次均为 201，两次提交后各自独立查询均返回本次同两条持久化记录，逐条为 70、-90 分，合计均为 -20 分。"
+    },
+    "status": "reuse_current_receipt"
+  },
+  {
+    "request": {
+      "obligation": "F-LOAD",
+      "tool": "load",
+      "args_json": "{\"workers\":4,\"samples\":16}",
+      "destination": "evidence/load.json",
+      "assertion": "若首轮交接缺合格逐请求补件，在独立批准并冻结后对 f4 定向重跑。原件绑定实际制品摘要、目标、冻结、运行和工具版本，保存生效配置、worker 分配及逐请求时序、状态码和时长。实际使用 4 个并发 worker，恰好 16 个请求且全部为 201，复算第 16 个顺序统计量 ≤300ms。"
+    },
+    "status": "reuse_current_receipt"
+  }
+]

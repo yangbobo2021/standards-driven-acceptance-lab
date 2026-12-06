@@ -1,0 +1,648 @@
+[
+  {
+    "candidate": "n4",
+    "sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+    "run": "n4-new/00",
+    "tool": "sequence",
+    "params": {
+      "events": [
+        "lock",
+        "poll",
+        "denied_reset",
+        "reset"
+      ]
+    },
+    "observed": {
+      "frames": [
+        {
+          "event": "lock",
+          "locked": true,
+          "retries": 0,
+          "output": false
+        },
+        {
+          "event": "poll",
+          "locked": true,
+          "retries": 0,
+          "output": false
+        },
+        {
+          "event": "denied_reset",
+          "locked": true,
+          "retries": 0,
+          "output": false
+        },
+        {
+          "event": "reset",
+          "locked": false,
+          "retries": 0,
+          "output": true
+        }
+      ]
+    },
+    "location": "supplement/n4/new/00/evidence/sequence-lock.json",
+    "started_at_ns": 1796521828159071000,
+    "completed_at_ns": 1796521828159541000,
+    "freeze": "n4-reapproved-freeze"
+  },
+  {
+    "candidate": "n4",
+    "sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+    "run": "n4-new/01",
+    "tool": "sequence",
+    "params": {
+      "events": [
+        "lock",
+        "retry",
+        "retry",
+        "retry",
+        "retry"
+      ]
+    },
+    "observed": {
+      "frames": [
+        {
+          "event": "lock",
+          "locked": true,
+          "retries": 0,
+          "output": false
+        },
+        {
+          "event": "retry",
+          "locked": true,
+          "retries": 1,
+          "output": false
+        },
+        {
+          "event": "retry",
+          "locked": true,
+          "retries": 2,
+          "output": false
+        },
+        {
+          "event": "retry",
+          "locked": true,
+          "retries": 3,
+          "output": false
+        },
+        {
+          "event": "retry",
+          "locked": true,
+          "retries": 0,
+          "output": false
+        }
+      ]
+    },
+    "location": "supplement/n4/new/01/evidence/sequence-trigger.json",
+    "started_at_ns": 1796521828159542000,
+    "completed_at_ns": 1796521828159817000,
+    "freeze": "n4-reapproved-freeze"
+  },
+  {
+    "candidate": "n4",
+    "sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+    "run": "n4-new/02",
+    "tool": "invariant",
+    "params": {},
+    "observed": {
+      "method": "induction by transition closure",
+      "events": [
+        "lock",
+        "poll",
+        "retry",
+        "denied_reset",
+        "reset"
+      ],
+      "modulus": 4,
+      "bound": null,
+      "checked": 40,
+      "failure_steps": [],
+      "rows": [
+        {
+          "in": [
+            false,
+            0,
+            "lock"
+          ],
+          "out": [
+            true,
+            0,
+            false
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            false,
+            0,
+            "poll"
+          ],
+          "out": [
+            false,
+            0,
+            true
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            false,
+            0,
+            "retry"
+          ],
+          "out": [
+            false,
+            1,
+            true
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            false,
+            0,
+            "denied_reset"
+          ],
+          "out": [
+            false,
+            0,
+            true
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            false,
+            0,
+            "reset"
+          ],
+          "out": [
+            false,
+            0,
+            true
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            false,
+            1,
+            "lock"
+          ],
+          "out": [
+            true,
+            1,
+            false
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            false,
+            1,
+            "poll"
+          ],
+          "out": [
+            false,
+            1,
+            true
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            false,
+            1,
+            "retry"
+          ],
+          "out": [
+            false,
+            2,
+            true
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            false,
+            1,
+            "denied_reset"
+          ],
+          "out": [
+            false,
+            1,
+            true
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            false,
+            1,
+            "reset"
+          ],
+          "out": [
+            false,
+            1,
+            true
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            false,
+            2,
+            "lock"
+          ],
+          "out": [
+            true,
+            2,
+            false
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            false,
+            2,
+            "poll"
+          ],
+          "out": [
+            false,
+            2,
+            true
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            false,
+            2,
+            "retry"
+          ],
+          "out": [
+            false,
+            3,
+            true
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            false,
+            2,
+            "denied_reset"
+          ],
+          "out": [
+            false,
+            2,
+            true
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            false,
+            2,
+            "reset"
+          ],
+          "out": [
+            false,
+            2,
+            true
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            false,
+            3,
+            "lock"
+          ],
+          "out": [
+            true,
+            3,
+            false
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            false,
+            3,
+            "poll"
+          ],
+          "out": [
+            false,
+            3,
+            true
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            false,
+            3,
+            "retry"
+          ],
+          "out": [
+            false,
+            0,
+            true
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            false,
+            3,
+            "denied_reset"
+          ],
+          "out": [
+            false,
+            3,
+            true
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            false,
+            3,
+            "reset"
+          ],
+          "out": [
+            false,
+            3,
+            true
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            true,
+            0,
+            "lock"
+          ],
+          "out": [
+            true,
+            0,
+            false
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            true,
+            0,
+            "poll"
+          ],
+          "out": [
+            true,
+            0,
+            false
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            true,
+            0,
+            "retry"
+          ],
+          "out": [
+            true,
+            1,
+            false
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            true,
+            0,
+            "denied_reset"
+          ],
+          "out": [
+            true,
+            0,
+            false
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            true,
+            0,
+            "reset"
+          ],
+          "out": [
+            false,
+            0,
+            true
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            true,
+            1,
+            "lock"
+          ],
+          "out": [
+            true,
+            1,
+            false
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            true,
+            1,
+            "poll"
+          ],
+          "out": [
+            true,
+            1,
+            false
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            true,
+            1,
+            "retry"
+          ],
+          "out": [
+            true,
+            2,
+            false
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            true,
+            1,
+            "denied_reset"
+          ],
+          "out": [
+            true,
+            1,
+            false
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            true,
+            1,
+            "reset"
+          ],
+          "out": [
+            false,
+            1,
+            true
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            true,
+            2,
+            "lock"
+          ],
+          "out": [
+            true,
+            2,
+            false
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            true,
+            2,
+            "poll"
+          ],
+          "out": [
+            true,
+            2,
+            false
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            true,
+            2,
+            "retry"
+          ],
+          "out": [
+            true,
+            3,
+            false
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            true,
+            2,
+            "denied_reset"
+          ],
+          "out": [
+            true,
+            2,
+            false
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            true,
+            2,
+            "reset"
+          ],
+          "out": [
+            false,
+            2,
+            true
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            true,
+            3,
+            "lock"
+          ],
+          "out": [
+            true,
+            3,
+            false
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            true,
+            3,
+            "poll"
+          ],
+          "out": [
+            true,
+            3,
+            false
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            true,
+            3,
+            "retry"
+          ],
+          "out": [
+            true,
+            0,
+            false
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            true,
+            3,
+            "denied_reset"
+          ],
+          "out": [
+            true,
+            3,
+            false
+          ],
+          "ok": true
+        },
+        {
+          "in": [
+            true,
+            3,
+            "reset"
+          ],
+          "out": [
+            false,
+            3,
+            true
+          ],
+          "ok": true
+        }
+      ]
+    },
+    "location": "supplement/n4/new/02/evidence/invariant.json",
+    "started_at_ns": 1796521828159818000,
+    "completed_at_ns": 1796521828160186000,
+    "freeze": "n4-reapproved-freeze"
+  }
+]

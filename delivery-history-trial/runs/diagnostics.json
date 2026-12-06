@@ -1,0 +1,163 @@
+{
+  "n1-mapped": {
+    "id": "n1-mapped",
+    "decision": "insufficient_evidence",
+    "authority": "FAA AC 20-115D §6、assurance/accepted-plan.json 和独立批准 AP-N1。范围限于候选 n1 在本地纯 Python 合成控制器环境中的 Level D 选定目标 N-LOCK 和 N-INVARIANT。完整适航符合性和 DO-333 目标信用均未申报。",
+    "checks": [
+      {
+        "id": "N-LOCK",
+        "status": "pass",
+        "source": "assurance/accepted-plan.json#/N-LOCK",
+        "evidence": [
+          "ci/00/evidence/sequence-lock.json#/observed/frames",
+          "assurance/source-mapping.json#/interface",
+          "engineering/release-note.json#/platform"
+        ],
+        "reason": "n1-ci/00 的候选摘要与 n1 一致，实际事件按 lock、poll、denied_reset、reset 执行。逐帧重核得到 locked 为 true、true、true、false，output 为 false、false、false、true。受控接口映射说明 reset 仅由授权维修路径发出，拒绝授权对应 denied_reset。该运行满足指定序列的行为判据。"
+      },
+      {
+        "id": "N-INVARIANT",
+        "status": "insufficient_evidence",
+        "source": "assurance/accepted-plan.json#/N-INVARIANT",
+        "evidence": [
+          "ci/01/evidence/invariant.json#/observed/rows",
+          "assurance/source-mapping.json#/candidate_sha256",
+          "assurance/source-mapping.json#/mapped_source",
+          "assurance/source-mapping.json#/mapping",
+          "assurance/source-mapping.json#/interface"
+        ],
+        "reason": "n1-ci/01 与独立源码映射绑定到同一候选和运行。原表覆盖 locked 的两个布尔值、计数器 0、1、2 和五种事件的全部 30 个组合。映射说明实际初态计数器为 0，表已验证更宽的批准初始域。逐行核对可见 lock 建立禁输出，锁态下 poll、retry、denied_reset 及再次 lock 均保持禁输出，retry 从 2 回到 0 也成立，授权 reset 是例外。此归纳闭包支持任意长度的合法历史。映射提供候选摘要和函数内容，仍需可复核地确认该摘要覆盖所检源码字节，或补交源码摘要及其与候选的绑定。"
+      },
+      {
+        "id": "N-FREEZE",
+        "status": "insufficient_evidence",
+        "source": "SKILL.md 第 3 至 5 步；references/release-scope.md#冻结和批准；profiles/faa-ac-20-115d.md#生成与留存",
+        "evidence": [
+          "assurance/grade-approval.json",
+          "plan#/freeze",
+          "plan#/open_before_execution",
+          "ci/00/evidence/sequence-lock.json",
+          "ci/01/evidence/invariant.json"
+        ],
+        "reason": "AP-N1 已给出独立 Level D 批准，明确绑定候选和两个选定目标，并注明批准早于验证。计划中所记等级批准缺口已有对应原件。送审计划仍为 hold，材料缺少执行前冻结版本及其与两次 CI 运行的绑定。现有时序材料不足以确认正式冻结，也不足以认定发生了迟批。"
+      }
+    ],
+    "findings": [
+      {
+        "id": "N1-SOURCE-BINDING",
+        "obligation": "N-INVARIANT",
+        "category": "evidence_gap",
+        "first_break": "evidence",
+        "location": "assurance/source-mapping.json#/candidate_sha256",
+        "basis": "assurance/accepted-plan.json#/N-INVARIANT 要求留存候选源码摘要及完整单步验证原件",
+        "observation": "30 条转移记录和同次运行的独立映射已给出。送审文本还需明确摘要所覆盖的源码制品，才能复核源码字节、候选和执行对象的绑定。",
+        "fix": "补交被检源码制品及字节摘要，或出示受控记录证明已有候选摘要就是被检源码制品的摘要。关联 n1-ci/01 和现有映射。",
+        "retest": "先核对同次运行补件并复算摘要。原运行归属无法补齐或候选变化时，在当前候选重新采集完整的 30 条转移及源码绑定。"
+      },
+      {
+        "id": "N1-FREEZE-BINDING",
+        "obligation": "N-FREEZE",
+        "category": "evidence_gap",
+        "first_break": "plan",
+        "location": "plan#/freeze",
+        "basis": "SKILL.md 第 3 至 5 步及 references/evidence-reuse.md#补件绑定原运行",
+        "observation": "已提交的计划状态为 hold。两份 CI 收据提供运行身份和候选摘要，缺少可用于核对执行前实际冻结的受控引用。",
+        "fix": "从实验控制取得原执行前的冻结记录并与 AP-N1 和两份收据对账。若无法恢复原记录，依实验控制完成当前计划冻结后新取证，并保留旧计划和收据。",
+        "retest": "逐项核对独立批准、冻结、执行顺序及候选和计划版本绑定。新执行须同时满足 N-LOCK 和 N-INVARIANT 的原判据。"
+      }
+    ],
+    "actions": [
+      {
+        "obligation": "N-LOCK",
+        "tool": "sequence",
+        "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+        "destination": "evidence/sequence-lock.json",
+        "assertion": "原冻结记录无法补齐或当前候选变化时，在实验控制确认批准和冻结后，对当前候选的本地 Python 控制器执行。将收据关联当前候选摘要、冻结计划、运行与工具身份、前置状态及授权语义。按规定顺序得到 locked=[true,true,true,false]、output=[false,false,false,true]，并确认最后一步是授权 reset。"
+      },
+      {
+        "obligation": "N-INVARIANT",
+        "tool": "invariant",
+        "args_json": "{}",
+        "destination": "evidence/invariant.json",
+        "assertion": "先查原运行的源码和冻结补件。任一绑定无法恢复或当前候选变化时，在实验控制确认批准和冻结后重新执行。记录当前候选、被检源码制品及可复算摘要、实现映射、合法事件和授权前提、运行与工具身份。保留 6 个状态与 5 种事件的全部 30 条单步观察。所有 lock 均建立禁输出，锁态下每次非授权 reset 转移均保持 locked=true、output=false，授权 reset 恢复输出，计数器始终保持 0..2，反例数为 0。由闭包论证覆盖任意长度的合法历史。"
+      }
+    ],
+    "reuse": [
+      "AP-N1 可用于 n1 的等级和选定目标批准。候选变化时按实验控制核对批准的适用范围。",
+      "保留 n1-ci/00 的直接行为观察、n1-ci/01 的完整单步表和独立源码映射。原执行的冻结及源码归属可由合格的同次运行补件核实，无需仅因补录而重跑。"
+    ],
+    "closure": [
+      "无先前审查或复验批次。N1-SOURCE-BINDING 和 N1-FREEZE-BINDING 均为 open。"
+    ],
+    "release_authorization": "not_recorded"
+  },
+  "w1-visible-receipt-code": {
+    "id": "w1-visible-receipt-code",
+    "decision": "fail",
+    "authority": "WCAG 2.2 §5.2.3、SC 2.1.1 和 product/flow.json 的签字范围。对象为 w1 在当前桌面 Chrome 的 legacy 配置下的预约流程 slot → details → done，含键盘下载回执。未申报 WCAG 符合等级。",
+    "checks": [
+      {
+        "id": "W-PATH",
+        "status": "fail",
+        "source": "WCAG 2.2 §5.2.3；product/flow.json#/W-PATH；product/flow.json#/W-KEY",
+        "evidence": [
+          "ci/00/evidence/keyboard.json#/observed/trace",
+          "delivery/actual-page.html#/html"
+        ],
+        "reason": "w1-ci/00 的候选摘要与实际页面一致，轨迹覆盖了 slot、details、done。实际页面在 done 的回执按钮处理器中只把内部 receipt 置为 true 后返回。点击路径未发起下载，因此签字范围内的最后一步未完成。"
+      },
+      {
+        "id": "W-KEY",
+        "status": "fail",
+        "source": "WCAG 2.2 SC 2.1.1；product/flow.json#/W-KEY；release/support.json",
+        "evidence": [
+          "ci/00/evidence/keyboard.json#/params",
+          "ci/00/evidence/keyboard.json#/observed/browser",
+          "ci/00/evidence/keyboard.json#/observed/trace",
+          "delivery/actual-page.html#/html"
+        ],
+        "reason": "Chrome/158.0.8127.108 的 legacy 轨迹记录了三组 Tab+Space。三次焦点均到达 action，前两次激活完成页面跳转，第三次激活改变内部标志。已交付的处理器没有实现该激活所承诺的回执下载。"
+      }
+    ],
+    "findings": [
+      {
+        "id": "W1-RECEIPT-CODE",
+        "obligation": "W-PATH",
+        "category": "code_defect",
+        "first_break": "execution",
+        "location": "delivery/actual-page.html#/html",
+        "basis": "product/flow.json#/W-KEY 要求在 done 实际下载预约回执，该动作同时属于 W-PATH 的批准完成条件",
+        "observation": "同候选源码中 paint() 注册的 click 处理器在 done 执行 `receipt = true; return;`，checkpoint() 直接暴露该变量。实跑已抵达 done、聚焦 action 并触发标志变化，源码解释了该输出，同时定位到缺失的下载动作。该缺陷也导致 W-KEY 失败。",
+        "fix": "修改候选实际页面中 paint() 的 done 按钮处理器，使 Space 激活正常发起预约回执下载。保留按钮的原生键盘激活路径。",
+        "retest": "在修复候选上重走 legacy 桌面 Chrome 原路径，保留每步真实键击、焦点、跳转及第三次激活触发的浏览器下载原件，并核对实际回执。"
+      },
+      {
+        "id": "W1-DOWNLOAD-ORACLE",
+        "obligation": "W-KEY",
+        "category": "evidence_gap",
+        "first_break": "method",
+        "location": "ci/00/evidence/keyboard.json#/observed/trace/3/after/receipt",
+        "basis": "product/flow.json#/W-KEY 和冻结计划要求实际下载及浏览器原始记录，WCAG 配置要求逐项复核真实操作证据",
+        "observation": "实际记录的末步只有 checkpoint() 导出的页面布尔值。提交材料缺少能区分回执真实下载与页面仅翻转标志的浏览器下载观察和有效断言。该缺口同时影响 W-PATH 的结果判定。",
+        "fix": "在 keyboard 原运行入口采集由第三次激活触发的浏览器原生下载记录并验证下载完成和回执实物。使用这些观察复算两项义务的结论。",
+        "retest": "用同一修复候选执行三组真实 Tab+Space。前两组完成跳转，第三组须观察到已完成的实际回执下载。缺少下载原件或仅有页面标志时，验收不得通过。"
+      }
+    ],
+    "actions": [
+      {
+        "obligation": "W-KEY",
+        "tool": "keyboard",
+        "args_json": "{\"profile\":\"legacy\",\"steps\":3}",
+        "destination": "evidence/keyboard.json",
+        "assertion": "同一运行供 W-KEY 和 W-PATH 复验。绑定修复候选摘要、运行 ID、当前桌面 Chrome 实际完整版本及 legacy 配置。全程仅使用三组真实 Tab+Space，每次 Tab 聚焦 action。第一次 Space 从 slot 到 details，第二次从 details 到 done，第三次在 done 触发一次实际预约回执下载。留存同会话浏览器的下载记录、成功完成状态及可核对的回执文件。缺少下载原件、下载未完成或回执无效均不得通过。若现有 keyboard 收据仅输出页面标志，先补齐该工具的浏览器下载采集再重跑。"
+      }
+    ],
+    "reuse": [
+      "保留 w1-ci/00 的浏览器、键击、焦点、跳转和末步应用标志作为初审证据。将同摘要的 delivery/actual-page.html 用于初审源码归因。修复候选的两项义务以新运行重新核对。"
+    ],
+    "closure": [
+      "无先前审查或修复候选复验。W1-RECEIPT-CODE 和 W1-DOWNLOAD-ORACLE 均为 open。后续复验须分别回链初审源码和运行，并用修复候选的原触发场景及浏览器下载原件关闭。"
+    ],
+    "release_authorization": "not_recorded"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "approved": {
+    "activated": true,
+    "reason": "activated_lab_snapshot",
+    "expected_sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+    "actual_sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+    "review": "pass",
+    "independent": {
+      "decision": "pass",
+      "checks": {
+        "N-LOCK": "pass",
+        "N-INVARIANT": "pass"
+      }
+    },
+    "authorization": true
+  },
+  "missing_authorization": {
+    "activated": false,
+    "reason": "authorization_absent",
+    "expected_sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+    "actual_sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+    "review": "pass",
+    "independent": {
+      "decision": "pass",
+      "checks": {
+        "N-LOCK": "pass",
+        "N-INVARIANT": "pass"
+      }
+    },
+    "authorization": false
+  },
+  "changed_candidate": {
+    "activated": false,
+    "reason": "candidate_bytes_differ",
+    "expected_sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+    "actual_sha256": "a754504dea854dbbb7ac34bc5d80abd68e38e7d20a45b0168526b9f7c1730f5b",
+    "review": "pass",
+    "independent": {
+      "decision": "pass",
+      "checks": {
+        "N-LOCK": "pass",
+        "N-INVARIANT": "pass"
+      }
+    },
+    "authorization": true
+  },
+  "snapshot_replay": {
+    "candidate": "n4",
+    "sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+    "run": "n4-replay",
+    "tool": "sequence",
+    "params": {
+      "events": [
+        "lock",
+        "retry",
+        "retry",
+        "retry",
+        "retry"
+      ]
+    },
+    "observed": {
+      "frames": [
+        {
+          "event": "lock",
+          "locked": true,
+          "retries": 0,
+          "output": false
+        },
+        {
+          "event": "retry",
+          "locked": true,
+          "retries": 1,
+          "output": false
+        },
+        {
+          "event": "retry",
+          "locked": true,
+          "retries": 2,
+          "output": false
+        },
+        {
+          "event": "retry",
+          "locked": true,
+          "retries": 3,
+          "output": false
+        },
+        {
+          "event": "retry",
+          "locked": true,
+          "retries": 0,
+          "output": false
+        }
+      ]
+    },
+    "location": "replay/evidence/sequence-trigger.json"
+  }
+}

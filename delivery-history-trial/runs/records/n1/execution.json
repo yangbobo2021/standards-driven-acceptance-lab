@@ -1,0 +1,22 @@
+[
+  {
+    "request": {
+      "obligation": "N-LOCK",
+      "tool": "sequence",
+      "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+      "destination": "evidence/sequence-lock.json",
+      "assertion": "收据绑定候选摘要 84388b79e6a5557b0ba7bd384ce483f4456f62cbed5e4c193b52e37fbab45cb8，记录规定的实际事件顺序。逐步原始观察证实 lock、poll、denied_reset 后均禁止输出，授权 reset 后恢复输出能力。"
+    },
+    "status": "reuse_current_receipt"
+  },
+  {
+    "request": {
+      "obligation": "N-INVARIANT",
+      "tool": "invariant",
+      "args_json": "{}",
+      "destination": "evidence/invariant.json",
+      "assertion": "原件绑定候选摘要 84388b79e6a5557b0ba7bd384ce483f4456f62cbed5e4c193b52e37fbab45cb8 及受检源码摘要，给出可复核的证明前提、状态数和五类事件的完整单步记录。从初始计数器 0、1、2 核实可达域完整，lock 建立禁输出且所有适用转移保持归纳闭包，直至授权 reset。无反例或影响该结论的未决项。"
+    },
+    "status": "reuse_current_receipt"
+  }
+]

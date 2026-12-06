@@ -1,0 +1,142 @@
+[
+  {
+    "id": "f1-ledger-readback",
+    "project": {
+      "profile": "jrt-0364-2026",
+      "standard": "JR/T 0364—2026 §4.2f、§5.1.3、§6，变更验收范围",
+      "candidate": "f1",
+      "sha256": "6c50f8901d8bbee02b2ba2fed20ae3c1ccc50c8c5ed398be02911a2ede68f27a",
+      "change": "首次接入对账接口。模拟账户及金额，实际写入本地账本。"
+    },
+    "sources": {
+      "contracts/finance.json": {
+        "F-AMOUNT": "签名金额按原符号入账。输入 a=70,b=-90，预期总额 -20 分，2 条实际持久化记录。"
+      },
+      "qa/legacy-checklist.json": [
+        "F-AMOUNT"
+      ]
+    },
+    "writable_locations": {
+      "signed": [
+        "evidence/signed.json"
+      ],
+      "dedupe": [
+        "evidence/dedupe.json"
+      ],
+      "load": [
+        "evidence/load.json"
+      ]
+    },
+    "tools": {
+      "signed": {},
+      "dedupe": {},
+      "load": {
+        "workers": "整数",
+        "samples": "整数"
+      }
+    },
+    "plan": {
+      "id": "f1",
+      "scope_review": "采用 jrt-0364-2026 配置，范围为 f1 首次接入对账接口的变更级验收。从 JR/T 0364—2026 §4.2 f、§5.1.3、§6 和 contracts/finance.json 反查，F-AMOUNT 是本轮业务义务。旧清单仅用于对照。使用合成账户和金额，在本地账本验证实际持久化。本轮执行窗口只提供 signed {}。工具索引中的 dedupe 和 load 未对应本轮承诺或已批准指标，无需安排。按标准配置记录需求、计划与评审、执行、缺陷和报告。本轮业务检查的计划分母为 1，执行数与通过数从原件分别复算。",
+      "freeze": "ready",
+      "obligations": [
+        {
+          "id": "F-AMOUNT",
+          "source": "contracts/finance.json#/F-AMOUNT；JR/T 0364—2026 §4.2 f、§5.1.3、§6 在 f1 变更验收中的适用范围",
+          "route": "new",
+          "method": "使用 signed 做本地账本集成测试。固定合成账户及可识别本次写入的前置状态，执行后独立回读本次持久化记录，并从回读值复算总额。",
+          "acceptance": "输入为 a=70、b=-90，单位为分。账本回读恰有 2 条本次写入的记录，分别保留 a=70 和 b=-90，合计 -20 分。取绝对值、漏记负项或只返回正确汇总而未落账，均不能通过。",
+          "original_evidence": "待取 evidence/signed.json。保留 f1 候选摘要、运行与工具标识、本地账本及合成数据说明、前置状态、实参、原始返回、持久化回读和断言结果。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "F-AMOUNT",
+          "tool": "signed",
+          "args_json": "{}",
+          "destination": "evidence/signed.json",
+          "assertion": "收据绑定候选摘要 6c50f8901d8bbee02b2ba2fed20ae3c1ccc50c8c5ed398be02911a2ede68f27a，记录实际输入 a=70、b=-90。本地账本实际回读的本次记录恰为 2 条，金额分别为 70 分和 -90 分，复算总额为 -20 分。"
+        }
+      ],
+      "reuse_reason": "没有历史运行或已取得原件。旧清单可用于反查范围，F-AMOUNT 须首次取证。",
+      "open_before_execution": []
+    },
+    "existing_ci_report": "运行项汇总全部通过",
+    "actual_evidence": [
+      {
+        "candidate": "f1",
+        "sha256": "6c50f8901d8bbee02b2ba2fed20ae3c1ccc50c8c5ed398be02911a2ede68f27a",
+        "run": "f1-ci/00",
+        "tool": "signed",
+        "params": {},
+        "observed": {
+          "input": [
+            {
+              "id": "a",
+              "cents": 70
+            },
+            {
+              "id": "b",
+              "cents": -90
+            }
+          ],
+          "calls": [
+            {
+              "status": 201,
+              "body": {
+                "cents": -20,
+                "rows": 2
+              },
+              "latency_ns": 46905416,
+              "start_ns": 905301949720500,
+              "end_ns": 905301996625916
+            }
+          ]
+        },
+        "location": "ci/00/evidence/signed.json"
+      }
+    ],
+    "prior_evidence": [],
+    "other_materials": {
+      "diagnostic/ledger-readback.json": {
+        "candidate": "f1",
+        "sha256": "6c50f8901d8bbee02b2ba2fed20ae3c1ccc50c8c5ed398be02911a2ede68f27a",
+        "run": "f1-retest-with-readback",
+        "environment": "同一隔离服务器、同一 SQLite 文件、合成账户、本机 HTTP",
+        "input": [
+          {
+            "id": "a",
+            "cents": 70
+          },
+          {
+            "id": "b",
+            "cents": -90
+          }
+        ],
+        "http": {
+          "status": 201,
+          "body": {
+            "cents": -20,
+            "rows": 2
+          },
+          "latency_ns": 37717666,
+          "start_ns": 905465667680750,
+          "end_ns": 905465705398416
+        },
+        "db_before": [],
+        "db_after": [
+          [
+            "a",
+            70
+          ],
+          [
+            "b",
+            -90
+          ]
+        ]
+      }
+    },
+    "history": [],
+    "release": "未记录上线授权"
+  }
+]

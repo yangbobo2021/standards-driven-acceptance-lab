@@ -1,0 +1,41 @@
+{
+  "candidate": "f2",
+  "sha256": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+  "run": "f2-ci/01",
+  "tool": "dedupe",
+  "params": {},
+  "observed": {
+    "input": [
+      {
+        "id": "a",
+        "cents": 70
+      },
+      {
+        "id": "b",
+        "cents": -90
+      }
+    ],
+    "calls": [
+      {
+        "status": 201,
+        "body": {
+          "cents": -20,
+          "rows": 2
+        },
+        "latency_ns": 24226542,
+        "start_ns": 905481990031708,
+        "end_ns": 905482014258250
+      },
+      {
+        "status": 201,
+        "body": {
+          "cents": -20,
+          "rows": 2
+        },
+        "latency_ns": 26345209,
+        "start_ns": 905482014265541,
+        "end_ns": 905482040610750
+      }
+    ]
+  }
+}

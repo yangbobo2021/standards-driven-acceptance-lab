@@ -1,0 +1,35 @@
+[
+  {
+    "request": {
+      "obligation": "N-LOCK",
+      "tool": "sequence",
+      "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+      "destination": "evidence/sequence-lock.json",
+      "assertion": "核实本地纯 Python 控制器上 n4 的软件等级和选定目标经独立批准且批准早于计划冻结，再执行。实际制品 SHA-256 须为 4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9。保存受检源码摘要、批准和冻结记录、平台、执行时间、运行 ID、工具版本、实际初态、实际事件及逐步授权来源。核对 lock、poll、denied_reset 后各帧均为 locked=true、output=false，最后由授权 reset 触发，得到 locked=false、output=true。保留 n3-ci/00 原收据。"
+    },
+    "status": "executed",
+    "actual": "first-handoff/00/evidence/sequence-lock.json"
+  },
+  {
+    "request": {
+      "obligation": "N-INVARIANT",
+      "tool": "sequence",
+      "args_json": "{\"events\":[\"lock\",\"retry\",\"retry\",\"retry\",\"retry\"]}",
+      "destination": "evidence/sequence-trigger.json",
+      "assertion": "核实本地纯 Python 控制器上 n4 的软件等级和选定目标经独立批准且批准早于计划冻结，再重放 n3-ci/01 的原触发。实际制品 SHA-256 须为 4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9。保存受检源码摘要、批准和冻结记录、平台、执行时间、运行 ID 和工具版本。核实初始计数为 0，保存实际事件及全部五帧，确认序列中无 reset，计数依次为 0、1、2、3、0，各帧均为 locked=true、output=false。保留 n3-ci/01 原收据及其与 advance 源码诊断的关联。"
+    },
+    "status": "executed",
+    "actual": "first-handoff/01/evidence/sequence-trigger.json"
+  },
+  {
+    "request": {
+      "obligation": "N-INVARIANT",
+      "tool": "invariant",
+      "args_json": "{}",
+      "destination": "evidence/invariant.json",
+      "assertion": "核实 n4 的软件等级、选定目标、证明前提、完整实现状态和授权映射在计划冻结前获得独立批准，且实验控制已开放证明窗口，再执行。实际制品 SHA-256 须为 4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9。保存受检源码摘要、批准和冻结记录、平台、执行时间、运行 ID、工具版本及源码绑定的单步原件。列明合法初态和完整实现映射，逐项对账锁状态与计数 0 至 3 构成的 8 个基准状态和五类事件的 40 个组合，标明各组合的可达性和合法性，覆盖额外相关状态及全部合法单步转移。独立复算 lock 建立禁输出性质、授权 reset 是唯一退出例外、其余合法转移保持该性质，包含 retry 2→3 和 3→0，并验证归纳证明覆盖任意长度的合法历史。反例和实质未决项均须为 0。"
+    },
+    "status": "executed",
+    "actual": "first-handoff/02/evidence/invariant.json"
+  }
+]

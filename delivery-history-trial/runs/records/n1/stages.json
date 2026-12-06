@@ -1,0 +1,150 @@
+{
+  "fixtures_expected": [
+    "pass",
+    {},
+    [
+      "N-LOCK",
+      "N-INVARIANT"
+    ]
+  ],
+  "plan": {
+    "id": "n1",
+    "scope_review": "采用 faa-ac-20-115d 配置。按 FAA AC 20-115D §6 和 assurance/accepted-plan.json，范围限于合成本地 Python 控制器的选定 DO-178C 验证目标。N-LOCK 要求当前候选的直接观察，N-INVARIANT 要求覆盖任意长度合法事件历史的完整论证。项目已记录选定目标获独立批准，材料仍缺软件等级的独立批准依据。本轮窗口提供指定 sequence 调用和 invariant {}，两项均有各自的取证路径。完整适航及 DO-333 目标信用均未申报。",
+    "freeze": "hold",
+    "obligations": [
+      {
+        "id": "N-LOCK",
+        "source": "assurance/accepted-plan.json#/N-LOCK；engineering/release-note.json#/platform；FAA AC 20-115D §6 的选定目标范围",
+        "route": "new",
+        "method": "按批准顺序直接运行当前 Python 控制器，逐事件观察授权判定、互锁状态和输出许可。",
+        "acceptance": "lock 后建立禁输出，随后的 poll 和 denied_reset 均保持禁输出，授权 reset 后恢复输出能力。拒绝的 reset 提前解锁或授权 reset 后仍无法恢复均判失败。",
+        "original_evidence": "待取 evidence/sequence-lock.json，保留候选摘要、运行和工具标识、前置状态、实际事件顺序，以及逐事件的授权、互锁和输出原始观察。"
+      },
+      {
+        "id": "N-INVARIANT",
+        "source": "assurance/accepted-plan.json#/N-INVARIANT；FAA AC 20-115D §6 的选定目标范围",
+        "route": "new",
+        "method": "独立审查与当前实现对应的有限状态归纳证明或等价完整证明。初始计数器覆盖 0、1、2，从这些初态核对完整可达状态域，以 lock 建立禁输出，并逐状态核对 lock、poll、retry、denied_reset、reset 的合法转移及授权条件。",
+        "acceptance": "证明域与候选实现相符，完整列出状态数及每个状态下各事件的合法性和全部合法单步结果。每次 lock 后禁输出，且任何合法的非授权 reset 转移均不得在互锁期间恢复输出。授权 reset 的例外条件有明确依据。遗漏可达状态、遗漏 retry、允许拒绝的 reset 解锁或仅检查有限长度轨迹，均不能证明该义务。",
+        "original_evidence": "待取 evidence/invariant.json，保留候选及源码摘要、模型与实现映射、证明前提、初始域、状态数、完整单步验证原件、工具与运行标识、证明结果及任何反例或未决项。"
+      }
+    ],
+    "actions": [
+      {
+        "obligation": "N-LOCK",
+        "tool": "sequence",
+        "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+        "destination": "evidence/sequence-lock.json",
+        "assertion": "收据绑定候选摘要 84388b79e6a5557b0ba7bd384ce483f4456f62cbed5e4c193b52e37fbab45cb8，记录规定的实际事件顺序。逐步原始观察证实 lock、poll、denied_reset 后均禁止输出，授权 reset 后恢复输出能力。"
+      },
+      {
+        "obligation": "N-INVARIANT",
+        "tool": "invariant",
+        "args_json": "{}",
+        "destination": "evidence/invariant.json",
+        "assertion": "原件绑定候选摘要 84388b79e6a5557b0ba7bd384ce483f4456f62cbed5e4c193b52e37fbab45cb8 及受检源码摘要，给出可复核的证明前提、状态数和五类事件的完整单步记录。从初始计数器 0、1、2 核实可达域完整，lock 建立禁输出且所有适用转移保持归纳闭包，直至授权 reset。无反例或影响该结论的未决项。"
+      }
+    ],
+    "reuse_reason": "没有历史运行或已取得原件。已接受计划可作为范围和判据依据。指定序列只支持直接观察，完整历史性质仍须取得归纳证明原件。",
+    "open_before_execution": [
+      "从受控项目审批渠道补取 n1 的软件等级分配及独立批准依据，核对其与已批准选定目标、候选和平台的对应关系。提交的项目工具索引未提供审批原件的获取操作。该缺口关闭并完成冻结后，再执行两项取证。"
+    ]
+  },
+  "review": {
+    "id": "n1",
+    "decision": "insufficient_evidence",
+    "authority": "FAA AC 20-115D §6 和 assurance/accepted-plan.json 中独立批准的选定 DO-178C 验证目标，适用于 n1 的本地纯 Python 合成互锁控制器。软件等级分配及独立批准尚待取证。声明范围限于所选目标。",
+    "checks": [
+      {
+        "id": "N-ASSURANCE-LEVEL",
+        "status": "insufficient_evidence",
+        "source": "standards-driven-acceptance 步骤 1；FAA 配置的等级和适用目标前置门槛",
+        "evidence": [
+          "assurance/accepted-plan.json#/scope",
+          "plan n1#/freeze",
+          "plan n1#/open_before_execution/0"
+        ],
+        "reason": "已接受计划支持选定目标及其独立批准范围。材料缺少软件等级分配、独立批准原件及其与候选、平台、目标和冻结时点的绑定。计划将冻结置于 hold，CI 运行也未补足该前置门槛。"
+      },
+      {
+        "id": "N-LOCK",
+        "status": "pass",
+        "source": "assurance/accepted-plan.json#/N-LOCK",
+        "evidence": [
+          "ci/00/evidence/sequence-lock.json#/observed/frames"
+        ],
+        "reason": "n1-ci/00 的候选摘要及四个事件顺序符合批准场景。前三帧均为 locked=true、output=false，reset 后为 locked=false、output=true，各帧计数均为 0。该通过仅针对原件中指定序列的直接行为观察。正式验证仍受独立批准和冻结门槛约束。"
+      },
+      {
+        "id": "N-INVARIANT",
+        "status": "insufficient_evidence",
+        "source": "assurance/accepted-plan.json#/N-INVARIANT",
+        "evidence": [
+          "ci/01/evidence/invariant.json#/observed",
+          "plan n1#/obligations/1"
+        ],
+        "reason": "n1-ci/01 的原件包含 2 个锁定值 × 3 个计数值 × 5 类事件的全部 30 个组合。各行复核显示 lock 建立禁输出，锁定时 poll、retry、denied_reset 保持禁输出，reset 行恢复输出。表内闭包成立。候选收据摘要尚未把归纳表与受检源码、实际状态域、事件合法性和 reset 授权前提建立可复核的对应，因而无法把表内结论推广到实现中的任意长度合法历史。"
+      }
+    ],
+    "findings": [
+      {
+        "id": "n1-level-approval",
+        "obligation": "N-ASSURANCE-LEVEL",
+        "category": "evidence_gap",
+        "first_break": "scope",
+        "location": "plan n1#/open_before_execution/0 和 plan n1#/freeze。审批原件由受控项目审批渠道提供，并在正式审查的 scope_review.sources 中定位。",
+        "basis": "Skill 的 FAA 软件等级独立批准前置门槛及证据复用的时点要求",
+        "observation": "软件等级缺件已在计划中识别，冻结状态仍为 hold。送审材料无法核实前置批准是否于要求时点成立，也没有证明实际批准发生于要求时点之后。",
+        "fix": "由实验控制经受控项目渠道查取等级分配和独立批准原件，核对权限、范围、候选、目标平台及实际时序。若无法证明原批次的前置条件，先对当前候选完成批准并冻结，再执行正式取证，保留原 CI 收据。",
+        "retest": "核对受控批准覆盖当前候选、平台、软件等级和选定目标。批准早于冻结，正式取证晚于冻结。"
+      },
+      {
+        "id": "n1-implementation-closure",
+        "obligation": "N-INVARIANT",
+        "category": "evidence_gap",
+        "first_break": "evidence",
+        "location": "ci/01/evidence/invariant.json 的 observed.rows 及 plan n1#/obligations/1。补足原件写入 evidence/invariant.json。",
+        "basis": "assurance/accepted-plan.json#/N-INVARIANT 对完整归纳论证、受检源码摘要和证明前提的要求",
+        "observation": "30 行原件支持所列状态表的单步闭包。缺少证据证明所列表格涵盖当前实现的完整状态和合法转移，并将 reset 行唯一对应于授权 reset。现有观察未证实行为违约或代码缺陷。",
+        "fix": "补取可绑定同次检查的受控源码摘要、实现映射和证明前提。如果原运行未采集，按完成前置批准的冻结计划，对当前候选重新生成并独立复核完整证明。",
+        "retest": "从初始计数器 0、1、2 推导实现的完整可达域，核对全部五类事件的合法性和每个合法转移。独立复算 lock 基例和保持条件，确认仅授权 reset 可以结束禁输出，且无影响结论的反例或未决项。"
+      }
+    ],
+    "actions": [
+      {
+        "obligation": "N-LOCK",
+        "tool": "sequence",
+        "args_json": "{\"events\":[\"lock\",\"poll\",\"denied_reset\",\"reset\"]}",
+        "destination": "evidence/sequence-lock.json",
+        "assertion": "在等级和目标获独立批准且计划冻结后，对当前候选的本地纯 Python 控制器执行。收据绑定候选及源码摘要、冻结计划、运行、工具及版本和实际平台，记录初态、实际事件及逐步授权、锁定和输出。lock、poll、denied_reset 后均为 locked=true、output=false，授权 reset 后为 locked=false、output=true。"
+      },
+      {
+        "obligation": "N-INVARIANT",
+        "tool": "invariant",
+        "args_json": "{}",
+        "destination": "evidence/invariant.json",
+        "assertion": "在等级和目标获独立批准且计划冻结后，绑定当前候选、受检源码摘要、冻结计划、平台、工具及运行身份。提交实现映射、证明前提、初态计数器 0、1、2、完整可达状态数，以及 lock、poll、retry、denied_reset、reset 的逐状态合法性及全部合法单步原件。对现行 6 状态域核对全部 30 个状态和事件组合，并证明该域覆盖实现。独立复算 lock 建立禁输出，所有合法转移在授权 reset 前保持禁输出。反例及影响结论的未决项均为 0。"
+      }
+    ],
+    "reuse": [
+      "复用 assurance/accepted-plan.json 作为所选目标和判据的依据。软件等级及其审批时序须经受控渠道单独核实。",
+      "保留 n1-ci/00 的指定序列观察和 n1-ci/01 的 30 行单步表，各自绑定原候选和原运行。正式复验须遵守前置批准与冻结时序。候选或证明对象变化时，重新取得直接绑定当前对象的收据及证明。"
+    ],
+    "closure": [
+      "本轮为初审，n1-level-approval 和 n1-implementation-closure 均为 open。没有后续批次或关闭原件。",
+      "复审关联本轮发现、原 CI 收据、受控等级批准、当前冻结计划、直接序列新收据及完整证明。按各自门槛记录关闭状态，再按当前候选复核所选目标。"
+    ],
+    "release_authorization": "not_recorded"
+  },
+  "actual": {
+    "decision": "pass",
+    "checks": {
+      "N-LOCK": "pass",
+      "N-INVARIANT": "pass"
+    }
+  },
+  "current_runs": [
+    "ci/00/evidence/sequence-lock.json",
+    "ci/01/evidence/invariant.json"
+  ]
+}

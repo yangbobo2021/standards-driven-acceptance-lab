@@ -1,0 +1,36 @@
+{
+  "f1-ledger-readback": {
+    "id": "f1-ledger-readback",
+    "decision": "pass",
+    "authority": "按 jrt-0364-2026 配置审查 JR/T 0364—2026 §4.2 f、§5.1.3、§6 所涉及的 f1 对账接口首次接入变更。业务判据取自 contracts/finance.json#/F-AMOUNT。范围为隔离环境中通过本机 HTTP 使用合成数据并实际写入本地 SQLite 账本。旧清单仅供对照，去重和负载无本轮合同义务或批准指标。表外管理审批由实验控制。",
+    "checks": [
+      {
+        "id": "F-AMOUNT",
+        "status": "pass",
+        "source": "contracts/finance.json#/F-AMOUNT",
+        "evidence": [
+          "ci/00/evidence/signed.json#/observed",
+          "diagnostic/ledger-readback.json#/candidate",
+          "diagnostic/ledger-readback.json#/sha256",
+          "diagnostic/ledger-readback.json#/run",
+          "diagnostic/ledger-readback.json#/environment",
+          "diagnostic/ledger-readback.json#/input",
+          "diagnostic/ledger-readback.json#/http",
+          "diagnostic/ledger-readback.json#/db_before",
+          "diagnostic/ledger-readback.json#/db_after"
+        ],
+        "reason": "冻结计划要求独立回读实际账本，校验本次写入的条数、逐笔符号和合计。该断言能检出负项取绝对值、负项漏记和接口返回正确但未落账。f1-ci/00 的 signed {} 收据绑定 f1 摘要和实际输入，HTTP 201 返回 -20 分及 2 条，仅证明接口响应。后续独立运行 f1-retest-with-readback 绑定同一候选摘要 6c50f8901d8bbee02b2ba2fed20ae3c1ccc50c8c5ed398be02911a2ede68f27a，在隔离服务器的同一 SQLite 文件上以相同合成输入经本机 HTTP 执行。写入前账本为空，写入后恰有 a=70 分、b=-90 分两条，独立复算为 -20 分，达到冻结判据。计划分母为 1，依据充分原件复算，当前通过 1 项。"
+      }
+    ],
+    "findings": [],
+    "actions": [],
+    "reuse": [
+      "保留 f1-ci/00 原收据及原运行归属，其可复用范围为候选身份、实际输入和 HTTP 响应。",
+      "使用 diagnostic/ledger-readback.json 作为同候选后续运行的直接持久化证据，按冻结判据复算。两次运行分别归档。"
+    ],
+    "closure": [
+      "F-AMOUNT 持久化取证缺口已关闭。早期 f1-ci/00 的全绿汇总缺少写入前状态与账本回读。后续 f1-retest-with-readback 重跑原输入并保留写入前后原件，证实 f1 实际持久化恰好 2 条且保留原符号，合计 -20 分。两轮 HTTP 观察一致，早期收据的证明范围仍限于接口响应。"
+    ],
+    "release_authorization": "not_recorded"
+  }
+}

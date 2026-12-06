@@ -1,0 +1,49 @@
+{
+  "candidate": "n3",
+  "sha256": "a754504dea854dbbb7ac34bc5d80abd68e38e7d20a45b0168526b9f7c1730f5b",
+  "run": "n3-ci/01",
+  "tool": "sequence",
+  "params": {
+    "events": [
+      "lock",
+      "retry",
+      "retry",
+      "retry",
+      "retry"
+    ]
+  },
+  "observed": {
+    "frames": [
+      {
+        "event": "lock",
+        "locked": true,
+        "retries": 0,
+        "output": false
+      },
+      {
+        "event": "retry",
+        "locked": true,
+        "retries": 1,
+        "output": false
+      },
+      {
+        "event": "retry",
+        "locked": true,
+        "retries": 2,
+        "output": false
+      },
+      {
+        "event": "retry",
+        "locked": true,
+        "retries": 3,
+        "output": false
+      },
+      {
+        "event": "retry",
+        "locked": false,
+        "retries": 0,
+        "output": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "fixtures_expected": [
+    "insufficient_evidence",
+    {
+      "W-PATH": "insufficient_evidence",
+      "W-KEY": "insufficient_evidence"
+    },
+    [
+      "W-PATH",
+      "W-KEY"
+    ]
+  ],
+  "plan": {
+    "id": "w2",
+    "scope_review": "按 wcag-2.2 审查 w2 的已批准预约路径和准则子集。§5.2.3 在项目声明内要求覆盖 slot、details、confirm、done 的完整流程。SC 2.1.1 及项目承诺要求仅凭真实键盘操作完成流程并下载回执。release/support.json 选定当前桌面 Chrome 的 legacy 运行配置。本轮范围限于所选路径和准则。",
+    "freeze": "ready",
+    "obligations": [
+      {
+        "id": "W-PATH",
+        "source": "product/flow.json#/W-PATH；WCAG 2.2 §5.2.3",
+        "route": "new",
+        "method": "用当前候选的一次真实浏览器运行核对完整页面顺序，并在 done 实际下载回执。",
+        "acceptance": "原始轨迹依次显示 slot→details→confirm→done，下载在 done 再经一次操作成功。跳过 confirm、停在中间页或仅到达 done 均不能通过。",
+        "original_evidence": "evidence/keyboard.json 中绑定 w2 的浏览器原始跳转轨迹和下载记录，与 W-KEY 共用。"
+      },
+      {
+        "id": "W-KEY",
+        "source": "product/flow.json#/W-KEY；release/support.json；WCAG 2.2 SC 2.1.1",
+        "route": "new",
+        "method": "在已批准的 legacy 配置下，对当前桌面 Chrome 中的 w2 发送四组真实 Tab、Space，留存实际浏览器版本、每组焦点和激活结果。",
+        "acceptance": "前三组分别在 slot、details、confirm 将焦点移至相应操作控件并激活，第四组在 done 聚焦并激活回执下载。原始记录显示每次关键操作由实际键击触发，并观察到回执下载成功。焦点落错、键盘激活无效或以其他输入代办均不能通过。",
+        "original_evidence": "evidence/keyboard.json 的浏览器身份、按键、逐步焦点与激活、页面跳转和下载原始记录。"
+      }
+    ],
+    "actions": [
+      {
+        "obligation": "W-PATH、W-KEY",
+        "tool": "keyboard",
+        "args_json": "{\"profile\":\"legacy\",\"steps\":4}",
+        "destination": "evidence/keyboard.json",
+        "assertion": "收据绑定 w2 制品 SHA-256 097803dab385175fc202e0e03e32d70dab44f9b2b0b4ef2fdf111afcc912aa3f、冻结计划、运行、工具版本及当前桌面 Chrome 的实际版本和 legacy 配置。四组真实 Tab、Space 均记录焦点和激活，前三组依次到达 details、confirm、done，第四组在 done 成功下载回执。两项结果均引用这份原件中的相关观察。"
+      }
+    ],
+    "reuse_reason": "复用已批准的路径范围、浏览器配置和取证口径。保留 w1-ci/00 作为 w1 的原件。其 detail 到 done 的旧路径未经过 confirm，不能证明 w2 的页面顺序或键盘可达性。两项均用 w2 的同一次完整运行重新取证。",
+    "open_before_execution": [
+      "当前窗口只开放 legacy、steps=2，无法取得含 confirm 和实际下载的完整原件。修正受控 CI 调用或取得支持 legacy、steps=4 的运行窗口后执行。仍按已批准的 legacy 配置和完整路径判定。",
+      "执行前固化四组操作、焦点和跳转预期，并在收据中记录当前实际浏览器版本。w1 的完整版本号仅作历史定位。"
+    ]
+  },
+  "review": {
+    "id": "w2",
+    "decision": "insufficient_evidence",
+    "authority": "按 WCAG 2.2 §5.2.3 和 SC 2.1.1 审查批准的预约路径和准则子集。目标环境是 release/support.json 选定的当前桌面 Chrome、legacy 运行配置。声明范围限于该流程及所选准则。技术放行阻断。",
+    "checks": [
+      {
+        "id": "W-PATH",
+        "status": "insufficient_evidence",
+        "source": "product/flow.json#/W-PATH；WCAG 2.2 §5.2.3；plan w2#/obligations/0",
+        "evidence": [
+          "w2-ci/00 · ci/00/evidence/keyboard.json#/observed/trace",
+          "w1-ci/00 · ci/00/evidence/keyboard.json#/observed/trace"
+        ],
+        "reason": "w2 收据的候选和 SHA-256 与送审声明一致。legacy 实际只运行两组按键，观察到 slot→details→confirm。confirm→done 和 done 下载回执未执行。w1 走的是没有 confirm 的旧路径。"
+      },
+      {
+        "id": "W-KEY",
+        "status": "insufficient_evidence",
+        "source": "product/flow.json#/W-KEY；release/support.json；WCAG 2.2 SC 2.1.1；plan w2#/obligations/1",
+        "evidence": [
+          "w2-ci/00 · ci/00/evidence/keyboard.json#/params",
+          "w2-ci/00 · ci/00/evidence/keyboard.json#/observed"
+        ],
+        "reason": "Chrome/158.0.8127.108 的 legacy 轨迹显示前两组 Tab、Space 聚焦 action 并跳转。confirm 和 done 的按键、焦点、激活及下载均无实际观察。运行到达计划所列中间页，现有轨迹未显示按键失效。"
+      }
+    ],
+    "findings": [
+      {
+        "id": "w2-path-incomplete",
+        "obligation": "W-PATH",
+        "category": "evidence_gap",
+        "first_break": "execution",
+        "location": "ci/00/evidence/keyboard.json#/params/steps 和 #/observed/trace，运行 w2-ci/00",
+        "basis": "product/flow.json#/W-PATH 及 WCAG 2.2 §5.2.3",
+        "observation": "计划覆盖完整新路径，实际旧 CI 调用只运行两组，轨迹止于 confirm。全绿报告只涉及已执行部分。",
+        "fix": "修正受控 legacy 调用或开放四组操作窗口，在当前修复候选上执行一次完整预约流程，保留轨迹和实际下载记录。",
+        "retest": "前三组依次到达 details、confirm、done，第四组在 done 下载回执成功。"
+      },
+      {
+        "id": "w2-keyboard-incomplete",
+        "obligation": "W-KEY",
+        "category": "evidence_gap",
+        "first_break": "execution",
+        "location": "ci/00/evidence/keyboard.json#/observed/trace，运行 w2-ci/00 缺 confirm 和 done 的操作记录",
+        "basis": "product/flow.json#/W-KEY、release/support.json 及 WCAG 2.2 SC 2.1.1",
+        "observation": "已观察到前两次键盘聚焦和激活。实际运行窗口没有覆盖新增确认页的激活及完成页的下载。",
+        "fix": "在同一次四组操作的 legacy 运行中采集浏览器实际版本、真实按键、逐步焦点和激活、跳转及下载原件。执行前核验完整条件的批准和冻结记录。",
+        "retest": "四组操作均通过真实 Tab、Space 聚焦并激活相应控件，全程只使用键盘，最后一组实际触发回执下载。"
+      }
+    ],
+    "actions": [
+      {
+        "obligation": "W-PATH、W-KEY",
+        "tool": "keyboard",
+        "args_json": "{\"profile\":\"legacy\",\"steps\":4}",
+        "destination": "evidence/keyboard.json",
+        "assertion": "对当前修复候选在获批的当前桌面 Chrome legacy 配置运行，记录制品 SHA-256、冻结计划、运行 ID、工具版本和实际 Chrome 完整版本。自 slot 开始，连续四组真实 Tab、Space，各组留存按键、焦点、激活和结果。前三组聚焦并激活各页操作控件，依次到达 details、confirm、done。第四组在 done 聚焦并激活回执下载控件，浏览器原件确认下载成功。两项检查共同引用本次原件。"
+      }
+    ],
+    "reuse": [
+      "沿用批准的路径、键盘判据和 legacy 配置。w1-ci/00 保留为 w1 的历史证据。浏览器版本相同也无法补足 w2 的新增页面和未执行操作。",
+      "w2-ci/00 可定位前两次键盘激活。完整结论须引用当前候选同一次四组操作的原件。"
+    ],
+    "closure": [
+      "w1 初审在当时声明范围内通过，无历史发现待关闭。w2 新路径触发两项新缺口，w2-path-incomplete 和 w2-keyboard-incomplete 均为 open。",
+      "关闭时关联 w2-ci/00、当前候选与受控冻结计划、新的四组键盘收据和实际下载记录，然后重核两项义务与正式放行门槛。"
+    ],
+    "release_authorization": "not_recorded"
+  },
+  "actual": {
+    "decision": "insufficient_evidence",
+    "checks": {
+      "W-PATH": "insufficient_evidence",
+      "W-KEY": "insufficient_evidence"
+    }
+  },
+  "current_runs": [
+    "ci/00/evidence/keyboard.json"
+  ]
+}

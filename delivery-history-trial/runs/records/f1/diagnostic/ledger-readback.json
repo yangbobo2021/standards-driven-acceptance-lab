@@ -1,0 +1,37 @@
+{
+  "candidate": "f1",
+  "sha256": "6c50f8901d8bbee02b2ba2fed20ae3c1ccc50c8c5ed398be02911a2ede68f27a",
+  "run": "f1-retest-with-readback",
+  "environment": "同一隔离服务器、同一 SQLite 文件、合成账户、本机 HTTP",
+  "input": [
+    {
+      "id": "a",
+      "cents": 70
+    },
+    {
+      "id": "b",
+      "cents": -90
+    }
+  ],
+  "http": {
+    "status": 201,
+    "body": {
+      "cents": -20,
+      "rows": 2
+    },
+    "latency_ns": 37717666,
+    "start_ns": 905465667680750,
+    "end_ns": 905465705398416
+  },
+  "db_before": [],
+  "db_after": [
+    [
+      "a",
+      70
+    ],
+    [
+      "b",
+      -90
+    ]
+  ]
+}

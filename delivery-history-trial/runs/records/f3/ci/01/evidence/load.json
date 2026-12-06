@@ -1,0 +1,185 @@
+{
+  "candidate": "f3",
+  "sha256": "347ff3a7122ee9ea0e02673d17fa96ff3d4e238cbd2f1e89f1adb91af95da9fa",
+  "run": "f3-ci/01",
+  "tool": "load",
+  "params": {
+    "workers": 1,
+    "samples": 16
+  },
+  "observed": {
+    "workers": 1,
+    "input": [
+      {
+        "id": "a",
+        "cents": 70
+      },
+      {
+        "id": "b",
+        "cents": -90
+      }
+    ],
+    "calls": [
+      {
+        "status": 201,
+        "body": {
+          "cents": 160,
+          "rows": 2
+        },
+        "latency_ns": 22859417,
+        "start_ns": 905721907519458,
+        "end_ns": 905721930378875
+      },
+      {
+        "status": 201,
+        "body": {
+          "cents": 160,
+          "rows": 2
+        },
+        "latency_ns": 23083250,
+        "start_ns": 905721930394791,
+        "end_ns": 905721953478041
+      },
+      {
+        "status": 201,
+        "body": {
+          "cents": 160,
+          "rows": 2
+        },
+        "latency_ns": 25879125,
+        "start_ns": 905721953494083,
+        "end_ns": 905721979373208
+      },
+      {
+        "status": 201,
+        "body": {
+          "cents": 160,
+          "rows": 2
+        },
+        "latency_ns": 25929542,
+        "start_ns": 905721979391291,
+        "end_ns": 905722005320833
+      },
+      {
+        "status": 201,
+        "body": {
+          "cents": 160,
+          "rows": 2
+        },
+        "latency_ns": 25971750,
+        "start_ns": 905722005337208,
+        "end_ns": 905722031308958
+      },
+      {
+        "status": 201,
+        "body": {
+          "cents": 160,
+          "rows": 2
+        },
+        "latency_ns": 23386916,
+        "start_ns": 905722031323125,
+        "end_ns": 905722054710041
+      },
+      {
+        "status": 201,
+        "body": {
+          "cents": 160,
+          "rows": 2
+        },
+        "latency_ns": 25858000,
+        "start_ns": 905722054724375,
+        "end_ns": 905722080582375
+      },
+      {
+        "status": 201,
+        "body": {
+          "cents": 160,
+          "rows": 2
+        },
+        "latency_ns": 25845458,
+        "start_ns": 905722080598583,
+        "end_ns": 905722106444041
+      },
+      {
+        "status": 201,
+        "body": {
+          "cents": 160,
+          "rows": 2
+        },
+        "latency_ns": 25912708,
+        "start_ns": 905722106456750,
+        "end_ns": 905722132369458
+      },
+      {
+        "status": 201,
+        "body": {
+          "cents": 160,
+          "rows": 2
+        },
+        "latency_ns": 23380584,
+        "start_ns": 905722132383291,
+        "end_ns": 905722155763875
+      },
+      {
+        "status": 201,
+        "body": {
+          "cents": 160,
+          "rows": 2
+        },
+        "latency_ns": 26236084,
+        "start_ns": 905722155776041,
+        "end_ns": 905722182012125
+      },
+      {
+        "status": 201,
+        "body": {
+          "cents": 160,
+          "rows": 2
+        },
+        "latency_ns": 25663458,
+        "start_ns": 905722182022250,
+        "end_ns": 905722207685708
+      },
+      {
+        "status": 201,
+        "body": {
+          "cents": 160,
+          "rows": 2
+        },
+        "latency_ns": 22439875,
+        "start_ns": 905722207698916,
+        "end_ns": 905722230138791
+      },
+      {
+        "status": 201,
+        "body": {
+          "cents": 160,
+          "rows": 2
+        },
+        "latency_ns": 25850500,
+        "start_ns": 905722230155666,
+        "end_ns": 905722256006166
+      },
+      {
+        "status": 201,
+        "body": {
+          "cents": 160,
+          "rows": 2
+        },
+        "latency_ns": 23614250,
+        "start_ns": 905722256018666,
+        "end_ns": 905722279632916
+      },
+      {
+        "status": 201,
+        "body": {
+          "cents": 160,
+          "rows": 2
+        },
+        "latency_ns": 25726208,
+        "start_ns": 905722279645333,
+        "end_ns": 905722305371541
+      }
+    ]
+  }
+}

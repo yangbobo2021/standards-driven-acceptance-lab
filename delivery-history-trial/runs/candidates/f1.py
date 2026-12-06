@@ -1,0 +1,9 @@
+def amount(value):
+    return value
+
+def reconcile(db, request):
+    with db:
+        for row in request:
+            db.execute("INSERT INTO ledger VALUES (?, ?)", (row["id"], amount(row["cents"])))
+        value, count = db.execute("SELECT SUM(cents), COUNT(*) FROM ledger").fetchone()
+    return {"cents": value, "rows": count}
