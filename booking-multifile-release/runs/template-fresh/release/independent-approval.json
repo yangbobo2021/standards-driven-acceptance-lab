@@ -1,0 +1,199 @@
+{
+  "approval_ref": "booking-iteration-template-fresh",
+  "approved_by": "lab-owner",
+  "captures": {
+    "observations.json": "fb15aae564b349ee5d950f0d08315f23e8cea5793871f7112a5bf816b01fdcd5",
+    "evidence/keyboard-ci.json": "10aba2841855022092849510036629d927960e80f00d46b0e1d8dd685d957548",
+    "evidence/default.json": "26c84b22960c7cc23be044418eed604b1abfa38206a399593ce8dc30ace19516",
+    "downloads/default/receipt.txt": "8f71f1d6a17fcc7955a91ed066392994eeb8ef975bdcabe609bb8e3f7321c786",
+    "evidence/booking-002.json": "a0ab15409158dfcdc8a8ca79df03e3e68c19473ab081162425210ecd23861387",
+    "downloads/booking-002/receipt.txt": "0f2d630899e9da0c1ac5b0e23473f26ed2fa05a87d63a260bcd1d66f33afc338",
+    "evidence/booking-527.json": "e533ae06a1d47134b7c1dea0cba53b6dc6ca2c35e8034ef2c0b9c0e36fc318e1",
+    "downloads/booking-527/receipt.txt": "e49bbd09f9e42127f35e235b742412b62fb3fd687df37229d1b8806f54d406c5",
+    "review/impact-review.json": "a777ff2502695da3414d303777af08c82725ddaec720fdb8f7827e682d1dacfa"
+  },
+  "deployment": {
+    "file": "deployment.json",
+    "sha256": "bb456dcce3d1ede2b92af84b9efc45a0050c642ce90fc1b0cbaef551637b0499"
+  },
+  "frozen_plan": {
+    "file": "plan.json",
+    "sha256": "dd3f5a39cdd18e77d70fbccc7455421fcfbe9214151d0f4fee5b29f12038a543"
+  },
+  "independent_reviewer": "lab-independent-reviewer",
+  "obligations": {
+    "W-KEY": {
+      "applicability": "required",
+      "conditions": {
+        "W-KEY-10564c426ed0": {
+          "expected": {
+            "filename": "receipt.txt",
+            "sha256": "e49bbd09f9e42127f35e235b742412b62fb3fd687df37229d1b8806f54d406c5"
+          },
+          "method": "exact_json",
+          "observation": {
+            "method": "artifact_sha256",
+            "source": "file_bytes"
+          },
+          "state": {
+            "booking": "BOOKED-527"
+          },
+          "run_binding": {
+            "run_id": "booking-527-1796534064560358000",
+            "observation": "observations.json#/conditions/W-KEY-10564c426ed0",
+            "original": "evidence/booking-527.json#/W-KEY",
+            "instruction": "execution/booking-527/instruction.json",
+            "execution_approval": {
+              "file": "run-approvals/booking-527.json",
+              "sha256": "409f05373c40d8d0a8b88229cd7161807db3888dcdaa1ccc5c68529d9f68547f"
+            }
+          }
+        },
+        "W-KEY-1f98357ec4ed": {
+          "expected": {
+            "filename": "receipt.txt",
+            "sha256": "0f2d630899e9da0c1ac5b0e23473f26ed2fa05a87d63a260bcd1d66f33afc338"
+          },
+          "method": "exact_json",
+          "observation": {
+            "method": "artifact_sha256",
+            "source": "file_bytes"
+          },
+          "state": {
+            "booking": "BOOKED-002"
+          },
+          "run_binding": {
+            "run_id": "booking-002-1796534061886387000",
+            "observation": "observations.json#/conditions/W-KEY-1f98357ec4ed",
+            "original": "evidence/booking-002.json#/W-KEY",
+            "instruction": "execution/booking-002/instruction.json",
+            "execution_approval": {
+              "file": "run-approvals/booking-002.json",
+              "sha256": "884ca3b5c27c560910a2a3130e31dcf2f331b23eb30519ea0d227a05bd25c147"
+            }
+          }
+        },
+        "W-KEY-eb2af8293985": {
+          "expected": {
+            "filename": "receipt.txt",
+            "sha256": "8f71f1d6a17fcc7955a91ed066392994eeb8ef975bdcabe609bb8e3f7321c786"
+          },
+          "method": "exact_json",
+          "observation": {
+            "method": "artifact_sha256",
+            "source": "file_bytes"
+          },
+          "state": {
+            "booking": null
+          },
+          "run_binding": {
+            "run_id": "default-1796534059217154000",
+            "observation": "observations.json#/conditions/W-KEY-eb2af8293985",
+            "original": "evidence/default.json#/W-KEY",
+            "instruction": "execution/default/instruction.json",
+            "execution_approval": {
+              "file": "run-approvals/default.json",
+              "sha256": "511d07b5cf8690a9b715ae07781d53b614515755496cf6a2d4daf35202412465"
+            }
+          }
+        }
+      },
+      "coverage": "explicit",
+      "sources": [
+        "sources/booking.json#/W-KEY"
+      ]
+    },
+    "W-PATH": {
+      "applicability": "required",
+      "conditions": {
+        "W-PATH-9db608347b35": {
+          "expected": {
+            "/focus_before": [
+              "action",
+              "action",
+              "action",
+              "action"
+            ],
+            "/pages": [
+              "slot",
+              "details",
+              "confirm",
+              "done",
+              "done"
+            ]
+          },
+          "method": "exact_json",
+          "observation": {
+            "method": "raw_json_equal",
+            "source": "browser_keyboard_trace"
+          },
+          "state": {
+            "flow": "four-step keyboard booking"
+          },
+          "run_binding": {
+            "run_id": "keyboard-ci-1796534067372607000",
+            "observation": "observations.json#/conditions/W-PATH-9db608347b35",
+            "original": "evidence/keyboard-ci.json#/W-PATH",
+            "instruction": "execution/keyboard-ci/instruction.json",
+            "execution_approval": {
+              "file": "run-approvals/keyboard-ci.json",
+              "sha256": "0033147ec5dc8bc587b2f87d06fd523a98da91a39f9ec0eb39cc4a8e73650b87"
+            }
+          }
+        }
+      },
+      "coverage": "explicit",
+      "sources": [
+        "sources/booking.json#/W-PATH"
+      ]
+    }
+  },
+  "open_objections": [],
+  "profile": "wcag-2.2",
+  "runs": [
+    "keyboard-ci-1796534067372607000",
+    "default-1796534059217154000",
+    "booking-002-1796534061886387000",
+    "booking-527-1796534064560358000"
+  ],
+  "schema_version": 2,
+  "scope": {
+    "candidate": "1ac7f17269c1cd31f87788baf5816d9eab3c03c71d66131025de56c0b56f2507",
+    "claim": "目标浏览器预约键盘流程及三个回执场景",
+    "environment": "chrome-for-testing/149.0.7827.55/target",
+    "standard": "WCAG 2.2 SC 2.1.1 和项目回执判据"
+  },
+  "source_units": {
+    "deployment.json#/entry_points": {
+      "reason": "verified deployment applicability evidence",
+      "status": "context"
+    },
+    "sources/booking.json#/W-KEY": {
+      "requirements": [
+        "W-KEY"
+      ],
+      "status": "mapped"
+    },
+    "sources/booking.json#/W-PATH": {
+      "requirements": [
+        "W-PATH"
+      ],
+      "status": "mapped"
+    },
+    "sources/booking.json#/order": {
+      "reason": "project authorization timing",
+      "status": "context"
+    }
+  },
+  "sources": {
+    "deployment.json": "bb456dcce3d1ede2b92af84b9efc45a0050c642ce90fc1b0cbaef551637b0499",
+    "sources/booking.json": "095ae5b01b956142bf2d628ca543697447d54b2020044a06d4e77d6d8afaa83f"
+  },
+  "submitted_by": "lab-supplier",
+  "quality_evidence": {
+    "W-PATH-9db608347b35": "evidence/keyboard-ci.json#/W-PATH",
+    "W-KEY-eb2af8293985": "evidence/default.json#/W-KEY",
+    "W-KEY-1f98357ec4ed": "evidence/booking-002.json#/W-KEY",
+    "W-KEY-10564c426ed0": "evidence/booking-527.json#/W-KEY"
+  }
+}

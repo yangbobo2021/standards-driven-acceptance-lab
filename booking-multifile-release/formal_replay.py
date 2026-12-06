@@ -12,7 +12,7 @@ sys.path.insert(0, str(OLD.parent))
 from multifile import APPROVAL, DEP_PATH, experiment, read, release_gate, verify_evidence, write
 
 
-REVISION = "74c9ff77c93bfb216430dc8b6c9e4b14c79a5e71"
+REVISION = "cf71827ab5b2b3435fd67e5c9f7a660dd29b1225"
 REMEDIABLE = ("missing-list", "incomplete-list")
 EXPECTED = {"baseline": None, "template-only": None, "template-fresh": None,
             "script-changed": "keyboard dependencies changed: shared/steps.js",

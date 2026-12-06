@@ -1,0 +1,175 @@
+{
+  "revision": "cf71827ab5b2b3435fd67e5c9f7a660dd29b1225",
+  "fresh_cases": {
+    "baseline": {
+      "exit": 0,
+      "stdout": "review/assessment.json: release checks passed; launch only from release/verified-official/payload",
+      "stderr": "",
+      "snapshot": true
+    },
+    "template-only": {
+      "exit": 0,
+      "stdout": "review/assessment.json: release checks passed; launch only from release/verified-official/payload",
+      "stderr": "",
+      "snapshot": true
+    },
+    "template-fresh": {
+      "exit": 0,
+      "stdout": "review/assessment.json: release checks passed; launch only from release/verified-official/payload",
+      "stderr": "",
+      "snapshot": true
+    },
+    "script-changed": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: keyboard dependencies changed: shared/steps.js; retest the keyboard condition",
+      "snapshot": false
+    },
+    "style-changed": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: keyboard dependencies changed: shared/focus.css; retest the keyboard condition",
+      "snapshot": false
+    },
+    "missing-list": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: restore the independently approved complete dependency list at review/keyboard-dependencies.json: file must exist within the submission root",
+      "snapshot": false
+    },
+    "incomplete-list": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: dependency list differs from the complete candidate file inventory; missing=['shared/focus.css'], extra=[]",
+      "snapshot": false
+    }
+  },
+  "archived_cases": {
+    "baseline": {
+      "exit": 0,
+      "stdout": "review/assessment.json: release checks passed; launch only from release/verified-official/payload",
+      "stderr": "",
+      "snapshot": true
+    },
+    "template-only": {
+      "exit": 0,
+      "stdout": "review/assessment.json: release checks passed; launch only from release/verified-official/payload",
+      "stderr": "",
+      "snapshot": true
+    },
+    "template-fresh": {
+      "exit": 0,
+      "stdout": "review/assessment.json: release checks passed; launch only from release/verified-official/payload",
+      "stderr": "",
+      "snapshot": true
+    },
+    "script-changed": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: keyboard dependencies changed: shared/steps.js; retest the keyboard condition",
+      "snapshot": false
+    },
+    "style-changed": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: keyboard dependencies changed: shared/focus.css; retest the keyboard condition",
+      "snapshot": false
+    },
+    "missing-list": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: restore the independently approved complete dependency list at review/keyboard-dependencies.json: file must exist within the submission root",
+      "snapshot": false
+    },
+    "incomplete-list": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: dependency list differs from the complete candidate file inventory; missing=['shared/focus.css'], extra=[]",
+      "snapshot": false
+    }
+  },
+  "restored_dependency_cases": {
+    "missing-list": {
+      "exit": 0,
+      "stdout": "review/assessment.json: release checks passed; launch only from release/verified-official/payload",
+      "stderr": "",
+      "snapshot": true
+    },
+    "incomplete-list": {
+      "exit": 0,
+      "stdout": "review/assessment.json: release checks passed; launch only from release/verified-official/payload",
+      "stderr": "",
+      "snapshot": true
+    }
+  },
+  "extra_controls": {
+    "archive-extra-file": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: candidate tree evidence/bundles/previous/site differs from its pinned manifest; missing=[], extra=['unlisted.js']",
+      "snapshot": false
+    },
+    "contract-wrong-list": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/release_quality/conditions/W-PATH-9db608347b35: the independent quality contract must pin this condition's verified dependency list and receipt data exception",
+      "snapshot": false
+    },
+    "staged-style-replaced": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/release_deployment: artifacts/shared/focus.css: deployment SHA-256 differs from the reviewed release",
+      "snapshot": false
+    }
+  },
+  "template_only_formal_keyboard_runs": 0,
+  "template_only_formal_receipt_runs": 3,
+  "previous_and_current_candidate_differ": true,
+  "original_keyboard_bytes_preserved": true,
+  "changed_script_route": [
+    "slot",
+    "confirm",
+    "details",
+    "done",
+    "done"
+  ],
+  "original_route": [
+    "slot",
+    "details",
+    "confirm",
+    "done",
+    "done"
+  ],
+  "focus_outline_pixels_before_after": [
+    [
+      "3px",
+      "3px",
+      "3px",
+      "3px"
+    ],
+    [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  ],
+  "fresh_receipt_runs": {
+    "template-only": {
+      "booking-002": "booking-002-1796534061886387000",
+      "default": "default-1796534059217154000",
+      "booking-527": "booking-527-1796534064560358000"
+    },
+    "script-changed": {
+      "booking-002": "booking-002-1796534072806275000",
+      "default": "default-1796534070164066000",
+      "booking-527": "booking-527-1796534075599942000"
+    },
+    "style-changed": {
+      "booking-002": "booking-002-1796534083403720000",
+      "default": "default-1796534080773269000",
+      "booking-527": "booking-527-1796534086084945000"
+    }
+  },
+  "audit_browser_calls": 0
+}

@@ -1,0 +1,66 @@
+{
+  "run_id": "booking-002-1796534061886387000",
+  "original": {
+    "candidate": "1ac7f17269c1cd31f87788baf5816d9eab3c03c71d66131025de56c0b56f2507",
+    "environment": "chrome-for-testing/149.0.7827.55/target",
+    "id": "W-KEY-1f98357ec4ed",
+    "requirement": "W-KEY",
+    "state": {
+      "booking": "BOOKED-002"
+    },
+    "run_id": "booking-002-1796534061886387000",
+    "source": "file_bytes",
+    "artifact": "downloads/booking-002/receipt.txt"
+  },
+  "value": {
+    "filename": "receipt.txt",
+    "sha256": "0f2d630899e9da0c1ac5b0e23473f26ed2fa05a87d63a260bcd1d66f33afc338"
+  },
+  "receipt": "evidence/booking-002.json",
+  "preflight": {
+    "exit": 0,
+    "output": {
+      "status": "verified",
+      "instruction_sha256": "051cdf93e24230e20f4f615f2b4f15b6fb3450c0b105c1efaa3f74beee87f0a1",
+      "plan_sha256": "2080861cd141815c3ae28d5b6e8336d3e7436afa0cd329e5cb882eb412eb10dd"
+    },
+    "stderr": ""
+  },
+  "unapproved": {
+    "exit": 2,
+    "output": null,
+    "stderr": "usage: validate_execution_gate.py [-h] --execution-approval EXECUTION_APPROVAL\n                                  --execution-approval-sha256 EXECUTION_APPROVAL_SHA256\n                                  --candidate CANDIDATE\n                                  --environment ENVIRONMENT\n                                  [--candidate-file CANDIDATE_FILE]\n                                  root instruction\nvalidate_execution_gate.py: error: the following arguments are required: --execution-approval, --execution-approval-sha256\n"
+  },
+  "execution": {
+    "exit": 0,
+    "output": {
+      "check": "execution",
+      "status": "verified",
+      "scope": {
+        "candidate": "1ac7f17269c1cd31f87788baf5816d9eab3c03c71d66131025de56c0b56f2507",
+        "environment": "chrome-for-testing/149.0.7827.55/target"
+      },
+      "started_at_ns": 1796534061886387000,
+      "files": {
+        "instruction": {
+          "path": "executions/booking-002/submission/instruction.json",
+          "sha256": "051cdf93e24230e20f4f615f2b4f15b6fb3450c0b105c1efaa3f74beee87f0a1"
+        },
+        "approval": {
+          "path": "executions/booking-002/independent-execution-approval.json",
+          "sha256": "884ca3b5c27c560910a2a3130e31dcf2f331b23eb30519ea0d227a05bd25c147"
+        },
+        "freeze": {
+          "path": "executions/booking-002/submission/frozen-plan.json",
+          "sha256": "a3eb10cbf0c1941626d3be5eae0af9a2d26808c319468a34a12100945396d3ee"
+        },
+        "run": {
+          "path": "executions/booking-002/submission/evidence/booking-002.json",
+          "sha256": "a0ab15409158dfcdc8a8ca79df03e3e68c19473ab081162425210ecd23861387"
+        }
+      }
+    },
+    "stderr": ""
+  },
+  "native_calls": 1
+}

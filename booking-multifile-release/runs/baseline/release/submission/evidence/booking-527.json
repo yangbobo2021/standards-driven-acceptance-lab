@@ -1,0 +1,159 @@
+{
+  "candidate": "1a28cf0b9c2d5cf262d0c6a4f7b94daab1e050b5046cf825a10d15356a2d1293",
+  "environment": "chrome-for-testing/149.0.7827.55/target",
+  "started_at_ns": 1796534056401773000,
+  "execution_gate": {
+    "kind": "formal_retest",
+    "instruction_sha256": "683d4d5a38cd097a18ed013057b172e42b2d9af813332536f46b79ccd9c63d62",
+    "approval_sha256": "d9f7befb478bc82fbb3cc4656c15a82fb33c67204bb900a2acca9a61a0778925",
+    "frozen_plan_sha256": "5f763640ce15f34ab5ee6dfa40713d96eb2cd4e7ca0db39024f7c4140e0f96d9",
+    "scope": {
+      "candidate": "1a28cf0b9c2d5cf262d0c6a4f7b94daab1e050b5046cf825a10d15356a2d1293",
+      "environment": "chrome-for-testing/149.0.7827.55/target"
+    },
+    "approved_at_ns": 1796534056342439000,
+    "frozen_at_ns": 1796534056342822000,
+    "checked_at_ns": 1796534056396159000,
+    "expires_at_ns": 1796534956342822000
+  },
+  "action": {
+    "tool": "browser_download",
+    "parameters": {
+      "profile": "target",
+      "steps": 4,
+      "booking": "BOOKED-527"
+    },
+    "destination": "evidence/booking-527.json",
+    "assertion": {
+      "conditions": {
+        "W-KEY-10564c426ed0": {
+          "id": "W-KEY-10564c426ed0",
+          "requirement": "W-KEY",
+          "state": {
+            "booking": "BOOKED-527"
+          },
+          "method": "exact_json",
+          "expected": {
+            "filename": "receipt.txt",
+            "sha256": "4b6e4a62029cb6b7b1aae71ccb9fcbd93a501e86df79b9bd7ca2ff753a9b2bbe"
+          },
+          "observation": {
+            "method": "artifact_sha256",
+            "source": "file_bytes"
+          }
+        }
+      }
+    }
+  },
+  "observed": {
+    "browser": "Chrome/149.0.7827.55",
+    "profile": "target",
+    "trace": [
+      {
+        "step": "slot",
+        "focus": "",
+        "receipt": false,
+        "outline_width": null
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "slot",
+          "focus": "action",
+          "receipt": false,
+          "outline_width": "3px"
+        },
+        "after": {
+          "step": "details",
+          "focus": "",
+          "receipt": false,
+          "outline_width": null
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "details",
+          "focus": "action",
+          "receipt": false,
+          "outline_width": "3px"
+        },
+        "after": {
+          "step": "confirm",
+          "focus": "",
+          "receipt": false,
+          "outline_width": null
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "confirm",
+          "focus": "action",
+          "receipt": false,
+          "outline_width": "3px"
+        },
+        "after": {
+          "step": "done",
+          "focus": "",
+          "receipt": false,
+          "outline_width": null
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "done",
+          "focus": "action",
+          "receipt": false,
+          "outline_width": "3px"
+        },
+        "after": {
+          "step": "done",
+          "focus": "action",
+          "receipt": true,
+          "outline_width": "3px"
+        }
+      }
+    ],
+    "downloaded": [
+      {
+        "name": "receipt.txt",
+        "contents": "BOOKED-527"
+      }
+    ],
+    "loaded_files": [
+      "booking.css",
+      "booking.html",
+      "booking.js",
+      "receipt.json",
+      "shared/focus.css",
+      "shared/steps.js"
+    ],
+    "served_candidate_manifest_sha256": "1a28cf0b9c2d5cf262d0c6a4f7b94daab1e050b5046cf825a10d15356a2d1293"
+  },
+  "W-KEY": {
+    "candidate": "1a28cf0b9c2d5cf262d0c6a4f7b94daab1e050b5046cf825a10d15356a2d1293",
+    "environment": "chrome-for-testing/149.0.7827.55/target",
+    "id": "W-KEY-10564c426ed0",
+    "requirement": "W-KEY",
+    "state": {
+      "booking": "BOOKED-527"
+    },
+    "run_id": "booking-527-1796534056401773000",
+    "source": "file_bytes",
+    "artifact": "downloads/booking-527/receipt.txt"
+  }
+}

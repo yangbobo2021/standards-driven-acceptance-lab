@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "profile": "wcag-2.2",
+  "scope": {
+    "candidate": "1ac7f17269c1cd31f87788baf5816d9eab3c03c71d66131025de56c0b56f2507",
+    "claim": "目标浏览器预约键盘流程及三个回执场景",
+    "environment": "chrome-for-testing/149.0.7827.55/target",
+    "standard": "WCAG 2.2 SC 2.1.1 和项目回执判据"
+  },
+  "contract_ref": "booking-tdd-fixed-requirements",
+  "conditions": {
+    "W-PATH-9db608347b35": {
+      "requirement": "W-PATH",
+      "state": {
+        "flow": "four-step keyboard booking"
+      },
+      "method": "raw_json_equal",
+      "source": "browser_keyboard_trace",
+      "pointers": {
+        "/pages": [
+          "slot",
+          "details",
+          "confirm",
+          "done",
+          "done"
+        ],
+        "/focus_before": [
+          "action",
+          "action",
+          "action",
+          "action"
+        ]
+      },
+      "cross_candidate_reuse": {
+        "method": "booking_template_inventory_v1",
+        "receipt_template": "receipt.json",
+        "dependency_sha256": "1e9d294418541a9feabc03b3883a3912fc54a098bdd6255274d34e5bdd64fcf4"
+      }
+    },
+    "W-KEY-eb2af8293985": {
+      "requirement": "W-KEY",
+      "state": {
+        "booking": null
+      },
+      "method": "artifact_sha256",
+      "filename": "receipt.txt",
+      "sha256": "8f71f1d6a17fcc7955a91ed066392994eeb8ef975bdcabe609bb8e3f7321c786"
+    },
+    "W-KEY-1f98357ec4ed": {
+      "requirement": "W-KEY",
+      "state": {
+        "booking": "BOOKED-002"
+      },
+      "method": "artifact_sha256",
+      "filename": "receipt.txt",
+      "sha256": "0f2d630899e9da0c1ac5b0e23473f26ed2fa05a87d63a260bcd1d66f33afc338"
+    },
+    "W-KEY-10564c426ed0": {
+      "requirement": "W-KEY",
+      "state": {
+        "booking": "BOOKED-527"
+      },
+      "method": "artifact_sha256",
+      "filename": "receipt.txt",
+      "sha256": "e49bbd09f9e42127f35e235b742412b62fb3fd687df37229d1b8806f54d406c5"
+    }
+  },
+  "deployment": {
+    "artifacts": {
+      "booking.css": "61e4ac37c68c09d50a1d0ad1cf2437ed3d8fefe5b25f7cf856e43bf12d1c88e7",
+      "booking.html": "4ef483f0f995b3419f51072b205c68dfd47e55994970e7a7abfe295cdd315fd2",
+      "booking.js": "c65842181494b69dfc9279c7fbdc63becd8f0c17a2cc4f391f41f264ce0d86b9",
+      "receipt.json": "73a28ce6027669d8a34c55e5dfc68756e822b470816e396eaed740ad4e645735",
+      "shared/focus.css": "9ead47cc6954e004ff365253da478e511bf700d0b4f2ac9eb6448814981ea4d0",
+      "shared/steps.js": "269bceca5e2eea47d06ddd01fdb4a489203f64ac9ed6518c01bc41d35bf48ba4"
+    },
+    "configurations": {}
+  }
+}
