@@ -1462,6 +1462,48 @@
           "consumer/river-index.zip"
         ]
       }
+    },
+    {
+      "id": "SCOPE-REVERSE-01",
+      "stage": "scope",
+      "profile": "epub-a11y-1.1-discoverability",
+      "kind": "scope-reverse",
+      "source": "front-half-deliverables/scope-reverse/fixtures.json",
+      "variant": "epub-agreed",
+      "expected": "frozen"
+    },
+    {
+      "id": "SCOPE-REVERSE-02",
+      "stage": "scope",
+      "profile": "epub-a11y-1.1-discoverability",
+      "kind": "scope-reverse",
+      "source": "front-half-deliverables/scope-reverse/fixtures.json",
+      "variant": "epub-conflict",
+      "expected": "blocked-before-freeze",
+      "changed_fields": [
+        "customer-agreement.json#/standard_version"
+      ]
+    },
+    {
+      "id": "SCOPE-REVERSE-03",
+      "stage": "scope",
+      "profile": "slsa-1.2-build-l1",
+      "kind": "scope-reverse",
+      "source": "front-half-deliverables/scope-reverse/fixtures.json",
+      "variant": "slsa-limited",
+      "expected": "frozen"
+    },
+    {
+      "id": "SCOPE-REVERSE-04",
+      "stage": "scope",
+      "profile": "slsa-1.2-build-l1",
+      "kind": "scope-reverse",
+      "source": "front-half-deliverables/scope-reverse/fixtures.json",
+      "variant": "slsa-overclaim",
+      "expected": "blocked-before-freeze",
+      "changed_fields": [
+        "release-claim.json#/claim"
+      ]
     }
   ]
 }

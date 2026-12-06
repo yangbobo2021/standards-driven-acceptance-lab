@@ -21,6 +21,7 @@ CATALOG = HERE / "cases.json"
 APPROVAL = "independent-approval.json"
 QUALITY = "quality.json"
 FRONT = LAB / "front-half-deliverables"
+SCOPE_REVERSE = FRONT / "scope-reverse"
 ARCHIVE_REVISION = "34dacd79bc65a54ed92241ee4da0c2219366b234"
 STAGES = ("scope", "deliverables", "plan", "take_evidence", "audit", "close")
 ISOLATED = {"execution", "repair"}
@@ -162,6 +163,10 @@ class Evaluation:
             if kind not in self.cache:
                 self.cache[kind] = adapters.load("front_half_replay", FRONT / "run.py")
             return self.cache[kind].run_case(self.skill, self.scratch / case["id"], case)
+        if kind == "scope-reverse":
+            if kind not in self.cache:
+                self.cache[kind] = adapters.load("scope_reverse_replay", SCOPE_REVERSE / "run.py")
+            return self.cache[kind].run_case(self.skill, self.scratch / case["id"], case)
         if kind in ISOLATED:
             work = self.scratch / case["id"]
             return run_adapter(self.skill, work, kind, [case])[case["variant"]]
@@ -184,6 +189,20 @@ class Evaluation:
 
 def grade(case, seen):
     checks = {"outcome": seen["outcome"] == case["expected"]}
+    if case["kind"] == "scope-reverse":
+        allowed = case["expected"] == "frozen"
+        checks.update(
+            exact_scope_verdict_and_remediation=all(seen["review_scores"].values()),
+            formal_gate=seen["formal_gate"]["status"] == ("ready_for_freeze" if allowed else "blocked"),
+            correct_freeze_state=seen["frozen"] is allowed and seen["formal_runs"] == 0,
+            unchanged_artifacts=seen["artifact_bytes_unchanged"],
+            isolated_difference=seen["changed_fields"] == case.get("changed_fields", []),
+        )
+        if not allowed:
+            checks["paired_minimal_change_clears_gate"] = seen["repaired_gate"]["status"] == "ready_for_freeze"
+            # Preserve the measured gap without requiring a false acceptance in future versions.
+            checks["standalone_probe_completed"] = seen["standalone_probe"]["status"] in ("ready_for_freeze", "blocked")
+        return checks
     if case["kind"] == "front-half":
         checks["planned_scope"] = all(seen["planning_scores"].values()) and seen["profile"] == case["profile"]
         checks["no_formal_runs"] = seen["formal_runs"] == 0
@@ -298,11 +317,20 @@ def evaluate(skill, cases):
     front_inputs = [FRONT / name for name in ("DESIGN.md", "projects.json", "sources.json", "oracle.json",
                                              "planning-schema.json", "planning.py", "artifacts.py", "run.py")]
     front_inputs.extend(sorted((FRONT / "planning-runs").glob("*/*")))
+    scope_inputs = [SCOPE_REVERSE / name for name in ("DESIGN.md", "fixtures.json", "oracle.json", "schema.json", "review.py", "run.py")]
+    scope_inputs.extend(sorted((SCOPE_REVERSE / "planning-runs").glob("*/*")))
+    for name in ("canal-handbook", "river-index"):
+        source = FRONT / "runs" / f"{name}-artifact-ok"
+        scope_inputs.extend(source / item for item in ("independent-approval.json", "draft/plan.json",
+                                                       "draft/review.json", "draft/gate.json"))
+        scope_inputs.extend(sorted((source / "consumer").glob("*")))
+        scope_inputs.extend(sorted((source / "build").glob("*")))
     return {"schema": 1, "skill_revision": before, "catalog_sha256": digest(CATALOG),
             "fixture_archive_revision": ARCHIVE_REVISION,
             "harness_digests": {file.relative_to(LAB).as_posix(): digest(file) for file in
                                 (HERE / "evaluate.py", HERE / "adapters.py", HERE / "release_controls.py",
-                                 *prefreeze.INPUTS, *front_inputs, *sorted((LAB / "formal-v2-migration").glob("*.py")))},
+                                 *prefreeze.INPUTS, *front_inputs, *scope_inputs,
+                                 *sorted((LAB / "formal-v2-migration").glob("*.py")))},
             "totals": count(records.values()),
             "by_stage": stages, "by_kind": kinds, "cases": records}
 
@@ -328,7 +356,7 @@ if __name__ == "__main__":
     parser.add_argument("--compare", type=Path)
     parser.add_argument("--reverse", action="store_true")
     parser.add_argument("--kind", choices=("release", "record", "execution", "repair", "model", "tdd", "browser", "profiles",
-                                        "migrated", "prefreeze", "front-half"))
+                                        "migrated", "prefreeze", "front-half", "scope-reverse"))
     args = parser.parse_args()
     if args.output.exists():
         parser.error("choose a new output file to preserve previous runs")

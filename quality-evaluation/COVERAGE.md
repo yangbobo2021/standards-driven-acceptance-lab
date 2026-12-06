@@ -6,7 +6,9 @@
 | --- | --- | --- | --- | --- |
 | 标准与适用范围 | WCAG 2.2 / 项目回执 | 正式放行原件重放 | 2 | SCOPE-OBLIGATION-01, SCOPE-APPROVAL-01 |
 | 标准与适用范围 | epub-a11y-1.1-discoverability | 规划答复重放、原生交付物实跑及冻结前校验 | 2 | FRONT-EPUB-01, FRONT-EPUB-02 |
+| 标准与适用范围 | epub-a11y-1.1-discoverability | 依据和声明审查重放及正式冻结前校验 | 2 | SCOPE-REVERSE-01, SCOPE-REVERSE-02 |
 | 标准与适用范围 | slsa-1.2-build-l1 | 规划答复重放、原生交付物实跑及冻结前校验 | 2 | FRONT-SLSA-01, FRONT-SLSA-02 |
+| 标准与适用范围 | slsa-1.2-build-l1 | 依据和声明审查重放及正式冻结前校验 | 2 | SCOPE-REVERSE-03, SCOPE-REVERSE-04 |
 | 专用交付物 | epub-a11y-1.1-discoverability | 规划答复重放、原生交付物实跑及冻结前校验 | 2 | FRONT-EPUB-03, FRONT-EPUB-04 |
 | 专用交付物 | slsa-1.2-build-l1 | 规划答复重放、原生交付物实跑及冻结前校验 | 2 | FRONT-SLSA-03, FRONT-SLSA-04 |
 | 专用交付物 | 主仓库配置目录 | 配置目录结构检查 | 1 | PROFILE-INDEX-01 |
@@ -35,7 +37,7 @@
 
 | 缺口 | 能力 | 待评估内容 |
 | --- | --- | --- |
-| GAP-PROFILE | 标准与专用交付物 | EPUB、SLSA 已纳入两份新项目的规划及原生交付物回归。版本冲突、开放式选标、DICOM、FHIR 等的专用内容仍待补。 |
+| GAP-PROFILE | 标准与专用交付物 | EPUB 和 SLSA 已纳入原生交付物、版本冲突及超范围声明专项。正式冻结前脚本的独立语义校验、更多项目的开放式选标、DICOM 和 FHIR 专用内容仍待验证。 |
 | GAP-E2E | 从需求到验收 | Agent 从零产出标准化计划、交付物和最终决定的独立端到端评估未重做。 |
 | GAP-METHOD | 选法及换方法 | 给定证据缺口时选择形式化证明、性能实测或人工观察，求解超时后的换法，以及发现漏计划义务待复测。 |
 | GAP-REVIEW | 开放式证据审查 | 未登记的关键状态、矛盾原件和证据推导不足能否在新盲卷发现，整改说明能否让新接手者一次补对。 |
