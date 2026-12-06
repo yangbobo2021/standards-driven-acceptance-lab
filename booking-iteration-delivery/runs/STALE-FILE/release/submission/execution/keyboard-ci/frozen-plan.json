@@ -1,0 +1,77 @@
+{
+  "conditions": {
+    "W-PATH-9db608347b35": {
+      "id": "W-PATH-9db608347b35",
+      "requirement": "W-PATH",
+      "state": {
+        "flow": "four-step keyboard booking"
+      },
+      "method": "exact_json",
+      "expected": {
+        "/pages": [
+          "slot",
+          "details",
+          "confirm",
+          "done",
+          "done"
+        ],
+        "/focus_before": [
+          "action",
+          "action",
+          "action",
+          "action"
+        ]
+      },
+      "observation": {
+        "method": "raw_json_equal",
+        "source": "browser_keyboard_trace"
+      }
+    }
+  },
+  "scope": {
+    "candidate": "79ebb79efc21acc48d7bd72a625b52f86cf1e56d69ab310022cc7a6528bd6789",
+    "environment": "chrome-for-testing/149.0.7827.55/target"
+  },
+  "frozen_at_ns": 1796532350943793000,
+  "frozen_action": {
+    "tool": "keyboard",
+    "parameters": {
+      "profile": "target",
+      "steps": 4,
+      "booking": null
+    },
+    "destination": "evidence/keyboard-ci.json",
+    "assertion": {
+      "conditions": {
+        "W-PATH-9db608347b35": {
+          "id": "W-PATH-9db608347b35",
+          "requirement": "W-PATH",
+          "state": {
+            "flow": "four-step keyboard booking"
+          },
+          "method": "exact_json",
+          "expected": {
+            "/pages": [
+              "slot",
+              "details",
+              "confirm",
+              "done",
+              "done"
+            ],
+            "/focus_before": [
+              "action",
+              "action",
+              "action",
+              "action"
+            ]
+          },
+          "observation": {
+            "method": "raw_json_equal",
+            "source": "browser_keyboard_trace"
+          }
+        }
+      }
+    }
+  },
+  "approval_event_sha256": "187da10f4ea49bd58f8e4c582c73ee64728f7693565aaf04b7345b2c4075d05f"
+}

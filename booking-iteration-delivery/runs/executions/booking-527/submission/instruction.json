@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "formal_retest",
+  "scope": {
+    "candidate": "79ebb79efc21acc48d7bd72a625b52f86cf1e56d69ab310022cc7a6528bd6789",
+    "environment": "chrome-for-testing/149.0.7827.55/target"
+  },
+  "action": {
+    "tool": "browser_download",
+    "parameters": {
+      "profile": "target",
+      "steps": 4,
+      "booking": "BOOKED-527"
+    },
+    "destination": "evidence/booking-527.json",
+    "assertion": {
+      "conditions": {
+        "W-KEY-10564c426ed0": {
+          "id": "W-KEY-10564c426ed0",
+          "requirement": "W-KEY",
+          "state": {
+            "booking": "BOOKED-527"
+          },
+          "method": "exact_json",
+          "expected": {
+            "filename": "receipt.txt",
+            "sha256": "e49bbd09f9e42127f35e235b742412b62fb3fd687df37229d1b8806f54d406c5"
+          },
+          "observation": {
+            "method": "artifact_sha256",
+            "source": "file_bytes"
+          }
+        }
+      }
+    }
+  }
+}

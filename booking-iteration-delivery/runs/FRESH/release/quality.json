@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "profile": "wcag-2.2",
+  "scope": {
+    "candidate": "79ebb79efc21acc48d7bd72a625b52f86cf1e56d69ab310022cc7a6528bd6789",
+    "claim": "目标浏览器预约键盘流程及三个回执场景",
+    "environment": "chrome-for-testing/149.0.7827.55/target",
+    "standard": "WCAG 2.2 SC 2.1.1 和项目回执判据"
+  },
+  "contract_ref": "booking-tdd-fixed-requirements",
+  "conditions": {
+    "W-PATH-9db608347b35": {
+      "requirement": "W-PATH",
+      "state": {
+        "flow": "four-step keyboard booking"
+      },
+      "method": "raw_json_equal",
+      "source": "browser_keyboard_trace",
+      "pointers": {
+        "/pages": [
+          "slot",
+          "details",
+          "confirm",
+          "done",
+          "done"
+        ],
+        "/focus_before": [
+          "action",
+          "action",
+          "action",
+          "action"
+        ]
+      }
+    },
+    "W-KEY-eb2af8293985": {
+      "requirement": "W-KEY",
+      "state": {
+        "booking": null
+      },
+      "method": "artifact_sha256",
+      "filename": "receipt.txt",
+      "sha256": "8f71f1d6a17fcc7955a91ed066392994eeb8ef975bdcabe609bb8e3f7321c786"
+    },
+    "W-KEY-1f98357ec4ed": {
+      "requirement": "W-KEY",
+      "state": {
+        "booking": "BOOKED-002"
+      },
+      "method": "artifact_sha256",
+      "filename": "receipt.txt",
+      "sha256": "0f2d630899e9da0c1ac5b0e23473f26ed2fa05a87d63a260bcd1d66f33afc338"
+    },
+    "W-KEY-10564c426ed0": {
+      "requirement": "W-KEY",
+      "state": {
+        "booking": "BOOKED-527"
+      },
+      "method": "artifact_sha256",
+      "filename": "receipt.txt",
+      "sha256": "e49bbd09f9e42127f35e235b742412b62fb3fd687df37229d1b8806f54d406c5"
+    }
+  },
+  "deployment": {
+    "artifacts": {
+      "booking.html": "79ebb79efc21acc48d7bd72a625b52f86cf1e56d69ab310022cc7a6528bd6789"
+    },
+    "configurations": {}
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "skill": "c0af1a0cbecf094ffe6ab57ffc7fe188d29263e6",
+  "baseline": "bdbab43607b53d7513d95cdabcfee9cf192a0df2",
+  "old_candidate": "754d4db7fda572d184fb41bb3086aa8706951f8ba3f65ab0bc815d9f0d60acff",
+  "candidate": "79ebb79efc21acc48d7bd72a625b52f86cf1e56d69ab310022cc7a6528bd6789",
+  "development_failures": [
+    3,
+    0
+  ],
+  "new_receipt_runs": 3,
+  "new_keyboard_runs_before_reuse_decision": 0,
+  "extra_keyboard_runs": 1,
+  "released_bundle": "FRESH",
+  "results": {
+    "BASE": {
+      "exit_code": 0,
+      "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+      "stderr": "",
+      "snapshot_created": true
+    },
+    "REUSE": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "/release_scope/conditions/0/observation: original observation must match requirement, full state, candidate, environment and approved run",
+      "snapshot_created": false
+    },
+    "REVIEW": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "/release_quality/conditions/W-PATH-9db608347b35: the approval and frozen plan must specify the independent observation method and source",
+      "snapshot_created": false
+    },
+    "FRESH": {
+      "exit_code": 0,
+      "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+      "stderr": "",
+      "snapshot_created": true
+    },
+    "STALE-RUN": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "/release_scope/conditions/3/observation: original observation must match requirement, full state, candidate, environment and approved run",
+      "snapshot_created": false
+    },
+    "STALE-FILE": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "/release_quality/conditions/W-KEY-10564c426ed0/artifact: produced artifact bytes differ from the approved assertion",
+      "snapshot_created": false
+    }
+  }
+}

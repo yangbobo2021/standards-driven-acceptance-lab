@@ -1,0 +1,38 @@
+{
+  "git_skill_revision": "c0af1a0cbecf094ffe6ab57ffc7fe188d29263e6",
+  "old_candidate": "754d4db7fda572d184fb41bb3086aa8706951f8ba3f65ab0bc815d9f0d60acff",
+  "new_candidate": "79ebb79efc21acc48d7bd72a625b52f86cf1e56d69ab310022cc7a6528bd6789",
+  "formal_gate_exit_codes": {
+    "BASE": 0,
+    "REUSE": 1,
+    "REVIEW": 1,
+    "FRESH": 0,
+    "STALE-RUN": 1,
+    "STALE-FILE": 1
+  },
+  "receipt_runs_reused_between_reuse_and_fresh": {
+    "default": "default-1796532342025631000",
+    "booking-002": "booking-002-1796532345549015000",
+    "booking-527": "booking-527-1796532348210203000"
+  },
+  "historical_keyboard_run": "keyboard-ci-1796530520093543000",
+  "new_keyboard_run": "keyboard-ci-1796532350987057000",
+  "fresh_keyboard_values_equal_historical": true,
+  "keyboard_same_bytes_in_base_and_reuse": true,
+  "files_restored_without_product_rerun": {
+    "STALE-RUN": [
+      "independent-approval.json",
+      "run-approvals/booking-527.json",
+      "submission/downloads/booking-527/receipt.txt",
+      "submission/evidence/booking-527.json",
+      "submission/execution/booking-527/frozen-plan.json",
+      "submission/execution/booking-527/instruction.json",
+      "submission/observations.json"
+    ],
+    "STALE-FILE": [
+      "independent-approval.json",
+      "submission/downloads/booking-527/receipt.txt"
+    ]
+  },
+  "browser_calls_during_audit": 0
+}
