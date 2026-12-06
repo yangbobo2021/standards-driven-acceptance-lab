@@ -1,0 +1,86 @@
+{
+  "exit_codes": {
+    "baseline": {
+      "official": 0,
+      "trial": 0
+    },
+    "template-only": {
+      "official": 1,
+      "trial": 0
+    },
+    "template-fresh": {
+      "official": 0,
+      "trial": 0
+    },
+    "script-changed": {
+      "official": 1,
+      "trial": 1
+    },
+    "style-changed": {
+      "official": 1,
+      "trial": 1
+    },
+    "missing-list": {
+      "official": 1,
+      "trial": 1
+    },
+    "incomplete-list": {
+      "official": 1,
+      "trial": 1
+    }
+  },
+  "template_only_formal_keyboard_runs": 0,
+  "template_only_formal_receipt_runs": 3,
+  "previous_and_current_candidate_differ": true,
+  "original_keyboard_bytes_preserved": true,
+  "changed_script_route": [
+    "slot",
+    "confirm",
+    "details",
+    "done",
+    "done"
+  ],
+  "original_route": [
+    "slot",
+    "details",
+    "confirm",
+    "done",
+    "done"
+  ],
+  "focus_outline_pixels_before_after": [
+    [
+      "3px",
+      "3px",
+      "3px",
+      "3px"
+    ],
+    [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ]
+  ],
+  "dependency_restore_without_browser": [
+    "missing-list",
+    "incomplete-list"
+  ],
+  "audit_browser_calls": 0,
+  "fresh_receipt_runs": {
+    "template-only": {
+      "booking-002": "booking-002-1796533418832832000",
+      "default": "default-1796533416213475000",
+      "booking-527": "booking-527-1796533421486900000"
+    },
+    "script-changed": {
+      "booking-002": "booking-002-1796533429741997000",
+      "default": "default-1796533427064658000",
+      "booking-527": "booking-527-1796533432423281000"
+    },
+    "style-changed": {
+      "booking-002": "booking-002-1796533440495258000",
+      "default": "default-1796533437719350000",
+      "booking-527": "booking-527-1796533443132583000"
+    }
+  }
+}

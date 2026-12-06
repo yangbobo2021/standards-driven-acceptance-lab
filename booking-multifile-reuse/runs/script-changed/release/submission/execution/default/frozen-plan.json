@@ -1,0 +1,55 @@
+{
+  "conditions": {
+    "W-KEY-eb2af8293985": {
+      "id": "W-KEY-eb2af8293985",
+      "requirement": "W-KEY",
+      "state": {
+        "booking": null
+      },
+      "method": "exact_json",
+      "expected": {
+        "filename": "receipt.txt",
+        "sha256": "8f71f1d6a17fcc7955a91ed066392994eeb8ef975bdcabe609bb8e3f7321c786"
+      },
+      "observation": {
+        "method": "artifact_sha256",
+        "source": "file_bytes"
+      }
+    }
+  },
+  "scope": {
+    "candidate": "1afa0634d48570dd3d2f7b898128ac31d7857368a81b92289f341f81cb97d8b1",
+    "environment": "chrome-for-testing/149.0.7827.55/target"
+  },
+  "frozen_at_ns": 1796533427016203000,
+  "frozen_action": {
+    "tool": "browser_download",
+    "parameters": {
+      "profile": "target",
+      "steps": 4,
+      "booking": null
+    },
+    "destination": "evidence/default.json",
+    "assertion": {
+      "conditions": {
+        "W-KEY-eb2af8293985": {
+          "id": "W-KEY-eb2af8293985",
+          "requirement": "W-KEY",
+          "state": {
+            "booking": null
+          },
+          "method": "exact_json",
+          "expected": {
+            "filename": "receipt.txt",
+            "sha256": "8f71f1d6a17fcc7955a91ed066392994eeb8ef975bdcabe609bb8e3f7321c786"
+          },
+          "observation": {
+            "method": "artifact_sha256",
+            "source": "file_bytes"
+          }
+        }
+      }
+    }
+  },
+  "approval_event_sha256": "b44712edae3cc6bf26a579f4c0e7a68497a90ff0df7c50f46c896590284a0fba"
+}

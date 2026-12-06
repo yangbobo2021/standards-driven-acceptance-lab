@@ -1,0 +1,103 @@
+{
+  "skill": "90f600d8b3bdf1735596eb8075fe80f045d0c136",
+  "cases": {
+    "baseline": {
+      "official": {
+        "exit": 0,
+        "stdout": "review/assessment.json: release checks passed; launch only from release/verified-official/payload",
+        "stderr": "",
+        "snapshot": true
+      },
+      "trial": {
+        "exit": 0,
+        "stdout": "review/assessment.json: release checks passed; launch only from release/verified-trial/payload",
+        "stderr": "",
+        "snapshot": true
+      }
+    },
+    "template-only": {
+      "official": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: use a supported cross-candidate impact verification method or retest this condition",
+        "snapshot": false
+      },
+      "trial": {
+        "exit": 0,
+        "stdout": "review/assessment.json: release checks passed; launch only from release/verified-trial/payload",
+        "stderr": "",
+        "snapshot": true
+      }
+    },
+    "template-fresh": {
+      "official": {
+        "exit": 0,
+        "stdout": "review/assessment.json: release checks passed; launch only from release/verified-official/payload",
+        "stderr": "",
+        "snapshot": true
+      },
+      "trial": {
+        "exit": 0,
+        "stdout": "review/assessment.json: release checks passed; launch only from release/verified-trial/payload",
+        "stderr": "",
+        "snapshot": true
+      }
+    },
+    "script-changed": {
+      "official": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: use a supported cross-candidate impact verification method or retest this condition",
+        "snapshot": false
+      },
+      "trial": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: keyboard dependencies changed: shared/steps.js; retest the keyboard condition",
+        "snapshot": false
+      }
+    },
+    "style-changed": {
+      "official": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: use a supported cross-candidate impact verification method or retest this condition",
+        "snapshot": false
+      },
+      "trial": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: keyboard dependencies changed: shared/focus.css; retest the keyboard condition",
+        "snapshot": false
+      }
+    },
+    "missing-list": {
+      "official": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: use a supported cross-candidate impact verification method or retest this condition",
+        "snapshot": false
+      },
+      "trial": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: restore the independently approved complete dependency list for this condition",
+        "snapshot": false
+      }
+    },
+    "incomplete-list": {
+      "official": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: use a supported cross-candidate impact verification method or retest this condition",
+        "snapshot": false
+      },
+      "trial": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "/release_scope/conditions/0/run_binding/reuse: W-PATH-9db608347b35: dependency list differs from the complete approved file inventory; missing=['shared/focus.css'], extra=[]",
+        "snapshot": false
+      }
+    }
+  }
+}

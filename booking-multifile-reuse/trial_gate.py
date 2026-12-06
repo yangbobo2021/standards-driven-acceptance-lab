@@ -6,7 +6,7 @@ import sys
 METHOD = "booking_template_inventory_v1"
 
 
-def candidate_files(scope, approval, captures, artifact, candidate):
+def candidate_files(scope, captures, artifact, candidate):
     if captures.get(artifact) != candidate:
         raise ValueError("pin this complete candidate manifest to the candidate SHA-256")
     manifest = scope.object(scope.value(artifact, captures))
@@ -56,8 +56,8 @@ def verifier(original_verify, same_json, parse_json):
         dependencies = scope.object(scope.value(dependency, captures))
         if dependencies.get("version") != 1 or dependencies.get("data_only_file") != "receipt.json":
             raise ValueError("provide the approved versioned list with the receipt data exception")
-        previous = candidate_files(scope, approval, captures, impact["previous_manifest"], source)
-        current = candidate_files(scope, approval, captures, impact["current_manifest"], target["candidate"])
+        previous = candidate_files(scope, captures, impact["previous_manifest"], source)
+        current = candidate_files(scope, captures, impact["current_manifest"], target["candidate"])
         template = dependencies["data_only_file"]
         paths = dependencies["keyboard_files"]
         if not isinstance(paths, list) or len(set(paths)) != len(paths):

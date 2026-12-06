@@ -1,0 +1,93 @@
+{
+  "browser": "Chrome/149.0.7827.55",
+  "profile": "target",
+  "trace": [
+    {
+      "step": "slot",
+      "focus": "",
+      "receipt": false,
+      "outline_width": null
+    },
+    {
+      "keys": [
+        "Tab",
+        "Space"
+      ],
+      "before": {
+        "step": "slot",
+        "focus": "action",
+        "receipt": false,
+        "outline_width": "0px"
+      },
+      "after": {
+        "step": "details",
+        "focus": "",
+        "receipt": false,
+        "outline_width": null
+      }
+    },
+    {
+      "keys": [
+        "Tab",
+        "Space"
+      ],
+      "before": {
+        "step": "details",
+        "focus": "action",
+        "receipt": false,
+        "outline_width": "0px"
+      },
+      "after": {
+        "step": "confirm",
+        "focus": "",
+        "receipt": false,
+        "outline_width": null
+      }
+    },
+    {
+      "keys": [
+        "Tab",
+        "Space"
+      ],
+      "before": {
+        "step": "confirm",
+        "focus": "action",
+        "receipt": false,
+        "outline_width": "0px"
+      },
+      "after": {
+        "step": "done",
+        "focus": "",
+        "receipt": false,
+        "outline_width": null
+      }
+    },
+    {
+      "keys": [
+        "Tab",
+        "Space"
+      ],
+      "before": {
+        "step": "done",
+        "focus": "action",
+        "receipt": false,
+        "outline_width": "0px"
+      },
+      "after": {
+        "step": "done",
+        "focus": "action",
+        "receipt": true,
+        "outline_width": "0px"
+      }
+    }
+  ],
+  "loaded_files": [
+    "booking.css",
+    "booking.html",
+    "booking.js",
+    "receipt.json",
+    "shared/focus.css",
+    "shared/steps.js"
+  ],
+  "served_candidate_manifest_sha256": "adad98b5fd33e0c7ff14e7a8741ec3d300c4e8c242f098bf195985a551aaf252"
+}

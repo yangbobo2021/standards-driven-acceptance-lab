@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 LAB = HERE.parent
 PRIOR = LAB / "booking-iteration-delivery"
 sys.path.insert(0, str(PRIOR))
-from iteration import APPROVAL, KEYBOARD, TDD, assemble, clone, digest, plan, read, write
+from iteration import APPROVAL, KEYBOARD, TDD, assemble, digest, plan, read, write
 import acceptance
 from develop import BROWSER, TEST_CHROME, path_values
 from trial_gate import METHOD

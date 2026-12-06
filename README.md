@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[多文件预约的证据复用对照](booking-multifile-reuse/REPORT.md)比较原样的正式校验与实验验证器，实测只改模板、改共享依赖及缺完整清单。
+
 [预约证据的跨候选复用](booking-cross-candidate-reuse/REPORT.md)实测只改回执时保留获准旧键盘轨迹，阻断影响证据缺失、真实键盘变更和旧回执。
 
 [预约回执的迭代交付](booking-iteration-delivery/REPORT.md)从首轮放行后只改回执，实测跨候选键盘证据复用、定向取证和旧回执错用。
