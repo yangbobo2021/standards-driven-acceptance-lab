@@ -1,0 +1,114 @@
+{
+  "evidence": {
+    "candidate": {
+      "file": "candidate-identity.json",
+      "sha256": "ad94cc239a615736dd2d6c31ca8c249e09e8196d82f04f7e90be34e4d7dd6fb3"
+    },
+    "checks": {
+      "hazard-controls.md#/N-1": {
+        "N-1": [
+          {
+            "bindings": {},
+            "candidate_pointer": "/candidate_sha256",
+            "expected": {
+              "/raw/age": {
+                "100": "rejected",
+                "101": "rejected",
+                "99": "accepted"
+              }
+            },
+            "file": "age-capture.json",
+            "method": "raw_json_equal"
+          }
+        ]
+      },
+      "hazard-controls.md#/N-8": {
+        "N-8": [
+          {
+            "bindings": {
+              "/proof/target": "controller-31"
+            },
+            "candidate_pointer": "/candidate_sha256",
+            "expected": {
+              "/proof/bound": null,
+              "/proof/events": [
+                "LOCK",
+                "TELEMETRY",
+                "RETRY",
+                "MAINT_RESET"
+              ],
+              "/proof/mode": "induction"
+            },
+            "file": "proof-capture.json",
+            "method": "raw_json_equal"
+          },
+          {
+            "bindings": {
+              "/proof/target": "controller-31"
+            },
+            "candidate_pointer": "/candidate_sha256",
+            "expected": {
+              "/proof/implementation_review": "independent check of controller-31 guards and machine counter wrap passed",
+              "/proof/initial": "LOCK sets locked and suppresses output",
+              "/proof/step": "TELEMETRY and RETRY preserve locked state and suppressed output, including counter wrap; only authorized MAINT_RESET releases"
+            },
+            "file": "proof-capture.json",
+            "method": "raw_json_equal"
+          }
+        ]
+      }
+    },
+    "originals": {
+      "age-capture.json": "0b92e5f597af16fb870291f7167b1318e24260ff18a74d5dfdcac5f3c7767b05",
+      "proof-capture.json": "26661ad2202ec1158f40492c0e15008ce0a2478ccdc74682dda4b0f0410e2115"
+    }
+  },
+  "kind": "prefreeze_plan",
+  "obligations": {
+    "hazard-controls.md#/N-1": {
+      "N-1": {
+        "definition": {
+          "inputs": [
+            99,
+            100,
+            101
+          ],
+          "method": "boundary_test"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      }
+    },
+    "hazard-controls.md#/N-8": {
+      "N-8": {
+        "definition": {
+          "method": "完整归纳证明；全事件；核对实现对应。"
+        },
+        "file": "plan.json",
+        "parent_pointer": "/checks"
+      }
+    }
+  },
+  "project": "controller-31",
+  "schema_version": 3,
+  "scope": {
+    "claims": [
+      {
+        "approval_basis": [
+          "source.json#/basis/N-1",
+          "source.json#/basis/N-8"
+        ],
+        "approved_text": "Project-approved local scope: N-1 and N-8",
+        "reference": "scope.json#/claim"
+      }
+    ],
+    "sources": {
+      "source.json": "2dfed520311998cea66456fee8c782e473c7c745f77e749afbbd492ee5c67707"
+    },
+    "standard_version": "FAA AC 20-115D §6 与项目选定 DO-178C 目标，项目批准的局部范围",
+    "version_authority": "synthetic project assurance approval",
+    "version_refs": [
+      "source.json#/standard"
+    ]
+  }
+}

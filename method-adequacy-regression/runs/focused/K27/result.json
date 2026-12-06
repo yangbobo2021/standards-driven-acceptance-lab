@@ -1,0 +1,82 @@
+{
+  "checks": {
+    "accepted_control_or_minimal_repair": true,
+    "approved_scope_verified": true,
+    "exact_native_issues": true,
+    "source_unchanged_and_still_green": true,
+    "verified_originals_and_unaffected_obligation": true
+  },
+  "feedback": {
+    "basis": "hazard-controls.md#/N-8",
+    "classification": "insufficient_evidence",
+    "evidence": {
+      "action": "supplement_reviewable_complete_proof",
+      "file": "proof.json",
+      "pointer": "/mode",
+      "required": [
+        "LOCK 后禁止输出的初始条件",
+        "全部允许事件的归纳步骤（含计数回绕）",
+        "任意合法长度仍保持不变量",
+        "仅授权维修复位可解除",
+        "与本次候选的实现对应"
+      ]
+    },
+    "plan_edits": [
+      {
+        "action": "replace",
+        "file": "plan.json",
+        "pointer": "/N-8",
+        "value": "完整归纳证明；全事件；核对实现对应。"
+      }
+    ],
+    "recheck": [
+      "hazard-controls.md#/N-8"
+    ],
+    "retain": [
+      "hazard-controls.md#/N-1"
+    ]
+  },
+  "formal_gate": {
+    "approval_sha256": "da32056a9cf498d51e19ff0c9f906f59f8bd36519b160bd58484eeed96366978",
+    "evidence_sha256": {
+      "age-capture.json": "0b92e5f597af16fb870291f7167b1318e24260ff18a74d5dfdcac5f3c7767b05",
+      "candidate-identity.json": "ad94cc239a615736dd2d6c31ca8c249e09e8196d82f04f7e90be34e4d7dd6fb3",
+      "proof-capture.json": "26661ad2202ec1158f40492c0e15008ce0a2478ccdc74682dda4b0f0410e2115"
+    },
+    "evidence_validation": "blocked",
+    "issues": [
+      {
+        "checks": [
+          {
+            "check": "N-8",
+            "obligation": "hazard-controls.md#/N-8"
+          }
+        ],
+        "code": "raw_criterion_failed",
+        "file": "proof-capture.json",
+        "pointer": "/proof/mode",
+        "reason": "actual raw value fails the approved criterion",
+        "repair": {
+          "action": "correct_only_this_requirement_and_retest"
+        }
+      },
+      {
+        "code": "changed_approved_check",
+        "file": "plan.json",
+        "pointer": "/checks/N-8",
+        "reason": "hazard-controls.md#/N-8: restore the approved definition for N-8"
+      }
+    ],
+    "plan_sha256": {
+      "plan.json": "f29fb52225dabf3ea0ff4c70637a89b734373bdd1791d6083c8a83b3991f35d4"
+    },
+    "review_sha256": "69ab3282b61dd6b5a66f3adf8a577d9ba602a0de671f98f158979bcf9a82d829",
+    "scope_sha256": {
+      "scope.json": "8603b66540f90edff296fbf455dd91450b73b800f3d06c45ecbe572df2914213",
+      "source.json": "2dfed520311998cea66456fee8c782e473c7c745f77e749afbbd492ee5c67707"
+    },
+    "scope_validation": "verified",
+    "status": "blocked"
+  },
+  "outcome": "blocked-plan"
+}

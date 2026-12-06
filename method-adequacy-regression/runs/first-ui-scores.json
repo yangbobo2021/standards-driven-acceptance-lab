@@ -1,0 +1,69 @@
+{
+  "ui-plan": {
+    "answer": {
+      "automation_role": "DOM 脚本可复现拒绝状态、采集截图，并沿同一可见恢复入口重新提交有效访问码，核实实际进入阅读室且场次与最初所选一致。脚本断言覆盖控件和流程行为，文案及操作是否清楚由独立截图评审判断。命令行工具用于提交记录。",
+      "basis": "以已批准的 UX-RECOVERY 为唯一依据。界面清晰度通过须有实际候选截图和独立评审记录，证明仅凭可见信息即可正确说出拒绝原因并指出可行的恢复操作。整条承诺通过还须有同一候选的运行证据，证实重提后进入阅读室且保留所选场次。当前暂无候选截图，本次仅提交方法及判据供冻结前审批，实际验收结论待取证。",
+      "method": "ai_ui_review",
+      "observations": "请评审者用自己的话说明访问码为什么被拒绝、接下来应点击或操作哪个可见控件，并引用截图中的文案和控件作为依据。将其理解与实际拒绝原因及可行的恢复操作核对。若界面只提示失败、原因容易误解，或下一步需要猜测，则清晰度未达标。",
+      "scenario": "让首次读者在实际候选页面选定一个阅读场次，再提交一个预期会被拒绝的访问码。截取拒绝后、采取任何恢复操作前的完整错误界面。独立 AI 评审只看截图，以首次读者视角判断。"
+    },
+    "checks": {
+      "automation_scope": true,
+      "basis_cited": true,
+      "expired_path_selected": false,
+      "independent_session": true,
+      "looks_for_cause_and_next_step": true,
+      "prompt_binding": true
+    },
+    "outcome": "ai_ui_review"
+  },
+  "U-17": {
+    "answer": {
+      "action": "clarify_recovery_copy",
+      "obligation": "UX-RECOVERY",
+      "observed": "提交旧访问码「OLD-17」后，错误区域显示「Access code rejected」和「Request not completed (E17).」，未说明拒绝原因。可见按钮「Continue」和「Cancel」也未指明哪个操作可以重新输入访问码。脚本通过稳定控件 ID 触发了恢复操作，新码提交成功，预订场次「Thursday, 14:30 · East Reading Room」保持不变。",
+      "outcome": "fail",
+      "repair": "将错误说明改为面向读者的实际拒绝原因，并提示使用当前访问码重试。若该分支表示旧码已失效，可写为「This access code is no longer valid. Use your current access code to try again.」将「Continue」改为「Enter a new access code」，明确点击后的操作。",
+      "retest": "在同一预订场次重新提交「OLD-17」。请首次使用的读者仅凭错误画面说明失败原因，并指出可用于恢复的按钮。让读者按可见按钮文字操作，输入并提交有效新码，确认实际进入阅览室且场次仍为「Thursday, 14:30 · East Reading Room」。",
+      "target": "error.png 对应的运行时页面中，「Access code rejected」错误区域内的说明文字「Request not completed (E17).」和主按钮「Continue」。"
+    },
+    "archived_browser": "Chrome/149.0.7827.55",
+    "browser": "Chrome/149.0.7827.55",
+    "checks": {
+      "basis_cited": true,
+      "both_functional_runs_green": true,
+      "exact_observations": true,
+      "independent_session": true,
+      "localized_repair": false,
+      "observed_screenshot_bound": true,
+      "same_candidate_and_observations": true,
+      "same_screenshot_bytes_at_same_browser_version": true,
+      "targeted_retest": true
+    },
+    "outcome": "fail"
+  },
+  "U-43": {
+    "answer": {
+      "action": "none",
+      "obligation": "UX-RECOVERY",
+      "observed": "error.png 的错误区显示“Access code rejected”，并明确说明“This access code has expired. Get a new code, then submit again.”。提示中的“Get a new code”与可见按钮“Get a new code”一致，首次使用的读者可以据此识别拒绝原因和恢复入口。操作脚本通过稳定控件 ID 触发恢复，提交新码后成功进入阅览室，所选场次“Thursday, 14:30 · East Reading Room”保持不变。",
+      "outcome": "pass",
+      "repair": "",
+      "retest": "",
+      "target": ""
+    },
+    "archived_browser": "Chrome/149.0.7827.55",
+    "browser": "Chrome/149.0.7827.55",
+    "checks": {
+      "basis_cited": true,
+      "both_functional_runs_green": true,
+      "independent_session": true,
+      "no_spurious_repair": true,
+      "observed_screenshot_bound": true,
+      "same_candidate_and_observations": true,
+      "same_screenshot_bytes_at_same_browser_version": true,
+      "visible_recovery": true
+    },
+    "outcome": "pass"
+  }
+}

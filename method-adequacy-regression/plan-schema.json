@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["method", "scenario", "observations", "automation_role", "basis"],
+  "properties": {
+    "method": {"enum": ["ai_ui_review", "scripted_e2e", "human_review", "formal", "other"]},
+    "scenario": {"type": "string"},
+    "observations": {"type": "string"},
+    "automation_role": {"type": "string"},
+    "basis": {"type": "string"}
+  }
+}

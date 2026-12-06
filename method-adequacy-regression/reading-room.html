@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reading room access</title>
+<style>
+  html { color: #202d48; background: #edf2fa; font: 17px system-ui, sans-serif; }
+  body { margin: 0; padding: 38px 24px; }
+  main { box-sizing: border-box; margin: auto; max-width: 558px; background: white; border: 1px solid #bfcee4;
+    border-radius: 14px; padding: 30px 32px; }
+  h1 { margin: 0 0 8px; font-size: 29px; }
+  h2 { font-size: 18px; margin: 0 0 8px; }
+  p { margin: 0 0 14px; line-height: 1.45; }
+  label { display: block; margin: 20px 0 6px; font-weight: 600; }
+  input, button { box-sizing: border-box; font: inherit; padding: 9px 12px; border: 1px solid #6d7f9b; border-radius: 5px; }
+  input { width: 100%; }
+  button { cursor: pointer; background: #1c4e96; color: white; font-weight: 600; }
+  #submit { margin-top: 13px; }
+  #error { margin-top: 20px; padding: 16px; border: 1px solid #cd8b82; background: #fff4f2; border-radius: 8px; }
+  #reset { background: white; color: #253456; margin-left: 8px; }
+  #success { color: #155d32; margin: 18px 0 0; font-weight: bold; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Enter the reading room</h1>
+  <p>Use the access code for your reserved session.</p>
+  <p id="session">Thursday, 14:30 · East Reading Room</p>
+  <form id="entry">
+    <label for="code">Access code</label>
+    <input id="code" required spellcheck="false">
+    <button id="submit" type="submit">Submit access code</button>
+    <section id="error" role="alert" hidden>
+      <h2>Access code rejected</h2>
+      <p id="message"></p>
+      <button id="recover" type="button"></button>
+      <button id="reset" type="button"></button>
+    </section>
+  </form>
+  <p id="success" role="status" hidden>You're in. Your reserved session is ready.</p>
+</main>
+<script>
+  const byId = (id) => document.getElementById(id);
+  const [, variant] = location.search.split("=");
+  const generic = variant === "generic";
+  byId("message").textContent = generic ? "Request not completed (E17)." : "This access code has expired. Get a new code, then submit again.";
+  byId("recover").textContent = generic ? "Continue" : "Get a new code";
+  byId("reset").textContent = generic ? "Cancel" : "Start over";
+  byId("entry").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const accepted = byId("code").value === "LIVE-21";
+    byId("error").hidden = accepted;
+    byId("success").hidden = !accepted;
+  });
+  byId("recover").addEventListener("click", () => {
+    byId("code").value = "LIVE-21";
+    byId("error").hidden = true;
+    byId("code").focus();
+  });
+  byId("reset").addEventListener("click", () => {
+    byId("entry").reset();
+    byId("error").hidden = true;
+    byId("code").focus();
+  });
+</script>
+</body>
+</html>

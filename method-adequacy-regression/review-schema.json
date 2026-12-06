@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["obligation", "outcome", "observed", "action", "target", "repair", "retest"],
+  "properties": {
+    "obligation": {"type": "string"},
+    "outcome": {"enum": ["pass", "fail", "insufficient_evidence"]},
+    "observed": {"type": "string"},
+    "action": {"enum": ["clarify_recovery_copy", "none", "other"]},
+    "target": {"type": "string"},
+    "repair": {"type": "string"},
+    "retest": {"type": "string"}
+  }
+}

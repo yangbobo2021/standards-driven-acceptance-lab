@@ -64,7 +64,7 @@ def ask_handoff(id, findings):
 {json.dumps({'id':id,'feedback':findings}, ensure_ascii=False, sort_keys=True, indent=2)}\n"""
 
 
-def call(prompt, kind, output, *, schema=None):
+def call(prompt, kind, output, *, schema=None, image=None):
     assert not output.exists(), output
     output.mkdir(parents=True)
     (output / "prompt.txt").write_text(prompt, encoding="utf-8")
@@ -77,6 +77,10 @@ def call(prompt, kind, output, *, schema=None):
                    "--sandbox", "read-only", "--disable", "shell_tool", "--disable", "unified_exec", "--disable", "apps",
                    "--disable", "plugins", "-c", 'web_search="disabled"', "-c", 'model_reasoning_effort="medium"',
                    "-m", MODEL, "--cd", directory, "--output-schema", str(supplied), "--json", "-"]
+        if image is not None:
+            screenshot = isolated / "screen.png"
+            screenshot.write_bytes(image.read_bytes())
+            command[-2:-2] = ["--image", str(screenshot)]
         reply = subprocess.run(command, input=prompt, capture_output=True, text=True, check=False, timeout=180)
     events = [json.loads(row) for row in reply.stdout.splitlines() if row]
     items = [event["item"] for event in events if event["type"] == "item.completed"]
@@ -89,6 +93,8 @@ def call(prompt, kind, output, *, schema=None):
                 "exit": reply.returncode, "completed": bool(complete), "tools_used": tool_calls,
                 "usage": complete.get("usage"), "prompt_sha256": digest(output / "prompt.txt"),
                 "schema_sha256": digest(schema)}
+    if image is not None:
+        metadata["image_sha256"] = digest(image)
     write(output / "metadata.json", metadata)
     if reply.returncode or tool_calls or not messages or not complete or not metadata["thread_id"]:
         raise RuntimeError(f"{output.name}: incomplete session or tool access; see session metadata")

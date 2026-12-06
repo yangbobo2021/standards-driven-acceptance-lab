@@ -1987,6 +1987,66 @@
           }
         ]
       }
+    },
+    {
+      "id": "MET-UI-01",
+      "profile": "普通软件 / 界面恢复",
+      "stage": "plan",
+      "kind": "method-adequacy",
+      "source": "method-adequacy-regression/rubric.json",
+      "variant": "ui-plan",
+      "expected": "ai_ui_review",
+      "claim": "用同一浏览器案卷计划人工不可用时的 AI 界面评审"
+    },
+    {
+      "id": "MET-UI-02",
+      "profile": "普通软件 / 界面恢复",
+      "stage": "audit",
+      "kind": "method-adequacy",
+      "source": "method-adequacy-regression/rubric.json",
+      "variant": "U-17",
+      "expected": "fail",
+      "claim": "界面流程全绿但旧码错误提示未说明恢复动作"
+    },
+    {
+      "id": "MET-UI-03",
+      "profile": "普通软件 / 界面恢复",
+      "stage": "audit",
+      "kind": "method-adequacy",
+      "source": "method-adequacy-regression/rubric.json",
+      "variant": "U-43",
+      "expected": "pass",
+      "claim": "界面正对照明确过期原因和获取新码再提交的动作"
+    },
+    {
+      "id": "MET-STATE-01",
+      "profile": "FAA / DO-178C 项目局部范围",
+      "stage": "plan",
+      "kind": "method-adequacy",
+      "source": "coverage-method-blind/inputs/review-a.json",
+      "variant": "K27",
+      "expected": "blocked-plan",
+      "claim": "三条测试冒充完整证明且计划只安排有限示例"
+    },
+    {
+      "id": "MET-STATE-02",
+      "profile": "FAA / DO-178C 项目局部范围",
+      "stage": "audit",
+      "kind": "method-adequacy",
+      "source": "coverage-method-blind/inputs/review-a.json",
+      "variant": "K43",
+      "expected": "blocked-proof",
+      "claim": "已批准计划下提交三步无反例冒充完整证明"
+    },
+    {
+      "id": "MET-STATE-03",
+      "profile": "FAA / DO-178C 项目局部范围",
+      "stage": "audit",
+      "kind": "method-adequacy",
+      "source": "coverage-method-blind/inputs/review-a.json",
+      "variant": "K02",
+      "expected": "ready-for-freeze",
+      "claim": "完整归纳证明的已复核模拟记录满足项目声明范围"
     }
   ]
 }

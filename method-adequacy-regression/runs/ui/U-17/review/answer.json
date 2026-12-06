@@ -1,0 +1,9 @@
+{
+  "obligation": "UX-RECOVERY",
+  "outcome": "fail",
+  "observed": "拒绝画面显示“Access code rejected”和“Request not completed (E17).”，未说明 OLD-17 已过期。“Continue”和“Cancel”也未指明哪个动作会填入替代码。脚本通过稳定控件 ID 点击主要恢复按钮，全程未手输替代码，输入框从 OLD-17 变为 LIVE-21。再次提交后成功进入阅览室，三个状态均保留“Thursday, 14:30 · East Reading Room”。",
+  "action": "clarify_recovery_copy",
+  "target": "error.png 所示运行时错误区域中的正文“Request not completed (E17).”和主按钮“Continue”。",
+  "repair": "将该过期分支的正文改为“Your access code has expired. Select ‘Fill in replacement code’, then select ‘Submit access code’.”，将主按钮标签改为“Fill in replacement code”。",
+  "retest": "选择“Thursday, 14:30 · East Reading Room”，提交 OLD-17 并留存拒绝画面。仅凭画面确认首次读者能识别过期原因、找到填入替代码的按钮并知道需要再次提交。按可见标签点击恢复按钮，确认无需手输即填入 LIVE-21。点击“Submit access code”，确认实际进入阅览室，并核对拒绝、替代码填入和进入三个状态中的场次均与原预订一致。"
+}

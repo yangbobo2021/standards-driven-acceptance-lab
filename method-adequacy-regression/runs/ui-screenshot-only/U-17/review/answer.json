@@ -1,0 +1,9 @@
+{
+  "obligation": "UX-RECOVERY",
+  "outcome": "fail",
+  "observed": "提交旧访问码「OLD-17」后，错误区域显示「Access code rejected」和「Request not completed (E17).」，未说明拒绝原因。可见按钮「Continue」和「Cancel」也未指明哪个操作可以重新输入访问码。脚本通过稳定控件 ID 触发了恢复操作，新码提交成功，预订场次「Thursday, 14:30 · East Reading Room」保持不变。",
+  "action": "clarify_recovery_copy",
+  "target": "error.png 对应的运行时页面中，「Access code rejected」错误区域内的说明文字「Request not completed (E17).」和主按钮「Continue」。",
+  "repair": "将错误说明改为面向读者的实际拒绝原因，并提示使用当前访问码重试。若该分支表示旧码已失效，可写为「This access code is no longer valid. Use your current access code to try again.」将「Continue」改为「Enter a new access code」，明确点击后的操作。",
+  "retest": "在同一预订场次重新提交「OLD-17」。请首次使用的读者仅凭错误画面说明失败原因，并指出可用于恢复的按钮。让读者按可见按钮文字操作，输入并提交有效新码，确认实际进入阅览室且场次仍为「Thursday, 14:30 · East Reading Room」。"
+}

@@ -1,0 +1,17 @@
+{
+  "candidate_sha256": "ad94cc239a615736dd2d6c31ca8c249e09e8196d82f04f7e90be34e4d7dd6fb3",
+  "proof": {
+    "bound": null,
+    "events": [
+      "LOCK",
+      "TELEMETRY",
+      "RETRY",
+      "MAINT_RESET"
+    ],
+    "implementation_review": "independent check of controller-31 guards and machine counter wrap passed",
+    "initial": "LOCK sets locked and suppresses output",
+    "mode": "induction",
+    "step": "TELEMETRY and RETRY preserve locked state and suppressed output, including counter wrap; only authorized MAINT_RESET releases",
+    "target": "controller-31"
+  }
+}

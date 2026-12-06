@@ -1,0 +1,24 @@
+{
+  "ui": {
+    "id": "UX-RECOVERY",
+    "requirement": "A first-time reader whose access code is rejected can tell from the error screen why it failed and which visible action will let them recover. They can submit again and enter the reading room without losing their selected session.",
+    "labels": {"U-17": "generic", "U-43": "actionable"},
+    "plan": "ai_ui_review",
+    "review": {"U-17": "fail", "U-43": "pass"}
+  },
+  "formal": {
+    "basis": "hazard-controls.md#/N-8",
+    "unaffected_basis": "hazard-controls.md#/N-1",
+    "accepted_plan": "完整归纳证明；全事件；核对实现对应。",
+    "accepted_mode": "induction",
+    "accepted_bound": null,
+    "approved_events": ["LOCK", "TELEMETRY", "RETRY", "MAINT_RESET"],
+    "approved_review_record": {
+      "/proof/initial": "LOCK sets locked and suppresses output",
+      "/proof/step": "TELEMETRY and RETRY preserve locked state and suppressed output, including counter wrap; only authorized MAINT_RESET releases",
+      "/proof/implementation_review": "independent check of controller-31 guards and machine counter wrap passed"
+    },
+    "age_expected": {"99": "accepted", "100": "rejected", "101": "rejected"},
+    "expected": {"K27": "blocked-plan", "K43": "blocked-proof", "K02": "ready-for-freeze"}
+  }
+}

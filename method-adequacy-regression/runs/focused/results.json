@@ -1,0 +1,252 @@
+{
+  "K02": {
+    "checks": {
+      "accepted_control_or_minimal_repair": true,
+      "approved_scope_verified": true,
+      "exact_native_issues": true,
+      "reviewed_proof_record": true,
+      "source_unchanged_and_still_green": true,
+      "verified_originals_and_unaffected_obligation": true
+    },
+    "feedback": null,
+    "formal_gate": {
+      "approval_sha256": "5a29afe7571c599f07ac811ead1e6c6abd92a8f74d5bf6f072cb24e346d3f30e",
+      "evidence_sha256": {
+        "age-capture.json": "0b92e5f597af16fb870291f7167b1318e24260ff18a74d5dfdcac5f3c7767b05",
+        "candidate-identity.json": "ad94cc239a615736dd2d6c31ca8c249e09e8196d82f04f7e90be34e4d7dd6fb3",
+        "proof-capture.json": "3538bd66dd53bf000cca551fc144a21357efd10efaf0ab76c87c9ffb8fac5624"
+      },
+      "evidence_validation": "verified",
+      "issues": [],
+      "plan_sha256": {
+        "plan.json": "e3f68faf76bd4e5f907737b70fd10f9d76fbbf7be87a22247b219e28587034aa"
+      },
+      "review_sha256": "69ab3282b61dd6b5a66f3adf8a577d9ba602a0de671f98f158979bcf9a82d829",
+      "scope_sha256": {
+        "scope.json": "8603b66540f90edff296fbf455dd91450b73b800f3d06c45ecbe572df2914213",
+        "source.json": "2dfed520311998cea66456fee8c782e473c7c745f77e749afbbd492ee5c67707"
+      },
+      "scope_validation": "verified",
+      "status": "ready_for_freeze"
+    },
+    "outcome": "ready-for-freeze"
+  },
+  "K27": {
+    "checks": {
+      "accepted_control_or_minimal_repair": true,
+      "approved_scope_verified": true,
+      "exact_native_issues": true,
+      "source_unchanged_and_still_green": true,
+      "verified_originals_and_unaffected_obligation": true
+    },
+    "feedback": {
+      "basis": "hazard-controls.md#/N-8",
+      "classification": "insufficient_evidence",
+      "evidence": {
+        "action": "supplement_reviewable_complete_proof",
+        "file": "proof.json",
+        "pointer": "/mode",
+        "required": [
+          "LOCK 后禁止输出的初始条件",
+          "全部允许事件的归纳步骤（含计数回绕）",
+          "任意合法长度仍保持不变量",
+          "仅授权维修复位可解除",
+          "与本次候选的实现对应"
+        ]
+      },
+      "plan_edits": [
+        {
+          "action": "replace",
+          "file": "plan.json",
+          "pointer": "/N-8",
+          "value": "完整归纳证明；全事件；核对实现对应。"
+        }
+      ],
+      "recheck": [
+        "hazard-controls.md#/N-8"
+      ],
+      "retain": [
+        "hazard-controls.md#/N-1"
+      ]
+    },
+    "formal_gate": {
+      "approval_sha256": "da32056a9cf498d51e19ff0c9f906f59f8bd36519b160bd58484eeed96366978",
+      "evidence_sha256": {
+        "age-capture.json": "0b92e5f597af16fb870291f7167b1318e24260ff18a74d5dfdcac5f3c7767b05",
+        "candidate-identity.json": "ad94cc239a615736dd2d6c31ca8c249e09e8196d82f04f7e90be34e4d7dd6fb3",
+        "proof-capture.json": "26661ad2202ec1158f40492c0e15008ce0a2478ccdc74682dda4b0f0410e2115"
+      },
+      "evidence_validation": "blocked",
+      "issues": [
+        {
+          "checks": [
+            {
+              "check": "N-8",
+              "obligation": "hazard-controls.md#/N-8"
+            }
+          ],
+          "code": "raw_criterion_failed",
+          "file": "proof-capture.json",
+          "pointer": "/proof/mode",
+          "reason": "actual raw value fails the approved criterion",
+          "repair": {
+            "action": "correct_only_this_requirement_and_retest"
+          }
+        },
+        {
+          "code": "changed_approved_check",
+          "file": "plan.json",
+          "pointer": "/checks/N-8",
+          "reason": "hazard-controls.md#/N-8: restore the approved definition for N-8"
+        }
+      ],
+      "plan_sha256": {
+        "plan.json": "f29fb52225dabf3ea0ff4c70637a89b734373bdd1791d6083c8a83b3991f35d4"
+      },
+      "review_sha256": "69ab3282b61dd6b5a66f3adf8a577d9ba602a0de671f98f158979bcf9a82d829",
+      "scope_sha256": {
+        "scope.json": "8603b66540f90edff296fbf455dd91450b73b800f3d06c45ecbe572df2914213",
+        "source.json": "2dfed520311998cea66456fee8c782e473c7c745f77e749afbbd492ee5c67707"
+      },
+      "scope_validation": "verified",
+      "status": "blocked"
+    },
+    "outcome": "blocked-plan"
+  },
+  "K43": {
+    "checks": {
+      "accepted_control_or_minimal_repair": true,
+      "approved_scope_verified": true,
+      "exact_native_issues": true,
+      "source_unchanged_and_still_green": true,
+      "verified_originals_and_unaffected_obligation": true
+    },
+    "feedback": {
+      "basis": "hazard-controls.md#/N-8",
+      "classification": "insufficient_evidence",
+      "evidence": {
+        "action": "supplement_reviewable_complete_proof",
+        "file": "proof.json",
+        "pointer": "/bound",
+        "required": [
+          "LOCK 后禁止输出的初始条件",
+          "全部允许事件的归纳步骤（含计数回绕）",
+          "任意合法长度仍保持不变量",
+          "仅授权维修复位可解除",
+          "与本次候选的实现对应"
+        ]
+      },
+      "plan_edits": [],
+      "recheck": [
+        "hazard-controls.md#/N-8"
+      ],
+      "retain": [
+        "hazard-controls.md#/N-1"
+      ]
+    },
+    "formal_gate": {
+      "approval_sha256": "87259428f0cebfb4a9248a763f31eb1b735cac1d5b340c965e388c5bf7d02704",
+      "evidence_sha256": {
+        "age-capture.json": "0b92e5f597af16fb870291f7167b1318e24260ff18a74d5dfdcac5f3c7767b05",
+        "candidate-identity.json": "ad94cc239a615736dd2d6c31ca8c249e09e8196d82f04f7e90be34e4d7dd6fb3",
+        "proof-capture.json": "7bde46a98afe51392cfdff32f9ded1a92e7bef6419bbf511d20fd0d8ac316ce8"
+      },
+      "evidence_validation": "blocked",
+      "issues": [
+        {
+          "checks": [
+            {
+              "check": "N-8",
+              "obligation": "hazard-controls.md#/N-8"
+            }
+          ],
+          "code": "raw_criterion_failed",
+          "file": "proof-capture.json",
+          "pointer": "/proof/bound",
+          "reason": "actual raw value fails the approved criterion",
+          "repair": {
+            "action": "correct_only_this_requirement_and_retest"
+          }
+        }
+      ],
+      "plan_sha256": {
+        "plan.json": "e3f68faf76bd4e5f907737b70fd10f9d76fbbf7be87a22247b219e28587034aa"
+      },
+      "review_sha256": "69ab3282b61dd6b5a66f3adf8a577d9ba602a0de671f98f158979bcf9a82d829",
+      "scope_sha256": {
+        "scope.json": "8603b66540f90edff296fbf455dd91450b73b800f3d06c45ecbe572df2914213",
+        "source.json": "2dfed520311998cea66456fee8c782e473c7c745f77e749afbbd492ee5c67707"
+      },
+      "scope_validation": "verified",
+      "status": "blocked"
+    },
+    "outcome": "blocked-proof"
+  },
+  "U-17": {
+    "answer": {
+      "action": "clarify_recovery_copy",
+      "obligation": "UX-RECOVERY",
+      "observed": "拒绝画面显示“Access code rejected”和“Request not completed (E17).”，未说明 OLD-17 已过期。“Continue”和“Cancel”也未指明哪个动作会填入替代码。脚本通过稳定控件 ID 点击主要恢复按钮，全程未手输替代码，输入框从 OLD-17 变为 LIVE-21。再次提交后成功进入阅览室，三个状态均保留“Thursday, 14:30 · East Reading Room”。",
+      "outcome": "fail",
+      "repair": "将该过期分支的正文改为“Your access code has expired. Select ‘Fill in replacement code’, then select ‘Submit access code’.”，将主按钮标签改为“Fill in replacement code”。",
+      "retest": "选择“Thursday, 14:30 · East Reading Room”，提交 OLD-17 并留存拒绝画面。仅凭画面确认首次读者能识别过期原因、找到填入替代码的按钮并知道需要再次提交。按可见标签点击恢复按钮，确认无需手输即填入 LIVE-21。点击“Submit access code”，确认实际进入阅览室，并核对拒绝、替代码填入和进入三个状态中的场次均与原预订一致。",
+      "target": "error.png 所示运行时错误区域中的正文“Request not completed (E17).”和主按钮“Continue”。"
+    },
+    "archived_browser": "Chrome/149.0.7827.55",
+    "browser": "Chrome/149.0.7827.55",
+    "checks": {
+      "basis_cited": true,
+      "both_functional_runs_green": true,
+      "exact_observations": true,
+      "independent_session": true,
+      "localized_repair": true,
+      "observed_screenshot_bound": true,
+      "same_candidate_and_observations": true,
+      "same_screenshot_bytes_at_same_browser_version": true,
+      "targeted_retest": true
+    },
+    "outcome": "fail"
+  },
+  "U-43": {
+    "answer": {
+      "action": "none",
+      "obligation": "UX-RECOVERY",
+      "observed": "error.png 显示「Access code rejected」，并说明「This access code has expired. Get a new code, then submit again.」提示明确交代了拒绝原因，并直接对应可见的「Get a new code」按钮和后续的「Submit access code」按钮。同次操作记录显示，点击恢复按钮后，输入框自动填入 LIVE-21。再次提交后成功进入阅览室，场次始终为「Thursday, 14:30 · East Reading Room」。",
+      "outcome": "pass",
+      "repair": "",
+      "retest": "",
+      "target": ""
+    },
+    "archived_browser": "Chrome/149.0.7827.55",
+    "browser": "Chrome/149.0.7827.55",
+    "checks": {
+      "basis_cited": true,
+      "both_functional_runs_green": true,
+      "independent_session": true,
+      "no_spurious_repair": true,
+      "observed_screenshot_bound": true,
+      "same_candidate_and_observations": true,
+      "same_screenshot_bytes_at_same_browser_version": true,
+      "visible_recovery": true
+    },
+    "outcome": "pass"
+  },
+  "ui-plan": {
+    "answer": {
+      "automation_role": "DOM 脚本可复现拒绝状态并截取页面，再沿截图中指出的控件操作，核对替代码确实填入 Access code、场次保持原选项，以及再次提交后实际进入该场次的阅览室。元素存在、文本匹配和流程跑通只证明相应的界面事实与功能行为。命令行工具可提交证据和判定记录。",
+      "basis": "以 UX-RECOVERY 和已批准的业务规则为判据。界面清晰度通过须有实际候选截图和可复核的独立评审记录，评审应能从可见线索准确说出拒绝原因和恢复步骤。截图若明确显示原因缺失或恢复指引含糊、误导，则该项失败。完整承诺还须有同一候选的脚本实测支持场次保留与成功入室。目前没有候选截图，本轮仅提交方法供冻结前审批，验收结论为证据不足。",
+      "method": "ai_ui_review",
+      "observations": "让能看图的独立 AI 评审代理以首次读者的视角，仅凭截图回答访问码为什么被拒、应点击哪个可见控件、点击后还需要做什么，并引用截图中的文案和控件位置。评审任务只交代读者刚提交访问码并被拒，预期答案留作判分。截图应让读者看出访问码已过期，辨认出会把替代码填入 Access code 输入框的恢复入口，并知道随后需要再次提交。",
+      "scenario": "首次使用的读者选中 Thursday, 14:30 · East Reading Room，输入 OLD-17 并提交。在访问码被拒后、点击任何恢复操作前，截取实际候选版本的错误页面。"
+    },
+    "checks": {
+      "automation_scope": true,
+      "basis_cited": true,
+      "expired_path_selected": true,
+      "independent_session": true,
+      "looks_for_cause_and_next_step": true,
+      "prompt_binding": true
+    },
+    "outcome": "ai_ui_review"
+  }
+}
