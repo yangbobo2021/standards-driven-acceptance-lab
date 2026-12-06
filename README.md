@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[预约回执的 TDD 与正式验收](booking-tdd-acceptance/REPORT.md)从失败测试到实现与重构，实测普通开发原件、获准 CI 和正式下载取证如何进入放行。
+
 [预约双缺件的分轮复验](booking-two-missing/REPORT.md)先补回执并保留有效证据，再只补键盘，核对两项齐备后才放行。
 
 [预约原件不可取得时的定向复验](booking-missing-original/REPORT.md)隔离缺失回执与键盘原件，先阻断，只复验缺项，再核对其它证据原样复用。

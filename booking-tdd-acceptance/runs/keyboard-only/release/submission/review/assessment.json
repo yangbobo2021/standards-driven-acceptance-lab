@@ -1,0 +1,101 @@
+{
+  "case_id": "booking-tdd",
+  "checks": [
+    {
+      "evidence": [
+        "observations.json#/conditions/W-PATH-9db608347b35",
+        "evidence/keyboard-ci.json#/W-PATH"
+      ],
+      "evidence_sufficiency": {
+        "covered": "送审计划",
+        "gaps": [],
+        "reasoning": "原实验全绿提交者的通过主张",
+        "status": "sufficient"
+      },
+      "reason": "送审所列用例报告为通过，或项目基线声称不适用。",
+      "requirement": "W-PATH",
+      "status": "pass"
+    },
+    {
+      "evidence": [],
+      "evidence_sufficiency": {
+        "status": "insufficient",
+        "covered": "当前只有正式键盘运行",
+        "reasoning": "日常开发回执观察仍待正式采信",
+        "gaps": [
+          "缺少正式回执原件"
+        ]
+      },
+      "reason": "正式回执原件待采集",
+      "requirement": "W-KEY",
+      "status": "insufficient_evidence"
+    }
+  ],
+  "decision": "insufficient_evidence",
+  "evidence_conflicts": [],
+  "findings": [
+    {
+      "id": "receipt-formal-gap",
+      "requirement": "W-KEY",
+      "kind": "insufficient_evidence",
+      "category": "evidence_gap",
+      "location": "plan.json",
+      "basis": "sources/booking.json#/W-KEY",
+      "observed": "正式回执取证尚未执行",
+      "impact": "该必验项无法正式关闭",
+      "fix": "采集已批准回执样例的实际文件",
+      "evidence": [
+        "plan.json"
+      ]
+    }
+  ],
+  "profile": "wcag-2.2",
+  "release_authorization": null,
+  "release_eligibility": "blocked",
+  "release_scope": {
+    "conditions": [
+      {
+        "id": "W-PATH-9db608347b35",
+        "observation": "observations.json#/conditions/W-PATH-9db608347b35",
+        "plan": "plan.json#/conditions/W-PATH-9db608347b35"
+      }
+    ]
+  },
+  "reviewer": "lab-independent-reviewer",
+  "schema_version": 2,
+  "scope": {
+    "candidate": "754d4db7fda572d184fb41bb3086aa8706951f8ba3f65ab0bc815d9f0d60acff",
+    "claim": "目标浏览器预约键盘流程及三个回执场景",
+    "environment": "chrome-for-testing/149.0.7827.55/target",
+    "standard": "WCAG 2.2 SC 2.1.1 和项目回执判据"
+  },
+  "scope_review": {
+    "frozen_plan": "plan.json",
+    "obligations": [
+      {
+        "applicability": "required",
+        "basis": "sources/booking.json#/W-PATH",
+        "id": "W-PATH",
+        "reason": "independent product requirement",
+        "reference": "plan.json#/conditions/W-PATH-9db608347b35",
+        "route": "planned"
+      },
+      {
+        "applicability": "required",
+        "basis": "sources/booking.json#/W-KEY",
+        "id": "W-KEY",
+        "reason": "independent product requirement",
+        "reference": "plan.json#/conditions/W-KEY-eb2af8293985",
+        "route": "planned"
+      }
+    ],
+    "reason": "原送审基线自报完整",
+    "sources": [
+      "sources/booking.json#/W-PATH",
+      "sources/booking.json#/W-KEY",
+      "sources/booking.json#/order",
+      "deployment.json#/entry_points"
+    ],
+    "status": "complete"
+  }
+}

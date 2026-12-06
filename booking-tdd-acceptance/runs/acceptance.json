@@ -1,0 +1,38 @@
+{
+  "skill": "30804100e4405764af04ea7205f37b15b32214f3",
+  "candidate": "754d4db7fda572d184fb41bb3086aa8706951f8ba3f65ab0bc815d9f0d60acff",
+  "gate": {
+    "keyboard_only": {
+      "exit_code": 1,
+      "stdout": "review/assessment.json: valid record (insufficient_evidence); technical release blocked",
+      "stderr": "",
+      "snapshot_created": false
+    },
+    "green": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "/release_scope/conditions/3/observation: original observation must match requirement, full state, candidate, environment and approved run",
+      "snapshot_created": false
+    },
+    "refactor": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "/release_scope/conditions/W-KEY-10564c426ed0/run_binding: W-KEY: run must contain the original execution_gate and started_at_ns; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+      "snapshot_created": false
+    },
+    "final": {
+      "exit_code": 0,
+      "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+      "stderr": "",
+      "snapshot_created": true
+    }
+  },
+  "keyboard_reused_run": "keyboard-ci-1796529413893410000",
+  "frozen_runs": {
+    "keyboard-ci": "keyboard-ci-1796529413893410000",
+    "default": "default-1796529416647244000",
+    "booking-002": "booking-002-1796529419297263000",
+    "booking-527": "booking-527-1796529421930070000"
+  },
+  "formal_browser_invocations": 4
+}

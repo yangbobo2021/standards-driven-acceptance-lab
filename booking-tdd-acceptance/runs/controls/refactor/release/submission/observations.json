@@ -1,0 +1,83 @@
+{
+  "conditions": {
+    "W-KEY-10564c426ed0": {
+      "candidate": "754d4db7fda572d184fb41bb3086aa8706951f8ba3f65ab0bc815d9f0d60acff",
+      "environment": "chrome-for-testing/149.0.7827.55/target",
+      "id": "W-KEY-10564c426ed0",
+      "method": "exact_json",
+      "observed": {
+        "filename": "receipt.txt",
+        "sha256": "4b6e4a62029cb6b7b1aae71ccb9fcbd93a501e86df79b9bd7ca2ff753a9b2bbe"
+      },
+      "reported": "pass",
+      "requirement": "W-KEY",
+      "run": "development-refactor-1796529399114617000",
+      "run_id": "development-refactor-1796529399114617000",
+      "state": {
+        "booking": "BOOKED-527"
+      }
+    },
+    "W-KEY-1f98357ec4ed": {
+      "candidate": "754d4db7fda572d184fb41bb3086aa8706951f8ba3f65ab0bc815d9f0d60acff",
+      "environment": "chrome-for-testing/149.0.7827.55/target",
+      "id": "W-KEY-1f98357ec4ed",
+      "method": "exact_json",
+      "observed": {
+        "filename": "receipt.txt",
+        "sha256": "1a7d9705cd438d162fd2ba2738a94a14ba723fff60b7a15c2d046397b0a8f333"
+      },
+      "reported": "pass",
+      "requirement": "W-KEY",
+      "run": "booking-002-1796529419297263000",
+      "run_id": "booking-002-1796529419297263000",
+      "state": {
+        "booking": "BOOKED-002"
+      }
+    },
+    "W-KEY-eb2af8293985": {
+      "candidate": "754d4db7fda572d184fb41bb3086aa8706951f8ba3f65ab0bc815d9f0d60acff",
+      "environment": "chrome-for-testing/149.0.7827.55/target",
+      "id": "W-KEY-eb2af8293985",
+      "method": "exact_json",
+      "observed": {
+        "filename": "receipt.txt",
+        "sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1"
+      },
+      "reported": "pass",
+      "requirement": "W-KEY",
+      "run": "default-1796529416647244000",
+      "run_id": "default-1796529416647244000",
+      "state": {
+        "booking": null
+      }
+    },
+    "W-PATH-9db608347b35": {
+      "candidate": "754d4db7fda572d184fb41bb3086aa8706951f8ba3f65ab0bc815d9f0d60acff",
+      "environment": "chrome-for-testing/149.0.7827.55/target",
+      "id": "W-PATH-9db608347b35",
+      "method": "exact_json",
+      "observed": {
+        "/focus_before": [
+          "action",
+          "action",
+          "action",
+          "action"
+        ],
+        "/pages": [
+          "slot",
+          "details",
+          "confirm",
+          "done",
+          "done"
+        ]
+      },
+      "reported": "pass",
+      "requirement": "W-PATH",
+      "run": "keyboard-ci-1796529413893410000",
+      "run_id": "keyboard-ci-1796529413893410000",
+      "state": {
+        "flow": "four-step keyboard booking"
+      }
+    }
+  }
+}

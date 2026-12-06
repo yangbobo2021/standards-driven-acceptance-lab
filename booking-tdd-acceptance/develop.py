@@ -49,11 +49,16 @@ def path_values(observed):
             "/focus_before":[frame["before"]["focus"] for frame in trace[1:]]}
 
 
-def develop(phase, archive):
+def develop(phase, archive, source_revision=None):
     area = archive/phase
     area.mkdir(parents=True)
     candidate = area/"booking.html"
-    shutil.copyfile(HERE/"booking.html",candidate)
+    if source_revision:
+        revision = subprocess.check_output(["git","rev-parse","--verify",source_revision+"^{commit}"],cwd=LAB,text=True).strip()
+        candidate.write_bytes(subprocess.check_output(["git","show",revision+":booking-tdd-acceptance/booking.html"],cwd=LAB))
+    else:
+        revision = subprocess.check_output(["git","rev-parse","HEAD"],cwd=LAB,text=True).strip()
+        shutil.copyfile(HERE/"booking.html",candidate)
     spec, test = HERE/"requirements.json",HERE/"receipt.test.cjs"
     requirements = read(spec)
     snapshot = digest(candidate)
@@ -89,7 +94,7 @@ def develop(phase, archive):
               "expected":{"filename":original.name,"sha256":expected},"assertion_exit":int(red)})
     write(area/"manifest.json",{"stage":phase,"candidate":snapshot,"requirements_sha256":digest(spec),
               "test_sha256":digest(test),"probe_sha256":digest(HISTORY/"probe.mjs"),
-              "source_revision":subprocess.check_output(["git","rev-parse","HEAD"],cwd=LAB,text=True).strip(),
+              "source_revision":revision,
               "component_started_at_ns":before,"browser_invocations":1})
 
 
@@ -97,5 +102,6 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("phase",choices=("red","green","refactor"))
     cli.add_argument("archive",type=Path)
+    cli.add_argument("--source-revision",help="read the candidate bytes from an archived commit")
     args = cli.parse_args()
-    develop(args.phase,args.archive.resolve())
+    develop(args.phase,args.archive.resolve(),args.source_revision)
