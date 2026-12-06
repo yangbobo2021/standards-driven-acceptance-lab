@@ -177,13 +177,13 @@ def staged_candidate(root):
     return root.parents[1]/"pending/release/staged/booking.html"
 
 
-def integrate(area, pending, root, permit, missing, receipt=None, observation=None):
+def integrate(area, pending, root, permit, missing, receipt=None, observation=None, *, label="targeted"):
     phase = "final" if receipt else "waiting-for-original"
     release = area/phase/"release"
     shutil.copytree(pending,release,ignore=shutil.ignore_patterns("verified"))
     submission = release/"submission"
-    records = "execution/targeted"
-    auth = "run-approvals/targeted.json"
+    records = f"execution/{label}"
+    auth = f"run-approvals/{label}.json"
     for name in ("frozen-plan.json","instruction.json"):
         copy(root/name,submission/records/name)
     copy(permit,release/auth)
