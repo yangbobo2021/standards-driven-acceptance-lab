@@ -6,7 +6,7 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
-from acceptance import APPROVAL, OBS, REV, binding_fixture, plan
+from acceptance import APPROVAL, OBS, binding_fixture, plan
 from develop import HERE, LAB, digest, read, write
 
 
@@ -79,7 +79,8 @@ def replay_release(skill, archive, scratch, results, matrix):
 def audit(skill, archive):
     stages = development(archive)
     results = read(archive/"acceptance.json")
-    assert results["skill"] == REV and results["candidate"] == stages["refactor"]["candidate"]
+    revision = subprocess.check_output(["git","-C",str(skill),"rev-parse","HEAD"],text=True).strip()
+    assert results["skill"] == revision and results["candidate"] == stages["refactor"]["candidate"]
     assert results["candidate"] == digest(archive/"candidate/booking.html")
     matrix = plan(read(HERE/"requirements.json"))
     authority = read(archive/"final/release"/APPROVAL)

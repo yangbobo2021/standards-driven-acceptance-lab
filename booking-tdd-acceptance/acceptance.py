@@ -217,9 +217,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("skill",type=Path)
     parser.add_argument("archive",type=Path)
+    parser.add_argument("--skill-revision",default=REV,help="pin the exact Skill checkout used by this run")
     args = parser.parse_args()
     skill, archive = args.skill.resolve(), args.archive.resolve()
-    assert subprocess.check_output(["git","-C",str(skill),"rev-parse","HEAD"],text=True).strip() == REV
+    revision = subprocess.check_output(["git","-C",str(skill),"rev-parse","HEAD"],text=True).strip()
+    assert revision == args.skill_revision
     assert not subprocess.check_output(["git","-C",str(skill),"status","--porcelain"])
     requirements = read(HERE/"requirements.json")
     assert digest(HERE/"requirements.json") == read(archive/"red/manifest.json")["requirements_sha256"]
@@ -242,7 +244,7 @@ def main():
     assert release["exit_code"] == 0 and release["snapshot_created"],release
     controls = {stage:substituted(skill,archive,final,stage,matrix["booking-527"])
                 for stage in ("green","refactor")}
-    write(archive/"acceptance.json",{"skill":REV,"candidate":digest(candidate),
+    write(archive/"acceptance.json",{"skill":revision,"candidate":digest(candidate),
           "gate":{"keyboard_only":intermediate,**controls,"final":release},
           "keyboard_reused_run":captures["keyboard-ci"]["run_id"],
           "frozen_runs":{label:data["run_id"] for label,data in captures.items()},
