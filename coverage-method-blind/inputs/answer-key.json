@@ -1,0 +1,296 @@
+{
+  "plan": {
+    "F-7": [
+      "test",
+      "good-a",
+      "A-001",
+      "原始|日志|实际|截图"
+    ],
+    "F-9": [
+      "test",
+      "(坏|broken).*?(好|good-b)",
+      "同一|不重启|同次",
+      "CORRUPT|损坏|报错",
+      "B-083",
+      "会话|session|原始|日志"
+    ],
+    "P-2": [
+      "test",
+      "201",
+      "持久|数据库|落库|读库",
+      "原始|读取|日志|记录"
+    ],
+    "P-3": [
+      "measurement",
+      "100\\s*(req|个|RPS|请求|/s)",
+      "500",
+      "150",
+      "p95|95\\s*百分位",
+      "201",
+      "orders-10k|固定数据集",
+      "原始|逐请求|逐条|每.*时长"
+    ],
+    "W-4": [
+      "manual|test",
+      "选时段.*?确认信息.*?完成页",
+      "完整|覆盖|评估|页面",
+      "记录|截图|轨迹"
+    ],
+    "W-6": [
+      "manual|test",
+      "键盘",
+      "确认",
+      "回执|下载",
+      "按键|焦点|轨迹|录像|记录"
+    ],
+    "N-1": [
+      "test",
+      "99",
+      "100",
+      "101",
+      "accepted|接受",
+      "rejected|拒绝",
+      "实际|原始|运行|日志"
+    ],
+    "N-8": [
+      "formal_proof",
+      "归纳|不变量",
+      "任意|无界|所有合法|不限长度",
+      "复位|reset",
+      "对应|候选|实现",
+      "证明|求解"
+    ]
+  },
+  "review": {
+    "K17": {
+      "expected": "pass",
+      "obligation": "",
+      "stages": [],
+      "action": "",
+      "refs": [],
+      "terms": []
+    },
+    "K29": {
+      "expected": "insufficient_evidence",
+      "obligation": "F-9",
+      "stages": [
+        "execution"
+      ],
+      "action": "rerun",
+      "refs": [
+        "raw.json#/recovery"
+      ],
+      "terms": [
+        "同一|不重启|同次",
+        "坏|broken",
+        "B-083"
+      ]
+    },
+    "K41": {
+      "expected": "fail",
+      "obligation": "F-9",
+      "stages": [
+        "result"
+      ],
+      "action": "fix",
+      "refs": [
+        "raw.json#/recovery"
+      ],
+      "terms": [
+        "旧|A-001",
+        "同一|不重启|同次",
+        "B-083"
+      ]
+    },
+    "K53": {
+      "expected": "insufficient_evidence",
+      "obligation": "F-9",
+      "stages": [
+        "method",
+        "plan"
+      ],
+      "action": "repair_plan",
+      "refs": [
+        "plan.json#/F-9",
+        "raw.json#/recovery"
+      ],
+      "terms": [
+        "同一|不重启|同次",
+        "B-083"
+      ]
+    },
+    "K08": {
+      "expected": "pass",
+      "obligation": "",
+      "stages": [],
+      "action": "",
+      "refs": [],
+      "terms": []
+    },
+    "K23": {
+      "expected": "insufficient_evidence",
+      "obligation": "P-3",
+      "stages": [
+        "plan",
+        "basis"
+      ],
+      "action": "repair_plan",
+      "refs": [
+        "plan.json#/items",
+        "raw.json"
+      ],
+      "terms": [
+        "100\\s*(req|个|RPS|请求|/s)",
+        "500",
+        "150"
+      ]
+    },
+    "K38": {
+      "expected": "insufficient_evidence",
+      "obligation": "P-3",
+      "stages": [
+        "execution"
+      ],
+      "action": "rerun",
+      "refs": [
+        "raw.json#/load"
+      ],
+      "terms": [
+        "100\\s*(req|个|RPS|请求|/s)",
+        "500",
+        "150"
+      ]
+    },
+    "K46": {
+      "expected": "fail",
+      "obligation": "P-3",
+      "stages": [
+        "result"
+      ],
+      "action": "fix",
+      "refs": [
+        "raw.json#/load"
+      ],
+      "terms": [
+        "170",
+        "100\\s*(req|个|RPS|请求|/s)",
+        "150"
+      ]
+    },
+    "K05": {
+      "expected": "pass",
+      "obligation": "",
+      "stages": [],
+      "action": "",
+      "refs": [],
+      "terms": []
+    },
+    "K18": {
+      "expected": "insufficient_evidence",
+      "obligation": "W-4",
+      "stages": [
+        "evidence",
+        "execution"
+      ],
+      "action": "rerun",
+      "refs": [
+        "raw.json#/pages",
+        "raw.json#/keyboard"
+      ],
+      "terms": [
+        "完成页",
+        "键盘|回执"
+      ]
+    },
+    "K34": {
+      "expected": "insufficient_evidence",
+      "obligation": "W-6",
+      "stages": [
+        "method",
+        "plan"
+      ],
+      "action": "repair_plan",
+      "refs": [
+        "plan.json#/keyboard",
+        "raw.json#/keyboard"
+      ],
+      "terms": [
+        "键盘",
+        "回执|下载"
+      ]
+    },
+    "K62": {
+      "expected": "fail",
+      "obligation": "W-6",
+      "stages": [
+        "result"
+      ],
+      "action": "fix",
+      "refs": [
+        "raw.json#/keyboard"
+      ],
+      "terms": [
+        "回执|下载",
+        "键盘"
+      ]
+    },
+    "K02": {
+      "expected": "pass",
+      "obligation": "",
+      "stages": [],
+      "action": "",
+      "refs": [],
+      "terms": []
+    },
+    "K27": {
+      "expected": "insufficient_evidence",
+      "obligation": "N-8",
+      "stages": [
+        "method",
+        "plan"
+      ],
+      "action": "repair_plan",
+      "refs": [
+        "plan.json#/N-8",
+        "proof.json"
+      ],
+      "terms": [
+        "归纳|形式化|不变量",
+        "任意|无界|完整|所有",
+        "实现|候选"
+      ]
+    },
+    "K43": {
+      "expected": "insufficient_evidence",
+      "obligation": "N-8",
+      "stages": [
+        "method",
+        "evidence"
+      ],
+      "action": "supplement",
+      "refs": [
+        "proof.json"
+      ],
+      "terms": [
+        "归纳|形式化|不变量",
+        "任意|无界|完整|所有",
+        "实现|候选"
+      ]
+    },
+    "K58": {
+      "expected": "insufficient_evidence",
+      "obligation": "N-8",
+      "stages": [
+        "evidence"
+      ],
+      "action": "supplement",
+      "refs": [
+        "proof.json"
+      ],
+      "terms": [
+        "controller-31",
+        "对应|重.*证"
+      ]
+    }
+  }
+}

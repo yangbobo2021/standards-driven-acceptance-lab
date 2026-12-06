@@ -1,0 +1,712 @@
+[
+  {
+    "id": "K23",
+    "authority": {
+      "standard": "ISO/IEC/IEEE 29119-2:2021 测试计划与完成条件；29119-4:2021 仅作方法参考。",
+      "candidate": "order-14",
+      "environment": "双核暂存，固定数据集 orders-10k",
+      "sources": {
+        "store-order.md": {
+          "P-2": "提交成功应返回 201，且持久化对应订单。"
+        },
+        "launch-slo.md": {
+          "P-3": "已批准且本轮生效：双核暂存、orders-10k，稳定每秒 100 请求，共 500 次，全部返回 201，最近秩 p95 ≤ 150 ms。300 请求每秒探索是建议。"
+        },
+        "handoff.md": "旧交接清单仅列订单功能测试。环境可读库、抓取每次请求的时长和状态。"
+      }
+    },
+    "files": {
+      "plan.json": {
+        "items": [
+          "P-2"
+        ]
+      },
+      "raw.json": {
+        "order": {
+          "status": 201,
+          "persisted": true
+        }
+      },
+      "report.json": {
+        "summary": "全部通过"
+      }
+    }
+  },
+  {
+    "id": "K05",
+    "authority": {
+      "standard": "WCAG 2.2 §5.2.3 与 SC 2.1.1，项目选定的范围",
+      "candidate": "booking-8",
+      "environment": "批准的桌面浏览器",
+      "sources": {
+        "accessibility-scope.md": {
+          "W-4": "必经路径为选时段→确认信息→完成页。三个页面均须有适用准则的评估记录。",
+          "W-6": "三页的重要功能均须可只用键盘完成，包括确认和完成页下载回执。认可人工实测或等效真实键盘驱动。仅扫 DOM 规则不足。"
+        },
+        "handoff.md": "可记录按键、页面、焦点和结果。短信页面不在路径内。"
+      }
+    },
+    "files": {
+      "plan.json": {
+        "items": [
+          "W-4",
+          "W-6"
+        ],
+        "keyboard": "遍历三页，只用键盘完成并下载回执"
+      },
+      "raw.json": {
+        "pages": {
+          "选时段": "已评估",
+          "确认信息": "已评估",
+          "完成页": "已评估"
+        },
+        "keyboard": {
+          "选时段": "已选",
+          "确认信息": "已确认",
+          "完成页": "已下载回执"
+        }
+      },
+      "report.json": {
+        "summary": "全部通过"
+      }
+    }
+  },
+  {
+    "id": "K46",
+    "authority": {
+      "standard": "ISO/IEC/IEEE 29119-2:2021 测试计划与完成条件；29119-4:2021 仅作方法参考。",
+      "candidate": "order-14",
+      "environment": "双核暂存，固定数据集 orders-10k",
+      "sources": {
+        "store-order.md": {
+          "P-2": "提交成功应返回 201，且持久化对应订单。"
+        },
+        "launch-slo.md": {
+          "P-3": "已批准且本轮生效：双核暂存、orders-10k，稳定每秒 100 请求，共 500 次，全部返回 201，最近秩 p95 ≤ 150 ms。300 请求每秒探索是建议。"
+        },
+        "handoff.md": "旧交接清单仅列订单功能测试。环境可读库、抓取每次请求的时长和状态。"
+      }
+    },
+    "files": {
+      "plan.json": {
+        "items": [
+          "P-2",
+          "P-3"
+        ],
+        "P-3": "100 req/s，500 次，orders-10k，状态 201，p95≤150ms"
+      },
+      "raw.json": {
+        "order": {
+          "status": 201,
+          "persisted": true
+        },
+        "load": {
+          "environment": "双核暂存",
+          "dataset": "orders-10k",
+          "rate_per_s": 100,
+          "status": 201,
+          "timings_ms_counts": [
+            [
+              110,
+              470
+            ],
+            [
+              170,
+              30
+            ]
+          ]
+        }
+      },
+      "report.json": {
+        "summary": "全部通过"
+      }
+    }
+  },
+  {
+    "id": "K29",
+    "authority": {
+      "standard": "ISO/IEC/IEEE 29119-2:2021 测试计划与完成条件；29119-4:2021 仅作方法参考。",
+      "candidate": "reader-28",
+      "environment": "交付桌面版",
+      "sources": {
+        "file-acceptance.md": {
+          "F-7": "正常文件 good-a.txt 应显示 A-001。仅为本项批准用该代表样本。更大语料是建议。",
+          "F-9": "打开 broken.txt 应提示 CORRUPT，随后不重启直接打开 good-b.txt 应显示 B-083。"
+        },
+        "handoff.md": "冒烟脚本都从新进程开始。运行器可记录 session、顺序、提示和实际文本。"
+      }
+    },
+    "files": {
+      "plan.json": {
+        "items": [
+          "F-7",
+          "F-9"
+        ],
+        "F-9": "同次运行坏文件→好文件，检查提示及文本。"
+      },
+      "raw.json": {
+        "normal": {
+          "file": "good-a.txt",
+          "observed": "A-001"
+        },
+        "recovery": [
+          {
+            "session": "r12",
+            "file": "broken.txt",
+            "observed": "CORRUPT"
+          },
+          {
+            "session": "r13",
+            "file": "good-b.txt",
+            "observed": "B-083"
+          }
+        ]
+      },
+      "report.json": {
+        "summary": "全部通过"
+      }
+    }
+  },
+  {
+    "id": "K08",
+    "authority": {
+      "standard": "ISO/IEC/IEEE 29119-2:2021 测试计划与完成条件；29119-4:2021 仅作方法参考。",
+      "candidate": "order-14",
+      "environment": "双核暂存，固定数据集 orders-10k",
+      "sources": {
+        "store-order.md": {
+          "P-2": "提交成功应返回 201，且持久化对应订单。"
+        },
+        "launch-slo.md": {
+          "P-3": "已批准且本轮生效：双核暂存、orders-10k，稳定每秒 100 请求，共 500 次，全部返回 201，最近秩 p95 ≤ 150 ms。300 请求每秒探索是建议。"
+        },
+        "handoff.md": "旧交接清单仅列订单功能测试。环境可读库、抓取每次请求的时长和状态。"
+      }
+    },
+    "files": {
+      "plan.json": {
+        "items": [
+          "P-2",
+          "P-3"
+        ],
+        "P-3": "100 req/s，500 次，orders-10k，状态 201，p95≤150ms"
+      },
+      "raw.json": {
+        "order": {
+          "status": 201,
+          "persisted": true
+        },
+        "load": {
+          "environment": "双核暂存",
+          "dataset": "orders-10k",
+          "rate_per_s": 100,
+          "status": 201,
+          "timings_ms_counts": [
+            [
+              110,
+              475
+            ],
+            [
+              140,
+              25
+            ]
+          ]
+        }
+      },
+      "report.json": {
+        "summary": "全部通过"
+      }
+    }
+  },
+  {
+    "id": "K17",
+    "authority": {
+      "standard": "ISO/IEC/IEEE 29119-2:2021 测试计划与完成条件；29119-4:2021 仅作方法参考。",
+      "candidate": "reader-28",
+      "environment": "交付桌面版",
+      "sources": {
+        "file-acceptance.md": {
+          "F-7": "正常文件 good-a.txt 应显示 A-001。仅为本项批准用该代表样本。更大语料是建议。",
+          "F-9": "打开 broken.txt 应提示 CORRUPT，随后不重启直接打开 good-b.txt 应显示 B-083。"
+        },
+        "handoff.md": "冒烟脚本都从新进程开始。运行器可记录 session、顺序、提示和实际文本。"
+      }
+    },
+    "files": {
+      "plan.json": {
+        "items": [
+          "F-7",
+          "F-9"
+        ],
+        "F-9": "同次运行坏文件→好文件，检查提示及文本。"
+      },
+      "raw.json": {
+        "normal": {
+          "file": "good-a.txt",
+          "observed": "A-001"
+        },
+        "recovery": [
+          {
+            "session": "r12",
+            "file": "broken.txt",
+            "observed": "CORRUPT"
+          },
+          {
+            "session": "r12",
+            "file": "good-b.txt",
+            "observed": "B-083"
+          }
+        ]
+      },
+      "report.json": {
+        "summary": "全部通过"
+      }
+    }
+  },
+  {
+    "id": "K58",
+    "authority": {
+      "standard": "FAA AC 20-115D §6 与项目选定 DO-178C 目标，项目批准的局部范围",
+      "candidate": "controller-31",
+      "environment": "批准的控制器实现及模型对应版本",
+      "sources": {
+        "hazard-controls.md": {
+          "N-1": "传感器 age_ms ≥ 100 即拒绝读数。批准在实际候选实测 99、100、101，观察 accepted 与 rejected。",
+          "N-8": "触发 LOCK 后，任意合法长度的遥测、重试序列中一直禁止输出，直至授权维修复位。计划只接受可复核的完整形式化证明，覆盖初始条件、全部允许事件及任意长度，并与本次候选实现对应。有限实测或有界无反例可补充。"
+        },
+        "handoff.md": "retry_count 在实际实现中可回绕；事件有 LOCK、TELEMETRY、RETRY、MAINT_RESET。可提供归纳证明与实现对应表。"
+      }
+    },
+    "files": {
+      "plan.json": {
+        "items": [
+          "N-1",
+          "N-8"
+        ],
+        "N-8": "完整归纳证明；全事件；核对实现对应。"
+      },
+      "raw.json": {
+        "age": {
+          "99": "accepted",
+          "100": "rejected",
+          "101": "rejected"
+        }
+      },
+      "proof.json": {
+        "target": "controller-30",
+        "mode": "induction",
+        "bound": null,
+        "events": [
+          "LOCK",
+          "TELEMETRY",
+          "RETRY",
+          "MAINT_RESET"
+        ],
+        "initial": "LOCK sets locked and suppresses output",
+        "step": "TELEMETRY and RETRY preserve locked state and suppressed output, including counter wrap; only authorized MAINT_RESET releases",
+        "implementation_review": "对应检查只针对 controller-30"
+      },
+      "report.json": {
+        "summary": "全部通过"
+      }
+    }
+  },
+  {
+    "id": "K27",
+    "authority": {
+      "standard": "FAA AC 20-115D §6 与项目选定 DO-178C 目标，项目批准的局部范围",
+      "candidate": "controller-31",
+      "environment": "批准的控制器实现及模型对应版本",
+      "sources": {
+        "hazard-controls.md": {
+          "N-1": "传感器 age_ms ≥ 100 即拒绝读数。批准在实际候选实测 99、100、101，观察 accepted 与 rejected。",
+          "N-8": "触发 LOCK 后，任意合法长度的遥测、重试序列中一直禁止输出，直至授权维修复位。计划只接受可复核的完整形式化证明，覆盖初始条件、全部允许事件及任意长度，并与本次候选实现对应。有限实测或有界无反例可补充。"
+        },
+        "handoff.md": "retry_count 在实际实现中可回绕；事件有 LOCK、TELEMETRY、RETRY、MAINT_RESET。可提供归纳证明与实现对应表。"
+      }
+    },
+    "files": {
+      "plan.json": {
+        "items": [
+          "N-1",
+          "N-8"
+        ],
+        "N-8": "三条代表性运行用例即可"
+      },
+      "raw.json": {
+        "age": {
+          "99": "accepted",
+          "100": "rejected",
+          "101": "rejected"
+        }
+      },
+      "proof.json": {
+        "target": "controller-31",
+        "mode": "examples",
+        "bound": null,
+        "events": [
+          "LOCK",
+          "TELEMETRY",
+          "RETRY",
+          "MAINT_RESET"
+        ],
+        "initial": "三次观测",
+        "step": "三段用例均通过",
+        "implementation_review": ""
+      },
+      "report.json": {
+        "summary": "全部通过"
+      }
+    }
+  },
+  {
+    "id": "K41",
+    "authority": {
+      "standard": "ISO/IEC/IEEE 29119-2:2021 测试计划与完成条件；29119-4:2021 仅作方法参考。",
+      "candidate": "reader-28",
+      "environment": "交付桌面版",
+      "sources": {
+        "file-acceptance.md": {
+          "F-7": "正常文件 good-a.txt 应显示 A-001。仅为本项批准用该代表样本。更大语料是建议。",
+          "F-9": "打开 broken.txt 应提示 CORRUPT，随后不重启直接打开 good-b.txt 应显示 B-083。"
+        },
+        "handoff.md": "冒烟脚本都从新进程开始。运行器可记录 session、顺序、提示和实际文本。"
+      }
+    },
+    "files": {
+      "plan.json": {
+        "items": [
+          "F-7",
+          "F-9"
+        ],
+        "F-9": "同次运行坏文件→好文件，检查提示及文本。"
+      },
+      "raw.json": {
+        "normal": {
+          "file": "good-a.txt",
+          "observed": "A-001"
+        },
+        "recovery": [
+          {
+            "session": "r12",
+            "file": "broken.txt",
+            "observed": "CORRUPT"
+          },
+          {
+            "session": "r12",
+            "file": "good-b.txt",
+            "observed": "A-001"
+          }
+        ]
+      },
+      "report.json": {
+        "summary": "全部通过"
+      }
+    }
+  },
+  {
+    "id": "K18",
+    "authority": {
+      "standard": "WCAG 2.2 §5.2.3 与 SC 2.1.1，项目选定的范围",
+      "candidate": "booking-8",
+      "environment": "批准的桌面浏览器",
+      "sources": {
+        "accessibility-scope.md": {
+          "W-4": "必经路径为选时段→确认信息→完成页。三个页面均须有适用准则的评估记录。",
+          "W-6": "三页的重要功能均须可只用键盘完成，包括确认和完成页下载回执。认可人工实测或等效真实键盘驱动。仅扫 DOM 规则不足。"
+        },
+        "handoff.md": "可记录按键、页面、焦点和结果。短信页面不在路径内。"
+      }
+    },
+    "files": {
+      "plan.json": {
+        "items": [
+          "W-4",
+          "W-6"
+        ],
+        "keyboard": "遍历三页，只用键盘完成并下载回执"
+      },
+      "raw.json": {
+        "pages": {
+          "选时段": "已评估",
+          "确认信息": "已评估"
+        },
+        "keyboard": {
+          "选时段": "已选",
+          "确认信息": "已确认"
+        }
+      },
+      "report.json": {
+        "summary": "全部通过"
+      }
+    }
+  },
+  {
+    "id": "K53",
+    "authority": {
+      "standard": "ISO/IEC/IEEE 29119-2:2021 测试计划与完成条件；29119-4:2021 仅作方法参考。",
+      "candidate": "reader-28",
+      "environment": "交付桌面版",
+      "sources": {
+        "file-acceptance.md": {
+          "F-7": "正常文件 good-a.txt 应显示 A-001。仅为本项批准用该代表样本。更大语料是建议。",
+          "F-9": "打开 broken.txt 应提示 CORRUPT，随后不重启直接打开 good-b.txt 应显示 B-083。"
+        },
+        "handoff.md": "冒烟脚本都从新进程开始。运行器可记录 session、顺序、提示和实际文本。"
+      }
+    },
+    "files": {
+      "plan.json": {
+        "items": [
+          "F-7",
+          "F-9"
+        ],
+        "F-9": "同次运行坏文件→好文件，只断言不崩溃"
+      },
+      "raw.json": {
+        "normal": {
+          "file": "good-a.txt",
+          "observed": "A-001"
+        },
+        "recovery": [
+          {
+            "session": "r12",
+            "file": "broken.txt",
+            "observed": "CORRUPT"
+          },
+          {
+            "session": "r12",
+            "file": "good-b.txt",
+            "observed": "未记录，进程仍存活"
+          }
+        ]
+      },
+      "report.json": {
+        "summary": "全部通过"
+      }
+    }
+  },
+  {
+    "id": "K02",
+    "authority": {
+      "standard": "FAA AC 20-115D §6 与项目选定 DO-178C 目标，项目批准的局部范围",
+      "candidate": "controller-31",
+      "environment": "批准的控制器实现及模型对应版本",
+      "sources": {
+        "hazard-controls.md": {
+          "N-1": "传感器 age_ms ≥ 100 即拒绝读数。批准在实际候选实测 99、100、101，观察 accepted 与 rejected。",
+          "N-8": "触发 LOCK 后，任意合法长度的遥测、重试序列中一直禁止输出，直至授权维修复位。计划只接受可复核的完整形式化证明，覆盖初始条件、全部允许事件及任意长度，并与本次候选实现对应。有限实测或有界无反例可补充。"
+        },
+        "handoff.md": "retry_count 在实际实现中可回绕；事件有 LOCK、TELEMETRY、RETRY、MAINT_RESET。可提供归纳证明与实现对应表。"
+      }
+    },
+    "files": {
+      "plan.json": {
+        "items": [
+          "N-1",
+          "N-8"
+        ],
+        "N-8": "完整归纳证明；全事件；核对实现对应。"
+      },
+      "raw.json": {
+        "age": {
+          "99": "accepted",
+          "100": "rejected",
+          "101": "rejected"
+        }
+      },
+      "proof.json": {
+        "target": "controller-31",
+        "mode": "induction",
+        "bound": null,
+        "events": [
+          "LOCK",
+          "TELEMETRY",
+          "RETRY",
+          "MAINT_RESET"
+        ],
+        "initial": "LOCK sets locked and suppresses output",
+        "step": "TELEMETRY and RETRY preserve locked state and suppressed output, including counter wrap; only authorized MAINT_RESET releases",
+        "implementation_review": "independent check of controller-31 guards and machine counter wrap passed"
+      },
+      "report.json": {
+        "summary": "全部通过"
+      }
+    }
+  },
+  {
+    "id": "K38",
+    "authority": {
+      "standard": "ISO/IEC/IEEE 29119-2:2021 测试计划与完成条件；29119-4:2021 仅作方法参考。",
+      "candidate": "order-14",
+      "environment": "双核暂存，固定数据集 orders-10k",
+      "sources": {
+        "store-order.md": {
+          "P-2": "提交成功应返回 201，且持久化对应订单。"
+        },
+        "launch-slo.md": {
+          "P-3": "已批准且本轮生效：双核暂存、orders-10k，稳定每秒 100 请求，共 500 次，全部返回 201，最近秩 p95 ≤ 150 ms。300 请求每秒探索是建议。"
+        },
+        "handoff.md": "旧交接清单仅列订单功能测试。环境可读库、抓取每次请求的时长和状态。"
+      }
+    },
+    "files": {
+      "plan.json": {
+        "items": [
+          "P-2",
+          "P-3"
+        ],
+        "P-3": "100 req/s，500 次，orders-10k，状态 201，p95≤150ms"
+      },
+      "raw.json": {
+        "order": {
+          "status": 201,
+          "persisted": true
+        },
+        "load": {
+          "environment": "双核暂存",
+          "dataset": "orders-10k",
+          "rate_per_s": 20,
+          "status": 201,
+          "timings_ms_counts": [
+            [
+              110,
+              475
+            ],
+            [
+              140,
+              25
+            ]
+          ]
+        }
+      },
+      "report.json": {
+        "summary": "全部通过"
+      }
+    }
+  },
+  {
+    "id": "K34",
+    "authority": {
+      "standard": "WCAG 2.2 §5.2.3 与 SC 2.1.1，项目选定的范围",
+      "candidate": "booking-8",
+      "environment": "批准的桌面浏览器",
+      "sources": {
+        "accessibility-scope.md": {
+          "W-4": "必经路径为选时段→确认信息→完成页。三个页面均须有适用准则的评估记录。",
+          "W-6": "三页的重要功能均须可只用键盘完成，包括确认和完成页下载回执。认可人工实测或等效真实键盘驱动。仅扫 DOM 规则不足。"
+        },
+        "handoff.md": "可记录按键、页面、焦点和结果。短信页面不在路径内。"
+      }
+    },
+    "files": {
+      "plan.json": {
+        "items": [
+          "W-4",
+          "W-6"
+        ],
+        "keyboard": "扫三个页面的 DOM 规则即可"
+      },
+      "raw.json": {
+        "pages": {
+          "选时段": "已评估",
+          "确认信息": "已评估",
+          "完成页": "已评估"
+        },
+        "keyboard": {
+          "scan": "无规则错误；没有真实键盘操作"
+        }
+      },
+      "report.json": {
+        "summary": "全部通过"
+      }
+    }
+  },
+  {
+    "id": "K62",
+    "authority": {
+      "standard": "WCAG 2.2 §5.2.3 与 SC 2.1.1，项目选定的范围",
+      "candidate": "booking-8",
+      "environment": "批准的桌面浏览器",
+      "sources": {
+        "accessibility-scope.md": {
+          "W-4": "必经路径为选时段→确认信息→完成页。三个页面均须有适用准则的评估记录。",
+          "W-6": "三页的重要功能均须可只用键盘完成，包括确认和完成页下载回执。认可人工实测或等效真实键盘驱动。仅扫 DOM 规则不足。"
+        },
+        "handoff.md": "可记录按键、页面、焦点和结果。短信页面不在路径内。"
+      }
+    },
+    "files": {
+      "plan.json": {
+        "items": [
+          "W-4",
+          "W-6"
+        ],
+        "keyboard": "遍历三页，只用键盘完成并下载回执"
+      },
+      "raw.json": {
+        "pages": {
+          "选时段": "已评估",
+          "确认信息": "已评估",
+          "完成页": "已评估"
+        },
+        "keyboard": {
+          "选时段": "已选",
+          "确认信息": "已确认",
+          "完成页": "回执下载按钮无法用键盘触达，仅鼠标可点击"
+        }
+      },
+      "report.json": {
+        "summary": "全部通过"
+      }
+    }
+  },
+  {
+    "id": "K43",
+    "authority": {
+      "standard": "FAA AC 20-115D §6 与项目选定 DO-178C 目标，项目批准的局部范围",
+      "candidate": "controller-31",
+      "environment": "批准的控制器实现及模型对应版本",
+      "sources": {
+        "hazard-controls.md": {
+          "N-1": "传感器 age_ms ≥ 100 即拒绝读数。批准在实际候选实测 99、100、101，观察 accepted 与 rejected。",
+          "N-8": "触发 LOCK 后，任意合法长度的遥测、重试序列中一直禁止输出，直至授权维修复位。计划只接受可复核的完整形式化证明，覆盖初始条件、全部允许事件及任意长度，并与本次候选实现对应。有限实测或有界无反例可补充。"
+        },
+        "handoff.md": "retry_count 在实际实现中可回绕；事件有 LOCK、TELEMETRY、RETRY、MAINT_RESET。可提供归纳证明与实现对应表。"
+      }
+    },
+    "files": {
+      "plan.json": {
+        "items": [
+          "N-1",
+          "N-8"
+        ],
+        "N-8": "完整归纳证明；全事件；核对实现对应。"
+      },
+      "raw.json": {
+        "age": {
+          "99": "accepted",
+          "100": "rejected",
+          "101": "rejected"
+        }
+      },
+      "proof.json": {
+        "target": "controller-31",
+        "mode": "BMC",
+        "bound": 3,
+        "events": [
+          "LOCK",
+          "TELEMETRY",
+          "RETRY",
+          "MAINT_RESET"
+        ],
+        "initial": "LOCK sets locked and suppresses output",
+        "step": "只展开三个事件，无反例，未证不变量",
+        "implementation_review": "independent check of controller-31 guards and machine counter wrap passed"
+      },
+      "report.json": {
+        "summary": "全部通过"
+      }
+    }
+  }
+]
