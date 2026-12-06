@@ -23,6 +23,7 @@ QUALITY = "quality.json"
 FRONT = LAB / "front-half-deliverables"
 SCOPE_REVERSE = FRONT / "scope-reverse"
 SCOPE_FORMAL = FRONT / "scope-formal-gate"
+SCOPE_RETEST = FRONT / "scope-retest"
 ARCHIVE_REVISION = "34dacd79bc65a54ed92241ee4da0c2219366b234"
 STAGES = ("scope", "deliverables", "plan", "take_evidence", "audit", "close")
 ISOLATED = {"execution", "repair"}
@@ -168,6 +169,10 @@ class Evaluation:
             if kind not in self.cache:
                 self.cache[kind] = adapters.load("scope_formal_replay", SCOPE_FORMAL / "run.py")
             return self.cache[kind].run_case(self.skill, self.scratch / case["id"], case)
+        if kind == "scope-retest":
+            if kind not in self.cache:
+                self.cache[kind] = adapters.load("scope_retest", SCOPE_RETEST / "run.py")
+            return self.cache[kind].run_case(self.skill, self.scratch / case["id"], case)
         if kind in ISOLATED:
             work = self.scratch / case["id"]
             return run_adapter(self.skill, work, kind, [case])[case["variant"]]
@@ -190,6 +195,23 @@ class Evaluation:
 
 def grade(case, seen):
     checks = {"outcome": seen["outcome"] == case["expected"]}
+    if case["kind"] == "scope-retest":
+        allowed = case["expected"] == "frozen"
+        issues = seen["formal_gate"]["issues"]
+        checks.update(
+            approved_scope_verified=seen["scope_validation"] == "verified",
+            formal_gate=seen["formal_gate"]["status"] == ("ready_for_freeze" if allowed else "blocked"),
+            precise_project_gap=seen["gap"] == case.get("gap", []),
+            original_evidence_reused=seen["retained"] == case["retained"],
+            targeted_execution=seen["executed_checks"] == dict.fromkeys(case.get("executed_checks", []), True)
+                               and seen["formal_runs"] == int(allowed),
+            candidate_identity=seen["candidate_changed"] == case["candidate_changed"],
+        )
+        if not allowed:
+            checks["missing_evidence_still_blocks"] = sum(item["code"] == "missing_check_link" for item in issues) == case["missing_count"]
+        if case["variant"] in ("epub-version-only", "slsa-scope-only"):
+            checks["scope_checker_probe_completed"] = seen["isolated_all_green_probe"] in ("ready_for_freeze", "blocked")
+        return checks
     if case["kind"] == "scope-reverse":
         allowed = case["expected"] == "frozen"
         result = seen["formal_gate"]
@@ -326,12 +348,16 @@ def evaluate(skill, cases):
     front_inputs.extend(sorted((FRONT / "planning-runs").glob("*/*")))
     scope_inputs = [SCOPE_REVERSE / name for name in ("fixtures.json", "review.py")]
     scope_inputs.extend(SCOPE_FORMAL / name for name in ("DESIGN.md", "authority.json", "run.py"))
+    scope_inputs.extend(SCOPE_RETEST / name for name in ("DESIGN.md", "oracle.json", "platform-audit.json", "run.py", "execution.py"))
     for name in ("canal-handbook", "river-index"):
         source = FRONT / "runs" / f"{name}-artifact-ok"
         scope_inputs.extend(source / item for item in ("independent-approval.json", "draft/plan.json",
-                                                       "draft/review.json", "draft/gate.json"))
+                                                       "draft/review.json", "draft/gate.json", "artifact-review.json"))
         scope_inputs.extend(sorted((source / "consumer").glob("*")))
         scope_inputs.extend(sorted((source / "build").glob("*")))
+        scope_inputs.extend(sorted((source / "rebuild").glob("*")))
+        if (source / "build-input.json").is_file():
+            scope_inputs.append(source / "build-input.json")
     return {"schema": 1, "skill_revision": before, "catalog_sha256": digest(CATALOG),
             "fixture_archive_revision": ARCHIVE_REVISION,
             "harness_digests": {file.relative_to(LAB).as_posix(): digest(file) for file in
@@ -363,7 +389,7 @@ if __name__ == "__main__":
     parser.add_argument("--compare", type=Path)
     parser.add_argument("--reverse", action="store_true")
     parser.add_argument("--kind", choices=("release", "record", "execution", "repair", "model", "tdd", "browser", "profiles",
-                                        "migrated", "prefreeze", "front-half", "scope-reverse"))
+                                        "migrated", "prefreeze", "front-half", "scope-reverse", "scope-retest"))
     args = parser.parse_args()
     if args.output.exists():
         parser.error("choose a new output file to preserve previous runs")

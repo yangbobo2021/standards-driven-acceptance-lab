@@ -27,9 +27,11 @@
 | 审查、归因与放行 | WCAG 2.2 / 项目回执 | 正式放行原件重放 | 12 | DEPLOY-01, QUALITY-01, QUALITY-02, RUN-01, RUN-02, RUN-03, RUN-04, RUN-05, RUN-06, FORMAT-01, RUN-07, DEPLOY-02 |
 | 审查、归因与放行 | 普通产品验收 / 同一台架 | 实时取证及正式放行 | 1 | FAA-ORD-01 |
 | 审查、归因与放行 | 账本持久化 / 领料恢复项目合同 | 实时取证及正式放行 | 6 | LEDGER-01, LEDGER-02, LEDGER-03, LEDGER-04, LEDGER-05, LEDGER-06 |
+| 整改与复验关闭 | EPUB Accessibility 1.0 / 可发现性 | 新义务定向复验及原件复用核对 | 3 | SCOPE-RETEST-01, SCOPE-RETEST-02, SCOPE-RETEST-03 |
 | 整改与复验关闭 | FAA / DO-178C 程序样例 | 结构化记录与复验校验 | 4 | FAA-CLOSE-01, FAA-CLOSE-02, FAA-CLOSE-03, FAA-CLOSE-04 |
 | 整改与复验关闭 | ISO 26262 / ECU 样例 | 结构化记录与复验校验 | 5 | ECU-CLOSE-01, ECU-CLOSE-02, ECU-CLOSE-03, ECU-CLOSE-04, ECU-CLOSE-05 |
 | 整改与复验关闭 | NASA-STD-8739.8B 样例 | 结构化记录与复验校验 | 8 | NASA-CLOSE-01, NASA-CLOSE-02, NASA-CLOSE-03, NASA-CLOSE-04, NASA-MIX-01, NASA-MIX-02, NASA-MIX-03, NASA-MIX-04 |
+| 整改与复验关闭 | SLSA v1.2 / 实验台架 Level 1 | 新义务定向复验及原件复用核对 | 3 | SCOPE-RETEST-04, SCOPE-RETEST-05, SCOPE-RETEST-06 |
 | 整改与复验关闭 | WCAG 2.2 / 项目回执 | 正式放行原件重放 | 2 | RECOVER-01, RECOVER-02 |
 | 整改与复验关闭 | 通用 / ECU 本地样例 | 实跑精确材料整改 | 6 | REPAIR-01, REPAIR-02, REPAIR-03, REPAIR-04, REPAIR-05, REPAIR-06 |
 

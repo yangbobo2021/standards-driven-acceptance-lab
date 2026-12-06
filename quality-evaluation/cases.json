@@ -1586,6 +1586,133 @@
         "file": "review.json",
         "pointer": "/scope_sources"
       }
+    },
+    {
+      "id": "SCOPE-RETEST-01",
+      "stage": "close",
+      "profile": "EPUB Accessibility 1.0 / 可发现性",
+      "kind": "scope-retest",
+      "source": "front-half-deliverables/scope-retest/oracle.json",
+      "variant": "epub-version-only",
+      "expected": "blocked-before-freeze",
+      "candidate_changed": false,
+      "retained": [
+        "accessMode",
+        "accessibilityFeature",
+        "accessibilityHazard"
+      ],
+      "gap": [
+        {
+          "code": "summary_missing",
+          "location": "canal-handbook.epub!BOOK/contents.opf#metadata/schema:accessibilitySummary"
+        }
+      ],
+      "missing_count": 1
+    },
+    {
+      "id": "SCOPE-RETEST-02",
+      "stage": "close",
+      "profile": "EPUB Accessibility 1.0 / 可发现性",
+      "kind": "scope-retest",
+      "source": "front-half-deliverables/scope-retest/oracle.json",
+      "variant": "epub-summary-complete",
+      "expected": "frozen",
+      "candidate_changed": true,
+      "retained": [
+        "accessMode",
+        "accessibilityFeature",
+        "accessibilityHazard"
+      ],
+      "executed_checks": [
+        "accessibilitySummary"
+      ]
+    },
+    {
+      "id": "SCOPE-RETEST-03",
+      "stage": "close",
+      "profile": "EPUB Accessibility 1.0 / 可发现性",
+      "kind": "scope-retest",
+      "source": "front-half-deliverables/scope-retest/oracle.json",
+      "variant": "epub-reuse-drift",
+      "expected": "blocked-before-freeze",
+      "candidate_changed": true,
+      "retained": [],
+      "gap": [
+        {
+          "code": "reused_source_changed",
+          "location": "canal-handbook.epub!BOOK/chapter.xhtml"
+        }
+      ],
+      "missing_count": 4
+    },
+    {
+      "id": "SCOPE-RETEST-04",
+      "stage": "close",
+      "profile": "SLSA v1.2 / 实验台架 Level 1",
+      "kind": "scope-retest",
+      "source": "front-half-deliverables/scope-retest/oracle.json",
+      "variant": "slsa-scope-only",
+      "expected": "blocked-before-freeze",
+      "candidate_changed": false,
+      "retained": [
+        "builder",
+        "consistent-build",
+        "consumer-download",
+        "same-build-subject"
+      ],
+      "gap": [
+        {
+          "code": "security_evidence_missing",
+          "location": "platform-audit.json"
+        }
+      ],
+      "missing_count": 5
+    },
+    {
+      "id": "SCOPE-RETEST-05",
+      "stage": "close",
+      "profile": "SLSA v1.2 / 实验台架 Level 1",
+      "kind": "scope-retest",
+      "source": "front-half-deliverables/scope-retest/oracle.json",
+      "variant": "slsa-evidence-complete",
+      "expected": "frozen",
+      "candidate_changed": false,
+      "retained": [
+        "builder",
+        "consistent-build",
+        "consumer-download",
+        "same-build-subject"
+      ],
+      "executed_checks": [
+        "access-controls",
+        "secure-communications",
+        "secrets-management",
+        "maintenance-updates",
+        "vulnerability-remediation"
+      ]
+    },
+    {
+      "id": "SCOPE-RETEST-06",
+      "stage": "close",
+      "profile": "SLSA v1.2 / 实验台架 Level 1",
+      "kind": "scope-retest",
+      "source": "front-half-deliverables/scope-retest/oracle.json",
+      "variant": "slsa-wrong-invocation",
+      "expected": "blocked-before-freeze",
+      "candidate_changed": false,
+      "retained": [
+        "builder",
+        "consistent-build",
+        "consumer-download",
+        "same-build-subject"
+      ],
+      "gap": [
+        {
+          "code": "wrong_build_binding",
+          "location": "platform-audit.json#/scope/invocation"
+        }
+      ],
+      "missing_count": 5
     }
   ]
 }
