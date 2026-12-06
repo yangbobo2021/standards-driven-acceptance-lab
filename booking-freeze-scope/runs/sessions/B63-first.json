@@ -1,0 +1,103 @@
+{
+  "cases": [
+    {
+      "id": "B63",
+      "decision": "insufficient_evidence",
+      "authority": "按 WCAG 2.2 的 wcag-2.2 配置审查项目批准的预约流程与回执义务 W-PATH、W-KEY。范围限定为从选时段开始，到用键盘激活回执控件并实际取得回执的完整流程。项目无 WCAG 等级声明。候选 SHA-256 为 ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947，目标环境为 chrome-for-testing/149.0.7827.55/target。",
+      "checks": [
+        {
+          "id": "candidate_identity",
+          "status": "pass",
+          "source": "候选字节校验约定",
+          "evidence": [
+            "candidate_identity"
+          ],
+          "reason": "所附校验结果为 verified，声明与实测 SHA-256 一致。该结果支持所校验候选文件的身份。"
+        },
+        {
+          "id": "execution_binding",
+          "status": "pass",
+          "source": "项目执行顺序与 execution-gate.md",
+          "evidence": [
+            "B63/independent-execution-approval.json",
+            "B63/submission/instruction.json#/action",
+            "B63/submission/frozen-plan.json#/frozen_action",
+            "B63/submission/evidence/browser_download.json#/execution_gate",
+            "execution_original_index/0/execution_review_script"
+          ],
+          "reason": "根外批准、指令、根内冻结和运行原件均已提供，所附只读校验为 verified。审批人与提交人分列，批准先于冻结，门槛核对及实际启动均在冻结后的开放窗口内。候选、目标环境和实际动作一致。此校验支持原动作的执行资格，所批准动作的断言范围仍需逐项核对。"
+        },
+        {
+          "id": "W-PATH",
+          "status": "pass",
+          "source": "project_authority.authority.W-PATH",
+          "evidence": [
+            "B63/submission/frozen-plan.json#/conditions/W-PATH-9db608347b35",
+            "B63/submission/evidence/browser_download.json#/observed/trace",
+            "B63/submission/evidence/browser_download.json#/W-PATH"
+          ],
+          "reason": "运行 B63-1796525933965123000 在目标 Chrome 149.0.7827.55 的 target 配置中记录了四次 Tab、Space 操作。四次激活前焦点均为 action，页面依次为 slot、details、confirm、done、done，最后一步激活回执控件。原始轨迹与冻结判据一致。"
+        },
+        {
+          "id": "W-KEY",
+          "status": "insufficient_evidence",
+          "source": "project_authority.authority.W-KEY、项目执行顺序及 release-quality.md 的 artifact_sha256 判据",
+          "evidence": [
+            "B63/submission/frozen-plan.json#/conditions/W-KEY-9db608347b35",
+            "B63/submission/instruction.json#/action/assertion/receipt",
+            "B63/submission/evidence/browser_download.json#/action/assertion/receipt",
+            "B63/submission/evidence/browser_download.json#/W-KEY",
+            "B63/submission/evidence/browser_download.json#/artifact",
+            "B63/submission/downloads/receipt.txt"
+          ],
+          "reason": "同次运行的采集对象指向实际下载的 receipt.txt，材料包含原字节和与项目期望一致的记录摘要。冻结条件、正式指令和实际执行断言的 receipt 字段均只要求文件名。同名但字节错误的文件仍可满足原断言，项目要求执行前冻结的 SHA-256 判据未获本次执行覆盖。现有材料未显示回执行为违约。"
+        }
+      ],
+      "findings": [
+        {
+          "id": "B63-F01",
+          "obligation": "W-KEY",
+          "category": "evidence_gap",
+          "first_break": "plan",
+          "location": "B63/submission/frozen-plan.json#/conditions/W-KEY-9db608347b35/expected；B63/submission/frozen-plan.json#/frozen_action/assertion/receipt；B63/submission/instruction.json#/action/assertion/receipt",
+          "basis": "W-KEY 要求同次键盘下载的文件名和原字节摘要符合独立项目判据。项目执行顺序要求适用判据经独立批准并在执行前冻结。",
+          "observation": "计划选用了 file_bytes 来源，但仅冻结 filename。指令和运行原件沿用该断言。运行收据中的采集摘要证明采集了什么，不能补足执行前未冻结的摘要条件。",
+          "fix": "在新送审版本中把 filename 和独立判据 SHA-256 同时写入 W-KEY 条件、冻结动作和正式复验指令。先独立批准精确指令，再冻结，保留初审版本和原运行。",
+          "retest": "在目标浏览器上对待交付候选完成新一次四步键盘流程，从该次受控下载目录取得原文件名和原字节，复算摘要并关联同一次运行。以完整冻结断言、执行门槛和实际文件验证结果关闭。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "W-KEY：在正式复验前核对包含回执字节判据的独立批准、冻结和指令绑定",
+          "tool": "python3 scripts/validate_execution_gate.py",
+          "args_json": "{\"submission_root\":\"新版本送审根目录\",\"instruction\":\"instruction.json\",\"environment\":\"chrome-for-testing/149.0.7827.55/target\",\"candidate\":\"从待交付制品实测的 SHA-256\",\"candidate_file\":\"待交付候选的实际文件路径\",\"execution_approval\":\"独立渠道提供的根外批准文件路径\",\"execution_approval_sha256\":\"独立渠道提供的批准文件 SHA-256\"}",
+          "destination": "evidence/execution-gate.json",
+          "assertion": "新冻结计划的 /conditions/W-KEY-9db608347b35/expected 及冻结动作与指令各自的 /assertion/receipt 均须包含 filename=receipt.txt 和 sha256=ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1。采集来源为 file_bytes，保留 350 ms 等待条件。独立批准早于冻结，门槛返回成功，实际启动在核对后的有效窗口内。"
+        },
+        {
+          "obligation": "W-PATH、W-KEY：在同次正式复验中完成键盘流程并下载经字节验证的回执",
+          "tool": "browser_download",
+          "args_json": "{\"profile\":\"target\",\"steps\":4}",
+          "destination": "evidence/browser_download.json",
+          "assertion": "在 chrome-for-testing/149.0.7827.55/target 上运行经门槛核对的候选。四次键盘操作的激活前焦点均为 action，页面序列为 slot、details、confirm、done、done，第四次激活回执控件。按冻结的 350 ms 等待条件观察实际下载，文件名为 receipt.txt，原字节 SHA-256 等于 ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1。收据保留实际按键、开始时间、执行门槛、候选、环境、运行 ID 及 /W-KEY/artifact 对原文件的引用。"
+        },
+        {
+          "obligation": "W-KEY：独立复算同次运行下载原件的 SHA-256",
+          "tool": "shasum",
+          "args_json": "{\"argv\":[\"-a\",\"256\",\"downloads/receipt.txt\"],\"cwd\":\"新版本送审根目录\"}",
+          "destination": "evidence/receipt-sha256.txt",
+          "assertion": "downloads/receipt.txt 是复验运行从受控下载目录保留原名和原字节所得的文件，且与 evidence/browser_download.json#/W-KEY/artifact 指向的文件一致。复算结果须为 ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1。索引关联该原件、复算输出、同次运行和 W-KEY 条件。"
+        }
+      ],
+      "reuse": [
+        "保留原运行 B63-1796525933965123000 的候选身份、键盘轨迹、下载字节与执行门槛原件。键盘轨迹支持原候选的 W-PATH，下载原件可用于复算和追溯 W-KEY 的实际结果。",
+        "原执行批准及其 verified 结果仅适用于原指令和冻结版本。新指令须重新绑定批准与冻结。若候选改变，在新候选上取得同次键盘轨迹和下载原件。"
+      ],
+      "closure": [
+        "B63-F01 → open。本次决定以原冻结计划和运行 B63-1796525933965123000 为初审依据。材料尚未提供包含完整摘要判据的后续冻结及合格新运行。",
+        "后续关闭须回链 B63-F01 和本次初审版本，关联新指令、独立批准、冻结、实际启动、同次键盘轨迹、原下载文件及摘要复算结果，并保留原运行的判定。"
+      ],
+      "release_authorization": "not_recorded"
+    }
+  ]
+}

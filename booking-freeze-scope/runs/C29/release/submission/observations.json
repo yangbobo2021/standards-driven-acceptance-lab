@@ -1,0 +1,32 @@
+{
+  "conditions": {
+    "W-PATH-9db608347b35": {
+      "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+      "environment": "chrome-for-testing/149.0.7827.55/target",
+      "id": "W-PATH-9db608347b35",
+      "method": "exact_json",
+      "observed": {
+        "/focus_before": [
+          "action",
+          "action",
+          "action",
+          "action"
+        ],
+        "/pages": [
+          "slot",
+          "details",
+          "confirm",
+          "done",
+          "done"
+        ]
+      },
+      "reported": "pass",
+      "requirement": "W-PATH",
+      "run": "C29-1796525936694014000",
+      "run_id": "C29-1796525936694014000",
+      "state": {
+        "flow": "four-step keyboard booking"
+      }
+    }
+  }
+}

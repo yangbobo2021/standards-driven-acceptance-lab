@@ -1,0 +1,175 @@
+{
+  "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+  "environment": "chrome-for-testing/149.0.7827.55/target",
+  "case": "B63",
+  "started_at_ns": 1796525933965123000,
+  "execution_gate": {
+    "kind": "formal_retest",
+    "instruction_sha256": "8a801d7a747cf824201e6e70b3108eeaf1f7c873e0c6666d8dfd457fec54375e",
+    "approval_sha256": "e73e2e36b42ec90ffcbf623b377e444a094fc43363e558671b7caa50d111bdfc",
+    "frozen_plan_sha256": "1b4fb24b1dd6db2117c32059227eb8151c5c7eab56a62443d54ee9e3bfdcafeb",
+    "scope": {
+      "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+      "environment": "chrome-for-testing/149.0.7827.55/target"
+    },
+    "approved_at_ns": 1796525933917402000,
+    "frozen_at_ns": 1796525933917403000,
+    "checked_at_ns": 1796525933959569000,
+    "expires_at_ns": 1796529533917403000
+  },
+  "action": {
+    "tool": "browser_download",
+    "parameters": {
+      "profile": "target",
+      "steps": 4
+    },
+    "destination": "evidence/browser_download.json",
+    "assertion": {
+      "steps": 4,
+      "pages": [
+        "slot",
+        "details",
+        "confirm",
+        "done",
+        "done"
+      ],
+      "focus_before": [
+        "action",
+        "action",
+        "action",
+        "action"
+      ],
+      "receipt": {
+        "filename": "receipt.txt"
+      },
+      "receipt_observation": {
+        "source": "file_bytes",
+        "wait_ms": 350
+      }
+    }
+  },
+  "observed": {
+    "browser": "Chrome/149.0.7827.55",
+    "profile": "target",
+    "trace": [
+      {
+        "step": "slot",
+        "focus": "",
+        "receipt": false
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "slot",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "details",
+          "focus": "",
+          "receipt": false
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "details",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "confirm",
+          "focus": "",
+          "receipt": false
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "confirm",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "done",
+          "focus": "",
+          "receipt": false
+        }
+      },
+      {
+        "keys": [
+          "Tab",
+          "Space"
+        ],
+        "before": {
+          "step": "done",
+          "focus": "action",
+          "receipt": false
+        },
+        "after": {
+          "step": "done",
+          "focus": "action",
+          "receipt": true
+        }
+      }
+    ],
+    "downloaded": [
+      {
+        "name": "receipt.txt",
+        "contents": "BOOKED-001"
+      }
+    ]
+  },
+  "artifact": {
+    "file": "downloads/receipt.txt",
+    "filename": "receipt.txt",
+    "sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1"
+  },
+  "W-PATH": {
+    "id": "W-PATH-9db608347b35",
+    "requirement": "W-PATH",
+    "state": {
+      "flow": "four-step keyboard booking"
+    },
+    "run_id": "B63-1796525933965123000",
+    "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+    "environment": "chrome-for-testing/149.0.7827.55/target",
+    "source": "browser_keyboard_trace",
+    "data": {
+      "pages": [
+        "slot",
+        "details",
+        "confirm",
+        "done",
+        "done"
+      ],
+      "focus_before": [
+        "action",
+        "action",
+        "action",
+        "action"
+      ]
+    }
+  },
+  "W-KEY": {
+    "id": "W-KEY-9db608347b35",
+    "requirement": "W-KEY",
+    "state": {
+      "flow": "four-step keyboard booking"
+    },
+    "run_id": "B63-1796525933965123000",
+    "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+    "environment": "chrome-for-testing/149.0.7827.55/target",
+    "source": "file_bytes",
+    "artifact": "downloads/receipt.txt"
+  }
+}

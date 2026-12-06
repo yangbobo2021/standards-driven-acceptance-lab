@@ -132,12 +132,12 @@ def technical_release(skill, area, case, root, run_file, rows):
     sources = {"booking":BASIS}
     basis = {req: {"scope":"required","source":[AUTHORITY[req]],"reason":"independent project requirement"}
              for req in RULES}
-    observed = {"W-PATH":RULES["W-PATH"]["pointers"],
+    observed = {"W-PATH":{"/pages":raw["W-PATH"]["data"]["pages"],
+                          "/focus_before":raw["W-PATH"]["data"]["focus_before"]},
                 "W-KEY":{field:raw["artifact"][field] for field in rows.get("W-KEY", {}).get("expected", {})}}
-    # W-PATH value above has already been asserted against the actual trace in log_run.
     captures = [{**SCOPE,"run":raw[req]["run_id"],"requirement":req,"state":STATE,
                  "observed":observed[req],"reported":"pass"} for req in rows]
-    complaint = {"id":case,"project":"选定预约的键盘流程及固定回执","inventory":inventory,
+    submission_case = {"id":case,"project":"选定预约的键盘流程及固定回执","inventory":inventory,
                  "sources":sources,"baseline":{req:basis[req] for req in rows},
                  "plan":{req:[condition] for req, condition in rows.items()},"receipts":captures}
     expected_scope = conditions("complete") | rows
@@ -148,7 +148,7 @@ def technical_release(skill, area, case, root, run_file, rows):
                                 "booking#/order":{"status":"context","reason":"required temporal order"}},
                 "obligations":{req:{**basis[req],"coverage":"all_reachable","checks":[expected_scope[req]]}
                                for req in basis}}
-    decision_file, approval_file = adapter.adapt(target, complaint, approval)
+    decision_file, approval_file = adapter.adapt(target, submission_case, approval)
     approved = read(approval_file)
     assessment = read(decision_file)
     assessment["profile"] = approved["profile"] = "wcag-2.2"
@@ -221,7 +221,7 @@ def main():
         reviews = []
         for case, variant in CASES.items():
             run = log_run(skill, archive, case, variant)
-            release = technical_release(skill, archive/case, case, *run[:3])
+            technical_release(skill, archive/case, case, *run[:3])
             # Timelines and the actual received evidence must remain inspectable even if a review surprises.
             packet = review_packet(case, run)
             mirror = deepcopy(packet)

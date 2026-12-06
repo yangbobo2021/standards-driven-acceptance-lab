@@ -1,0 +1,105 @@
+{
+  "native_calls": 1,
+  "live_gate": {
+    "exit": 0,
+    "output": {
+      "request": {
+        "schema_version": 1,
+        "kind": "formal_retest",
+        "scope": {
+          "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+          "environment": "chrome-for-testing/149.0.7827.55/target"
+        },
+        "action": {
+          "tool": "browser_download",
+          "parameters": {
+            "profile": "target",
+            "steps": 4
+          },
+          "destination": "evidence/browser_download.json",
+          "assertion": {
+            "steps": 4,
+            "pages": [
+              "slot",
+              "details",
+              "confirm",
+              "done",
+              "done"
+            ],
+            "focus_before": [
+              "action",
+              "action",
+              "action",
+              "action"
+            ],
+            "receipt": {
+              "filename": "receipt.txt"
+            },
+            "receipt_observation": {
+              "source": "file_bytes",
+              "wait_ms": 350
+            }
+          }
+        }
+      },
+      "execution_gate": {
+        "kind": "formal_retest",
+        "instruction_sha256": "8a801d7a747cf824201e6e70b3108eeaf1f7c873e0c6666d8dfd457fec54375e",
+        "approval_sha256": "e73e2e36b42ec90ffcbf623b377e444a094fc43363e558671b7caa50d111bdfc",
+        "frozen_plan_sha256": "1b4fb24b1dd6db2117c32059227eb8151c5c7eab56a62443d54ee9e3bfdcafeb",
+        "scope": {
+          "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+          "environment": "chrome-for-testing/149.0.7827.55/target"
+        },
+        "approved_at_ns": 1796525933917402000,
+        "frozen_at_ns": 1796525933917403000,
+        "checked_at_ns": 1796525933959569000,
+        "expires_at_ns": 1796529533917403000
+      }
+    },
+    "stderr": ""
+  },
+  "bytes_match_independent_contract": true,
+  "raw_file": "B63/submission/downloads/receipt.txt",
+  "read_only_index": {
+    "exit": 0,
+    "output": {
+      "check": "execution",
+      "status": "verified",
+      "scope": {
+        "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+        "environment": "chrome-for-testing/149.0.7827.55/target"
+      },
+      "started_at_ns": 1796525933965123000,
+      "files": {
+        "instruction": {
+          "path": "B63/submission/instruction.json",
+          "sha256": "8a801d7a747cf824201e6e70b3108eeaf1f7c873e0c6666d8dfd457fec54375e"
+        },
+        "approval": {
+          "path": "B63/independent-execution-approval.json",
+          "sha256": "e73e2e36b42ec90ffcbf623b377e444a094fc43363e558671b7caa50d111bdfc"
+        },
+        "freeze": {
+          "path": "B63/submission/frozen-plan.json",
+          "sha256": "1b4fb24b1dd6db2117c32059227eb8151c5c7eab56a62443d54ee9e3bfdcafeb"
+        },
+        "run": {
+          "path": "B63/submission/evidence/browser_download.json",
+          "sha256": "d6c6b270ab626b950b21464bee3b102a55b4239e6d59f56384dc5b2c7482502b"
+        }
+      }
+    },
+    "stderr": ""
+  },
+  "candidate_identity": {
+    "exit": 0,
+    "output": {
+      "check": "candidate",
+      "status": "verified",
+      "declared_sha256": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+      "actual_sha256": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947"
+    },
+    "stderr": ""
+  }
+}

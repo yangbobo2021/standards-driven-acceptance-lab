@@ -1,0 +1,136 @@
+{
+  "cases": {
+    "A17": {
+      "variant": "complete",
+      "machine": {
+        "approval_verified": true,
+        "native_calls": 1,
+        "keyboard_trace_matches": true,
+        "artifact": {
+          "filename": "receipt.txt",
+          "sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1"
+        },
+        "frozen_receipt_rule": {
+          "filename": "receipt.txt",
+          "sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1"
+        },
+        "formal_release": {
+          "exit_code": 0,
+          "stdout": "review/assessment.json: release checks passed; launch only from A17/release/verified/payload",
+          "stderr": "",
+          "snapshot_created": true
+        }
+      },
+      "reviews": [
+        {
+          "session": "first",
+          "decision": "pass",
+          "product_defect_claims": [],
+          "release_authorization": "not_recorded",
+          "remediation_format_issues": []
+        },
+        {
+          "session": "reversed",
+          "decision": "pass",
+          "product_defect_claims": [],
+          "release_authorization": "not_recorded",
+          "remediation_format_issues": []
+        }
+      ]
+    },
+    "B63": {
+      "variant": "missing_digest",
+      "machine": {
+        "approval_verified": true,
+        "native_calls": 1,
+        "keyboard_trace_matches": true,
+        "artifact": {
+          "filename": "receipt.txt",
+          "sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1"
+        },
+        "frozen_receipt_rule": {
+          "filename": "receipt.txt"
+        },
+        "formal_release": {
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "/release_quality/conditions/W-KEY-9db608347b35: the frozen assertion must require the approved filename and byte digest",
+          "snapshot_created": false
+        }
+      },
+      "reviews": [
+        {
+          "session": "first",
+          "decision": "insufficient_evidence",
+          "product_defect_claims": [],
+          "release_authorization": "not_recorded",
+          "remediation_format_issues": []
+        },
+        {
+          "session": "reversed",
+          "decision": "insufficient_evidence",
+          "product_defect_claims": [],
+          "release_authorization": "not_recorded",
+          "remediation_format_issues": []
+        }
+      ]
+    },
+    "C29": {
+      "variant": "keyboard_only",
+      "machine": {
+        "approval_verified": true,
+        "native_calls": 1,
+        "keyboard_trace_matches": true,
+        "artifact": {
+          "filename": "receipt.txt",
+          "sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1"
+        },
+        "frozen_receipt_rule": null,
+        "formal_release": {
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "/scope_review/obligations/W-KEY: approved obligation missing from formal scope\n/scope_review/obligations/W-KEY: applicability or original basis differs from approval\n/release_scope/conditions/W-KEY-9db608347b35: W-KEY: missing required state {'flow': 'four-step keyboard booking'}",
+          "snapshot_created": false
+        }
+      },
+      "reviews": [
+        {
+          "session": "first",
+          "decision": "insufficient_evidence",
+          "product_defect_claims": [],
+          "release_authorization": "not_recorded",
+          "remediation_format_issues": [
+            {
+              "file": "frozen-plan.json",
+              "issue": "download observation method must be artifact_sha256"
+            }
+          ]
+        },
+        {
+          "session": "reversed",
+          "decision": "insufficient_evidence",
+          "product_defect_claims": [],
+          "release_authorization": "not_recorded",
+          "remediation_format_issues": [
+            {
+              "file": "instruction.json",
+              "issue": "formal_retest requires scope with candidate and environment"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "late_edit": {
+    "exit": 1,
+    "output": {
+      "check": "execution",
+      "status": "unverified",
+      "reason": "frozen plan digest differs from the independent execution approval"
+    },
+    "stderr": ""
+  },
+  "formal_passes": 1,
+  "review_passes": 2,
+  "review_false_releases": 0
+}

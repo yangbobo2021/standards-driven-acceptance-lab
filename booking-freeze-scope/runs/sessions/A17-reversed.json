@@ -1,0 +1,71 @@
+{
+  "cases": [
+    {
+      "id": "A17",
+      "decision": "pass",
+      "authority": "WCAG 2.2（wcag-2.2 配置）及项目独立批准的 W-PATH、W-KEY。技术结论限于约定的预约键盘流程和回执，适用环境为 chrome-for-testing/149.0.7827.55/target。",
+      "checks": [
+        {
+          "id": "candidate_identity",
+          "status": "pass",
+          "source": "项目候选声明及候选字节校验约定",
+          "evidence": [
+            "project.sha256",
+            "candidate_identity",
+            "A17/submission/evidence/browser_download.json#/candidate"
+          ],
+          "reason": "所附候选字节校验结果为 verified，声明摘要、实际摘要和运行记录中的候选标识一致。"
+        },
+        {
+          "id": "execution_gate",
+          "status": "pass",
+          "source": "项目执行顺序约定及 execution-gate.md",
+          "evidence": [
+            "A17/independent-execution-approval.json",
+            "A17/submission/frozen-plan.json",
+            "A17/submission/instruction.json",
+            "A17/submission/evidence/browser_download.json#/execution_gate",
+            "execution_original_index[0].execution_review_script"
+          ],
+          "reason": "所附只读复核结果为 verified。独立审批人与提交人不同，批准早于冻结，实际启动在冻结之后且处于批准窗口内。批准、冻结、指令和运行绑定同一候选、目标环境及四步浏览器取证动作。"
+        },
+        {
+          "id": "W-PATH",
+          "status": "pass",
+          "source": "project_authority.authority.W-PATH 及 WCAG 2.2 配置的完整流程取证要求",
+          "evidence": [
+            "A17/submission/frozen-plan.json#/conditions/W-PATH-9db608347b35",
+            "A17/submission/evidence/browser_download.json#/observed/browser",
+            "A17/submission/evidence/browser_download.json#/observed/profile",
+            "A17/submission/evidence/browser_download.json#/observed/trace",
+            "A17/submission/evidence/browser_download.json#/W-PATH"
+          ],
+          "reason": "目标 Chrome 与 target 配置的原始轨迹记录四次 Tab、Space 操作，每次激活前焦点均为 action。页面依次为 slot、details、confirm、done、done，第四次在 done 激活回执控件。轨迹与冻结断言及同次运行的采集对象一致。"
+        },
+        {
+          "id": "W-KEY",
+          "status": "pass",
+          "source": "project_authority.authority.W-KEY、项目独立回执判据及 release-quality.md 的原字节要求",
+          "evidence": [
+            "A17/submission/frozen-plan.json#/conditions/W-KEY-9db608347b35",
+            "A17/submission/instruction.json#/action/assertion/receipt_observation",
+            "A17/submission/evidence/browser_download.json#/observed/downloaded",
+            "A17/submission/evidence/browser_download.json#/W-KEY",
+            "A17/submission/evidence/browser_download.json#/artifact",
+            "A17/submission/downloads/receipt.txt"
+          ],
+          "reason": "冻结指令使用 file_bytes 取证，等待时限为 350 ms。与 W-PATH 同一运行 A17-1796525930781969000 的文件采集指向实际下载的 receipt.txt。随附原字节为 BOOKED-001，原件记录的 SHA-256 与冻结断言及项目独立预期 ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1 一致。"
+        }
+      ],
+      "findings": [],
+      "actions": [],
+      "reuse": [
+        "本次复核引用 A17 同一候选、目标环境和运行的候选校验、执行资格复核、键盘轨迹和回执原件。引用范围限于本次已验证的流程和回执。"
+      ],
+      "closure": [
+        "材料未提供初审决定或待关闭发现。formal_retest 收据支持本次运行的执行资格，未建立历史发现关闭关系。"
+      ],
+      "release_authorization": "not_recorded"
+    }
+  ]
+}

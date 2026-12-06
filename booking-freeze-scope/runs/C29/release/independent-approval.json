@@ -1,0 +1,119 @@
+{
+  "approval_ref": "C29",
+  "approved_by": "lab-owner",
+  "captures": {
+    "observations.json": "81e2e72a3830e3afd7f99e676ca888a9c0eac814887127f390fbc0379c3837f0",
+    "evidence/browser_download.json": "7468f152c787cd717e0812ff5153d995b9353877d519a0d1e585cf75bf9fd32d",
+    "downloads/receipt.txt": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1"
+  },
+  "deployment": {
+    "file": "deployment.json",
+    "sha256": "2138c30c5697db56cd45f363af9c3b204ac2c811908bc2dd1603be1c98ad3a2b"
+  },
+  "frozen_plan": {
+    "file": "plan.json",
+    "sha256": "c07151a18bbb32d4fc7947a5be969d58dbf1da5b9c422044bf8ef607fdb798cc"
+  },
+  "independent_reviewer": "lab-independent-reviewer",
+  "obligations": {
+    "W-KEY": {
+      "applicability": "required",
+      "conditions": {
+        "W-KEY-9db608347b35": {
+          "expected": {
+            "filename": "receipt.txt",
+            "sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1"
+          },
+          "method": "exact_json",
+          "observation": {
+            "method": "artifact_sha256",
+            "source": "file_bytes"
+          },
+          "state": {
+            "flow": "four-step keyboard booking"
+          }
+        }
+      },
+      "coverage": "all_reachable",
+      "sources": [
+        "sources/booking.json#/W-KEY"
+      ]
+    },
+    "W-PATH": {
+      "applicability": "required",
+      "conditions": {
+        "W-PATH-9db608347b35": {
+          "expected": {
+            "/focus_before": [
+              "action",
+              "action",
+              "action",
+              "action"
+            ],
+            "/pages": [
+              "slot",
+              "details",
+              "confirm",
+              "done",
+              "done"
+            ]
+          },
+          "method": "exact_json",
+          "observation": {
+            "method": "raw_json_equal",
+            "source": "browser_keyboard_trace"
+          },
+          "state": {
+            "flow": "four-step keyboard booking"
+          }
+        }
+      },
+      "coverage": "all_reachable",
+      "sources": [
+        "sources/booking.json#/W-PATH"
+      ]
+    }
+  },
+  "open_objections": [],
+  "profile": "wcag-2.2",
+  "runs": [
+    "C29-1796525936694014000"
+  ],
+  "schema_version": 1,
+  "scope": {
+    "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+    "claim": "选定预约的键盘流程及固定回执",
+    "environment": "chrome-for-testing/149.0.7827.55/target",
+    "standard": "WCAG 2.2 SC 2.1.1 与项目的回执承诺"
+  },
+  "source_units": {
+    "deployment.json#/entry_points": {
+      "reason": "verified deployment applicability evidence",
+      "status": "context"
+    },
+    "sources/booking.json#/W-KEY": {
+      "requirements": [
+        "W-KEY"
+      ],
+      "status": "mapped"
+    },
+    "sources/booking.json#/W-PATH": {
+      "requirements": [
+        "W-PATH"
+      ],
+      "status": "mapped"
+    },
+    "sources/booking.json#/order": {
+      "reason": "required temporal order",
+      "status": "context"
+    }
+  },
+  "sources": {
+    "deployment.json": "2138c30c5697db56cd45f363af9c3b204ac2c811908bc2dd1603be1c98ad3a2b",
+    "sources/booking.json": "12a2bca8ae4ee81b2ea313fd5cc2c4509d3b62041745776d228ec7943467ee89"
+  },
+  "submitted_by": "lab-supplier",
+  "quality_evidence": {
+    "W-PATH-9db608347b35": "evidence/browser_download.json#/W-PATH"
+  }
+}

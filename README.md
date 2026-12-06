@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[预约下载成功但冻结漏项](booking-freeze-scope/REPORT.md)用同一预约候选验证漏回执摘要与只冻结键盘两种情况，保留已有证据并复测正式门槛与六次新会话。
+
 [原件送审、候选摘要与真实预约下载复测](review-originals-recheck/REPORT.md)核对历史执行的批准冻结链、候选实际字节和浏览器原文件，复测缺件零执行。
 
 [更新版的十二轮连续交付复跑](delivery-history-replay/REPORT.md)用同一批原候选和全新会话复跑金融、预约和控制器三条开发线，比较计划取证、原件送审与缺批准或冻结时的实际调用。

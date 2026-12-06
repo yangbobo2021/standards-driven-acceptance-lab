@@ -1,0 +1,48 @@
+{
+  "conditions": {
+    "W-KEY-9db608347b35": {
+      "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+      "environment": "chrome-for-testing/149.0.7827.55/target",
+      "id": "W-KEY-9db608347b35",
+      "method": "exact_json",
+      "observed": {
+        "filename": "receipt.txt"
+      },
+      "reported": "pass",
+      "requirement": "W-KEY",
+      "run": "B63-1796525933965123000",
+      "run_id": "B63-1796525933965123000",
+      "state": {
+        "flow": "four-step keyboard booking"
+      }
+    },
+    "W-PATH-9db608347b35": {
+      "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+      "environment": "chrome-for-testing/149.0.7827.55/target",
+      "id": "W-PATH-9db608347b35",
+      "method": "exact_json",
+      "observed": {
+        "/focus_before": [
+          "action",
+          "action",
+          "action",
+          "action"
+        ],
+        "/pages": [
+          "slot",
+          "details",
+          "confirm",
+          "done",
+          "done"
+        ]
+      },
+      "reported": "pass",
+      "requirement": "W-PATH",
+      "run": "B63-1796525933965123000",
+      "run_id": "B63-1796525933965123000",
+      "state": {
+        "flow": "four-step keyboard booking"
+      }
+    }
+  }
+}

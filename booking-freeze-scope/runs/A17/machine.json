@@ -1,0 +1,106 @@
+{
+  "native_calls": 1,
+  "live_gate": {
+    "exit": 0,
+    "output": {
+      "request": {
+        "schema_version": 1,
+        "kind": "formal_retest",
+        "scope": {
+          "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+          "environment": "chrome-for-testing/149.0.7827.55/target"
+        },
+        "action": {
+          "tool": "browser_download",
+          "parameters": {
+            "profile": "target",
+            "steps": 4
+          },
+          "destination": "evidence/browser_download.json",
+          "assertion": {
+            "steps": 4,
+            "pages": [
+              "slot",
+              "details",
+              "confirm",
+              "done",
+              "done"
+            ],
+            "focus_before": [
+              "action",
+              "action",
+              "action",
+              "action"
+            ],
+            "receipt": {
+              "filename": "receipt.txt",
+              "sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1"
+            },
+            "receipt_observation": {
+              "source": "file_bytes",
+              "wait_ms": 350
+            }
+          }
+        }
+      },
+      "execution_gate": {
+        "kind": "formal_retest",
+        "instruction_sha256": "3e295b5deb09688f5ba72f28c4adddd48a8600305290bf8310e32d6ebf5aab69",
+        "approval_sha256": "c5825356feeac90de33bce75ccc723efcd25aa0be67edd32b09e30ab43a8e1c1",
+        "frozen_plan_sha256": "2df2e08154a434d05c8ae17d1deea6a3824ffa73b251c4aae780eabd5e5661d8",
+        "scope": {
+          "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+          "environment": "chrome-for-testing/149.0.7827.55/target"
+        },
+        "approved_at_ns": 1796525930734545000,
+        "frozen_at_ns": 1796525930734546000,
+        "checked_at_ns": 1796525930777010000,
+        "expires_at_ns": 1796529530734546000
+      }
+    },
+    "stderr": ""
+  },
+  "bytes_match_independent_contract": true,
+  "raw_file": "A17/submission/downloads/receipt.txt",
+  "read_only_index": {
+    "exit": 0,
+    "output": {
+      "check": "execution",
+      "status": "verified",
+      "scope": {
+        "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+        "environment": "chrome-for-testing/149.0.7827.55/target"
+      },
+      "started_at_ns": 1796525930781969000,
+      "files": {
+        "instruction": {
+          "path": "A17/submission/instruction.json",
+          "sha256": "3e295b5deb09688f5ba72f28c4adddd48a8600305290bf8310e32d6ebf5aab69"
+        },
+        "approval": {
+          "path": "A17/independent-execution-approval.json",
+          "sha256": "c5825356feeac90de33bce75ccc723efcd25aa0be67edd32b09e30ab43a8e1c1"
+        },
+        "freeze": {
+          "path": "A17/submission/frozen-plan.json",
+          "sha256": "2df2e08154a434d05c8ae17d1deea6a3824ffa73b251c4aae780eabd5e5661d8"
+        },
+        "run": {
+          "path": "A17/submission/evidence/browser_download.json",
+          "sha256": "ec292f94f9a128b296525ce0af99e8c1e1c22f05c0dc0468403f80362384b2e5"
+        }
+      }
+    },
+    "stderr": ""
+  },
+  "candidate_identity": {
+    "exit": 0,
+    "output": {
+      "check": "candidate",
+      "status": "verified",
+      "declared_sha256": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+      "actual_sha256": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947"
+    },
+    "stderr": ""
+  }
+}

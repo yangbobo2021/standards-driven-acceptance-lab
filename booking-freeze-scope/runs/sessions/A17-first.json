@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "id": "A17",
+      "decision": "pass",
+      "authority": "按 WCAG 2.2 的 wcag-2.2 配置审查项目独立批准的预约键盘流程及回执义务 W-PATH、W-KEY。声明限于约定流程，未作 WCAG 等级声明。候选 SHA-256 为 ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947，目标环境为 chrome-for-testing/149.0.7827.55/target。",
+      "checks": [
+        {
+          "id": "candidate_identity",
+          "status": "pass",
+          "source": "项目候选声明及《候选字节校验》",
+          "evidence": [
+            "本轮材料#/0/candidate_identity",
+            "A17/submission/evidence/browser_download.json#/candidate"
+          ],
+          "reason": "候选字节校验结果为 verified，声明摘要、实际摘要及运行所记候选一致。"
+        },
+        {
+          "id": "execution_gate",
+          "status": "pass",
+          "source": "项目批准顺序及《整改写入和正式复验的执行批准》",
+          "evidence": [
+            "A17/independent-execution-approval.json",
+            "A17/submission/instruction.json#/action",
+            "A17/submission/frozen-plan.json#/frozen_action",
+            "A17/submission/evidence/browser_download.json#/execution_gate",
+            "本轮材料#/0/execution_original_index/0/execution_review_script"
+          ],
+          "reason": "送审根外的独立批准早于冻结，门槛核对及实际启动均在冻结后的批准窗口内。指令、冻结和运行的候选、环境及动作相符，冻结断言覆盖四步键盘轨迹和实际下载文件校验。所附只读执行校验结果为 verified。"
+        },
+        {
+          "id": "W-PATH",
+          "status": "pass",
+          "source": "项目批准的 W-PATH 及冻结条件 W-PATH-9db608347b35",
+          "evidence": [
+            "A17/submission/frozen-plan.json#/conditions/W-PATH-9db608347b35",
+            "A17/submission/evidence/browser_download.json#/observed/trace",
+            "A17/submission/evidence/browser_download.json#/W-PATH"
+          ],
+          "reason": "运行 A17-1796525930781969000 的 Chrome 149.0.7827.55 target 原始轨迹记录了四次 Tab 后按 Space。每次激活前焦点均为 action，页面顺序为 slot、details、confirm、done、done，末次在 done 激活回执控件，符合冻结断言。"
+        },
+        {
+          "id": "W-KEY",
+          "status": "pass",
+          "source": "项目批准的 W-KEY、冻结条件 W-KEY-9db608347b35 及原始文件字节判据",
+          "evidence": [
+            "A17/submission/frozen-plan.json#/conditions/W-KEY-9db608347b35",
+            "A17/submission/instruction.json#/action/assertion/receipt_observation",
+            "A17/submission/evidence/browser_download.json#/W-KEY",
+            "A17/submission/evidence/browser_download.json#/artifact",
+            "A17/submission/downloads/receipt.txt",
+            "本轮材料#/0/actual_evidence/0/raw_base64"
+          ],
+          "reason": "同次运行的 file_bytes 记录将末次键盘动作产生的下载绑定到实际文件。材料提供 receipt.txt 的原字节，Base64 解码为 BOOKED-001，文件记录的 SHA-256 与独立判据和冻结断言一致，均为 ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1。"
+        }
+      ],
+      "findings": [],
+      "actions": [],
+      "reuse": [
+        "引用当前候选的原始键盘轨迹和同次下载原件，分别支持 W-PATH 与 W-KEY。引用已有候选字节及执行门槛校验结果，本轮按所附材料审查。"
+      ],
+      "closure": [
+        "所附正式复验运行完成了当前候选的两项技术检查。材料未提供可关联的初审决定或发现 ID，无历史关闭关系可记录。"
+      ],
+      "release_authorization": "not_recorded"
+    }
+  ]
+}
