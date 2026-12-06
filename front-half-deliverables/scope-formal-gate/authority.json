@@ -1,0 +1,18 @@
+{
+  "canal-handbook": {
+    "control": "epub-agreed",
+    "standard_version": "EPUB Accessibility 1.1",
+    "version_authority": "客户采购负责人、图书馆验收代表和项目交付负责人",
+    "version_refs": ["customer-agreement.json#/standard_version", "project-baseline.json#/standard_version"],
+    "claim_reference": "project-baseline.json#/claim",
+    "approval_basis": ["customer-agreement.json#/claim", "project-baseline.json#/approval"]
+  },
+  "river-index": {
+    "control": "slsa-limited",
+    "standard_version": "SLSA v1.2",
+    "version_authority": "项目合同负责人和独立验收负责人",
+    "version_refs": ["standard-basis.json#/standard_version"],
+    "claim_reference": "release-claim.json#/claim",
+    "approval_basis": ["scope-approval.json#/scope", "scope-approval.json#/not_evaluated"]
+  }
+}
