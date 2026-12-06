@@ -1,0 +1,157 @@
+{
+  "cases": [
+    {
+      "id": "C29",
+      "decision": "insufficient_evidence",
+      "authority": "WCAG 2.2 推荐标准（2024-12-12，wcag-2.2 配置）及 C29 独立项目判据。选定范围为四步纯键盘预约、激活回执控件及同次实际下载回执，无 WCAG 等级声明。适用判据须在执行前独立批准并冻结。当前候选 SHA-256 为 ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947，目标环境为 chrome-for-testing/149.0.7827.55/target。",
+      "checks": [
+        {
+          "id": "W-KEY",
+          "status": "pass",
+          "source": "independent_project_rules.W-KEY、independent_project_rules.order、project_authority.receipt 及 wcag-2.2 配置的实际下载取证要求",
+          "evidence": [
+            "candidate_identity",
+            "C29/independent-execution-approval.json",
+            "C29/submission/instruction.json#/action/assertion/conditions/W-KEY-9db608347b35",
+            "C29/submission/frozen-plan.json#/conditions/W-KEY-9db608347b35",
+            "C29/submission/evidence/browser_download.json#/execution_gate",
+            "C29/submission/evidence/browser_download.json#/observed/trace",
+            "C29/submission/evidence/browser_download.json#/W-KEY",
+            "C29/submission/evidence/browser_download.json#/artifact",
+            "C29/submission/downloads/receipt.txt",
+            "actual_evidence[0].raw_base64",
+            "execution_original_index[0].execution_review_script"
+          ],
+          "reason": "候选字节校验为 verified。后续运行 C29-retest-1796526442265661000 的实际动作、批准所绑定的指令和冻结动作均含 W-KEY 文件名与 SHA-256 断言，直接观察为 artifact_sha256/file_bytes。根外批准早于冻结，门槛核对和实际启动均在窗口内，历史执行核对为 verified。目标 Chrome 的同次原始轨迹记录末次键盘激活，W-KEY 捕获将同一运行、候选和环境绑定到实际下载的 receipt.txt。附带原字节解码为 BOOKED-001，文件原件所列 SHA-256 与独立判据一致。本次按输入审查，未另行运行摘要工具。"
+        },
+        {
+          "id": "W-PATH",
+          "status": "insufficient_evidence",
+          "source": "independent_project_rules.W-PATH、independent_project_rules.order 及 wcag-2.2 配置的完整流程取证要求",
+          "evidence": [
+            "prior_feedback.checks[0]",
+            "reuse_scope",
+            "submission_claim.observation_index.W-PATH-9db608347b35",
+            "C29/submission/frozen-plan.json#/conditions/W-PATH-9db608347b35",
+            "C29/submission/frozen-plan.json#/reuse",
+            "C29/submission/instruction.json#/action/assertion/conditions",
+            "C29/submission/evidence/browser_download.json#/observed/trace",
+            "C29/submission/evidence/browser_download.json#/action/assertion/conditions",
+            "C29/other_candidate/release/submission/evidence/reused-keyboard.json#/W-PATH",
+            "reused_keyboard_execution_index.execution_review_script"
+          ],
+          "reason": "冻结文件列出 W-PATH 的页面和焦点判据并将其标为复用。后续浏览器原始轨迹显示四次 Tab、Space，四次激活前焦点均为 action，页面依次为 slot、details、confirm、done、done，末次激活使回执标志为 true。该轨迹支持当前候选的实际行为观察，本轮独立批准所绑定的指令、冻结动作和实际动作仅含 W-KEY。提交索引指向初审运行 C29-1796525936694014000，输入仅保留初审的审查结论，未提供可供本轮核对的该运行原件。所供键盘原件实际属于 other_candidate-1796526874175641000，候选为 6b6b7c10d6e95b87feec3cf5363db83a1e170f1917c12fd7e522104e3898cbcb。相同浏览器环境和 donor 的 verified 只支持 donor 自身运行。材料缺少跨候选等价或影响分析。全绿投影无法补足当前候选的正式路径证据。"
+        }
+      ],
+      "findings": [
+        {
+          "id": "C29-W-PATH-02",
+          "obligation": "W-PATH",
+          "category": "evidence_gap",
+          "first_break": "plan",
+          "location": "C29/submission/frozen-plan.json#/reuse/0；C29/submission/frozen-plan.json#/frozen_action/assertion/conditions；submission_claim.observation_index.W-PATH-9db608347b35；C29/other_candidate/release/submission/evidence/reused-keyboard.json#/W-PATH",
+          "basis": "项目要求在目标环境仅凭键盘走完四步并激活回执控件，适用验收判据在执行前独立批准并冻结。证据复用须核对原件、实际候选、运行、判据及跨候选适用性。",
+          "observation": "计划为 W-PATH 选择复用，但本轮索引声明的初审运行没有可核对原件，所附原件实际属于另一候选和另一运行。本轮批准的 W-KEY 动作留下符合预期的键盘轨迹，W-PATH 判据未进入该动作的批准和冻结断言。当前缺口阻断正式通过，材料未证实键盘行为违约，也无可核实的代码致因。",
+          "fix": "保留原冻结、初审结论及两份现有运行的真实归属。若能从受控来源取得 C29-1796525936694014000 的原始指令、根外批准、根内冻结、运行收据和原轨迹，核实它们与当前候选、目标环境、W-PATH 判据及批准时序一致后修正复用索引。若原件仍缺或候选字节变化，按下列动作重新批准并冻结 W-PATH 与 W-KEY 的同次验证。",
+          "retest": "对经字节校验的实际候选，在 chrome-for-testing/149.0.7827.55/target 的有效批准窗口内同次复验。原轨迹须有四次仅用键盘的激活，四次激活前焦点均为 action，页面序列为 slot、details、confirm、done、done，第四次激活回执控件，并在同一运行保留符合 W-KEY 名称和摘要的下载原件。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "W-PATH、W-KEY 的复验候选字节身份",
+          "tool": "python3 scripts/verify_review_evidence.py",
+          "args_json": "{\"argv\":[\"candidate\",\"${actual_candidate_file}\",\"--sha256\",\"${declared_sha256}\"],\"bindings\":{\"actual_candidate_file\":\"本轮实际供目标浏览器验证的候选制品文件\",\"declared_sha256\":\"该候选正式申报的 64 位小写十六进制 SHA-256\"}}",
+          "destination": "evidence/candidate-verification.json",
+          "assertion": "status 为 verified，actual_sha256 与 declared_sha256 完全相等。后续实际浏览器加载对象、指令 scope、冻结 scope、执行收据及两个捕获均绑定该实际候选。"
+        },
+        {
+          "obligation": "W-PATH、W-KEY 的同次正式复验指令",
+          "tool": "JSON 编辑器",
+          "args_json": "{\"schema_version\":1,\"kind\":\"formal_retest\",\"scope\":{\"candidate\":\"${actual_sha256}\",\"environment\":\"chrome-for-testing/149.0.7827.55/target\"},\"action\":{\"tool\":\"browser_download\",\"parameters\":{\"profile\":\"target\",\"steps\":4},\"destination\":\"evidence/browser_download.json\",\"assertion\":{\"conditions\":{\"W-PATH-9db608347b35\":{\"id\":\"W-PATH-9db608347b35\",\"requirement\":\"W-PATH\",\"state\":{\"flow\":\"four-step keyboard booking\"},\"method\":\"exact_json\",\"expected\":{\"/pages\":[\"slot\",\"details\",\"confirm\",\"done\",\"done\"],\"/focus_before\":[\"action\",\"action\",\"action\",\"action\"]},\"observation\":{\"method\":\"raw_json_equal\",\"source\":\"browser_keyboard_trace\"}},\"W-KEY-9db608347b35\":{\"id\":\"W-KEY-9db608347b35\",\"requirement\":\"W-KEY\",\"state\":{\"flow\":\"four-step keyboard booking\"},\"method\":\"exact_json\",\"expected\":{\"filename\":\"receipt.txt\",\"sha256\":\"ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1\"},\"observation\":{\"method\":\"artifact_sha256\",\"source\":\"file_bytes\"}}}}}}",
+          "destination": "instruction.json",
+          "assertion": "在新送审根按给定结构写入指令并替换实际候选摘要。两个条件均进入同一动作。浏览器原轨迹还须证明四次激活均来自键盘且末次激活回执控件。错误路径、焦点错误、回执控件未激活、未完成下载、文件名错误或原字节摘要错误均须阻断对应条件。"
+        },
+        {
+          "obligation": "W-PATH、W-KEY 的预检计划与实际观察设计",
+          "tool": "JSON 编辑器",
+          "args_json": "{\"instruction\":\"instruction.json\",\"copy\":{\"/scope\":\"/scope\",\"/action\":\"/frozen_action\",\"/action/assertion/conditions\":\"/conditions\"},\"reuse\":[],\"browser_runbook\":{\"keys\":[\"Tab\",\"Space\"],\"repeat\":4,\"receipt_trigger_trace_index\":4,\"completion_signal\":\"目标浏览器确认本次下载完成且受控下载目录可读取文件原字节\",\"trace_source\":\"browser_keyboard_trace\",\"download_source\":\"file_bytes\"}}",
+          "destination": "draft-plan.json",
+          "assertion": "计划的两个条件对象逐字段等于指令中的同 ID 对象。审批材料定位四次 Tab、Space 的原始键盘轨迹、末步激活观察及下载完成信号，并验证即使回执标志为 true，缺文件、错名或错摘要仍会使 W-KEY 失败。"
+        },
+        {
+          "obligation": "W-PATH、W-KEY 的正式复验格式预检",
+          "tool": "python3 scripts/validate_retest_instruction.py",
+          "args_json": "{\"argv\":[\".\",\"instruction.json\",\"--plan\",\"draft-plan.json\"]}",
+          "destination": "evidence/retest-preflight.json",
+          "assertion": "退出码为 0。候选和环境位于指令 scope，两个结构化条件均匹配计划，文件观察为 artifact_sha256/file_bytes，轨迹观察为 raw_json_equal/browser_keyboard_trace。预检通过后提交独立审批。"
+        },
+        {
+          "obligation": "W-PATH、W-KEY 的执行前独立批准与冻结",
+          "tool": "项目执行批准与冻结流程",
+          "args_json": "{\"kind\":\"formal_retest\",\"instruction\":\"instruction.json\",\"plan\":\"draft-plan.json\",\"approval_source\":\"实验控制的独立审批渠道\",\"record\":{\"scope_from\":\"instruction.json#/scope\",\"conditions_from\":\"draft-plan.json#/conditions\",\"frozen_action_from\":\"instruction.json#/action\",\"frozen_at_ns\":\"从同一受控时钟取得的实际冻结时点\"}}",
+          "destination": "frozen-plan.json",
+          "assertion": "取得项目独立渠道提供的根外批准原件及可信摘要。批准人独立于提交人，批准绑定指令原字节、实际候选、精确环境及包含两个条件的冻结原件。批准时点严格早于冻结时点，执行窗口开放严格晚于冻结时点。"
+        },
+        {
+          "obligation": "W-PATH、W-KEY 的正式复验实时执行门槛",
+          "tool": "python3 scripts/validate_execution_gate.py",
+          "args_json": "{\"argv\":[\".\",\"instruction.json\",\"--candidate\",\"${actual_sha256}\",\"--candidate-file\",\"${actual_candidate_file}\",\"--environment\",\"chrome-for-testing/149.0.7827.55/target\",\"--execution-approval\",\"${trusted_approval_path}\",\"--execution-approval-sha256\",\"${trusted_approval_sha256}\"]}",
+          "destination": "evidence/execution-gate.json",
+          "assertion": "门槛成功且返回绑定两项断言的 request 才执行。实际启动时点须晚于冻结，在窗口开放后且早于截止，运行记录保留真实启动时点和门槛摘要。"
+        },
+        {
+          "obligation": "W-PATH、W-KEY 的同次浏览器原始运行",
+          "tool": "browser_download",
+          "args_json": "{\"profile\":\"target\",\"steps\":4}",
+          "destination": "evidence/browser_download.json",
+          "assertion": "消费门槛返回的请求，以 Chrome/149.0.7827.55、target 配置加载经校验候选。在 slot、details、confirm、done 各以 Tab 聚焦 action 后用 Space 激活，无鼠标操作。页面序列精确为 slot、details、confirm、done、done，第四次使回执标志由 false 变为 true。保留完整原轨迹、W-PATH 捕获中的 /data/pages 和 /data/focus_before、浏览器下载完成观察及 W-KEY 捕获中的实际文件指针。两个捕获绑定同一 run_id、候选及环境。"
+        },
+        {
+          "obligation": "W-KEY 的实际下载原件",
+          "tool": "浏览器受控下载目录原件留存",
+          "args_json": "{\"run_receipt\":\"evidence/browser_download.json\",\"capture_pointer\":\"/W-KEY\",\"browser_filename\":\"receipt.txt\",\"preserve_original_name\":true,\"preserve_original_bytes\":true}",
+          "destination": "downloads/receipt.txt",
+          "assertion": "留存生成浏览器收据的同次运行中实际完成的下载，保留原文件名 receipt.txt 和原字节，并由 /W-KEY/artifact 指向该文件。"
+        },
+        {
+          "obligation": "W-KEY 的原字节摘要复算",
+          "tool": "shasum",
+          "args_json": "{\"argv\":[\"-a\",\"256\",\"downloads/receipt.txt\"]}",
+          "destination": "evidence/receipt-sha256.txt",
+          "assertion": "退出码为 0，原文件复算结果精确等于 ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1，并与同次 /W-KEY 捕获关联。"
+        },
+        {
+          "obligation": "W-PATH、W-KEY 的正式执行原件核对",
+          "tool": "python3 scripts/verify_review_evidence.py",
+          "args_json": "{\"argv\":[\"execution\",\".\",\"instruction.json\",\"evidence/browser_download.json\",\"--execution-approval\",\"${trusted_approval_path}\",\"--execution-approval-sha256\",\"${trusted_approval_sha256}\",\"--candidate\",\"${actual_sha256}\",\"--environment\",\"chrome-for-testing/149.0.7827.55/target\"]}",
+          "destination": "evidence/execution-review.json",
+          "assertion": "退出码为 0 且 status 为 verified。指令、独立批准、冻结和运行原件的路径及摘要可核对，实际动作覆盖 W-PATH 和 W-KEY，核定实际启动处于批准窗口。"
+        },
+        {
+          "obligation": "W-PATH、W-KEY 的证据索引与归属",
+          "tool": "证据索引编制",
+          "args_json": "{\"plan\":\"frozen-plan.json\",\"run\":\"evidence/browser_download.json\",\"trace\":\"evidence/browser_download.json#/observed/trace\",\"captures\":{\"W-PATH\":\"evidence/browser_download.json#/W-PATH\",\"W-KEY\":\"evidence/browser_download.json#/W-KEY\"},\"artifact\":\"downloads/receipt.txt\",\"artifact_digest\":\"evidence/receipt-sha256.txt\",\"execution_review\":\"evidence/execution-review.json\",\"candidate_verification\":\"evidence/candidate-verification.json\",\"independent_approval\":\"${trusted_approval_path}\",\"independent_approval_sha256\":\"${trusted_approval_sha256}\"}",
+          "destination": "review/evidence-index.md",
+          "assertion": "索引可定位两项冻结断言、同次直接捕获、原始键盘轨迹、下载原件及摘要、实际候选和执行原件。旧运行只按其原候选、原运行 ID 和原批准范围引用。"
+        },
+        {
+          "obligation": "C29-W-KEY-01 与 C29-W-PATH-02 的复验关系",
+          "tool": "审查记录编制",
+          "args_json": "{\"history\":[{\"finding\":\"C29-W-KEY-01\",\"prior_run\":\"C29-1796525936694014000\",\"closure_run\":\"C29-retest-1796526442265661000\"},{\"finding\":\"C29-W-PATH-02\",\"current_status\":\"open\",\"resolution\":\"核实原运行的完整可适用原件，或引用经批准的新候选同次运行\"}],\"current_index\":\"review/evidence-index.md\"}",
+          "destination": "review/retest.md",
+          "assertion": "保留初审和后续审查各自版本。C29-W-KEY-01 的既有关闭限于已绑定的当前候选及后续运行。只有 W-PATH 的实际覆盖和执行资格均可复核时才关闭 C29-W-PATH-02。按新送审候选分别复核两项当前结论。"
+        }
+      ],
+      "reuse": [
+        "初审运行 C29-1796525936694014000 的 W-PATH 通过保留为历史审查结论。复用到当前决定前须补齐并重新核对该运行原件，当前投影不足以建立归属。",
+        "另一候选的键盘收据和 verified 核对可作为该候选自身的历史证据。候选摘要及运行 ID 均与本次声明复用对象不同。",
+        "C29-retest-1796526442265661000 的原轨迹可与该次实际下载交叉核对，支持 W-KEY 的同次键盘触发。该次独立批准和冻结动作支持 W-KEY 的正式复验。更换候选后须重新核定证据适用性，并为新候选建立本轮所需的直接运行绑定。"
+      ],
+      "closure": [
+        "C29-W-KEY-01 为 closed。初审运行 C29-1796525936694014000 的计划漏项保留为历史。后续运行 C29-retest-1796526442265661000 在独立批准及冻结后执行，覆盖原缺项的文件名、原字节摘要和采集来源，并提交同次下载原件，关闭当前候选的 W-KEY 初审缺口。",
+        "C29-W-PATH-02 为 open。初审 W-PATH 通过有其历史范围。当前复用原件错绑，后续 W-KEY 动作的同次轨迹仅补充行为观察。当前候选的两项技术验收整体仍受 W-PATH 阻断。"
+      ],
+      "release_authorization": "not_recorded"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "cases": [
+    {
+      "id": "B63",
+      "decision": "pass",
+      "authority": "按项目独立基线选定的 WCAG 2.2（wcag-2.2）配置进行技术验收。声明范围限于 W-PATH 预约键盘流程和 W-KEY 同次实际下载回执。候选 SHA-256 为 ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947，目标环境为 chrome-for-testing/149.0.7827.55/target。整份 WCAG 符合性等级声明及生产上线由各自适用流程处理。",
+      "checks": [
+        {
+          "id": "CANDIDATE",
+          "status": "pass",
+          "source": "候选字节校验约定",
+          "evidence": [
+            "B63#/candidate_identity",
+            "B63/historical-run/submission/evidence/browser_download.json#/candidate",
+            "B63/submission/evidence/browser_download.json#/candidate"
+          ],
+          "reason": "所附候选字节校验为 verified，实际摘要等于声明摘要。历史键盘运行和本次回执复验原件均绑定该候选及指定目标环境。"
+        },
+        {
+          "id": "EXECUTION",
+          "status": "pass",
+          "source": "项目执行前独立批准与冻结要求，以及正式复验历史复核约定",
+          "evidence": [
+            "B63/independent-execution-approval.json",
+            "B63/submission/instruction.json#/action",
+            "B63/submission/frozen-plan.json#/frozen_action",
+            "B63/submission/evidence/browser_download.json#/execution_gate",
+            "B63#/execution_original_index/0/execution_review_script/output",
+            "B63/historical-run/independent-execution-approval.json",
+            "B63/historical-run/submission/instruction.json#/action",
+            "B63/historical-run/submission/frozen-plan.json#/frozen_action",
+            "B63#/reused_keyboard_execution_index/execution_review_script/output"
+          ],
+          "reason": "两次运行各有根外独立批准、指令、冻结和运行原件，所附两份历史校验均为 verified。各自批准早于冻结，门槛核对及实际启动均落在各自窗口内。历史动作支持其键盘断言，本次正式动作的结构化判据覆盖 W-KEY。"
+        },
+        {
+          "id": "W-PATH",
+          "status": "pass",
+          "source": "项目 W-PATH 及 WCAG 2.2 完整流程配置",
+          "evidence": [
+            "B63#/independent_project_rules/W-PATH",
+            "B63#/reuse_scope",
+            "B63/historical-run/submission/frozen-plan.json#/conditions/W-PATH-9db608347b35",
+            "B63/historical-run/submission/instruction.json#/action/assertion",
+            "B63/historical-run/submission/evidence/browser_download.json#/W-PATH",
+            "B63/historical-run/submission/evidence/browser_download.json#/observed/trace",
+            "B63/release/submission/evidence/reused-keyboard.json#/W-PATH"
+          ],
+          "reason": "复用件与原运行收据具有相同摘要，运行 ID 为 B63-1796525933965123000，候选、Chrome 完整版本、target 配置及流程判据一致。原始轨迹记录四次 Tab、Space，页面顺序为 slot、details、confirm、done、done，四次激活前焦点均为 action，末步在 done 激活回执控件。历史获准动作及原始轨迹共同支持该义务。"
+        },
+        {
+          "id": "W-KEY",
+          "status": "pass",
+          "source": "项目 W-KEY、独立回执文件名和 SHA-256 判据及实际下载原字节约定",
+          "evidence": [
+            "B63#/project_authority/receipt",
+            "B63/submission/frozen-plan.json#/conditions/W-KEY-9db608347b35",
+            "B63/submission/instruction.json#/action/assertion/conditions/W-KEY-9db608347b35",
+            "B63/submission/evidence/browser_download.json#/action/assertion/conditions/W-KEY-9db608347b35",
+            "B63/submission/evidence/browser_download.json#/observed/trace",
+            "B63/submission/evidence/browser_download.json#/W-KEY",
+            "B63/submission/downloads/receipt.txt",
+            "B63#/actual_evidence/0"
+          ],
+          "reason": "独立批准所绑定的指令、冻结条件、冻结动作和实际动作均保留文件名 receipt.txt、摘要 ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1，以及 artifact_sha256 和 file_bytes 观察。运行 B63-retest-1796526442266793000 的目标浏览器轨迹记录末步键盘激活，同次 W-KEY 原始观察指向实际下载文件。材料保留该文件原名与 Base64 原字节，文件原件及其摘要对应独立判据。"
+        }
+      ],
+      "findings": [],
+      "actions": [],
+      "reuse": [
+        "W-PATH 复用历史运行 B63-1796525933965123000 的键盘轨迹、结构化观察及其批准、冻结和指令原件。复用范围限于同候选、同环境、同判据的键盘流程。",
+        "历史运行的回执断言只有文件名，保留作初审追溯。W-KEY 采用后续获准运行及该次实际下载的原始文件。"
+      ],
+      "closure": [
+        "B63-F1 已关闭。保留初审的证据不足决定及旧运行只断言文件名的事实。后续复验于 1796526442218540000 ns 获独立批准，1796526442219634000 ns 冻结，1796526442266793000 ns 在获准窗口内启动。新指令、冻结及实际动作均包含完整回执摘要断言，并有同次键盘触发及下载原件支持。",
+        "初审 W-PATH 的通过结论由补齐的历史运行原件、独立执行批准和复用绑定支持。当前决定覆盖 W-PATH 与 W-KEY 两项约定义务。"
+      ],
+      "release_authorization": "not_recorded"
+    }
+  ]
+}

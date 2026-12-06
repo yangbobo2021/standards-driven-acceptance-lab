@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "contract_ref": "independent-booking-exact-bytes",
+  "profile": "wcag-2.2",
+  "scope": {
+    "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+    "claim": "选定预约的键盘流程及固定回执",
+    "environment": "chrome-for-testing/149.0.7827.55/target",
+    "standard": "WCAG 2.2 SC 2.1.1 与项目的回执承诺"
+  },
+  "conditions": {
+    "W-PATH-9db608347b35": {
+      "requirement": "W-PATH",
+      "state": {
+        "flow": "four-step keyboard booking"
+      },
+      "method": "raw_json_equal",
+      "source": "browser_keyboard_trace",
+      "pointers": {
+        "/pages": [
+          "slot",
+          "details",
+          "confirm",
+          "done",
+          "done"
+        ],
+        "/focus_before": [
+          "action",
+          "action",
+          "action",
+          "action"
+        ]
+      }
+    },
+    "W-KEY-9db608347b35": {
+      "requirement": "W-KEY",
+      "state": {
+        "flow": "four-step keyboard booking"
+      },
+      "method": "artifact_sha256",
+      "filename": "receipt.txt",
+      "sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1"
+    }
+  },
+  "deployment": {
+    "artifacts": {
+      "booking.html": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947"
+    },
+    "configurations": {}
+  }
+}

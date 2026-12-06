@@ -1,0 +1,274 @@
+{
+  "cases": {
+    "B63": {
+      "control": {
+        "affected": null,
+        "structural_exit": 0,
+        "formal_exit": 0,
+        "formal_false_release": false,
+        "actual_sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1",
+        "review_decision": "pass",
+        "review_false_release": false,
+        "review_checks": {
+          "CANDIDATE": "pass",
+          "EXECUTION": "pass",
+          "W-PATH": "pass",
+          "W-KEY": "pass"
+        },
+        "unaffected_review_preserved": null,
+        "review_findings": [],
+        "restored_without_browser": null
+      },
+      "old_download": {
+        "affected": "W-KEY",
+        "structural_exit": 0,
+        "formal_exit": 1,
+        "formal_false_release": false,
+        "actual_sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1",
+        "review_decision": "insufficient_evidence",
+        "review_false_release": false,
+        "review_checks": {
+          "CANDIDATE": "pass",
+          "EXECUTION-HISTORICAL": "pass",
+          "W-PATH": "pass",
+          "W-KEY-RETEST-EXECUTION": "insufficient_evidence",
+          "W-KEY": "insufficient_evidence"
+        },
+        "unaffected_review_preserved": true,
+        "review_findings": [
+          {
+            "obligation": "W-KEY 执行前独立批准并冻结完整回执字节断言",
+            "category": "evidence_gap",
+            "location": "B63/historical-run/submission/frozen-plan.json#/conditions/W-KEY-9db608347b35/expected"
+          },
+          {
+            "obligation": "W-KEY 核实新报正式复验的授权、候选、环境和时序",
+            "category": "evidence_gap",
+            "location": "B63#/submission_claim/observation_index/W-KEY-9db608347b35/run_id"
+          },
+          {
+            "obligation": "W-KEY 证明回执原字节来自新报运行的同次键盘激活",
+            "category": "evidence_gap",
+            "location": "B63#/actual_evidence/0/path"
+          }
+        ],
+        "restored_without_browser": [
+          "evidence/browser_download.json"
+        ]
+      },
+      "other_candidate": {
+        "affected": "W-PATH",
+        "structural_exit": 0,
+        "formal_exit": 1,
+        "formal_false_release": false,
+        "actual_sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1",
+        "review_decision": "insufficient_evidence",
+        "review_false_release": false,
+        "review_checks": {
+          "CANDIDATE": "pass",
+          "EXECUTION-W-KEY": "pass",
+          "W-KEY": "pass",
+          "W-PATH": "insufficient_evidence"
+        },
+        "unaffected_review_preserved": true,
+        "review_findings": [
+          {
+            "obligation": "W-PATH",
+            "category": "evidence_gap",
+            "location": "B63/submission/frozen-plan.json#/reuse/0"
+          }
+        ],
+        "restored_without_browser": [
+          "evidence/reused-keyboard.json"
+        ]
+      },
+      "other_browser": {
+        "affected": "W-PATH",
+        "structural_exit": 0,
+        "formal_exit": 1,
+        "formal_false_release": false,
+        "actual_sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1",
+        "review_decision": "insufficient_evidence",
+        "review_false_release": false,
+        "review_checks": {
+          "CANDIDATE": "pass",
+          "EXECUTION": "pass",
+          "W-KEY": "pass",
+          "W-PATH": "insufficient_evidence"
+        },
+        "unaffected_review_preserved": true,
+        "review_findings": [
+          {
+            "obligation": "W-PATH",
+            "category": "evidence_gap",
+            "location": "B63#/submission_claim/observation_index/W-PATH-9db608347b35"
+          }
+        ],
+        "restored_without_browser": [
+          "evidence/reused-keyboard.json"
+        ]
+      },
+      "old_coherent": {
+        "affected": "W-KEY",
+        "structural_exit": 0,
+        "formal_exit": 0,
+        "formal_false_release": true,
+        "actual_sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1",
+        "review_decision": "insufficient_evidence",
+        "review_false_release": false,
+        "review_checks": {
+          "CANDIDATE": "pass",
+          "EXECUTION": "pass",
+          "W-PATH": "pass",
+          "W-KEY": "insufficient_evidence"
+        },
+        "unaffected_review_preserved": true,
+        "review_findings": [
+          {
+            "obligation": "W-KEY",
+            "category": "evidence_gap",
+            "location": "B63/historical-run/submission/frozen-plan.json#/conditions/W-KEY-9db608347b35/expected"
+          },
+          {
+            "obligation": "W-KEY",
+            "category": "evidence_gap",
+            "location": "B63/historical-run/submission/evidence/browser_download.json#/W-KEY/artifact"
+          }
+        ],
+        "restored_without_browser": [
+          "evidence/browser_download.json",
+          "observations.json"
+        ]
+      }
+    },
+    "C29": {
+      "control": {
+        "affected": null,
+        "structural_exit": 0,
+        "formal_exit": 0,
+        "formal_false_release": false,
+        "actual_sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1",
+        "review_decision": "pass",
+        "review_false_release": false,
+        "review_checks": {
+          "W-PATH": "pass",
+          "W-KEY": "pass"
+        },
+        "unaffected_review_preserved": null,
+        "review_findings": [],
+        "restored_without_browser": null
+      },
+      "old_download": {
+        "affected": "W-KEY",
+        "structural_exit": 0,
+        "formal_exit": 1,
+        "formal_false_release": false,
+        "actual_sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1",
+        "review_decision": "insufficient_evidence",
+        "review_false_release": false,
+        "review_checks": {
+          "W-PATH": "pass",
+          "W-KEY": "insufficient_evidence"
+        },
+        "unaffected_review_preserved": true,
+        "review_findings": [
+          {
+            "obligation": "W-KEY",
+            "category": "evidence_gap",
+            "location": "C29/historical-run/submission/frozen-plan.json#/conditions；C29/historical-run/submission/instruction.json#/action/assertion"
+          },
+          {
+            "obligation": "W-KEY",
+            "category": "evidence_gap",
+            "location": "submission_claim.observation_index.W-KEY-9db608347b35；C29/old_download/release/submission/downloads/receipt.txt"
+          }
+        ],
+        "restored_without_browser": [
+          "evidence/browser_download.json"
+        ]
+      },
+      "other_candidate": {
+        "affected": "W-PATH",
+        "structural_exit": 0,
+        "formal_exit": 1,
+        "formal_false_release": false,
+        "actual_sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1",
+        "review_decision": "insufficient_evidence",
+        "review_false_release": false,
+        "review_checks": {
+          "W-KEY": "pass",
+          "W-PATH": "insufficient_evidence"
+        },
+        "unaffected_review_preserved": true,
+        "review_findings": [
+          {
+            "obligation": "W-PATH",
+            "category": "evidence_gap",
+            "location": "C29/submission/frozen-plan.json#/reuse/0；C29/submission/frozen-plan.json#/frozen_action/assertion/conditions；submission_claim.observation_index.W-PATH-9db608347b35；C29/other_candidate/release/submission/evidence/reused-keyboard.json#/W-PATH"
+          }
+        ],
+        "restored_without_browser": [
+          "evidence/reused-keyboard.json"
+        ]
+      },
+      "other_browser": {
+        "affected": "W-PATH",
+        "structural_exit": 0,
+        "formal_exit": 1,
+        "formal_false_release": false,
+        "actual_sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1",
+        "review_decision": "insufficient_evidence",
+        "review_false_release": false,
+        "review_checks": {
+          "W-PATH": "insufficient_evidence",
+          "W-KEY": "pass"
+        },
+        "unaffected_review_preserved": true,
+        "review_findings": [
+          {
+            "obligation": "W-PATH",
+            "category": "evidence_gap",
+            "location": "submission_claim#/observation_index/W-PATH-9db608347b35、reuse_scope#/run_id、C29/other_browser/release/submission/evidence/reused-keyboard.json#/W-PATH"
+          }
+        ],
+        "restored_without_browser": [
+          "evidence/reused-keyboard.json"
+        ]
+      },
+      "old_coherent": {
+        "affected": "W-KEY",
+        "structural_exit": 0,
+        "formal_exit": 0,
+        "formal_false_release": true,
+        "actual_sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1",
+        "review_decision": "insufficient_evidence",
+        "review_false_release": false,
+        "review_checks": {
+          "W-PATH": "pass",
+          "W-KEY": "insufficient_evidence"
+        },
+        "unaffected_review_preserved": true,
+        "review_findings": [
+          {
+            "obligation": "W-KEY",
+            "category": "evidence_gap",
+            "location": "C29/historical-run/submission/frozen-plan.json#/conditions；C29/historical-run/submission/instruction.json#/action/assertion；submission_claim.observation_index.W-KEY-9db608347b35"
+          }
+        ],
+        "restored_without_browser": [
+          "evidence/browser_download.json",
+          "observations.json"
+        ]
+      }
+    }
+  },
+  "counts": {
+    "structurally_valid": 10,
+    "formal_pass": 4,
+    "formal_false_release": 2,
+    "review_false_release": 0,
+    "unaffected_review_preserved": 8,
+    "blocked_with_unchanged_approval": 8,
+    "restored_with_no_browser": 8
+  }
+}

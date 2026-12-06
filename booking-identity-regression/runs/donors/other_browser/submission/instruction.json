@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "formal_retest",
+  "scope": {
+    "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+    "environment": "chrome/158.0.8127.108/legacy"
+  },
+  "action": {
+    "tool": "keyboard",
+    "parameters": {
+      "profile": "legacy",
+      "steps": 4
+    },
+    "destination": "evidence/keyboard.json",
+    "assertion": {
+      "steps": 4,
+      "pages": [
+        "slot",
+        "details",
+        "confirm",
+        "done",
+        "done"
+      ],
+      "focus_before": [
+        "action",
+        "action",
+        "action",
+        "action"
+      ]
+    }
+  }
+}

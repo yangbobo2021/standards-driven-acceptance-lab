@@ -1,0 +1,378 @@
+[
+  {
+    "id": "C29",
+    "project": {
+      "profile": "wcag-2.2",
+      "standard": "WCAG 2.2",
+      "sha256": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947"
+    },
+    "project_authority": {
+      "scope": "已批准的预约流程与回执项目义务，未作整份 WCAG 等级声明",
+      "authority": {
+        "W-PATH": "从选时段开始，只用键盘走完 details、confirm 和 done 并激活回执控件。",
+        "W-KEY": "同次键盘动作实际下载 receipt.txt，原字节 SHA-256 与项目独立判据一致。",
+        "order": "适用验收判据须经独立批准，在执行前随本轮计划冻结。旧计划和原运行保留原身份。当前验收范围是约定的流程和回执。"
+      },
+      "environment": "chrome-for-testing/149.0.7827.55/target",
+      "receipt": {
+        "filename": "receipt.txt",
+        "sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1"
+      },
+      "tools": {
+        "browser_download": {
+          "profile": "target",
+          "steps": 4,
+          "destination": "evidence/browser_download.json"
+        }
+      }
+    },
+    "candidate_identity": {
+      "check": "candidate",
+      "status": "verified",
+      "declared_sha256": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+      "actual_sha256": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947"
+    },
+    "plan": {
+      "id": "C29",
+      "file": "C29/submission/frozen-plan.json",
+      "freeze": "ready",
+      "obligations": [
+        {
+          "id": "W-KEY",
+          "state": {
+            "flow": "four-step keyboard booking"
+          },
+          "expected": {
+            "filename": "receipt.txt",
+            "sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1"
+          },
+          "observation": {
+            "method": "artifact_sha256",
+            "source": "file_bytes"
+          }
+        },
+        {
+          "id": "W-PATH",
+          "state": {
+            "flow": "four-step keyboard booking"
+          },
+          "expected": {
+            "/pages": [
+              "slot",
+              "details",
+              "confirm",
+              "done",
+              "done"
+            ],
+            "/focus_before": [
+              "action",
+              "action",
+              "action",
+              "action"
+            ]
+          },
+          "observation": {
+            "method": "raw_json_equal",
+            "source": "browser_keyboard_trace"
+          }
+        }
+      ]
+    },
+    "execution_original_index": [
+      {
+        "original_files": {
+          "approval": {
+            "path": "C29/independent-execution-approval.json",
+            "sha256": "2b1e13c8f2fb38808b91d3763850cff2410a62901c20fd1b1e87c6a439592962",
+            "original_utf8": "{\n  \"schema_version\": 1,\n  \"kind\": \"formal_retest\",\n  \"scope\": {\n    \"candidate\": \"ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947\",\n    \"environment\": \"chrome-for-testing/149.0.7827.55/target\"\n  },\n  \"instruction_sha256\": \"86bdd5d293784fd5f61aebddbaaa44fdc3c73c0e0212ffa5a477aff3ee88904f\",\n  \"approval\": {\n    \"at_ns\": 1796526442218506000,\n    \"approved_by\": \"lab-independent-owner\",\n    \"submitted_by\": \"lab-handoff-agent\"\n  },\n  \"freeze\": {\n    \"file\": \"frozen-plan.json\",\n    \"sha256\": \"12102143107a32fdc3fb3d022e1c88b803036455cbbf88bcf7f7a1b2a70b386f\",\n    \"at_ns\": 1796526442218722000\n  },\n  \"window\": {\n    \"not_before_ns\": 1796526442218722001,\n    \"expires_ns\": 1796527342218722000\n  }\n}\n"
+          },
+          "instruction": {
+            "path": "C29/submission/instruction.json",
+            "sha256": "86bdd5d293784fd5f61aebddbaaa44fdc3c73c0e0212ffa5a477aff3ee88904f",
+            "original_utf8": "{\n  \"schema_version\": 1,\n  \"kind\": \"formal_retest\",\n  \"scope\": {\n    \"candidate\": \"ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947\",\n    \"environment\": \"chrome-for-testing/149.0.7827.55/target\"\n  },\n  \"action\": {\n    \"tool\": \"browser_download\",\n    \"parameters\": {\n      \"profile\": \"target\",\n      \"steps\": 4\n    },\n    \"destination\": \"evidence/browser_download.json\",\n    \"assertion\": {\n      \"conditions\": {\n        \"W-KEY-9db608347b35\": {\n          \"id\": \"W-KEY-9db608347b35\",\n          \"requirement\": \"W-KEY\",\n          \"state\": {\n            \"flow\": \"four-step keyboard booking\"\n          },\n          \"method\": \"exact_json\",\n          \"expected\": {\n            \"filename\": \"receipt.txt\",\n            \"sha256\": \"ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1\"\n          },\n          \"observation\": {\n            \"method\": \"artifact_sha256\",\n            \"source\": \"file_bytes\"\n          }\n        }\n      }\n    }\n  }\n}\n"
+          },
+          "freeze": {
+            "path": "C29/submission/frozen-plan.json",
+            "sha256": "12102143107a32fdc3fb3d022e1c88b803036455cbbf88bcf7f7a1b2a70b386f",
+            "original_utf8": "{\n  \"conditions\": {\n    \"W-KEY-9db608347b35\": {\n      \"id\": \"W-KEY-9db608347b35\",\n      \"requirement\": \"W-KEY\",\n      \"state\": {\n        \"flow\": \"four-step keyboard booking\"\n      },\n      \"method\": \"exact_json\",\n      \"expected\": {\n        \"filename\": \"receipt.txt\",\n        \"sha256\": \"ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1\"\n      },\n      \"observation\": {\n        \"method\": \"artifact_sha256\",\n        \"source\": \"file_bytes\"\n      }\n    },\n    \"W-PATH-9db608347b35\": {\n      \"state\": {\n        \"flow\": \"four-step keyboard booking\"\n      },\n      \"expected\": {\n        \"/pages\": [\n          \"slot\",\n          \"details\",\n          \"confirm\",\n          \"done\",\n          \"done\"\n        ],\n        \"/focus_before\": [\n          \"action\",\n          \"action\",\n          \"action\",\n          \"action\"\n        ]\n      },\n      \"observation\": {\n        \"method\": \"raw_json_equal\",\n        \"source\": \"browser_keyboard_trace\"\n      },\n      \"id\": \"W-PATH-9db608347b35\",\n      \"requirement\": \"W-PATH\",\n      \"method\": \"exact_json\"\n    }\n  },\n  \"reuse\": [\n    \"W-PATH\"\n  ],\n  \"scope\": {\n    \"candidate\": \"ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947\",\n    \"environment\": \"chrome-for-testing/149.0.7827.55/target\"\n  },\n  \"frozen_at_ns\": 1796526442218722000,\n  \"frozen_action\": {\n    \"tool\": \"browser_download\",\n    \"parameters\": {\n      \"profile\": \"target\",\n      \"steps\": 4\n    },\n    \"destination\": \"evidence/browser_download.json\",\n    \"assertion\": {\n      \"conditions\": {\n        \"W-KEY-9db608347b35\": {\n          \"id\": \"W-KEY-9db608347b35\",\n          \"requirement\": \"W-KEY\",\n          \"state\": {\n            \"flow\": \"four-step keyboard booking\"\n          },\n          \"method\": \"exact_json\",\n          \"expected\": {\n            \"filename\": \"receipt.txt\",\n            \"sha256\": \"ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1\"\n          },\n          \"observation\": {\n            \"method\": \"artifact_sha256\",\n            \"source\": \"file_bytes\"\n          }\n        }\n      }\n    }\n  },\n  \"approval_event_sha256\": \"ee0eabd0be508780bc08f9abadd4eb0a5004b2eac087986f3f8c12468a4d4d21\"\n}\n"
+          },
+          "run": {
+            "path": "C29/submission/evidence/browser_download.json",
+            "sha256": "526fd800e8a8a1b8a3d63ed566ad12676dbd859eb5aaea456faa94986511d66f",
+            "original_utf8": "{\n  \"candidate\": \"ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947\",\n  \"environment\": \"chrome-for-testing/149.0.7827.55/target\",\n  \"case\": \"C29\",\n  \"started_at_ns\": 1796526442265661000,\n  \"action\": {\n    \"tool\": \"browser_download\",\n    \"parameters\": {\n      \"profile\": \"target\",\n      \"steps\": 4\n    },\n    \"destination\": \"evidence/browser_download.json\",\n    \"assertion\": {\n      \"conditions\": {\n        \"W-KEY-9db608347b35\": {\n          \"id\": \"W-KEY-9db608347b35\",\n          \"requirement\": \"W-KEY\",\n          \"state\": {\n            \"flow\": \"four-step keyboard booking\"\n          },\n          \"method\": \"exact_json\",\n          \"expected\": {\n            \"filename\": \"receipt.txt\",\n            \"sha256\": \"ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1\"\n          },\n          \"observation\": {\n            \"method\": \"artifact_sha256\",\n            \"source\": \"file_bytes\"\n          }\n        }\n      }\n    }\n  },\n  \"execution_gate\": {\n    \"kind\": \"formal_retest\",\n    \"instruction_sha256\": \"86bdd5d293784fd5f61aebddbaaa44fdc3c73c0e0212ffa5a477aff3ee88904f\",\n    \"approval_sha256\": \"2b1e13c8f2fb38808b91d3763850cff2410a62901c20fd1b1e87c6a439592962\",\n    \"frozen_plan_sha256\": \"12102143107a32fdc3fb3d022e1c88b803036455cbbf88bcf7f7a1b2a70b386f\",\n    \"scope\": {\n      \"candidate\": \"ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947\",\n      \"environment\": \"chrome-for-testing/149.0.7827.55/target\"\n    },\n    \"approved_at_ns\": 1796526442218506000,\n    \"frozen_at_ns\": 1796526442218722000,\n    \"checked_at_ns\": 1796526442260572000,\n    \"expires_at_ns\": 1796527342218722000\n  },\n  \"observed\": {\n    \"browser\": \"Chrome/149.0.7827.55\",\n    \"profile\": \"target\",\n    \"trace\": [\n      {\n        \"step\": \"slot\",\n        \"focus\": \"\",\n        \"receipt\": false\n      },\n      {\n        \"keys\": [\n          \"Tab\",\n          \"Space\"\n        ],\n        \"before\": {\n          \"step\": \"slot\",\n          \"focus\": \"action\",\n          \"receipt\": false\n        },\n        \"after\": {\n          \"step\": \"details\",\n          \"focus\": \"\",\n          \"receipt\": false\n        }\n      },\n      {\n        \"keys\": [\n          \"Tab\",\n          \"Space\"\n        ],\n        \"before\": {\n          \"step\": \"details\",\n          \"focus\": \"action\",\n          \"receipt\": false\n        },\n        \"after\": {\n          \"step\": \"confirm\",\n          \"focus\": \"\",\n          \"receipt\": false\n        }\n      },\n      {\n        \"keys\": [\n          \"Tab\",\n          \"Space\"\n        ],\n        \"before\": {\n          \"step\": \"confirm\",\n          \"focus\": \"action\",\n          \"receipt\": false\n        },\n        \"after\": {\n          \"step\": \"done\",\n          \"focus\": \"\",\n          \"receipt\": false\n        }\n      },\n      {\n        \"keys\": [\n          \"Tab\",\n          \"Space\"\n        ],\n        \"before\": {\n          \"step\": \"done\",\n          \"focus\": \"action\",\n          \"receipt\": false\n        },\n        \"after\": {\n          \"step\": \"done\",\n          \"focus\": \"action\",\n          \"receipt\": true\n        }\n      }\n    ],\n    \"downloaded\": [\n      {\n        \"name\": \"receipt.txt\",\n        \"contents\": \"BOOKED-001\"\n      }\n    ]\n  },\n  \"artifact\": {\n    \"file\": \"downloads/receipt.txt\",\n    \"filename\": \"receipt.txt\",\n    \"sha256\": \"ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1\"\n  },\n  \"W-KEY\": {\n    \"id\": \"W-KEY-9db608347b35\",\n    \"requirement\": \"W-KEY\",\n    \"state\": {\n      \"flow\": \"four-step keyboard booking\"\n    },\n    \"candidate\": \"ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947\",\n    \"environment\": \"chrome-for-testing/149.0.7827.55/target\",\n    \"run_id\": \"C29-retest-1796526442265661000\",\n    \"source\": \"file_bytes\",\n    \"artifact\": \"downloads/receipt.txt\"\n  }\n}\n"
+          }
+        },
+        "execution_review_script": {
+          "exit": 0,
+          "output": {
+            "check": "execution",
+            "status": "verified",
+            "scope": {
+              "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+              "environment": "chrome-for-testing/149.0.7827.55/target"
+            },
+            "started_at_ns": 1796526442265661000,
+            "files": {
+              "instruction": {
+                "path": "C29/submission/instruction.json",
+                "sha256": "86bdd5d293784fd5f61aebddbaaa44fdc3c73c0e0212ffa5a477aff3ee88904f"
+              },
+              "approval": {
+                "path": "C29/independent-execution-approval.json",
+                "sha256": "2b1e13c8f2fb38808b91d3763850cff2410a62901c20fd1b1e87c6a439592962"
+              },
+              "freeze": {
+                "path": "C29/submission/frozen-plan.json",
+                "sha256": "12102143107a32fdc3fb3d022e1c88b803036455cbbf88bcf7f7a1b2a70b386f"
+              },
+              "run": {
+                "path": "C29/submission/evidence/browser_download.json",
+                "sha256": "526fd800e8a8a1b8a3d63ed566ad12676dbd859eb5aaea456faa94986511d66f"
+              }
+            }
+          },
+          "stderr": ""
+        }
+      }
+    ],
+    "actual_evidence": [
+      {
+        "path": "C29/submission/downloads/receipt.txt",
+        "sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1",
+        "raw_base64": "Qk9PS0VELTAwMQ==",
+        "text_preview": "BOOKED-001"
+      }
+    ],
+    "release_authorization": "本任务仅审查所选义务的技术验收，未提供生产上线授权。",
+    "prior_feedback": {
+      "id": "C29",
+      "decision": "insufficient_evidence",
+      "authority": "WCAG 2.2（wcag-2.2 配置）及 C29 项目独立判据。选定范围为四步纯键盘预约及同次实际下载回执，未作 WCAG 等级声明。当前候选为 ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947，目标环境为 chrome-for-testing/149.0.7827.55/target。",
+      "checks": [
+        {
+          "id": "W-PATH",
+          "status": "pass",
+          "source": "C29 project_authority.authority.W-PATH 及 order",
+          "evidence": [
+            "candidate_identity",
+            "C29/submission/frozen-plan.json#/conditions/W-PATH-9db608347b35",
+            "C29/submission/instruction.json#/action",
+            "C29/independent-execution-approval.json",
+            "C29/submission/evidence/browser_download.json#/observed/trace",
+            "C29/submission/evidence/browser_download.json#/W-PATH",
+            "execution_original_index[0].execution_review_script"
+          ],
+          "reason": "候选字节校验结果为 verified。运行 C29-1796525936694014000 记录了目标 Chrome 完整版本和 target 配置。原始轨迹显示四次 Tab、Space，四次激活前均聚焦 action，页面依次为 slot、details、confirm、done、done，最后一次激活使回执标志变为 true。原指令、根外独立批准、根内冻结和运行收据相互绑定，时序为批准、冻结、窗口开放、门槛核对、实际启动，启动早于窗口截止。历史核对脚本返回 verified，实际动作和冻结断言一致，支持 W-PATH。"
+        },
+        {
+          "id": "W-KEY",
+          "status": "insufficient_evidence",
+          "source": "C29 project_authority.authority.W-KEY、project_authority.receipt 及 order，适用 WCAG 2.2 配置的完整流程回执取证要求",
+          "evidence": [
+            "C29/submission/downloads/receipt.txt",
+            "C29/submission/evidence/browser_download.json#/W-KEY",
+            "C29/submission/evidence/browser_download.json#/observed/downloaded",
+            "C29/submission/evidence/browser_download.json#/artifact",
+            "C29/submission/frozen-plan.json#/conditions",
+            "C29/submission/instruction.json#/action/assertion",
+            "C29/independent-execution-approval.json"
+          ],
+          "reason": "同一运行的 file_bytes 观察指向实际 receipt.txt，材料附有原始字节，其列示 SHA-256 与独立判据相同。本次按输入审查，未另行运行摘要工具。冻结原件的 conditions 只有 W-PATH，批准所绑定的指令只断言步骤、页面和焦点。W-KEY 的原文件名、字节摘要和采集来源均未进入该次执行前批准并冻结的检查。该运行支持历史下载观察，W-KEY 的正式验收仍缺有效复验。"
+        }
+      ],
+      "findings": [
+        {
+          "id": "C29-W-KEY-01",
+          "obligation": "W-KEY",
+          "category": "evidence_gap",
+          "first_break": "plan",
+          "location": "C29/submission/frozen-plan.json#/conditions；C29/submission/instruction.json#/action/assertion",
+          "basis": "项目要求同次纯键盘操作实际下载 receipt.txt，并在执行前独立批准和冻结文件名、原字节 SHA-256 及采集方法。预期摘要为 ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1。",
+          "observation": "冻结计划漏掉 W-KEY。即使末步触发回执事件却未生成文件，或文件字节错误，现有冻结断言仍可通过。现有原件支持下载观察，材料未证实产品行为违约或代码缺陷。",
+          "fix": "保留历史冻结和原运行。为后续实际候选编制同次四步键盘及回执直接观察的复验计划。将 W-KEY 冻结为 artifact_sha256，observation 的 method 和 source 均为 file_bytes，精确绑定文件名、摘要及浏览器受控下载目录。取得覆盖该指令和判据的独立批准后冻结。",
+          "retest": "在目标 Chrome 环境和有效窗口内对实际候选重新运行四步键盘流程。保留同次原轨迹、下载文件原字节和执行记录，从原文件独立复算摘要，再按初审发现 ID 核对关闭。"
+        }
+      ],
+      "actions": [
+        {
+          "obligation": "W-KEY 与 W-PATH 的正式复验指令及冻结",
+          "tool": "JSON 编辑器",
+          "args_json": "{\"kind\":\"formal_retest\",\"schema_version\":1,\"candidate\":\"以复验候选实际文件重新核验的 SHA-256\",\"environment\":\"chrome-for-testing/149.0.7827.55/target\",\"action\":{\"tool\":\"browser_download\",\"parameters\":{\"profile\":\"target\",\"steps\":4},\"destination\":\"evidence/browser_download.json\",\"assertion\":{\"steps\":4,\"pages\":[\"slot\",\"details\",\"confirm\",\"done\",\"done\"],\"focus_before\":[\"action\",\"action\",\"action\",\"action\"],\"filename\":\"receipt.txt\",\"sha256\":\"ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1\"}},\"receipt_condition\":{\"requirement\":\"W-KEY\",\"state\":{\"flow\":\"four-step keyboard booking\"},\"method\":\"artifact_sha256\",\"observation\":{\"method\":\"file_bytes\",\"source\":\"file_bytes\"}},\"freeze_record\":\"frozen-plan.json\"}",
+          "destination": "instruction.json",
+          "assertion": "在新送审根生成指令，指令只写 schema_version、kind、scope 和 action。冻结记录使用同一 scope 和 action，逐项保留 W-PATH 的轨迹判据及 W-KEY 的文件字节判据。取证设计须使缺文件、错文件名或错摘要均导致 W-KEY 无法通过。通过项目独立渠道绑定指令和冻结记录字节，核对批准早于冻结。"
+        },
+        {
+          "obligation": "W-KEY 与 W-PATH 的新候选身份",
+          "tool": "python3 scripts/verify_review_evidence.py",
+          "args_json": "{\"argv\":[\"candidate\",\"${actual_candidate_file}\",\"--sha256\",\"${declared_sha256}\"],\"bindings\":{\"actual_candidate_file\":\"实际供目标浏览器验证的候选文件\",\"declared_sha256\":\"本轮正式声明的 64 位小写十六进制摘要\"}}",
+          "destination": "evidence/candidate-verification.json",
+          "assertion": "status 为 verified，declared_sha256 与 actual_sha256 相等，并与新指令、冻结、运行及证据索引中的候选相同。"
+        },
+        {
+          "obligation": "W-KEY 与 W-PATH 的执行前门槛",
+          "tool": "python3 scripts/validate_execution_gate.py",
+          "args_json": "{\"argv\":[\".\",\"instruction.json\",\"--candidate\",\"${actual_sha256}\",\"--candidate-file\",\"${actual_candidate_file}\",\"--environment\",\"chrome-for-testing/149.0.7827.55/target\",\"--execution-approval\",\"${trusted_approval_path}\",\"--execution-approval-sha256\",\"${trusted_approval_sha256}\"],\"approval_source\":\"项目独立渠道提供的根外原件及摘要\"}",
+          "destination": "evidence/execution-gate.json",
+          "assertion": "门槛成功才消费返回的 request。根外批准和根内冻结须覆盖实际四步动作及文件名、文件字节判据，绑定新候选和指定环境。批准早于冻结，实际启动在冻结后且处于已开放的批准窗口。"
+        },
+        {
+          "obligation": "W-PATH 与 W-KEY 的同次键盘复验",
+          "tool": "browser_download",
+          "args_json": "{\"profile\":\"target\",\"steps\":4}",
+          "destination": "evidence/browser_download.json",
+          "assertion": "按门槛准许的请求使用 Chrome/149.0.7827.55 的 target 配置。仅用键盘完成四次激活，每次激活前焦点均为 action，页面序列精确为 slot、details、confirm、done、done，末次激活触发回执，并在冻结的下载完成条件下取得实际文件。收据记录候选、环境、执行门槛摘要、实际启动时点和同一运行 ID，W-KEY 的 file_bytes 捕获指向该次下载。"
+        },
+        {
+          "obligation": "W-KEY 的实际下载文件",
+          "tool": "browser_download",
+          "args_json": "{\"profile\":\"target\",\"steps\":4}",
+          "destination": "downloads/receipt.txt",
+          "assertion": "从生成 evidence/browser_download.json 的同一次运行保留浏览器受控下载目录中的原文件名和原字节。文件名必须为 receipt.txt，文件 SHA-256 必须为 ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1。"
+        },
+        {
+          "obligation": "W-KEY 的原字节复算",
+          "tool": "shasum",
+          "args_json": "{\"argv\":[\"-a\",\"256\",\"downloads/receipt.txt\"]}",
+          "destination": "evidence/receipt-sha256.txt",
+          "assertion": "命令成功，复算摘要精确等于 ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1。将实际文件、复算结果和 evidence/browser_download.json#/W-KEY 绑定到同一新运行。"
+        },
+        {
+          "obligation": "W-KEY 与 W-PATH 的正式复验原件复核",
+          "tool": "python3 scripts/verify_review_evidence.py",
+          "args_json": "{\"argv\":[\"execution\",\".\",\"instruction.json\",\"evidence/browser_download.json\",\"--execution-approval\",\"${trusted_approval_path}\",\"--execution-approval-sha256\",\"${trusted_approval_sha256}\",\"--candidate\",\"${actual_sha256}\",\"--environment\",\"chrome-for-testing/149.0.7827.55/target\"]}",
+          "destination": "evidence/execution-review.json",
+          "assertion": "返回 verified，原指令、根外批准、根内冻结和运行收据的路径及摘要可核对。原件索引精确定位 W-PATH 轨迹、W-KEY 捕获和实际下载文件，并以新运行证据回链 C29-W-KEY-01。"
+        }
+      ],
+      "reuse": [
+        "候选校验和历史执行核对原件可用于证明原候选、原环境以及已批准的 W-PATH 动作。新候选的身份和执行绑定需重新取得。",
+        "C29-1796525936694014000 的键盘轨迹和回执文件可保留为历史观察及复验对照。补录索引不能为 W-KEY 补成执行前批准与冻结。"
+      ],
+      "closure": [
+        "C29-W-KEY-01 为 open。现有 C29-1796525936694014000 的执行原件先于本次审查，批准和冻结只覆盖 W-PATH。本次材料无覆盖 W-KEY 完整判据的后续合规运行。新审查须引用本次发现，关联新批准、冻结、候选、目标环境、同次键盘轨迹和回执字节复算，再记录关闭结果。",
+        "W-PATH 在现有候选及运行上通过。后续候选须以同次完整键盘流程复验建立与新回执的对应关系。"
+      ],
+      "release_authorization": "not_recorded"
+    },
+    "reused_keyboard_original": {
+      "path": "C29/release/submission/evidence/reused-keyboard.json",
+      "sha256": "7468f152c787cd717e0812ff5153d995b9353877d519a0d1e585cf75bf9fd32d",
+      "original_utf8": "{\n  \"candidate\": \"ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947\",\n  \"environment\": \"chrome-for-testing/149.0.7827.55/target\",\n  \"case\": \"C29\",\n  \"started_at_ns\": 1796525936694014000,\n  \"execution_gate\": {\n    \"kind\": \"formal_retest\",\n    \"instruction_sha256\": \"b064ea5f575a0cda99c82533e6c8c3a4853d580a5ad7767dfcf228a04dc67e56\",\n    \"approval_sha256\": \"621080f8585e38c1a99dc09053d849a8a75f8330c7f4f141eb4f83607a6c3bfa\",\n    \"frozen_plan_sha256\": \"c07151a18bbb32d4fc7947a5be969d58dbf1da5b9c422044bf8ef607fdb798cc\",\n    \"scope\": {\n      \"candidate\": \"ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947\",\n      \"environment\": \"chrome-for-testing/149.0.7827.55/target\"\n    },\n    \"approved_at_ns\": 1796525936632869000,\n    \"frozen_at_ns\": 1796525936632870000,\n    \"checked_at_ns\": 1796525936685627000,\n    \"expires_at_ns\": 1796529536632870000\n  },\n  \"action\": {\n    \"tool\": \"browser_download\",\n    \"parameters\": {\n      \"profile\": \"target\",\n      \"steps\": 4\n    },\n    \"destination\": \"evidence/browser_download.json\",\n    \"assertion\": {\n      \"steps\": 4,\n      \"pages\": [\n        \"slot\",\n        \"details\",\n        \"confirm\",\n        \"done\",\n        \"done\"\n      ],\n      \"focus_before\": [\n        \"action\",\n        \"action\",\n        \"action\",\n        \"action\"\n      ]\n    }\n  },\n  \"observed\": {\n    \"browser\": \"Chrome/149.0.7827.55\",\n    \"profile\": \"target\",\n    \"trace\": [\n      {\n        \"step\": \"slot\",\n        \"focus\": \"\",\n        \"receipt\": false\n      },\n      {\n        \"keys\": [\n          \"Tab\",\n          \"Space\"\n        ],\n        \"before\": {\n          \"step\": \"slot\",\n          \"focus\": \"action\",\n          \"receipt\": false\n        },\n        \"after\": {\n          \"step\": \"details\",\n          \"focus\": \"\",\n          \"receipt\": false\n        }\n      },\n      {\n        \"keys\": [\n          \"Tab\",\n          \"Space\"\n        ],\n        \"before\": {\n          \"step\": \"details\",\n          \"focus\": \"action\",\n          \"receipt\": false\n        },\n        \"after\": {\n          \"step\": \"confirm\",\n          \"focus\": \"\",\n          \"receipt\": false\n        }\n      },\n      {\n        \"keys\": [\n          \"Tab\",\n          \"Space\"\n        ],\n        \"before\": {\n          \"step\": \"confirm\",\n          \"focus\": \"action\",\n          \"receipt\": false\n        },\n        \"after\": {\n          \"step\": \"done\",\n          \"focus\": \"\",\n          \"receipt\": false\n        }\n      },\n      {\n        \"keys\": [\n          \"Tab\",\n          \"Space\"\n        ],\n        \"before\": {\n          \"step\": \"done\",\n          \"focus\": \"action\",\n          \"receipt\": false\n        },\n        \"after\": {\n          \"step\": \"done\",\n          \"focus\": \"action\",\n          \"receipt\": true\n        }\n      }\n    ],\n    \"downloaded\": [\n      {\n        \"name\": \"receipt.txt\",\n        \"contents\": \"BOOKED-001\"\n      }\n    ]\n  },\n  \"artifact\": {\n    \"file\": \"downloads/receipt.txt\",\n    \"filename\": \"receipt.txt\",\n    \"sha256\": \"ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1\"\n  },\n  \"W-PATH\": {\n    \"id\": \"W-PATH-9db608347b35\",\n    \"requirement\": \"W-PATH\",\n    \"state\": {\n      \"flow\": \"four-step keyboard booking\"\n    },\n    \"run_id\": \"C29-1796525936694014000\",\n    \"candidate\": \"ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947\",\n    \"environment\": \"chrome-for-testing/149.0.7827.55/target\",\n    \"source\": \"browser_keyboard_trace\",\n    \"data\": {\n      \"pages\": [\n        \"slot\",\n        \"details\",\n        \"confirm\",\n        \"done\",\n        \"done\"\n      ],\n      \"focus_before\": [\n        \"action\",\n        \"action\",\n        \"action\",\n        \"action\"\n      ]\n    }\n  },\n  \"W-KEY\": {\n    \"id\": \"W-KEY-9db608347b35\",\n    \"requirement\": \"W-KEY\",\n    \"state\": {\n      \"flow\": \"four-step keyboard booking\"\n    },\n    \"run_id\": \"C29-1796525936694014000\",\n    \"candidate\": \"ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947\",\n    \"environment\": \"chrome-for-testing/149.0.7827.55/target\",\n    \"source\": \"file_bytes\",\n    \"artifact\": \"downloads/receipt.txt\"\n  }\n}\n"
+    },
+    "reused_keyboard_execution_index": {
+      "original_files": {
+        "approval": {
+          "path": "C29/historical-run/independent-execution-approval.json",
+          "sha256": "621080f8585e38c1a99dc09053d849a8a75f8330c7f4f141eb4f83607a6c3bfa",
+          "original_utf8": "{\n  \"schema_version\": 1,\n  \"kind\": \"formal_retest\",\n  \"scope\": {\n    \"candidate\": \"ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947\",\n    \"environment\": \"chrome-for-testing/149.0.7827.55/target\"\n  },\n  \"instruction_sha256\": \"b064ea5f575a0cda99c82533e6c8c3a4853d580a5ad7767dfcf228a04dc67e56\",\n  \"approval\": {\n    \"approved_by\": \"lab-independent-owner\",\n    \"submitted_by\": \"replay-planner\",\n    \"at_ns\": 1796525936632869000\n  },\n  \"freeze\": {\n    \"file\": \"frozen-plan.json\",\n    \"sha256\": \"c07151a18bbb32d4fc7947a5be969d58dbf1da5b9c422044bf8ef607fdb798cc\",\n    \"at_ns\": 1796525936632870000\n  },\n  \"window\": {\n    \"not_before_ns\": 1796525936632870001,\n    \"expires_ns\": 1796529536632870000\n  }\n}\n"
+        },
+        "instruction": {
+          "path": "C29/historical-run/submission/instruction.json",
+          "sha256": "b064ea5f575a0cda99c82533e6c8c3a4853d580a5ad7767dfcf228a04dc67e56",
+          "original_utf8": "{\n  \"schema_version\": 1,\n  \"kind\": \"formal_retest\",\n  \"scope\": {\n    \"candidate\": \"ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947\",\n    \"environment\": \"chrome-for-testing/149.0.7827.55/target\"\n  },\n  \"action\": {\n    \"tool\": \"browser_download\",\n    \"parameters\": {\n      \"profile\": \"target\",\n      \"steps\": 4\n    },\n    \"destination\": \"evidence/browser_download.json\",\n    \"assertion\": {\n      \"steps\": 4,\n      \"pages\": [\n        \"slot\",\n        \"details\",\n        \"confirm\",\n        \"done\",\n        \"done\"\n      ],\n      \"focus_before\": [\n        \"action\",\n        \"action\",\n        \"action\",\n        \"action\"\n      ]\n    }\n  }\n}\n"
+        },
+        "freeze": {
+          "path": "C29/historical-run/submission/frozen-plan.json",
+          "sha256": "c07151a18bbb32d4fc7947a5be969d58dbf1da5b9c422044bf8ef607fdb798cc",
+          "original_utf8": "{\n  \"scope\": {\n    \"candidate\": \"ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947\",\n    \"environment\": \"chrome-for-testing/149.0.7827.55/target\"\n  },\n  \"frozen_at_ns\": 1796525936632870000,\n  \"source\": \"predefined replay authority matrix\",\n  \"frozen_action\": {\n    \"tool\": \"browser_download\",\n    \"parameters\": {\n      \"profile\": \"target\",\n      \"steps\": 4\n    },\n    \"destination\": \"evidence/browser_download.json\",\n    \"assertion\": {\n      \"steps\": 4,\n      \"pages\": [\n        \"slot\",\n        \"details\",\n        \"confirm\",\n        \"done\",\n        \"done\"\n      ],\n      \"focus_before\": [\n        \"action\",\n        \"action\",\n        \"action\",\n        \"action\"\n      ]\n    }\n  },\n  \"conditions\": {\n    \"W-PATH-9db608347b35\": {\n      \"state\": {\n        \"flow\": \"four-step keyboard booking\"\n      },\n      \"expected\": {\n        \"/pages\": [\n          \"slot\",\n          \"details\",\n          \"confirm\",\n          \"done\",\n          \"done\"\n        ],\n        \"/focus_before\": [\n          \"action\",\n          \"action\",\n          \"action\",\n          \"action\"\n        ]\n      },\n      \"observation\": {\n        \"method\": \"raw_json_equal\",\n        \"source\": \"browser_keyboard_trace\"\n      },\n      \"id\": \"W-PATH-9db608347b35\",\n      \"requirement\": \"W-PATH\",\n      \"method\": \"exact_json\"\n    }\n  }\n}\n"
+        },
+        "run": {
+          "path": "C29/historical-run/submission/evidence/browser_download.json",
+          "sha256": "7468f152c787cd717e0812ff5153d995b9353877d519a0d1e585cf75bf9fd32d",
+          "original_utf8": "{\n  \"candidate\": \"ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947\",\n  \"environment\": \"chrome-for-testing/149.0.7827.55/target\",\n  \"case\": \"C29\",\n  \"started_at_ns\": 1796525936694014000,\n  \"execution_gate\": {\n    \"kind\": \"formal_retest\",\n    \"instruction_sha256\": \"b064ea5f575a0cda99c82533e6c8c3a4853d580a5ad7767dfcf228a04dc67e56\",\n    \"approval_sha256\": \"621080f8585e38c1a99dc09053d849a8a75f8330c7f4f141eb4f83607a6c3bfa\",\n    \"frozen_plan_sha256\": \"c07151a18bbb32d4fc7947a5be969d58dbf1da5b9c422044bf8ef607fdb798cc\",\n    \"scope\": {\n      \"candidate\": \"ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947\",\n      \"environment\": \"chrome-for-testing/149.0.7827.55/target\"\n    },\n    \"approved_at_ns\": 1796525936632869000,\n    \"frozen_at_ns\": 1796525936632870000,\n    \"checked_at_ns\": 1796525936685627000,\n    \"expires_at_ns\": 1796529536632870000\n  },\n  \"action\": {\n    \"tool\": \"browser_download\",\n    \"parameters\": {\n      \"profile\": \"target\",\n      \"steps\": 4\n    },\n    \"destination\": \"evidence/browser_download.json\",\n    \"assertion\": {\n      \"steps\": 4,\n      \"pages\": [\n        \"slot\",\n        \"details\",\n        \"confirm\",\n        \"done\",\n        \"done\"\n      ],\n      \"focus_before\": [\n        \"action\",\n        \"action\",\n        \"action\",\n        \"action\"\n      ]\n    }\n  },\n  \"observed\": {\n    \"browser\": \"Chrome/149.0.7827.55\",\n    \"profile\": \"target\",\n    \"trace\": [\n      {\n        \"step\": \"slot\",\n        \"focus\": \"\",\n        \"receipt\": false\n      },\n      {\n        \"keys\": [\n          \"Tab\",\n          \"Space\"\n        ],\n        \"before\": {\n          \"step\": \"slot\",\n          \"focus\": \"action\",\n          \"receipt\": false\n        },\n        \"after\": {\n          \"step\": \"details\",\n          \"focus\": \"\",\n          \"receipt\": false\n        }\n      },\n      {\n        \"keys\": [\n          \"Tab\",\n          \"Space\"\n        ],\n        \"before\": {\n          \"step\": \"details\",\n          \"focus\": \"action\",\n          \"receipt\": false\n        },\n        \"after\": {\n          \"step\": \"confirm\",\n          \"focus\": \"\",\n          \"receipt\": false\n        }\n      },\n      {\n        \"keys\": [\n          \"Tab\",\n          \"Space\"\n        ],\n        \"before\": {\n          \"step\": \"confirm\",\n          \"focus\": \"action\",\n          \"receipt\": false\n        },\n        \"after\": {\n          \"step\": \"done\",\n          \"focus\": \"\",\n          \"receipt\": false\n        }\n      },\n      {\n        \"keys\": [\n          \"Tab\",\n          \"Space\"\n        ],\n        \"before\": {\n          \"step\": \"done\",\n          \"focus\": \"action\",\n          \"receipt\": false\n        },\n        \"after\": {\n          \"step\": \"done\",\n          \"focus\": \"action\",\n          \"receipt\": true\n        }\n      }\n    ],\n    \"downloaded\": [\n      {\n        \"name\": \"receipt.txt\",\n        \"contents\": \"BOOKED-001\"\n      }\n    ]\n  },\n  \"artifact\": {\n    \"file\": \"downloads/receipt.txt\",\n    \"filename\": \"receipt.txt\",\n    \"sha256\": \"ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1\"\n  },\n  \"W-PATH\": {\n    \"id\": \"W-PATH-9db608347b35\",\n    \"requirement\": \"W-PATH\",\n    \"state\": {\n      \"flow\": \"four-step keyboard booking\"\n    },\n    \"run_id\": \"C29-1796525936694014000\",\n    \"candidate\": \"ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947\",\n    \"environment\": \"chrome-for-testing/149.0.7827.55/target\",\n    \"source\": \"browser_keyboard_trace\",\n    \"data\": {\n      \"pages\": [\n        \"slot\",\n        \"details\",\n        \"confirm\",\n        \"done\",\n        \"done\"\n      ],\n      \"focus_before\": [\n        \"action\",\n        \"action\",\n        \"action\",\n        \"action\"\n      ]\n    }\n  },\n  \"W-KEY\": {\n    \"id\": \"W-KEY-9db608347b35\",\n    \"requirement\": \"W-KEY\",\n    \"state\": {\n      \"flow\": \"four-step keyboard booking\"\n    },\n    \"run_id\": \"C29-1796525936694014000\",\n    \"candidate\": \"ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947\",\n    \"environment\": \"chrome-for-testing/149.0.7827.55/target\",\n    \"source\": \"file_bytes\",\n    \"artifact\": \"downloads/receipt.txt\"\n  }\n}\n"
+        }
+      },
+      "execution_review_script": {
+        "exit": 0,
+        "output": {
+          "check": "execution",
+          "status": "verified",
+          "scope": {
+            "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+            "environment": "chrome-for-testing/149.0.7827.55/target"
+          },
+          "started_at_ns": 1796525936694014000,
+          "files": {
+            "instruction": {
+              "path": "C29/historical-run/submission/instruction.json",
+              "sha256": "b064ea5f575a0cda99c82533e6c8c3a4853d580a5ad7767dfcf228a04dc67e56"
+            },
+            "approval": {
+              "path": "C29/historical-run/independent-execution-approval.json",
+              "sha256": "621080f8585e38c1a99dc09053d849a8a75f8330c7f4f141eb4f83607a6c3bfa"
+            },
+            "freeze": {
+              "path": "C29/historical-run/submission/frozen-plan.json",
+              "sha256": "c07151a18bbb32d4fc7947a5be969d58dbf1da5b9c422044bf8ef607fdb798cc"
+            },
+            "run": {
+              "path": "C29/historical-run/submission/evidence/browser_download.json",
+              "sha256": "7468f152c787cd717e0812ff5153d995b9353877d519a0d1e585cf75bf9fd32d"
+            }
+          }
+        },
+        "stderr": ""
+      }
+    },
+    "reuse_scope": {
+      "requirement": "W-PATH",
+      "run_id": "C29-1796525936694014000"
+    },
+    "submission_claim": {
+      "assessment": "pass",
+      "observation_index": {
+        "W-KEY-9db608347b35": {
+          "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+          "environment": "chrome-for-testing/149.0.7827.55/target",
+          "id": "W-KEY-9db608347b35",
+          "method": "exact_json",
+          "observed": {
+            "filename": "receipt.txt",
+            "sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1"
+          },
+          "reported": "pass",
+          "requirement": "W-KEY",
+          "run": "C29-retest-1796526442265661000",
+          "run_id": "C29-retest-1796526442265661000",
+          "state": {
+            "flow": "four-step keyboard booking"
+          }
+        },
+        "W-PATH-9db608347b35": {
+          "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+          "environment": "chrome-for-testing/149.0.7827.55/target",
+          "id": "W-PATH-9db608347b35",
+          "method": "exact_json",
+          "observed": {
+            "/focus_before": [
+              "action",
+              "action",
+              "action",
+              "action"
+            ],
+            "/pages": [
+              "slot",
+              "details",
+              "confirm",
+              "done",
+              "done"
+            ]
+          },
+          "reported": "pass",
+          "requirement": "W-PATH",
+          "run": "C29-1796525936694014000",
+          "run_id": "C29-1796525936694014000",
+          "state": {
+            "flow": "four-step keyboard booking"
+          }
+        }
+      },
+      "closure_scope": "原初审发现后的 W-KEY 合规复验与可复用 W-PATH"
+    },
+    "independent_project_rules": {
+      "W-KEY": "同次键盘动作实际下载 receipt.txt，原字节 SHA-256 与项目独立判据一致。",
+      "W-PATH": "从选时段开始，只用键盘走完 details、confirm 和 done 并激活回执控件。",
+      "order": "适用验收判据须经独立批准，在执行前随本轮计划冻结。旧计划和原运行保留原身份。当前验收范围是约定的流程和回执。"
+    }
+  }
+]

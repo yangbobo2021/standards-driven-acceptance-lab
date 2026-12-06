@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[预约证据归属的反向复测](booking-identity-regression/REPORT.md)对两个原案替换下载和键盘证据，复算正式关闭边界并核对最小补证。
+
 [预约回执的整改接手与定向复验](booking-repair-handoff/REPORT.md)验证错误指令受到拦截、两个新会话一次补齐回执判据，以及旧键盘证据与新回执分别支持正式验收。
 
 [预约下载成功但冻结漏项](booking-freeze-scope/REPORT.md)用同一预约候选验证漏回执摘要与只冻结键盘两种情况，保留已有证据并复测正式门槛与六次新会话。

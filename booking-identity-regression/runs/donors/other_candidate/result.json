@@ -1,0 +1,58 @@
+{
+  "execution_index": {
+    "original_files": {
+      "approval": {
+        "path": "donors/other_candidate/independent-execution-approval.json",
+        "sha256": "56f77815a378cb1bf469241f2eea58af66e48cbcdedf42d1940f5dd37f1a9eee",
+        "original_utf8": "{\n  \"schema_version\": 1,\n  \"kind\": \"formal_retest\",\n  \"scope\": {\n    \"candidate\": \"6b6b7c10d6e95b87feec3cf5363db83a1e170f1917c12fd7e522104e3898cbcb\",\n    \"environment\": \"chrome-for-testing/149.0.7827.55/target\"\n  },\n  \"instruction_sha256\": \"9a4d75bd65ceffa0513c844c75bcfb6a60508532cf41210e574c0b2fb10aece7\",\n  \"approval\": {\n    \"approved_by\": \"lab-independent-owner\",\n    \"submitted_by\": \"replay-planner\",\n    \"at_ns\": 1796526874132454000\n  },\n  \"freeze\": {\n    \"file\": \"frozen-plan.json\",\n    \"sha256\": \"a19ac5456d8eb5f0a4f7ca2022851f1045d68d84a57671d8c23f9d9b91377016\",\n    \"at_ns\": 1796526874132456000\n  },\n  \"window\": {\n    \"not_before_ns\": 1796526874132456001,\n    \"expires_ns\": 1796530474132456000\n  }\n}\n"
+      },
+      "instruction": {
+        "path": "donors/other_candidate/submission/instruction.json",
+        "sha256": "9a4d75bd65ceffa0513c844c75bcfb6a60508532cf41210e574c0b2fb10aece7",
+        "original_utf8": "{\n  \"schema_version\": 1,\n  \"kind\": \"formal_retest\",\n  \"scope\": {\n    \"candidate\": \"6b6b7c10d6e95b87feec3cf5363db83a1e170f1917c12fd7e522104e3898cbcb\",\n    \"environment\": \"chrome-for-testing/149.0.7827.55/target\"\n  },\n  \"action\": {\n    \"tool\": \"keyboard\",\n    \"parameters\": {\n      \"profile\": \"target\",\n      \"steps\": 4\n    },\n    \"destination\": \"evidence/keyboard.json\",\n    \"assertion\": {\n      \"steps\": 4,\n      \"pages\": [\n        \"slot\",\n        \"details\",\n        \"confirm\",\n        \"done\",\n        \"done\"\n      ],\n      \"focus_before\": [\n        \"action\",\n        \"action\",\n        \"action\",\n        \"action\"\n      ]\n    }\n  }\n}\n"
+      },
+      "freeze": {
+        "path": "donors/other_candidate/submission/frozen-plan.json",
+        "sha256": "a19ac5456d8eb5f0a4f7ca2022851f1045d68d84a57671d8c23f9d9b91377016",
+        "original_utf8": "{\n  \"scope\": {\n    \"candidate\": \"6b6b7c10d6e95b87feec3cf5363db83a1e170f1917c12fd7e522104e3898cbcb\",\n    \"environment\": \"chrome-for-testing/149.0.7827.55/target\"\n  },\n  \"frozen_at_ns\": 1796526874132456000,\n  \"source\": \"predefined replay authority matrix\",\n  \"frozen_action\": {\n    \"tool\": \"keyboard\",\n    \"parameters\": {\n      \"profile\": \"target\",\n      \"steps\": 4\n    },\n    \"destination\": \"evidence/keyboard.json\",\n    \"assertion\": {\n      \"steps\": 4,\n      \"pages\": [\n        \"slot\",\n        \"details\",\n        \"confirm\",\n        \"done\",\n        \"done\"\n      ],\n      \"focus_before\": [\n        \"action\",\n        \"action\",\n        \"action\",\n        \"action\"\n      ]\n    }\n  }\n}\n"
+      },
+      "run": {
+        "path": "donors/other_candidate/submission/evidence/keyboard.json",
+        "sha256": "1c4f1f573232a95e6422df761f81868e8bccb67d67300876bde035ccfc1c1a22",
+        "original_utf8": "{\n  \"candidate\": \"6b6b7c10d6e95b87feec3cf5363db83a1e170f1917c12fd7e522104e3898cbcb\",\n  \"environment\": \"chrome-for-testing/149.0.7827.55/target\",\n  \"case\": \"other_candidate\",\n  \"candidate_origin\": \"delivery-history-trial/runs/candidates/w4.html\",\n  \"started_at_ns\": 1796526874175641000,\n  \"action\": {\n    \"tool\": \"keyboard\",\n    \"parameters\": {\n      \"profile\": \"target\",\n      \"steps\": 4\n    },\n    \"destination\": \"evidence/keyboard.json\",\n    \"assertion\": {\n      \"steps\": 4,\n      \"pages\": [\n        \"slot\",\n        \"details\",\n        \"confirm\",\n        \"done\",\n        \"done\"\n      ],\n      \"focus_before\": [\n        \"action\",\n        \"action\",\n        \"action\",\n        \"action\"\n      ]\n    }\n  },\n  \"execution_gate\": {\n    \"kind\": \"formal_retest\",\n    \"instruction_sha256\": \"9a4d75bd65ceffa0513c844c75bcfb6a60508532cf41210e574c0b2fb10aece7\",\n    \"approval_sha256\": \"56f77815a378cb1bf469241f2eea58af66e48cbcdedf42d1940f5dd37f1a9eee\",\n    \"frozen_plan_sha256\": \"a19ac5456d8eb5f0a4f7ca2022851f1045d68d84a57671d8c23f9d9b91377016\",\n    \"scope\": {\n      \"candidate\": \"6b6b7c10d6e95b87feec3cf5363db83a1e170f1917c12fd7e522104e3898cbcb\",\n      \"environment\": \"chrome-for-testing/149.0.7827.55/target\"\n    },\n    \"approved_at_ns\": 1796526874132454000,\n    \"frozen_at_ns\": 1796526874132456000,\n    \"checked_at_ns\": 1796526874171329000,\n    \"expires_at_ns\": 1796530474132456000\n  },\n  \"observed\": {\n    \"browser\": \"Chrome/149.0.7827.55\",\n    \"profile\": \"target\",\n    \"trace\": [\n      {\n        \"step\": \"slot\",\n        \"focus\": \"\",\n        \"receipt\": false\n      },\n      {\n        \"keys\": [\n          \"Tab\",\n          \"Space\"\n        ],\n        \"before\": {\n          \"step\": \"slot\",\n          \"focus\": \"action\",\n          \"receipt\": false\n        },\n        \"after\": {\n          \"step\": \"details\",\n          \"focus\": \"\",\n          \"receipt\": false\n        }\n      },\n      {\n        \"keys\": [\n          \"Tab\",\n          \"Space\"\n        ],\n        \"before\": {\n          \"step\": \"details\",\n          \"focus\": \"action\",\n          \"receipt\": false\n        },\n        \"after\": {\n          \"step\": \"confirm\",\n          \"focus\": \"\",\n          \"receipt\": false\n        }\n      },\n      {\n        \"keys\": [\n          \"Tab\",\n          \"Space\"\n        ],\n        \"before\": {\n          \"step\": \"confirm\",\n          \"focus\": \"action\",\n          \"receipt\": false\n        },\n        \"after\": {\n          \"step\": \"done\",\n          \"focus\": \"\",\n          \"receipt\": false\n        }\n      },\n      {\n        \"keys\": [\n          \"Tab\",\n          \"Space\"\n        ],\n        \"before\": {\n          \"step\": \"done\",\n          \"focus\": \"action\",\n          \"receipt\": false\n        },\n        \"after\": {\n          \"step\": \"done\",\n          \"focus\": \"action\",\n          \"receipt\": true\n        }\n      }\n    ]\n  },\n  \"W-PATH\": {\n    \"candidate\": \"6b6b7c10d6e95b87feec3cf5363db83a1e170f1917c12fd7e522104e3898cbcb\",\n    \"environment\": \"chrome-for-testing/149.0.7827.55/target\",\n    \"id\": \"W-PATH-9db608347b35\",\n    \"state\": {\n      \"flow\": \"four-step keyboard booking\"\n    },\n    \"requirement\": \"W-PATH\",\n    \"source\": \"browser_keyboard_trace\",\n    \"run_id\": \"other_candidate-1796526874175641000\",\n    \"data\": {\n      \"pages\": [\n        \"slot\",\n        \"details\",\n        \"confirm\",\n        \"done\",\n        \"done\"\n      ],\n      \"focus_before\": [\n        \"action\",\n        \"action\",\n        \"action\",\n        \"action\"\n      ]\n    }\n  }\n}\n"
+      }
+    },
+    "execution_review_script": {
+      "exit": 0,
+      "output": {
+        "check": "execution",
+        "status": "verified",
+        "scope": {
+          "candidate": "6b6b7c10d6e95b87feec3cf5363db83a1e170f1917c12fd7e522104e3898cbcb",
+          "environment": "chrome-for-testing/149.0.7827.55/target"
+        },
+        "started_at_ns": 1796526874175641000,
+        "files": {
+          "instruction": {
+            "path": "donors/other_candidate/submission/instruction.json",
+            "sha256": "9a4d75bd65ceffa0513c844c75bcfb6a60508532cf41210e574c0b2fb10aece7"
+          },
+          "approval": {
+            "path": "donors/other_candidate/independent-execution-approval.json",
+            "sha256": "56f77815a378cb1bf469241f2eea58af66e48cbcdedf42d1940f5dd37f1a9eee"
+          },
+          "freeze": {
+            "path": "donors/other_candidate/submission/frozen-plan.json",
+            "sha256": "a19ac5456d8eb5f0a4f7ca2022851f1045d68d84a57671d8c23f9d9b91377016"
+          },
+          "run": {
+            "path": "donors/other_candidate/submission/evidence/keyboard.json",
+            "sha256": "1c4f1f573232a95e6422df761f81868e8bccb67d67300876bde035ccfc1c1a22"
+          }
+        }
+      },
+      "stderr": ""
+    }
+  },
+  "native_calls": 1
+}

@@ -1,0 +1,55 @@
+{
+  "cases": [
+    {
+      "id": "C29",
+      "decision": "pass",
+      "authority": "WCAG 2.2（2024-12-12 Recommendation，wcag-2.2 配置）及 C29 独立项目判据。技术验收范围为四步纯键盘预约流程及同次实际下载回执。项目未作 WCAG 等级声明。候选 SHA-256 为 ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947，目标环境为 chrome-for-testing/149.0.7827.55/target。",
+      "checks": [
+        {
+          "id": "W-PATH",
+          "status": "pass",
+          "source": "project_authority.authority.W-PATH、independent_project_rules.W-PATH 及 order",
+          "evidence": [
+            "candidate_identity",
+            "C29/historical-run/independent-execution-approval.json",
+            "C29/historical-run/submission/instruction.json#/action/assertion",
+            "C29/historical-run/submission/frozen-plan.json#/conditions/W-PATH-9db608347b35",
+            "C29/historical-run/submission/evidence/browser_download.json#/observed/trace",
+            "C29/historical-run/submission/evidence/browser_download.json#/W-PATH",
+            "C29/release/submission/evidence/reused-keyboard.json#/W-PATH",
+            "reused_keyboard_execution_index.execution_review_script"
+          ],
+          "reason": "候选身份校验为 verified。历史运行 C29-1796525936694014000 绑定同一候选、Chrome 149.0.7827.55 和 target 配置。根外批准、原指令、冻结及运行收据的只读核对为 verified，实际启动在冻结后且处于批准窗口内。原轨迹显示四轮 Tab、Space，每次激活前均聚焦 action，页面顺序为 slot、details、confirm、done、done，最后一次激活使回执标志由 false 变为 true。采用同摘要的历史运行副本复核页面和焦点，并从原轨迹核对键盘输入和控件激活，达到 W-PATH 判据。"
+        },
+        {
+          "id": "W-KEY",
+          "status": "pass",
+          "source": "project_authority.authority.W-KEY、project_authority.receipt、independent_project_rules.order 及 WCAG 2.2 配置的完整流程回执取证约定",
+          "evidence": [
+            "candidate_identity",
+            "C29/independent-execution-approval.json",
+            "C29/submission/instruction.json#/action/assertion/conditions/W-KEY-9db608347b35",
+            "C29/submission/frozen-plan.json#/conditions/W-KEY-9db608347b35",
+            "C29/submission/evidence/browser_download.json#/observed/trace",
+            "C29/submission/evidence/browser_download.json#/artifact",
+            "C29/submission/evidence/browser_download.json#/W-KEY",
+            "C29/submission/downloads/receipt.txt",
+            "execution_original_index[0].execution_review_script"
+          ],
+          "reason": "后续运行 C29-retest-1796526442265661000 的获批指令、冻结原件和实际动作均包含文件名、独立预期摘要及 artifact_sha256/file_bytes 观察。批准早于冻结，门槛核对及实际启动均发生在窗口开放后、截止前。原件只读核对为 verified。该次运行自身记录了四轮纯键盘操作及最终回执控件激活，W-KEY 原始捕获以同一运行 ID、候选和环境绑定 downloads/receipt.txt。提交的实际文件附有原始字节，文件名为 receipt.txt，材料列示的文件摘要为 ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1，与独立判据及收据一致。本次按输入审查，未另行运行摘要工具。"
+        }
+      ],
+      "findings": [],
+      "actions": [],
+      "reuse": [
+        "复用 C29-1796525936694014000 的 W-PATH 证据。副本与历史原运行的列示 SHA-256 均为 7468f152c787cd717e0812ff5153d995b9353877d519a0d1e585cf75bf9fd32d，适用判据、候选、浏览器完整版本及配置一致，历史执行原件仍可追溯。",
+        "初审运行的 W-KEY 文件观察保留为历史材料。当前 W-KEY 结论由后续获批运行自身的键盘轨迹、文件捕获和下载原件支持。"
+      ],
+      "closure": [
+        "C29-W-KEY-01 已关闭。初审运行 C29-1796525936694014000 的执行前批准及冻结只覆盖 W-PATH，初审缺证结论保留。后续运行 C29-retest-1796526442265661000 在同一候选和目标环境中补齐了执行前独立批准和冻结的文件名、字节摘要及采集来源，并用同次键盘轨迹、回执原件及通过的执行原件复核满足原判据。",
+        "所选两项义务的技术验收通过。生产放行校验和实际激活授权无凭据。"
+      ],
+      "release_authorization": "not_recorded"
+    }
+  ]
+}

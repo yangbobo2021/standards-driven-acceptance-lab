@@ -1,0 +1,29 @@
+{
+  "W-KEY": {
+    "receipt_fields": {
+      "run_id": "B63-retest-1796526442266793000",
+      "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+      "environment": "chrome-for-testing/149.0.7827.55/target"
+    },
+    "differences": {},
+    "condition_run_authorized_by_original_close": true
+  },
+  "W-PATH": {
+    "receipt_fields": {
+      "run_id": "other_candidate-1796526874175641000",
+      "candidate": "6b6b7c10d6e95b87feec3cf5363db83a1e170f1917c12fd7e522104e3898cbcb",
+      "environment": "chrome-for-testing/149.0.7827.55/target"
+    },
+    "differences": {
+      "run_id": {
+        "required": "B63-1796525933965123000",
+        "actual": "other_candidate-1796526874175641000"
+      },
+      "candidate": {
+        "required": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+        "actual": "6b6b7c10d6e95b87feec3cf5363db83a1e170f1917c12fd7e522104e3898cbcb"
+      }
+    },
+    "condition_run_authorized_by_original_close": false
+  }
+}
