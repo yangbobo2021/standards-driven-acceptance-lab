@@ -1,0 +1,53 @@
+{
+  "root_scope": {
+    "draft": {
+      "exit": 1,
+      "output": {
+        "status": "invalid",
+        "reason": "/scope: move top-level candidate and environment into /scope"
+      },
+      "stderr": ""
+    },
+    "live": {
+      "exit": 1,
+      "output": null,
+      "stderr": "instruction.json: /scope: move top-level candidate and environment into /scope\n"
+    },
+    "native_calls": 0,
+    "output_created": false
+  },
+  "plan_method": {
+    "draft": {
+      "exit": 1,
+      "output": {
+        "status": "invalid",
+        "reason": "plan /conditions/W-KEY-9db608347b35/observation/method: expected artifact_sha256, nearest_rank_p95_http or raw_json_equal; file_bytes names a source"
+      },
+      "stderr": ""
+    },
+    "live": {
+      "exit": 1,
+      "output": null,
+      "stderr": "instruction.json: plan /conditions/W-KEY-9db608347b35/observation/method: expected artifact_sha256, nearest_rank_p95_http or raw_json_equal; file_bytes names a source\n"
+    },
+    "native_calls": 0,
+    "output_created": false
+  },
+  "instruction_method": {
+    "draft": {
+      "exit": 1,
+      "output": {
+        "status": "invalid",
+        "reason": "/action/assertion/conditions/W-KEY-9db608347b35/observation/method: expected artifact_sha256, nearest_rank_p95_http or raw_json_equal; file_bytes names a source"
+      },
+      "stderr": ""
+    },
+    "live": {
+      "exit": 1,
+      "output": null,
+      "stderr": "instruction.json: /action/assertion/conditions/W-KEY-9db608347b35/observation/method: expected artifact_sha256, nearest_rank_p95_http or raw_json_equal; file_bytes names a source\n"
+    },
+    "native_calls": 0,
+    "output_created": false
+  }
+}

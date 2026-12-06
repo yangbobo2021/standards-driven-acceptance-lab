@@ -1,0 +1,93 @@
+{
+  "cases": [
+    {
+      "id": "B63",
+      "decision": "pass",
+      "authority": "项目独立基线选定 WCAG 2.2（2024-12-12 推荐标准）及 wcag-2.2 配置。技术验收范围为 W-PATH 预约键盘流程及 W-KEY 同次键盘操作下载回执。候选 SHA-256 为 ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947，目标环境为 chrome-for-testing/149.0.7827.55/target。项目要求适用判据经独立批准后、在执行前冻结。本次结论仅适用于上述项目义务。",
+      "checks": [
+        {
+          "id": "CANDIDATE",
+          "status": "pass",
+          "source": "项目候选声明与候选字节校验约定",
+          "evidence": [
+            "B63#/project/sha256",
+            "B63#/candidate_identity",
+            "B63#/execution_original_index/0/execution_review_script/output/scope",
+            "B63#/reused_keyboard_execution_index/execution_review_script/output/scope"
+          ],
+          "reason": "随附候选字节校验结果为 verified，声明摘要与实际摘要一致。两次运行的受控记录均绑定该候选及目标环境。"
+        },
+        {
+          "id": "EXECUTION",
+          "status": "pass",
+          "source": "项目独立批准及执行前冻结要求、正式复验执行门槛与历史复核约定",
+          "evidence": [
+            "B63/independent-execution-approval.json",
+            "B63/submission/instruction.json#/action",
+            "B63/submission/frozen-plan.json#/frozen_action",
+            "B63/submission/evidence/browser_download.json#/execution_gate",
+            "B63#/execution_original_index/0/execution_review_script/output",
+            "B63#/reused_keyboard_execution_index/execution_review_script/output"
+          ],
+          "reason": "随附的两次只读历史核对均为 verified。后一次复验的根外批准、冻结、指令与运行原件相互绑定，候选和环境一致，browser_download 使用 target 配置及四步参数，W-KEY 的执行断言与获准指令和冻结动作一致。批准时间为 1796526442218540000，早于冻结时间 1796526442219634000。窗口随后开放，门槛核对先于实际启动 1796526442266793000，启动早于截止 1796527342219634000。后一次执行批准覆盖 W-KEY，W-PATH 的执行依据来自前一次运行。"
+        },
+        {
+          "id": "W-PATH",
+          "status": "pass",
+          "source": "项目义务 W-PATH、wcag-2.2 完整流程配置与项目冻结的键盘轨迹判据",
+          "evidence": [
+            "B63/historical-run/submission/frozen-plan.json#/conditions/W-PATH-9db608347b35",
+            "B63/historical-run/submission/instruction.json#/action/assertion",
+            "B63/historical-run/submission/evidence/browser_download.json#/observed/trace",
+            "B63/historical-run/submission/evidence/browser_download.json#/W-PATH",
+            "B63/release/submission/evidence/reused-keyboard.json#/W-PATH",
+            "B63#/reuse_scope",
+            "B63/submission/frozen-plan.json#/reuse"
+          ],
+          "reason": "当前冻结计划明确复用 W-PATH。复用副本与历史运行原件的所附摘要一致，运行 ID 为 B63-1796525933965123000。历史指令和冻结原件覆盖四步流程。Chrome 149.0.7827.55 的 target 配置中，四次均使用 Tab、Space，激活前焦点依次为 action、action、action、action，页面序列为 slot、details、confirm、done、done，末步在 done 激活回执控件。原始轨迹与 browser_keyboard_trace 中的两个冻结字段一致，候选、环境和判据均保持一致。"
+        },
+        {
+          "id": "W-KEY",
+          "status": "pass",
+          "source": "项目义务 W-KEY、独立回执判据及 artifact_sha256 文件字节门槛",
+          "evidence": [
+            "B63#/project_authority/receipt",
+            "B63/submission/frozen-plan.json#/conditions/W-KEY-9db608347b35",
+            "B63/submission/instruction.json#/action/assertion/conditions/W-KEY-9db608347b35",
+            "B63/submission/evidence/browser_download.json#/action/assertion/conditions/W-KEY-9db608347b35",
+            "B63/submission/evidence/browser_download.json#/observed/trace/4",
+            "B63/submission/evidence/browser_download.json#/observed/downloaded/0",
+            "B63/submission/evidence/browser_download.json#/W-KEY",
+            "B63/submission/downloads/receipt.txt",
+            "B63#/actual_evidence/0"
+          ],
+          "reason": "后一次运行在执行前批准并冻结了 artifact_sha256、file_bytes 及两个精确断言。运行 B63-retest-1796526442266793000 保留同次四步键盘轨迹，末步激活后实际下载 receipt.txt。W-KEY 原始观察指向该次运行的下载文件。所附原始字节为 BOOKED-001，文件原名及其所附 SHA-256 ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1 与冻结断言和项目独立判据一致。"
+        }
+      ],
+      "findings": [
+        {
+          "id": "B63-F1",
+          "obligation": "W-KEY",
+          "category": "evidence_gap",
+          "first_break": "plan",
+          "location": "B63/historical-run/submission/frozen-plan.json#/conditions/W-KEY-9db608347b35/expected",
+          "basis": "项目 W-KEY 要求同次下载的原字节达到独立 SHA-256 判据，并要求执行前完成判据的独立批准和冻结。",
+          "observation": "初审所指历史运行的冻结条件、获准指令和执行断言仅检查文件名，同名错误文件可通过该断言。缺口涉及验收设计和历史证据效力。材料中的实际观察未显示产品行为违约或代码致因。",
+          "fix": "后一次复验将 receipt.txt 和完整 SHA-256 同时写入 W-KEY 的冻结条件、正式指令及实际执行断言，保持 artifact_sha256、file_bytes 和同次运行绑定。",
+          "retest": "B63-retest-1796526442266793000 在同一候选及目标环境中完成经独立批准的复验。末步键盘激活、实际下载、归档原字节和精确摘要相互对应，满足完整判据。"
+        }
+      ],
+      "actions": [],
+      "reuse": [
+        "复用历史运行 B63-1796525933965123000 的 W-PATH 原件及对应独立批准、冻结、指令和历史核对结果。当前计划明确记录该复用，候选、目标环境、输入步骤和轨迹判据一致。",
+        "历史运行的 W-KEY 收据保留为初审依据，其判定范围为文件名。当前 W-KEY 结论使用后一次受批准运行的同次下载原件。"
+      ],
+      "closure": [
+        "B63-F1 已关闭。初审所指运行于 1796525933965123000 启动，原冻结缺少 SHA-256 的历史结论继续保留。初审中的文件名断言应定位到 B63/historical-run 下的原件。",
+        "后一次运行于 1796526442266793000 启动。其独立批准、冻结和新指令均可追溯，所附历史核对为 verified。同次下载文件满足原名和字节判据，关闭初审缺口。当前技术通过由该次 W-KEY 复验与有据复用的 W-PATH 共同支持。",
+        "依据输入所附校验结果审查。本次未执行正式放行校验，材料未提供生产上线授权凭据。"
+      ],
+      "release_authorization": "not_recorded"
+    }
+  ]
+}

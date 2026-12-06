@@ -120,22 +120,27 @@ def log_run(skill, archive, case, variant):
     return root, run_file, rows, evidence, original_file, identity["output"]
 
 
-def technical_release(skill, area, case, root, run_file, rows):
-    """Submit the same actual run with a submitter-provided green claim."""
+def technical_release(skill, area, case, root, run_file, rows, *, reused_keyboard=None):
+    """Present real receipt and keyboard observations to the official release gate."""
     raw = read(run_file)
+    keyboard_original = read(reused_keyboard)["W-PATH"] if reused_keyboard else raw["W-PATH"]
+    receipt_runs = {"W-PATH":keyboard_original["run_id"], "W-KEY":raw["W-KEY"]["run_id"]}
     formal = area/"release"
     target = formal/"submission"
     staged = formal/"staged"/"booking.html"
-    staged.parent.mkdir(parents=True)
-    shutil.copyfile(W5, staged)
+    staged.parent.mkdir(parents=True, exist_ok=True)
+    if staged.exists():
+        assert staged.read_bytes() == W5.read_bytes()
+    else:
+        shutil.copyfile(W5, staged)
     inventory = {**SCOPE,"entry_points":["booking.html"],"reachable_states":[STATE]}
     sources = {"booking":BASIS}
     basis = {req: {"scope":"required","source":[AUTHORITY[req]],"reason":"independent project requirement"}
              for req in RULES}
-    observed = {"W-PATH":{"/pages":raw["W-PATH"]["data"]["pages"],
-                          "/focus_before":raw["W-PATH"]["data"]["focus_before"]},
+    observed = {"W-PATH":{"/pages":keyboard_original["data"]["pages"],
+                          "/focus_before":keyboard_original["data"]["focus_before"]},
                 "W-KEY":{field:raw["artifact"][field] for field in rows.get("W-KEY", {}).get("expected", {})}}
-    captures = [{**SCOPE,"run":raw[req]["run_id"],"requirement":req,"state":STATE,
+    captures = [{**SCOPE,"run":receipt_runs[req],"requirement":req,"state":STATE,
                  "observed":observed[req],"reported":"pass"} for req in rows]
     submission_case = {"id":case,"project":"选定预约的键盘流程及固定回执","inventory":inventory,
                  "sources":sources,"baseline":{req:basis[req] for req in rows},
@@ -143,7 +148,7 @@ def technical_release(skill, area, case, root, run_file, rows):
     expected_scope = conditions("complete") | rows
     approval = {"approval":case,"source_sha256":{"booking":adapter.fixture_digest(BASIS)},
                 "inventory_sha256":adapter.fixture_digest(inventory),
-                "receipts_sha256":adapter.fixture_digest(captures),"target":{"run":raw["W-PATH"]["run_id"]},
+                "receipts_sha256":adapter.fixture_digest(captures),"target":{"run":receipt_runs["W-KEY"]},
                 "source_units":{**{ref:{"status":"mapped","requirements":[req]} for req, ref in AUTHORITY.items()},
                                 "booking#/order":{"status":"context","reason":"required temporal order"}},
                 "obligations":{req:{**basis[req],"coverage":"all_reachable","checks":[expected_scope[req]]}
@@ -164,10 +169,17 @@ def technical_release(skill, area, case, root, run_file, rows):
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(original, dest)
         approved["captures"][str(relative)] = digest(original.read_bytes())
+    keyboard_ref = run_file.relative_to(root)
+    if reused_keyboard:
+        keyboard_ref = Path("evidence/reused-keyboard.json")
+        shutil.copyfile(reused_keyboard, target/keyboard_ref)
+        approved["captures"][str(keyboard_ref)] = digest(reused_keyboard.read_bytes())
+        approved["runs"] = list(dict.fromkeys(receipt_runs.values()))
     approved["quality_evidence"] = {}
     for row in assessment["checks"]:
         req = row["requirement"]
-        ref = f"{run_file.relative_to(root)}#/{req}"
+        origin = keyboard_ref if req == "W-PATH" else run_file.relative_to(root)
+        ref = f"{origin}#/{req}"
         row["evidence"].append(ref)
         approved["quality_evidence"][adapter.key_for(req,STATE)] = ref
         if req == "W-KEY":

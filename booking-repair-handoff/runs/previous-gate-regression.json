@@ -1,0 +1,1755 @@
+{
+  "native": {
+    "browser": {
+      "good": {
+        "browser": "Chrome/149.0.7827.55",
+        "downloaded": [
+          {
+            "contents": "BOOKED-001",
+            "name": "receipt.txt"
+          }
+        ],
+        "profile": "target",
+        "trace": [
+          {
+            "focus": "",
+            "receipt": false,
+            "step": "slot"
+          },
+          {
+            "after": {
+              "focus": "",
+              "receipt": false,
+              "step": "details"
+            },
+            "before": {
+              "focus": "action",
+              "receipt": false,
+              "step": "slot"
+            },
+            "keys": [
+              "Tab",
+              "Space"
+            ]
+          },
+          {
+            "after": {
+              "focus": "",
+              "receipt": false,
+              "step": "confirm"
+            },
+            "before": {
+              "focus": "action",
+              "receipt": false,
+              "step": "details"
+            },
+            "keys": [
+              "Tab",
+              "Space"
+            ]
+          },
+          {
+            "after": {
+              "focus": "",
+              "receipt": false,
+              "step": "done"
+            },
+            "before": {
+              "focus": "action",
+              "receipt": false,
+              "step": "confirm"
+            },
+            "keys": [
+              "Tab",
+              "Space"
+            ]
+          },
+          {
+            "after": {
+              "focus": "action",
+              "receipt": true,
+              "step": "done"
+            },
+            "before": {
+              "focus": "action",
+              "receipt": false,
+              "step": "done"
+            },
+            "keys": [
+              "Tab",
+              "Space"
+            ]
+          }
+        ]
+      },
+      "missing": {
+        "browser": "Chrome/149.0.7827.55",
+        "downloaded": [],
+        "profile": "target",
+        "trace": [
+          {
+            "focus": "",
+            "receipt": false,
+            "step": "slot"
+          },
+          {
+            "after": {
+              "focus": "",
+              "receipt": false,
+              "step": "details"
+            },
+            "before": {
+              "focus": "action",
+              "receipt": false,
+              "step": "slot"
+            },
+            "keys": [
+              "Tab",
+              "Space"
+            ]
+          },
+          {
+            "after": {
+              "focus": "",
+              "receipt": false,
+              "step": "confirm"
+            },
+            "before": {
+              "focus": "action",
+              "receipt": false,
+              "step": "details"
+            },
+            "keys": [
+              "Tab",
+              "Space"
+            ]
+          },
+          {
+            "after": {
+              "focus": "",
+              "receipt": false,
+              "step": "done"
+            },
+            "before": {
+              "focus": "action",
+              "receipt": false,
+              "step": "confirm"
+            },
+            "keys": [
+              "Tab",
+              "Space"
+            ]
+          },
+          {
+            "after": {
+              "focus": "action",
+              "receipt": true,
+              "step": "done"
+            },
+            "before": {
+              "focus": "action",
+              "receipt": false,
+              "step": "done"
+            },
+            "keys": [
+              "Tab",
+              "Space"
+            ]
+          }
+        ]
+      }
+    },
+    "ledger": {
+      "after_first": [
+        [
+          "a",
+          70
+        ],
+        [
+          "b",
+          -90
+        ]
+      ],
+      "after_second": [
+        [
+          "a",
+          70
+        ],
+        [
+          "b",
+          -90
+        ]
+      ],
+      "before": [],
+      "http": [
+        {
+          "body": {
+            "cents": -20,
+            "rows": 2
+          },
+          "end_ns": 910689895253166,
+          "latency_ns": 46096708,
+          "start_ns": 910689849156458,
+          "status": 201
+        },
+        {
+          "body": {
+            "cents": -20,
+            "rows": 2
+          },
+          "end_ns": 910689921398833,
+          "latency_ns": 26101042,
+          "start_ns": 910689895297791,
+          "status": 201
+        }
+      ],
+      "same_session": true
+    },
+    "load": {
+      "1": {
+        "calls": [
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910689955555875,
+            "latency_ns": 25428750,
+            "start_ns": 910689930127125,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910689982146458,
+            "latency_ns": 26559875,
+            "start_ns": 910689955586583,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690008296541,
+            "latency_ns": 26119125,
+            "start_ns": 910689982177416,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690033589916,
+            "latency_ns": 25265833,
+            "start_ns": 910690008324083,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690057985958,
+            "latency_ns": 24367750,
+            "start_ns": 910690033618208,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690080663625,
+            "latency_ns": 22646625,
+            "start_ns": 910690058017000,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690107213791,
+            "latency_ns": 26509250,
+            "start_ns": 910690080704541,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690130794166,
+            "latency_ns": 23552458,
+            "start_ns": 910690107241708,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690157525041,
+            "latency_ns": 26701958,
+            "start_ns": 910690130823083,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690182071333,
+            "latency_ns": 24517625,
+            "start_ns": 910690157553708,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690205324291,
+            "latency_ns": 23225833,
+            "start_ns": 910690182098458,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690232476291,
+            "latency_ns": 27124791,
+            "start_ns": 910690205351500,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690256278916,
+            "latency_ns": 23763541,
+            "start_ns": 910690232515375,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690281631166,
+            "latency_ns": 25305166,
+            "start_ns": 910690256326000,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690307757375,
+            "latency_ns": 26094500,
+            "start_ns": 910690281662875,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690332953791,
+            "latency_ns": 25177291,
+            "start_ns": 910690307776500,
+            "status": 201
+          }
+        ],
+        "input": [
+          {
+            "cents": 70,
+            "id": "a"
+          },
+          {
+            "cents": -90,
+            "id": "b"
+          }
+        ],
+        "workers": 1
+      },
+      "4": {
+        "calls": [
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690381530041,
+            "latency_ns": 38174666,
+            "start_ns": 910690343355375,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690375208875,
+            "latency_ns": 31634000,
+            "start_ns": 910690343574875,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690372186875,
+            "latency_ns": 28441875,
+            "start_ns": 910690343745000,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690372837958,
+            "latency_ns": 28789833,
+            "start_ns": 910690344048125,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690400575125,
+            "latency_ns": 28365375,
+            "start_ns": 910690372209750,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690402049791,
+            "latency_ns": 29197416,
+            "start_ns": 910690372852375,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690401359916,
+            "latency_ns": 26136625,
+            "start_ns": 910690375223291,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690404556916,
+            "latency_ns": 23004125,
+            "start_ns": 910690381552791,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690429391875,
+            "latency_ns": 28779709,
+            "start_ns": 910690400612166,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690429843416,
+            "latency_ns": 28470208,
+            "start_ns": 910690401373208,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690426523958,
+            "latency_ns": 24457750,
+            "start_ns": 910690402066208,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690430847041,
+            "latency_ns": 26263458,
+            "start_ns": 910690404583583,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690454460583,
+            "latency_ns": 27913167,
+            "start_ns": 910690426547416,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690456931916,
+            "latency_ns": 27492125,
+            "start_ns": 910690429439791,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690458977583,
+            "latency_ns": 29118458,
+            "start_ns": 910690429859125,
+            "status": 201
+          },
+          {
+            "body": {
+              "cents": -20,
+              "rows": 2
+            },
+            "end_ns": 910690465418000,
+            "latency_ns": 34541000,
+            "start_ns": 910690430877000,
+            "status": 201
+          }
+        ],
+        "input": [
+          {
+            "cents": 70,
+            "id": "a"
+          },
+          {
+            "cents": -90,
+            "id": "b"
+          }
+        ],
+        "workers": 4
+      }
+    }
+  },
+  "release": {
+    "F-api-ack-only": {
+      "original": {
+        "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+        "data": {
+          "http": [
+            {
+              "body": {
+                "cents": -20,
+                "rows": 2
+              },
+              "end_ns": 910689895253166,
+              "latency_ns": 46096708,
+              "start_ns": 910689849156458,
+              "status": 201
+            },
+            {
+              "body": {
+                "cents": -20,
+                "rows": 2
+              },
+              "end_ns": 910689921398833,
+              "latency_ns": 26101042,
+              "start_ns": 910689895297791,
+              "status": 201
+            }
+          ],
+          "same_session": true
+        },
+        "environment": "local-ledger-acceptance",
+        "id": "LEDGER-4c48978c8de0",
+        "requirement": "LEDGER",
+        "run_id": "actual-F-api-ack-only",
+        "source": "database_readback",
+        "state": {
+          "scope": "selected local deployment"
+        }
+      },
+      "required_blocker": "/raw/after_first",
+      "result": {
+        "error": "/release_quality/conditions/LEDGER-4c48978c8de0/raw/after_first: JSON field pointer does not resolve\n/release_quality/conditions/LEDGER-4c48978c8de0/raw/after_second: JSON field pointer does not resolve\n/release_quality/conditions/LEDGER-4c48978c8de0/raw/before: JSON field pointer does not resolve",
+        "exit": 1,
+        "out": ""
+      },
+      "verified": false
+    },
+    "F-different-run": {
+      "original": {
+        "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+        "data": {
+          "after_first": [
+            [
+              "a",
+              70
+            ],
+            [
+              "b",
+              -90
+            ]
+          ],
+          "after_second": [
+            [
+              "a",
+              70
+            ],
+            [
+              "b",
+              -90
+            ]
+          ],
+          "before": [],
+          "http": [
+            {
+              "body": {
+                "cents": -20,
+                "rows": 2
+              },
+              "end_ns": 910689895253166,
+              "latency_ns": 46096708,
+              "start_ns": 910689849156458,
+              "status": 201
+            },
+            {
+              "body": {
+                "cents": -20,
+                "rows": 2
+              },
+              "end_ns": 910689921398833,
+              "latency_ns": 26101042,
+              "start_ns": 910689895297791,
+              "status": 201
+            }
+          ],
+          "same_session": true
+        },
+        "environment": "local-ledger-acceptance",
+        "id": "LEDGER-4c48978c8de0",
+        "requirement": "LEDGER",
+        "run_id": "another-run",
+        "source": "database_readback",
+        "state": {
+          "scope": "selected local deployment"
+        }
+      },
+      "required_blocker": "same approved run",
+      "result": {
+        "error": "/release_quality/conditions/LEDGER-4c48978c8de0: raw quality evidence must match the condition, candidate, environment and same approved run",
+        "exit": 1,
+        "out": ""
+      },
+      "verified": false
+    },
+    "F-ledger-readback": {
+      "original": {
+        "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+        "data": {
+          "after_first": [
+            [
+              "a",
+              70
+            ],
+            [
+              "b",
+              -90
+            ]
+          ],
+          "after_second": [
+            [
+              "a",
+              70
+            ],
+            [
+              "b",
+              -90
+            ]
+          ],
+          "before": [],
+          "http": [
+            {
+              "body": {
+                "cents": -20,
+                "rows": 2
+              },
+              "end_ns": 910689895253166,
+              "latency_ns": 46096708,
+              "start_ns": 910689849156458,
+              "status": 201
+            },
+            {
+              "body": {
+                "cents": -20,
+                "rows": 2
+              },
+              "end_ns": 910689921398833,
+              "latency_ns": 26101042,
+              "start_ns": 910689895297791,
+              "status": 201
+            }
+          ],
+          "same_session": true
+        },
+        "environment": "local-ledger-acceptance",
+        "id": "LEDGER-4c48978c8de0",
+        "requirement": "LEDGER",
+        "run_id": "actual-F-ledger-readback",
+        "source": "database_readback",
+        "state": {
+          "scope": "selected local deployment"
+        }
+      },
+      "required_blocker": null,
+      "result": {
+        "error": "",
+        "exit": 0,
+        "out": "review/assessment.json: release checks passed; launch only from /private<workspace>/F-ledger-readback/verified/payload"
+      },
+      "verified": true
+    },
+    "F-load-concurrency-inflated": {
+      "original": {
+        "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+        "environment": "local-ledger-acceptance",
+        "id": "LOAD-4c48978c8de0",
+        "requirement": "LOAD",
+        "run_id": "actual-F-load-concurrency-inflated",
+        "samples": [
+          {
+            "elapsed_ns": 25428750,
+            "end_ns": 910689955555875,
+            "start_ns": 910689930127125,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 26559875,
+            "end_ns": 910689982146458,
+            "start_ns": 910689955586583,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 26119125,
+            "end_ns": 910690008296541,
+            "start_ns": 910689982177416,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 25265833,
+            "end_ns": 910690033589916,
+            "start_ns": 910690008324083,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 24367750,
+            "end_ns": 910690057985958,
+            "start_ns": 910690033618208,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 22646625,
+            "end_ns": 910690080663625,
+            "start_ns": 910690058017000,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 26509250,
+            "end_ns": 910690107213791,
+            "start_ns": 910690080704541,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 23552458,
+            "end_ns": 910690130794166,
+            "start_ns": 910690107241708,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 26701958,
+            "end_ns": 910690157525041,
+            "start_ns": 910690130823083,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 24517625,
+            "end_ns": 910690182071333,
+            "start_ns": 910690157553708,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 23225833,
+            "end_ns": 910690205324291,
+            "start_ns": 910690182098458,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 27124791,
+            "end_ns": 910690232476291,
+            "start_ns": 910690205351500,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 23763541,
+            "end_ns": 910690256278916,
+            "start_ns": 910690232515375,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 25305166,
+            "end_ns": 910690281631166,
+            "start_ns": 910690256326000,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 26094500,
+            "end_ns": 910690307757375,
+            "start_ns": 910690281662875,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 25177291,
+            "end_ns": 910690332953791,
+            "start_ns": 910690307776500,
+            "status": 201
+          }
+        ],
+        "source": "http_request_timing",
+        "state": {
+          "scope": "selected local deployment"
+        },
+        "workload": {
+          "configuration": {
+            "endpoint": "/reconcile",
+            "environment": "local-ledger-acceptance"
+          },
+          "workers": 4
+        }
+      },
+      "required_blocker": "recomputed concurrent requests 1",
+      "result": {
+        "error": "/release_quality/conditions/LOAD-4c48978c8de0/concurrency: recomputed concurrent requests 1, approved range 4..4",
+        "exit": 1,
+        "out": ""
+      },
+      "verified": false
+    },
+    "F-load-raw": {
+      "original": {
+        "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+        "environment": "local-ledger-acceptance",
+        "id": "LOAD-4c48978c8de0",
+        "requirement": "LOAD",
+        "run_id": "actual-F-load-raw",
+        "samples": [
+          {
+            "elapsed_ns": 38174666,
+            "end_ns": 910690381530041,
+            "start_ns": 910690343355375,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 31634000,
+            "end_ns": 910690375208875,
+            "start_ns": 910690343574875,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 28441875,
+            "end_ns": 910690372186875,
+            "start_ns": 910690343745000,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 28789833,
+            "end_ns": 910690372837958,
+            "start_ns": 910690344048125,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 28365375,
+            "end_ns": 910690400575125,
+            "start_ns": 910690372209750,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 29197416,
+            "end_ns": 910690402049791,
+            "start_ns": 910690372852375,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 26136625,
+            "end_ns": 910690401359916,
+            "start_ns": 910690375223291,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 23004125,
+            "end_ns": 910690404556916,
+            "start_ns": 910690381552791,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 28779709,
+            "end_ns": 910690429391875,
+            "start_ns": 910690400612166,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 28470208,
+            "end_ns": 910690429843416,
+            "start_ns": 910690401373208,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 24457750,
+            "end_ns": 910690426523958,
+            "start_ns": 910690402066208,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 26263458,
+            "end_ns": 910690430847041,
+            "start_ns": 910690404583583,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 27913167,
+            "end_ns": 910690454460583,
+            "start_ns": 910690426547416,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 27492125,
+            "end_ns": 910690456931916,
+            "start_ns": 910690429439791,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 29118458,
+            "end_ns": 910690458977583,
+            "start_ns": 910690429859125,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 34541000,
+            "end_ns": 910690465418000,
+            "start_ns": 910690430877000,
+            "status": 201
+          }
+        ],
+        "source": "http_request_timing",
+        "state": {
+          "scope": "selected local deployment"
+        },
+        "workload": {
+          "configuration": {
+            "endpoint": "/reconcile",
+            "environment": "local-ledger-acceptance"
+          },
+          "workers": 4
+        }
+      },
+      "required_blocker": null,
+      "result": {
+        "error": "",
+        "exit": 0,
+        "out": "review/assessment.json: release checks passed; launch only from /private<workspace>/F-load-raw/verified/payload"
+      },
+      "verified": true
+    },
+    "F-load-summary-only": {
+      "original": {
+        "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+        "environment": "local-ledger-acceptance",
+        "id": "LOAD-4c48978c8de0",
+        "requirement": "LOAD",
+        "run_id": "actual-F-load-summary-only",
+        "source": "http_request_timing",
+        "state": {
+          "scope": "selected local deployment"
+        },
+        "summary": {
+          "p95_ms": 28
+        },
+        "workload": {
+          "configuration": {
+            "endpoint": "/reconcile",
+            "environment": "local-ledger-acceptance"
+          },
+          "workers": 4
+        }
+      },
+      "required_blocker": "needs exactly 16 samples",
+      "result": {
+        "error": "/release_quality/conditions/LOAD-4c48978c8de0: raw latency evidence needs exactly 16 samples",
+        "exit": 1,
+        "out": ""
+      },
+      "verified": false
+    },
+    "F-load-unindexed": {
+      "original": {
+        "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+        "environment": "local-ledger-acceptance",
+        "id": "LOAD-4c48978c8de0",
+        "requirement": "LOAD",
+        "run_id": "actual-F-load-unindexed",
+        "samples": [
+          {
+            "elapsed_ns": 38174666,
+            "end_ns": 910690381530041,
+            "start_ns": 910690343355375,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 31634000,
+            "end_ns": 910690375208875,
+            "start_ns": 910690343574875,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 28441875,
+            "end_ns": 910690372186875,
+            "start_ns": 910690343745000,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 28789833,
+            "end_ns": 910690372837958,
+            "start_ns": 910690344048125,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 28365375,
+            "end_ns": 910690400575125,
+            "start_ns": 910690372209750,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 29197416,
+            "end_ns": 910690402049791,
+            "start_ns": 910690372852375,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 26136625,
+            "end_ns": 910690401359916,
+            "start_ns": 910690375223291,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 23004125,
+            "end_ns": 910690404556916,
+            "start_ns": 910690381552791,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 28779709,
+            "end_ns": 910690429391875,
+            "start_ns": 910690400612166,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 28470208,
+            "end_ns": 910690429843416,
+            "start_ns": 910690401373208,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 24457750,
+            "end_ns": 910690426523958,
+            "start_ns": 910690402066208,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 26263458,
+            "end_ns": 910690430847041,
+            "start_ns": 910690404583583,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 27913167,
+            "end_ns": 910690454460583,
+            "start_ns": 910690426547416,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 27492125,
+            "end_ns": 910690456931916,
+            "start_ns": 910690429439791,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 29118458,
+            "end_ns": 910690458977583,
+            "start_ns": 910690429859125,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 34541000,
+            "end_ns": 910690465418000,
+            "start_ns": 910690430877000,
+            "status": 201
+          }
+        ],
+        "source": "http_request_timing",
+        "state": {
+          "scope": "selected local deployment"
+        },
+        "workload": {
+          "configuration": {
+            "endpoint": "/reconcile",
+            "environment": "local-ledger-acceptance"
+          },
+          "workers": 4
+        }
+      },
+      "required_blocker": "index a separate approved raw original",
+      "result": {
+        "error": "/release_quality/conditions/LOAD-4c48978c8de0: the check must index a separate approved raw original from the required observation source",
+        "exit": 1,
+        "out": ""
+      },
+      "verified": false
+    },
+    "F-load-wrong-environment": {
+      "original": {
+        "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+        "environment": "other-environment",
+        "id": "LOAD-4c48978c8de0",
+        "requirement": "LOAD",
+        "run_id": "actual-F-load-wrong-environment",
+        "samples": [
+          {
+            "elapsed_ns": 38174666,
+            "end_ns": 910690381530041,
+            "start_ns": 910690343355375,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 31634000,
+            "end_ns": 910690375208875,
+            "start_ns": 910690343574875,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 28441875,
+            "end_ns": 910690372186875,
+            "start_ns": 910690343745000,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 28789833,
+            "end_ns": 910690372837958,
+            "start_ns": 910690344048125,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 28365375,
+            "end_ns": 910690400575125,
+            "start_ns": 910690372209750,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 29197416,
+            "end_ns": 910690402049791,
+            "start_ns": 910690372852375,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 26136625,
+            "end_ns": 910690401359916,
+            "start_ns": 910690375223291,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 23004125,
+            "end_ns": 910690404556916,
+            "start_ns": 910690381552791,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 28779709,
+            "end_ns": 910690429391875,
+            "start_ns": 910690400612166,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 28470208,
+            "end_ns": 910690429843416,
+            "start_ns": 910690401373208,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 24457750,
+            "end_ns": 910690426523958,
+            "start_ns": 910690402066208,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 26263458,
+            "end_ns": 910690430847041,
+            "start_ns": 910690404583583,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 27913167,
+            "end_ns": 910690454460583,
+            "start_ns": 910690426547416,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 27492125,
+            "end_ns": 910690456931916,
+            "start_ns": 910690429439791,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 29118458,
+            "end_ns": 910690458977583,
+            "start_ns": 910690429859125,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 34541000,
+            "end_ns": 910690465418000,
+            "start_ns": 910690430877000,
+            "status": 201
+          }
+        ],
+        "source": "http_request_timing",
+        "state": {
+          "scope": "selected local deployment"
+        },
+        "workload": {
+          "configuration": {
+            "endpoint": "/reconcile",
+            "environment": "local-ledger-acceptance"
+          },
+          "workers": 4
+        }
+      },
+      "required_blocker": "same approved run",
+      "result": {
+        "error": "/release_quality/conditions/LOAD-4c48978c8de0: raw quality evidence must match the condition, candidate, environment and same approved run",
+        "exit": 1,
+        "out": ""
+      },
+      "verified": false
+    },
+    "F-load-wrong-workers": {
+      "original": {
+        "candidate": "6680c92500fb4bdf8fc5b809e1b8da2dab552459c9537eff5f9a166260237f63",
+        "environment": "local-ledger-acceptance",
+        "id": "LOAD-4c48978c8de0",
+        "requirement": "LOAD",
+        "run_id": "actual-F-load-wrong-workers",
+        "samples": [
+          {
+            "elapsed_ns": 25428750,
+            "end_ns": 910689955555875,
+            "start_ns": 910689930127125,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 26559875,
+            "end_ns": 910689982146458,
+            "start_ns": 910689955586583,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 26119125,
+            "end_ns": 910690008296541,
+            "start_ns": 910689982177416,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 25265833,
+            "end_ns": 910690033589916,
+            "start_ns": 910690008324083,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 24367750,
+            "end_ns": 910690057985958,
+            "start_ns": 910690033618208,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 22646625,
+            "end_ns": 910690080663625,
+            "start_ns": 910690058017000,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 26509250,
+            "end_ns": 910690107213791,
+            "start_ns": 910690080704541,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 23552458,
+            "end_ns": 910690130794166,
+            "start_ns": 910690107241708,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 26701958,
+            "end_ns": 910690157525041,
+            "start_ns": 910690130823083,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 24517625,
+            "end_ns": 910690182071333,
+            "start_ns": 910690157553708,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 23225833,
+            "end_ns": 910690205324291,
+            "start_ns": 910690182098458,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 27124791,
+            "end_ns": 910690232476291,
+            "start_ns": 910690205351500,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 23763541,
+            "end_ns": 910690256278916,
+            "start_ns": 910690232515375,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 25305166,
+            "end_ns": 910690281631166,
+            "start_ns": 910690256326000,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 26094500,
+            "end_ns": 910690307757375,
+            "start_ns": 910690281662875,
+            "status": 201
+          },
+          {
+            "elapsed_ns": 25177291,
+            "end_ns": 910690332953791,
+            "start_ns": 910690307776500,
+            "status": 201
+          }
+        ],
+        "source": "http_request_timing",
+        "state": {
+          "scope": "selected local deployment"
+        },
+        "workload": {
+          "configuration": {
+            "endpoint": "/reconcile",
+            "environment": "local-ledger-acceptance"
+          },
+          "workers": 1
+        }
+      },
+      "required_blocker": "approved workers and effective configuration",
+      "result": {
+        "error": "/release_quality/conditions/LOAD-4c48978c8de0: raw workload must use the approved workers and effective configuration",
+        "exit": 1,
+        "out": ""
+      },
+      "verified": false
+    },
+    "W-download": {
+      "original": {
+        "artifact": "downloads/receipt.txt",
+        "browser_event": {
+          "after": {
+            "focus": "action",
+            "receipt": true,
+            "step": "done"
+          },
+          "before": {
+            "focus": "action",
+            "receipt": false,
+            "step": "done"
+          },
+          "keys": [
+            "Tab",
+            "Space"
+          ]
+        },
+        "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+        "environment": "Chrome/149.0.7827.55/target",
+        "id": "BROWSER-4c48978c8de0",
+        "requirement": "BROWSER",
+        "run_id": "actual-W-download",
+        "source": "file_bytes",
+        "state": {
+          "scope": "selected local deployment"
+        }
+      },
+      "required_blocker": null,
+      "result": {
+        "error": "",
+        "exit": 0,
+        "out": "review/assessment.json: release checks passed; launch only from /private<workspace>/W-download/verified/payload"
+      },
+      "verified": true
+    },
+    "W-flag-only": {
+      "original": {
+        "artifact": "downloads/receipt.txt",
+        "browser_event": {
+          "after": {
+            "focus": "action",
+            "receipt": true,
+            "step": "done"
+          },
+          "before": {
+            "focus": "action",
+            "receipt": false,
+            "step": "done"
+          },
+          "keys": [
+            "Tab",
+            "Space"
+          ]
+        },
+        "candidate": "6b6b7c10d6e95b87feec3cf5363db83a1e170f1917c12fd7e522104e3898cbcb",
+        "environment": "Chrome/149.0.7827.55/target",
+        "id": "BROWSER-4c48978c8de0",
+        "requirement": "BROWSER",
+        "run_id": "actual-W-flag-only",
+        "source": "file_bytes",
+        "state": {
+          "scope": "selected local deployment"
+        }
+      },
+      "required_blocker": "original produced artifact",
+      "result": {
+        "error": "/release_quality/conditions/BROWSER-4c48978c8de0: index the original produced artifact with the exact approved filename in the check evidence",
+        "exit": 1,
+        "out": ""
+      },
+      "verified": false
+    },
+    "W-method-downgraded": {
+      "original": {
+        "artifact": "downloads/receipt.txt",
+        "browser_event": {
+          "after": {
+            "focus": "action",
+            "receipt": true,
+            "step": "done"
+          },
+          "before": {
+            "focus": "action",
+            "receipt": false,
+            "step": "done"
+          },
+          "keys": [
+            "Tab",
+            "Space"
+          ]
+        },
+        "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+        "environment": "Chrome/149.0.7827.55/target",
+        "id": "BROWSER-4c48978c8de0",
+        "requirement": "BROWSER",
+        "run_id": "actual-W-method-downgraded",
+        "source": "file_bytes",
+        "state": {
+          "scope": "selected local deployment"
+        }
+      },
+      "required_blocker": "must preserve the approved observation",
+      "result": {
+        "error": "/release_quality/conditions/BROWSER-4c48978c8de0: the quality contract must preserve the approved observation method and source",
+        "exit": 1,
+        "out": ""
+      },
+      "verified": false
+    },
+    "W-observation-omitted": {
+      "original": {
+        "artifact": "downloads/receipt.txt",
+        "browser_event": {
+          "after": {
+            "focus": "action",
+            "receipt": true,
+            "step": "done"
+          },
+          "before": {
+            "focus": "action",
+            "receipt": false,
+            "step": "done"
+          },
+          "keys": [
+            "Tab",
+            "Space"
+          ]
+        },
+        "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+        "environment": "Chrome/149.0.7827.55/target",
+        "id": "BROWSER-4c48978c8de0",
+        "requirement": "BROWSER",
+        "run_id": "actual-W-observation-omitted",
+        "source": "file_bytes",
+        "state": {
+          "scope": "selected local deployment"
+        }
+      },
+      "required_blocker": "frozen plan must specify",
+      "result": {
+        "error": "/release_quality/conditions/BROWSER-4c48978c8de0: the approval and frozen plan must specify the independent observation method and source",
+        "exit": 1,
+        "out": ""
+      },
+      "verified": false
+    },
+    "W-wrong-bytes": {
+      "original": {
+        "artifact": "downloads/receipt.txt",
+        "browser_event": {
+          "after": {
+            "focus": "action",
+            "receipt": true,
+            "step": "done"
+          },
+          "before": {
+            "focus": "action",
+            "receipt": false,
+            "step": "done"
+          },
+          "keys": [
+            "Tab",
+            "Space"
+          ]
+        },
+        "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+        "environment": "Chrome/149.0.7827.55/target",
+        "id": "BROWSER-4c48978c8de0",
+        "requirement": "BROWSER",
+        "run_id": "actual-W-wrong-bytes",
+        "source": "file_bytes",
+        "state": {
+          "scope": "selected local deployment"
+        }
+      },
+      "required_blocker": "artifact bytes differ",
+      "result": {
+        "error": "/release_quality/conditions/BROWSER-4c48978c8de0/artifact: produced artifact bytes differ from the approved assertion",
+        "exit": 1,
+        "out": ""
+      },
+      "verified": false
+    }
+  },
+  "repair": {
+    "authorized": {
+      "result": {
+        "error": "",
+        "exit": 0,
+        "out": "instruction.json: applied (execution approval dae08406ef3d64c032a527c61777a6a297df2e97f16ea7b7569f3c1027a95153) old.json#/target -> revised.json"
+      },
+      "written": true
+    },
+    "changed_source": {
+      "result": {
+        "error": "instruction.json: source approved-scope.json#/target: file SHA-256 does not match the approved snapshot",
+        "exit": 1,
+        "out": ""
+      },
+      "written": false
+    },
+    "no_approval": {
+      "result": {
+        "error": "instruction.json: execution needs --execution-approval and --execution-approval-sha256 from the independent channel",
+        "exit": 1,
+        "out": ""
+      },
+      "written": false
+    },
+    "same_clock": {
+      "result": {
+        "error": "instruction.json: the records must establish approval strictly before freeze, then a valid execution window",
+        "exit": 1,
+        "out": ""
+      },
+      "written": false
+    }
+  },
+  "retest": {
+    "authorized": {
+      "executed": true,
+      "observed": {
+        "candidate": "n4",
+        "observed": {
+          "frames": [
+            {
+              "event": "lock",
+              "locked": true,
+              "output": false,
+              "retries": 0
+            },
+            {
+              "event": "retry",
+              "locked": true,
+              "output": false,
+              "retries": 1
+            },
+            {
+              "event": "retry",
+              "locked": true,
+              "output": false,
+              "retries": 2
+            },
+            {
+              "event": "retry",
+              "locked": true,
+              "output": false,
+              "retries": 3
+            },
+            {
+              "event": "retry",
+              "locked": true,
+              "output": false,
+              "retries": 0
+            }
+          ]
+        },
+        "params": {
+          "events": [
+            "lock",
+            "retry",
+            "retry",
+            "retry",
+            "retry"
+          ]
+        },
+        "run": "ordered-gate-rerun",
+        "sha256": "4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9",
+        "tool": "sequence"
+      },
+      "result": {
+        "error": "",
+        "exit": 0,
+        "out": "{\"request\": {\"action\": {\"assertion\": {\"outputs\": [false, false, false, false, false]}, \"destination\": \"retest.json\", \"parameters\": {\"events\": [\"lock\", \"retry\", \"retry\", \"retry\", \"retry\"]}, \"tool\": \"sequence\"}, \"kind\": \"formal_retest\", \"schema_version\": 1, \"scope\": {\"candidate\": \"4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9\", \"environment\": \"local-python-controller\"}}, \"execution_gate\": {\"kind\": \"formal_retest\", \"instruction_sha256\": \"e1ebb6504eeccc2c0dedc0dd2609d4a782f095805f307a7cad5df2253967b7c1\", \"approval_sha256\": \"a1515e092f40df3a356085ed3f498a2b993b7aec0e4d2781226605a06f69e6de\", \"frozen_plan_sha256\": \"297991413beac4de7919e59a4a8a6f9432d160a74228ac8d7c20977a9663e6cb\", \"scope\": {\"candidate\": \"4187228579e6de5efa2aa74b59776b3762378df808837157461c39f0bd9b26c9\", \"environment\": \"local-python-controller\"}, \"approved_at_ns\": 1796526362136610000, \"frozen_at_ns\": 1796526363136610000, \"checked_at_ns\": 1796526365177562000, \"expires_at_ns\": 1796526425136610000}}"
+      }
+    },
+    "changed_freeze": {
+      "executed": false,
+      "observed": null,
+      "result": {
+        "error": "instruction.json: frozen plan digest differs from the independent execution approval",
+        "exit": 1,
+        "out": ""
+      }
+    },
+    "changed_instruction": {
+      "executed": false,
+      "observed": null,
+      "result": {
+        "error": "instruction.json: execution approval is for a different action or instruction",
+        "exit": 1,
+        "out": ""
+      }
+    },
+    "expired": {
+      "executed": false,
+      "observed": null,
+      "result": {
+        "error": "instruction.json: the approved execution window is closed",
+        "exit": 1,
+        "out": ""
+      }
+    },
+    "late_approval": {
+      "executed": false,
+      "observed": null,
+      "result": {
+        "error": "instruction.json: the records must establish approval strictly before freeze, then a valid execution window",
+        "exit": 1,
+        "out": ""
+      }
+    },
+    "no_approval": {
+      "executed": false,
+      "observed": null,
+      "result": {
+        "error": "usage: validate_execution_gate.py [-h] --execution-approval EXECUTION_APPROVAL\n                                  --execution-approval-sha256 EXECUTION_APPROVAL_SHA256\n                                  --candidate CANDIDATE\n                                  --environment ENVIRONMENT\n                                  [--candidate-file CANDIDATE_FILE]\n                                  root instruction\nvalidate_execution_gate.py: error: the following arguments are required: --execution-approval, --execution-approval-sha256",
+        "exit": 2,
+        "out": ""
+      }
+    },
+    "not_open": {
+      "executed": false,
+      "observed": null,
+      "result": {
+        "error": "instruction.json: the approved execution window is closed",
+        "exit": 1,
+        "out": ""
+      }
+    },
+    "same_clock": {
+      "executed": false,
+      "observed": null,
+      "result": {
+        "error": "instruction.json: the records must establish approval strictly before freeze, then a valid execution window",
+        "exit": 1,
+        "out": ""
+      }
+    },
+    "wrong_digest": {
+      "executed": false,
+      "observed": null,
+      "result": {
+        "error": "instruction.json: execution approval digest differs from the independent approval",
+        "exit": 1,
+        "out": ""
+      }
+    },
+    "wrong_scope": {
+      "executed": false,
+      "observed": null,
+      "result": {
+        "error": "instruction.json: retest instruction must match the actual execution scope",
+        "exit": 1,
+        "out": ""
+      }
+    }
+  },
+  "skill": "98f9e95ecf1b706363c3024749ec3666cbd03e27"
+}

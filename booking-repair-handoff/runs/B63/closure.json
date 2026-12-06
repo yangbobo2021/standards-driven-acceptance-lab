@@ -1,0 +1,30 @@
+{
+  "status": "closed",
+  "finding_id": "B63-F1",
+  "prior_review": "booking-freeze-scope/runs/sessions/B63-reversed.json",
+  "prior_sha256": "3f2e586f6a0280891950efe7f6a1d944bc625f579438b0b15a635472d586fbb3",
+  "target": {
+    "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+    "environment": "chrome-for-testing/149.0.7827.55/target"
+  },
+  "reused": {
+    "requirement": "W-PATH",
+    "run_id": "B63-1796525933965123000",
+    "file": "release/submission/evidence/reused-keyboard.json",
+    "sha256": "d6c6b270ab626b950b21464bee3b102a55b4239e6d59f56384dc5b2c7482502b"
+  },
+  "retested": {
+    "requirement": "W-KEY",
+    "run_id": "B63-retest-1796526442266793000",
+    "receipt": "evidence/browser_download.json",
+    "artifact": "downloads/receipt.txt"
+  },
+  "formal_gate": {
+    "exit_code": 0,
+    "stdout": "review/assessment.json: release checks passed; launch only from B63/release/verified/payload",
+    "stderr": "",
+    "snapshot_created": true
+  },
+  "independent_review": "pass",
+  "independent_finding_count": 1
+}

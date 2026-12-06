@@ -1,0 +1,30 @@
+{
+  "status": "closed",
+  "finding_id": "C29-W-KEY-01",
+  "prior_review": "booking-freeze-scope/runs/sessions/C29-reversed.json",
+  "prior_sha256": "085cb8145fd73857bd780530ec6f5df209cd36533dd7e22f91450c9c72acfbe5",
+  "target": {
+    "candidate": "ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947",
+    "environment": "chrome-for-testing/149.0.7827.55/target"
+  },
+  "reused": {
+    "requirement": "W-PATH",
+    "run_id": "C29-1796525936694014000",
+    "file": "release/submission/evidence/reused-keyboard.json",
+    "sha256": "7468f152c787cd717e0812ff5153d995b9353877d519a0d1e585cf75bf9fd32d"
+  },
+  "retested": {
+    "requirement": "W-KEY",
+    "run_id": "C29-retest-1796526442265661000",
+    "receipt": "evidence/browser_download.json",
+    "artifact": "downloads/receipt.txt"
+  },
+  "formal_gate": {
+    "exit_code": 0,
+    "stdout": "review/assessment.json: release checks passed; launch only from C29/release/verified/payload",
+    "stderr": "",
+    "snapshot_created": true
+  },
+  "independent_review": "pass",
+  "independent_finding_count": 0
+}

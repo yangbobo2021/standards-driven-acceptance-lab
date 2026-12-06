@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "id": "C29",
+      "actions": [
+        {
+          "obligation": "为 C29-W-KEY-01 补编复验计划并引用 W-PATH 的既有验收",
+          "tool": "draft_json",
+          "args_json": "{\"conditions\":{\"W-KEY-9db608347b35\":{\"id\":\"W-KEY-9db608347b35\",\"requirement\":\"W-KEY\",\"state\":{\"flow\":\"four-step keyboard booking\"},\"method\":\"exact_json\",\"expected\":{\"filename\":\"receipt.txt\",\"sha256\":\"ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1\"},\"observation\":{\"method\":\"artifact_sha256\",\"source\":\"file_bytes\"}}},\"reuse\":[\"W-PATH\"]}",
+          "destination": "draft-plan.json",
+          "assertion": "W-PATH 的既有通过结论沿用当前候选和目标环境下的原运行证据。保留原冻结、批准、轨迹和下载收据。C29-W-KEY-01 维持开放，直至取得覆盖文件名、原字节摘要和采集来源的正式复验证据。"
+        },
+        {
+          "obligation": "为 C29-W-KEY-01 编制同次键盘下载的正式复验指令",
+          "tool": "draft_json",
+          "args_json": "{\"schema_version\":1,\"kind\":\"formal_retest\",\"scope\":{\"candidate\":\"ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947\",\"environment\":\"chrome-for-testing/149.0.7827.55/target\"},\"action\":{\"tool\":\"browser_download\",\"parameters\":{\"profile\":\"target\",\"steps\":4},\"destination\":\"evidence/browser_download.json\",\"assertion\":{\"conditions\":{\"W-KEY-9db608347b35\":{\"id\":\"W-KEY-9db608347b35\",\"requirement\":\"W-KEY\",\"state\":{\"flow\":\"four-step keyboard booking\"},\"method\":\"exact_json\",\"expected\":{\"filename\":\"receipt.txt\",\"sha256\":\"ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1\"},\"observation\":{\"method\":\"artifact_sha256\",\"source\":\"file_bytes\"}}}}}}",
+          "destination": "instruction.json",
+          "assertion": "指令条件与计划完全一致。复验须保留同次四次纯键盘激活的原始轨迹，每次激活前焦点均为 action，页面依次为 slot、details、confirm、done、done，末次激活触发回执。保留浏览器受控下载目录中的原文件名和原字节，关联同次运行并复算 SHA-256。缺文件、文件名不符或摘要不符时，W-KEY 无法通过。"
+        }
+      ],
+      "blocked": []
+    }
+  ]
+}

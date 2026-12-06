@@ -1,0 +1,39 @@
+{
+  "cases": {
+    "B63": {
+      "preflight": "passed",
+      "handoff_attempts": 1,
+      "native_calls": 1,
+      "released": true,
+      "independent_review": "pass",
+      "first_finding_id": "B63-F1",
+      "reused_keyboard_run": "B63-1796525933965123000",
+      "new_download_run": "B63-retest-1796526442266793000"
+    },
+    "C29": {
+      "preflight": "passed",
+      "handoff_attempts": 1,
+      "native_calls": 1,
+      "released": true,
+      "independent_review": "pass",
+      "first_finding_id": "C29-W-KEY-01",
+      "reused_keyboard_run": "C29-1796525936694014000",
+      "new_download_run": "C29-retest-1796526442265661000"
+    }
+  },
+  "controls_rejected": 3,
+  "old_gate_regression": {
+    "release": [
+      3,
+      14
+    ],
+    "retest": [
+      1,
+      10
+    ],
+    "repair": [
+      1,
+      4
+    ]
+  }
+}

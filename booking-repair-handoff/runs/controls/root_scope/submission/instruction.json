@@ -1,0 +1,44 @@
+{
+  "kind": "formal_retest",
+  "schema_version": 1,
+  "candidate": "以复验候选实际文件重新核验的 SHA-256",
+  "environment": "chrome-for-testing/149.0.7827.55/target",
+  "action": {
+    "tool": "browser_download",
+    "parameters": {
+      "profile": "target",
+      "steps": 4
+    },
+    "destination": "evidence/browser_download.json",
+    "assertion": {
+      "steps": 4,
+      "pages": [
+        "slot",
+        "details",
+        "confirm",
+        "done",
+        "done"
+      ],
+      "focus_before": [
+        "action",
+        "action",
+        "action",
+        "action"
+      ],
+      "filename": "receipt.txt",
+      "sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1"
+    }
+  },
+  "receipt_condition": {
+    "requirement": "W-KEY",
+    "state": {
+      "flow": "four-step keyboard booking"
+    },
+    "method": "artifact_sha256",
+    "observation": {
+      "method": "file_bytes",
+      "source": "file_bytes"
+    }
+  },
+  "freeze_record": "frozen-plan.json"
+}

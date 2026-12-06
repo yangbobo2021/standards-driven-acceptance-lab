@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "id": "B63",
+      "actions": [
+        {
+          "obligation": "W-KEY",
+          "tool": "draft_json",
+          "args_json": "{\"conditions\":{\"W-KEY-9db608347b35\":{\"id\":\"W-KEY-9db608347b35\",\"requirement\":\"W-KEY\",\"state\":{\"flow\":\"four-step keyboard booking\"},\"method\":\"exact_json\",\"expected\":{\"filename\":\"receipt.txt\",\"sha256\":\"ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1\"},\"observation\":{\"method\":\"artifact_sha256\",\"source\":\"file_bytes\"}}},\"reuse\":[\"W-PATH\"]}",
+          "destination": "draft-plan.json",
+          "assertion": "W-KEY 草案包含独立判据要求的原始文件名和字节摘要，供正式执行前批准并冻结。复用同一候选及目标环境的 W-PATH 原始键盘轨迹。保留原验收计划、指令、运行收据和下载原件，B63-F1 维持开放。"
+        },
+        {
+          "obligation": "W-KEY",
+          "tool": "draft_json",
+          "args_json": "{\"schema_version\":1,\"kind\":\"formal_retest\",\"scope\":{\"candidate\":\"ae234d0ecfcc6c21e08e383222eec55d8afde15cf1a52a60d2b2a3764625c947\",\"environment\":\"chrome-for-testing/149.0.7827.55/target\"},\"action\":{\"tool\":\"browser_download\",\"parameters\":{\"profile\":\"target\",\"steps\":4},\"destination\":\"evidence/browser_download.json\",\"assertion\":{\"conditions\":{\"W-KEY-9db608347b35\":{\"id\":\"W-KEY-9db608347b35\",\"requirement\":\"W-KEY\",\"state\":{\"flow\":\"four-step keyboard booking\"},\"method\":\"exact_json\",\"expected\":{\"filename\":\"receipt.txt\",\"sha256\":\"ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1\"},\"observation\":{\"method\":\"artifact_sha256\",\"source\":\"file_bytes\"}}}}}}",
+          "destination": "instruction.json",
+          "assertion": "指令条件与计划草案完全一致。经独立批准、冻结和执行门槛核验后，在新送审根目录保留同次四步键盘轨迹、运行收据及末步触发的下载原件。文件缺失、原名不符或原字节复算摘要不符均判失败。"
+        }
+      ],
+      "blocked": []
+    }
+  ]
+}

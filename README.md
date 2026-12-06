@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[预约回执的整改接手与定向复验](booking-repair-handoff/REPORT.md)验证错误指令受到拦截、两个新会话一次补齐回执判据，以及旧键盘证据与新回执分别支持正式验收。
+
 [预约下载成功但冻结漏项](booking-freeze-scope/REPORT.md)用同一预约候选验证漏回执摘要与只冻结键盘两种情况，保留已有证据并复测正式门槛与六次新会话。
 
 [原件送审、候选摘要与真实预约下载复测](review-originals-recheck/REPORT.md)核对历史执行的批准冻结链、候选实际字节和浏览器原文件，复测缺件零执行。
