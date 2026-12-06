@@ -43,8 +43,9 @@ def conditions_data(protocol, campaign, level, *, process_count=1, force_coverag
 
 def approval_metadata(root, record, approval, campaign, checks, contract, fault):
     target = {key: record["scope"][key] for key in ("candidate", "environment")}
-    level = "A"
-    claim = "all_applicable_objectives" if fault == "full_claim_without_applicability" else "selected_objectives"
+    level = "E" if fault == "level_e_empty" else "A"
+    claim = ("all_applicable_objectives" if fault in ("full_claim_without_applicability", "level_e_empty")
+             else "selected_objectives")
     level_header = {"level": level, "claim": claim}
     level_source = "assurance-source.json"
     authority = level_source + "#/basis"
@@ -60,6 +61,8 @@ def approval_metadata(root, record, approval, campaign, checks, contract, fault)
             goals[req]["method"] = "llvm"
     if fault == "missing_mcdc_objective":
         goals.pop("COVERAGE")
+    if level == "E":
+        goals = {}
     write(root / level_source, {
         "basis": "合成台架危害、级别、计划和选定目标的实验记录。",
         "allocation": {**target, "level": level, "allocated_by": "lab-owner", "basis": authority},
@@ -104,6 +107,15 @@ def approval_metadata(root, record, approval, campaign, checks, contract, fault)
         "verification": {key: f"assurance-captures.json#/{key}" for key in records},
     }
     contract["software_assurance"] = {**level_header, "objective_register_sha256": level_digest}
+    if level == "E":
+        review_file = "applicability-review.json"
+        review_ref = review_file + "#/review"
+        write(root / review_file, {"review": {**target, "level": level, "complete": True,
+              "register_sha256": level_digest, "reviewer": "lab-independent-reviewer", "basis": authority}})
+        approval["sources"][review_file] = digest(root / review_file)
+        approval["source_units"][review_ref] = {"status": "context", "reason": "独立确认无适用目标"}
+        record["scope_review"]["sources"].append(review_ref)
+        approval["software_assurance"]["applicability_review"] = review_ref
     if fault == "contract_wrong_level":
         contract["software_assurance"]["level"] = "B"
     if fault == "wrong_register_digest":
@@ -123,11 +135,15 @@ def official(trial, variant, name, binary, campaign, *, level=False, attached=Fa
     staged.mkdir()
     shutil.copyfile(binary, staged / "notice")
     profile = "faa-ac-20-115d" if level and fault != "faa_claim_with_ordinary_profile" else "iso-iec-25051-2014"
-    scope = {"candidate": campaign["candidate"], "environment": "synthetic-host",
-             "standard": "DO-178C Level A selected-objective experiment" if level else "ordinary RUSP-style project lab",
-             "claim": "approved selected verification objectives" if level else "product declaration"}
+    standard = "DO-178C Level A selected-objective experiment" if level else "ordinary RUSP-style project lab"
+    if fault == "level_e_empty":
+        standard = "DO-178C Level E approved applicability experiment"
+    claim = "approved selected verification objectives" if level else "product declaration"
+    if fault == "level_e_empty":
+        claim = "independently reviewed empty applicability and project quality"
+    scope = {"candidate": campaign["candidate"], "environment": "synthetic-host", "standard": standard, "claim": claim}
     target = {key: scope[key] for key in ("candidate", "environment")}
-    checks = conditions_data(trial.protocol, campaign, attached, process_count=process_count,
+    checks = conditions_data(trial.protocol, campaign, attached and fault != "level_e_empty", process_count=process_count,
                              force_coverage=fault == "ordinary_coverage_as_full")
     sources = {"requirements.json": {req: trial.protocol["product_requirement"] for req in checks}}
     state_list = [state for state, _, _ in checks.values()]
@@ -263,7 +279,11 @@ def run(skill, output):
                                 "level_a_campaign": high_run, "ordinary_findings": actual_low, "level_a_findings": actual_high}
             if variant == "BASE":
                 controls = binding_controls(trial, binary, low, high_run)
-    write(output, {"skill_revision": revision, "cases": results, "controls": controls, "full_airworthiness": "not assessed"})
+                level_e = official(trial, "BASE", "level-e-no-objectives", binary, low, level=True,
+                                   attached=True, fault="level_e_empty")
+                assert level_e["pass"], level_e
+    write(output, {"skill_revision": revision, "cases": results, "controls": controls,
+                   "level_e_compatibility": level_e, "full_airworthiness": "not assessed"})
     print(f"Formal release replay: {len(results)} variants, {len(controls)} blocking controls.")
 
 
