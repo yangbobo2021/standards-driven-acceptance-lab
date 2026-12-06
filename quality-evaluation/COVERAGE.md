@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- |
 | 标准与适用范围 | WCAG 2.2 / 项目回执 | 正式放行原件重放 | 2 | SCOPE-OBLIGATION-01, SCOPE-APPROVAL-01 |
 | 专用交付物 | 主仓库配置目录 | 配置目录结构检查 | 1 | PROFILE-INDEX-01 |
-| 测试方法、计划及冻结 | WCAG 2.2 / 项目回执 | 正式放行原件重放 | 2 | SCOPE-STATE-01, PLAN-ASSERT-01 |
+| 测试方法、计划及冻结 | WCAG 2.2 / 项目回执 | 正式放行原件重放 | 4 | SCOPE-STATE-01, PLAN-ASSERT-01, SCOPE-STATE-02, SCOPE-STATE-03 |
 | 测试方法、计划及冻结 | 通用 / 高保证状态模型 | 模型覆盖组件重算 | 4 | MODEL-01, MODEL-02, MODEL-03, MODEL-04 |
 | 执行、取证与复用 | WCAG 2.2 / 项目回执 | 实跑浏览器及正式放行 | 1 | REUSE-LIVE-01 |
 | 执行、取证与复用 | WCAG 2.2 / 项目回执 | 正式放行原件重放 | 13 | REUSE-BUNDLE-01, REUSE-BUNDLE-02, REUSE-BUNDLE-03, REUSE-BUNDLE-04, REUSE-BUNDLE-05, REUSE-BUNDLE-06, REUSE-BUNDLE-07, REUSE-HTML-01, REUSE-HTML-02, REUSE-HTML-03, TDD-RELEASE-01, TDD-RELEASE-02, TDD-RELEASE-03 |
@@ -16,7 +16,7 @@
 | 审查、归因与放行 | ISO/IEC 25023 / P95 项目合同 | 实时取证及正式放行 | 5 | P95-01, P95-02, P95-03, P95-04, P95-05 |
 | 审查、归因与放行 | ISO/IEC 25023 / 并发项目合同 | 实时取证及正式放行 | 4 | LOAD-01, LOAD-02, LOAD-03, LOAD-04 |
 | 审查、归因与放行 | JR/T 0364 / 对账样例 | 结构化记录与复验校验 | 10 | JRT-01, JRT-02, JRT-03, JRT-04, JRT-05, JRT-06, JRT-07, JRT-08, JRT-09, FORMAT-02 |
-| 审查、归因与放行 | WCAG 2.2 / 项目回执 | 正式放行原件重放 | 10 | DEPLOY-01, QUALITY-01, QUALITY-02, RUN-01, RUN-02, RUN-03, RUN-04, RUN-05, RUN-06, FORMAT-01 |
+| 审查、归因与放行 | WCAG 2.2 / 项目回执 | 正式放行原件重放 | 12 | DEPLOY-01, QUALITY-01, QUALITY-02, RUN-01, RUN-02, RUN-03, RUN-04, RUN-05, RUN-06, FORMAT-01, RUN-07, DEPLOY-02 |
 | 审查、归因与放行 | 普通产品验收 / 同一台架 | 实时取证及正式放行 | 1 | FAA-ORD-01 |
 | 审查、归因与放行 | 账本持久化 / 领料恢复项目合同 | 实时取证及正式放行 | 6 | LEDGER-01, LEDGER-02, LEDGER-03, LEDGER-04, LEDGER-05, LEDGER-06 |
 | 整改与复验关闭 | FAA / DO-178C 程序样例 | 结构化记录与复验校验 | 4 | FAA-CLOSE-01, FAA-CLOSE-02, FAA-CLOSE-03, FAA-CLOSE-04 |
@@ -33,6 +33,6 @@
 | GAP-E2E | 从需求到验收 | Agent 从零产出标准化计划、交付物和最终决定的独立端到端评估未重做。 |
 | GAP-METHOD | 选法及换方法 | 给定证据缺口时选择形式化证明、性能实测或人工观察，求解超时后的换法，以及发现漏计划义务待复测。 |
 | GAP-REVIEW | 开放式证据审查 | 未登记的关键状态、矛盾原件和证据推导不足能否在新盲卷发现，整改说明能否让新接手者一次补对。 |
-| GAP-MUTATION | 测试有效性 | 历史删减实验没有覆盖当前全部实现分支。当前基线给出代表案例覆盖，未重新测代码分支和规则变异杀伤率。 |
+| GAP-MUTATION | 测试有效性 | 本轮测试运行绑定、必验状态和部署摘要七处校验削弱。其余门槛、组合故障和代码分支覆盖待扩展。 |
 | GAP-PERFORMANCE | 质量合同专项 | 已覆盖本地固定负荷、P95、账本及配置替换。真实部署网络、长时间负荷与其他工作负荷仍需新增项目证据。 |
 | GAP-ASSURANCE-RELEASE | 高保证 | 已验证 FAA Level A 台架的选定目标和新版正式放行。完整适航声明、全套适用目标及生产独立性仍未评估。 |

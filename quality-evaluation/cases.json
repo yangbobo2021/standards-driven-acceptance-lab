@@ -1183,6 +1183,54 @@
       "expected": "released",
       "reason": null,
       "location": null
+    },
+    {
+      "id": "RUN-07",
+      "stage": "audit",
+      "profile": "WCAG 2.2 / 项目回执",
+      "kind": "release",
+      "source": "booking-delivery-modes/runs/standard/final/release",
+      "claim": "同一获准运行的等值观察转到未经批准的精确指针",
+      "expected": "blocked",
+      "reason": "restore this condition's independently approved observation reference",
+      "mutation": "alternate_observation",
+      "location": "/run_binding"
+    },
+    {
+      "id": "SCOPE-STATE-02",
+      "stage": "plan",
+      "profile": "WCAG 2.2 / 项目回执",
+      "kind": "release",
+      "source": "booking-delivery-modes/runs/standard/final/release",
+      "claim": "声称全覆盖时，批准计划缺部署清单中一个可达状态",
+      "expected": "blocked",
+      "reason": "approved full coverage omits a reachable state",
+      "mutation": "reachable_missing",
+      "location": "/release_scope/approval/obligations/W-KEY"
+    },
+    {
+      "id": "SCOPE-STATE-03",
+      "stage": "plan",
+      "profile": "WCAG 2.2 / 项目回执",
+      "kind": "release",
+      "source": "booking-delivery-modes/runs/standard/final/release",
+      "claim": "声称全覆盖时，批准计划中有一个不在部署可达清单中的状态",
+      "expected": "blocked",
+      "reason": "approved condition is outside the reachable state inventory",
+      "mutation": "reachable_extra",
+      "location": "/release_scope/approval/conditions/"
+    },
+    {
+      "id": "DEPLOY-02",
+      "stage": "audit",
+      "profile": "WCAG 2.2 / 项目回执",
+      "kind": "release",
+      "source": "booking-delivery-modes/runs/standard/final/release",
+      "claim": "替换实际制品并改写合同文件，调用方仍只批准原合同摘要",
+      "expected": "blocked",
+      "reason": "quality contract digest differs",
+      "mutation": "replace_contract",
+      "location": "/release_quality"
     }
   ]
 }

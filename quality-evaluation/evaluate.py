@@ -11,6 +11,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 import adapters
+import release_controls
 from adapters import LAB, read, write
 
 
@@ -56,6 +57,9 @@ def redact(text, skill, workspace):
 def alter_bundle(release, name):
     if not name or name == "omit_approval":
         return
+    if name in release_controls.CONTROLS:
+        release_controls.alter(release, name, digest)
+        return
     root = release / "submission"
     assessment = root / "review/assessment.json"
     document = read(assessment)
@@ -87,10 +91,11 @@ def release_case(ctx, case):
     root = ctx.scratch / case["id"]
     shutil.copytree(source, root, ignore=shutil.ignore_patterns("verified*"))
     mutation = case.get("mutation")
-    alter_bundle(root, mutation)
     approved, contract, verified = root / APPROVAL, root / QUALITY, root / "verified"
+    approved_contract_sha = digest(contract)
+    alter_bundle(root, mutation)
     args = [root / "submission", "--for-release", "--quality-contract", contract,
-            "--quality-contract-sha256", digest(contract), "--deployment-input", root / "staged",
+            "--quality-contract-sha256", approved_contract_sha, "--deployment-input", root / "staged",
             "--verified-deployment", verified]
     if mutation != "omit_approval":
         args.extend(["--release-approval", approved, "--release-approval-sha256", digest(approved)])
@@ -236,7 +241,7 @@ def evaluate(skill, cases):
     return {"schema": 1, "skill_revision": before, "catalog_sha256": digest(CATALOG),
             "fixture_archive_revision": ARCHIVE_REVISION,
             "harness_digests": {file.relative_to(LAB).as_posix(): digest(file) for file in
-                                (HERE / "evaluate.py", HERE / "adapters.py", *sorted((LAB / "formal-v2-migration").glob("*.py")))},
+                                (HERE / "evaluate.py", HERE / "adapters.py", HERE / "release_controls.py", *sorted((LAB / "formal-v2-migration").glob("*.py")))},
             "totals": count(records.values()),
             "by_stage": stages, "by_kind": kinds, "cases": records}
 
