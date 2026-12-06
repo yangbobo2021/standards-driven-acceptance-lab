@@ -1,0 +1,180 @@
+{
+  "initial": "await",
+  "observe_state": false,
+  "rules": {
+    "edge": {
+      "basis": "sources/requirements.json.json#/product",
+      "kind": "transitions"
+    },
+    "grid": {
+      "axes": [
+        {
+          "fields": [
+            "primary",
+            "backup"
+          ],
+          "values": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "cycle"
+          ],
+          "values": [
+            [
+              0
+            ],
+            [
+              63
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "score"
+          ],
+          "integer_range": [
+            0,
+            100
+          ]
+        }
+      ],
+      "basis": "sources/requirements.json.json#/product",
+      "expected_from": "score",
+      "fixed": {
+        "fresh": 1,
+        "replay": 1
+      },
+      "from": "await",
+      "kind": "product",
+      "to": "await"
+    },
+    "pair": {
+      "basis": "sources/requirements.json.json#/product",
+      "kind": "sequences",
+      "length": 2
+    }
+  },
+  "schema_version": 1,
+  "states": [
+    "await"
+  ],
+  "transitions": {
+    "above_range": {
+      "expected": -1,
+      "from": "await",
+      "input": {
+        "backup": 0,
+        "cycle": 1,
+        "fresh": 1,
+        "primary": 1,
+        "replay": 1,
+        "score": 101
+      },
+      "to": "await"
+    },
+    "backup": {
+      "expected": 55,
+      "from": "await",
+      "input": {
+        "backup": 1,
+        "cycle": 1,
+        "fresh": 1,
+        "primary": 0,
+        "replay": 0,
+        "score": 55
+      },
+      "to": "await"
+    },
+    "below_range": {
+      "expected": -1,
+      "from": "await",
+      "input": {
+        "backup": 0,
+        "cycle": 1,
+        "fresh": 1,
+        "primary": 1,
+        "replay": 0,
+        "score": -1
+      },
+      "to": "await"
+    },
+    "no_sources": {
+      "expected": -1,
+      "from": "await",
+      "input": {
+        "backup": 0,
+        "cycle": 1,
+        "fresh": 1,
+        "primary": 0,
+        "replay": 0,
+        "score": 55
+      },
+      "to": "await"
+    },
+    "primary": {
+      "expected": 55,
+      "from": "await",
+      "input": {
+        "backup": 0,
+        "cycle": 1,
+        "fresh": 1,
+        "primary": 1,
+        "replay": 0,
+        "score": 55
+      },
+      "to": "await"
+    },
+    "recovered": {
+      "expected": 55,
+      "from": "await",
+      "input": {
+        "backup": 1,
+        "cycle": 1,
+        "fresh": 1,
+        "primary": 1,
+        "replay": 1,
+        "score": 55
+      },
+      "to": "await"
+    },
+    "stale": {
+      "expected": -1,
+      "from": "await",
+      "input": {
+        "backup": 1,
+        "cycle": 1,
+        "fresh": 0,
+        "primary": 1,
+        "replay": 0,
+        "score": 55
+      },
+      "to": "await"
+    },
+    "stale_recovered": {
+      "expected": -1,
+      "from": "await",
+      "input": {
+        "backup": 1,
+        "cycle": 1,
+        "fresh": 0,
+        "primary": 1,
+        "replay": 1,
+        "score": 55
+      },
+      "to": "await"
+    }
+  }
+}
