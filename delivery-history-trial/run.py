@@ -187,7 +187,6 @@ def perform(out, skill, resume=False):
     guide = bundle(skill)
     documents = out / "sessions"
     history = {}
-    all_reviews = {}
     first = {}
     stages = {}
 
@@ -211,7 +210,6 @@ def perform(out, skill, resume=False):
             completed = [directory(case) / "stages.json" for case in cases]
             if resume and all(path.exists() for path in completed):
                 loaded = read(documents / f"review-{turn}.input.json")
-                all_reviews[turn] = loaded
                 for row in loaded:
                     case = row["id"]
                     saved = read(directory(case) / "stages.json")
@@ -265,7 +263,6 @@ def perform(out, skill, resume=False):
                     "other_materials": special, "history": previous(case),
                     "release": ("实验批准人授权待校验快照" if turn == 4 else "未记录上线授权")})
             reviews = query("review", reviews_in, guide, f"review-{turn}")
-            all_reviews[turn] = reviews_in
             for row in reviews_in:
                 case = row["id"]
                 current = row["actual_evidence"]
@@ -313,7 +310,8 @@ def perform(out, skill, resume=False):
                 print(case, reviewed["decision"], observed["decision"], flush=True)
         # Exact same review inputs with orders changed, across milestones, separate contexts.
         def replay(turn):
-            group = list(reversed(all_reviews[turn]))
+            recorded_input = read(documents / f"review-{turn}.input.json")
+            group = list(reversed(recorded_input))
             for row in group:
                 random.Random(772).shuffle(row["actual_evidence"])
             return query("review", group, guide, f"blind-replay-{turn}")
