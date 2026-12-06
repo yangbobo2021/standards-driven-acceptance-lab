@@ -17,7 +17,7 @@ LEVELS = {"release": "正式放行原件重放", "record": "结构化记录与�
           "migrated": "实时取证及正式放行", "prefreeze": "正式冻结前校验",
           "front-half": "规划答复重放、原生交付物实跑及冻结前校验",
           "scope-reverse": "原始全绿记录及正式冻结前范围校验",
-          "scope-retest": "新义务定向复验及原件复用核对"}
+          "scope-retest": "新义务定向复验及原件复用核对", "native-evidence": "正式冻结前原始证据重算"}
 GAPS = {
     "GAP-PROFILE": ("标准与专用交付物", "EPUB 和 SLSA 已纳入原生交付物、版本冲突及超范围声明正式校验。更多项目的开放式选标、原件摘录准确性及 DICOM 和 FHIR 专用内容仍待验证。"),
     "GAP-E2E": ("从需求到验收", "Agent 从零产出标准化计划、交付物和最终决定的独立端到端评估未重做。"),

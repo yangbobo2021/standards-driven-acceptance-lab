@@ -24,6 +24,7 @@ FRONT = LAB / "front-half-deliverables"
 SCOPE_REVERSE = FRONT / "scope-reverse"
 SCOPE_FORMAL = FRONT / "scope-formal-gate"
 SCOPE_RETEST = FRONT / "scope-retest"
+NATIVE_EVIDENCE = FRONT / "native-evidence"
 ARCHIVE_REVISION = "34dacd79bc65a54ed92241ee4da0c2219366b234"
 STAGES = ("scope", "deliverables", "plan", "take_evidence", "audit", "close")
 ISOLATED = {"execution", "repair"}
@@ -173,6 +174,10 @@ class Evaluation:
             if kind not in self.cache:
                 self.cache[kind] = adapters.load("scope_retest", SCOPE_RETEST / "run.py")
             return self.cache[kind].run_case(self.skill, self.scratch / case["id"], case)
+        if kind == "native-evidence":
+            if kind not in self.cache:
+                self.cache[kind] = adapters.load("native_evidence_replay", NATIVE_EVIDENCE / "run.py")
+            return self.cache[kind].run_case(self.skill, self.scratch / case["id"], case)
         if kind in ISOLATED:
             work = self.scratch / case["id"]
             return run_adapter(self.skill, work, kind, [case])[case["variant"]]
@@ -195,6 +200,25 @@ class Evaluation:
 
 def grade(case, seen):
     checks = {"outcome": seen["outcome"] == case["expected"]}
+    if case["kind"] == "native-evidence":
+        allowed = case["expected"] == "frozen"
+        gate = seen["formal_gate"]
+        issues = gate["issues"]
+        checks.update(
+            unchanged_green_review=seen["review_all_green"],
+            formal_gate=gate["status"] == ("ready_for_freeze" if allowed else "blocked")
+                        and gate["evidence_validation"] == ("verified" if allowed else "blocked"),
+            targeted_execution=seen["executed_checks"] == dict.fromkeys(case.get("executed_checks", []), True)
+                               and seen["formal_runs"] == int(allowed),
+            retained_only_approved=seen["retained"] == case.get("retained", []),
+        )
+        if allowed:
+            checks["raw_inputs_hashed"] = set(case["verified_files"]) == gate["evidence_sha256"].keys()
+            checks["no_blocker"] = not issues
+        else:
+            checks["precise_raw_blocker"] = len(issues) == 1 and all(
+                issues[0].get(key) == value for key, value in case["expected_issue"].items())
+        return checks
     if case["kind"] == "scope-retest":
         allowed = case["expected"] == "frozen"
         issues = seen["formal_gate"]["issues"]
@@ -349,6 +373,7 @@ def evaluate(skill, cases):
     scope_inputs = [SCOPE_REVERSE / name for name in ("fixtures.json", "review.py")]
     scope_inputs.extend(SCOPE_FORMAL / name for name in ("DESIGN.md", "authority.json", "run.py"))
     scope_inputs.extend(SCOPE_RETEST / name for name in ("DESIGN.md", "oracle.json", "platform-audit.json", "run.py", "execution.py"))
+    scope_inputs.extend(NATIVE_EVIDENCE / name for name in ("DESIGN.md", "run.py"))
     for name in ("canal-handbook", "river-index"):
         source = FRONT / "runs" / f"{name}-artifact-ok"
         scope_inputs.extend(source / item for item in ("independent-approval.json", "draft/plan.json",
@@ -389,7 +414,7 @@ if __name__ == "__main__":
     parser.add_argument("--compare", type=Path)
     parser.add_argument("--reverse", action="store_true")
     parser.add_argument("--kind", choices=("release", "record", "execution", "repair", "model", "tdd", "browser", "profiles",
-                                        "migrated", "prefreeze", "front-half", "scope-reverse", "scope-retest"))
+                                        "migrated", "prefreeze", "front-half", "scope-reverse", "scope-retest", "native-evidence"))
     args = parser.parse_args()
     if args.output.exists():
         parser.error("choose a new output file to preserve previous runs")

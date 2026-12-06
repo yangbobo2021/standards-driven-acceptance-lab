@@ -1713,6 +1713,202 @@
         }
       ],
       "missing_count": 5
+    },
+    {
+      "id": "NATIVE-EVIDENCE-01",
+      "stage": "audit",
+      "profile": "EPUB Accessibility 1.0 / 可发现性",
+      "kind": "native-evidence",
+      "source": "front-half-deliverables/native-evidence/DESIGN.md",
+      "variant": "epub-missing-original",
+      "expected": "blocked-before-freeze",
+      "expected_issue": {
+        "code": "missing_raw_evidence",
+        "file": "consumer/canal-handbook.epub",
+        "pointer": "",
+        "repair": {
+          "action": "recover_original_or_retest"
+        }
+      }
+    },
+    {
+      "id": "NATIVE-EVIDENCE-02",
+      "stage": "audit",
+      "profile": "EPUB Accessibility 1.0 / 可发现性",
+      "kind": "native-evidence",
+      "source": "front-half-deliverables/native-evidence/DESIGN.md",
+      "variant": "epub-summary-rule-failed",
+      "expected": "blocked-before-freeze",
+      "expected_issue": {
+        "code": "raw_criterion_failed",
+        "file": "consumer/canal-handbook.epub",
+        "pointer": "BOOK/contents.opf#metadata/schema:accessibilitySummary",
+        "repair": {
+          "action": "correct_opf_metadata_and_retest"
+        }
+      }
+    },
+    {
+      "id": "NATIVE-EVIDENCE-03",
+      "stage": "audit",
+      "profile": "EPUB Accessibility 1.0 / 可发现性",
+      "kind": "native-evidence",
+      "source": "front-half-deliverables/native-evidence/DESIGN.md",
+      "variant": "epub-reuse-drift",
+      "expected": "blocked-before-freeze",
+      "expected_issue": {
+        "code": "raw_reuse_scope_changed",
+        "file": "consumer/canal-handbook.epub",
+        "pointer": "BOOK/contents.opf",
+        "repair": {
+          "action": "retest_the_affected_expectation_on_current_candidate"
+        }
+      }
+    },
+    {
+      "id": "NATIVE-EVIDENCE-04",
+      "stage": "audit",
+      "profile": "EPUB Accessibility 1.0 / 可发现性",
+      "kind": "native-evidence",
+      "source": "front-half-deliverables/native-evidence/DESIGN.md",
+      "variant": "epub-verified",
+      "expected": "frozen",
+      "executed_checks": [
+        "accessibilitySummary"
+      ],
+      "retained": [
+        "accessMode",
+        "accessibilityFeature",
+        "accessibilityHazard"
+      ],
+      "verified_files": [
+        "consumer/canal-handbook.epub",
+        "history/canal-handbook.epub"
+      ]
+    },
+    {
+      "id": "NATIVE-EVIDENCE-05",
+      "stage": "audit",
+      "profile": "SLSA v1.2 / 实验台架 Level 1",
+      "kind": "native-evidence",
+      "source": "front-half-deliverables/native-evidence/DESIGN.md",
+      "variant": "slsa-missing-audit",
+      "expected": "blocked-before-freeze",
+      "expected_issue": {
+        "code": "missing_raw_evidence",
+        "file": "platform-audit.json",
+        "pointer": "",
+        "repair": {
+          "action": "recover_original_or_retest"
+        },
+        "checks": [
+          {
+            "obligation": "slsa-general-security",
+            "check": "access-controls"
+          },
+          {
+            "obligation": "slsa-general-security",
+            "check": "maintenance-updates"
+          },
+          {
+            "obligation": "slsa-general-security",
+            "check": "secrets-management"
+          },
+          {
+            "obligation": "slsa-general-security",
+            "check": "secure-communications"
+          },
+          {
+            "obligation": "slsa-general-security",
+            "check": "vulnerability-remediation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NATIVE-EVIDENCE-06",
+      "stage": "audit",
+      "profile": "SLSA v1.2 / 实验台架 Level 1",
+      "kind": "native-evidence",
+      "source": "front-half-deliverables/native-evidence/DESIGN.md",
+      "variant": "slsa-wrong-run",
+      "expected": "blocked-before-freeze",
+      "expected_issue": {
+        "code": "wrong_raw_binding",
+        "file": "platform-audit.json",
+        "pointer": "/scope/invocation",
+        "repair": {
+          "action": "recover_original_for_approved_candidate_and_run"
+        }
+      }
+    },
+    {
+      "id": "NATIVE-EVIDENCE-07",
+      "stage": "audit",
+      "profile": "SLSA v1.2 / 实验台架 Level 1",
+      "kind": "native-evidence",
+      "source": "front-half-deliverables/native-evidence/DESIGN.md",
+      "variant": "slsa-raw-criterion-failed",
+      "expected": "blocked-before-freeze",
+      "expected_issue": {
+        "code": "raw_criterion_failed",
+        "file": "platform-audit.json",
+        "pointer": "/records/access-controls",
+        "repair": {
+          "action": "correct_only_this_requirement_and_retest"
+        },
+        "checks": [
+          {
+            "obligation": "slsa-general-security",
+            "check": "access-controls"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NATIVE-EVIDENCE-08",
+      "stage": "audit",
+      "profile": "SLSA v1.2 / 实验台架 Level 1",
+      "kind": "native-evidence",
+      "source": "front-half-deliverables/native-evidence/DESIGN.md",
+      "variant": "slsa-verified",
+      "expected": "frozen",
+      "executed_checks": [
+        "access-controls",
+        "secure-communications",
+        "secrets-management",
+        "maintenance-updates",
+        "vulnerability-remediation"
+      ],
+      "retained": [
+        "builder",
+        "consistent-build",
+        "consumer-download",
+        "same-build-subject"
+      ],
+      "verified_files": [
+        "consumer/river-index.zip",
+        "consumer/river-index.zip.intoto.json",
+        "build/river-index.zip.intoto.json",
+        "build/receipt.json",
+        "rebuild/receipt.json",
+        "rebuild/river-index.zip",
+        "platform-audit.json"
+      ]
+    },
+    {
+      "id": "NATIVE-EVIDENCE-09",
+      "stage": "audit",
+      "profile": "SLSA v1.2 / 实验台架 Level 1",
+      "kind": "native-evidence",
+      "source": "front-half-deliverables/native-evidence/DESIGN.md",
+      "variant": "slsa-legacy-evidence-approval",
+      "expected": "blocked-before-freeze",
+      "expected_issue": {
+        "code": "missing_evidence_approval",
+        "file": "review.json",
+        "pointer": "/coverage"
+      }
     }
   ]
 }
