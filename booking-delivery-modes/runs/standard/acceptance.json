@@ -1,0 +1,26 @@
+{
+  "skill": "c0af1a0cbecf094ffe6ab57ffc7fe188d29263e6",
+  "candidate": "754d4db7fda572d184fb41bb3086aa8706951f8ba3f65ab0bc815d9f0d60acff",
+  "gate": {
+    "keyboard_only": {
+      "exit_code": 1,
+      "stdout": "review/assessment.json: valid record (insufficient_evidence); technical release blocked",
+      "stderr": "",
+      "snapshot_created": false
+    },
+    "final": {
+      "exit_code": 0,
+      "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+      "stderr": "",
+      "snapshot_created": true
+    }
+  },
+  "keyboard_reused_run": "keyboard-ci-1796530520093543000",
+  "frozen_runs": {
+    "keyboard-ci": "keyboard-ci-1796530520093543000",
+    "default": "default-1796530522800217000",
+    "booking-002": "booking-002-1796530525445004000",
+    "booking-527": "booking-527-1796530528101616000"
+  },
+  "formal_browser_invocations": 4
+}

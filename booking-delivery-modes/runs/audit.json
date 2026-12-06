@@ -1,0 +1,44 @@
+{
+  "tdd": {
+    "candidate": "754d4db7fda572d184fb41bb3086aa8706951f8ba3f65ab0bc815d9f0d60acff",
+    "formal_runs": {
+      "keyboard-ci": "keyboard-ci-1796530508399045000",
+      "default": "default-1796530511116117000",
+      "booking-002": "booking-002-1796530513799112000",
+      "booking-527": "booking-527-1796530516413736000"
+    },
+    "formal_gate_exits": {
+      "final": 0,
+      "missing_receipt": 1,
+      "wrong_receipt": 1
+    },
+    "keyboard_reused_run": "keyboard-ci-1796530508399045000",
+    "development_browser_runs": 3,
+    "development_component_failures": [
+      2,
+      0,
+      0
+    ],
+    "older_candidate_exit": 1,
+    "unapproved_development_exit": 1,
+    "late_approval_exit": 1
+  },
+  "standard": {
+    "candidate": "754d4db7fda572d184fb41bb3086aa8706951f8ba3f65ab0bc815d9f0d60acff",
+    "formal_runs": {
+      "keyboard-ci": "keyboard-ci-1796530520093543000",
+      "default": "default-1796530522800217000",
+      "booking-002": "booking-002-1796530525445004000",
+      "booking-527": "booking-527-1796530528101616000"
+    },
+    "formal_gate_exits": {
+      "final": 0,
+      "missing_receipt": 1,
+      "wrong_receipt": 1
+    },
+    "keyboard_reused_run": "keyboard-ci-1796530520093543000",
+    "development_browser_runs": 0
+  },
+  "shared_quality_contract": true,
+  "browser_calls_during_audit": 0
+}

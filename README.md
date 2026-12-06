@@ -4,6 +4,8 @@
 
 这是独立的公开验收实验仓库。请到 [Skill 主仓库](https://github.com/yangbobo2021/standards-driven-acceptance) 查看通用设计与标准配置。
 
+[TDD 与常规交付验收对照](booking-delivery-modes/REPORT.md)用同一预约候选分别跑两条流程，核对合格放行、缺回执阻断和正确文件名下的内容错配。
+
 [TDD 与受控 CI 衔接回归](booking-tdd-skill-integration/REPORT.md)用更新后的 SKILL 复跑原预约红绿重构和正式门槛，验证受控 CI 复用、旧候选错绑及事后补批。
 
 [预约回执的 TDD 与正式验收](booking-tdd-acceptance/REPORT.md)从失败测试到实现与重构，实测普通开发原件、获准 CI 和正式下载取证如何进入放行。

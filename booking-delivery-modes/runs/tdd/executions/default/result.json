@@ -1,0 +1,66 @@
+{
+  "run_id": "default-1796530511116117000",
+  "original": {
+    "candidate": "754d4db7fda572d184fb41bb3086aa8706951f8ba3f65ab0bc815d9f0d60acff",
+    "environment": "chrome-for-testing/149.0.7827.55/target",
+    "id": "W-KEY-eb2af8293985",
+    "requirement": "W-KEY",
+    "state": {
+      "booking": null
+    },
+    "run_id": "default-1796530511116117000",
+    "source": "file_bytes",
+    "artifact": "downloads/default/receipt.txt"
+  },
+  "value": {
+    "filename": "receipt.txt",
+    "sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1"
+  },
+  "receipt": "evidence/default.json",
+  "preflight": {
+    "exit": 0,
+    "output": {
+      "status": "verified",
+      "instruction_sha256": "b16a97868303d4a1218d2dad79ac5b4f24710db12ac43a3594ad18faf3e8de56",
+      "plan_sha256": "81859fdd4fb2f912c7e05a91f35931d0dd7913a27abb8ef05a68cbeaa1f69c81"
+    },
+    "stderr": ""
+  },
+  "unapproved": {
+    "exit": 2,
+    "output": null,
+    "stderr": "usage: validate_execution_gate.py [-h] --execution-approval EXECUTION_APPROVAL\n                                  --execution-approval-sha256 EXECUTION_APPROVAL_SHA256\n                                  --candidate CANDIDATE\n                                  --environment ENVIRONMENT\n                                  [--candidate-file CANDIDATE_FILE]\n                                  root instruction\nvalidate_execution_gate.py: error: the following arguments are required: --execution-approval, --execution-approval-sha256\n"
+  },
+  "execution": {
+    "exit": 0,
+    "output": {
+      "check": "execution",
+      "status": "verified",
+      "scope": {
+        "candidate": "754d4db7fda572d184fb41bb3086aa8706951f8ba3f65ab0bc815d9f0d60acff",
+        "environment": "chrome-for-testing/149.0.7827.55/target"
+      },
+      "started_at_ns": 1796530511116117000,
+      "files": {
+        "instruction": {
+          "path": "executions/default/submission/instruction.json",
+          "sha256": "b16a97868303d4a1218d2dad79ac5b4f24710db12ac43a3594ad18faf3e8de56"
+        },
+        "approval": {
+          "path": "executions/default/independent-execution-approval.json",
+          "sha256": "aa903f740ff6d193eb5af35c61e6834b3a4b2c9540304d1d68f0a89e10cd0512"
+        },
+        "freeze": {
+          "path": "executions/default/submission/frozen-plan.json",
+          "sha256": "4cfdc514d70c5a2998a7adb1dbd47ae9dbc7a7ed5c9fc4e8fb37c00d6b0cadfc"
+        },
+        "run": {
+          "path": "executions/default/submission/evidence/default.json",
+          "sha256": "f3ddc9c3b3a7cc02afe1bdd14339b84c73622f4d159b3dc95ef3e2f5a12b1dfc"
+        }
+      }
+    },
+    "stderr": ""
+  },
+  "native_calls": 1
+}

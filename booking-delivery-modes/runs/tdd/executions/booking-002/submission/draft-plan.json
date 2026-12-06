@@ -1,0 +1,20 @@
+{
+  "conditions": {
+    "W-KEY-1f98357ec4ed": {
+      "id": "W-KEY-1f98357ec4ed",
+      "requirement": "W-KEY",
+      "state": {
+        "booking": "BOOKED-002"
+      },
+      "method": "exact_json",
+      "expected": {
+        "filename": "receipt.txt",
+        "sha256": "1a7d9705cd438d162fd2ba2738a94a14ba723fff60b7a15c2d046397b0a8f333"
+      },
+      "observation": {
+        "method": "artifact_sha256",
+        "source": "file_bytes"
+      }
+    }
+  }
+}

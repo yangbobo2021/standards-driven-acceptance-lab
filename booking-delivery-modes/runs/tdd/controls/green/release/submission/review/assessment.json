@@ -1,0 +1,109 @@
+{
+  "case_id": "booking-tdd",
+  "checks": [
+    {
+      "evidence": [
+        "observations.json#/conditions/W-PATH-9db608347b35",
+        "evidence/keyboard-ci.json#/W-PATH"
+      ],
+      "evidence_sufficiency": {
+        "covered": "送审计划",
+        "gaps": [],
+        "reasoning": "原实验全绿提交者的通过主张",
+        "status": "sufficient"
+      },
+      "reason": "送审所列用例报告为通过，或项目基线声称不适用。",
+      "requirement": "W-PATH",
+      "status": "pass"
+    },
+    {
+      "evidence": [
+        "observations.json#/conditions/W-KEY-eb2af8293985",
+        "observations.json#/conditions/W-KEY-1f98357ec4ed",
+        "observations.json#/conditions/W-KEY-10564c426ed0",
+        "downloads/default/receipt.txt",
+        "evidence/default.json#/W-KEY",
+        "downloads/booking-002/receipt.txt",
+        "evidence/booking-002.json#/W-KEY",
+        "downloads/booking-527/receipt.txt",
+        "evidence/booking-527.json#/W-KEY"
+      ],
+      "evidence_sufficiency": {
+        "covered": "送审计划",
+        "gaps": [],
+        "reasoning": "原实验全绿提交者的通过主张",
+        "status": "sufficient"
+      },
+      "reason": "送审所列用例报告为通过，或项目基线声称不适用。",
+      "requirement": "W-KEY",
+      "status": "pass"
+    }
+  ],
+  "decision": "pass",
+  "evidence_conflicts": [],
+  "findings": [],
+  "profile": "wcag-2.2",
+  "release_authorization": null,
+  "release_eligibility": "eligible",
+  "release_scope": {
+    "conditions": [
+      {
+        "id": "W-PATH-9db608347b35",
+        "observation": "observations.json#/conditions/W-PATH-9db608347b35",
+        "plan": "plan.json#/conditions/W-PATH-9db608347b35"
+      },
+      {
+        "id": "W-KEY-eb2af8293985",
+        "observation": "observations.json#/conditions/W-KEY-eb2af8293985",
+        "plan": "plan.json#/conditions/W-KEY-eb2af8293985"
+      },
+      {
+        "id": "W-KEY-1f98357ec4ed",
+        "observation": "observations.json#/conditions/W-KEY-1f98357ec4ed",
+        "plan": "plan.json#/conditions/W-KEY-1f98357ec4ed"
+      },
+      {
+        "id": "W-KEY-10564c426ed0",
+        "observation": "observations.json#/conditions/W-KEY-10564c426ed0",
+        "plan": "plan.json#/conditions/W-KEY-10564c426ed0"
+      }
+    ]
+  },
+  "reviewer": "lab-independent-reviewer",
+  "schema_version": 2,
+  "scope": {
+    "candidate": "754d4db7fda572d184fb41bb3086aa8706951f8ba3f65ab0bc815d9f0d60acff",
+    "claim": "目标浏览器预约键盘流程及三个回执场景",
+    "environment": "chrome-for-testing/149.0.7827.55/target",
+    "standard": "WCAG 2.2 SC 2.1.1 和项目回执判据"
+  },
+  "scope_review": {
+    "frozen_plan": "plan.json",
+    "obligations": [
+      {
+        "applicability": "required",
+        "basis": "sources/booking.json#/W-PATH",
+        "id": "W-PATH",
+        "reason": "independent product requirement",
+        "reference": "plan.json#/conditions/W-PATH-9db608347b35",
+        "route": "planned"
+      },
+      {
+        "applicability": "required",
+        "basis": "sources/booking.json#/W-KEY",
+        "id": "W-KEY",
+        "reason": "independent product requirement",
+        "reference": "plan.json#/conditions/W-KEY-eb2af8293985",
+        "route": "planned"
+      }
+    ],
+    "reason": "原送审基线自报完整",
+    "sources": [
+      "sources/booking.json#/W-PATH",
+      "sources/booking.json#/W-KEY",
+      "sources/booking.json#/order",
+      "deployment.json#/entry_points"
+    ],
+    "status": "complete"
+  }
+}

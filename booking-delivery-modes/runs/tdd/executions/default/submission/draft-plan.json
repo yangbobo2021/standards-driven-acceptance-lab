@@ -1,0 +1,20 @@
+{
+  "conditions": {
+    "W-KEY-eb2af8293985": {
+      "id": "W-KEY-eb2af8293985",
+      "requirement": "W-KEY",
+      "state": {
+        "booking": null
+      },
+      "method": "exact_json",
+      "expected": {
+        "filename": "receipt.txt",
+        "sha256": "ef5b6ab8884c919b7ce9baaa27246da55d1446dbb7b09ea6d1360a1ddae189f1"
+      },
+      "observation": {
+        "method": "artifact_sha256",
+        "source": "file_bytes"
+      }
+    }
+  }
+}

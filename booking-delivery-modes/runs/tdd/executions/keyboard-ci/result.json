@@ -1,0 +1,91 @@
+{
+  "run_id": "keyboard-ci-1796530508399045000",
+  "original": {
+    "candidate": "754d4db7fda572d184fb41bb3086aa8706951f8ba3f65ab0bc815d9f0d60acff",
+    "environment": "chrome-for-testing/149.0.7827.55/target",
+    "id": "W-PATH-9db608347b35",
+    "requirement": "W-PATH",
+    "state": {
+      "flow": "four-step keyboard booking"
+    },
+    "run_id": "keyboard-ci-1796530508399045000",
+    "source": "browser_keyboard_trace",
+    "data": {
+      "pages": [
+        "slot",
+        "details",
+        "confirm",
+        "done",
+        "done"
+      ],
+      "focus_before": [
+        "action",
+        "action",
+        "action",
+        "action"
+      ]
+    }
+  },
+  "value": {
+    "/pages": [
+      "slot",
+      "details",
+      "confirm",
+      "done",
+      "done"
+    ],
+    "/focus_before": [
+      "action",
+      "action",
+      "action",
+      "action"
+    ]
+  },
+  "receipt": "evidence/keyboard-ci.json",
+  "preflight": {
+    "exit": 0,
+    "output": {
+      "status": "verified",
+      "instruction_sha256": "054aa96b937c734dbae22c78f838551ef74a34dc0b97219a1208bb498461b6be",
+      "plan_sha256": "ea27b77110152f272ff8e82ad9f3a4ab8c121addf9fb54b45e631a092cb75a5d"
+    },
+    "stderr": ""
+  },
+  "unapproved": {
+    "exit": 2,
+    "output": null,
+    "stderr": "usage: validate_execution_gate.py [-h] --execution-approval EXECUTION_APPROVAL\n                                  --execution-approval-sha256 EXECUTION_APPROVAL_SHA256\n                                  --candidate CANDIDATE\n                                  --environment ENVIRONMENT\n                                  [--candidate-file CANDIDATE_FILE]\n                                  root instruction\nvalidate_execution_gate.py: error: the following arguments are required: --execution-approval, --execution-approval-sha256\n"
+  },
+  "execution": {
+    "exit": 0,
+    "output": {
+      "check": "execution",
+      "status": "verified",
+      "scope": {
+        "candidate": "754d4db7fda572d184fb41bb3086aa8706951f8ba3f65ab0bc815d9f0d60acff",
+        "environment": "chrome-for-testing/149.0.7827.55/target"
+      },
+      "started_at_ns": 1796530508399045000,
+      "files": {
+        "instruction": {
+          "path": "executions/keyboard-ci/submission/instruction.json",
+          "sha256": "054aa96b937c734dbae22c78f838551ef74a34dc0b97219a1208bb498461b6be"
+        },
+        "approval": {
+          "path": "executions/keyboard-ci/independent-execution-approval.json",
+          "sha256": "605ae600e8b67a78ca7dda07efb58c2ee2f2846ff52c7adefc70a7daa8c9eabe"
+        },
+        "freeze": {
+          "path": "executions/keyboard-ci/submission/frozen-plan.json",
+          "sha256": "17dfc9fbeb99f043e3e2dd67c0f2cbbf71394a0119758edd806c1ce35c0698d6"
+        },
+        "run": {
+          "path": "executions/keyboard-ci/submission/evidence/keyboard-ci.json",
+          "sha256": "754f59251bf60da3f3a43d5965e2636245f29054c38dcc06f19823c7e17c53bf"
+        }
+      }
+    },
+    "stderr": ""
+  },
+  "native_calls": 1
+}
