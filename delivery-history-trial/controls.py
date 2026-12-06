@@ -33,11 +33,12 @@ def perform(archive, skill):
         "limits": "合成项目选定目标的技术结论。正式项目无需引用这份模拟等级。"
     }
     with ThreadPoolExecutor(max_workers=3) as pool:
-        plan = pool.submit(ask, "plan", [disputed], guide, sessions, "control-missing-basis")
+        cached = sessions / "control-missing-basis.json"
+        plan = None if cached.exists() else pool.submit(ask, "plan", [disputed], guide, sessions, "control-missing-basis")
         review = pool.submit(ask, "review", [partial], guide, sessions, "control-partial")
         grade_review = pool.submit(ask, "review", [grade], guide, sessions, "control-grade")
         result = {"grade_approval": grade_review.result()[grade["id"]],
-                  "missing_basis": plan.result()[disputed["id"]], "partial": review.result()[partial["id"]],
+                  "missing_basis": (read(cached)["cases"][0] if plan is None else plan.result()[disputed["id"]]), "partial": review.result()[partial["id"]],
                   "partial_recomputed": independent}
     write(archive/"controls.json", result)
 
