@@ -57,7 +57,10 @@ def unit(archive, phase, candidate, requirements_file):
     assert result.returncode == int(red) and "# tests 3" in stdout
     assert f"# fail {3 if red else 0}" in stdout
     if red:
-        assert stdout.count("error: 'wrong booking in receipt bytes'") == 3, stdout
+        assert stdout.count("wrong booking in receipt bytes") == 3, stdout
+        for sample in read(requirements_file)["W-KEY"]["samples"]:
+            expected = sample["text"]
+            assert f"expected: {expected!r}" in stdout and f"actual: {expected.removeprefix(PREFIX)!r}" in stdout
     return 3 if red else 0
 
 
