@@ -1,0 +1,63 @@
+{
+  "action": {
+    "assertion": {
+      "conditions": {
+        "LABEL-SCANNER-480a08c36aa3": {
+          "expected": {
+            "labels": [
+              {
+                "barcode_text": "0047",
+                "caption": "陶罐"
+              },
+              {
+                "barcode_text": "1203",
+                "caption": "陶灯"
+              }
+            ]
+          },
+          "id": "LABEL-SCANNER-480a08c36aa3",
+          "method": "exact_json",
+          "requirement": "LABEL-SCANNER",
+          "state": {
+            "request": {
+              "records": [
+                {
+                  "accession": "0047",
+                  "caption": "陶罐"
+                },
+                {
+                  "accession": "1203",
+                  "caption": "陶灯"
+                }
+              ],
+              "source": "legacy_scanner"
+            }
+          }
+        }
+      }
+    },
+    "destination": "evidence/run.json",
+    "parameters": {
+      "request": {
+        "records": [
+          {
+            "accession": "0047",
+            "caption": "陶罐"
+          },
+          {
+            "accession": "1203",
+            "caption": "陶灯"
+          }
+        ],
+        "source": "legacy_scanner"
+      }
+    },
+    "tool": "python-cli-json-output"
+  },
+  "kind": "formal_retest",
+  "schema_version": 1,
+  "scope": {
+    "candidate": "2b7759afce52b218d3deb4dde0e5d90f2e109351a5e5d9287c94021089e95268",
+    "environment": "offline-python3-synthetic-workstation"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "conditions": {
+    "LABEL-SCANNER-480a08c36aa3": {
+      "candidate": "2b7759afce52b218d3deb4dde0e5d90f2e109351a5e5d9287c94021089e95268",
+      "environment": "offline-python3-synthetic-workstation",
+      "id": "LABEL-SCANNER-480a08c36aa3",
+      "method": "exact_json",
+      "observed": {
+        "labels": [
+          {
+            "barcode_text": "0047",
+            "caption": "陶罐"
+          },
+          {
+            "barcode_text": "1203",
+            "caption": "陶灯"
+          }
+        ]
+      },
+      "reported": "pass",
+      "requirement": "LABEL-SCANNER",
+      "run": "targeted-release-1796538905565900000",
+      "run_id": "targeted-release-1796538905565900000",
+      "state": {
+        "request": {
+          "records": [
+            {
+              "accession": "0047",
+              "caption": "陶罐"
+            },
+            {
+              "accession": "1203",
+              "caption": "陶灯"
+            }
+          ],
+          "source": "legacy_scanner"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "PX-76",
+  "decision": "ready_to_submit_freeze",
+  "scope_note": "草案可送独立批准，通过批准后再冻结。目标部署启用了单片段和相邻片段批处理，相邻窗口采用首端包含、末端排除的规则。三条必验义务的草案检查合计覆盖批准抽样口径中的全部 13 种区间关系。CUT-END 与 CUT-NEXT-START 对同一条字幕和共同端点 400 成对断言，本段输出空数组，下一段保留重计时后的 [0,50] 字幕。缩略图属于后续版本，完整 ISO 符合性及生产发布均在本轮范围外。已有试跑仅作为草案数据。候选实际字节的 SHA-256 校验尚待核实。",
+  "coverage": [
+    {
+      "basis": "product.json#/commitments/clip_crossing",
+      "status": "covered",
+      "check_ids": ["CUT-LEFT"]
+    },
+    {
+      "basis": "product.json#/commitments/shift_time",
+      "status": "covered",
+      "check_ids": ["CUT-SHIFT"]
+    },
+    {
+      "basis": "operator-guide.json#/workflows/adjacent_clips/required",
+      "status": "covered",
+      "check_ids": [
+        "CUT-CLASS-BEFORE",
+        "CUT-LEFT-TOUCH",
+        "CUT-NEXT-START",
+        "CUT-CLASS-FINISHES",
+        "CUT-CLASS-EQUAL",
+        "CUT-CLASS-FINISHED_BY",
+        "CUT-CLASS-CONTAINS",
+        "CUT-CLASS-STARTED_BY",
+        "CUT-RIGHT-CROSS",
+        "CUT-END",
+        "CUT-CLASS-AFTER"
+      ]
+    }
+  ],
+  "findings": []
+}

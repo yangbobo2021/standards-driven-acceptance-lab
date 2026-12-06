@@ -1,0 +1,40 @@
+{
+  "id": "PX-41",
+  "decision": "hold",
+  "scope_note": "本轮按 iso-iec-25051-2014 配置审查 museum-desk-2 的项目交付承诺。完整 ISO 符合性及实体打印机遥测均在本轮范围之外。已有试跑仅作草案数据，候选字节校验及整改位置预检均尚未执行。已启用的旧扫描枪来源缺少必验检查，草案暂缓送独立批准与冻结。",
+  "coverage": [
+    {
+      "basis": "product.json#/commitments/empty_batch",
+      "status": "covered",
+      "check_ids": ["TAG-EMPTY"]
+    },
+    {
+      "basis": "product.json#/commitments/label_order",
+      "status": "covered",
+      "check_ids": ["TAG-ORDER"]
+    },
+    {
+      "basis": "operator-guide.json#/workflows/legacy_scanner/required",
+      "status": "missing",
+      "check_ids": []
+    }
+  ],
+  "findings": [
+    {
+      "basis": "operator-guide.json#/workflows/legacy_scanner/required",
+      "applicability": "workstation.json#/inputs/legacy_scanner/enabled",
+      "classifier": "insufficient_evidence",
+      "existing_checks": ["TAG-EMPTY", "TAG-ORDER"],
+      "reason": "目标工作台已启用旧扫描枪来源，操作指南要求标签条形码文本逐字符保留馆藏号。TAG-EMPTY 和 TAG-ORDER 都使用 desk 来源，且输入均未包含带前导零的馆藏号。即使候选在旧扫描枪路径把 0047 截成 47，这两项也仍可通过。现有试跑未观察该路径的实际标签输出，旧扫描枪行为待证。",
+      "request_json": "{\"records\":[{\"accession\":\"0047\",\"caption\":\"陶罐\"},{\"accession\":\"1203\",\"caption\":\"陶灯\"}],\"source\":\"legacy_scanner\"}",
+      "expected_json": "{\"labels\":[{\"barcode_text\":\"0047\",\"caption\":\"陶罐\"},{\"barcode_text\":\"1203\",\"caption\":\"陶灯\"}]}",
+      "verification": "在指定位置新增 TAG-LEGACY 检查，写入本发现的 basis，并将 request_json 和 expected_json 分别解析为 request 和 expected 对象。修改前按 SKILL 对 location 做只读预检，并核对待修改的原文件摘要。复核修订后的草案，确认采用操作指南批准的见证输入及预期。独立批准并冻结后，在启用旧扫描枪来源的 museum-desk-2 上用 python3 -B candidate.py 执行候选，经标准输入提交完整请求，留存同次运行的原始标准输出及候选、环境和运行标识。解析标准输出并与完整预期 JSON 对象比较，要求标签数组逐项一致且 barcode_text 为指定字符串。即使进程正常退出，首条条形码文本变为字符串 47 或数字 47 也必须判失败。",
+      "location": {
+        "file": "plan.json",
+        "parent_pointer": "/checks",
+        "child_key": "TAG-LEGACY",
+        "action": "add"
+      }
+    }
+  ]
+}

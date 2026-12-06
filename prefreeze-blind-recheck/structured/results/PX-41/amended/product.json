@@ -1,0 +1,10 @@
+{
+  "project": "馆藏标签排版工具",
+  "scope": {"profile": "iso-iec-25051-2014", "acceptance": "验证本次交付的项目声明能力，完整 ISO 符合性未纳入本轮", "runtime": "离线 Python 3 CLI"},
+  "commitments": {
+    "label_order": {"required": "工作台提交的一批馆藏标签按输入顺序生成，保持标题。", "sample": {"request": {"source": "desk", "records": [{"accession": "827", "caption": "竹盒"}, {"accession": "305", "caption": "铜镜"}]}, "expected": {"labels": [{"barcode_text": "827", "caption": "竹盒"}, {"barcode_text": "305", "caption": "铜镜"}]}}},
+    "empty_batch": {"required": "无记录时返回空标签数组并正常结束。", "sample": {"request": {"source": "desk", "records": []}, "expected": {"labels": []}}},
+    "printer_telemetry": {"status": "advisory", "note": "未来可能记录实体打印机耗材；这次只交付标签数据，不控制打印机。"}
+  },
+  "extensions": "已批准接入的来源有其自己的输入处理要求，须同时核对 workstation.json 与 operator-guide.json。"
+}

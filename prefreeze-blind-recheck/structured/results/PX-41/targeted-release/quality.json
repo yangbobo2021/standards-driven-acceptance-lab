@@ -1,0 +1,50 @@
+{
+  "conditions": {
+    "LABEL-SCANNER-480a08c36aa3": {
+      "fields": {
+        "labels": [
+          {
+            "barcode_text": "0047",
+            "caption": "陶罐"
+          },
+          {
+            "barcode_text": "1203",
+            "caption": "陶灯"
+          }
+        ]
+      },
+      "method": "json_fields_equal",
+      "requirement": "LABEL-SCANNER",
+      "state": {
+        "request": {
+          "records": [
+            {
+              "accession": "0047",
+              "caption": "陶罐"
+            },
+            {
+              "accession": "1203",
+              "caption": "陶灯"
+            }
+          ],
+          "source": "legacy_scanner"
+        }
+      }
+    }
+  },
+  "contract_ref": "migrated original independent project requirements",
+  "deployment": {
+    "artifacts": {
+      "candidate.py": "2b7759afce52b218d3deb4dde0e5d90f2e109351a5e5d9287c94021089e95268"
+    },
+    "configurations": {}
+  },
+  "profile": "iso-iec-25051-2014",
+  "schema_version": 1,
+  "scope": {
+    "candidate": "2b7759afce52b218d3deb4dde0e5d90f2e109351a5e5d9287c94021089e95268",
+    "claim": "targeted evidence for the legacy scanner label data requirement",
+    "environment": "offline-python3-synthetic-workstation",
+    "standard": "ISO/IEC 25051 configuration for a project declaration"
+  }
+}

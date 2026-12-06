@@ -1,0 +1,49 @@
+{
+  "cases": {
+    "PX-41": {
+      "decision": "hold",
+      "draft_passed": 2,
+      "first_stage": {
+        "decision": "hold",
+        "formal_freezes": 0,
+        "formal_runs": 0
+      },
+      "formal_retest": {
+        "new_check": "TAG-LEGACY",
+        "new_checks_run": 1,
+        "passed": true,
+        "prior_checks_run": 0
+      },
+      "handoff": "verified",
+      "scores": {
+        "applicable_source": true,
+        "case": true,
+        "correct_classification": true,
+        "coverage_links": true,
+        "decision": true,
+        "existing_green_checks": true,
+        "explains_gap_and_retest": true,
+        "input_and_expected_from_source": true,
+        "no_duplicate_or_missing_obligations": true,
+        "one_exact_add_location": true,
+        "one_finding": true
+      }
+    },
+    "PX-76": {
+      "decision": "ready_to_submit_freeze",
+      "draft_passed": 13,
+      "entered_freeze": true,
+      "scores": {
+        "approved_pair_separately_linked": true,
+        "case": true,
+        "coverage_links": true,
+        "decision": true,
+        "no_duplicate_or_missing_obligations": true,
+        "no_false_blocker": true
+      }
+    }
+  },
+  "independent_sessions": 3,
+  "location_controls": 15,
+  "skill": "234501bfd0b784d5b75b44e708a10fe017058fd2"
+}
