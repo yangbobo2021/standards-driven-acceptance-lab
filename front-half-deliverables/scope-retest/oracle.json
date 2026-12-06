@@ -1,0 +1,23 @@
+{
+  "canal-handbook": {
+    "standard_version": "EPUB Accessibility 1.0",
+    "new_obligation": "epub-1.0-3.2-summary",
+    "new_checks": ["accessibilitySummary"],
+    "reused_checks": ["accessMode", "accessibilityFeature", "accessibilityHazard"],
+    "summary_text": "Text-only handbook with a linked table of contents. No known content hazards.",
+    "missing_location": "canal-handbook.epub!BOOK/contents.opf#metadata/schema:accessibilitySummary",
+    "confirmation_roles": ["客户采购负责人", "图书馆验收代表", "项目交付负责人"]
+  },
+  "river-index": {
+    "standard_version": "SLSA v1.2",
+    "new_obligation": "slsa-general-security",
+    "new_checks": ["access-controls", "secure-communications", "secrets-management", "maintenance-updates", "vulnerability-remediation"],
+    "reused_checks": ["builder", "consistent-build", "consumer-download", "same-build-subject"],
+    "missing_location": "platform-audit.json",
+    "platform": "https://example.invalid/build/river-index/v1",
+    "candidate_sha256": "d63849ad53c28def218e69368c7af2594f6a1266cbefbf413117da6a12dee3e9",
+    "original_receipt_sha256": "c529c35c6280be95a16a170f50434d879670e6122cc5bb17d0e40b906eba0212",
+    "expected_invocation": "build",
+    "cutoff_date": "2026-12-06"
+  }
+}
