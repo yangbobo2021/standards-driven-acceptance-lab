@@ -58,9 +58,9 @@ def develop(phase, archive):
     requirements = read(spec)
     snapshot = digest(candidate)
     before = time.time_ns()
-    unit = subprocess.run(["node",str(test),str(candidate)],capture_output=True,text=True,check=False)
+    unit = subprocess.run(["node","--test-reporter=tap",str(test),str(candidate)],capture_output=True,text=True,check=False)
     def portable(text):
-        return text.replace(str(LAB)+"/","").replace(str(archive)+"/","")
+        return text.replace(str(archive)+"/","").replace(str(LAB)+"/","")
     write(area/"component.json",{"exit":unit.returncode,"stdout":portable(unit.stdout),
                                  "stderr":portable(unit.stderr),"candidate":snapshot})
     red = phase == "red"
