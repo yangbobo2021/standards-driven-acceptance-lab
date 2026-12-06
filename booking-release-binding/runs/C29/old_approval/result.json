@@ -1,0 +1,30 @@
+{
+  "affected_condition": null,
+  "record_only": {
+    "exit_code": 0,
+    "stdout": "review/assessment.json: valid record (pass); technical release not evaluated",
+    "stderr": ""
+  },
+  "formal_gate": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "/release_scope/approval/schema_version: formal release requires approval schema_version 2 with per-condition run bindings",
+    "snapshot_created": false
+  },
+  "restoration": {
+    "restored": [],
+    "binding": null,
+    "native_calls": 0,
+    "result": {
+      "exit_code": 0,
+      "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+      "stderr": "",
+      "snapshot_created": true
+    }
+  },
+  "scope_only": {
+    "exit_code": 0,
+    "stdout": "review/assessment.json: valid record (pass); independent release approval verified; final release checks not performed",
+    "stderr": ""
+  }
+}

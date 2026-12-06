@@ -1,0 +1,158 @@
+{
+  "cases": {
+    "B63": {
+      "control": {
+        "exit": 0,
+        "affected": null,
+        "restored_without_execution": false,
+        "snapshot": true
+      },
+      "old_download": {
+        "exit": 1,
+        "affected": "W-KEY-9db608347b35",
+        "restored_without_execution": true,
+        "snapshot": false
+      },
+      "old_coherent": {
+        "exit": 1,
+        "affected": "W-KEY-9db608347b35",
+        "restored_without_execution": true,
+        "snapshot": false
+      },
+      "other_candidate": {
+        "exit": 1,
+        "affected": "W-PATH-9db608347b35",
+        "restored_without_execution": true,
+        "snapshot": false
+      },
+      "other_browser": {
+        "exit": 1,
+        "affected": "W-PATH-9db608347b35",
+        "restored_without_execution": true,
+        "snapshot": false
+      },
+      "old_run_authorized_for_receipt": {
+        "exit": 1,
+        "affected": "W-KEY-9db608347b35",
+        "restored_without_execution": true,
+        "snapshot": false
+      },
+      "started_before_gate_check": {
+        "exit": 1,
+        "affected": "W-KEY-9db608347b35",
+        "restored_without_execution": true,
+        "snapshot": false
+      },
+      "missing_original": {
+        "exit": 1,
+        "affected": "W-KEY-9db608347b35",
+        "restored_without_execution": true,
+        "snapshot": false
+      },
+      "missing_freeze": {
+        "exit": 1,
+        "affected": "W-KEY-9db608347b35",
+        "restored_without_execution": true,
+        "snapshot": false
+      },
+      "missing_condition_binding": {
+        "exit": 1,
+        "affected": "W-KEY-9db608347b35",
+        "restored_without_execution": true,
+        "snapshot": false
+      },
+      "old_approval": {
+        "exit": 1,
+        "affected": null,
+        "restored_without_execution": true,
+        "snapshot": false
+      }
+    },
+    "C29": {
+      "control": {
+        "exit": 0,
+        "affected": null,
+        "restored_without_execution": false,
+        "snapshot": true
+      },
+      "old_download": {
+        "exit": 1,
+        "affected": "W-KEY-9db608347b35",
+        "restored_without_execution": true,
+        "snapshot": false
+      },
+      "old_coherent": {
+        "exit": 1,
+        "affected": "W-KEY-9db608347b35",
+        "restored_without_execution": true,
+        "snapshot": false
+      },
+      "other_candidate": {
+        "exit": 1,
+        "affected": "W-PATH-9db608347b35",
+        "restored_without_execution": true,
+        "snapshot": false
+      },
+      "other_browser": {
+        "exit": 1,
+        "affected": "W-PATH-9db608347b35",
+        "restored_without_execution": true,
+        "snapshot": false
+      },
+      "old_run_authorized_for_receipt": {
+        "exit": 1,
+        "affected": "W-KEY-9db608347b35",
+        "restored_without_execution": true,
+        "snapshot": false
+      },
+      "started_before_gate_check": {
+        "exit": 1,
+        "affected": "W-KEY-9db608347b35",
+        "restored_without_execution": true,
+        "snapshot": false
+      },
+      "missing_original": {
+        "exit": 1,
+        "affected": "W-KEY-9db608347b35",
+        "restored_without_execution": true,
+        "snapshot": false
+      },
+      "missing_freeze": {
+        "exit": 1,
+        "affected": "W-KEY-9db608347b35",
+        "restored_without_execution": true,
+        "snapshot": false
+      },
+      "missing_condition_binding": {
+        "exit": 1,
+        "affected": "W-KEY-9db608347b35",
+        "restored_without_execution": true,
+        "snapshot": false
+      },
+      "old_approval": {
+        "exit": 1,
+        "affected": null,
+        "restored_without_execution": true,
+        "snapshot": false
+      }
+    }
+  },
+  "non_execution_review": {
+    "approved_review": {
+      "exit_code": 0,
+      "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+      "stderr": "",
+      "snapshot_created": true
+    },
+    "wrong_review_identity": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "/release_scope/conditions/W-PATH-9db608347b35/run_binding: W-PATH: submitted observation does not match the condition's approved run 'B63-1796525933965123000'; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+      "snapshot_created": false
+    }
+  },
+  "scope_compatibility": {
+    "original_cases": 21,
+    "controls": 13
+  }
+}

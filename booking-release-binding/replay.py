@@ -30,6 +30,7 @@ ADDED = {
     "old_run_authorized_for_receipt": (KEY,"original pre-execution freeze lacks this condition"),
     "started_before_gate_check": (KEY,"actual start must be at or after the gate check"),
     "missing_original": (KEY,"file must exist within the submission root"),
+    "missing_freeze": (KEY,"file must exist within the submission root"),
     "missing_condition_binding": (KEY,"'run_binding'"),
     "old_approval": (None,"formal release requires approval schema_version 2"),
 }
@@ -128,6 +129,8 @@ def make_case(archive, case, variant):
         approved["captures"][RUN] = digest(root/RUN)
     elif variant == "missing_original":
         (root/RUN).unlink()
+    elif variant == "missing_freeze":
+        (root/"execution/receipt/frozen-plan.json").unlink()
     elif variant == "missing_condition_binding":
         condition(approved,KEY).pop("run_binding")
     write(approval_file,approved)
@@ -140,6 +143,7 @@ def restore(skill, archive, case, variant, failed_release):
         "old_download":[RUN], "old_coherent":[RUN,OBS], "other_candidate":[KEYBOARD],
         "other_browser":[KEYBOARD], "old_run_authorized_for_receipt":[RUN,OBS],
         "started_before_gate_check":[RUN], "missing_original":[RUN],
+        "missing_freeze":["execution/receipt/frozen-plan.json"],
         "missing_condition_binding":[], "old_approval":[],
     }
     key = VARIANTS[variant][0]
@@ -157,7 +161,8 @@ def restore(skill, archive, case, variant, failed_release):
             approval = read(release/APPROVAL)
             prior = read(correct/APPROVAL)
             for name in affected:
-                approval["captures"][name] = prior["captures"][name]
+                if name in prior["captures"]:
+                    approval["captures"][name] = prior["captures"][name]
             condition(approval,key)["run_binding"] = condition(prior,key)["run_binding"]
             other_key = PATH if key == KEY else KEY
             other_file = KEYBOARD if key == KEY else RUN
@@ -229,12 +234,14 @@ def main():
         for variant,(key,diagnostic) in VARIANTS.items():
             release = make_case(archive,case,variant)
             inspected = official(skill,release,"--record-only")
-            assert inspected["exit_code"] == 0, (case,variant,inspected)
+            assert inspected["exit_code"] == int(variant == "missing_original"), (case,variant,inspected)
             result = formal(skill,release)
             assert result["exit_code"] == int(variant != "control"), (case,variant,result)
             if diagnostic:
                 assert diagnostic in result["stderr"], (case,variant,result)
-                if key:
+                if variant == "missing_original":
+                    assert RUN+"#/W-KEY" in result["stderr"], (case,variant,result)
+                elif key:
                     assert key+"/run_binding" in result["stderr"], (case,variant,result)
             record = {"affected_condition":key,"record_only":inspected,"formal_gate":result}
             if variant != "control":

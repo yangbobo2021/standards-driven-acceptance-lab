@@ -1,0 +1,28 @@
+{
+  "affected_condition": "W-KEY-9db608347b35",
+  "record_only": {
+    "exit_code": 0,
+    "stdout": "review/assessment.json: valid record (pass); technical release not evaluated",
+    "stderr": ""
+  },
+  "formal_gate": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "/release_scope/conditions/W-KEY-9db608347b35/run_binding: W-KEY: submitted observation does not match the condition's approved run 'B63-retest-1796526442266793000'; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+    "snapshot_created": false
+  },
+  "restoration": {
+    "restored": [
+      "evidence/browser_download.json",
+      "observations.json"
+    ],
+    "binding": "W-KEY-9db608347b35",
+    "native_calls": 0,
+    "result": {
+      "exit_code": 0,
+      "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+      "stderr": "",
+      "snapshot_created": true
+    }
+  }
+}

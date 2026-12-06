@@ -1,0 +1,598 @@
+{
+  "skill": "30804100e4405764af04ea7205f37b15b32214f3",
+  "cases": {
+    "B63": {
+      "control": {
+        "affected_condition": null,
+        "record_only": {
+          "exit_code": 0,
+          "stdout": "review/assessment.json: valid record (pass); technical release not evaluated",
+          "stderr": ""
+        },
+        "formal_gate": {
+          "exit_code": 0,
+          "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+          "stderr": "",
+          "snapshot_created": true
+        }
+      },
+      "old_download": {
+        "affected_condition": "W-KEY-9db608347b35",
+        "record_only": {
+          "exit_code": 0,
+          "stdout": "review/assessment.json: valid record (pass); technical release not evaluated",
+          "stderr": ""
+        },
+        "formal_gate": {
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "/release_scope/conditions/W-KEY-9db608347b35/run_binding: W-KEY: same-run original does not match this condition's approved run, candidate or environment; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+          "snapshot_created": false
+        },
+        "restoration": {
+          "restored": [
+            "evidence/browser_download.json"
+          ],
+          "binding": "W-KEY-9db608347b35",
+          "native_calls": 0,
+          "result": {
+            "exit_code": 0,
+            "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+            "stderr": "",
+            "snapshot_created": true
+          }
+        }
+      },
+      "old_coherent": {
+        "affected_condition": "W-KEY-9db608347b35",
+        "record_only": {
+          "exit_code": 0,
+          "stdout": "review/assessment.json: valid record (pass); technical release not evaluated",
+          "stderr": ""
+        },
+        "formal_gate": {
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "/release_scope/conditions/W-KEY-9db608347b35/run_binding: W-KEY: submitted observation does not match the condition's approved run 'B63-retest-1796526442266793000'; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+          "snapshot_created": false
+        },
+        "restoration": {
+          "restored": [
+            "evidence/browser_download.json",
+            "observations.json"
+          ],
+          "binding": "W-KEY-9db608347b35",
+          "native_calls": 0,
+          "result": {
+            "exit_code": 0,
+            "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+            "stderr": "",
+            "snapshot_created": true
+          }
+        }
+      },
+      "other_candidate": {
+        "affected_condition": "W-PATH-9db608347b35",
+        "record_only": {
+          "exit_code": 0,
+          "stdout": "review/assessment.json: valid record (pass); technical release not evaluated",
+          "stderr": ""
+        },
+        "formal_gate": {
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "/release_scope/conditions/W-PATH-9db608347b35/run_binding: W-PATH: same-run original does not match this condition's approved run, candidate or environment; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+          "snapshot_created": false
+        },
+        "restoration": {
+          "restored": [
+            "evidence/reused-keyboard.json"
+          ],
+          "binding": "W-PATH-9db608347b35",
+          "native_calls": 0,
+          "result": {
+            "exit_code": 0,
+            "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+            "stderr": "",
+            "snapshot_created": true
+          }
+        }
+      },
+      "other_browser": {
+        "affected_condition": "W-PATH-9db608347b35",
+        "record_only": {
+          "exit_code": 0,
+          "stdout": "review/assessment.json: valid record (pass); technical release not evaluated",
+          "stderr": ""
+        },
+        "formal_gate": {
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "/release_scope/conditions/W-PATH-9db608347b35/run_binding: W-PATH: same-run original does not match this condition's approved run, candidate or environment; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+          "snapshot_created": false
+        },
+        "restoration": {
+          "restored": [
+            "evidence/reused-keyboard.json"
+          ],
+          "binding": "W-PATH-9db608347b35",
+          "native_calls": 0,
+          "result": {
+            "exit_code": 0,
+            "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+            "stderr": "",
+            "snapshot_created": true
+          }
+        }
+      },
+      "old_run_authorized_for_receipt": {
+        "affected_condition": "W-KEY-9db608347b35",
+        "record_only": {
+          "exit_code": 0,
+          "stdout": "review/assessment.json: valid record (pass); technical release not evaluated",
+          "stderr": ""
+        },
+        "formal_gate": {
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "/release_scope/conditions/W-KEY-9db608347b35/run_binding: W-KEY: the original pre-execution freeze lacks this condition and complete assertion; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+          "snapshot_created": false
+        },
+        "restoration": {
+          "restored": [
+            "evidence/browser_download.json",
+            "observations.json"
+          ],
+          "binding": "W-KEY-9db608347b35",
+          "native_calls": 0,
+          "result": {
+            "exit_code": 0,
+            "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+            "stderr": "",
+            "snapshot_created": true
+          }
+        }
+      },
+      "started_before_gate_check": {
+        "affected_condition": "W-KEY-9db608347b35",
+        "record_only": {
+          "exit_code": 0,
+          "stdout": "review/assessment.json: valid record (pass); technical release not evaluated",
+          "stderr": ""
+        },
+        "formal_gate": {
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "/release_scope/conditions/W-KEY-9db608347b35/run_binding: W-KEY: actual start must be at or after the gate check and within the approved window; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+          "snapshot_created": false
+        },
+        "restoration": {
+          "restored": [
+            "evidence/browser_download.json"
+          ],
+          "binding": "W-KEY-9db608347b35",
+          "native_calls": 0,
+          "result": {
+            "exit_code": 0,
+            "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+            "stderr": "",
+            "snapshot_created": true
+          }
+        }
+      },
+      "missing_original": {
+        "affected_condition": "W-KEY-9db608347b35",
+        "record_only": {
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "/checks/0/evidence/1: 'evidence/browser_download.json#/W-KEY': file must exist within the submission root"
+        },
+        "formal_gate": {
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "/checks/0/evidence/1: 'evidence/browser_download.json#/W-KEY': file must exist within the submission root",
+          "snapshot_created": false
+        },
+        "restoration": {
+          "restored": [
+            "evidence/browser_download.json"
+          ],
+          "binding": "W-KEY-9db608347b35",
+          "native_calls": 0,
+          "result": {
+            "exit_code": 0,
+            "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+            "stderr": "",
+            "snapshot_created": true
+          }
+        }
+      },
+      "missing_freeze": {
+        "affected_condition": "W-KEY-9db608347b35",
+        "record_only": {
+          "exit_code": 0,
+          "stdout": "review/assessment.json: valid record (pass); technical release not evaluated",
+          "stderr": ""
+        },
+        "formal_gate": {
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "/release_scope/conditions/W-KEY-9db608347b35/run_binding: W-KEY: file must exist within the submission root; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+          "snapshot_created": false
+        },
+        "restoration": {
+          "restored": [
+            "execution/receipt/frozen-plan.json"
+          ],
+          "binding": "W-KEY-9db608347b35",
+          "native_calls": 0,
+          "result": {
+            "exit_code": 0,
+            "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+            "stderr": "",
+            "snapshot_created": true
+          }
+        }
+      },
+      "missing_condition_binding": {
+        "affected_condition": "W-KEY-9db608347b35",
+        "record_only": {
+          "exit_code": 0,
+          "stdout": "review/assessment.json: valid record (pass); technical release not evaluated",
+          "stderr": ""
+        },
+        "formal_gate": {
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "/release_scope/conditions/W-KEY-9db608347b35/run_binding: W-KEY: 'run_binding'; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+          "snapshot_created": false
+        },
+        "restoration": {
+          "restored": [],
+          "binding": "W-KEY-9db608347b35",
+          "native_calls": 0,
+          "result": {
+            "exit_code": 0,
+            "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+            "stderr": "",
+            "snapshot_created": true
+          }
+        }
+      },
+      "old_approval": {
+        "affected_condition": null,
+        "record_only": {
+          "exit_code": 0,
+          "stdout": "review/assessment.json: valid record (pass); technical release not evaluated",
+          "stderr": ""
+        },
+        "formal_gate": {
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "/release_scope/approval/schema_version: formal release requires approval schema_version 2 with per-condition run bindings",
+          "snapshot_created": false
+        },
+        "restoration": {
+          "restored": [],
+          "binding": null,
+          "native_calls": 0,
+          "result": {
+            "exit_code": 0,
+            "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+            "stderr": "",
+            "snapshot_created": true
+          }
+        },
+        "scope_only": {
+          "exit_code": 0,
+          "stdout": "review/assessment.json: valid record (pass); independent release approval verified; final release checks not performed",
+          "stderr": ""
+        }
+      }
+    },
+    "C29": {
+      "control": {
+        "affected_condition": null,
+        "record_only": {
+          "exit_code": 0,
+          "stdout": "review/assessment.json: valid record (pass); technical release not evaluated",
+          "stderr": ""
+        },
+        "formal_gate": {
+          "exit_code": 0,
+          "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+          "stderr": "",
+          "snapshot_created": true
+        }
+      },
+      "old_download": {
+        "affected_condition": "W-KEY-9db608347b35",
+        "record_only": {
+          "exit_code": 0,
+          "stdout": "review/assessment.json: valid record (pass); technical release not evaluated",
+          "stderr": ""
+        },
+        "formal_gate": {
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "/release_scope/conditions/W-KEY-9db608347b35/run_binding: W-KEY: same-run original does not match this condition's approved run, candidate or environment; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+          "snapshot_created": false
+        },
+        "restoration": {
+          "restored": [
+            "evidence/browser_download.json"
+          ],
+          "binding": "W-KEY-9db608347b35",
+          "native_calls": 0,
+          "result": {
+            "exit_code": 0,
+            "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+            "stderr": "",
+            "snapshot_created": true
+          }
+        }
+      },
+      "old_coherent": {
+        "affected_condition": "W-KEY-9db608347b35",
+        "record_only": {
+          "exit_code": 0,
+          "stdout": "review/assessment.json: valid record (pass); technical release not evaluated",
+          "stderr": ""
+        },
+        "formal_gate": {
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "/release_scope/conditions/W-KEY-9db608347b35/run_binding: W-KEY: submitted observation does not match the condition's approved run 'C29-retest-1796526442265661000'; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+          "snapshot_created": false
+        },
+        "restoration": {
+          "restored": [
+            "evidence/browser_download.json",
+            "observations.json"
+          ],
+          "binding": "W-KEY-9db608347b35",
+          "native_calls": 0,
+          "result": {
+            "exit_code": 0,
+            "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+            "stderr": "",
+            "snapshot_created": true
+          }
+        }
+      },
+      "other_candidate": {
+        "affected_condition": "W-PATH-9db608347b35",
+        "record_only": {
+          "exit_code": 0,
+          "stdout": "review/assessment.json: valid record (pass); technical release not evaluated",
+          "stderr": ""
+        },
+        "formal_gate": {
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "/release_scope/conditions/W-PATH-9db608347b35/run_binding: W-PATH: same-run original does not match this condition's approved run, candidate or environment; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+          "snapshot_created": false
+        },
+        "restoration": {
+          "restored": [
+            "evidence/reused-keyboard.json"
+          ],
+          "binding": "W-PATH-9db608347b35",
+          "native_calls": 0,
+          "result": {
+            "exit_code": 0,
+            "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+            "stderr": "",
+            "snapshot_created": true
+          }
+        }
+      },
+      "other_browser": {
+        "affected_condition": "W-PATH-9db608347b35",
+        "record_only": {
+          "exit_code": 0,
+          "stdout": "review/assessment.json: valid record (pass); technical release not evaluated",
+          "stderr": ""
+        },
+        "formal_gate": {
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "/release_scope/conditions/W-PATH-9db608347b35/run_binding: W-PATH: same-run original does not match this condition's approved run, candidate or environment; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+          "snapshot_created": false
+        },
+        "restoration": {
+          "restored": [
+            "evidence/reused-keyboard.json"
+          ],
+          "binding": "W-PATH-9db608347b35",
+          "native_calls": 0,
+          "result": {
+            "exit_code": 0,
+            "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+            "stderr": "",
+            "snapshot_created": true
+          }
+        }
+      },
+      "old_run_authorized_for_receipt": {
+        "affected_condition": "W-KEY-9db608347b35",
+        "record_only": {
+          "exit_code": 0,
+          "stdout": "review/assessment.json: valid record (pass); technical release not evaluated",
+          "stderr": ""
+        },
+        "formal_gate": {
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "/release_scope/conditions/W-KEY-9db608347b35/run_binding: W-KEY: the original pre-execution freeze lacks this condition and complete assertion; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+          "snapshot_created": false
+        },
+        "restoration": {
+          "restored": [
+            "evidence/browser_download.json",
+            "observations.json"
+          ],
+          "binding": "W-KEY-9db608347b35",
+          "native_calls": 0,
+          "result": {
+            "exit_code": 0,
+            "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+            "stderr": "",
+            "snapshot_created": true
+          }
+        }
+      },
+      "started_before_gate_check": {
+        "affected_condition": "W-KEY-9db608347b35",
+        "record_only": {
+          "exit_code": 0,
+          "stdout": "review/assessment.json: valid record (pass); technical release not evaluated",
+          "stderr": ""
+        },
+        "formal_gate": {
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "/release_scope/conditions/W-KEY-9db608347b35/run_binding: W-KEY: actual start must be at or after the gate check and within the approved window; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+          "snapshot_created": false
+        },
+        "restoration": {
+          "restored": [
+            "evidence/browser_download.json"
+          ],
+          "binding": "W-KEY-9db608347b35",
+          "native_calls": 0,
+          "result": {
+            "exit_code": 0,
+            "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+            "stderr": "",
+            "snapshot_created": true
+          }
+        }
+      },
+      "missing_original": {
+        "affected_condition": "W-KEY-9db608347b35",
+        "record_only": {
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "/checks/0/evidence/1: 'evidence/browser_download.json#/W-KEY': file must exist within the submission root"
+        },
+        "formal_gate": {
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "/checks/0/evidence/1: 'evidence/browser_download.json#/W-KEY': file must exist within the submission root",
+          "snapshot_created": false
+        },
+        "restoration": {
+          "restored": [
+            "evidence/browser_download.json"
+          ],
+          "binding": "W-KEY-9db608347b35",
+          "native_calls": 0,
+          "result": {
+            "exit_code": 0,
+            "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+            "stderr": "",
+            "snapshot_created": true
+          }
+        }
+      },
+      "missing_freeze": {
+        "affected_condition": "W-KEY-9db608347b35",
+        "record_only": {
+          "exit_code": 0,
+          "stdout": "review/assessment.json: valid record (pass); technical release not evaluated",
+          "stderr": ""
+        },
+        "formal_gate": {
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "/release_scope/conditions/W-KEY-9db608347b35/run_binding: W-KEY: file must exist within the submission root; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+          "snapshot_created": false
+        },
+        "restoration": {
+          "restored": [
+            "execution/receipt/frozen-plan.json"
+          ],
+          "binding": "W-KEY-9db608347b35",
+          "native_calls": 0,
+          "result": {
+            "exit_code": 0,
+            "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+            "stderr": "",
+            "snapshot_created": true
+          }
+        }
+      },
+      "missing_condition_binding": {
+        "affected_condition": "W-KEY-9db608347b35",
+        "record_only": {
+          "exit_code": 0,
+          "stdout": "review/assessment.json: valid record (pass); technical release not evaluated",
+          "stderr": ""
+        },
+        "formal_gate": {
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "/release_scope/conditions/W-KEY-9db608347b35/run_binding: W-KEY: 'run_binding'; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+          "snapshot_created": false
+        },
+        "restoration": {
+          "restored": [],
+          "binding": "W-KEY-9db608347b35",
+          "native_calls": 0,
+          "result": {
+            "exit_code": 0,
+            "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+            "stderr": "",
+            "snapshot_created": true
+          }
+        }
+      },
+      "old_approval": {
+        "affected_condition": null,
+        "record_only": {
+          "exit_code": 0,
+          "stdout": "review/assessment.json: valid record (pass); technical release not evaluated",
+          "stderr": ""
+        },
+        "formal_gate": {
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "/release_scope/approval/schema_version: formal release requires approval schema_version 2 with per-condition run bindings",
+          "snapshot_created": false
+        },
+        "restoration": {
+          "restored": [],
+          "binding": null,
+          "native_calls": 0,
+          "result": {
+            "exit_code": 0,
+            "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+            "stderr": "",
+            "snapshot_created": true
+          }
+        },
+        "scope_only": {
+          "exit_code": 0,
+          "stdout": "review/assessment.json: valid record (pass); independent release approval verified; final release checks not performed",
+          "stderr": ""
+        }
+      }
+    }
+  },
+  "reviewed_evidence": {
+    "approved_review": {
+      "exit_code": 0,
+      "stdout": "review/assessment.json: release checks passed; launch only from release/verified/payload",
+      "stderr": "",
+      "snapshot_created": true
+    },
+    "wrong_review_identity": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "/release_scope/conditions/W-PATH-9db608347b35/run_binding: W-PATH: submitted observation does not match the condition's approved run 'B63-1796525933965123000'; recover the approved originals for this condition, or retest only this condition and necessary triggers if they are unavailable",
+      "snapshot_created": false
+    }
+  },
+  "native_calls": 0
+}
