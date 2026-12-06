@@ -20,11 +20,13 @@
 | 执行、取证与复用 | WCAG 2.2 / 项目回执 | 正式放行原件重放 | 13 | REUSE-BUNDLE-01, REUSE-BUNDLE-02, REUSE-BUNDLE-03, REUSE-BUNDLE-04, REUSE-BUNDLE-05, REUSE-BUNDLE-06, REUSE-BUNDLE-07, REUSE-HTML-01, REUSE-HTML-02, REUSE-HTML-03, TDD-RELEASE-01, TDD-RELEASE-02, TDD-RELEASE-03 |
 | 执行、取证与复用 | WCAG 2.2 / 项目回执 | 实跑开发测试 | 1 | TDD-LIVE-01 |
 | 执行、取证与复用 | 通用 / ECU 本地样例 | 实跑执行门槛 | 6 | EXEC-01, EXEC-02, EXEC-03, EXEC-04, EXEC-05, EXEC-06 |
+| 审查、归因与放行 | EPUB Accessibility 1.0 / 可发现性 | 独立批准摘要及提交原件替换 | 2 | EVIDENCE-REPLACEMENT-01, EVIDENCE-REPLACEMENT-02 |
 | 审查、归因与放行 | EPUB Accessibility 1.0 / 可发现性 | 正式冻结前原始证据重算 | 4 | NATIVE-EVIDENCE-01, NATIVE-EVIDENCE-02, NATIVE-EVIDENCE-03, NATIVE-EVIDENCE-04 |
 | 审查、归因与放行 | FAA / DO-178C Level A 原台架选定目标 | 实时取证及正式放行 | 16 | FAA-A-01, FAA-A-02, FAA-A-03, FAA-A-04, FAA-A-05, FAA-A-06, FAA-A-07, FAA-A-08, FAA-A-09, FAA-A-10, FAA-M1, FAA-M2, FAA-M3, FAA-M4, FAA-M5, FAA-M6 |
 | 审查、归因与放行 | ISO/IEC 25023 / P95 项目合同 | 实时取证及正式放行 | 5 | P95-01, P95-02, P95-03, P95-04, P95-05 |
 | 审查、归因与放行 | ISO/IEC 25023 / 并发项目合同 | 实时取证及正式放行 | 4 | LOAD-01, LOAD-02, LOAD-03, LOAD-04 |
 | 审查、归因与放行 | JR/T 0364 / 对账样例 | 结构化记录与复验校验 | 10 | JRT-01, JRT-02, JRT-03, JRT-04, JRT-05, JRT-06, JRT-07, JRT-08, JRT-09, FORMAT-02 |
+| 审查、归因与放行 | SLSA v1.2 / 实验台架 Level 1 | 独立批准摘要及提交原件替换 | 2 | EVIDENCE-REPLACEMENT-03, EVIDENCE-REPLACEMENT-04 |
 | 审查、归因与放行 | SLSA v1.2 / 实验台架 Level 1 | 正式冻结前原始证据重算 | 5 | NATIVE-EVIDENCE-05, NATIVE-EVIDENCE-06, NATIVE-EVIDENCE-07, NATIVE-EVIDENCE-08, NATIVE-EVIDENCE-09 |
 | 审查、归因与放行 | WCAG 2.2 / 项目回执 | 正式放行原件重放 | 12 | DEPLOY-01, QUALITY-01, QUALITY-02, RUN-01, RUN-02, RUN-03, RUN-04, RUN-05, RUN-06, FORMAT-01, RUN-07, DEPLOY-02 |
 | 审查、归因与放行 | 普通产品验收 / 同一台架 | 实时取证及正式放行 | 1 | FAA-ORD-01 |

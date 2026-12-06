@@ -1909,6 +1909,84 @@
         "file": "review.json",
         "pointer": "/coverage"
       }
+    },
+    {
+      "id": "EVIDENCE-REPLACEMENT-01",
+      "stage": "audit",
+      "profile": "EPUB Accessibility 1.0 / 可发现性",
+      "kind": "evidence-replacement",
+      "source": "front-half-deliverables/evidence-replacement/cases.json",
+      "variant": "epub-approved",
+      "target": "consumer/canal-handbook.epub",
+      "expected": "frozen"
+    },
+    {
+      "id": "EVIDENCE-REPLACEMENT-02",
+      "stage": "audit",
+      "profile": "EPUB Accessibility 1.0 / 可发现性",
+      "kind": "evidence-replacement",
+      "source": "front-half-deliverables/evidence-replacement/cases.json",
+      "variant": "epub-replaced",
+      "target": "consumer/canal-handbook.epub",
+      "expected": "blocked-before-freeze",
+      "expected_issue": {
+        "code": "raw_digest_mismatch",
+        "file": "consumer/canal-handbook.epub",
+        "pointer": "",
+        "repair": {
+          "action": "recover_approved_bytes_or_reapprove_capture"
+        }
+      }
+    },
+    {
+      "id": "EVIDENCE-REPLACEMENT-03",
+      "stage": "audit",
+      "profile": "SLSA v1.2 / 实验台架 Level 1",
+      "kind": "evidence-replacement",
+      "source": "front-half-deliverables/evidence-replacement/cases.json",
+      "variant": "slsa-approved",
+      "target": "platform-audit.json",
+      "expected": "frozen"
+    },
+    {
+      "id": "EVIDENCE-REPLACEMENT-04",
+      "stage": "audit",
+      "profile": "SLSA v1.2 / 实验台架 Level 1",
+      "kind": "evidence-replacement",
+      "source": "front-half-deliverables/evidence-replacement/cases.json",
+      "variant": "slsa-replaced",
+      "target": "platform-audit.json",
+      "expected": "blocked-before-freeze",
+      "expected_issue": {
+        "code": "raw_digest_mismatch",
+        "file": "platform-audit.json",
+        "pointer": "",
+        "repair": {
+          "action": "recover_approved_bytes_or_reapprove_capture"
+        },
+        "checks": [
+          {
+            "obligation": "slsa-general-security",
+            "check": "access-controls"
+          },
+          {
+            "obligation": "slsa-general-security",
+            "check": "maintenance-updates"
+          },
+          {
+            "obligation": "slsa-general-security",
+            "check": "secrets-management"
+          },
+          {
+            "obligation": "slsa-general-security",
+            "check": "secure-communications"
+          },
+          {
+            "obligation": "slsa-general-security",
+            "check": "vulnerability-remediation"
+          }
+        ]
+      }
     }
   ]
 }

@@ -25,6 +25,7 @@ SCOPE_REVERSE = FRONT / "scope-reverse"
 SCOPE_FORMAL = FRONT / "scope-formal-gate"
 SCOPE_RETEST = FRONT / "scope-retest"
 NATIVE_EVIDENCE = FRONT / "native-evidence"
+EVIDENCE_REPLACEMENT = FRONT / "evidence-replacement"
 ARCHIVE_REVISION = "34dacd79bc65a54ed92241ee4da0c2219366b234"
 STAGES = ("scope", "deliverables", "plan", "take_evidence", "audit", "close")
 ISOLATED = {"execution", "repair"}
@@ -178,6 +179,10 @@ class Evaluation:
             if kind not in self.cache:
                 self.cache[kind] = adapters.load("native_evidence_replay", NATIVE_EVIDENCE / "run.py")
             return self.cache[kind].run_case(self.skill, self.scratch / case["id"], case)
+        if kind == "evidence-replacement":
+            if kind not in self.cache:
+                self.cache[kind] = adapters.load("evidence_replacement_replay", EVIDENCE_REPLACEMENT / "run.py")
+            return self.cache[kind].run_case(self.skill, self.scratch / case["id"], case)
         if kind in ISOLATED:
             work = self.scratch / case["id"]
             return run_adapter(self.skill, work, kind, [case])[case["variant"]]
@@ -200,6 +205,31 @@ class Evaluation:
 
 def grade(case, seen):
     checks = {"outcome": seen["outcome"] == case["expected"]}
+    if case["kind"] == "evidence-replacement":
+        allowed = case["expected"] == "frozen"
+        gate = seen["formal_gate"]
+        issues = gate.get("issues", [])
+        checks.update(
+            original_approval_retained=seen["independent_approval_unchanged"] and gate.get("approval_sha256") == seen["approval_sha256"],
+            submitted_material_consistent=seen["submitter_consistent_and_green"],
+            only_target_replaced=seen["changed_raw_files"] == ([] if allowed else [case["target"]]),
+            submitter_records_updated=seen["submitted_records_regenerated"] == (not allowed),
+            formal_gate=gate["status"] == ("ready_for_freeze" if allowed else "blocked")
+                        and gate.get("evidence_validation") == ("verified" if allowed else "blocked"),
+            proper_freeze_and_no_tests=seen["frozen"] is allowed and seen["formal_runs"] == 0,
+        )
+        if allowed:
+            checks["approved_original_verified"] = not issues and gate.get("evidence_sha256", {}).get(case["target"]) == seen["approved_target_sha256"]
+        else:
+            restored = seen["restoration"]
+            checks["precise_digest_blocker"] = len(issues) == 1 and all(
+                issues[0].get(key) == expected for key, expected in case["expected_issue"].items())
+            checks["only_restore_approved_original"] = bool(
+                restored and restored["path"] == case["target"] and restored["other_originals_unchanged"] and restored["formal_runs"] == 0
+                and restored["gate"]["status"] == "ready_for_freeze"
+                and restored["gate"]["approval_sha256"] == seen["approval_sha256"]
+                and restored["gate"]["evidence_sha256"][case["target"]] == seen["approved_target_sha256"])
+        return checks
     if case["kind"] == "native-evidence":
         allowed = case["expected"] == "frozen"
         gate = seen["formal_gate"]
@@ -374,6 +404,11 @@ def evaluate(skill, cases):
     scope_inputs.extend(SCOPE_FORMAL / name for name in ("DESIGN.md", "authority.json", "run.py"))
     scope_inputs.extend(SCOPE_RETEST / name for name in ("DESIGN.md", "oracle.json", "platform-audit.json", "run.py", "execution.py"))
     scope_inputs.extend(NATIVE_EVIDENCE / name for name in ("DESIGN.md", "run.py"))
+    scope_inputs.extend(EVIDENCE_REPLACEMENT / name for name in ("DESIGN.md", "cases.json", "run.py"))
+    for name in ("epub-verified", "slsa-verified"):
+        original = NATIVE_EVIDENCE / "runs" / name
+        scope_inputs.append(original / "independent-approval.json")
+        scope_inputs.extend(path for path in sorted((original / "draft").rglob("*")) if path.is_file())
     for name in ("canal-handbook", "river-index"):
         source = FRONT / "runs" / f"{name}-artifact-ok"
         scope_inputs.extend(source / item for item in ("independent-approval.json", "draft/plan.json",
@@ -414,7 +449,8 @@ if __name__ == "__main__":
     parser.add_argument("--compare", type=Path)
     parser.add_argument("--reverse", action="store_true")
     parser.add_argument("--kind", choices=("release", "record", "execution", "repair", "model", "tdd", "browser", "profiles",
-                                        "migrated", "prefreeze", "front-half", "scope-reverse", "scope-retest", "native-evidence"))
+                                        "migrated", "prefreeze", "front-half", "scope-reverse", "scope-retest",
+                                        "native-evidence", "evidence-replacement"))
     args = parser.parse_args()
     if args.output.exists():
         parser.error("choose a new output file to preserve previous runs")
